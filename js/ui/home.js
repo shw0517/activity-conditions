@@ -1,0 +1,281 @@
+// 첫 화면: 지구본에서 장소를 고르고(찍기·지명·주소·좌표) → 확대 전환 → 판정 카드 → 자세히 보기.
+// 지도 스타일은 하나(positron)를 쓰고 다크는 색만 바꾼다(라이트·다크에서 글씨 배치가 같다).
+import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261202040224';
+import { skillInfo } from '../engine/skill.js?v=20261202040224';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261202040224';
+
+const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
+const STYLE = 'https://tiles.openfreemap.org/styles/positron';
+let libP;
+const loadLib = () => libP ||= new Promise((ok, fail) => {
+  if (window.maplibregl) return ok();
+  const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = `${ML}.css`; document.head.appendChild(css);
+  const s = document.createElement('script'); s.src = `${ML}.js`; s.onload = ok; s.onerror = () => fail(new Error('지도 라이브러리를 불러오지 못했습니다.')); document.head.appendChild(s);
+});
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const ico = n => `<i class="ph ph-${n}" aria-hidden="true"></i>`;
+const km = (a, b) => { const R = 6371, r = Math.PI / 180, dl = (b.lat - a.lat) * r, dn = (b.lon - a.lon) * r; const h = Math.sin(dl / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dn / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); };
+const easeIO = t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SHOW = ['diving', 'scuba', 'astrophoto', 'surf', 'drone', 'camping', 'hike', 'fishing', 'paraglide', 'skydive', 'aviation'];
+const HOME_Z = 1.45;
+const store = { get: k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* */ } } };
+
+// 다크: 같은 스타일의 색만 바꾼다(계기판 남색)
+function paint(map, dark) {
+  const P = dark
+    ? { bg: '#0a1118', land: '#0e1820', park: '#0f1d1c', water: '#0b2030', road: '#22323d', road2: '#1a2731', border: '#3b5060', text: '#c3d2d9', halo: '#0a1118', build: '#121d26' }
+    : { bg: '#eef2f0', land: '#e9eeec', park: '#dfe9e2', water: '#c9dbe3', road: '#ffffff', road2: '#f6f8f7', border: '#9aa9ad', text: '#2c3c43', halo: '#f7f9f8', build: '#dde3e1' };
+  for (const l of map.getStyle().layers) {
+    try {
+      const id = l.id;
+      if (l.type === 'background') map.setPaintProperty(id, 'background-color', P.bg);
+      else if (l.type === 'fill') map.setPaintProperty(id, 'fill-color', /water/.test(id) ? P.water : /park|wood|grass|landcover/.test(id) ? P.park : /building/.test(id) ? P.build : P.land);
+      else if (l.type === 'line') map.setPaintProperty(id, 'line-color', /water|river|stream/.test(id) ? P.water : /boundary|admin/.test(id) ? P.border : /minor|service|path|track/.test(id) ? P.road2 : P.road);
+      else if (l.type === 'symbol' && l.layout?.['text-field']) {
+        map.setPaintProperty(id, 'text-color', /water|ocean|sea|marine/.test(id) ? (dark ? '#5f8aa3' : '#5a7f92') : P.text);
+        map.setPaintProperty(id, 'text-halo-color', P.halo);
+        if (/name/.test(JSON.stringify(l.layout['text-field'])) && !/housenumber|ref/.test(id)) map.setLayoutProperty(id, 'text-field', ['coalesce', ['get', 'name:ko'], ['get', 'name']]);
+      }
+    } catch { /* 스타일 층마다 속성이 달라도 넘어간다 */ }
+  }
+  try { map.setSky(dark ? { 'sky-color': '#05090d', 'horizon-color': '#2a6f8f', 'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, 1, 5, 1, 7, 0] } : { 'sky-color': '#cfe0e6', 'horizon-color': '#ffffff', 'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, 1, 5, 1, 7, 0] }); } catch { /* */ }
+}
+
+// ---------- 판정 계산·글자 ----------
+const fmt = x => (x == null ? '-' : Math.abs(x) >= 10 ? Math.round(x) : Math.round(x * 10) / 10);
+const fmtIt = it => (it.num == null ? it.value : `${it.lim && it.num < 10 && it.lim.some(l => Math.abs(l - Math.round(it.num * 10) / 10) < 1e-9 && Math.abs(l - it.num) > 1e-9) ? it.num.toFixed(2) : fmt(it.num)}${it.unit || ''}`);
+function keyItem(h) {
+  if (h.blockedAt >= 0) return h.gates[h.blockedAt].items.find(x => x.level >= 3);
+  const all = h.gates.flatMap(g => g.items), top = Math.max(...all.map(x => x.level));
+  return all.filter(x => x.level === top).sort((a, b) => !!b.lim - !!a.lim)[0];
+}
+function limText(it, act) {
+  if (!it?.lim || it.num == null) return ['좋음', '보통', '주의', '나쁨'][it?.level ?? 0];
+  const [x, y, z] = it.lim, u = it.unit || '', sk = skillInfo(act.id).name;
+  return it.num <= x ? `${sk} 기준 ${x}${u}까지 좋음` : it.num <= y ? `${sk} 기준 ${x}${u} 넘음` : it.num <= z ? `${sk} 기준 ${y}${u} 넘음` : `${sk} 기준 ${z}${u} 넘음`;
+}
+function gauge(it) {
+  if (!it?.lim || it.num == null) return '';
+  const [x, y, z] = it.lim, max = Math.max(z * 1.35, it.num * 1.05), pc = v => Math.max(0, Math.min(100, (v / max) * 100));
+  return `<span class="hg" style="--x:${pc(x)}%;--y:${pc(y)}%;--z:${pc(z)}%;--v:${pc(it.num)}%"><em></em></span>`;
+}
+export function judgeFrom(data, act, p) {
+  if (act.needsSea && !data.sea) return { noSea: true, data };
+  const pl = { ...p, sea: data.sea }, days = buildDays(act, data, pl);
+  if (!days.length) return { none: true, data };
+  const day = days.find(d => d.hours.some(h => h.ms + 3600e3 > Date.now())) || days[0];
+  const ahead = day.hours.filter(h => h.ms + 3600e3 > Date.now()), h = ahead[0] || day.hours[0];
+  return { data, days, day, h, best: ahead.length ? bestWindow(ahead) : day.best };
+}
+
+export function mountHome(root, { loadPlace, places, dark, initial, onDetail, onCompare, fits }) {
+  let act = activityById(initial?.act || store.get('ac:homeAct') || 'diving') || ACTIVITIES[0];
+  let state = 'globe', chosen = null, spinning = !reduce(), idleT, popup, marker, map, destroyed = false, req = 0;
+  root.innerHTML = `
+    <div class="h2" data-state="globe">
+      <div class="h2-map" id="h2map" aria-label="지구본. 끌어서 돌리고 눌러서 장소를 고릅니다"></div>
+      <div class="h2-scrim" aria-hidden="true"></div>
+      <section class="h2-hero"><p class="eyebrow"><span>01</span> 장소 고르기</p><h1>어디로 갈까요?</h1><p class="lede">지구본을 돌려 눌러도 되고, 지명·주소·좌표로 찾아도 됩니다.</p></section>
+      <div class="h2-ctl">
+        <form class="h2-search" role="search" autocomplete="off"><label>${ico('magnifying-glass')}<input id="h2q" type="search" enterkeyhint="search" placeholder="지명·주소·좌표 (예: 울진, 우도, 33.25 126.56)"></label><ul class="h2-res" id="h2res" hidden></ul></form>
+        <nav class="h2-acts" aria-label="종목"></nav>
+      </div>
+      <a class="h2-layers" href="#/map/layers" title="광해·바다·구름 지도">${ico('stack')}<span>레이어 지도</span></a>
+      <aside class="h2-sheet" aria-live="polite" aria-label="고른 장소의 판정"><button class="h2-grip" aria-label="크게/작게"></button><div class="h2-body" id="h2sheet"></div></aside>
+    </div>`;
+  const $ = s => root.querySelector(s), app = $('.h2');
+  const wide = () => innerWidth >= 760;
+  const sheetPad = () => (wide() ? { left: 460, top: 0, right: 0, bottom: 0 } : { left: 0, top: 70, right: 0, bottom: ($('.h2-sheet').offsetHeight || 300) + 8 });
+  const homePad = () => (wide() ? { left: Math.min(620, innerWidth * 0.45), top: 0, right: 0, bottom: 0 } : { left: 0, top: 150, right: 0, bottom: 170 });
+  const fitsAct = p => fits ? fits(act, p) : (act.matchActs || [act.id]).some(a => (p.acts || []).includes(a));
+  const spotsGeo = () => ({ type: 'FeatureCollection', features: places.filter(fitsAct).map(p => ({ type: 'Feature', geometry: { type: 'Point', coordinates: [p.lon, p.lat] }, properties: { id: p.id } })) });
+
+  // ---------- 종목 ----------
+  const drawActs = () => {
+    $('.h2-acts').innerHTML = SHOW.map(id => activityById(id)).filter(Boolean).map(a => `<button data-act="${a.id}" class="${a.id === act.id ? 'on' : ''}" aria-pressed="${a.id === act.id}">${ico(a.icon)}${esc(a.short)}</button>`).join('');
+    $('.h2-acts').querySelectorAll('[data-act]').forEach(b => b.onclick = () => { act = activityById(b.dataset.act); store.set('ac:homeAct', act.id); drawActs(); map?.getSource('spots')?.setData(spotsGeo()); if (chosen) show(chosen, false); });
+  };
+  drawActs();
+  if (initial?.place) { state = 'place'; app.dataset.state = 'place'; $('#h2sheet').innerHTML = `<div class="hs-sk"><span></span><span></span><span></span></div>`; }
+
+  // ---------- 지도 ----------
+  loadLib().then(() => {
+    if (destroyed) return;
+    map = new maplibregl.Map({ container: $('#h2map'), style: STYLE, center: [initial?.place?.lon ?? 127.5, initial?.place ? initial.place.lat : 24], zoom: initial?.place ? 9 : HOME_Z, minZoom: HOME_Z - 0.05, attributionControl: { compact: true }, maxPitch: 70 });
+    map.getContainer().addEventListener('click', e => { const b = e.target.closest('.maplibregl-ctrl-attrib-button'); if (b) b.closest('.maplibregl-ctrl-attrib')?.classList.toggle('user-open'); });
+    map.on('style.load', () => {
+      try { map.setProjection({ type: 'globe' }); } catch { /* 평면 */ }
+      paint(map, dark());
+      map.addSource('spots', { type: 'geojson', data: spotsGeo() });
+      const c = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#35d0c4';
+      map.addLayer({ id: 'spots-glow', type: 'circle', source: 'spots', paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 1, 6, 8, 16], 'circle-color': c, 'circle-opacity': 0.2, 'circle-blur': 0.7 } });
+      map.addLayer({ id: 'spots', type: 'circle', source: 'spots', paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 1, 2.4, 8, 6.5], 'circle-color': c, 'circle-stroke-width': 1.2, 'circle-stroke-color': dark() ? '#05090d' : '#ffffff' } });
+    });
+    map.setPadding(homePad());
+    let first = true;
+    map.on('style.load', () => { if (!first) return; first = false; if (initial?.place) show(initial.place, 'quick'); });
+    map.on('load', () => { if (!initial?.place) spin(); });
+    map.on('moveend', spin);
+    ['mousedown', 'touchstart', 'wheel'].forEach(ev => map.getCanvas().addEventListener(ev, pauseSpin, { passive: true }));
+    map.on('click', 'spots', e => { e.preventDefault(); const p = places.find(x => x.id === e.features[0].properties.id); if (p) pick(p, true); });
+    map.on('click', e => { if (e.defaultPrevented) return; pick({ lat: e.lngLat.lat, lon: e.lngLat.lng }, false); });
+    map.on('mouseenter', 'spots', () => (map.getCanvas().style.cursor = 'pointer'));
+    map.on('mouseleave', 'spots', () => (map.getCanvas().style.cursor = ''));
+  }).catch(e => { $('#h2map').innerHTML = `<p class="err" style="padding:24px">${esc(e.message)}</p>`; });
+  function spin() { if (!spinning || !map || map.isMoving() || state !== 'globe' || destroyed) return; const c = map.getCenter(); c.lng -= 5; map.easeTo({ center: c, duration: 1000, easing: t => t }); }
+  function pauseSpin() { spinning = false; clearTimeout(idleT); idleT = setTimeout(() => { if (state === 'globe' && !reduce() && !popup?.isOpen()) { spinning = true; spin(); } }, 6000); }
+  addEventListener('resize', onResize);
+  function onResize() { if (!map) return; map.setPadding(state === 'globe' ? homePad() : sheetPad()); }
+
+  // ---------- 찍기: 지구본 상태에서는 확인 말풍선, 판정 상태에서는 바로 옮긴다 ----------
+  function pick(p0, isSpot) {
+    if (state === 'place' || isSpot) return go(p0);
+    pauseSpin();
+    popup?.remove();
+    const near = places.filter(fitsAct).map(x => ({ x, d: km(x, p0) })).filter(o => o.d < 60).sort((a, b) => a.d - b.d).slice(0, 2);
+    const el = document.createElement('div'); el.className = 'h2-pop';
+    el.innerHTML = `<b data-n>여기로 갈까요?</b><small>${p0.lat.toFixed(3)}, ${p0.lon.toFixed(3)}</small>
+      <div class="h2-pop-b"><button class="go" data-go>${ico('airplane-takeoff')}이동</button></div>
+      ${near.length ? `<p>근처 ${esc(act.short)} 장소</p>${near.map((o, k) => `<button class="near" data-k="${k}">${esc(o.x.name)} <small>${Math.round(o.d)}km</small></button>`).join('')}` : ''}`;
+    popup = new maplibregl.Popup({ closeButton: true, maxWidth: '260px', className: 'h2-popup', offset: 10 }).setLngLat([p0.lon, p0.lat]).setDOMContent(el).addTo(map);
+    el.querySelector('[data-go]').onclick = () => { popup.remove(); go(p0); };
+    el.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { popup.remove(); go(near[+b.dataset.k].x); });
+    popup.on('close', () => pauseSpin());
+    // 지명 붙이기: 누를 때 한 번만(OpenStreetMap Nominatim, 한국어 이름 우선)
+    fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=10&accept-language=ko&lat=${p0.lat}&lon=${p0.lon}`).then(r => r.json()).then(r => { const A = r.address; if (!A || !el.isConnected) return;
+      const n = A.city || A.county || A.town || A.village || A.state || A.region || r.name || A.country; if (!n) return;
+      el.querySelector('[data-n]').textContent = `${n} 근처로 갈까요?`; p0.name = `${n} 근처`; p0.area = [A.state || A.province, A.country].filter(Boolean).join(' · '); }).catch(() => {});
+  }
+  function placeOf(p0) {
+    if (p0.id) return p0;
+    const snap = places.filter(x => fitsAct(x) && km(x, p0) < 3).sort((a, b) => km(a, p0) - km(b, p0))[0];
+    return snap || { id: `pt:${p0.lat.toFixed(4)},${p0.lon.toFixed(4)}`, lat: p0.lat, lon: p0.lon, name: p0.name || '고른 지점', area: p0.area || `${p0.lat.toFixed(3)}, ${p0.lon.toFixed(3)}`, custom: true };
+  }
+  // 주소에 남겨 뒤로가기·새로고침이 같은 곳으로 오게 한다
+  function go(p0) {
+    const p = placeOf(p0), h = `#/map/p/${encodeURIComponent(p.id)}/${act.id}`;
+    if (state === 'globe') history.pushState({ home: 1 }, '', h); else history.replaceState({ home: 1 }, '', h);
+    show(p, state === 'globe' ? 'fly' : 'hop');
+  }
+  function pin(p) {
+    if (!marker) { const el = document.createElement('div'); el.className = 'h2-pin'; el.innerHTML = '<i></i><i></i><b></b>'; marker = new maplibregl.Marker({ element: el }); }
+    marker.setLngLat([p.lon, p.lat]).addTo(map);
+  }
+  async function show(p, how = 'fly') {
+    const my = ++req; chosen = p; spinning = false; clearTimeout(idleT); popup?.remove();
+    state = 'place'; app.dataset.state = how === 'fly' ? 'flying' : 'place';
+    $('#h2sheet').innerHTML = skeleton(p); $('.h2-body').classList.remove('in');
+    pin(p);
+    const job = loadPlace(p).then(d => judgeFrom(d, act, p)).catch(e => ({ err: e.message }));
+    const cam = { center: [p.lon, p.lat], zoom: p.custom ? (p.name === '고른 지점' ? 6.5 : 9.6) : 11, pitch: wide() ? 50 : 42, bearing: -14, padding: sheetPad() };
+    if (how === 'fly' && !reduce()) { map.flyTo({ ...cam, duration: 2600, curve: 1.6, easing: easeIO }); await new Promise(r => map.once('moveend', r)); }
+    else if (how === 'hop' && !reduce()) map.easeTo({ ...cam, zoom: map.getZoom() > 8 ? map.getZoom() : cam.zoom, duration: 900, easing: easeIO });
+    else map.jumpTo(cam);
+    const r = await job;
+    if (my !== req || destroyed) return;
+    app.dataset.state = 'place';
+    render(p, r);
+    requestAnimationFrame(() => map.setPadding(sheetPad()));
+  }
+  function back() { if (history.state?.home) history.back(); else { history.replaceState(null, '', '#/map'); toGlobe(); } }
+  function toGlobe() {
+    req++; chosen = null; state = 'globe'; app.dataset.state = 'globe'; marker?.remove(); popup?.remove(); app.classList.remove('tall');
+    const c = map.getCenter();
+    const cam = { center: [c.lng, Math.max(-30, Math.min(30, c.lat))], zoom: HOME_Z, pitch: 0, bearing: 0, padding: homePad() };
+    if (reduce()) map.jumpTo(cam); else map.flyTo({ ...cam, duration: 2000, easing: easeIO });
+    map.once('moveend', () => { spinning = !reduce(); spin(); });
+  }
+
+  // ---------- 판정 카드 ----------
+  const head = p => `<header class="hs-head"><button class="hs-back" aria-label="뒤로" data-back>${ico('arrow-left')}</button><div class="hs-t"><p class="eyebrow">${esc(act.name)} · ${p.lat.toFixed(3)}°, ${p.lon.toFixed(3)}°</p><h2>${esc(p.name)}</h2><p class="sub">${esc([p.area, p.region].filter(Boolean).join(' · '))}</p></div></header>`;
+  const skeleton = p => `${head(p)}<div class="hs-sk"><span></span><span></span><span></span></div>`;
+  function render(p, r) {
+    const box = $('#h2sheet');
+    if (r.err || r.none) box.innerHTML = `${head(p)}<p class="hs-msg">${r.err ? `자료를 받지 못했습니다. ${esc(r.err)} <button class="linkish" data-retry>다시 시도</button>` : '계산할 시간이 없습니다.'}</p>`;
+    else if (r.noSea) {
+      const near = places.filter(fitsAct).map(x => ({ x, d: km(x, p) })).sort((a, b) => a.d - b.d).slice(0, 3);
+      box.innerHTML = `${head(p)}<p class="hs-msg">${ico('waves')}<span>여기는 바다 자료가 없는 육지입니다. ${esc(act.short)}는 해안이나 바다 위를 눌러 주십시오.</span></p>
+        ${near.length ? `<p class="hs-lbl">가까운 ${esc(act.short)} 장소</p><div class="hs-near">${near.map((o, k) => `<button data-near="${k}">${esc(o.x.name)}<small>${Math.round(o.d)}km</small></button>`).join('')}</div>` : ''}`;
+      box.querySelectorAll('[data-near]').forEach(b => b.onclick = () => go(near[+b.dataset.near].x));
+    } else {
+      const { h, days, data, best } = r, L = local(h.ms, data.offset), k = keyItem(h), ag = agreement(data, h.i, ['astrophoto', 'skydive', 'aviation', 'paraglide', 'camping'].includes(act.id));
+      const gates = h.gates.map((g, n) => { const skip = h.blockedAt >= 0 && n > h.blockedAt; const w = g.items.length ? g.items.reduce((a, b) => (b.level > a.level || (b.level === a.level && b.lim && !a.lim) ? b : a)) : null;
+        return `<li data-lv="${skip ? '' : g.level}"><span class="gn">${esc(g.name)}</span><span class="gv">${w ? `${esc(w.label)} <b>${esc(fmtIt(w))}</b>` : '-'}</span><span class="gs">${skip ? '참고' : ['통과', '참고', '주의', '막힘'][g.level]}</span>${w && !skip ? gauge(w) : ''}</li>`; }).join('');
+      box.innerHTML = `${head(p)}
+        <div class="hs-v" data-lv="${h.level}"><b>${esc(act.verdicts[h.level])}</b><span>${L.m}/${L.d} ${String(L.h).padStart(2, '0')}:00 기준</span></div>
+        ${k ? `<p class="hs-key">${esc(k.label)} <b>${esc(fmtIt(k))}</b> <span>· ${esc(limText(k, act))}</span></p>` : ''}
+        <div class="hs-days">${days.slice(0, 7).map((d, n) => `<span data-lv="${d.best.level}" class="${n >= 3 ? 'far' : ''}"><small>${n === 0 ? '오늘' : `${d.label.m}/${d.label.d}`}</small><i></i><b>${esc(act.verdicts[d.best.level].split(' ')[1])}</b></span>`).join('')}</div>
+        <div class="hs-more">
+          <ul class="hs-gates">${gates}</ul>
+          <p class="hs-best">${best.level >= 3 ? '오늘은 계속 좋지 않습니다.' : `오늘 최적 <b>${hhmm(best.from, data.offset)}–${hhmm(best.to, data.offset)}</b> · ${esc(act.verdicts[best.level])}`}</p>
+          ${ag ? `<p class="hs-trust" data-lv="${ag.level}">${ico(ag.level ? 'git-fork' : 'check-circle')} ${esc(ag.word)} <small>${esc(ag.names)} · ${esc(ag.text)}</small></p>` : ''}
+        </div>
+        <div class="hs-acts">${onCompare ? `<button class="hs-cmp" data-cmp>${ico('plus-square')}비교에 담기</button>` : ''}<a class="hs-go" href="#/detail/${encodeURIComponent(p.id)}/${act.id}" data-detail>자세히 보기 ${ico('arrow-right')}</a></div>`;
+      box.querySelector('[data-detail]').onclick = e => { e.preventDefault(); expandTo(`#/detail/${encodeURIComponent(p.id)}/${act.id}`); };
+      box.querySelector('[data-cmp]')?.addEventListener('click', () => onCompare({ p, act, r }));
+    }
+    box.querySelector('[data-back]').onclick = back;
+    box.querySelector('[data-retry]')?.addEventListener('click', () => show(p, 'hop'));
+    requestAnimationFrame(() => requestAnimationFrame(() => $('.h2-body').classList.add('in')));
+  }
+  // 자세히 보기: 카드가 화면을 덮으며 커지는 동안 지도는 더 기울어 다가가고, 그 뒤 상세로 넘어간다
+  function expandTo(href) {
+    if (reduce()) return (location.hash = href);
+    app.classList.add('expanding');
+    if (chosen) map.easeTo({ center: [chosen.lon, chosen.lat], zoom: map.getZoom() + 1.2, pitch: 62, duration: 650, easing: easeIO });
+    setTimeout(() => { location.hash = href; }, 520);
+  }
+  $('.h2-grip').onclick = () => { app.classList.toggle('tall'); setTimeout(() => map?.setPadding(sheetPad()), 460); };
+  addEventListener('keydown', onKey);
+  function onKey(e) { if (e.key === 'Escape' && state === 'place') back(); }
+
+  // ---------- 찾기: 등록 장소 → 지명(Photon) → 엔터 때 주소(Nominatim) → 좌표 ----------
+  const q = $('#h2q'), res = $('#h2res');
+  let tq;
+  const coordOf = s => { const m = s.match(/^\s*(-?\d{1,2}(?:\.\d+)?)\s*[,\s]\s*(-?\d{1,3}(?:\.\d+)?)\s*$/); return m && Math.abs(+m[1]) <= 90 && Math.abs(+m[2]) <= 180 ? { lat: +m[1], lon: +m[2] } : null; };
+  const hay = x => [x.name, x.area, x.region, ...(x.aliases || [])].join(' ').toLowerCase();
+  const list = (items, note = '') => {
+    res.hidden = false;
+    res.innerHTML = (items.length ? items.map((it, k) => `<li><button type="button" data-k="${k}">${ico(it.kind === 'spot' ? 'star-four' : it.kind === 'coord' ? 'crosshair' : it.kind === 'addr' ? 'house-line' : 'map-pin')}<span><b>${esc(it.name)}</b><small>${esc(it.sub)}</small></span><em>${{ spot: '등록 장소', addr: '주소', coord: '좌표', name: '지명' }[it.kind]}</em></button></li>`).join('') : '<li class="none">찾지 못했습니다. 엔터를 누르면 주소로도 찾아봅니다.</li>') + (note ? `<li class="note">${note}</li>` : '');
+    res.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { const it = items[+b.dataset.k]; res.hidden = true; q.value = ''; q.blur(); go(it.place || { lat: it.lat, lon: it.lon, name: it.name, area: it.sub }); });
+  };
+  async function names(s) {
+    const c = map?.getCenter() || { lat: 36, lng: 127 };
+    const r = await fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(s)}&limit=8&lat=${c.lat.toFixed(2)}&lon=${c.lng.toFixed(2)}`).then(r => r.json()).catch(() => ({}));
+    const PLACE = /^(county|city|town|village|hamlet|suburb|island|islet|archipelago|beach|bay|cape|peak|mountain|volcano|reef|strait|state|region|province|district|locality|neighbourhood|nature_reserve|national_park|coastline|water|lake|aerodrome)$/;
+    const seen = new Set();
+    return (r.features || []).map(f => ({ f, P: f.properties })).filter(({ P }) => P.name && !seen.has(P.name + P.state) && seen.add(P.name + P.state))
+      .sort((a, b) => PLACE.test(b.P.osm_value) - PLACE.test(a.P.osm_value)).slice(0, 6)
+      .map(({ f, P }) => ({ kind: 'name', name: P.name, sub: [P.county, P.state, P.country].filter(Boolean).join(' · '), lat: f.geometry.coordinates[1], lon: f.geometry.coordinates[0] }));
+  }
+  q.oninput = () => {
+    clearTimeout(tq); const s = q.value.trim(); if (!s) { res.hidden = true; return; }
+    const c = coordOf(s); if (c) return list([{ kind: 'coord', name: `${c.lat}, ${c.lon}`, sub: '이 좌표로 이동', ...c }]);
+    const loc = places.filter(p => fitsAct(p) && hay(p).includes(s.toLowerCase())).slice(0, 4).map(p => ({ kind: 'spot', name: p.name, sub: [p.area, p.region].filter(Boolean).join(' · '), place: p }));
+    list(loc, '지명 찾는 중…');
+    tq = setTimeout(async () => { const n = await names(s); if (q.value.trim() === s) list([...loc, ...n], '지명 © OpenStreetMap (Photon)'); }, 280);
+  };
+  $('.h2-search').onsubmit = async e => {
+    e.preventDefault(); const s = q.value.trim(); if (!s) return;
+    const c = coordOf(s); if (c) { res.hidden = true; return go(c); }
+    list([], '주소 찾는 중… (OpenStreetMap)');
+    // OSM 주소 검색은 입력 중 자동 검색이 금지라 엔터 때 한 번만 부른다
+    const r = await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&accept-language=ko&q=${encodeURIComponent(s)}`).then(r => r.json()).catch(() => []);
+    const n = await names(s);
+    list([...r.map(x => ({ kind: 'addr', name: x.display_name.split(',')[0], sub: x.display_name.split(',').slice(1, 4).join(',').trim(), lat: +x.lat, lon: +x.lon })), ...n], '주소·지명 © OpenStreetMap');
+  };
+  root.addEventListener('click', e => { if (!e.target.closest('.h2-search')) res.hidden = true; });
+
+  return {
+    // 주소가 바뀌었을 때(뒤로가기 등): 장소가 있으면 그곳, 없으면 지구본
+    sync(place, actId) {
+      if (actId && actId !== act.id && activityById(actId)) { act = activityById(actId); drawActs(); map?.getSource('spots')?.setData(spotsGeo()); }
+      if (!map) return;
+      if (place) { if (!chosen || chosen.id !== place.id) show(place, 'hop'); }
+      else if (state !== 'globe') toGlobe();
+    },
+    destroy() { destroyed = true; removeEventListener('resize', onResize); removeEventListener('keydown', onKey); try { map?.remove(); } catch { /* */ } },
+    get el() { return root; },
+  };
+}

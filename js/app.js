@@ -1,25 +1,26 @@
 // 화면 흐름: 앱 이름 → 장소(지도)로 볼까/활동으로 볼까 → 상세(판정 → 시간 프로필 → 관문별 근거 → 그림)
 // 앱 화면 글은 정보 전달용이다: 결론은 "~입니다"체, 근거는 개조식.
-import { PLACES, placeById, pointId, loadSpots } from './places.js?v=20261202030433';
-import { ACTIVITIES, activityById } from './activities/index.js?v=20261202030433';
-import { fetchConditions, SOURCE_CREDIT, AIR_CREDIT } from './sources/openmeteo.js?v=20261202030433';
-import { derive, buildDays, nextSummary, bestWindow, summarize, LEVELS, local, hhmm, agreement, farLabel } from './engine/engine.js?v=20261202030433';
-import { SKILLS, skillOf, setSkill, skillInfo, criteriaRows } from './engine/skill.js?v=20261202030433';
-import { lineChart, lineChartFull, compass, tideChart, skyChart, nightFacts, nightFull } from './ui/graphics.js?v=20261202030433';
-import { mountMap, latestCloudTime, baseSwitch, ACT_COLOR } from './ui/map.js?v=20261202030433';
-import { buildField, waveWord, MIN_ZOOM } from './ui/quickmaps.js?v=20261202030433';
-import { openViewer } from './ui/viewer.js?v=20261202030433';
-import { sectionsOf } from './activities/hub.js?v=20261202030433';
-import { GUIDES } from './activities/guides.js?v=20261202030433';
-import { diagram } from './ui/diagrams.js?v=20261202030433';
-import { droneGuideHtml, wireDroneGuide } from './ui/droneguide.js?v=20261202030433';
-import { gearArt } from './ui/gearart.js?v=20261202030433';
-import { typesOf, myGear, saveGear, overdue, spec } from './gear.js?v=20261202030433';
-import { renderTools, wireTools, TOOLS } from './ui/tools.js?v=20261202030433';
-import { moonPos, gcPos, sunAlt, moonIllum, sunTimes } from './engine/astro.js?v=20261202030433';
+import { PLACES, placeById, pointId, loadSpots } from './places.js?v=20261202040224';
+import { ACTIVITIES, activityById } from './activities/index.js?v=20261202040224';
+import { fetchConditions, SOURCE_CREDIT, AIR_CREDIT } from './sources/openmeteo.js?v=20261202040224';
+import { derive, buildDays, nextSummary, bestWindow, summarize, LEVELS, local, hhmm, agreement, farLabel } from './engine/engine.js?v=20261202040224';
+import { SKILLS, skillOf, setSkill, skillInfo, criteriaRows } from './engine/skill.js?v=20261202040224';
+import { lineChart, lineChartFull, compass, tideChart, skyChart, nightFacts, nightFull } from './ui/graphics.js?v=20261202040224';
+import { mountMap, latestCloudTime, baseSwitch, ACT_COLOR } from './ui/map.js?v=20261202040224';
+import { buildField, waveWord, MIN_ZOOM } from './ui/quickmaps.js?v=20261202040224';
+import { openViewer } from './ui/viewer.js?v=20261202040224';
+import { sectionsOf } from './activities/hub.js?v=20261202040224';
+import { GUIDES } from './activities/guides.js?v=20261202040224';
+import { diagram } from './ui/diagrams.js?v=20261202040224';
+import { mountHome, judgeFrom } from './ui/home.js?v=20261202040224';
+import { droneGuideHtml, wireDroneGuide } from './ui/droneguide.js?v=20261202040224';
+import { gearArt } from './ui/gearart.js?v=20261202040224';
+import { typesOf, myGear, saveGear, overdue, spec } from './gear.js?v=20261202040224';
+import { renderTools, wireTools, TOOLS } from './ui/tools.js?v=20261202040224';
+import { moonPos, gcPos, sunAlt, moonIllum, sunTimes } from './engine/astro.js?v=20261202040224';
 
 const APP_NAME = '액티비티 조건';   // 가칭
-const BUILD = '20261202030433';   // tools/stamp.py 가 올릴 때마다 바꾼다
+const BUILD = '20261202040224';   // tools/stamp.py 가 올릴 때마다 바꾼다
 
 // 새 버전 확인: 폰이 옛 파일을 들고 있으면 알리고, 누르면 새 주소로 다시 연다(주소가 바뀌면 새로 받는다)
 if (BUILD !== 'dev') fetch(`version.json?t=${Date.now()}`, { cache: 'no-store' }).then(r => r.json()).then(({ v }) => {
@@ -211,6 +212,9 @@ const TABS = [
   { id: 'mine', name: '내 장소', icon: 'star', href: '#/mine' },
 ];
 
+const tabbarHtml = tab => `<nav class="tabbar" aria-label="메뉴">${TABS.map(x => `<a href="${x.href}" class="${tab === x.id ? 'on' : ''}" ${tab === x.id ? 'aria-current="page"' : ''}>${icon(x.icon)}<span>${x.name}</span></a>`).join('')}</nav>`;
+// 뒤로가기는 항상 "직전 화면"으로: 앱 안에서 한 번이라도 옮겨 다녔으면 브라우저 뒤로, 처음 들어온 화면이면 정해 둔 곳으로
+let NAVS = 0;
 function frame(title, body, { back = null, sub = '', wide = false, tab = null, right = '' } = {}) {
   const t = THEMES.find(x => x.id === theme());
   const next = THEMES[(THEMES.indexOf(t) + 1) % THEMES.length];
@@ -225,8 +229,9 @@ function frame(title, body, { back = null, sub = '', wide = false, tab = null, r
       <p>정보 제공용 추정치입니다. 안전 판단의 단독 근거로 사용하지 마십시오.</p>
       <p>자료: <a href="${SOURCE_CREDIT.url}" target="_blank" rel="noopener">${SOURCE_CREDIT.text}</a> · <a href="${AIR_CREDIT.url}" target="_blank" rel="noopener">${AIR_CREDIT.text}</a> · 천체 계산 astronomy-engine · 지도 OpenFreeMap, OpenMapTiles, OpenStreetMap · 위성 We acknowledge the use of imagery provided by services from NASA's Global Imagery Browse Services (GIBS) · 구름 위성 JMA Himawari(가공), NOAA GOES · 열대저기압 GDACS (EC JRC) · 지형 Mapzen Terrain Tiles</p>
     </footer>
-    <nav class="tabbar" aria-label="메뉴">${TABS.map(x => `<a href="${x.href}" class="${tab === x.id ? 'on' : ''}" ${tab === x.id ? 'aria-current="page"' : ''}>${icon(x.icon)}<span>${x.name}</span></a>`).join('')}</nav>`;
+    ${tabbarHtml(tab)}`;
   document.getElementById('theme').onclick = () => { setTheme(next.id); route(); };
+  $app.querySelector('.bar a.icon-btn[href]')?.addEventListener('click', e => { if (NAVS > 1) { e.preventDefault(); history.back(); } });
 }
 
 // ---------- 화면들 ----------
@@ -262,7 +267,67 @@ const QUICK = {
   sea: { act: 'diving', legend: '<b>파도</b><span class="lg"><i class="sw" style="background:#188038"></i>잔잔</span><span class="lg"><i class="sw" style="background:#f9ab00"></i>약간</span><span class="lg"><i class="sw" style="background:#e8710a"></i>거침</span><span class="lg"><i class="sw" style="background:#d93025"></i>높음</span>' },
 };
 
-// 첫 화면: 지도. 위 탭으로 무엇을 볼지 고르면 지도 전체가 그 기준으로 칠해진다.
+// 첫 화면: 지구본(장소 고르기 → 판정 카드 → 자세히). 레이어 지도(광해·바다·구름)는 #/map/layers.
+let HOME = null;
+function homeGlobe(pid, aid) {
+  const place = pid ? placeById(pid) : null;
+  if (HOME && document.body.contains(HOME.el)) return HOME.sync(place, aid);
+  HOME?.destroy(); HOME = null;
+  document.body.classList.add('is-home');
+  $app.innerHTML = `<div id="home2"></div>${tabbarHtml('map')}`;
+  HOME = mountHome(document.getElementById('home2'), { loadPlace, places: PLACES, dark: isDark, fits, initial: place || aid ? { place, act: aid } : null, onCompare: addCompare });
+}
+// ---------- 비교 담기(최대 3곳, 같은 종목) ----------
+const CMP = 'ac:cmp';
+const cmpList = () => { try { return JSON.parse(sessionStorage.getItem(CMP)) || []; } catch { return []; } };
+function addCompare({ p, act }) {
+  let l = cmpList().filter(x => x.act === act.id && x.id !== p.id);
+  l.push({ id: p.id, act: act.id, name: p.name, lat: p.lat, lon: p.lon });
+  l = l.slice(-3);
+  try { sessionStorage.setItem(CMP, JSON.stringify(l)); } catch { /* */ }
+  location.hash = '#/compare';
+}
+
+async function compareView() {
+  const l = cmpList(), a = activityById(l[0]?.act);
+  frame('비교', `<section class="panel cmp-map"><div id="cmpmap" class="map"></div></section><div id="cmpbox">${skeleton(2)}</div>
+    <a class="chipbtn cmp-more" href="#/map">${icon('plus')}다른 곳 더 담기</a>
+    <p class="hint">지구본에서 장소를 고르고 판정 카드의 "비교에 담기"를 누르면 여기에 더해집니다(같은 종목, 최대 3곳).</p>`, { back: '#/map', sub: a ? a.name : '', tab: 'map' });
+  const box = document.getElementById('cmpbox');
+  if (!l.length || !a) { box.innerHTML = `<p class="muted">아직 담은 곳이 없습니다. <a class="linkish" href="#/map">지구본에서 고르기</a></p>`; document.querySelector('.cmp-map').hidden = true; return; }
+  const ps = l.map(x => placeById(x.id) || { id: x.id, name: x.name, lat: x.lat, lon: x.lon, custom: true });
+  const rs = await Promise.all(ps.map(p => loadPlace(p).then(d => judgeFrom(d, a, p)).catch(e => ({ err: e.message }))));
+  if (!document.body.contains(box)) return;
+  const cell = (r, f) => (r.err ? '<span class="muted">자료 없음</span>' : r.noSea ? '<span class="muted">바다 아님</span>' : r.none ? '-' : f(r));
+  const rows = [
+    ['지금', r => `${badge(r.h.level, a.verdicts[r.h.level].split(' ')[1])}<small>${local(r.h.ms, r.data.offset).h}시</small>`],
+    ['결정적 숫자', r => { const k = keyItem(r.h); return k ? `<b>${esc(k.label)} ${esc(fmtIt(k))}</b><small>${esc(limText(k, a))}</small>` : '-'; }],
+    ['오늘 최적', r => (r.best.level >= 3 ? '<span class="muted">계속 나쁨</span>' : `${badge(r.best.level, a.verdicts[r.best.level].split(' ')[1])}<small>${hhmm(r.best.from, r.data.offset)}–${hhmm(r.best.to, r.data.offset)}</small>`)],
+    ['7일', r => `<span class="cmp-days">${r.days.slice(0, 7).map(d => `<i data-lv="${d.best.level}" title="${d.label.m}/${d.label.d} ${a.verdicts[d.best.level]}"></i>`).join('')}</span>`],
+    ...a.charts.slice(0, 4).map(c => [c.label, r => { const x = r.data.v[c.key]?.[r.h.i]; return x == null ? '-' : `<b>${fmtN(c.key === 'vis' ? x / 1000 : x)}</b><small>${c.key === 'vis' ? 'km' : esc(c.unit)}</small>`; }]),
+  ];
+  // 가장 좋은 곳 표시: 오늘 최적 단계가 가장 낮은(좋은) 곳
+  const scores = rs.map(r => (r.best ? r.best.level * 10 + r.h.level : 99)), top = ps.length > 1 ? Math.min(...scores) : -1;
+  box.innerHTML = `<section class="panel cmp"><div class="cmp-grid" style="--n:${ps.length}">
+    <div class="cmp-h"></div>${ps.map((p, k) => `<div class="cmp-h ${scores[k] === top && top < 99 ? 'best' : ''}"><a href="#/detail/${encodeURIComponent(p.id)}/${a.id}"><b>${esc(p.name)}</b></a>${scores[k] === top && top < 99 ? '<em>오늘 가장 나음</em>' : ''}<button class="icon-btn" data-rm="${k}" aria-label="${esc(p.name)} 빼기">${icon('x')}</button></div>`).join('')}
+    ${rows.map(([n, f]) => `<div class="cmp-k">${esc(n)}</div>${rs.map(r => `<div class="cmp-c">${cell(r, f)}</div>`).join('')}`).join('')}
+  </div></section>`;
+  box.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { const n = cmpList(); n.splice(+b.dataset.rm, 1); try { sessionStorage.setItem(CMP, JSON.stringify(n)); } catch { /* */ } compareView(); });
+  // 지구본 위에 담은 곳을 큰 원 호로 잇는다
+  const api = await mountMap(document.getElementById('cmpmap'), { places: ps, dark: isDark(), center: { lat: ps[0].lat, lon: ps[0].lon }, zoom: 3, pickable: false });
+  await api.ready; const m = document.getElementById('cmpmap').__map; if (!m) return;
+  const arc = (A, B) => { const r = Math.PI / 180, p1 = [A.lat * r, A.lon * r], p2 = [B.lat * r, B.lon * r];
+    const d = 2 * Math.asin(Math.sqrt(Math.sin((p2[0] - p1[0]) / 2) ** 2 + Math.cos(p1[0]) * Math.cos(p2[0]) * Math.sin((p2[1] - p1[1]) / 2) ** 2)) || 1e-9;
+    return Array.from({ length: 65 }, (_, i) => { const f = i / 64, a1 = Math.sin((1 - f) * d) / Math.sin(d), b1 = Math.sin(f * d) / Math.sin(d);
+      const x = a1 * Math.cos(p1[0]) * Math.cos(p1[1]) + b1 * Math.cos(p2[0]) * Math.cos(p2[1]), y = a1 * Math.cos(p1[0]) * Math.sin(p1[1]) + b1 * Math.cos(p2[0]) * Math.sin(p2[1]), z = a1 * Math.sin(p1[0]) + b1 * Math.sin(p2[0]);
+      return [Math.atan2(y, x) / r, Math.atan2(z, Math.hypot(x, y)) / r]; }); };
+  const lines = ps.slice(1).map((p, k) => ({ type: 'Feature', geometry: { type: 'LineString', coordinates: arc(ps[k], p) } }));
+  try { m.addSource('cmp-arc', { type: 'geojson', data: { type: 'FeatureCollection', features: lines } }); m.addLayer({ id: 'cmp-arc', type: 'line', source: 'cmp-arc', paint: { 'line-color': getComputedStyle(document.documentElement).getPropertyValue('--accent').trim(), 'line-width': 2.5, 'line-dasharray': [2, 1.5] } }); } catch { /* */ }
+  if (ps.length > 1) { const b = new maplibregl.LngLatBounds(); ps.forEach(p => b.extend([p.lon, p.lat])); m.fitBounds(b, { padding: 60, maxZoom: 9, duration: 1600 }); }
+  else m.flyTo({ center: [ps[0].lon, ps[0].lat], zoom: 8, duration: 1400 });
+}
+
+// 레이어 지도: 위 탭으로 무엇을 볼지 고르면 지도 전체가 그 기준으로 칠해진다.
 async function mapHome(initial) {
   frame(APP_NAME, `
     <div class="mapwrap home">
@@ -541,6 +606,7 @@ function activitySection(a, secId, item) {
         <ul class="cp-res" id="cpres" hidden></ul>
         <div class="chips-row wrap cp-chips">
           <button class="chipbtn" data-cpnear>${icon('navigation-arrow')}내 위치에서 가까운 곳</button>
+          <a class="chipbtn" href="#/map/a/${a.id}">${icon('globe-hemisphere-east')}지구본에서 고르기</a>
           <button class="chipbtn" data-cpmap>${icon('map-trifold')}지도에서 고르기</button>
           ${myFavs.slice(0, 6).map(f => `<button class="chipbtn" data-cpid="${esc(f.id)}">${icon('star')}${esc(f.name)}</button>`).join('')}
         </div>
@@ -571,7 +637,7 @@ function activitySection(a, secId, item) {
       document.getElementById('skyname').textContent = p.name;
       const box = document.getElementById('csky');
       sky?.dispose(); box.innerHTML = '';
-      import('./ui/sky3d.js?v=20261202030433').then(mm => mm.mountSky(box, { lat: p.lat, lon: p.lon, ms: tonight() })).then(c => { sky = c; }).catch(() => { box.innerHTML = '<p class="muted" style="padding:16px">3D 하늘을 열지 못했습니다.</p>'; });
+      import('./ui/sky3d.js?v=20261202040224').then(mm => mm.mountSky(box, { lat: p.lat, lon: p.lon, ms: tonight() })).then(c => { sky = c; }).catch(() => { box.innerHTML = '<p class="muted" style="padding:16px">3D 하늘을 열지 못했습니다.</p>'; });
     };
     if (a.id === 'astrophoto') document.getElementById('csky').innerHTML = '<p class="muted" style="padding:16px">장소를 고르면 그곳의 오늘 밤 하늘이 나옵니다.</p>';
     const markMode = id => document.querySelectorAll('[data-mode]').forEach(x => x.classList.toggle('on', x.dataset.mode === id));
@@ -1347,7 +1413,7 @@ async function detail(pid, aid) {
       </div>
       <p class="note">선택한 시간의 하늘입니다. 지평선 아래 흙빛 부분은 땅에 가려 보이지 않는 하늘입니다. 카메라 보기는 휴대폰에서 방향 센서와 카메라 허락이 필요하며, 나침반 오차로 몇 도 어긋날 수 있습니다. 별 배경: NASA/GSFC Scientific Visualization Studio, Gaia DR2: ESA/Gaia/DPAC.</p>`;
     const wrap = skyEl.querySelector('.skywrap'), box = skyEl.querySelector('.sky3d');
-    import('./ui/sky3d.js?v=20261202030433').then(m => m.mountSky(box, { lat: p.lat, lon: p.lon, ms: curMs }))
+    import('./ui/sky3d.js?v=20261202040224').then(m => m.mountSky(box, { lat: p.lat, lon: p.lon, ms: curMs }))
       .then(c => { box.querySelector('.skel')?.remove(); skyCtl = c; c.setTime(curMs); })
       .catch(() => { skyFailed = true; skyEl.remove(); skyEl = null; render(); });
     const modeBtns = skyEl.querySelectorAll('[data-mode]');
@@ -1509,12 +1575,16 @@ let NAV = 0;
 const stillHere = n => n === NAV;
 const jsonCache = new Map();
 const getJSON = url => { if (!jsonCache.has(url)) jsonCache.set(url, fetch(url).then(r => { if (!r.ok) throw new Error(String(r.status)); return r.json(); }).catch(e => { jsonCache.delete(url); throw e; })); return jsonCache.get(url); };
+function leaveHome() { if (HOME) { HOME.destroy(); HOME = null; } document.body.classList.remove('is-home'); }
 function route() {
-  NAV++;
+  NAV++; NAVS++;
   const [, r, x, y, z] = (location.hash || '#/').split('/');
   window.scrollTo(0, 0);
   if (!r) return splash();
-  if (r === 'map' || r === 'choose') return mapHome(x);
+  if (r === 'map' && (x === 'layers' || ['star', 'sea', 'clouds'].includes(x))) return leaveHome(), mapHome(x === 'layers' ? undefined : x);
+  if (r === 'map' || r === 'choose') return homeGlobe(x === 'p' ? decodeURIComponent(y) : null, x === 'p' ? z : x === 'a' ? y : null);
+  leaveHome();
+  if (r === 'compare') return compareView();
   if (r === 'activities') return activitiesTab();
   if (r === 'places') return placesTab(x, y);
   if (r === 'mine') return mineTab();
@@ -1522,8 +1592,13 @@ function route() {
   if (r === 'place') return place(decodeURIComponent(x));
   if (r === 'activity') return activity(x, y, z);
   if (r === 'detail') return detail(decodeURIComponent(x), y);
-  return mapHome();
+  return homeGlobe();
 }
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (theme() === 'auto') route(); });
-window.addEventListener('hashchange', route);
+// 화면 전환: 브라우저 화면 전환 기능이 있으면 이전 화면이 살짝 물러나고 새 화면이 떠오른다(지구본 안 이동은 제외)
+window.addEventListener('hashchange', () => {
+  const inHome = HOME && /^#\/map(\/(p|a)\/|$)/.test(location.hash) && document.body.contains(HOME.el);
+  if (document.startViewTransition && !inHome && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(() => { route(); });
+  else route();
+});
 loadSpots(BUILD).then(route);
