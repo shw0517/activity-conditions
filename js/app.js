@@ -1,17 +1,17 @@
 // 화면 흐름: 앱 이름 → 장소(지도)로 볼까/활동으로 볼까 → 상세(판정 → 시간 프로필 → 관문별 근거 → 그림)
 // 앱 화면 글은 정보 전달용이다: 결론은 "~입니다"체, 근거는 개조식.
-import { PLACES, placeById, pointId } from './places.js?v=20261201162904';
-import { ACTIVITIES, activityById } from './activities/index.js?v=20261201162904';
-import { fetchConditions, SOURCE_CREDIT } from './sources/openmeteo.js?v=20261201162904';
-import { derive, buildDays, nextSummary, bestWindow, summarize, LEVELS, local, hhmm } from './engine/engine.js?v=20261201162904';
-import { lineChart, lineChartFull, compass, tideChart, skyChart, nightFacts } from './ui/graphics.js?v=20261201162904';
-import { mountMap, latestCloudTime, baseSwitch } from './ui/map.js?v=20261201162904';
-import { buildField, waveWord, MIN_ZOOM } from './ui/quickmaps.js?v=20261201162904';
-import { openViewer } from './ui/viewer.js?v=20261201162904';
-import { moonPos, gcPos } from './engine/astro.js?v=20261201162904';
+import { PLACES, placeById, pointId } from './places.js?v=20261201163226';
+import { ACTIVITIES, activityById } from './activities/index.js?v=20261201163226';
+import { fetchConditions, SOURCE_CREDIT } from './sources/openmeteo.js?v=20261201163226';
+import { derive, buildDays, nextSummary, bestWindow, summarize, LEVELS, local, hhmm } from './engine/engine.js?v=20261201163226';
+import { lineChart, lineChartFull, compass, tideChart, skyChart, nightFacts } from './ui/graphics.js?v=20261201163226';
+import { mountMap, latestCloudTime, baseSwitch } from './ui/map.js?v=20261201163226';
+import { buildField, waveWord, MIN_ZOOM } from './ui/quickmaps.js?v=20261201163226';
+import { openViewer } from './ui/viewer.js?v=20261201163226';
+import { moonPos, gcPos } from './engine/astro.js?v=20261201163226';
 
 const APP_NAME = '액티비티 조건';   // 가칭
-const BUILD = '20261201162904';   // tools/stamp.py 가 올릴 때마다 바꾼다
+const BUILD = '20261201163226';   // tools/stamp.py 가 올릴 때마다 바꾼다
 
 // 새 버전 확인: 폰이 옛 파일을 들고 있으면 알리고, 누르면 새 주소로 다시 연다(주소가 바뀌면 새로 받는다)
 if (BUILD !== 'dev') fetch(`version.json?t=${Date.now()}`, { cache: 'no-store' }).then(r => r.json()).then(({ v }) => {
@@ -91,6 +91,7 @@ function wireFav(root, p) {
 
 const TABS = [
   { id: 'map', name: '지도', icon: 'map-trifold', href: '#/map' },
+  { id: 'acts', name: '활동', icon: 'squares-four', href: '#/activities' },
   { id: 'places', name: '장소', icon: 'list-magnifying-glass', href: '#/places' },
   { id: 'mine', name: '내 장소', icon: 'star', href: '#/mine' },
 ];
@@ -147,7 +148,7 @@ const QUICK = {
 };
 
 // 첫 화면: 지도. 위 탭으로 무엇을 볼지 고르면 지도 전체가 그 기준으로 칠해진다.
-async function mapHome() {
+async function mapHome(initial) {
   frame(APP_NAME, `
     <div class="mapwrap home">
       <div id="map" class="map"></div>
@@ -232,6 +233,7 @@ async function mapHome() {
     });
     m.onMoveEnd(() => { clearTimeout(timer); timer = setTimeout(() => { fillNear(); if (quick && quick !== 'clouds') refresh(); }, 600); });
     m.ready.then(fillNear);
+    if (initial) document.querySelector(`[data-q="${initial}"]`)?.click();
   } catch (e) { document.getElementById('map').innerHTML = `<p class="err">${esc(e.message)}</p>`; }
 }
 
@@ -298,11 +300,24 @@ async function place(id) {
   } catch (e) { document.getElementById('cards').innerHTML = `<p class="err">${esc(e.message)}</p>`; }
 }
 
+// 활동 탭: 종목 전부. 준비 중인 종목도 빼지 않고 보여 준다.
+const ACT_MAP = { astrophoto: 'star', diving: 'sea' };
+function activitiesTab() {
+  const ready = ACTIVITIES.filter(a => a.ready), soon = ACTIVITIES.filter(a => !a.ready);
+  frame('활동', `
+    <ul class="list panel">${ready.map(a => `<li><a href="#/activity/${a.id}"><span class="lead">${icon(a.icon)}</span><span class="txt"><b>${esc(a.name)}</b><small>장소별 판정 비교 · 지도에서 보기</small></span>${icon('caret-right').replace('ph ', 'ph chev ')}</a></li>`).join('')}</ul>
+    <h2 class="sec-title">준비 중 <small>${soon.length}</small></h2>
+    <ul class="list panel">${soon.map(a => `<li class="off"><div class="row"><span class="lead">${icon(a.icon)}</span><span class="txt"><b>${esc(a.name)}</b><small>${esc(a.note)}</small></span></div></li>`).join('')}</ul>`, { tab: 'acts' });
+}
+
 function activity(id) {
   const a = activityById(id);
-  if (!a || !a.ready) return (location.hash = '#/map');
+  if (!a || !a.ready) return (location.hash = '#/activities');
   const ps = PLACES.filter(p => fits(a, p));
-  frame(a.name, `<ul class="list panel">${ps.map(p => placeRow(p, `#/detail/${p.id}/${a.id}`)).join('')}</ul>`, { back: '#/map', tab: 'map' });
+  frame(a.name, `
+    ${ACT_MAP[a.id] ? `<a class="chipbtn big" href="#/map/${ACT_MAP[a.id]}">${icon('map-trifold')}지도에서 ${a.id === 'astrophoto' ? '별 보기 좋은 곳' : '바다 상태'} 보기</a>` : ''}
+    <h2 class="sec-title">등록된 장소 <small>오늘 최적 판정</small></h2>
+    <ul class="list panel">${ps.map(p => placeRow(p, `#/detail/${p.id}/${a.id}`)).join('')}</ul>`, { back: '#/activities', tab: 'acts' });
   fillChips(ps, a);
 }
 
@@ -426,7 +441,7 @@ async function detail(pid, aid) {
       </div>
       <p class="note">선택한 시간의 하늘입니다. 지평선 아래 흙빛 부분은 땅에 가려 보이지 않는 하늘입니다. 카메라 보기는 휴대폰에서 방향 센서와 카메라 허락이 필요하며, 나침반 오차로 몇 도 어긋날 수 있습니다. 별 배경: NASA/GSFC Scientific Visualization Studio, Gaia DR2: ESA/Gaia/DPAC.</p>`;
     const wrap = skyEl.querySelector('.skywrap'), box = skyEl.querySelector('.sky3d');
-    import('./ui/sky3d.js?v=20261201162904').then(m => m.mountSky(box, { lat: p.lat, lon: p.lon, ms: curMs }))
+    import('./ui/sky3d.js?v=20261201163226').then(m => m.mountSky(box, { lat: p.lat, lon: p.lon, ms: curMs }))
       .then(c => { box.querySelector('.skel')?.remove(); skyCtl = c; c.setTime(curMs); })
       .catch(() => { skyFailed = true; skyEl.remove(); skyEl = null; render(); });
     const modeBtns = skyEl.querySelectorAll('[data-mode]');
@@ -527,8 +542,9 @@ function route() {
   const [, r, x, y] = (location.hash || '#/').split('/');
   window.scrollTo(0, 0);
   if (!r) return splash();
-  if (r === 'map' || r === 'choose' || r === 'places-map') return mapHome();
-  if (r === 'places' || r === 'activities') return placesTab();
+  if (r === 'map' || r === 'choose') return mapHome(x);
+  if (r === 'activities') return activitiesTab();
+  if (r === 'places') return placesTab();
   if (r === 'mine') return mineTab();
   if (r === 'place') return place(decodeURIComponent(x));
   if (r === 'activity') return activity(x);
