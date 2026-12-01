@@ -20,9 +20,9 @@ function loadLib() {
   return loading;
 }
 
-export async function mountMap(el, { places, look, onPick, center }) {
+export async function mountMap(el, { places, dark, onPick, center }) {
   await loadLib();
-  const styleKey = look === 'night' ? 'night' : look === 'contrast' ? 'contrast' : 'day';
+  const styleKey = dark ? 'night' : 'day';
   const map = new window.maplibregl.Map({
     container: el, style: STYLES[styleKey], center: center || [122, 20], zoom: center ? 8 : 3,
     attributionControl: { compact: true },

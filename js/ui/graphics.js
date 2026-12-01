@@ -27,7 +27,7 @@ export function lineChart(spec, hours, data, hi) {
   }
   const ticks = hours.map((h, k) => k % 2 === 0 ? `<text x="${x(k)}" y="${H - 3}" class="g-tick" text-anchor="middle">${local(h.ms, data.offset).h}</text>` : '').join('');
   const cur = vals[hi];
-  return `<figure class="chart">
+  return `<figure class="fig panel">
     <figcaption><span>${esc(spec.label)}</span><b>${cur == null ? '-' : (Math.round(cur * 10) / 10)}<em>${spec.unit}</em></b></figcaption>
     <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(spec.label)} 시간별 값">
       <defs><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" class="g-hatch"/></pattern></defs>
@@ -51,7 +51,8 @@ export function compass(data, i) {
   };
   const card = ['북', '동', '남', '서'].map((t, k) => { const [x, y] = pt(k * 90, R - 8); return `<text x="${x}" y="${y + 4}" class="g-card" text-anchor="middle">${t}</text>`; }).join('');
   const f1 = x => (x == null ? '-' : x.toFixed(1));
-  return `<figure class="compass">
+  return `<figure class="fig panel compass">
+    <figcaption><span>방향</span></figcaption>
     <svg viewBox="0 0 180 180" role="img" aria-label="바람, 파도, 너울, 해류 방향">
       <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="g-ah"/></marker></defs>
       <circle cx="${C}" cy="${C}" r="${R}" class="g-ring"/><circle cx="${C}" cy="${C}" r="3" class="g-dotc"/>
@@ -96,7 +97,7 @@ export function tideChart(hours, data, hi, place) {
   const nearSyzygy = Math.min(ph, Math.abs(ph - 180), 360 - ph) < 30;
   const nearQuarter = Math.min(Math.abs(ph - 90), Math.abs(ph - 270)) < 30;
   const range = mx - mn;
-  return `<figure class="chart tide">
+  return `<figure class="fig panel">
     <figcaption><span>조석 (해수면 높이)</span><b>${range.toFixed(1)}<em>m 조차</em></b></figcaption>
     <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="조석 곡선">
       <polyline points="${pts}" class="g-line"/>${cur}${marks}
@@ -126,7 +127,7 @@ export function skyChart(ms, place, offset) {
   const rings = [30, 60].map(a => `<circle cx="${C}" cy="${C}" r="${R * (90 - a) / 90}" class="s-ring"/>`).join('');
   const card = [['북', 0], ['동', 90], ['남', 180], ['서', 270]].map(([t, az]) => { const [x, y] = P(-6, az); return `<text x="${x}" y="${y + 4}" class="g-card" text-anchor="middle">${t}</text>`; }).join('');
   const L = local(ms, offset);
-  return `<figure class="sky">
+  return `<figure class="fig panel sky">
     <figcaption><span>${L.m}/${L.d} ${L.h}시 하늘</span></figcaption>
     <svg viewBox="-12 -12 264 264" role="img" aria-label="밤하늘 지도">
       <circle cx="${C}" cy="${C}" r="${R}" class="s-horizon"/>${rings}
@@ -140,11 +141,11 @@ export function skyChart(ms, place, offset) {
 export function nightFacts(day, data, place, hhmm) {
   const n = nightSummary(day.hours[0].ms - 6 * 3600e3, place.lat, place.lon);
   const t = ms => hhmm(ms, data.offset);
-  return `<dl class="facts">
+  return `<figure class="fig panel"><figcaption><span>이 밤</span></figcaption><dl class="facts">
     <div><dt>일몰</dt><dd>${t(n.sunset)}</dd></div>
     <div><dt>천문 박명 끝</dt><dd>${t(n.dusk)}</dd></div>
     <div><dt>천문 박명 시작</dt><dd>${t(n.dawn)}</dd></div>
     <div><dt>월출 / 월몰</dt><dd>${t(n.moonrise)} / ${t(n.moonset)}</dd></div>
     <div><dt>달 밝기</dt><dd>${Math.round(n.illum * 100)}%</dd></div>
-  </dl>`;
+  </dl></figure>`;
 }
