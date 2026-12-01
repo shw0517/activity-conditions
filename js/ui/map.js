@@ -104,13 +104,15 @@ export async function mountMap(el, { places = [], dark, onPick, onPlace, center,
     if (base === 'dark') tuneDark(map);
     setSky(map, base);
     el.querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show');
+    // 위성·불빛·구름 사진은 지명 글자 아래에 깐다(광해 지도에서도 나라·지명이 보이게)
+    const labelBelow = map.getStyle().layers.find(l => l.type === 'symbol')?.id;
     for (const [id, src] of Object.entries(LAYERS)) {
       map.addSource(id, { type: 'raster', tiles: src.tiles, tileSize: 256, maxzoom: src.maxzoom, attribution: src.attribution });
-      map.addLayer({ id, type: 'raster', source: id, layout: { visibility: 'none' }, paint: { 'raster-opacity': id === 'lights' ? 0.9 : 1 } });
+      map.addLayer({ id, type: 'raster', source: id, layout: { visibility: 'none' }, paint: { 'raster-opacity': id === 'lights' ? 0.92 : 1 } }, labelBelow);
     }
     for (const id of CLOUD_IDS) {
       map.addSource(id, { type: 'raster', tiles: cloudTiles(id, iso10(cloudTime)), tileSize: 256, maxzoom: 6, attribution: 'NASA GIBS, 위성: JMA Himawari / NOAA GOES' });
-      map.addLayer({ id, type: 'raster', source: id, layout: { visibility: 'none' }, paint: { 'raster-opacity': 0.75, 'raster-fade-duration': 0 } });
+      map.addLayer({ id, type: 'raster', source: id, layout: { visibility: 'none' }, paint: { 'raster-opacity': 0.75, 'raster-fade-duration': 0 } }, labelBelow);
     }
     map.addSource('field', { type: 'image', url: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=', coordinates: [[0, 1], [1, 1], [1, 0], [0, 0]] });
     // 지명 글자는 가리지 않게 첫 글자 층 아래에 깐다

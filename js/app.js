@@ -1,23 +1,23 @@
 // 화면 흐름: 앱 이름 → 장소(지도)로 볼까/활동으로 볼까 → 상세(판정 → 시간 프로필 → 관문별 근거 → 그림)
 // 앱 화면 글은 정보 전달용이다: 결론은 "~입니다"체, 근거는 개조식.
-import { PLACES, placeById, pointId, loadSpots } from './places.js?v=20261201225844';
-import { ACTIVITIES, activityById } from './activities/index.js?v=20261201225844';
-import { fetchConditions, SOURCE_CREDIT } from './sources/openmeteo.js?v=20261201225844';
-import { derive, buildDays, nextSummary, bestWindow, summarize, LEVELS, local, hhmm } from './engine/engine.js?v=20261201225844';
-import { lineChart, lineChartFull, compass, tideChart, skyChart, nightFacts, nightFull } from './ui/graphics.js?v=20261201225844';
-import { mountMap, latestCloudTime, baseSwitch, ACT_COLOR } from './ui/map.js?v=20261201225844';
-import { buildField, waveWord, MIN_ZOOM } from './ui/quickmaps.js?v=20261201225844';
-import { openViewer } from './ui/viewer.js?v=20261201225844';
-import { sectionsOf } from './activities/hub.js?v=20261201225844';
-import { GUIDES } from './activities/guides.js?v=20261201225844';
-import { diagram } from './ui/diagrams.js?v=20261201225844';
-import { gearArt } from './ui/gearart.js?v=20261201225844';
-import { typesOf, myGear, saveGear, overdue, spec } from './gear.js?v=20261201225844';
-import { renderTools, wireTools, TOOLS } from './ui/tools.js?v=20261201225844';
-import { moonPos, gcPos, sunAlt, moonIllum, sunTimes } from './engine/astro.js?v=20261201225844';
+import { PLACES, placeById, pointId, loadSpots } from './places.js?v=20261201231326';
+import { ACTIVITIES, activityById } from './activities/index.js?v=20261201231326';
+import { fetchConditions, SOURCE_CREDIT } from './sources/openmeteo.js?v=20261201231326';
+import { derive, buildDays, nextSummary, bestWindow, summarize, LEVELS, local, hhmm } from './engine/engine.js?v=20261201231326';
+import { lineChart, lineChartFull, compass, tideChart, skyChart, nightFacts, nightFull } from './ui/graphics.js?v=20261201231326';
+import { mountMap, latestCloudTime, baseSwitch, ACT_COLOR } from './ui/map.js?v=20261201231326';
+import { buildField, waveWord, MIN_ZOOM } from './ui/quickmaps.js?v=20261201231326';
+import { openViewer } from './ui/viewer.js?v=20261201231326';
+import { sectionsOf } from './activities/hub.js?v=20261201231326';
+import { GUIDES } from './activities/guides.js?v=20261201231326';
+import { diagram } from './ui/diagrams.js?v=20261201231326';
+import { gearArt } from './ui/gearart.js?v=20261201231326';
+import { typesOf, myGear, saveGear, overdue, spec } from './gear.js?v=20261201231326';
+import { renderTools, wireTools, TOOLS } from './ui/tools.js?v=20261201231326';
+import { moonPos, gcPos, sunAlt, moonIllum, sunTimes } from './engine/astro.js?v=20261201231326';
 
 const APP_NAME = '액티비티 조건';   // 가칭
-const BUILD = '20261201225844';   // tools/stamp.py 가 올릴 때마다 바꾼다
+const BUILD = '20261201231326';   // tools/stamp.py 가 올릴 때마다 바꾼다
 
 // 새 버전 확인: 폰이 옛 파일을 들고 있으면 알리고, 누르면 새 주소로 다시 연다(주소가 바뀌면 새로 받는다)
 if (BUILD !== 'dev') fetch(`version.json?t=${Date.now()}`, { cache: 'no-store' }).then(r => r.json()).then(({ v }) => {
@@ -190,7 +190,7 @@ function wireCam(root, cams) {
       v.innerHTML = `<iframe src="${yt ? `https://www.youtube-nocookie.com/embed/${c.id}?autoplay=1&mute=1&playsinline=1` : esc(c.player)}" title="${esc(c.name)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`; };
     el.querySelector('.cam-note').innerHTML = yt
       ? `유튜브 ${esc(c.ch)} 채널 · 장소에서 약 ${Math.round(c.km)}km${c.note ? ` · ${esc(c.note)}` : ''}. 방송이 끝났으면 <a href="${live}" target="_blank" rel="noopener">채널의 지금 라이브</a>에서 봅니다.${c.embed ? '' : ' 이 영상은 유튜브에서 열립니다.'}`
-      : `웹캠 최신 사진 · 장소에서 약 ${Math.round(c.km)}km · 누르면 오늘 타임랩스. Webcams provided by <a href="https://www.windy.com/" target="_blank" rel="noopener">windy.com</a> · <a href="${esc(c.detail)}" target="_blank" rel="noopener">Windy에서 보기</a>`;
+      : `실시간 영상이 아니라 웹캠이 몇 분~몇 시간 간격으로 찍어 올린 최신 사진입니다(웹캠마다 다름). 누르면 오늘 찍힌 사진을 이어 붙인 타임랩스. 장소에서 약 ${Math.round(c.km)}km. Webcams provided by <a href="https://www.windy.com/" target="_blank" rel="noopener">windy.com</a> · <a href="${esc(c.detail)}" target="_blank" rel="noopener">Windy에서 보기</a>`;
   };
   el.querySelectorAll('[data-cam]').forEach(b => b.onclick = () => show(+b.dataset.cam));
   show(0);
@@ -262,18 +262,18 @@ async function mapHome(initial) {
     <div class="mapwrap home">
       <div id="map" class="map"></div>
       <div class="map-ui top"><span class="seg" role="group" aria-label="지도에 칠할 것">
-        <button data-q="" class="on">기본</button><button data-q="star">${icon('moon-stars')}별 보기</button><button data-q="sea">${icon('waves')}바다 상태</button><button data-q="clouds">${icon('cloud')}구름·태풍</button>
+        <button data-q="" class="on">기본</button><button data-q="star">${icon('lightbulb')}광해 지도</button><button data-q="sea">${icon('waves')}바다 상태</button><button data-q="clouds">${icon('cloud')}구름·태풍</button>
       </span></div>
       <div class="map-ui bottom"><span class="baseslot"></span><span class="btns"><button class="fab" data-world title="지구 전체">${icon('globe-hemisphere-east')}</button><button class="fab" data-terrain aria-pressed="false" title="3D 지형">${icon('mountains')}</button><button class="fab" data-big title="크게 보기">${icon('arrows-out')}</button></span></div>
       <div class="map-ui note" id="mnote" hidden></div>
-      <div class="map-ui filters" role="group" aria-label="종목 고르기"><span class="actfilter">${FILTER_ACTS.map(id => { const a = activityById(id); return a ? `<button data-af="${id}"><i style="background:${ACT_COLOR[id]}"></i>${esc(a.short)}</button>` : ''; }).join('')}</span></div>
+      <div class="map-ui filters" role="group" aria-label="종목 고르기"><span class="actfilter"><button data-af="" class="on">전체</button>${FILTER_ACTS.map(id => { const a = activityById(id); return a ? `<button data-af="${id}"><i style="background:${ACT_COLOR[id]}"></i>${esc(a.short)}</button>` : ''; }).join('')}</span></div>
       <div class="map-ui search"><label class="search small">${icon('magnifying-glass')}<input id="mq" list="mql" type="search" placeholder="장소 이름이나 지역으로 바로 가기" autocomplete="off"></label><datalist id="mql">${PLACES.map(p => `<option value="${esc(p.name)}">${esc([p.area, p.region, ...(p.aliases || []).slice(0, 3)].filter(Boolean).join(' · '))}</option>`).join('')}</datalist></div>
       </div>
     <div class="map-legend under" id="qlegend" hidden></div>
     <p class="hint">점 색은 종목입니다. 숫자 원은 가까운 장소 묶음이라 누르면 펼쳐집니다. 위 종목을 고르면 그 종목 장소만 남습니다. 점을 누르면 판정이, 빈 곳을 누르면 그 지점 판정이 뜹니다.</p>
     <a class="list-link panel" href="#/world">${icon('globe-hemisphere-east')}<span><b>나라별로 보기</b><small>대륙 → 나라 → 그 나라에서 할 수 있는 활동</small></span>${icon('caret-right').replace('ph ', 'ph chev ')}</a>`, { wide: true, tab: 'map' });
   const lg = document.getElementById('qlegend');
-  let m, quick = '', fieldNow = null, play, timer;
+  let m, quick = '', fieldNow = null, play, timer, starClouds = false;
 
   // 장소 종류(명소 종류): 그 장소가 어떤 활동의 추천 장소인지. 예: 다이빙 포인트 · 서핑 스팟
   const kindOf = p => (p.acts || []).map(id => { const a = activityById(id); const sp = a && sectionsOf(a.id).find(x => x.id === 'spots'); return sp ? sp.name.replace(/^추천 /, '') : null; }).filter(Boolean);
@@ -319,6 +319,12 @@ async function mapHome(initial) {
       return;
     }
     const note = document.getElementById('mnote');
+    if (quick === 'star' && !starClouds) {
+      m.setOverlay('lights'); note.hidden = true;
+      lg.innerHTML = `<b>광해 지도</b><span class="lg"><i class="sw lights"></i>도시 불빛(밤 위성, NASA)</span><span class="lg-note">밝은 곳에서 멀수록 별이 잘 보입니다</span><button class="chipbtn" id="starcl">${icon('cloud')}오늘 밤 구름 겹쳐 보기</button>`;
+      document.getElementById('starcl').onclick = () => { starClouds = true; refresh(); };
+      return;
+    }
     if (m.zoom() < MIN_ZOOM) {
       // 멀리서는 계산하지 않는다(무료 한도). 구름 보기와 헷갈리지 않게 별 보기는 도시 불빛만, 안내는 지도 위에
       if (quick === 'star') { m.setOverlay('lights'); lg.innerHTML = '<b>도시 불빛(빛공해)</b><span class="lg-note">확대하면 오늘 밤 23시 구름까지 계산합니다</span>'; }
@@ -330,11 +336,16 @@ async function mapHome(initial) {
     }
     note.hidden = true;
     lg.innerHTML = QUICK[quick].legend + '<span class="lg-note">계산 중</span>';
+    // 계산은 화면 안 수십 곳 예보를 받아서 칠하므로 몇 초 걸린다. 지도 위에 계산 중을 띄운다
+    note.innerHTML = `<span>${quick === 'sea' ? '바다 상태' : '오늘 밤 구름'}을 계산하고 있습니다. 몇 초 걸립니다.</span>`; note.hidden = false;
+    const off = quick === 'star' ? `<button class="chipbtn" id="starcl">${icon('x')}구름 겹치기 끄기</button>` : '';
     try {
       const f = await buildField(quick, m.bounds());
       fieldNow = f; m.setField(f); m.setOverlay(quick);
-      lg.innerHTML = QUICK[quick].legend + '<span class="lg-note">지도를 누르면 그 자리 값이 나옵니다</span>';
-    } catch (e) { lg.innerHTML = QUICK[quick].legend + '<span class="lg-note">무료 한도 때문에 잠시 뒤 다시 계산합니다. 지금 보이는 색은 직전 계산입니다.</span>'; }
+      lg.innerHTML = QUICK[quick].legend + '<span class="lg-note">지도를 누르면 그 자리 값이 나옵니다</span>' + off;
+    } catch (e) { lg.innerHTML = QUICK[quick].legend + '<span class="lg-note">무료 한도 때문에 잠시 뒤 다시 계산합니다. 지금 보이는 색은 직전 계산입니다.</span>' + off; }
+    note.hidden = true;
+    const sc = document.getElementById('starcl'); if (sc) sc.onclick = () => { starClouds = false; refresh(); };
   };
 
   try {
@@ -344,8 +355,10 @@ async function mapHome(initial) {
     document.querySelector('.home .baseslot').appendChild(baseSwitch(m));
     const picks = new Set();
     document.querySelectorAll('[data-af]').forEach(b => b.onclick = () => {
-      const id = b.dataset.af; picks.has(id) ? picks.delete(id) : picks.add(id); b.classList.toggle('on', picks.has(id));
-      m.setPlaceFilter([...picks].flatMap(x => (x === 'diving' ? ['diving'] : [x])));
+      const id = b.dataset.af;
+      if (!id) picks.clear(); else picks.has(id) ? picks.delete(id) : picks.add(id);
+      document.querySelectorAll('[data-af]').forEach(x => x.classList.toggle('on', x.dataset.af ? picks.has(x.dataset.af) : picks.size === 0));
+      m.setPlaceFilter([...picks]);
     });
     document.querySelector('[data-terrain]').onclick = e => { const on = m.toggleTerrain(); e.currentTarget.classList.toggle('on', on); e.currentTarget.setAttribute('aria-pressed', on); };
     document.querySelector('[data-world]').onclick = () => m.world();
@@ -369,15 +382,17 @@ async function mapHome(initial) {
 const placeRow = (p, href) => `<li><a href="${href}"><span class="txt"><b>${esc(p.name)}</b><small>${esc([p.area, p.region].filter(Boolean).join(' · '))}</small></span><span class="end" data-place="${p.id}">${skeleton(1)}</span>${icon('caret-right').replace('ph ', 'ph chev ')}</a></li>`;
 
 // 목록의 배지: 활동별 "오늘 최적" 판정(아이콘으로 활동 구분)
-function fillChips(list, only) {
+function fillChips(list, only, bestOut) {
   list.forEach(async p => {
     const el = $app.querySelector(`[data-place="${p.id}"]`);
     if (!el) return;
     try {
       const data = await loadPlace(p);
-      const acts = only ? [only].filter(a => fits(a, p, data)) : ACTIVITIES.filter(a => fits(a, p, data));
+      const tagged = a => !p.acts || (a.matchActs || [a.id]).some(x => p.acts.includes(x));
+      const acts = only ? [only].filter(a => fits(a, p, data)) : ACTIVITIES.filter(a => fits(a, p, data) && tagged(a));
       el.innerHTML = acts.map(a => {
         const s = nextSummary(a, data, p);
+        if (s && bestOut) bestOut[p.id] = Math.min(bestOut[p.id] ?? 9, s.best.level);
         return s ? `<span class="badge" data-lv="${s.best.level}" title="${a.name} 오늘 최적">${icon(a.icon)}${a.verdicts[s.best.level].split(' ')[1]}</span>` : '';
       }).join('') || '<small>해당 없음</small>';
     } catch { el.innerHTML = '<small>자료 없음</small>'; }
@@ -412,7 +427,8 @@ function placesTab(country, area) {
 
 // 나라별로 보기: 대륙 → 나라 → 그 나라에서 할 수 있는 활동 → 그 활동의 장소. 하위가 하나뿐인 단계는 건너뛴다.
 const CONTINENT = { 한국: '아시아', 일본: '아시아', 대만: '아시아', 중국: '아시아', 필리핀: '아시아', 인도네시아: '아시아', 태국: '아시아', 말레이시아: '아시아', 베트남: '아시아', 스리랑카: '아시아', 몰디브: '아시아',
-  미국: '북아메리카', 캐나다: '북아메리카', 멕시코: '북아메리카', 프랑스: '유럽', 스페인: '유럽', 포르투갈: '유럽', 이탈리아: '유럽', 그리스: '유럽', 이집트: '아프리카', 호주: '오세아니아', 뉴질랜드: '오세아니아', 피지: '오세아니아' };
+  미국: '북아메리카', 캐나다: '북아메리카', 멕시코: '북아메리카', 프랑스: '유럽', 스페인: '유럽', 포르투갈: '유럽', 이탈리아: '유럽', 그리스: '유럽', 이집트: '아프리카', 호주: '오세아니아', 뉴질랜드: '오세아니아', 피지: '오세아니아',
+  팔라우: '오세아니아', 괌: '오세아니아', 사이판: '오세아니아', 북마리아나제도: '오세아니아', 네팔: '아시아', 몽골: '아시아', 튀르키예: '아시아', 아랍에미리트: '아시아', UAE: '아시아', 스위스: '유럽', 독일: '유럽', 노르웨이: '유럽', 칠레: '남아메리카', 페루: '남아메리카', 나미비아: '아프리카', 남아프리카공화국: '아프리카', 탄자니아: '아프리카' };
 const contOf = p => CONTINENT[p.region] || '기타';
 const actsIn = list => ACTIVITIES.filter(a => list.some(p => fits(a, p)));
 function world(cont, country, actId) {
@@ -537,7 +553,7 @@ function activitySection(a, secId, item) {
       document.getElementById('skyname').textContent = p.name;
       const box = document.getElementById('csky');
       sky?.dispose(); box.innerHTML = '';
-      import('./ui/sky3d.js?v=20261201225844').then(mm => mm.mountSky(box, { lat: p.lat, lon: p.lon, ms: tonight() })).then(c => { sky = c; }).catch(() => { box.innerHTML = '<p class="muted" style="padding:16px">3D 하늘을 열지 못했습니다.</p>'; });
+      import('./ui/sky3d.js?v=20261201231326').then(mm => mm.mountSky(box, { lat: p.lat, lon: p.lon, ms: tonight() })).then(c => { sky = c; }).catch(() => { box.innerHTML = '<p class="muted" style="padding:16px">3D 하늘을 열지 못했습니다.</p>'; });
     };
     if (ps[0]) showSky(ps[0]);
     const markMode = id => document.querySelectorAll('[data-mode]').forEach(x => x.classList.toggle('on', x.dataset.mode === id));
@@ -679,14 +695,56 @@ function activitySection(a, secId, item) {
     return fillChips(ps, a);
   }
   if (s.id === 'spots') {
+    // 추천 장소: 대륙 → 나라 → 지역으로 묶고, 순서를 고른다(가까운 순은 위치 허락 필요)
     const ps = PLACES.filter(p => fits(a, p) || (p.acts || []).includes(a.id));
     const mine = favs();
+    let sortBy = 'region', here = null;
     frame(s.name, `
-      <h2 class="sec-title">추천 ${esc(s.name)} <small>${ps.length}</small></h2>
-      <ul class="list panel">${ps.map(p => placeRow(p, `#/detail/${p.id}/${a.id}`)).join('') || '<li><div class="row muted">아직 없습니다.</div></li>'}</ul>
+      <div class="spotbar"><span class="seg" role="group" aria-label="순서">
+        <button data-sort="region" class="on">지역별</button><button data-sort="near">${icon('navigation-arrow')}가까운 순</button><button data-sort="az">이름 ㄱ→ㅎ</button><button data-sort="za">이름 ㅎ→ㄱ</button><button data-sort="best">오늘 판정 좋은 순</button>
+      </span><small class="muted" id="sortnote"></small></div>
+      <div id="spotlist"></div>
       <h2 class="sec-title">내 장소 <small>${mine.length}</small></h2>
       <ul class="list panel">${mine.map(f => placeRow({ ...f, region: f.region || '' }, `#/detail/${encodeURIComponent(f.id)}/${a.id}`)).join('') || '<li><div class="row muted">지도나 장소에서 별 버튼을 누르면 여기에 모입니다.</div></li>'}</ul>`, opts);
-    return fillChips(ps, a);
+    const best = {}; // 오늘 판정 단계(작을수록 좋음), 칩을 채우면서 모은다
+    const row = p => placeRow(p, `#/detail/${p.id}/${a.id}`);
+    const draw = () => {
+      const box = document.getElementById('spotlist'); if (!box) return;
+      let html = '';
+      if (sortBy === 'region') {
+        const tree = {};
+        for (const p of ps) ((tree[contOf(p)] ||= {})[p.region || '기타'] ||= []).push(p);
+        html = Object.keys(tree).sort((x, y) => (x === '아시아' ? -1 : y === '아시아' ? 1 : x.localeCompare(y, 'ko'))).map(c => `<h2 class="sec-title grp-c">${esc(c)} <small>${Object.values(tree[c]).flat().length}</small></h2>` +
+          Object.keys(tree[c]).sort((x, y) => (x === '한국' ? -1 : y === '한국' ? 1 : x.localeCompare(y, 'ko'))).map(n => {
+            const byArea = {}; for (const p of tree[c][n]) (byArea[areaOf(p)] ||= []).push(p);
+            return `<details class="panel grp-n" open><summary><b>${esc(n)}</b><small>${tree[c][n].length}곳</small>${icon('caret-down').replace('ph ', 'ph caret ')}</summary>
+              ${Object.keys(byArea).sort((x, y) => x.localeCompare(y, 'ko')).map(ar => `<div class="grp-a">${esc(ar)}</div><ul class="list">${byArea[ar].map(row).join('')}</ul>`).join('')}</details>`;
+          }).join('')).join('');
+      } else {
+        let l = [...ps];
+        if (sortBy === 'near' && here) l.sort((x, y) => kmBetween(here, x) - kmBetween(here, y));
+        if (sortBy === 'az') l.sort((x, y) => x.name.localeCompare(y.name, 'ko'));
+        if (sortBy === 'za') l.sort((x, y) => y.name.localeCompare(x.name, 'ko'));
+        if (sortBy === 'best') l.sort((x, y) => (best[x.id] ?? 9) - (best[y.id] ?? 9));
+        html = `<ul class="list panel">${l.map(p => sortBy === 'near' && here ? placeRow({ ...p, region: `${p.region} · ${Math.round(kmBetween(here, p))}km` }, `#/detail/${p.id}/${a.id}`) : row(p)).join('')}</ul>`;
+      }
+      box.innerHTML = html || '<p class="muted">아직 없습니다.</p>';
+      fillChips(ps, a, best);
+    };
+    document.querySelectorAll('[data-sort]').forEach(b => b.onclick = () => {
+      sortBy = b.dataset.sort; document.querySelectorAll('[data-sort]').forEach(x => x.classList.toggle('on', x === b));
+      const note = document.getElementById('sortnote'); note.textContent = '';
+      if (sortBy === 'near' && !here) {
+        note.textContent = '위치를 확인하는 중…';
+        navigator.geolocation?.getCurrentPosition(pos => { here = { lat: pos.coords.latitude, lon: pos.coords.longitude }; note.textContent = '내 위치 기준'; draw(); },
+          () => { note.textContent = '위치를 받지 못해 지역별로 보여 드립니다. 브라우저 위치 허락을 확인하십시오.'; sortBy = 'region'; draw(); }, { timeout: 8000, maximumAge: 600000 });
+        return;
+      }
+      if (sortBy === 'best') note.textContent = '판정을 다 받은 뒤 순서가 맞춰집니다';
+      draw();
+    });
+    draw();
+    return;
   }
   if (s.id === 'sim') {
     const tools = TOOLS[a.id] || [];
@@ -1202,7 +1260,7 @@ async function detail(pid, aid) {
       </div>
       <p class="note">선택한 시간의 하늘입니다. 지평선 아래 흙빛 부분은 땅에 가려 보이지 않는 하늘입니다. 카메라 보기는 휴대폰에서 방향 센서와 카메라 허락이 필요하며, 나침반 오차로 몇 도 어긋날 수 있습니다. 별 배경: NASA/GSFC Scientific Visualization Studio, Gaia DR2: ESA/Gaia/DPAC.</p>`;
     const wrap = skyEl.querySelector('.skywrap'), box = skyEl.querySelector('.sky3d');
-    import('./ui/sky3d.js?v=20261201225844').then(m => m.mountSky(box, { lat: p.lat, lon: p.lon, ms: curMs }))
+    import('./ui/sky3d.js?v=20261201231326').then(m => m.mountSky(box, { lat: p.lat, lon: p.lon, ms: curMs }))
       .then(c => { box.querySelector('.skel')?.remove(); skyCtl = c; c.setTime(curMs); })
       .catch(() => { skyFailed = true; skyEl.remove(); skyEl = null; render(); });
     const modeBtns = skyEl.querySelectorAll('[data-mode]');

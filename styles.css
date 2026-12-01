@@ -694,3 +694,15 @@ input[type=number] { -moz-appearance: textfield; appearance: textfield; }
 .map-ui.note .chipbtn { flex: 0 0 auto; }
 .map-ui.note { width: min(92%, 560px); right: auto; top: auto; }
 .map-ui.note > span { flex: 1; min-width: 0; line-height: 1.5; }
+/* 추천 장소 묶음·정렬 */
+.spotbar { display: grid; gap: 6px; }
+.spotbar .seg { overflow-x: auto; scrollbar-width: none; max-width: 100%; }
+.grp-c { margin-top: 18px !important; font-size: var(--fs-md); color: var(--fg); }
+.grp-n { padding: 0; margin: 8px 0 0; }
+.grp-n summary { list-style: none; display: flex; align-items: center; gap: 8px; padding: 12px 16px; cursor: pointer; }
+.grp-n summary::-webkit-details-marker { display: none; }
+.grp-n summary small { color: var(--fg-3); flex: 1; }
+.grp-n[open] .caret { transform: rotate(180deg); }
+.grp-a { padding: 6px 16px; font-size: var(--fs-xs); font-weight: 650; color: var(--fg-3); background: var(--surface-2); }
+.grp-n .list { margin: 0; border-radius: 0; }
+.spotbar .seg { display: flex; flex-wrap: nowrap; width: max-content; max-width: 100%; } .spotbar .seg button { white-space: nowrap; flex: 0 0 auto; }

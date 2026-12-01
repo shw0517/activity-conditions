@@ -447,7 +447,9 @@
     "text": "태국 드론은 NBTC와 CAAT 둘 다 등록해야 비행 가능. 야간·90m 초과·제한구역은 사전 서면 승인",
     "src": "https://thailand.go.th/issue-focus-detail/updated-guide-for-tourists-regarding-flying-a-drone-in-thailand"
    }
-  ]
+  ],
+  "hidden": true,
+  "dup_of": "kohtao"
  },
  {
   "id": "similan",
