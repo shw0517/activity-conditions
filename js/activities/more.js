@@ -1,0 +1,164 @@
+// 준비 중이던 8종목의 관문식 판정. 기준값은 처음 잡은 값(초기값)이고, 종목 경험자 기준으로 고친다.
+// 법·규정 판단은 하지 않는다. 규정이 걸리는 부분은 "확인 필요"로만 알린다.
+import { sunAlt } from '../engine/astro.js?v=20261201164938';
+import { dirName } from './diving.js?v=20261201164938';
+
+const f0 = x => (x == null ? '-' : Math.round(x));
+const f1 = x => (x == null ? '-' : x.toFixed(1));
+const lvBy = (x, [a, b, c]) => (x == null ? 0 : x <= a ? 0 : x <= b ? 1 : x <= c ? 2 : 3);
+
+// 공통 날씨 관문: 비·뇌우(·눈)
+function weather({ v, i }, { rainBlock = 0.5, rainWarn = 0.1, snow = false } = {}) {
+  const out = [], r = v.rain[i] ?? 0, p = v.pop[i] ?? 0;
+  const rl = r >= rainBlock ? 3 : r >= rainWarn || p >= 60 ? 2 : p >= 30 ? 1 : 0;
+  out.push({ level: rl, label: '강수', value: `시간당 ${f1(r)}mm, 확률 ${f0(p)}%`, effect: rl >= 3 ? '비가 예보된 시간입니다.' : rl === 2 ? '비가 올 수 있습니다. 출발 전 다시 확인이 필요합니다.' : '강수 영향이 작습니다.' });
+  if ([95, 96, 99].includes(v.wcode[i])) out.push({ level: 3, label: '뇌우', value: '예보됨', effect: '낙뢰 위험이 있습니다.' });
+  if (snow && (v.snow?.[i] ?? 0) > 0) out.push({ level: 2, label: '눈', value: `시간당 ${f1(v.snow[i])}cm`, effect: '길이 미끄럽고 시야가 줄어듭니다.' });
+  return out;
+}
+const daylight = ({ ms, place }) => sunAlt(ms, place.lat, place.lon) > -0.8;
+
+const mk = (o) => ({ ready: true, needsSea: false, short: o.name, ...o });
+
+export const drone = mk({
+  id: 'drone', name: '드론', icon: 'drone', window: { from: 6, to: 19 },
+  verdicts: ['비행 적합', '비행 가능', '비행 주의', '비행 비권장'],
+  gates: [
+    { id: 'weather', name: '날씨', eval: c => {
+      const o = weather(c, { rainBlock: 0.1, rainWarn: 0.05 });
+      const vis = c.v.vis[c.i]; if (vis != null && vis < 3000) o.push({ level: 3, label: '시정', value: `${f1(vis / 1000)}km`, effect: '눈으로 기체를 계속 보기 어렵습니다.' });
+      return o; } },
+    { id: 'wind', name: '바람', eval: ({ v, i }) => {
+      const w = v.wind120?.[i] ?? v.wind[i], g = v.gust[i];
+      const o = [{ level: lvBy(w, [5, 8, 10]), label: '120m 바람', value: `${f1(w)}m/s, ${dirName(v.windDir120?.[i])}풍`, effect: '비행 고도의 바람입니다. 기체의 최대 풍속 저항과 비교하십시오. 맞바람 귀환 시 배터리가 빨리 닳습니다.' }];
+      if (g >= 12) o.push({ level: g >= 15 ? 3 : 2, label: '돌풍', value: `${f1(g)}m/s(지상)`, effect: '이착륙 때 기체가 밀릴 수 있습니다.' });
+      return o; } },
+    { id: 'ops', name: '비행 여건', eval: c => {
+      const o = [];
+      if (!daylight(c)) o.push({ level: 3, label: '일광', value: '해가 진 뒤', effect: '야간 비행은 나라마다 승인이 필요할 수 있습니다. 규정을 확인하십시오.' });
+      const t = c.v.temp[c.i]; if (t != null && t < 0) o.push({ level: 1, label: '기온', value: `${f1(t)}°C`, effect: '배터리 성능이 떨어져 비행 시간이 줄어듭니다.' });
+      o.push({ level: 0, label: '비행 구역', value: '확인 필요', effect: '비행 금지·제한 구역 여부는 이 앱에서 판정하지 않습니다.' });
+      return o; } },
+  ],
+  charts: [{ key: 'wind120', label: '120m 바람', unit: 'm/s', max: 14, lines: [5, 8, 10] }, { key: 'gust', label: '돌풍(지상)', unit: 'm/s', max: 18, lines: [12, 15] }, { key: 'rain', label: '강수', unit: 'mm/h', max: 2, lines: [0.1], bars: true }],
+});
+
+export const skydive = mk({
+  id: 'skydive', name: '스카이다이빙', icon: 'parachute', window: { from: 8, to: 18 },
+  verdicts: ['점프 적합', '점프 가능', '점프 주의', '점프 비권장'],
+  gates: [
+    { id: 'weather', name: '날씨', eval: c => weather(c) },
+    { id: 'cloud', name: '구름', eval: ({ v, i }) => {
+      const lo = v.cloudLow[i], all = v.cloud[i];
+      return [{ level: lvBy(lo, [20, 40, 60]), label: '낮은 구름', value: `${f0(lo)}% (전체 ${f0(all)}%)`, effect: '낮은 구름이 많으면 이탈 고도와 착륙장을 눈으로 확인하기 어렵습니다.' }]; } },
+    { id: 'upper', name: '상층 바람', eval: ({ v, i }) => [
+      { level: lvBy(v.wind850?.[i], [10, 15, 20]), label: '약 1.5km 바람', value: `${f1(v.wind850?.[i])}m/s`, effect: '캐노피 비행 고도의 바람입니다. 강하면 착륙장에서 멀리 밀립니다.' },
+      { level: lvBy(v.wind700?.[i], [15, 22, 30]), label: '약 3km 바람', value: `${f1(v.wind700?.[i])}m/s`, effect: '자유낙하 중 표류와 이탈 지점 선정에 영향을 줍니다.' }] },
+    { id: 'ground', name: '지상풍', eval: ({ v, i }) => {
+      const o = [{ level: lvBy(v.wind[i], [5, 7, 9]), label: '지상 바람', value: `${f1(v.wind[i])}m/s`, effect: '착륙 속도와 착지 안정성에 영향을 줍니다.' }];
+      if (v.gust[i] >= 10) o.push({ level: v.gust[i] >= 12 ? 3 : 2, label: '돌풍', value: `${f1(v.gust[i])}m/s`, effect: '착륙 직전 캐노피가 흔들릴 수 있습니다.' });
+      return o; } },
+  ],
+  charts: [{ key: 'cloudLow', label: '낮은 구름', unit: '%', max: 100, lines: [20, 40, 60] }, { key: 'wind850', label: '약 1.5km 바람', unit: 'm/s', max: 25, lines: [10, 15, 20] }, { key: 'wind', label: '지상 바람', unit: 'm/s', max: 12, lines: [5, 7, 9] }],
+});
+
+export const aviation = mk({
+  id: 'aviation', name: '경비행기', icon: 'airplane-tilt', window: { from: 6, to: 19 },
+  verdicts: ['비행 적합', '비행 가능', '비행 주의', '비행 비권장'],
+  gates: [
+    { id: 'weather', name: '날씨', eval: c => weather(c, { rainBlock: 2, rainWarn: 0.5 }) },
+    { id: 'vfr', name: '시정·구름', eval: ({ v, i }) => {
+      const vis = v.vis[i];
+      return [
+        { level: vis == null ? 0 : vis < 5000 ? 3 : vis < 8000 ? 2 : vis < 10000 ? 1 : 0, label: '시정', value: `${f1((vis ?? 0) / 1000)}km`, effect: '시계비행은 시정 기준을 넘어야 합니다. 기준은 공역마다 다르니 공식 기상을 확인하십시오.' },
+        { level: lvBy(v.cloudLow[i], [25, 50, 75]), label: '낮은 구름', value: `${f0(v.cloudLow[i])}%`, effect: '낮은 구름이 많으면 운고가 낮을 수 있습니다. METAR의 운고를 확인하십시오.' }]; } },
+    { id: 'wind', name: '바람', eval: ({ v, i }) => [
+      { level: lvBy(v.wind[i], [5, 8, 10]), label: '지상 바람', value: `${f1(v.wind[i])}m/s, ${dirName(v.windDir[i])}풍`, effect: '활주로 방향과의 각도로 측풍 성분이 정해집니다. 계산·시뮬레이션 칸에서 측풍 성분을 계산할 수 있습니다.' },
+      ...(v.gust[i] >= 12 ? [{ level: v.gust[i] >= 15 ? 3 : 2, label: '돌풍', value: `${f1(v.gust[i])}m/s`, effect: '이착륙 때 속도 관리가 어렵습니다.' }] : [])] },
+  ],
+  charts: [{ key: 'vis', label: '시정', unit: 'm', max: 30000, lines: [5000, 8000] }, { key: 'cloudLow', label: '낮은 구름', unit: '%', max: 100, lines: [25, 50, 75] }, { key: 'wind', label: '지상 바람', unit: 'm/s', max: 14, lines: [5, 8, 10] }],
+});
+
+export const surf = mk({
+  id: 'surf', name: '서핑', icon: 'waves', needsSea: true, window: { from: 5, to: 19 },
+  verdicts: ['서핑 적합', '서핑 가능', '서핑 주의', '서핑 비권장'],
+  gates: [
+    { id: 'weather', name: '날씨', eval: c => weather(c, { rainBlock: 5, rainWarn: 1 }) },
+    { id: 'wave', name: '파도', eval: ({ v, i }) => {
+      const h = v.swell?.[i] ?? v.wave?.[i], p = v.swellPeriod?.[i];
+      if (h == null) return [{ level: 1, label: '파도 자료', value: '없음', effect: '이 지점은 바다 자료가 없습니다.' }];
+      const lv = h < 0.3 ? 3 : h < 0.6 ? 1 : h <= 2.0 ? 0 : h <= 3 ? 2 : 3;
+      return [
+        { level: lv, label: '너울', value: `${f1(h)}m, ${dirName(v.swellDir?.[i])}쪽에서`, effect: h < 0.3 ? '탈 만한 파도가 거의 없습니다.' : h > 3 ? '초보에게 위험한 크기입니다.' : '탈 만한 크기입니다. 스팟이 그 방향으로 열려 있어야 합니다.' },
+        { level: p == null ? 0 : p < 6 ? 2 : p < 9 ? 1 : 0, label: '주기', value: `${f0(p)}초`, effect: p >= 9 ? '주기가 길어 정돈된 파도가 들어옵니다.' : '주기가 짧아 파도가 흐트러지기 쉽습니다.' }]; } },
+    { id: 'wind', name: '바람', eval: ({ v, i }) => [
+      { level: lvBy(v.wind[i], [4, 7, 10]), label: '바람', value: `${f1(v.wind[i])}m/s, ${dirName(v.windDir[i])}풍`, effect: '육지에서 바다로 부는 바람(오프쇼어)이면 파도가 깨끗해지고, 바다에서 부는 바람이면 흐트러집니다. 스팟 방향과 비교하십시오.' }] },
+  ],
+  charts: [{ key: 'swell', label: '너울', unit: 'm', max: 3, lines: [0.3, 0.6, 2, 3] }, { key: 'swellPeriod', label: '주기', unit: '초', max: 16, lines: [6, 9] }, { key: 'wind', label: '바람', unit: 'm/s', max: 14, lines: [4, 7, 10] }],
+});
+
+export const paraglide = mk({
+  id: 'paraglide', name: '패러글라이딩', icon: 'wind', window: { from: 8, to: 18 },
+  verdicts: ['비행 적합', '비행 가능', '비행 주의', '비행 비권장'],
+  gates: [
+    { id: 'weather', name: '날씨', eval: c => { const o = weather(c, { rainBlock: 0.1, rainWarn: 0.05 });
+      const cape = c.v.cape?.[c.i]; if (cape != null && cape > 1500) o.push({ level: 3, label: '대기 불안정', value: `CAPE ${f0(cape)}`, effect: '적란운이 발달할 수 있습니다. 구름에 빨려 올라갈 위험이 있습니다.' });
+      return o; } },
+    { id: 'wind', name: '바람', eval: ({ v, i }) => {
+      const w = v.wind[i], g = v.gust[i];
+      const o = [{ level: w < 1.5 ? 1 : w <= 6 ? 0 : w <= 8 ? 2 : 3, label: '이륙장 바람', value: `${f1(w)}m/s, ${dirName(v.windDir[i])}풍`, effect: '이륙장 방향과 맞는 바람이어야 합니다. 너무 약하면 이륙이 어렵고 강하면 위험합니다.' }];
+      if (g - w >= 6) o.push({ level: 2, label: '돌풍 차', value: `평균 ${f1(w)}, 돌풍 ${f1(g)}m/s`, effect: '바람이 들쭉날쭉해 날개가 접힐 수 있습니다.' });
+      o.push({ level: lvBy(v.wind850?.[i], [8, 12, 16]), label: '상층 바람', value: `${f1(v.wind850?.[i])}m/s(약 1.5km)`, effect: '높이 올라갔을 때 뒤로 밀릴 수 있습니다.' });
+      return o; } },
+    { id: 'thermal', name: '열기류', eval: ({ v, i }) => {
+      const cape = v.cape?.[i] ?? 0;
+      return [{ level: 0, label: '열기류', value: cape < 100 ? '약함' : cape < 800 ? '좋음' : '강함', effect: cape < 100 ? '오래 떠 있기 어려울 수 있습니다.' : cape < 800 ? '상승 기류를 기대할 수 있습니다.' : '상승이 강해 거칠 수 있습니다.' }]; } },
+  ],
+  charts: [{ key: 'wind', label: '이륙장 바람', unit: 'm/s', max: 12, lines: [6, 8] }, { key: 'wind850', label: '상층 바람', unit: 'm/s', max: 20, lines: [8, 12, 16] }, { key: 'cape', label: '대기 불안정(CAPE)', unit: '', max: 2000, lines: [100, 800, 1500] }],
+});
+
+export const hike = mk({
+  id: 'hike', name: '등산', icon: 'mountains', window: { from: 5, to: 18 },
+  verdicts: ['산행 적합', '산행 가능', '산행 주의', '산행 비권장'],
+  gates: [
+    { id: 'weather', name: '날씨', eval: c => weather(c, { rainBlock: 5, rainWarn: 1, snow: true }) },
+    { id: 'wind', name: '바람', eval: ({ v, i }) => [{ level: lvBy(v.gust[i], [10, 15, 20]), label: '돌풍', value: `${f1(v.gust[i])}m/s(지상 기준)`, effect: '능선과 정상은 지상보다 바람이 훨씬 강합니다.' }] },
+    { id: 'temp', name: '기온', eval: ({ v, i }) => {
+      const f = v.feels?.[i] ?? v.temp[i];
+      const lv = f < -20 ? 3 : f < -10 ? 2 : f < 0 ? 1 : f > 33 ? 2 : 0;
+      return [{ level: lv, label: '체감온도', value: `${f1(f)}°C(산 아래 기준)`, effect: '고도가 100m 오를 때마다 대략 0.6°C 낮아집니다. 정상은 더 춥습니다.' }]; } },
+  ],
+  charts: [{ key: 'feels', label: '체감온도', unit: '°C', max: 35, lines: [0] }, { key: 'gust', label: '돌풍', unit: 'm/s', max: 25, lines: [10, 15, 20] }, { key: 'rain', label: '강수', unit: 'mm/h', max: 6, lines: [1, 5], bars: true }],
+});
+
+export const fishing = mk({
+  id: 'fishing', name: '낚시', icon: 'fish', needsSea: true, window: { from: 4, to: 21 },
+  verdicts: ['출조 적합', '출조 가능', '출조 주의', '출조 비권장'],
+  gates: [
+    { id: 'weather', name: '날씨', eval: c => weather(c, { rainBlock: 5, rainWarn: 1 }) },
+    { id: 'sea', name: '바다', eval: ({ v, i }) => [
+      { level: lvBy(v.wave?.[i], [1, 1.5, 2.5]), label: '파도', value: `${f1(v.wave?.[i])}m`, effect: '갯바위와 방파제는 너울에 휩쓸릴 위험이 있습니다.' },
+      { level: lvBy(v.wind[i], [6, 9, 12]), label: '바람', value: `${f1(v.wind[i])}m/s, ${dirName(v.windDir[i])}풍`, effect: '채비 조작과 선상 흔들림에 영향을 줍니다.' }] },
+    { id: 'tide', name: '물때·수온', eval: ({ v, i }) => {
+      const o = [];
+      if (v.tide?.[i] != null) o.push({ level: 0, label: '조위', value: `${f1(v.tide[i])}m(평균 해수면 기준)`, effect: '물이 들고 나는 시간에 입질이 몰리는 경우가 많습니다. 조석 곡선을 참고하십시오.' });
+      if (v.sst?.[i] != null) o.push({ level: 0, label: '수온', value: `${f1(v.sst[i])}°C`, effect: '어종마다 활발한 수온이 다릅니다.' });
+      return o; } },
+  ],
+  charts: [{ key: 'wave', label: '파도', unit: 'm', max: 3, lines: [1, 1.5, 2.5] }, { key: 'wind', label: '바람', unit: 'm/s', max: 15, lines: [6, 9, 12] }, { key: 'tide', label: '조위', unit: 'm', max: 3, lines: [] }],
+});
+
+export const camping = mk({
+  id: 'camping', name: '캠핑', icon: 'tent', window: { from: 17, to: 9 },
+  verdicts: ['캠핑 적합', '캠핑 가능', '캠핑 주의', '캠핑 비권장'],
+  gates: [
+    { id: 'weather', name: '날씨', eval: c => weather(c, { rainBlock: 8, rainWarn: 1, snow: true }) },
+    { id: 'wind', name: '바람', eval: ({ v, i }) => [{ level: lvBy(v.gust[i], [8, 13, 18]), label: '돌풍', value: `${f1(v.gust[i])}m/s`, effect: '텐트와 타프가 흔들리거나 날릴 수 있습니다. 팩과 스트링을 보강하십시오.' }] },
+    { id: 'night', name: '밤 기온', eval: ({ v, i }) => {
+      const t = v.temp[i], sp = v.dewSpread[i];
+      const o = [{ level: t < -10 ? 2 : t < 0 ? 1 : 0, label: '기온', value: `${f1(t)}°C`, effect: '침낭과 매트의 보온 등급과 비교하십시오. 난방 기구 사용 시 환기가 필요합니다.' }];
+      if (sp != null && sp <= 2) o.push({ level: 1, label: '결로', value: `기온-이슬점 ${f1(sp)}°`, effect: '텐트 안쪽에 물이 맺힐 수 있습니다. 환기를 해 두십시오.' });
+      return o; } },
+  ],
+  charts: [{ key: 'temp', label: '기온', unit: '°C', max: 30, lines: [0] }, { key: 'gust', label: '돌풍', unit: 'm/s', max: 22, lines: [8, 13, 18] }, { key: 'rain', label: '강수', unit: 'mm/h', max: 10, lines: [1, 8], bars: true }],
+});

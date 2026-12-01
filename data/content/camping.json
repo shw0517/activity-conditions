@@ -1,0 +1,107 @@
+{
+ "learn": [
+  {
+   "title": "야영장 종류",
+   "body": [
+    "오토캠핑장, 글램핑장, 국립공원 야영장 등 종류가 다양합니다. 국립공원 야영장은 예약 시스템을 통해 신청합니다."
+   ],
+   "sources": [
+    {
+     "name": "국립공원 예약시스템",
+     "url": "https://reservation.knps.or.kr",
+     "type": "공식"
+    }
+   ]
+  },
+  {
+   "title": "기본 장비",
+   "body": [
+    "텐트, 침낭, 매트, 조리 도구가 기본입니다. 계절별 보온 장비를 확인하시기 바랍니다."
+   ],
+   "sources": [
+    {
+     "name": "국립공원공단",
+     "url": "https://www.knps.or.kr",
+     "type": "2차"
+    }
+   ]
+  },
+  {
+   "title": "날씨 확인",
+   "body": [
+    "강풍과 호우는 텐트 사이트에 직접 위험이 됩니다. 기상청 예보와 특보를 출발 전에 확인하시기 바랍니다."
+   ],
+   "sources": [
+    {
+     "name": "기상청",
+     "url": "https://www.weather.go.kr",
+     "type": "공식"
+    }
+   ]
+  },
+  {
+   "title": "자연을 해치지 않는 원칙",
+   "body": [
+    "쓰레기를 가져가고 지정된 장소에서만 야영하는 것이 기본 원칙입니다. Leave No Trace 원칙이 참고가 됩니다."
+   ],
+   "sources": [
+    {
+     "name": "Leave No Trace",
+     "url": "https://lnt.org",
+     "type": "공식"
+    }
+   ]
+  }
+ ],
+ "safety": [
+  {
+   "title": "화기와 일산화탄소",
+   "body": [
+    "텐트 안 난방과 조리는 일산화탄소 중독 위험이 있습니다. 밀폐된 공간에서의 사용은 피해야 합니다."
+   ],
+   "sources": [
+    {
+     "name": "행정안전부 안전정보",
+     "url": "https://www.safekorea.go.kr",
+     "type": "2차"
+    },
+    {
+     "name": "소방청",
+     "url": "https://www.nfa.go.kr",
+     "type": "2차"
+    }
+   ]
+  },
+  {
+   "title": "야영 가능 구역",
+   "body": [
+    "공식 문장 확인 못 함. 허가되지 않은 곳에서의 야영과 취사는 제한될 수 있습니다. 국립공원과 산림 지역은 관리 기관의 안내를 따라야 합니다."
+   ],
+   "sources": [
+    {
+     "name": "국립공원공단",
+     "url": "https://www.knps.or.kr",
+     "type": "2차"
+    },
+    {
+     "name": "산림청",
+     "url": "https://www.forest.go.kr",
+     "type": "2차"
+    }
+   ]
+  },
+  {
+   "title": "호우와 계곡 안전",
+   "body": [
+    "갑작스러운 호우로 계곡 물이 빠르게 불어날 수 있습니다. 기상 특보 시에는 철수하는 것이 안전합니다."
+   ],
+   "sources": [
+    {
+     "name": "기상청",
+     "url": "https://www.weather.go.kr",
+     "type": "공식"
+    }
+   ]
+  }
+ ]
+}

@@ -116,7 +116,9 @@ export const HUB = {
   },
 };
 
+// 조건(판정), 내 기록, 장비(내 장비), 계산, 현장 제보는 모든 종목에서 쓸 수 있다. 배우기·안전은 글이 들어오면 쓸 수 있다.
+const READY = new Set(['conditions', 'log', 'gear', 'sim', 'reports', 'spots', 'learn', 'safety']);
 export function sectionsOf(actId) {
   const h = HUB[actId] || {};
-  return SECTIONS.map(s => ({ ...s, ...(h[s.id] || {}), id: s.id, icon: s.icon }));
+  return SECTIONS.map(s => ({ ...s, ...(h[s.id] || {}), id: s.id, icon: s.icon, ready: READY.has(s.id) }));
 }

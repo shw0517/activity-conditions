@@ -7,6 +7,8 @@ const WEATHER = [
   'temperature_2m', 'relative_humidity_2m', 'dew_point_2m', 'precipitation_probability',
   'precipitation', 'weather_code', 'cloud_cover', 'cloud_cover_low', 'cloud_cover_mid',
   'cloud_cover_high', 'visibility', 'wind_speed_10m', 'wind_direction_10m', 'wind_gusts_10m',
+  'wind_speed_120m', 'wind_direction_120m', 'cape', 'wind_speed_850hPa', 'wind_speed_700hPa',
+  'apparent_temperature', 'snowfall', 'freezing_level_height',
 ];
 const MARINE = [
   'wave_height', 'wave_direction', 'wave_period', 'swell_wave_height', 'swell_wave_direction',
@@ -20,6 +22,8 @@ const RENAME = {
   precipitation_probability: 'pop', precipitation: 'rain', weather_code: 'wcode',
   cloud_cover: 'cloud', cloud_cover_low: 'cloudLow', cloud_cover_mid: 'cloudMid', cloud_cover_high: 'cloudHigh',
   visibility: 'vis', wind_speed_10m: 'wind', wind_direction_10m: 'windDir', wind_gusts_10m: 'gust',
+  wind_speed_120m: 'wind120', wind_direction_120m: 'windDir120', cape: 'cape', wind_speed_850hPa: 'wind850', wind_speed_700hPa: 'wind700',
+  apparent_temperature: 'feels', snowfall: 'snow', freezing_level_height: 'freeze',
   wave_height: 'wave', wave_direction: 'waveDir', wave_period: 'wavePeriod',
   swell_wave_height: 'swell', swell_wave_direction: 'swellDir', swell_wave_period: 'swellPeriod',
   sea_surface_temperature: 'sst', ocean_current_velocity: 'current', ocean_current_direction: 'currentDir',

@@ -1,22 +1,24 @@
 // 활동 목록. 종목은 빼지 않는다. 아직 기준을 안 만든 종목은 "준비 중"으로 보인다.
 // 새 종목은 diving.js 처럼 파일 하나를 만들어 여기 넣으면 엔진과 화면이 그대로 받는다.
 // icon 은 Phosphor 아이콘 이름이다(vendor/phosphor, MIT).
-import diving from './diving.js?v=20261201164202';
-import astrophoto from './astrophoto.js?v=20261201164202';
+import diving from './diving.js?v=20261201164938';
+import astrophoto from './astrophoto.js?v=20261201164938';
 
-const planned = (id, name, icon, note) => ({ id, name, short: name, icon, ready: false, note });
+import { drone, skydive, aviation, surf, paraglide, hike, fishing, camping } from './more.js?v=20261201164938';
 
+// 10종목 모두 조건 판정이 돈다. note 는 무엇을 보는지 한 줄.
+const withNote = (a, note) => ({ ...a, note });
 export const ACTIVITIES = [
   diving,
   astrophoto,
-  planned('drone', '드론', 'drone', '고도별 바람·돌풍·비행 제한 구역'),
-  planned('skydive', '스카이다이빙', 'parachute', '고층 바람·구름 높이·낙하 지점'),
-  planned('aviation', '경비행기', 'airplane-tilt', '항공 기상(METAR·TAF)·측풍·구름 높이'),
-  planned('surf', '서핑', 'waves', '너울 방향·주기·조석·바람 방향'),
-  planned('paraglide', '패러글라이딩', 'wind', '바람 방향·열기류·구름 높이'),
-  planned('hike', '등산', 'mountains', '산 위 기온·바람·뇌우'),
-  planned('fishing', '낚시', 'fish', '조석·물때·바람·수온'),
-  planned('camping', '캠핑', 'tent', '밤 기온·비·바람'),
+  withNote(drone, '고도별 바람·돌풍·시정, 일광'),
+  withNote(skydive, '낮은 구름, 상층 바람, 지상풍'),
+  withNote(aviation, '시정·낮은 구름·바람(공식 기상 확인 필수)'),
+  withNote(surf, '너울 높이·주기·방향, 바람'),
+  withNote(paraglide, '이륙장 바람, 상층 바람, 열기류'),
+  withNote(hike, '비·눈·뇌우, 돌풍, 체감온도'),
+  withNote(fishing, '파도·바람, 조위, 수온'),
+  withNote(camping, '밤 기온·결로, 돌풍, 비'),
 ];
 
 export const activityById = id => ACTIVITIES.find(a => a.id === id) || null;
