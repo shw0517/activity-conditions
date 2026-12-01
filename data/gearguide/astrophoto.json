@@ -23,7 +23,8 @@
        "url": "https://home.nps.gov/articles/000/night-skies-photography-acadia.htm",
        "type": "공식"
       }
-     ]
+     ],
+     "slug": "camera"
     },
     {
      "name": "밝은 광각 렌즈",
@@ -44,7 +45,8 @@
        "url": "https://home.nps.gov/articles/000/night-skies-photography-acadia.htm",
        "type": "공식"
       }
-     ]
+     ],
+     "slug": "lens"
     },
     {
      "name": "삼각대",
@@ -65,7 +67,8 @@
        "url": "https://home.nps.gov/articles/000/night-skies-photography-acadia.htm",
        "type": "공식"
       }
-     ]
+     ],
+     "slug": "tripod"
     },
     {
      "name": "릴리즈",
@@ -86,7 +89,8 @@
        "url": "https://home.nps.gov/articles/000/night-skies-photography-acadia.htm",
        "type": "공식"
       }
-     ]
+     ],
+     "slug": "remote"
     },
     {
      "name": "적색 헤드램프",
@@ -107,7 +111,8 @@
        "url": "https://nps.gov/articles/dark-adaptation-of-the-human-eye-and-the-value-of-red-flashlights.htm",
        "type": "공식"
       }
-     ]
+     ],
+     "slug": "headlamp"
     }
    ]
   },
@@ -126,7 +131,8 @@
        "url": "https://skyandtelescope.org/astronomy-equipment/equipment-diy/dealing-with-dew/",
        "type": "2차"
       }
-     ]
+     ],
+     "slug": "dewheater"
     },
     {
      "name": "추적 장치",
@@ -147,7 +153,8 @@
        "url": "https://en.wikipedia.org/wiki/Barn_door_tracker",
        "type": "2차"
       }
-     ]
+     ],
+     "slug": "tracker"
     }
    ]
   }

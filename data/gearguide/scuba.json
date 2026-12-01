@@ -23,7 +23,8 @@
        "url": "https://blog.padi.com/a-basic-guide-to-scuba-diving-equipment-for-beginners/",
        "type": "공식"
       }
-     ]
+     ],
+     "slug": "bcd"
     },
     {
      "name": "호흡기",
@@ -44,7 +45,8 @@
        "url": "https://blog.padi.com/a-basic-guide-to-scuba-diving-equipment-for-beginners/",
        "type": "공식"
       }
-     ]
+     ],
+     "slug": "regulator"
     },
     {
      "name": "탱크",
@@ -65,7 +67,8 @@
        "url": "https://blog.padi.com/a-basic-guide-to-scuba-diving-equipment-for-beginners/",
        "type": "공식"
       }
-     ]
+     ],
+     "slug": "tank"
     },
     {
      "name": "다이브 컴퓨터",
@@ -86,7 +89,8 @@
        "url": "https://www.padi.com/blog/choose-best-dive-computer/",
        "type": "공식"
       }
-     ]
+     ],
+     "slug": "computer"
     },
     {
      "name": "웻슈트·드라이슈트",
@@ -107,7 +111,8 @@
        "url": "https://blog.padi.com/a-basic-guide-to-scuba-diving-equipment-for-beginners/",
        "type": "공식"
       }
-     ]
+     ],
+     "slug": "suit"
     },
     {
      "name": "마스크·핀",
@@ -128,7 +133,8 @@
        "url": "https://blog.padi.com/a-basic-guide-to-scuba-diving-equipment-for-beginners/",
        "type": "공식"
       }
-     ]
+     ],
+     "slug": "maskfins"
     }
    ]
   },
@@ -159,7 +165,8 @@
        "url": "https://www.divessi.com/en/blog/surface-marker-buoy-7416.html",
        "type": "공식"
       }
-     ]
+     ],
+     "slug": "smb"
     }
    ]
   }

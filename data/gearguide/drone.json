@@ -23,7 +23,8 @@
        "url": "https://www.flyingmag.com/guides/drone-safety-tips/",
        "type": "2차"
       }
-     ]
+     ],
+     "slug": "drone"
     },
     {
      "name": "예비 배터리",
@@ -49,7 +50,8 @@
        "url": "https://www.flyingmag.com/guides/drone-safety-tips/",
        "type": "2차"
       }
-     ]
+     ],
+     "slug": "battery"
     },
     {
      "name": "프로펠러 가드",
@@ -63,7 +65,8 @@
        "url": "https://ardupilot.org/copter/docs/safety-multicopter.html",
        "type": "2차"
       }
-     ]
+     ],
+     "slug": "propguard"
     },
     {
      "name": "착륙 패드",
@@ -77,7 +80,8 @@
        "url": "https://www.bhphotovideo.com/explora/node/122676",
        "type": "2차"
       }
-     ]
+     ],
+     "slug": "landingpad"
     }
    ]
   },
@@ -103,7 +107,8 @@
        "url": "https://en.wikipedia.org/wiki/Neutral-density_filter",
        "type": "2차"
       }
-     ]
+     ],
+     "slug": "ndfilter"
     }
    ]
   }

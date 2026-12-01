@@ -23,7 +23,8 @@
        "url": "https://www.divessi.com/en/blog/freediving-gear-1352",
        "type": "공식"
       }
-     ]
+     ],
+     "slug": "mask"
     },
     {
      "name": "스노클",
@@ -44,7 +45,8 @@
        "url": "https://www.divessi.com/en/blog/freediving-gear-1352",
        "type": "공식"
       }
-     ]
+     ],
+     "slug": "snorkel"
     },
     {
      "name": "롱핀",
@@ -65,7 +67,8 @@
        "url": "https://www.divessi.com/en/blog/freediving-gear-1352",
        "type": "공식"
       }
-     ]
+     ],
+     "slug": "longfins"
     },
     {
      "name": "웻슈트",
@@ -86,7 +89,8 @@
        "url": "https://www.divessi.com/en/blog/freediving-gear-1352",
        "type": "공식"
       }
-     ]
+     ],
+     "slug": "wetsuit"
     },
     {
      "name": "웨이트 벨트(교육 후 조정)",
@@ -107,7 +111,8 @@
        "url": "https://www.divessi.com/en/blog/freediving-gear-1352",
        "type": "공식"
       }
-     ]
+     ],
+     "slug": "weightbelt"
     },
     {
      "name": "부이·다운라인",
@@ -121,7 +126,8 @@
        "url": "https://www.divessi.com/en/blog/freediving-gear-1352",
        "type": "공식"
       }
-     ]
+     ],
+     "slug": "buoy"
     },
     {
      "name": "랜야드",
@@ -135,7 +141,8 @@
        "url": "https://www.divessi.com/en/blog/freediving-gear-1352",
        "type": "공식"
       }
-     ]
+     ],
+     "slug": "lanyard"
     }
    ]
   },
@@ -161,7 +168,8 @@
        "url": "https://www.divessi.com/en/blog/freediving-gear-1352",
        "type": "공식"
       }
-     ]
+     ],
+     "slug": "computer"
     },
     {
      "name": "라인 커터",
@@ -182,7 +190,8 @@
        "url": "https://commons.wikimedia.org/wiki/Category:Freediving_equipment",
        "type": "2차"
       }
-     ]
+     ],
+     "slug": "cutter"
     }
    ]
   }
