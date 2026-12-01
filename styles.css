@@ -735,7 +735,12 @@ input[type=number] { -moz-appearance: textfield; appearance: textfield; }
   .fab { width: 34px; height: 34px; }
   .fab .ph { font-size: 16px; }
   /* 확대·축소는 손가락으로 하니 버튼 묶음은 숨기고 내 위치만 남긴다 */
-  .home .maplibregl-ctrl-top-right .maplibregl-ctrl-group:has(.maplibregl-ctrl-zoom-in) { display: none; }
+  .maplibregl-ctrl-top-right .maplibregl-ctrl-group:has(.maplibregl-ctrl-zoom-in) { display: none; }
+  .mapbox .map-ui.top { right: 8px; }
 }
 /* 검색을 감싼 칸(map-ui search)에 검색창 모양이 겹쳐 붙지 않게 */
 .map-ui.search { background: none; border: 0; padding: 0; height: auto; box-shadow: none; }
+@media (max-width: 600px) {
+  .maplibregl-ctrl-attrib.maplibregl-compact-show:not(.user-open) .maplibregl-ctrl-attrib-inner { display: none; }
+  .maplibregl-ctrl-attrib.maplibregl-compact-show:not(.user-open) { padding: 0; background: transparent; }
+}

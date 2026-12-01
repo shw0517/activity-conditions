@@ -93,6 +93,8 @@ export async function mountMap(el, { places = [], dark, onPick, onPlace, center,
     attributionControl: { compact: true }, maxPitch: 80,
   });
   el.__map = map; // 디버그용
+  // 출처(i)를 사람이 눌렀을 때만 펼친다(폰). 지도가 바탕을 바꿀 때 저절로 펼치는 것은 CSS 로 막는다
+  el.addEventListener('click', e => { const b = e.target.closest('.maplibregl-ctrl-attrib-button'); if (b) b.closest('.maplibregl-ctrl-attrib')?.classList.toggle('user-open'); });
   map.addControl(new window.maplibregl.NavigationControl({ visualizePitch: true }), 'top-right');
   if (pickable) map.addControl(new window.maplibregl.GeolocateControl({ positionOptions: { enableHighAccuracy: false } }), 'top-right');
 
@@ -203,7 +205,10 @@ export async function mountMap(el, { places = [], dark, onPick, onPlace, center,
   });
 
   function vis(id, on) { if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none'); }
+  // 폰에서는 바탕을 바꿀 때 저절로 펼쳐지는 출처 상자를 다시 접는다(i 를 누르면 볼 수 있다)
+  const foldAttrib = () => { if (innerWidth <= 600) [300, 1200].forEach(t => setTimeout(() => el.querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show'), t)); };
   function applyOverlay() {
+    foldAttrib();
     vis('sat', overlay === 'sat'); vis('lights', overlay === 'lights' || overlay === 'star');
     for (const id of CLOUD_IDS) vis(id, overlay === 'clouds' || overlay === 'starfar');
     vis('storms', overlay === 'clouds'); vis('storms-label', overlay === 'clouds');
