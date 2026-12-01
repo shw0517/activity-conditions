@@ -1,15 +1,26 @@
 {
  "covers": {
+  "astrophoto-wide": "img/covers/astrophoto-wide.jpg",
   "astrophoto": "img/covers/astrophoto.jpg",
+  "aviation-wide": "img/covers/aviation-wide.jpg",
   "aviation": "img/covers/aviation.jpg",
+  "camping-wide": "img/covers/camping-wide.jpg",
   "camping": "img/covers/camping.jpg",
+  "diving-wide": "img/covers/diving-wide.jpg",
   "diving": "img/covers/diving.jpg",
+  "drone-wide": "img/covers/drone-wide.jpg",
   "drone": "img/covers/drone.jpg",
+  "fishing-wide": "img/covers/fishing-wide.jpg",
   "fishing": "img/covers/fishing.jpg",
+  "hike-wide": "img/covers/hike-wide.jpg",
   "hike": "img/covers/hike.jpg",
+  "paraglide-wide": "img/covers/paraglide-wide.jpg",
   "paraglide": "img/covers/paraglide.jpg",
+  "scuba-wide": "img/covers/scuba-wide.jpg",
   "scuba": "img/covers/scuba.jpg",
+  "skydive-wide": "img/covers/skydive-wide.jpg",
   "skydive": "img/covers/skydive.jpg",
+  "surf-wide": "img/covers/surf-wide.jpg",
   "surf": "img/covers/surf.jpg"
  },
  "gear": {
