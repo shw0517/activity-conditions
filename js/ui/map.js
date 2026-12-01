@@ -135,13 +135,15 @@ export async function mountMap(el, { places = [], dark, onPick, onPlace, center,
   for (const p of places) {
     const dot = document.createElement('button');
     dot.className = 'pin'; dot.setAttribute('aria-label', p.name); dot.title = p.name;
-    dot.addEventListener('click', e => { e.stopPropagation(); (onPlace || onPick)?.({ lat: p.lat, lon: p.lon, place: p }); });
+    dot.addEventListener('click', e => { e.stopPropagation(); picked?.remove(); (onPlace || onPick)?.({ lat: p.lat, lon: p.lon, place: p }); });
     new window.maplibregl.Marker({ element: dot }).setLngLat([p.lon, p.lat]).addTo(map);
   }
   // 내가 고른 지점: 판정 색 점과 헷갈리지 않게 핀 모양
   let picked;
   if (pickable) map.on('click', e => {
-    if (map.queryRenderedFeatures(e.point, { layers: ['dirs-line'] }).length) return;
+    // 추천 장소 점을 누른 경우는 그 점이 처리한다(지도 클릭으로 좌표 핀을 찍지 않는다)
+    if (e.originalEvent?.target?.closest?.('.pin')) return;
+    if (map.getLayer('dirs-line') && map.queryRenderedFeatures(e.point, { layers: ['dirs-line'] }).length) return;
     const { lat, lng } = e.lngLat;
     if (!picked) { const m = document.createElement('div'); m.className = 'pick-pin'; m.innerHTML = '<i class="ph ph-map-pin"></i>'; picked = new window.maplibregl.Marker({ element: m, anchor: 'bottom' }); }
     picked.setLngLat([lng, lat]).addTo(map);
@@ -208,6 +210,7 @@ export async function mountMap(el, { places = [], dark, onPick, onPlace, center,
       map.fitBounds([[Math.min(far[0], lastDirs.c.lon), Math.min(far[1], lastDirs.c.lat)], [Math.max(far[0], lastDirs.c.lon), Math.max(far[1], lastDirs.c.lat)]], { padding: 60, duration: 600 });
       new window.maplibregl.Popup({ closeButton: false }).setLngLat(far).setHTML(`<b>${d.label}</b><br>${d.info || ''}`).addTo(map);
     },
+    clearPick() { picked?.remove(); },
     popup(lngLat, html) { new window.maplibregl.Popup({ closeButton: false, offset: 30 }).setLngLat(lngLat).setHTML(html).addTo(map); },
     bounds() { const b = map.getBounds(); return { w: b.getWest(), e: b.getEast(), s: b.getSouth(), n: b.getNorth() }; },
     zoom() { return map.getZoom(); },

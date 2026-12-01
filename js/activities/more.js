@@ -1,8 +1,8 @@
 // 준비 중이던 8종목의 관문식 판정. 기준값은 처음 잡은 값(초기값)이고, 종목 경험자 기준으로 고친다.
 // 법·규정 판단은 하지 않는다. 규정이 걸리는 부분은 "확인 필요"로만 알린다.
-import { sunAlt } from '../engine/astro.js?v=20261201172439';
-import { dirName } from './diving.js?v=20261201172439';
-import { spec } from '../gear.js?v=20261201172439';
+import { sunAlt } from '../engine/astro.js?v=20261201173603';
+import { dirName } from './diving.js?v=20261201173603';
+import { spec } from '../gear.js?v=20261201173603';
 
 const f0 = x => (x == null ? '-' : Math.round(x));
 const f1 = x => (x == null ? '-' : x.toFixed(1));
@@ -77,6 +77,7 @@ export const aviation = mk({
         { level: lvBy(v.cloudLow[i], [25, 50, 75]), label: '낮은 구름', value: `${f0(v.cloudLow[i])}%`, effect: '낮은 구름이 많으면 운고가 낮을 수 있습니다. METAR의 운고를 확인하십시오.' }]; } },
     { id: 'wind', name: '바람', eval: ({ v, i }) => [
       { level: lvBy(v.wind[i], [5, 8, 10]), label: '지상 바람', value: `${f1(v.wind[i])}m/s, ${dirName(v.windDir[i])}풍`, effect: '활주로 방향과의 각도로 측풍 성분이 정해집니다. 계산·시뮬레이션 칸에서 측풍 성분을 계산할 수 있습니다.' },
+      ...((ac => ac ? [{ level: v.wind[i] * 1.944 > ac.value ? 2 : 0, label: '내 기종', value: `${ac.name}, 측풍 한계 ${ac.value}kt (지금 바람 ${f1(v.wind[i] * 1.944)}kt)`, effect: v.wind[i] * 1.944 > ac.value ? '바람 전체가 측풍 한계를 넘습니다. 활주로 방향으로 측풍 성분을 계산하십시오.' : '바람이 모두 옆바람이어도 한계 안쪽입니다.' }] : [])(spec('aviation', 'aircraft', 'xwind_kt'))),
       ...(v.gust[i] >= 12 ? [{ level: v.gust[i] >= 15 ? 3 : 2, label: '돌풍', value: `${f1(v.gust[i])}m/s`, effect: '이착륙 때 속도 관리가 어렵습니다.' }] : [])] },
   ],
   charts: [{ key: 'vis', label: '시정', unit: 'm', max: 30000, lines: [5000, 8000] }, { key: 'cloudLow', label: '낮은 구름', unit: '%', max: 100, lines: [25, 50, 75] }, { key: 'wind', label: '지상 바람', unit: 'm/s', max: 14, lines: [5, 8, 10] }],
@@ -158,8 +159,10 @@ export const camping = mk({
     { id: 'weather', name: '날씨', eval: c => weather(c, { rainBlock: 8, rainWarn: 1, snow: true }) },
     { id: 'wind', name: '바람', eval: ({ v, i }) => [{ level: lvBy(v.gust[i], [8, 13, 18]), label: '돌풍', value: `${f1(v.gust[i])}m/s`, effect: '텐트와 타프가 흔들리거나 날릴 수 있습니다. 팩과 스트링을 보강하십시오.' }] },
     { id: 'night', name: '밤 기온', eval: ({ v, i }) => {
-      const t = v.temp[i], sp = v.dewSpread[i];
-      const o = [{ level: t < -10 ? 2 : t < 0 ? 1 : 0, label: '기온', value: `${f1(t)}°C`, effect: '침낭과 매트의 보온 등급과 비교하십시오. 난방 기구 사용 시 환기가 필요합니다.' }];
+      const t = v.temp[i], sp = v.dewSpread[i], bag = spec('camping', 'bag', 'comfort_c');
+      const o = [bag
+        ? { level: t < bag.value - 5 ? 3 : t < bag.value ? 2 : 0, label: '기온', value: `${f1(t)}°C · 내 침낭 컴포트 ${bag.value}°C`, effect: t < bag.value ? '내 침낭이 편안한 온도보다 춥습니다. 보온을 보강하십시오.' : '내 침낭으로 편안한 범위입니다.' }
+        : { level: t < -10 ? 2 : t < 0 ? 1 : 0, label: '기온', value: `${f1(t)}°C`, effect: '침낭과 매트의 보온 등급과 비교하십시오. 장비 칸에 침낭을 등록하면 그 온도로 판정합니다.' }];
       if (sp != null && sp <= 2) o.push({ level: 1, label: '결로', value: `기온-이슬점 ${f1(sp)}°`, effect: '텐트 안쪽에 물이 맺힐 수 있습니다. 환기를 해 두십시오.' });
       return o; } },
   ],

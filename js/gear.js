@@ -1,4 +1,6 @@
 // 내 장비: 종류별 사양 칸. 계산기 기본값, 판정 기준, 기록에 불려 쓰인다. 이 기기(브라우저)에만 저장.
+// presets: 공개 목록이 없는 장비(슈트·핀 등)는 자주 쓰는 값을 눌러 고른다.
+const SUITS = [1.5, 3, 5, 7].map(t => ({ label: `${t}mm`, name: `슈트 ${t}mm`, specs: { thick_mm: t } }));
 export const GEAR_TYPES = {
   astrophoto: [
     { id: 'camera', name: '카메라', specs: [['pitch_um', '화소 크기', '㎛'], ['crop', '크롭 배율', '']] },
@@ -10,17 +12,37 @@ export const GEAR_TYPES = {
     { id: 'other', name: '기타', specs: [] },
   ],
   diving: [
-    { id: 'suit', name: '슈트', specs: [['thick_mm', '두께', 'mm']] },
+    { id: 'suit', name: '슈트', specs: [['thick_mm', '두께', 'mm']], presets: SUITS },
+    { id: 'fins', name: '핀', specs: [], presets: ['롱핀(카본)', '롱핀(파이버·플라스틱)', '모노핀', '숏핀'].map(n => ({ label: n, name: n })) },
     { id: 'computer', name: '다이브 컴퓨터', specs: [] },
-    { id: 'fins', name: '핀', specs: [] },
     { id: 'other', name: '기타(마스크·웨이트·부이)', specs: [] },
   ],
   scuba: [
-    { id: 'suit', name: '슈트', specs: [['thick_mm', '두께', 'mm']] },
-    { id: 'tank', name: '탱크', specs: [['size_L', '용량', 'L']] },
+    { id: 'suit', name: '슈트', specs: [['thick_mm', '두께', 'mm']], presets: [...SUITS, { label: '드라이슈트', name: '드라이슈트', specs: {} }] },
+    { id: 'tank', name: '탱크', specs: [['size_L', '용량', 'L']], presets: [10, 12, 15].map(l => ({ label: `${l}L`, name: `탱크 ${l}L`, specs: { size_L: l } })) },
     { id: 'regulator', name: '호흡기', specs: [] },
     { id: 'computer', name: '다이브 컴퓨터', specs: [] },
     { id: 'other', name: '기타', specs: [] },
+  ],
+  aviation: [
+    { id: 'aircraft', name: '항공기', specs: [['xwind_kt', '최대 시연 측풍', 'kt'], ['cruise_kt', '순항 속도', 'kt']] },
+  ],
+  skydive: [
+    { id: 'canopy', name: '캐노피', specs: [['size_sqft', '크기', 'sq ft'], ['exit_lb', '이탈 무게(장비 포함)', 'lb']] },
+    { id: 'other', name: '기타(리그·고도계)', specs: [] },
+  ],
+  paraglide: [
+    { id: 'wing', name: '글라이더', specs: [['glide', '활공비', '']], presets: ['EN-A', 'EN-B', 'EN-C', 'EN-D'].map(n => ({ label: n, name: `글라이더 ${n}` })) },
+    { id: 'other', name: '기타(하네스·예비 낙하산)', specs: [] },
+  ],
+  surf: [
+    { id: 'board', name: '보드', specs: [['length_ft', '길이', 'ft'], ['volume_L', '부피', 'L']], presets: [['롱보드', 9], ['펀보드', 7.5], ['숏보드', 6]].map(([n, l]) => ({ label: n, name: n, specs: { length_ft: l } })) },
+    { id: 'suit', name: '웻슈트', specs: [['thick_mm', '두께', 'mm']], presets: SUITS },
+  ],
+  camping: [
+    { id: 'bag', name: '침낭', specs: [['comfort_c', '컴포트 온도', '°C']] },
+    { id: 'mat', name: '매트', specs: [['r_value', 'R값', '']] },
+    { id: 'other', name: '기타(텐트·난방)', specs: [] },
   ],
   _: [{ id: 'other', name: '장비', specs: [] }],
 };

@@ -1,8 +1,8 @@
 // 종목별 계산기. 입력값을 바꾸면 바로 다시 계산한다. 처방이 아니라 참고 계산이다.
-import { spec } from '../gear.js?v=20261201172439';
+import { spec } from '../gear.js?v=20261201173603';
 const r1 = x => Math.round(x * 10) / 10;
 // 내 장비가 있으면 계산기 칸을 그 값으로 채운다: [종목, 계산기 번호, 칸] → [장비 종류, 사양]
-const FROM_GEAR = { astrophoto: { 0: { f: ['lens', 'focal'], n: ['lens', 'aperture'], p: ['camera', 'pitch_um'], crop: ['camera', 'crop'] } }, drone: { 0: { bat: ['drone', 'flight_min'], v: ['drone', 'speed_ms'] } }, scuba: { 0: { size: ['tank', 'size_L'] } } };
+const FROM_GEAR = { astrophoto: { 0: { f: ['lens', 'focal'], n: ['lens', 'aperture'], p: ['camera', 'pitch_um'], crop: ['camera', 'crop'] } }, drone: { 0: { bat: ['drone', 'flight_min'], v: ['drone', 'speed_ms'] } }, scuba: { 0: { size: ['tank', 'size_L'] } }, paraglide: { 0: { g: ['wing', 'glide'] } }, camping: { 0: { comfort: ['bag', 'comfort_c'] } }, skydive: { 1: { size: ['canopy', 'size_sqft'], w: ['canopy', 'exit_lb'] } } };
 const DIR = d => ['북', '북동', '동', '남동', '남', '남서', '서', '북서'][Math.round((((d % 360) + 360) % 360) / 45) % 8];
 
 export const TOOLS = {
@@ -35,6 +35,8 @@ export const TOOLS = {
   skydive: [
     { title: '캐노피 표류 거리', inputs: [['w', '캐노피 고도 바람', 'm/s', 8], ['t', '캐노피 비행 시간', '분', 4]],
       calc: ({ w, t }) => [['바람에 밀리는 거리', `${r1(w * t * 60 / 1000)} km`]], note: '착륙장에서 바람이 불어오는 쪽(풍상)으로 그만큼 떨어진 곳에서 캐노피를 펴야 돌아올 수 있습니다.' },
+    { title: '날개 하중(윙 로딩)', inputs: [['w', '이탈 무게(장비 포함)', 'lb', 200], ['size', '캐노피 크기', 'sq ft', 190]],
+      calc: ({ w, size }) => [['날개 하중', `${r1(w / size * 100) / 100} lb/sq ft`]], note: '하중이 클수록 캐노피가 빠르고 예민해집니다. 크기 선택은 교관과 상의하십시오.' },
   ],
   aviation: [
     { title: '측풍 성분', inputs: [['rwy', '활주로 방향', '°', 330], ['wd', '바람 방향', '°', 290], ['ws', '바람 속도', 'kt', 15]],
