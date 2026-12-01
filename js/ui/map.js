@@ -75,7 +75,7 @@ function setSky(map, base) {
 export async function mountMap(el, { places = [], dark, onPick, onPlace, center, zoom, pickable = true }) {
   await loadLib();
   let base = dark ? 'dark' : 'light', overlay = '', cloudTime = Date.now() - 60 * 60e3;
-  let lastDirs = null, gridData = { type: 'FeatureCollection', features: [] }, field = null, stormData = { type: 'FeatureCollection', features: [] }, terrainOn = false;
+  let bubbleP = null, lastDirs = null, gridData = { type: 'FeatureCollection', features: [] }, field = null, stormData = { type: 'FeatureCollection', features: [] }, terrainOn = false;
   const map = new window.maplibregl.Map({
     container: el, style: STYLES[base],
     center: center ? [center.lon, center.lat] : [127.5, 34.5], zoom: zoom ?? (center ? 9 : 4.6),
@@ -211,6 +211,9 @@ export async function mountMap(el, { places = [], dark, onPick, onPlace, center,
       new window.maplibregl.Popup({ closeButton: false }).setLngLat(far).setHTML(`<b>${d.label}</b><br>${d.info || ''}`).addTo(map);
     },
     clearPick() { picked?.remove(); },
+    // 점 옆 말풍선. 내용은 나중에 바꿀 수 있게 팝업을 돌려준다.
+    bubble(lngLat, html) { if (bubbleP) { bubbleP.off('close', onBubbleClose); bubbleP.remove(); } bubbleP = new window.maplibregl.Popup({ closeButton: true, offset: 14, maxWidth: '300px', className: 'bubble' }).setLngLat(lngLat).setHTML(html).addTo(map); bubbleP.on('close', onBubbleClose); return bubbleP; },
+    world() { map.flyTo({ center: [127, 25], zoom: 1.4, pitch: 0, duration: 1200 }); },
     popup(lngLat, html) { new window.maplibregl.Popup({ closeButton: false, offset: 30 }).setLngLat(lngLat).setHTML(html).addTo(map); },
     bounds() { const b = map.getBounds(); return { w: b.getWest(), e: b.getEast(), s: b.getSouth(), n: b.getNorth() }; },
     zoom() { return map.getZoom(); },
@@ -219,6 +222,7 @@ export async function mountMap(el, { places = [], dark, onPick, onPlace, center,
     resize() { map.resize(); },
   };
   let satOn = false;
+  const onBubbleClose = () => picked?.remove(); // 말풍선을 닫으면 찍은 핀도 지운다
   return api;
 }
 
