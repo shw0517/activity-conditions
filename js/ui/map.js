@@ -143,6 +143,7 @@ export async function mountMap(el, { places = [], dark, onPick, onPlace, center,
   if (pickable) map.on('click', e => {
     // 추천 장소 점을 누른 경우는 그 점이 처리한다(지도 클릭으로 좌표 핀을 찍지 않는다)
     if (e.originalEvent?.target?.closest?.('.pin')) return;
+    if (Date.now() < quietUntil) return; // 검색 직후 들어오는 누름은 무시
     // 말풍선이 열려 있으면 이 누름은 '닫기'로만 쓴다(다른 곳으로 이동하지 않는다)
     if (bubbleP && bubbleP.isOpen()) { bubbleP.remove(); return; }
     if (map.getLayer('dirs-line') && map.queryRenderedFeatures(e.point, { layers: ['dirs-line'] }).length) return;
@@ -213,6 +214,8 @@ export async function mountMap(el, { places = [], dark, onPick, onPlace, center,
       new window.maplibregl.Popup({ closeButton: false }).setLngLat(far).setHTML(`<b>${d.label}</b><br>${d.info || ''}`).addTo(map);
     },
     clearPick() { picked?.remove(); },
+    // 검색으로 이동: 다 날아간 뒤에 콜백(말풍선)을 부른다
+    goTo(lat, lon, z, done) { quietUntil = Date.now() + 1500; map.once('moveend', () => setTimeout(done, 50)); map.flyTo({ center: [lon, lat], zoom: z, duration: 1200 }); },
     // 점 옆 말풍선. 내용은 나중에 바꿀 수 있게 팝업을 돌려준다.
     bubble(lngLat, html) {
       if (bubbleP) { bubbleP.off('close', onBubbleClose); bubbleP.remove(); }
@@ -229,7 +232,7 @@ export async function mountMap(el, { places = [], dark, onPick, onPlace, center,
     flyTo(lat, lon, z) { map.flyTo({ center: [lon, lat], zoom: z ?? Math.max(map.getZoom(), 9) }); },
     resize() { map.resize(); },
   };
-  let satOn = false;
+  let satOn = false, quietUntil = 0;
   const onBubbleClose = () => picked?.remove(); // 말풍선을 닫으면 찍은 핀도 지운다
   return api;
 }

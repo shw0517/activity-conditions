@@ -4,7 +4,7 @@
 //  sea:  파도 높이를 바다 면 색으로(초록 잔잔 → 빨강 높음). 육지는 비운다.
 // Open-Meteo 는 한 번에 여러 지점을 받는다. 좌표 하나가 호출 하나로 세어진다(무료 하루 1만).
 export const MIN_ZOOM = 4;
-const COLS = 12, ROWS = 10;
+const COLS = 10, ROWS = 8; // 지도 한 번에 80곳(무료 분당 한도를 넘지 않게)
 const cache = new Map();
 
 function cells(b) {
@@ -32,8 +32,12 @@ function paint(vals, colorOf) {
 const WAVE_STEPS = [[0.5, [24, 128, 56], '잔잔'], [1.0, [249, 171, 0], '약간 출렁임'], [1.5, [232, 113, 10], '거침'], [99, [217, 48, 37], '높음']];
 export const waveWord = h => WAVE_STEPS.find(s => h <= s[0])[2];
 
-export async function buildField(kind, b) {
-  const key = `${kind}:${[b.w, b.e, b.s, b.n].map(x => x.toFixed(1)).join(',')}`;
+export async function buildField(kind, b0) {
+  // 범위를 격자 칸 크기에 맞춰 반올림해서, 조금 옮긴 정도면 받아 둔 결과를 다시 쓴다
+  const step = Math.max(0.25, (b0.e - b0.w) / COLS);
+  const snap = (x, f) => f(x / step) * step;
+  const b = { w: snap(b0.w, Math.floor), e: snap(b0.e, Math.ceil), s: snap(b0.s, Math.floor), n: snap(b0.n, Math.ceil) };
+  const key = `${kind}:${[b.w, b.e, b.s, b.n].map(x => x.toFixed(2)).join(',')}`;
   if (cache.has(key)) return cache.get(key);
   const { out, box, dx, dy } = cells(b);
   let vals;
