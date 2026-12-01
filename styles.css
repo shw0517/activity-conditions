@@ -554,7 +554,7 @@ input[type=number] { -moz-appearance: textfield; appearance: textfield; }
 .gg-src { font-size: 11px; color: var(--fg-3); }
 .gg-src a { text-decoration: underline; }
 .chips-row:empty { display: none; }
-@media (max-width: 600px) { .gg-item .photo img, .gg-noimg { aspect-ratio: 16 / 9; } }
+@media (max-width: 600px) { .gg-noimg { aspect-ratio: 16 / 9; } }
 /* 장비 카드 글: 이름표 칸과 내용 칸을 나눠 줄을 맞춘다 */
 #gguide { padding-top: 8px; }
 .gg-body p { display: grid; grid-template-columns: 68px 1fr; column-gap: 10px; align-items: baseline; }
@@ -590,3 +590,10 @@ input[type=number] { -moz-appearance: textfield; appearance: textfield; }
 .gg-art .ga-dot { fill: #5f6368; }
 .gg-art .ga-hole { fill: #eef1f4; }
 .gg-art .ga-rope { stroke: #7a8088; }
+
+/* 사진 비율 고정: 잘림을 미리 정해 둔다.
+   표지: 폰 16:9(만든 비율 그대로, 안 잘림), 넓은 화면 21:9(위아래 약 14%씩만 잘림, 프롬프트의 안전 구역 밖).
+   장비: 4:3 그대로, 잘라 내지 않고 다 보이게(contain). 바탕은 프롬프트의 밝은 회색과 같게. */
+.hero .photo img { aspect-ratio: 16 / 9; max-height: none; height: auto; width: 100%; object-fit: cover; }
+@media (min-width: 700px) { .hero .photo img { aspect-ratio: 21 / 9; } }
+.gg-item .photo img { aspect-ratio: 4 / 3; object-fit: contain; background: #eef1f4; }
