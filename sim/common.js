@@ -1,0 +1,99 @@
+// 시뮬 공통 틀: 머리줄 · 계기 표시 · 조건 판(지금/날짜 고르기 + 슬라이더) · 예보 받기.
+// 쓰는 법: const S = await shell({ title, conds: [{ id, label, min, max, step, unit, from: (v, i) => 값 }], hud: [{ id, label, unit }] })
+import { fetchConditions } from '../js/sources/openmeteo.js';
+export const qs = new URLSearchParams(location.search);
+export const place = (() => { const [lat, lon] = (qs.get('p') || '37.627,128.742').split(',').map(Number); return { lat, lon, name: qs.get('n') || (qs.get('p') ? '고른 지점' : '강릉 안반데기'), sea: undefined }; })();
+const DIRS = ['북', '북동', '동', '남동', '남', '남서', '서', '북서'];
+export const dn = d => DIRS[Math.round(((d % 360) + 360) % 360 / 45) % 8];
+export const D2R = Math.PI / 180;
+
+export async function shell({ title, conds, hud = [], note = '', credit = '' }) {
+  const root = document.getElementById('sim');
+  root.insertAdjacentHTML('afterbegin', `
+    <header class="bar">
+      <button class="back" aria-label="뒤로"><i class="ph ph-arrow-left"></i></button>
+      <div class="ttl"><span class="eyebrow">${title} · 이해용</span><b>${place.name}</b></div>
+      <button class="cond-btn" aria-expanded="false"><i class="ph ph-sliders-horizontal"></i><span>조건</span></button>
+    </header>
+    <section class="hud">${hud.map(h => `<div class="g"><small>${h.label}</small><b data-h="${h.id}">-</b><em>${h.unit || ''}</em></div>`).join('')}</section>
+    <p class="warn" hidden></p>
+    <aside class="cond" hidden>
+      <div class="cond-h"><b>조건</b><small>값을 바꾸면 바로 반영됩니다</small></div>
+      <div class="cond-when"><select aria-label="예보 시각"><option>예보 받는 중…</option></select><button data-now>지금</button></div>
+      ${conds.map(c => `<label>${c.label} <output data-o="${c.id}"></output><input type="range" data-c="${c.id}" min="${c.min}" max="${c.max}" step="${c.step}"></label>`).join('')}
+      <p class="cond-foot">${note || '예보 값을 바탕으로 한 이해용 시뮬입니다. 실제 판단은 교육과 현장 확인을 따르십시오.'}</p>
+    </aside>
+    <p class="credit">이해용 시뮬 · 예보 Open-Meteo${credit ? ' · ' + credit : ''}</p>`);
+  root.querySelector('.back').onclick = () => (history.length > 1 ? history.back() : (location.href = '../#/map'));
+  const cb = root.querySelector('.cond-btn'), cp = root.querySelector('.cond');
+  cb.onclick = () => { cp.hidden = !cp.hidden; cb.setAttribute('aria-expanded', !cp.hidden); };
+  const V = {}, listeners = [];
+  conds.forEach(c => { V[c.id] = c.def ?? c.min; });
+  const show = () => conds.forEach(c => { const el = root.querySelector(`[data-c="${c.id}"]`); el.value = V[c.id]; root.querySelector(`[data-o="${c.id}"]`).textContent = c.fmt ? c.fmt(V[c.id]) : `${V[c.id]}${c.unit || ''}`; });
+  conds.forEach(c => root.querySelector(`[data-c="${c.id}"]`).oninput = e => { V[c.id] = +e.target.value; show(); listeners.forEach(f => f(V)); });
+  show();
+  let fc = null;
+  const sel = root.querySelector('.cond-when select');
+  const apply = i => { conds.forEach(c => { if (c.from) { const x = c.from(fc.v, i, fc); if (x != null && isFinite(x)) V[c.id] = Math.min(c.max, Math.max(c.min, Math.round(x / c.step) * c.step)); } }); show(); listeners.forEach(f => f(V)); };
+  try {
+    fc = await fetchConditions({ ...place });
+    const fmt = ms => { const d = new Date(ms + fc.offset * 1000); return `${d.getUTCMonth() + 1}/${d.getUTCDate()} ${String(d.getUTCHours()).padStart(2, '0')}:00`; };
+    const idx = fc.times.map((t, i) => ({ t, i })).filter(x => x.t + 3600e3 > Date.now()).slice(0, 96);
+    const want = +qs.get('t') || 0, pick = want ? idx.reduce((a, b) => (Math.abs(b.t - want) < Math.abs(a.t - want) ? b : a), idx[0]) : idx[0];
+    sel.innerHTML = idx.map(x => `<option value="${x.i}" ${x === pick ? 'selected' : ''}>${fmt(x.t)}${x === idx[0] ? ' (지금)' : ''}</option>`).join('');
+    sel.onchange = () => apply(+sel.value);
+    root.querySelector('[data-now]').onclick = () => { sel.selectedIndex = 0; apply(+sel.value); };
+    apply(+sel.value);
+  } catch { sel.innerHTML = '<option>예보를 못 받음 · 값을 직접 정하세요</option>'; }
+  const warnEl = root.querySelector('.warn');
+  return {
+    V, fc, root,
+    onChange: f => listeners.push(f),
+    hud: (id, val) => { const el = root.querySelector(`[data-h="${id}"]`); if (el) el.textContent = val; },
+    warn: t => { warnEl.textContent = t || ''; warnEl.hidden = !t; },
+  };
+}
+
+// 지도 시뮬용: 어두운 지도 + (선택) 3D 지형·음영. 다 준비되면 map을 돌려준다.
+export function initMap(el, { center, zoom = 12, pitch = 0, terrain = false } = {}) {
+  const DEM = { type: 'raster-dem', tiles: ['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'], encoding: 'terrarium', tileSize: 256, maxzoom: 14 };
+  const map = new maplibregl.Map({ container: el, style: 'https://tiles.openfreemap.org/styles/dark', center, zoom, pitch, maxPitch: 80, attributionControl: { compact: true } });
+  // 지도 타일이 늦게 오면 까만 화면만 보인다. 처음 다 그릴 때까지 안내를 띄운다.
+  el.insertAdjacentHTML('afterend', '<p class="map-wait" role="status"><i class="ph ph-circle-notch"></i>지도·지형 불러오는 중…</p>');
+  const wait = el.parentElement.querySelector('.map-wait'), done = () => wait?.remove();
+  map.once('idle', done); setTimeout(done, 20000);
+  return new Promise(ok => map.on('style.load', () => {
+    const firstSym = map.getStyle().layers.find(l => l.type === 'symbol')?.id;
+    if (terrain) { map.addSource('dem', DEM); map.addSource('dem-hs', DEM); map.setTerrain({ source: 'dem', exaggeration: 1.2 }); }
+    else map.addSource('dem-hs', DEM);
+    map.addLayer({ id: 'hs', type: 'hillshade', source: 'dem-hs', paint: { 'hillshade-shadow-color': '#02060a', 'hillshade-highlight-color': '#4d8fa3', 'hillshade-exaggeration': 0.6 } }, firstSym);
+    for (const l of map.getStyle().layers) {
+      if (l.type === 'fill' && /water/.test(l.id)) try { map.setPaintProperty(l.id, 'fill-color', '#0a2233'); } catch { /* */ }
+      if (l.type === 'symbol' && /name/.test(JSON.stringify(l.layout?.['text-field'] || ''))) try { map.setLayoutProperty(l.id, 'text-field', ['coalesce', ['get', 'name:ko'], ['get', 'name']]); } catch { /* */ }
+    }
+    try { map.setSky({ 'sky-color': '#07121b', 'horizon-color': '#2f6d86', 'fog-color': '#0b1a24', 'atmosphere-blend': 0 }); } catch { /* */ }
+    ok(map);
+  }));
+}
+// 미터 → 경위도(작은 거리용)
+export const offset = (lat, lon, e, n) => [lon + e / (111320 * Math.cos(lat * D2R)), lat + n / 111320];
+// 바람이 "불어 가는" 방향 벡터(m/s): dir 은 불어오는 방향
+export const windVec = (sp, dir) => ({ e: -sp * Math.sin(dir * D2R), n: -sp * Math.cos(dir * D2R) });
+
+// 그림 시뮬용 캔버스: 크기 맞추기·매 프레임 그리기·색
+export function canvasStage() {
+  const el = document.getElementById('stage'), cv = document.createElement('canvas'); el.appendChild(cv); document.body.classList.add('cv');
+  const ctx = cv.getContext('2d'); let W = 0, H = 0;
+  const size = () => { const r = devicePixelRatio || 1; W = cv.clientWidth; H = cv.clientHeight; cv.width = W * r; cv.height = H * r; ctx.setTransform(r, 0, 0, r, 0, 0); };
+  size(); addEventListener('resize', size);
+  let draw = null, last = performance.now(), t = 0;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const frame = now => { const dt = Math.min(0.05, (now - last) / 1000); last = now; t += reduce ? 0 : dt; draw?.(ctx, W, H, t, dt); requestAnimationFrame(frame); };
+  requestAnimationFrame(frame);
+  return { ctx, get W() { return W; }, get H() { return H; }, onDraw: f => (draw = f) };
+}
+// 아래 설명 줄(캔버스 위에 글자를 그리지 않고 읽히는 판에 쓴다). 바뀔 때만 다시 쓴다.
+let legLast = '';
+export const leg = html => { if (html === legLast) return; legLast = html; const el = document.getElementById('leg'); if (el) el.innerHTML = html; };
+export const COL = { bg: '#070b0f', panel: '#0e141c', fg: '#eef4f6', fg2: '#a7b7bf', fg3: '#6f828b', line: 'rgba(255,255,255,.1)', acc: '#35d0c4', ok: '#3ddc97', fair: '#e3cf5f', warn: '#ffc94d', bad: '#ff5a5f', sea: '#0a2a3a' };
+export const label = (ctx, s, x, y, c = COL.fg2, al = 'left', w = 500, sz = 12) => { ctx.fillStyle = c; ctx.font = `${w} ${sz}px "IBM Plex Mono", ui-monospace, monospace`; ctx.textAlign = al; ctx.fillText(s, x, y); };
