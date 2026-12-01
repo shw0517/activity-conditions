@@ -1,6 +1,6 @@
 // 별·은하수 사진. 관문 순서: 1 하늘(밝기·구름·비) → 2 달 → 3 대기·장비 → 4 대상(은하수).
-import { sunAlt, skyPhase, moonPos, moonIllum, gcPos } from '../engine/astro.js?v=20261201214218';
-import { dirName } from './diving.js?v=20261201214218';
+import { sunAlt, skyPhase, moonPos, moonIllum, gcPos } from '../engine/astro.js?v=20261201215241';
+import { dirName } from './diving.js?v=20261201215241';
 
 export const LIMITS = {
   cloud: [15, 35, 60],   // %
@@ -87,6 +87,8 @@ export default {
     { key: 'cloud', label: '구름', unit: '%', max: 100, lines: [15, 35, 60] },
     { key: 'dewSpread', label: '기온-이슬점', unit: '°C', max: 10, lines: [1.5, 3], invert: true },
     { key: 'wind', label: '바람', unit: 'm/s', max: 14, lines: [8, 12] },
+    { key: 'cloudHigh', label: '높은 구름(엷은 막)', unit: '%', max: 100, lines: [15, 35] },
+    { key: 'vis', label: '시정', unit: 'm', max: 30000, lines: [10000] },
   ],
   metrics: [
     { key: 'cloud', label: '구름', unit: '%', fmt: f0 },

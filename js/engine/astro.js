@@ -65,3 +65,13 @@ export function moonPhaseName(deg) {
   const names = ['삭(그믐달 없음)', '초승달', '상현달', '차오르는 달', '보름달', '기우는 달', '하현달', '그믐달'];
   return names[Math.round(deg / 45) % 8];
 }
+
+// 낮 활동용: 그날 일출·일몰과 시민 박명(해 -6°) 시작·끝
+export function sunTimes(dayStartMs, lat, lon) {
+  const o = obs(lat, lon), s = new Date(dayStartMs);
+  const sunrise = t(A().SearchRiseSet('Sun', o, +1, s, 1));
+  const sunset = t(A().SearchRiseSet('Sun', o, -1, s, 1));
+  const civilDawn = t(A().SearchAltitude('Sun', o, +1, s, 1, -6));
+  const civilDusk = t(A().SearchAltitude('Sun', o, -1, s, 1, -6));
+  return { sunrise, sunset, civilDawn, civilDusk };
+}

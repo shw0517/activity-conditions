@@ -637,3 +637,8 @@ input[type=number] { -moz-appearance: textfield; appearance: textfield; }
 #nowbox { min-width: 0; display: grid; gap: 12px; }
 #nowbox > * { min-width: 0; margin: 0; }
 #nowbox .days { overflow-x: auto; }
+.gearcmp .gc { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 8px; }
+.gearcmp .gc li { display: grid; grid-template-columns: auto 1fr; column-gap: 10px; align-items: baseline; padding: 8px 10px; border-radius: 8px; background: var(--surface-2); border-left: 3px solid var(--ok); }
+.gearcmp .gc li[data-lv="2"] { border-left-color: var(--warn); } .gearcmp .gc li[data-lv="3"] { border-left-color: var(--bad); }
+.gearcmp .gc b { font-size: var(--fs-sm); } .gearcmp .gc span { font-weight: 650; font-variant-numeric: tabular-nums; text-align: right; }
+.gearcmp .gc small { grid-column: 1 / -1; color: var(--fg-3); font-size: var(--fs-xs); margin-top: 2px; }

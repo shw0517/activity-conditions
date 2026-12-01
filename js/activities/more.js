@@ -1,8 +1,8 @@
 // 준비 중이던 8종목의 관문식 판정. 기준값은 처음 잡은 값(초기값)이고, 종목 경험자 기준으로 고친다.
 // 법·규정 판단은 하지 않는다. 규정이 걸리는 부분은 "확인 필요"로만 알린다.
-import { sunAlt } from '../engine/astro.js?v=20261201214218';
-import { dirName } from './diving.js?v=20261201214218';
-import { spec } from '../gear.js?v=20261201214218';
+import { sunAlt } from '../engine/astro.js?v=20261201215241';
+import { dirName } from './diving.js?v=20261201215241';
+import { spec } from '../gear.js?v=20261201215241';
 
 const f0 = x => (x == null ? '-' : Math.round(x));
 const f1 = x => (x == null ? '-' : x.toFixed(1));
@@ -43,7 +43,7 @@ export const drone = mk({
       o.push({ level: 0, label: '비행 구역', value: '확인 필요', effect: '비행 금지·제한 구역 여부는 이 앱에서 판정하지 않습니다.' });
       return o; } },
   ],
-  charts: [{ key: 'wind120', label: '120m 바람', unit: 'm/s', max: 14, lines: [5, 8, 10] }, { key: 'gust', label: '돌풍(지상)', unit: 'm/s', max: 18, lines: [12, 15] }, { key: 'rain', label: '강수', unit: 'mm/h', max: 2, lines: [0.1], bars: true }],
+  charts: [{ key: 'wind120', label: '120m 바람', unit: 'm/s', max: 14, lines: [5, 8, 10] }, { key: 'gust', label: '돌풍(지상)', unit: 'm/s', max: 18, lines: [12, 15] }, { key: 'rain', label: '강수', unit: 'mm/h', max: 2, lines: [0.1], bars: true }, { key: 'temp', label: '기온(배터리)', unit: '°C', max: 35, lines: [0, 10] }, { key: 'vis', label: '시정', unit: 'm', max: 30000, lines: [3000, 5000] }],
 });
 
 export const skydive = mk({
@@ -62,7 +62,7 @@ export const skydive = mk({
       if (v.gust[i] >= 10) o.push({ level: v.gust[i] >= 12 ? 3 : 2, label: '돌풍', value: `${f1(v.gust[i])}m/s`, effect: '착륙 직전 캐노피가 흔들릴 수 있습니다.' });
       return o; } },
   ],
-  charts: [{ key: 'cloudLow', label: '낮은 구름', unit: '%', max: 100, lines: [20, 40, 60] }, { key: 'wind850', label: '약 1.5km 바람', unit: 'm/s', max: 25, lines: [10, 15, 20] }, { key: 'wind', label: '지상 바람', unit: 'm/s', max: 12, lines: [5, 7, 9] }],
+  charts: [{ key: 'cloudLow', label: '낮은 구름', unit: '%', max: 100, lines: [20, 40, 60] }, { key: 'wind850', label: '약 1.5km 바람', unit: 'm/s', max: 25, lines: [10, 15, 20] }, { key: 'wind700', label: '약 3km 바람', unit: 'm/s', max: 30, lines: [15, 20] }, { key: 'wind', label: '지상 바람', unit: 'm/s', max: 12, lines: [5, 7, 9] }, { key: 'gust', label: '지상 돌풍', unit: 'm/s', max: 18, lines: [10, 13] }, { key: 'cloud', label: '전체 구름', unit: '%', max: 100, lines: [50, 80] }],
 });
 
 export const aviation = mk({
@@ -80,7 +80,7 @@ export const aviation = mk({
       ...((ac => ac ? [{ level: v.wind[i] * 1.944 > ac.value ? 2 : 0, label: '내 기종', value: `${ac.name}, 측풍 한계 ${ac.value}kt (지금 바람 ${f1(v.wind[i] * 1.944)}kt)`, effect: v.wind[i] * 1.944 > ac.value ? '바람 전체가 측풍 한계를 넘습니다. 활주로 방향으로 측풍 성분을 계산하십시오.' : '바람이 모두 옆바람이어도 한계 안쪽입니다.' }] : [])(spec('aviation', 'aircraft', 'xwind_kt'))),
       ...(v.gust[i] >= 12 ? [{ level: v.gust[i] >= 15 ? 3 : 2, label: '돌풍', value: `${f1(v.gust[i])}m/s`, effect: '이착륙 때 속도 관리가 어렵습니다.' }] : [])] },
   ],
-  charts: [{ key: 'vis', label: '시정', unit: 'm', max: 30000, lines: [5000, 8000] }, { key: 'cloudLow', label: '낮은 구름', unit: '%', max: 100, lines: [25, 50, 75] }, { key: 'wind', label: '지상 바람', unit: 'm/s', max: 14, lines: [5, 8, 10] }],
+  charts: [{ key: 'vis', label: '시정', unit: 'm', max: 30000, lines: [5000, 8000] }, { key: 'cloudLow', label: '낮은 구름', unit: '%', max: 100, lines: [25, 50, 75] }, { key: 'wind', label: '지상 바람', unit: 'm/s', max: 14, lines: [5, 8, 10] }, { key: 'gust', label: '돌풍', unit: 'm/s', max: 20, lines: [8, 12] }, { key: 'rain', label: '강수', unit: 'mm/h', max: 4, lines: [0.5, 2], bars: true }, { key: 'cloudMid', label: '중간 구름', unit: '%', max: 100, lines: [50, 80] }],
 });
 
 export const surf = mk({
@@ -98,7 +98,7 @@ export const surf = mk({
     { id: 'wind', name: '바람', eval: ({ v, i }) => [
       { level: lvBy(v.wind[i], [4, 7, 10]), label: '바람', value: `${f1(v.wind[i])}m/s, ${dirName(v.windDir[i])}풍`, effect: '육지에서 바다로 부는 바람(오프쇼어)이면 파도가 깨끗해지고, 바다에서 부는 바람이면 흐트러집니다. 스팟 방향과 비교하십시오.' }] },
   ],
-  charts: [{ key: 'swell', label: '너울', unit: 'm', max: 3, lines: [0.3, 0.6, 2, 3] }, { key: 'swellPeriod', label: '주기', unit: '초', max: 16, lines: [6, 9] }, { key: 'wind', label: '바람', unit: 'm/s', max: 14, lines: [4, 7, 10] }],
+  charts: [{ key: 'swell', label: '너울', unit: 'm', max: 3, lines: [0.3, 0.6, 2, 3] }, { key: 'swellPeriod', label: '주기', unit: '초', max: 16, lines: [6, 9] }, { key: 'wind', label: '바람', unit: 'm/s', max: 14, lines: [4, 7, 10] }, { key: 'wave', label: '파도(전체)', unit: 'm', max: 3, lines: [1, 2] }, { key: 'sst', label: '수온', unit: '°C', max: 30, lines: [15, 20] }],
 });
 
 export const paraglide = mk({
@@ -118,7 +118,7 @@ export const paraglide = mk({
       const cape = v.cape?.[i] ?? 0;
       return [{ level: 0, label: '열기류', value: cape < 100 ? '약함' : cape < 800 ? '좋음' : '강함', effect: cape < 100 ? '오래 떠 있기 어려울 수 있습니다.' : cape < 800 ? '상승 기류를 기대할 수 있습니다.' : '상승이 강해 거칠 수 있습니다.' }]; } },
   ],
-  charts: [{ key: 'wind', label: '이륙장 바람', unit: 'm/s', max: 12, lines: [6, 8] }, { key: 'wind850', label: '상층 바람', unit: 'm/s', max: 20, lines: [8, 12, 16] }, { key: 'cape', label: '대기 불안정(CAPE)', unit: '', max: 2000, lines: [100, 800, 1500] }],
+  charts: [{ key: 'wind', label: '이륙장 바람', unit: 'm/s', max: 12, lines: [6, 8] }, { key: 'gust', label: '돌풍', unit: 'm/s', max: 18, lines: [8, 12] }, { key: 'wind850', label: '상층 바람', unit: 'm/s', max: 20, lines: [8, 12, 16] }, { key: 'cape', label: '대기 불안정(CAPE)', unit: '', max: 2000, lines: [100, 800, 1500] }, { key: 'cloudLow', label: '낮은 구름', unit: '%', max: 100, lines: [40, 70] }, { key: 'rain', label: '강수', unit: 'mm/h', max: 3, lines: [0.1], bars: true }],
 });
 
 export const hike = mk({
@@ -132,7 +132,7 @@ export const hike = mk({
       const lv = f < -20 ? 3 : f < -10 ? 2 : f < 0 ? 1 : f > 33 ? 2 : 0;
       return [{ level: lv, label: '체감온도', value: `${f1(f)}°C(산 아래 기준)`, effect: '고도가 100m 오를 때마다 대략 0.6°C 낮아집니다. 정상은 더 춥습니다.' }]; } },
   ],
-  charts: [{ key: 'feels', label: '체감온도', unit: '°C', max: 35, lines: [0] }, { key: 'gust', label: '돌풍', unit: 'm/s', max: 25, lines: [10, 15, 20] }, { key: 'rain', label: '강수', unit: 'mm/h', max: 6, lines: [1, 5], bars: true }],
+  charts: [{ key: 'feels', label: '체감온도', unit: '°C', max: 35, lines: [0] }, { key: 'gust', label: '돌풍', unit: 'm/s', max: 25, lines: [10, 15, 20] }, { key: 'rain', label: '강수', unit: 'mm/h', max: 6, lines: [1, 5], bars: true }, { key: 'temp', label: '기온(산 아래 기준)', unit: '°C', max: 35, lines: [0] }, { key: 'vis', label: '시정(안개)', unit: 'm', max: 30000, lines: [1000, 5000] }, { key: 'pop', label: '강수 확률', unit: '%', max: 100, lines: [30, 60] }],
 });
 
 export const fishing = mk({
@@ -149,7 +149,7 @@ export const fishing = mk({
       if (v.sst?.[i] != null) o.push({ level: 0, label: '수온', value: `${f1(v.sst[i])}°C`, effect: '어종마다 활발한 수온이 다릅니다.' });
       return o; } },
   ],
-  charts: [{ key: 'wave', label: '파도', unit: 'm', max: 3, lines: [1, 1.5, 2.5] }, { key: 'wind', label: '바람', unit: 'm/s', max: 15, lines: [6, 9, 12] }, { key: 'tide', label: '조위', unit: 'm', max: 3, lines: [] }],
+  charts: [{ key: 'wave', label: '파도', unit: 'm', max: 3, lines: [1, 1.5, 2.5] }, { key: 'wind', label: '바람', unit: 'm/s', max: 15, lines: [6, 9, 12] }, { key: 'tide', label: '조위', unit: 'm', max: 3, lines: [] }, { key: 'sst', label: '수온', unit: '°C', max: 30, lines: [] }, { key: 'rain', label: '강수', unit: 'mm/h', max: 4, lines: [1], bars: true }],
 });
 
 export const camping = mk({
@@ -166,5 +166,5 @@ export const camping = mk({
       if (sp != null && sp <= 2) o.push({ level: 1, label: '결로', value: `기온-이슬점 ${f1(sp)}°`, effect: '텐트 안쪽에 물이 맺힐 수 있습니다. 환기를 해 두십시오.' });
       return o; } },
   ],
-  charts: [{ key: 'temp', label: '기온', unit: '°C', max: 30, lines: [0] }, { key: 'gust', label: '돌풍', unit: 'm/s', max: 22, lines: [8, 13, 18] }, { key: 'rain', label: '강수', unit: 'mm/h', max: 10, lines: [1, 8], bars: true }],
+  charts: [{ key: 'temp', label: '기온', unit: '°C', max: 30, lines: [0] }, { key: 'gust', label: '돌풍', unit: 'm/s', max: 22, lines: [8, 13, 18] }, { key: 'rain', label: '강수', unit: 'mm/h', max: 10, lines: [1, 8], bars: true }, { key: 'dewSpread', label: '기온-이슬점(결로)', unit: '°C', max: 10, lines: [2], invert: true }, { key: 'feels', label: '체감온도', unit: '°C', max: 30, lines: [0] }, { key: 'cloud', label: '구름(별 보기)', unit: '%', max: 100, lines: [30, 70] }],
 });
