@@ -1005,3 +1005,16 @@ body.is-home .tabbar { background: var(--glass); backdrop-filter: blur(14px); bo
 main > * { animation: none; }
 .h2 .h2-map.maplibregl-map { position: absolute; inset: 0; width: 100%; height: 100%; }
 .cmp-c .badge { justify-self: start; } .cmp-more { justify-self: start; }
+.bb-here { margin-top: 6px; width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 9px; border-radius: 10px; background: var(--accent); color: var(--on-accent); font-weight: 750; }
+/* 화면 안 지도는 크게 */
+.mapbox .map.small, .map.small { height: min(62vh, 560px); }
+@media (min-width: 760px) { .mapbox .map.small, .map.small { height: min(66vh, 640px); } }
+.viewer-body .in-viewer .map.small, .viewer-body .in-viewer .map { height: 100% !important; }
+.h2-legend { display: none; position: absolute; z-index: 5; left: 20px; top: calc(150px + env(safe-area-inset-top)); margin: 0; padding: 6px 10px; border-radius: 8px; background: var(--glass); border: 1px solid var(--line); font-size: 11px; color: var(--fg-2); backdrop-filter: blur(10px); align-items: center; gap: 6px; }
+.h2-legend i { width: 28px; height: 6px; border-radius: 3px; background: linear-gradient(90deg, #05070a, #6b5a2a, #ffd56b, #fff7d6); }
+.h2.night[data-state="globe"] .h2-legend { display: inline-flex; }
+@media (min-width: 760px) { .h2-legend { left: 40px; top: 250px; } }
+.sky-wait { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 8px; color: var(--fg-3); text-align: center; padding: 24px; background: radial-gradient(80% 60% at 50% 60%, #101a2a, #05080d); }
+.sky-wait .ph { font-size: 34px; color: #b9a3ff; } .sky-wait p { margin: 0; font-size: var(--fs-sm); max-width: 26ch; color: #9fb0c0; }
+.sky3d { position: relative; }
+.h2 .h2-map canvas { opacity: 0; transition: opacity .9s var(--ease); } .h2 .h2-map.ready canvas { opacity: 1; }

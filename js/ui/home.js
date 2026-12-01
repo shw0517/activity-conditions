@@ -1,8 +1,8 @@
 // 첫 화면: 지구본에서 장소를 고르고(찍기·지명·주소·좌표) → 확대 전환 → 판정 카드 → 자세히 보기.
 // 지도 스타일은 하나(positron)를 쓰고 다크는 색만 바꾼다(라이트·다크에서 글씨 배치가 같다).
-import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261202040224';
-import { skillInfo } from '../engine/skill.js?v=20261202040224';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261202040224';
+import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261202040544';
+import { skillInfo } from '../engine/skill.js?v=20261202040544';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261202040544';
 
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
@@ -17,6 +17,7 @@ const ico = n => `<i class="ph ph-${n}" aria-hidden="true"></i>`;
 const km = (a, b) => { const R = 6371, r = Math.PI / 180, dl = (b.lat - a.lat) * r, dn = (b.lon - a.lon) * r; const h = Math.sin(dl / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dn / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); };
 const easeIO = t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const LIGHTS = 'https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_Black_Marble/default/2016-01-01/GoogleMapsCompatible_Level8/{z}/{y}/{x}.png';
 const SHOW = ['diving', 'scuba', 'astrophoto', 'surf', 'drone', 'camping', 'hike', 'fishing', 'paraglide', 'skydive', 'aviation'];
 const HOME_Z = 1.45;
 const store = { get: k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* */ } } };
@@ -82,6 +83,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
         <nav class="h2-acts" aria-label="종목"></nav>
       </div>
       <a class="h2-layers" href="#/map/layers" title="광해·바다·구름 지도">${ico('stack')}<span>레이어 지도</span></a>
+      <p class="h2-legend" aria-hidden="true"><i></i>밤 위성 불빛 · 밝을수록 광해, 어두운 곳의 보라 점이 별 사진 장소</p>
       <aside class="h2-sheet" aria-live="polite" aria-label="고른 장소의 판정"><button class="h2-grip" aria-label="크게/작게"></button><div class="h2-body" id="h2sheet"></div></aside>
     </div>`;
   const $ = s => root.querySelector(s), app = $('.h2');
@@ -94,9 +96,18 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
   // ---------- 종목 ----------
   const drawActs = () => {
     $('.h2-acts').innerHTML = SHOW.map(id => activityById(id)).filter(Boolean).map(a => `<button data-act="${a.id}" class="${a.id === act.id ? 'on' : ''}" aria-pressed="${a.id === act.id}">${ico(a.icon)}${esc(a.short)}</button>`).join('');
-    $('.h2-acts').querySelectorAll('[data-act]').forEach(b => b.onclick = () => { act = activityById(b.dataset.act); store.set('ac:homeAct', act.id); drawActs(); map?.getSource('spots')?.setData(spotsGeo()); if (chosen) show(chosen, false); });
+    $('.h2-acts').querySelectorAll('[data-act]').forEach(b => b.onclick = () => { act = activityById(b.dataset.act); store.set('ac:homeAct', act.id); drawActs(); map?.getSource('spots')?.setData(spotsGeo()); applyAct(); if (chosen) show(chosen, 'hop'); });
   };
   drawActs();
+  // 종목에 따라 바뀌는 지도: 별 사진이면 밤의 지구
+  function applyAct() {
+    const night = act.id === 'astrophoto';
+    app.classList.toggle('night', night);
+    if (!map?.getLayer('lights')) return;
+    map.setLayoutProperty('lights', 'visibility', night ? 'visible' : 'none');
+    map.setPaintProperty('spots', 'circle-color', night ? '#b9a3ff' : (getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#35d0c4'));
+    map.setPaintProperty('spots-glow', 'circle-color', night ? '#b9a3ff' : (getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#35d0c4'));
+  }
   if (initial?.place) { state = 'place'; app.dataset.state = 'place'; $('#h2sheet').innerHTML = `<div class="hs-sk"><span></span><span></span><span></span></div>`; }
 
   // ---------- 지도 ----------
@@ -107,15 +118,21 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     map.on('style.load', () => {
       try { map.setProjection({ type: 'globe' }); } catch { /* 평면 */ }
       paint(map, dark());
+      // 밤의 지구(별 사진): NASA 밤 위성 불빛. 밝을수록 광해가 크다. 글자 아래, 점 아래에 깐다.
+      const firstSym = map.getStyle().layers.find(l => l.type === 'symbol')?.id;
+      map.addSource('lights', { type: 'raster', tiles: [LIGHTS], tileSize: 256, maxzoom: 8, attribution: 'NASA GIBS Black Marble' });
+      map.addLayer({ id: 'lights', type: 'raster', source: 'lights', layout: { visibility: 'none' }, paint: { 'raster-opacity': 0.95, 'raster-fade-duration': 300 } }, firstSym);
       map.addSource('spots', { type: 'geojson', data: spotsGeo() });
       const c = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#35d0c4';
       map.addLayer({ id: 'spots-glow', type: 'circle', source: 'spots', paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 1, 6, 8, 16], 'circle-color': c, 'circle-opacity': 0.2, 'circle-blur': 0.7 } });
       map.addLayer({ id: 'spots', type: 'circle', source: 'spots', paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 1, 2.4, 8, 6.5], 'circle-color': c, 'circle-stroke-width': 1.2, 'circle-stroke-color': dark() ? '#05090d' : '#ffffff' } });
+      applyAct();
     });
     map.setPadding(homePad());
     let first = true;
     map.on('style.load', () => { if (!first) return; first = false; if (initial?.place) show(initial.place, 'quick'); });
-    map.on('load', () => { if (!initial?.place) spin(); });
+    map.on('load', () => { $('#h2map').classList.add('ready'); if (!initial?.place) spin(); });
+    setTimeout(() => $('#h2map')?.classList.add('ready'), 6000);   // 느린 연결에서도 언젠가는 보이게
     map.on('moveend', spin);
     ['mousedown', 'touchstart', 'wheel'].forEach(ev => map.getCanvas().addEventListener(ev, pauseSpin, { passive: true }));
     map.on('click', 'spots', e => { e.preventDefault(); const p = places.find(x => x.id === e.features[0].properties.id); if (p) pick(p, true); });

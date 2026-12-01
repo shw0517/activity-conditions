@@ -102,6 +102,7 @@ export async function mountMap(el, { places = [], dark, onPick, onPlace, center,
   let readyRes; const ready = new Promise(r => (readyRes = r));
   const setup = () => {
     if (map.getSource('dirs')) return;
+    labelOrig.clear();
     try { map.setProjection({ type: 'globe' }); } catch { /* 평면 */ }
     if (base === 'dark') tuneDark(map);
     setSky(map, base);
@@ -207,6 +208,7 @@ export async function mountMap(el, { places = [], dark, onPick, onPlace, center,
   function vis(id, on) { if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none'); }
   // 폰에서는 바탕을 바꿀 때 저절로 펼쳐지는 출처 상자를 다시 접는다(i 를 누르면 볼 수 있다)
   const foldAttrib = () => { if (innerWidth <= 600) [300, 1200].forEach(t => setTimeout(() => el.querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show'), t)); };
+  const labelOrig = new Map();
   function applyOverlay() {
     foldAttrib();
     vis('sat', overlay === 'sat'); vis('lights', overlay === 'lights' || overlay === 'star');
@@ -214,6 +216,18 @@ export async function mountMap(el, { places = [], dark, onPick, onPlace, center,
     vis('storms', overlay === 'clouds'); vis('storms-label', overlay === 'clouds');
     vis('field', overlay === 'star' || overlay === 'sea');
     vis('grid-dot', overlay === 'sea');
+    // 사진(위성·구름·불빛)을 깔면 지명은 흰 글자 + 어두운 테두리로 바꿔 뭉개지지 않게 한다
+    const photo = ['sat', 'clouds', 'starfar', 'lights', 'star'].includes(overlay) || satOn;
+    for (const l of map.getStyle().layers) {
+      if (l.type !== 'symbol' || !l.layout?.['text-field'] || /^(pl-|dirs|storms)/.test(l.id)) continue;
+      if (!labelOrig.has(l.id)) labelOrig.set(l.id, { c: map.getPaintProperty(l.id, 'text-color'), h: map.getPaintProperty(l.id, 'text-halo-color'), w: map.getPaintProperty(l.id, 'text-halo-width') });
+      const o = labelOrig.get(l.id);
+      try {
+        map.setPaintProperty(l.id, 'text-color', photo ? '#f4f8fa' : o.c);
+        map.setPaintProperty(l.id, 'text-halo-color', photo ? 'rgba(6,10,14,.85)' : o.h);
+        map.setPaintProperty(l.id, 'text-halo-width', photo ? 1.4 : o.w);
+      } catch { /* 층마다 다르면 넘어간다 */ }
+    }
   }
   function placeField(f) {
     field = f;
