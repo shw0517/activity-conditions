@@ -706,3 +706,36 @@ input[type=number] { -moz-appearance: textfield; appearance: textfield; }
 .grp-a { padding: 6px 16px; font-size: var(--fs-xs); font-weight: 650; color: var(--fg-3); background: var(--surface-2); }
 .grp-n .list { margin: 0; border-radius: 0; }
 .spotbar .seg { display: flex; flex-wrap: nowrap; width: max-content; max-width: 100%; } .spotbar .seg button { white-space: nowrap; flex: 0 0 auto; }
+/* 모바일: 장소 줄 이름이 눌려 세로로 쌓이지 않게 */
+.list .txt { flex: 1 1 8em; min-width: 7em; }
+.list .txt b, .list .txt small { overflow-wrap: anywhere; }
+.list .end { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; min-width: 0; }
+@media (max-width: 600px) {
+  .list a:has(.end .badge:nth-child(3)) { flex-wrap: wrap; row-gap: 8px; }
+  .list a:has(.end .badge:nth-child(3)) .end { order: 3; flex-basis: 100%; justify-content: flex-start; }
+  .list a:has(.end .badge:nth-child(3)) .chev { order: 2; }
+}
+/* 폰: 지도 위 버튼을 작게, 검색은 돋보기 하나로 접어 두고 누르면 펼친다(지도를 덜 가리게) */
+@media (max-width: 600px) {
+  .map-ui.top { top: 8px; right: 46px; }
+  .map-ui .seg button { padding: 5px 9px; font-size: 12px; }
+  .map-ui .seg .ph { font-size: 13px; }
+  .map-ui.search { top: 46px; left: 8px; right: auto; z-index: 4; }
+  .search.small { width: 34px; height: 34px; padding: 0; justify-content: center; gap: 0; transition: width .18s ease; overflow: hidden; }
+  .search.small input { width: 0; padding: 0; border: 0; opacity: 0; }
+  .search.small:focus-within { width: calc(100vw - 72px); max-width: none; padding: 0 12px; gap: 8px; justify-content: flex-start; }
+  .search.small:focus-within input { width: 100%; opacity: 1; }
+  .map-ui.filters { top: 46px; left: 48px; right: 46px; }
+  .map-ui.search:focus-within ~ .map-ui.filters, .mapwrap:has(.search.small:focus-within) .map-ui.filters { visibility: hidden; }
+  .actfilter { gap: 5px; }
+  .actfilter button { padding: 4px 9px; font-size: 11px; gap: 5px; box-shadow: 0 1px 3px rgba(0,0,0,.15); }
+  .actfilter button i { width: 7px; height: 7px; }
+  .map-ui.bottom { bottom: 22px; }
+  .map-ui.bottom .seg button { padding: 5px 9px; font-size: 12px; }
+  .fab { width: 34px; height: 34px; }
+  .fab .ph { font-size: 16px; }
+  /* 확대·축소는 손가락으로 하니 버튼 묶음은 숨기고 내 위치만 남긴다 */
+  .home .maplibregl-ctrl-top-right .maplibregl-ctrl-group:has(.maplibregl-ctrl-zoom-in) { display: none; }
+}
+/* 검색을 감싼 칸(map-ui search)에 검색창 모양이 겹쳐 붙지 않게 */
+.map-ui.search { background: none; border: 0; padding: 0; height: auto; box-shadow: none; }
