@@ -3,8 +3,10 @@
 const SUITS = [1.5, 3, 5, 7].map(t => ({ label: `${t}mm`, name: `슈트 ${t}mm`, specs: { thick_mm: t } }));
 export const GEAR_TYPES = {
   astrophoto: [
-    { id: 'camera', name: '카메라', specs: [['pitch_um', '화소 크기', '㎛'], ['crop', '크롭 배율', '']] },
-    { id: 'lens', name: '렌즈', specs: [['focal', '초점 거리', 'mm'], ['aperture', '최대 조리개', 'F']] },
+    // 별 사진은 바디만큼 렌즈가 중요하다. 카메라를 넣을 때 렌즈를 같은 칸에서 함께 넣는다(pair).
+    { id: 'camera', name: '카메라 바디 + 렌즈', specs: [['pitch_um', '화소 크기', '㎛'], ['crop', '크롭 배율', '']], pair: 'lens' },
+    { id: 'lens', name: '렌즈만 추가', specs: [['focal', '초점 거리', 'mm'], ['aperture', '최대 조리개', 'F']] },
+    { id: 'tracker', name: '적도의(별 추적기)', specs: [['payload_kg', '적재 무게', 'kg']] },
     { id: 'other', name: '기타(삼각대·열선 등)', specs: [] },
   ],
   drone: [

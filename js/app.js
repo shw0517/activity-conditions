@@ -1,22 +1,22 @@
 // 화면 흐름: 앱 이름 → 장소(지도)로 볼까/활동으로 볼까 → 상세(판정 → 시간 프로필 → 관문별 근거 → 그림)
 // 앱 화면 글은 정보 전달용이다: 결론은 "~입니다"체, 근거는 개조식.
-import { PLACES, placeById, pointId, loadSpots } from './places.js?v=20261201183245';
-import { ACTIVITIES, activityById } from './activities/index.js?v=20261201183245';
-import { fetchConditions, SOURCE_CREDIT } from './sources/openmeteo.js?v=20261201183245';
-import { derive, buildDays, nextSummary, bestWindow, summarize, LEVELS, local, hhmm } from './engine/engine.js?v=20261201183245';
-import { lineChart, lineChartFull, compass, tideChart, skyChart, nightFacts } from './ui/graphics.js?v=20261201183245';
-import { mountMap, latestCloudTime, baseSwitch } from './ui/map.js?v=20261201183245';
-import { buildField, waveWord, MIN_ZOOM } from './ui/quickmaps.js?v=20261201183245';
-import { openViewer } from './ui/viewer.js?v=20261201183245';
-import { sectionsOf } from './activities/hub.js?v=20261201183245';
-import { GUIDES } from './activities/guides.js?v=20261201183245';
-import { diagram } from './ui/diagrams.js?v=20261201183245';
-import { typesOf, myGear, saveGear, overdue } from './gear.js?v=20261201183245';
-import { renderTools, wireTools, TOOLS } from './ui/tools.js?v=20261201183245';
-import { moonPos, gcPos } from './engine/astro.js?v=20261201183245';
+import { PLACES, placeById, pointId, loadSpots } from './places.js?v=20261201183917';
+import { ACTIVITIES, activityById } from './activities/index.js?v=20261201183917';
+import { fetchConditions, SOURCE_CREDIT } from './sources/openmeteo.js?v=20261201183917';
+import { derive, buildDays, nextSummary, bestWindow, summarize, LEVELS, local, hhmm } from './engine/engine.js?v=20261201183917';
+import { lineChart, lineChartFull, compass, tideChart, skyChart, nightFacts, nightFull } from './ui/graphics.js?v=20261201183917';
+import { mountMap, latestCloudTime, baseSwitch } from './ui/map.js?v=20261201183917';
+import { buildField, waveWord, MIN_ZOOM } from './ui/quickmaps.js?v=20261201183917';
+import { openViewer } from './ui/viewer.js?v=20261201183917';
+import { sectionsOf } from './activities/hub.js?v=20261201183917';
+import { GUIDES } from './activities/guides.js?v=20261201183917';
+import { diagram } from './ui/diagrams.js?v=20261201183917';
+import { typesOf, myGear, saveGear, overdue } from './gear.js?v=20261201183917';
+import { renderTools, wireTools, TOOLS } from './ui/tools.js?v=20261201183917';
+import { moonPos, gcPos, sunAlt, moonIllum } from './engine/astro.js?v=20261201183917';
 
 const APP_NAME = '액티비티 조건';   // 가칭
-const BUILD = '20261201183245';   // tools/stamp.py 가 올릴 때마다 바꾼다
+const BUILD = '20261201183917';   // tools/stamp.py 가 올릴 때마다 바꾼다
 
 // 새 버전 확인: 폰이 옛 파일을 들고 있으면 알리고, 누르면 새 주소로 다시 연다(주소가 바뀌면 새로 받는다)
 if (BUILD !== 'dev') fetch(`version.json?t=${Date.now()}`, { cache: 'no-store' }).then(r => r.json()).then(({ v }) => {
@@ -418,7 +418,7 @@ function activitySection(a, secId, item) {
       document.getElementById('skyname').textContent = p.name;
       const box = document.getElementById('csky');
       sky?.dispose(); box.innerHTML = '';
-      import('./ui/sky3d.js?v=20261201183245').then(mm => mm.mountSky(box, { lat: p.lat, lon: p.lon, ms: tonight() })).then(c => { sky = c; }).catch(() => { box.innerHTML = '<p class="muted" style="padding:16px">3D 하늘을 열지 못했습니다.</p>'; });
+      import('./ui/sky3d.js?v=20261201183917').then(mm => mm.mountSky(box, { lat: p.lat, lon: p.lon, ms: tonight() })).then(c => { sky = c; }).catch(() => { box.innerHTML = '<p class="muted" style="padding:16px">3D 하늘을 열지 못했습니다.</p>'; });
     };
     if (ps[0]) showSky(ps[0]);
     document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { sky?.setMode(b.dataset.mode); document.querySelectorAll('[data-mode]').forEach(x => x.classList.toggle('on', x === b)); });
@@ -542,11 +542,13 @@ function activitySection(a, secId, item) {
 
 
 // 내 장비: 종류를 고르고 이름을 치면 공개 사양 목록(data/gear.json)에서 찾아 채운다. 판정·계산·기록에서 불러 쓴다.
-const USES = { aircraft: '경비행기 판정의 바람 비교', canopy: '날개 하중 계산, 지상풍 판정 메모', wing: '활공 거리 계산기(활공비)', board: '기록에 붙이기', bag: '캠핑 밤 기온 판정, 침낭 보온 계산기', mat: '기록에 붙이기', fins: '기록에 붙이기', camera: '노출 계산기(화소 크기·크롭)', lens: '노출 계산기(초점 거리·조리개)', drone: '드론 판정의 바람 기준, 귀환 계산기', suit: '다이빙 판정의 수온 옆에 표시', tank: '공기 소모량 계산기', computer: '로그 파일 가져오기(다음 단계)', other: '기록에 쓴 장비로 붙이기' };
+const USES = { aircraft: '경비행기 판정의 바람 비교', canopy: '날개 하중 계산, 지상풍 판정 메모', wing: '활공 거리 계산기(활공비)', board: '기록에 붙이기', bag: '캠핑 밤 기온 판정, 침낭 보온 계산기', mat: '기록에 붙이기(R값이 높을수록 바닥 냉기를 막습니다)', fins: '기록에 붙이기', camera: '노출 계산기, 상세 화면의 촬영 설정(화소 크기·크롭)', lens: '노출 계산기, 상세 화면의 촬영 설정(초점 거리·조리개)', tracker: '상세 화면의 촬영 설정(추적 노출)', drone: '드론 판정의 바람 기준, 귀환 계산기', suit: '다이빙 판정의 수온 옆에 표시', tank: '공기 소모량 계산기', computer: '로그 파일 가져오기', other: '기록에 쓴 장비로 붙이기' };
 let gearDbP;
 const gearDb = () => (gearDbP ||= fetch(`data/gear.json?v=${BUILD}`).then(r => (r.ok ? r.json() : {})).catch(() => ({})));
-const DB_KEY = { camera: 'cameras', lens: 'lenses', drone: 'drones', computer: 'divecomputers' };
-const DB_MAP = { camera: { pitch_um: 'pitch_um', crop: 'crop' }, lens: { focal: 'focal', aperture: 'aperture' }, drone: { wind_ms: 'wind_ms', flight_min: 'flight_min', mass_g: 'mass_g' } };
+const DB_KEY = { camera: 'cameras', lens: 'lenses', drone: 'drones', computer: 'divecomputers', tracker: 'trackers', aircraft: 'aircraft', canopy: 'canopies', wing: 'paragliders', bag: 'sleepingbags', mat: 'mats' };
+const DB_MAP = { camera: ['pitch_um', 'crop'], lens: ['focal', 'aperture'], drone: ['wind_ms', 'flight_min', 'speed_ms', 'mass_g'], tracker: ['payload_kg'], aircraft: ['xwind_kt', 'cruise_kt'], wing: ['glide'], bag: ['comfort_c'], mat: ['r_value'] };
+// 모델 이름 비교: α·알파·Alpha 표기, 띄어쓰기, 하이픈 차이를 무시한다(A7C II = α7C II = Alpha 7C II)
+const normName = v => String(v || '').toLowerCase().replace(/α|알파|alpha\s*/g, 'a').replace(/ilce-?/g, '').replace(/[\s\-_.]/g, '');
 async function gearPage(a, s, opts) {
   const types = typesOf(a.id);
   frame(s.name, `
@@ -555,9 +557,8 @@ async function gearPage(a, s, opts) {
       <form id="gf">
         <label><span>종류</span><select name="type">${types.map(t => `<option value="${t.id}">${t.name}</option>`).join('')}</select></label>
         <div class="chips-row wrap" id="presets"></div>
-        <label><span>이름(모델)</span><input name="name" list="gearlist" required autocomplete="off" placeholder="모델 이름을 치면 목록에서 찾습니다"></label>
-        <datalist id="gearlist"></datalist>
-        <div id="specs" class="tool-in" style="padding:0"></div>
+        <div class="gear-part" id="main"></div>
+        <div class="gear-part" id="pair"></div>
         <label><span>마지막 점검일</span><input name="checked" type="date"></label>
         <p class="hint" id="uses"></p>
         <button class="chipbtn big" type="submit">${icon('plus')}장비 추가</button>
@@ -566,43 +567,67 @@ async function gearPage(a, s, opts) {
     <h2 class="sec-title">내 장비 <small id="cnt"></small></h2>
     <ul class="list panel" id="gl"></ul>`, opts);
   const f = document.getElementById('gf'), db = await gearDb();
-  const drawSpecs = () => {
-    const t = types.find(x => x.id === f.type.value);
-    document.getElementById('specs').innerHTML = t.specs.map(([k, n, u]) => `<label><span>${n}</span><span class="inp"><input name="s_${k}" type="number" step="any" inputmode="decimal">${u ? `<em>${u}</em>` : ''}</span></label>`).join('');
-    document.getElementById('uses').textContent = `쓰이는 곳: ${USES[t.id] || USES.other}`;
+  const notes = {};
+  const showNotes = t => { document.getElementById('uses').innerHTML = [`쓰이는 곳: ${esc(USES[t.id] || USES.other)}`, ...Object.values(notes).filter(Boolean)].join('<br>'); };
+  // 한 부분(바디 또는 렌즈): 이름 칸 + 목록 + 사양 칸. pre 는 입력 이름 앞머리
+  const part = (t, pre, title) => {
     const list = db[DB_KEY[t.id]] || [];
-    document.getElementById('gearlist').innerHTML = list.map(x => `<option value="${esc(x.name)}">`).join('');
-    f.name.placeholder = list.length ? `모델 이름을 치면 ${list.length}개 목록에서 찾습니다` : (t.presets ? '위에서 고르거나 직접 적습니다' : '직접 적습니다');
+    const ph = list.length ? `모델 이름을 치면 ${list.length}개 목록에서 찾습니다` : (t.presets ? '위에서 고르거나 직접 적습니다' : '직접 적습니다');
+    return `${title ? `<h3 class="part-h">${title}</h3>` : ''}<label><span>${t.id === 'lens' && pre === 'p' ? '렌즈(모델)' : t.id === 'camera' ? '바디(모델)' : '이름(모델)'}</span><input name="${pre}_name" list="${pre}_list" ${pre === 'm' ? 'required' : ''} autocomplete="off" placeholder="${ph}"></label>
+      <datalist id="${pre}_list">${list.map(x => `<option value="${esc(x.name)}">`).join('')}</datalist>
+      <div class="chips-row wrap" id="${pre}_sizes"></div>
+      <div class="tool-in" style="padding:0">${t.specs.map(([k, n, u]) => `<label><span>${n}</span><span class="inp"><input name="${pre}_${k}" type="number" step="any" inputmode="decimal">${u ? `<em>${u}</em>` : ''}</span></label>`).join('')}</div>`;
+  };
+  // 목록에서 고르면 공개 사양을 채운다. 크기가 여럿인 장비(캐노피)는 크기를 고르게 한다.
+  const wire = (t, pre) => {
+    const inp = f[`${pre}_name`];
+    inp.oninput = inp.onchange = () => {
+      const q = normName(inp.value), hit = q && (db[DB_KEY[t.id]] || []).find(x => normName(x.name) === q);
+      const sz = document.getElementById(`${pre}_sizes`); sz.innerHTML = '';
+      if (!hit) { notes[pre] = ''; showNotes(cur()); return; }
+      const missing = [];
+      for (const k of DB_MAP[t.id] || []) { const el = f[`${pre}_${k}`]; if (!el) continue; if (hit[k] != null) el.value = hit[k]; else { el.value = ''; missing.push(t.specs.find(sp => sp[0] === k)?.[1]); } }
+      if (Array.isArray(hit.sizes) && f[`${pre}_size_sqft`]) {
+        sz.innerHTML = `<span class="hint" style="margin:0">크기</span>` + hit.sizes.map(v => `<button type="button" class="chipbtn" data-sz="${v}">${v}</button>`).join('');
+        sz.querySelectorAll('[data-sz]').forEach(b => b.onclick = () => { f[`${pre}_size_sqft`].value = b.dataset.sz; sz.querySelectorAll('[data-sz]').forEach(x => x.classList.toggle('on', x === b)); });
+      }
+      const extra = [hit.level, hit.en, hit.fill, hit.modes && `모드 ${hit.modes.join('·')}`].filter(Boolean).join(' · ');
+      notes[pre] = `${esc(hit.name)}: 공개 사양을 채웠습니다${extra ? ` (${esc(extra)})` : ''}${hit.src ? ` · <a href="${esc(hit.src)}" target="_blank" rel="noopener">출처</a>` : ''}.${missing.length ? ` ${esc(missing.join(', '))}은(는) 공개 자료에 없어 직접 적어 주십시오.` : ''}`;
+      showNotes(cur());
+    };
+  };
+  const cur = () => types.find(x => x.id === f.type.value);
+  const drawSpecs = () => {
+    const t = cur(), pt = t.pair ? types.find(x => x.id === t.pair) : null;
+    for (const k in notes) delete notes[k];
+    document.getElementById('main').innerHTML = part(t, 'm', pt ? '바디' : '');
+    document.getElementById('pair').innerHTML = pt ? part(pt, 'p', '렌즈') + '<p class="hint" style="margin:0">렌즈가 여러 개면 종류에서 "렌즈만 추가"로 더 넣습니다.</p>' : '';
+    wire(t, 'm'); if (pt) wire(pt, 'p');
+    showNotes(t);
     const pr = document.getElementById('presets');
     pr.innerHTML = (t.presets || []).map((x, k) => `<button type="button" class="chipbtn" data-pre="${k}">${esc(x.label)}</button>`).join('');
-    pr.querySelectorAll('[data-pre]').forEach(b => b.onclick = () => { const x = t.presets[+b.dataset.pre]; f.name.value = x.name; for (const [k, v] of Object.entries(x.specs || {})) if (f[`s_${k}`]) f[`s_${k}`].value = v; });
+    pr.querySelectorAll('[data-pre]').forEach(b => b.onclick = () => { const x = t.presets[+b.dataset.pre]; f.m_name.value = x.name; for (const [k, v] of Object.entries(x.specs || {})) if (f[`m_${k}`]) f[`m_${k}`].value = v; });
   };
   f.type.onchange = drawSpecs; drawSpecs();
-  // 목록에서 고르면 공개 사양을 자동으로 채운다. 비어 있는 사양은 알려 준다.
-  f.name.oninput = f.name.onchange = () => {
-    const t = f.type.value, hit = (db[DB_KEY[t]] || []).find(x => x.name.toLowerCase() === f.name.value.trim().toLowerCase());
-    const note = document.getElementById('uses');
-    if (!hit || !DB_MAP[t]) return;
-    const missing = [];
-    for (const [k, dk] of Object.entries(DB_MAP[t])) { if (!f[`s_${k}`]) continue; if (hit[dk] != null) f[`s_${k}`].value = hit[dk]; else { f[`s_${k}`].value = ''; missing.push(types.find(x => x.id === t).specs.find(sp => sp[0] === k)?.[1]); } }
-    note.innerHTML = `${esc(hit.name)}: 공개 사양을 채웠습니다${hit.src ? ` (<a href="${esc(hit.src)}" target="_blank" rel="noopener">출처</a>)` : ''}.${missing.length ? ` ${esc(missing.join(', '))}은(는) 공개 자료에 없어 직접 적어 주십시오.` : ''}`;
-  };
   const draw = () => {
     const l = myGear(a.id);
     document.getElementById('cnt').textContent = l.length;
     document.getElementById('gl').innerHTML = l.length ? l.map((g, k) => {
       const t = types.find(x => x.id === g.type) || { name: '장비', specs: [] };
       const sp = t.specs.filter(([key]) => g.specs?.[key]).map(([key, n, u]) => `${n} ${g.specs[key]}${u}`).join(' · ');
-      return `<li><div class="row"><span class="txt"><b>${esc(g.name)}</b><small>${esc(t.name)}${sp ? ' · ' + esc(sp) : ''}</small><small class="cond">쓰이는 곳: ${esc(USES[g.type] || USES.other)}</small>${overdue(g) ? '<small style="color:var(--warn)">점검한 지 1년이 넘었습니다</small>' : ''}</span><button class="icon-btn" data-del="${k}" aria-label="지우기">${icon('trash')}</button></div></li>`;
+      const kind = g.type === 'camera' ? '바디' : g.type === 'lens' ? '렌즈' : t.name;
+      return `<li><div class="row"><span class="txt"><b>${esc(g.name)}</b><small>${esc(kind)}${sp ? ' · ' + esc(sp) : ''}</small><small class="cond">쓰이는 곳: ${esc(USES[g.type] || USES.other)}</small>${overdue(g) ? '<small style="color:var(--warn)">점검한 지 1년이 넘었습니다</small>' : ''}</span><button class="icon-btn" data-del="${k}" aria-label="지우기">${icon('trash')}</button></div></li>`;
     }).join('') : '<li><div class="row muted">아직 없습니다.</div></li>';
     document.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { const x = myGear(a.id); x.splice(+b.dataset.del, 1); saveGear(a.id, x); draw(); });
   };
   draw();
   f.onsubmit = e => {
     e.preventDefault();
-    const t = types.find(x => x.id === f.type.value), specs = {};
-    t.specs.forEach(([k]) => { const v = f[`s_${k}`].value; if (v !== '') specs[k] = +v; });
-    const l = myGear(a.id); l.push({ type: t.id, name: f.name.value.trim(), specs, checked: f.checked.value || null }); saveGear(a.id, l);
+    const t = cur(), l = myGear(a.id), checked = f.checked.value || null;
+    const take = (tt, pre) => { const specs = {}; tt.specs.forEach(([k]) => { const v = f[`${pre}_${k}`].value; if (v !== '') specs[k] = +v; }); return { type: tt.id, name: f[`${pre}_name`].value.trim(), specs, checked }; };
+    l.push(take(t, 'm'));
+    if (t.pair && f.p_name.value.trim()) l.push(take(types.find(x => x.id === t.pair), 'p'));
+    saveGear(a.id, l);
     f.reset(); drawSpecs(); draw();
   };
 }
@@ -738,13 +763,16 @@ async function detail(pid, aid) {
   const days = buildDays(a, data, pl);
   if (!days.length) { document.getElementById('d').innerHTML = '<p class="muted">계산할 시간이 없습니다.</p>'; return; }
   const night = a.window.to <= a.window.from;
-  let di = 0, hi = null, pane = 'why';
-  // 상세 아래쪽은 탭으로 나눈다: 근거 / 시간별 값 / 하늘(별 사진) / 현장 지도
+  let di = 0, hi = null, pane = 'all';
+  // 상세 아래쪽: "전체"는 전부를 순서대로 깐다(근거 → 현장 지도 → 하늘 → 촬영 설정 → 시간별 값). 나머지 탭은 하나씩.
+  const astro = a.id === 'astrophoto';
   const PANES = [
+    { id: 'all', name: '전체', icon: 'rows', show: true },
     { id: 'why', name: '근거', icon: 'list-checks', show: true },
-    { id: 'charts', name: '시간별 값', icon: 'chart-line', show: true },
-    { id: 'sky', name: '하늘', icon: 'moon-stars', show: a.id === 'astrophoto' },
     { id: 'map', name: '현장 지도', icon: 'map-trifold', show: true },
+    { id: 'sky', name: '하늘', icon: 'moon-stars', show: astro },
+    { id: 'shoot', name: '촬영 설정', icon: 'camera', show: astro },
+    { id: 'charts', name: '시간별 값', icon: 'chart-line', show: true },
   ];
   const host = document.getElementById('d');
   host.style.display = 'contents';
@@ -804,9 +832,11 @@ async function detail(pid, aid) {
       ${(() => { const past = (store.get(`log:${a.id}`) || []).filter(e => e.place === p.id).slice(-3).reverse();
         return past.length ? `<section class="panel" data-pane="why"><div class="panel-h"><h2>이 장소 내 기록</h2><small>지난번 조건과 비교</small></div>
           <ul class="list">${past.map(e => `<li><div class="row"><span class="txt"><b>${esc(e.title)}</b><small>${esc(e.detail)}</small>${e.cond ? `<small class="cond">${esc(e.cond)}</small>` : ''}</span></div></li>`).join('')}</ul></section>` : ''; })()}
-      <div data-pane="sky"><div id="slot-sky"></div></div>
       <div data-pane="map"><div id="slot-map"></div></div>
+      <div data-pane="sky"><div id="slot-sky"></div></div>
+      ${astro ? `<section class="panel" data-pane="shoot" id="shoot">${shootPanel(h)}</section>` : ''}
 
+      <h2 class="sec-title" data-pane="charts">시간별 값 <small>그림을 누르면 크게 봅니다</small></h2>
       <section class="figs" data-pane="charts">
         ${a.id === 'astrophoto' && skyFailed ? skyChart(h.ms, pl, data.offset) : ''}
         ${a.id === 'astrophoto' ? nightFacts(day, data, pl, hhmm) : ''}
@@ -817,7 +847,7 @@ async function detail(pid, aid) {
       ${status(data)}
       <p class="criteria">${criteria(a)}</p>`;
     const showPane = () => {
-      host.querySelectorAll('[data-pane]').forEach(el => (el.hidden = el.dataset.pane !== pane));
+      host.querySelectorAll('[data-pane]').forEach(el => (el.hidden = pane !== 'all' && el.dataset.pane !== pane));
       host.querySelectorAll('[data-pane-btn]').forEach(b => { b.classList.toggle('on', b.dataset.paneBtn === pane); b.setAttribute('aria-selected', b.dataset.paneBtn === pane); });
       requestAnimationFrame(() => { skyCtl?.resize(); mapCtl?.resize(); });
     };
@@ -826,6 +856,7 @@ async function detail(pid, aid) {
     host.querySelectorAll('[data-day]').forEach(b => b.onclick = () => { di = +b.dataset.day; hi = null; render(); });
     host.querySelectorAll('[data-hr]').forEach(b => b.onclick = () => { hi = +b.dataset.hr; render(); });
     // 그림마다 크게 보기
+    wireShoot();
     host.querySelectorAll('.figs .fig').forEach(f => {
       const b = document.createElement('button'); b.className = 'icon-btn fig-zoom'; b.setAttribute('aria-label', '크게 보기'); b.innerHTML = icon('arrows-out');
       const title = f.querySelector('figcaption span')?.textContent || '그림';
@@ -833,6 +864,7 @@ async function detail(pid, aid) {
       // 값 곡선은 크게 볼 때 7일 전체, 시간마다 값, 기준선의 뜻까지 담은 다른 그래프로 연다
       b.onclick = () => spec
         ? openViewer({ title: `${title} · 7일`, node: lineChartFull(spec, days, data, a) })
+        : f.dataset.night ? openViewer({ title: '이 밤 자세히', node: nightFull(day, data, pl, hhmm, h.ms) })
         : openViewer({ title, node: f, zoomable: true });
       f.appendChild(b);
     });
@@ -841,6 +873,49 @@ async function detail(pid, aid) {
     host.querySelector('#slot-map').replaceWith(mapBox());
     updateOverlays(h);
   };
+
+  // ----- 촬영 설정: 내 바디·렌즈로 노출 시간, 화각에 은하수 중심과 지평선이 같이 들어오는지 -----
+  let lensK = 0;
+  function shootPanel(h) {
+    const gear = myGear('astrophoto');
+    const body = gear.find(g => g.type === 'camera'), lenses = gear.filter(g => g.type === 'lens'), tracker = gear.find(g => g.type === 'tracker');
+    const lens = lenses[Math.min(lensK, lenses.length - 1)];
+    const mine = !!(body && lens);
+    const pitch = +body?.specs?.pitch_um || 5.9, crop = +body?.specs?.crop || 1, fl = +lens?.specs?.focal || 20, N = +lens?.specs?.aperture || 1.8;
+    const npf = (35 * N + 30 * pitch) / fl, r500 = 500 / (fl * crop);
+    const sensorW = 36 / crop, sensorH = 24 / crop;
+    const fovW = 2 * Math.atan(sensorW / (2 * fl)) * 180 / Math.PI, fovH = 2 * Math.atan(sensorH / (2 * fl)) * 180 / Math.PI;
+    const g = gcPos(h.ms, p.lat, p.lon), mo = moonPos(h.ms, p.lat, p.lon), illum = Math.round(100 * (moonIllum(h.ms)));
+    const DIR = ['북', '북동', '동', '남동', '남', '남서', '서', '북서'], dn = d => DIR[Math.round(d / 45) % 8];
+    const iso = N <= 2 ? '1600~3200' : N <= 2.8 ? '3200~6400' : '6400 이상';
+    const moonBright = mo.altitude > 0 && illum > 30;
+    let frame_;
+    if (g.altitude <= 0) frame_ = `이 시간에는 은하수 중심이 지평선 아래(${dn(g.azimuth)} 쪽)에 있습니다. 은하수 띠의 다른 부분은 보일 수 있습니다.`;
+    else if (g.altitude + 3 <= fovH) frame_ = `가로로 찍으면 은하수 중심(높이 ${Math.round(g.altitude)}°)과 지평선이 한 장에 들어옵니다(세로 화각 ${Math.round(fovH)}°).`;
+    else if (g.altitude + 3 <= fovW) frame_ = `세로로 세워 찍으면 은하수 중심(높이 ${Math.round(g.altitude)}°)과 지평선이 한 장에 들어옵니다(세로로 세웠을 때 화각 ${Math.round(fovW)}°). 가로로는 들어오지 않습니다.`;
+    else frame_ = `은하수 중심이 높아(${Math.round(g.altitude)}°) 이 렌즈로는 지평선과 한 장에 담기지 않습니다. 파노라마로 여러 장을 이어 붙이거나 더 넓은 렌즈를 씁니다.`;
+    return `<div class="panel-h"><h2>촬영 설정</h2><small>${mine ? '내 장비 기준' : '예시 장비 기준'} · ${hhmm(h.ms, data.offset)}</small></div>
+      <div class="shoot">
+        <div class="kit">${mine ? `<b>${esc(body.name)}</b>${lenses.length > 1 ? `<span class="chips-row wrap">${lenses.map((l, k) => `<button class="chipbtn ${l === lens ? 'on' : ''}" data-lens="${k}">${esc(l.name)}</button>`).join('')}</span>` : `<span>${esc(lens.name)}</span>`}`
+          : `<span>풀프레임 · ${fl}mm F${N} 예시입니다. <a href="#/activity/astrophoto/gear">내 바디와 렌즈를 넣으면</a> 그 값으로 바뀝니다.</span>`}</div>
+        <dl class="tool-out">
+          <div><dt>최대 노출(별이 점으로)</dt><dd>${Math.round(npf * 10) / 10}초</dd><small>NPF 규칙 · 느슨하게 보면 ${Math.round(r500 * 10) / 10}초(500 규칙)</small></div>
+          <div><dt>조리개</dt><dd>F${N}</dd><small>최대 개방. 주변부 별이 늘어지면 한 단계 조입니다</small></div>
+          <div><dt>시작 ISO</dt><dd>${iso}</dd><small>${moonBright ? `달이 떠 있고 밝기 ${illum}%라 한 단계 낮춰도 됩니다` : '어두운 하늘 기준'}. 사진을 보고 조정합니다</small></div>
+          <div><dt>화각</dt><dd>${Math.round(fovW)}° × ${Math.round(fovH)}°</dd><small>초점 거리 ${fl}mm${crop !== 1 ? ` · 크롭 ${crop}` : ''}</small></div>
+        </dl>
+        <ul class="shoot-notes">
+          <li>${icon('compass')}<span><b>은하수 중심</b> ${g.altitude > 0 ? `${dn(g.azimuth)} 쪽 ${Math.round(g.azimuth)}°, 높이 ${Math.round(g.altitude)}°` : '지평선 아래'}. ${frame_}</span></li>
+          <li>${icon('moon')}<span><b>달</b> ${mo.altitude > 0 ? `${dn(mo.azimuth)} 쪽에 떠 있습니다(밝기 ${illum}%). 달을 등지는 구도가 유리합니다.` : '지평선 아래입니다.'}</span></li>
+          <li>${icon('crosshair')}<span><b>초점</b> 라이브뷰를 최대로 확대해 밝은 별 하나가 가장 작은 점이 되게 맞춥니다. 무한대 표시 끝은 대개 정확하지 않습니다.</span></li>
+          <li>${icon('timer')}<span><b>흔들림</b> 2초 타이머나 원격 셔터를 씁니다. 렌즈 손떨림 보정은 삼각대에서 끕니다.</span></li>
+          ${tracker ? `<li>${icon('arrows-clockwise')}<span><b>${esc(tracker.name)}</b> 추적하면 하늘은 수십 초~수 분 노출할 수 있습니다. 땅은 추적을 끄고 따로 찍어 합칩니다.</span></li>` : ''}
+        </ul>
+      </div>`;
+  }
+  function wireShoot() {
+    host.querySelectorAll('[data-lens]').forEach(b => b.onclick = () => { lensK = +b.dataset.lens; const el = host.querySelector('#shoot'); if (el) { el.innerHTML = shootPanel(curHour || days[di].hours[hi]); wireShoot(); } });
+  }
 
   // ----- 3D 하늘: 올려다보기 / 하늘 전체 / 카메라(AR). 도구는 하늘 안에 얹어 크게 보기에도 따라간다 -----
   let skyEl, skyCtl, skyFailed = false;
@@ -860,7 +935,7 @@ async function detail(pid, aid) {
       </div>
       <p class="note">선택한 시간의 하늘입니다. 지평선 아래 흙빛 부분은 땅에 가려 보이지 않는 하늘입니다. 카메라 보기는 휴대폰에서 방향 센서와 카메라 허락이 필요하며, 나침반 오차로 몇 도 어긋날 수 있습니다. 별 배경: NASA/GSFC Scientific Visualization Studio, Gaia DR2: ESA/Gaia/DPAC.</p>`;
     const wrap = skyEl.querySelector('.skywrap'), box = skyEl.querySelector('.sky3d');
-    import('./ui/sky3d.js?v=20261201183245').then(m => m.mountSky(box, { lat: p.lat, lon: p.lon, ms: curMs }))
+    import('./ui/sky3d.js?v=20261201183917').then(m => m.mountSky(box, { lat: p.lat, lon: p.lon, ms: curMs }))
       .then(c => { box.querySelector('.skel')?.remove(); skyCtl = c; c.setTime(curMs); })
       .catch(() => { skyFailed = true; skyEl.remove(); skyEl = null; render(); });
     const modeBtns = skyEl.querySelectorAll('[data-mode]');
@@ -925,6 +1000,7 @@ async function detail(pid, aid) {
   const dn = d => (d == null ? '-' : DIR8[Math.round(d / 45) % 8]);
   function updateOverlays(h) {
     curHour = h; curMs = h.ms;
+    const sh = host.querySelector('#shoot'); if (sh) { sh.innerHTML = shootPanel(h); wireShoot(); }
     skyCtl?.setTime(h.ms);
     if (!mapCtl) return;
     const v = data.v, i = h.i;

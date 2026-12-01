@@ -497,3 +497,45 @@ figcaption { padding-right: 32px; }
 .mapwrap .map-legend .lg-note { width: auto; }
 .map-legend.under { position: static; margin: 0 !important; border-radius: 0; border: 0; border-bottom: 1px solid var(--line); box-shadow: none; padding: 8px 16px; font-size: var(--fs-xs); background: var(--surface); }
 .map-legend.under .lg-note { width: auto; }
+/* 입력칸 높이 통일: 사파리는 기본 select 에 여백을 안 먹여서 작아진다. 모양을 직접 그린다 */
+.book input:not([type=checkbox]):not([type=radio]):not([type=file]), .book select, .inp, .tool-in select { min-height: 46px; box-sizing: border-box; }
+.book .inp input { min-height: 0; }
+select { -webkit-appearance: none; appearance: none; font: inherit; color: var(--fg); background-color: var(--surface-2); border: 1px solid var(--line-strong); border-radius: var(--r-ctl); padding: 9px 36px 9px 12px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%239aa0a6' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 12px center; }
+.book input[type=date] { -webkit-appearance: none; appearance: none; text-align: left; }
+input[type=number]::-webkit-inner-spin-button, input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+input[type=number] { -moz-appearance: textfield; appearance: textfield; }
+.gear-part { display: grid; gap: 12px; }
+.gear-part:empty { display: none; }
+.gear-part + .gear-part:not(:empty) { border-top: 1px solid var(--line); padding-top: 12px; }
+.part-h { margin: 0; font-size: var(--fs-md); font-weight: 700; color: var(--fg); }
+/* 이 밤 시간표 */
+.nb-day { fill: #8ab4f8; opacity: .35 } .nb-civil { fill: #5b7fbf; opacity: .45 } .nb-naut { fill: #34507f; opacity: .55 } .nb-astro { fill: #1f2d4a; opacity: .7 } .nb-night { fill: #0b1020; opacity: .85 }
+.nb-ground { fill: #6b5a45; opacity: .35 } .nb-hz { stroke: #a08a6a; stroke-width: 1 }
+.nb-gc { fill: none; stroke: #f9ab00; stroke-width: 2.2 } .nb-moon { fill: none; stroke: #dadce0; stroke-width: 1.6; stroke-dasharray: 4 3 }
+.nb-good { fill: #34a853 } .nb-sel { stroke: var(--fg); stroke-width: 1.5; stroke-dasharray: 2 2 } .nb-ev { stroke: rgba(255,255,255,.35); stroke-width: 1 }
+.fig[data-night] svg { width: 100%; height: auto; display: block; border-radius: 6px; margin: 4px 0 6px; }
+.nb-key { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: var(--fs-xs); color: var(--fg-2); margin: 6px 0; }
+.nb-key i { display: inline-block; width: 12px; height: 8px; border-radius: 2px; margin-right: 4px; vertical-align: middle; }
+.nb-key .k-gc { background: #f9ab00 } .nb-key .k-moon { background: #dadce0 } .nb-key .k-good { background: #34a853 }
+.nb-key .nb-night { background: #0b1020 } .nb-key .nb-astro { background: #1f2d4a } .nb-key .nb-naut { background: #34507f } .nb-key .nb-civil { background: #5b7fbf }
+.night-full { padding: 16px; max-width: 1100px; margin: 0 auto; }
+.night-table { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); font-variant-numeric: tabular-nums; margin-top: 12px; }
+.night-table th, .night-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+.night-table th { color: var(--fg-3); font-weight: 600; font-size: var(--fs-xs); }
+.night-table tr.good td { background: color-mix(in srgb, #34a853 14%, transparent); }
+.night-table tr.sel td { font-weight: 700; }
+/* 촬영 설정 */
+.shoot { padding: 0 16px 16px; display: grid; gap: 12px; }
+.shoot .kit { display: grid; gap: 6px; font-size: var(--fs-md); }
+.shoot .tool-out small { display: block; font-size: var(--fs-xs); color: var(--fg-3); margin-top: 2px; }
+.shoot-notes { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; font-size: var(--fs-sm); color: var(--fg-2); }
+.shoot-notes li { display: grid; grid-template-columns: 20px 1fr; gap: 8px; align-items: start; }
+.shoot-notes b { color: var(--fg); margin-right: 4px; }
+.nt-wrap { overflow-x: auto; }
+.night-table { min-width: 520px; }
+.night-table td { white-space: nowrap; }
+.book form, .book label, .gear-part, .gear-part > *, .tool-in label { min-width: 0; }
+.book input, .book select, .book textarea { width: 100%; min-width: 0; box-sizing: border-box; }
+.book .inp input { width: auto; }

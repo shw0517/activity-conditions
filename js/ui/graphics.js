@@ -1,8 +1,8 @@
 // 직접 계산해서 그리는 그림들(저작권 걱정 없음): 값 곡선, 방향 나침반, 조석 곡선, 밤하늘.
 // 색은 CSS 변수(--fg, --muted, --line, --c, --accent)를 따른다.
-import { local } from '../engine/engine.js?v=20261201183245';
-import { moonPos, moonIllum, gcPos, galacticToHorizon, nightSummary } from '../engine/astro.js?v=20261201183245';
-import { dirName } from '../activities/diving.js?v=20261201183245';
+import { local } from '../engine/engine.js?v=20261201183917';
+import { moonPos, moonIllum, gcPos, galacticToHorizon, nightSummary, sunAlt } from '../engine/astro.js?v=20261201183917';
+import { dirName } from '../activities/diving.js?v=20261201183917';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -138,16 +138,79 @@ export function skyChart(ms, place, offset) {
   </figure>`;
 }
 
-export function nightFacts(day, data, place, hhmm) {
+// ---------- 이 밤: 어두운 시간, 달, 은하수 중심 높이를 한 줄 시간표로 ----------
+// 10분마다 해·달·은하수 중심 높이를 계산해 띠(하늘 밝기)와 곡선으로 그린다.
+function nightModel(day, data, place) {
   const n = nightSummary(day.hours[0].ms - 6 * 3600e3, place.lat, place.lon);
+  const t0 = (n.sunset || day.hours[0].ms) - 30 * 60e3;
+  const t1 = (n.sunrise && n.sunrise > t0 ? n.sunrise : day.hours[day.hours.length - 1].ms + 3600e3) + 30 * 60e3;
+  const S = [];
+  for (let t = t0; t <= t1; t += 10 * 60e3) {
+    const g = gcPos(t, place.lat, place.lon), m = moonPos(t, place.lat, place.lon);
+    S.push({ t, sun: sunAlt(t, place.lat, place.lon), moon: m.altitude, moonAz: m.azimuth, gc: g.altitude, gcAz: g.azimuth });
+  }
+  const illum = n.illum;
+  // 찍기 좋은 때: 완전히 어둡고(해 -18° 아래), 달이 없거나 어둡고, 은하수 중심이 10° 넘게 떠 있음
+  S.forEach(x => { x.good = x.sun < -18 && (x.moon < 0 || illum < 0.2) && x.gc > 10; x.dark = x.sun < -18 && (x.moon < 0 || illum < 0.2); });
+  return { n, S, t0, t1, illum };
+}
+const skyBand = alt => alt > 0 ? 'nb-day' : alt > -6 ? 'nb-civil' : alt > -12 ? 'nb-naut' : alt > -18 ? 'nb-astro' : 'nb-night';
+function nightSvg(M, data, hhmm, { W, H, full, selMs }) {
+  const P = full ? { l: 44, r: 16, t: 34, b: 46 } : { l: 6, r: 6, t: 18, b: 18 };
+  const X = t => P.l + (W - P.l - P.r) * (t - M.t0) / (M.t1 - M.t0);
+  const lo = -20, hi = 90, Y = a => P.t + (H - P.t - P.b) * (1 - (Math.max(lo, Math.min(hi, a)) - lo) / (hi - lo));
+  const step = (X(M.t0 + 10 * 60e3) - X(M.t0)) + 1.2;
+  const bands = M.S.map(x => `<rect x="${X(x.t)}" y="${P.t}" width="${step}" height="${H - P.t - P.b}" class="${skyBand(x.sun)}" shape-rendering="crispEdges"/>`).join('');
+  const good = M.S.map(x => x.good ? `<rect x="${X(x.t)}" y="${P.t - (full ? 12 : 8)}" width="${step}" height="${full ? 6 : 4}" class="nb-good"/>` : '').join('');
+  const line = (k, cls) => `<polyline class="${cls}" points="${M.S.map(x => `${X(x.t).toFixed(1)},${Y(x[k]).toFixed(1)}`).join(' ')}"/>`;
+  const horizon = `<line x1="${P.l}" x2="${W - P.r}" y1="${Y(0)}" y2="${Y(0)}" class="nb-hz"/><rect x="${P.l}" y="${Y(0)}" width="${W - P.l - P.r}" height="${Y(lo) - Y(0)}" class="nb-ground"/>`;
+  const sel = selMs != null && selMs >= M.t0 && selMs <= M.t1 ? `<line x1="${X(selMs)}" x2="${X(selMs)}" y1="${P.t - 14}" y2="${H - P.b}" class="nb-sel"/>` : '';
+  const ev = [['일몰', M.n.sunset], ['어두워짐', M.n.dusk], ['월출', M.n.moonrise], ['월몰', M.n.moonset], ['밝아짐', M.n.dawn], ['일출', M.n.sunrise]].filter(([, t]) => t && t >= M.t0 && t <= M.t1);
+  let marks = '', ticks = '', axis = '';
+  if (full) {
+    marks = ev.map(([nm, t], k) => `<line x1="${X(t)}" x2="${X(t)}" y1="${P.t}" y2="${H - P.b}" class="nb-ev"/><text x="${X(t) + 3}" y="${H - P.b + 30 + (k % 2) * 12}" class="g-mean">${nm} ${hhmm(t, data.offset)}</text>`).join('');
+    for (let t = Math.ceil(M.t0 / 3600e3) * 3600e3; t <= M.t1; t += 3600e3) ticks += `<text x="${X(t)}" y="${H - P.b + 14}" class="g-tick" text-anchor="middle">${local(t, data.offset).h}</text>`;
+    axis = [0, 30, 60, 90].map(a => `<text x="${P.l - 6}" y="${Y(a) + 4}" class="g-tick" text-anchor="end">${a}°</text>`).join('') + `<text x="${P.l}" y="${P.t - 18}" class="g-mean">초록 띠: 어둡고 달이 없고 은하수 중심이 10° 넘게 뜬 때</text>`;
+  } else {
+    for (let t = Math.ceil(M.t0 / 3600e3) * 3600e3; t <= M.t1; t += 3 * 3600e3) ticks += `<text x="${X(t)}" y="${H - 4}" class="g-tick" text-anchor="middle">${local(t, data.offset).h}</text>`;
+  }
+  return `<svg ${full ? `width="${W}" height="${H}"` : ''} viewBox="0 0 ${W} ${H}" role="img" aria-label="이 밤 하늘 시간표">
+    ${bands}${horizon}${good}${line('moon', 'nb-moon')}${line('gc', 'nb-gc')}${marks}${ticks}${axis}${sel}</svg>`;
+}
+export function nightFacts(day, data, place, hhmm) {
+  const M = nightModel(day, data, place), n = M.n;
   const t = ms => hhmm(ms, data.offset);
-  return `<figure class="fig panel"><figcaption><span>이 밤</span></figcaption><dl class="facts">
+  const g = M.S.filter(x => x.good);
+  return `<figure class="fig panel" data-night="1"><figcaption><span>이 밤</span><b style="font-size:var(--fs-sm)">${g.length ? `찍기 좋은 때 ${t(g[0].t)}~${t(g[g.length - 1].t + 600e3)}` : '찍기 좋은 때 없음'}</b></figcaption>
+    ${nightSvg(M, data, hhmm, { W: 320, H: 92 })}
+    <div class="nb-key"><span><i class="k-gc"></i>은하수 중심 높이</span><span><i class="k-moon"></i>달 높이</span><span><i class="k-good"></i>찍기 좋은 때</span></div>
+    <dl class="facts">
     <div><dt>일몰</dt><dd>${t(n.sunset)}</dd></div>
-    <div><dt>천문 박명 끝</dt><dd>${t(n.dusk)}</dd></div>
-    <div><dt>천문 박명 시작</dt><dd>${t(n.dawn)}</dd></div>
+    <div><dt>천문 박명 끝(완전히 어두워짐)</dt><dd>${t(n.dusk)}</dd></div>
+    <div><dt>천문 박명 시작(밝아지기 시작)</dt><dd>${t(n.dawn)}</dd></div>
     <div><dt>월출 / 월몰</dt><dd>${t(n.moonrise)} / ${t(n.moonset)}</dd></div>
     <div><dt>달 밝기</dt><dd>${Math.round(n.illum * 100)}%</dd></div>
   </dl></figure>`;
+}
+// 크게 보기: 넓은 시간표(시간 눈금, 사건 표시, 높이 축) + 시간마다 표
+export function nightFull(day, data, place, hhmm, selMs) {
+  const M = nightModel(day, data, place);
+  const hours = (M.t1 - M.t0) / 3600e3, W = Math.max(720, Math.round(hours * 90)), H = 340;
+  const DIR = ['북', '북동', '동', '남동', '남', '남서', '서', '북서'], dn = d => DIR[Math.round(d / 45) % 8];
+  const rows = [];
+  for (let t = Math.ceil(M.t0 / 3600e3) * 3600e3; t <= M.t1; t += 3600e3) {
+    const x = M.S.reduce((a, b) => Math.abs(b.t - t) < Math.abs(a.t - t) ? b : a);
+    const i = data.times.indexOf(t), cloud = i >= 0 ? data.v.cloud?.[i] : null;
+    const sky = x.sun > 0 ? '낮' : x.sun > -6 ? '시민 박명' : x.sun > -12 ? '항해 박명' : x.sun > -18 ? '천문 박명' : '완전한 밤';
+    rows.push(`<tr class="${x.good ? 'good' : ''} ${selMs != null && Math.abs(selMs - t) < 1800e3 ? 'sel' : ''}"><td>${hhmm(t, data.offset)}</td><td>${sky}</td><td>${x.moon > 0 ? `${dn(x.moonAz)} ${Math.round(x.moon)}°` : '지평선 아래'}</td><td>${x.gc > 0 ? `${dn(x.gcAz)} ${Math.round(x.gc)}°` : '지평선 아래'}</td><td>${cloud == null ? '-' : Math.round(cloud) + '%'}</td></tr>`);
+  }
+  const wrap = document.createElement('div');
+  wrap.className = 'fullchart night-full';
+  wrap.innerHTML = `<div class="fc-scroll">${nightSvg(M, data, hhmm, { W, H, full: true, selMs })}</div>
+    <div class="nb-key"><span><i class="k-gc"></i>은하수 중심 높이</span><span><i class="k-moon"></i>달 높이</span><span><i class="k-good"></i>찍기 좋은 때</span><span><i class="nb-night"></i>완전한 밤</span><span><i class="nb-astro"></i>천문 박명</span><span><i class="nb-naut"></i>항해 박명</span><span><i class="nb-civil"></i>시민 박명</span></div>
+    <div class="nt-wrap"><table class="night-table"><thead><tr><th>시각</th><th>하늘</th><th>달(방향·높이)</th><th>은하수 중심(방향·높이)</th><th>구름</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>
+    <p class="note">달 밝기 ${Math.round(M.illum * 100)}%. 높이는 지평선에서 올려다본 각도입니다. 지평선 아래 갈색 부분은 땅에 가려진 쪽입니다. 구름은 예보 값입니다.</p>`;
+  return wrap;
 }
 
 // ---------- 크게 보기용 값 곡선: 7일 전체, 시간마다 값, 기준선마다 뜻(그 위·아래 판정), 날짜 구분 ----------
