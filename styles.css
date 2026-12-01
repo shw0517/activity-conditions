@@ -480,3 +480,15 @@ figcaption { padding-right: 32px; }
 .map-ui.search { top: 56px; right: 56px; }
 .search.small { height: 40px; padding: 0 12px; box-shadow: var(--shadow); width: 100%; max-width: 360px; }
 .search.small input { font-size: var(--fs-sm); }
+
+/* PC(넓은 화면): 아래 탭을 위로 올린다 */
+@media (min-width: 900px) {
+  #app { padding-bottom: 0; }
+  .bar { order: 0; }
+  .tabbar { order: 1; position: sticky; top: calc(57px + env(safe-area-inset-top)); bottom: auto; z-index: 9; max-width: none; margin: 0; border-top: 0; border-bottom: 1px solid var(--line); background: var(--bg); padding-bottom: 0; display: flex; gap: 4px; padding: 0 12px; }
+  .tabbar a { display: flex; align-items: center; gap: 6px; padding: 10px 14px; font-size: var(--fs-sm); border-bottom: 2px solid transparent; }
+  .tabbar a .ph { font-size: 18px; }
+  .tabbar a.on { border-bottom-color: var(--accent); }
+  main { order: 2; } .foot { order: 3; }
+  .panes { top: calc(101px + env(safe-area-inset-top)); }
+}
