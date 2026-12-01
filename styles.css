@@ -796,3 +796,33 @@ details.crit[open] > summary .caret, details.dguide[open] > summary .caret { tra
 .dg-out li p { margin: 2px 0 0; font-size: var(--fs-sm); color: var(--fg-2); line-height: 1.6; }
 .dg-foot { font-size: var(--fs-xs); color: var(--fg-3); line-height: 1.6; margin: 10px 0 14px; }
 @media (max-width: 600px) { .dg-row > span { min-width: 100%; } .v-skill .linkish { margin-left: auto; } }
+
+/* ---- 조건 화면: 장소부터 고른다 ---- */
+.cpick { padding: 16px; display: grid; gap: 12px; }
+.cp-h { display: grid; gap: 2px; }
+.cp-label { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-sm); color: var(--fg-2); }
+.cp-h b { font-size: var(--fs-xl, 22px); font-weight: 750; letter-spacing: -0.01em; }
+.cpick:not(.done) .cp-h b { color: var(--accent); }
+.cp-h small { font-size: var(--fs-sm); color: var(--fg-3); }
+.cp-search { display: flex; align-items: center; gap: 8px; border: 1px solid var(--line-strong); border-radius: 12px; padding: 0 12px; background: var(--bg); }
+.cp-search .ph { color: var(--fg-3); }
+.cp-search input { flex: 1; border: 0; background: transparent; min-height: 46px; font-size: 16px; color: var(--fg); outline: none; }
+.cp-res { list-style: none; margin: -4px 0 0; padding: 4px; border: 1px solid var(--line); border-radius: 12px; display: grid; gap: 2px; }
+.cp-res li.muted { padding: 10px; font-size: var(--fs-sm); }
+.cp-res button { width: 100%; text-align: left; display: grid; gap: 2px; padding: 10px; border-radius: 8px; }
+.cp-res button:hover, .cp-res button:focus-visible { background: var(--accent-soft); }
+.cp-res small { color: var(--fg-3); font-size: var(--fs-xs); }
+.cp-chips .chipbtn, #cpnear .chipbtn { box-shadow: none; }
+#cpnear:empty { display: none; }
+#cpnear small { color: var(--fg-3); font-size: var(--fs-xs); }
+.cp-empty { display: flex; align-items: center; gap: 12px; padding: 20px 16px; border: 1px dashed var(--line-strong); border-radius: 14px; color: var(--fg-2); }
+.cp-empty .ph { font-size: 26px; color: var(--accent); }
+.cp-empty p { margin: 0; font-size: var(--fs-sm); line-height: 1.6; }
+details.guidewrap { padding: 0 16px; margin-top: 16px; }
+details.guidewrap > summary { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding: 14px 0; cursor: pointer; list-style: none; }
+details.guidewrap > summary::-webkit-details-marker { display: none; }
+details.guidewrap > summary small { color: var(--fg-3); font-size: var(--fs-xs); flex-basis: 100%; order: 3; }
+details.guidewrap > summary .caret { margin-left: auto; color: var(--fg-3); transition: transform .2s; }
+details.guidewrap[open] > summary .caret { transform: rotate(180deg); }
+details.guidewrap .guide { padding-bottom: 8px; border-top: 1px solid var(--line); }
+.cp-res[hidden] { display: none; }
