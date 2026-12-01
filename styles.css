@@ -662,3 +662,22 @@ input[type=number] { -moz-appearance: textfield; appearance: textfield; }
 .campanel .chipbtn small { color: var(--fg-3); margin-left: 4px; }
 .cam-note { margin: 6px 16px 0 !important; }
 .cam-play i { font-size: 64px; }
+/* 합친 날씨·환경 자료(접기) */
+.envp { padding: 0; }
+.envp summary { list-style: none; display: flex; align-items: center; gap: 8px; padding: 14px 16px; cursor: pointer; flex-wrap: wrap; }
+.envp summary::-webkit-details-marker { display: none; }
+.envp summary small { color: var(--fg-3); font-size: var(--fs-xs); flex: 1; }
+.envp[open] .caret { transform: rotate(180deg); }
+.env-wrap { overflow-x: auto; padding: 0 16px 14px; }
+.envt { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); font-variant-numeric: tabular-nums; }
+.envt th, .envt td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.envt thead th { color: var(--fg-3); font-size: var(--fs-xs); font-weight: 600; }
+.envt tbody th { font-weight: 500; color: var(--fg-2); }
+.envt td small { color: var(--fg-3); margin-left: 2px; }
+.envt td em { font-style: normal; color: var(--fg-3); font-size: var(--fs-xs); }
+.envt tr.grp th { padding-top: 14px; color: var(--fg); font-weight: 700; border-bottom: 0; }
+/* 이곳 규정 */
+.rules ul { list-style: none; margin: 0; padding: 0 16px 14px; display: grid; gap: 8px; }
+.rules li { display: grid; grid-template-columns: auto 1fr; gap: 8px; align-items: baseline; font-size: var(--fs-sm); line-height: 1.5; }
+.rules .tag { font-size: var(--fs-xs); font-weight: 650; padding: 1px 8px; border-radius: 999px; background: color-mix(in srgb, var(--warn) 18%, transparent); color: var(--warn); }
+.rules a { text-decoration: underline; color: var(--fg-3); font-size: var(--fs-xs); }

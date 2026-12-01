@@ -21,7 +21,7 @@ export async function loadSpots(ver) {
     const list = await r.json(), have = new Set(PLACES.map(p => p.id));
     // 기본 장소와 1km 안에 겹치면 건너뛴다(같은 곳 중복 방지)
     const near = x => PLACES.some(p => Math.abs(p.lat - x.lat) < 0.01 && Math.abs(p.lon - x.lon) < 0.012);
-    for (const x of list) if (!have.has(x.id) && !near(x)) PLACES.push({ id: x.id, name: x.name, region: x.region, area: x.area, lat: x.lat, lon: x.lon, sea: !!x.sea, acts: x.acts, note: x.note, src: x.src });
+    for (const x of list) if (!have.has(x.id) && !near(x)) PLACES.push({ id: x.id, name: x.name, region: x.region, area: x.area, lat: x.lat, lon: x.lon, sea: !!x.sea, acts: x.acts, note: x.note, src: x.src, rules: x.rules, actsSrc: x.acts_src });
   } catch { /* 없으면 기본 장소만 */ }
 }
 
