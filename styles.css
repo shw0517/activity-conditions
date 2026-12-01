@@ -378,3 +378,24 @@ figcaption { padding-right: 32px; }
 .book .pick span { padding: 6px 12px; border: 1px solid var(--line-strong); border-radius: 999px; font-size: var(--fs-sm); cursor: pointer; }
 .book .pick input:checked + span { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); font-weight: 650; }
 .list .cond { color: var(--accent) !important; }
+/* 상세 탭 */
+.panes { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; position: sticky; top: calc(57px + env(safe-area-inset-top)); z-index: 8; background: var(--bg); padding: 6px 0; margin: 0 -16px; padding-left: 16px; padding-right: 16px; }
+.panes button { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--fg-2); font-size: var(--fs-sm); }
+.panes button .ph { font-size: 16px; }
+.panes button.on { background: var(--fg); color: var(--bg); border-color: var(--fg); font-weight: 650; }
+[data-pane][hidden] { display: none !important; }
+/* 카드(배우기·안전) */
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (min-width: 640px) { .cards { grid-template-columns: repeat(3, 1fr); } }
+.card { display: grid; overflow: hidden; }
+.card img, .card-ph { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: grid; place-items: center; background: var(--surface-2); color: var(--fg-3); }
+.card-ph .ph { font-size: 32px; }
+.card-t { display: grid; gap: 4px; padding: 10px 12px 12px; }
+.card-t b { font-size: var(--fs-md); font-weight: 650; line-height: 1.35; }
+.card-t small { font-size: var(--fs-xs); color: var(--fg-3); line-height: 1.45; }
+.photo { margin: 0 0 12px; }
+.photo img { width: 100%; max-height: 360px; object-fit: cover; border-radius: var(--r-ctl); display: block; }
+.photo figcaption { font-size: 11px; color: var(--fg-3); margin-top: 4px; display: block; }
+.photo figcaption a { text-decoration: underline; }
+.hero .photo img { max-height: 220px; border-radius: var(--r-card); }
+.pager { display: flex; justify-content: space-between; }

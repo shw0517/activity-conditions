@@ -1,19 +1,19 @@
 // 화면 흐름: 앱 이름 → 장소(지도)로 볼까/활동으로 볼까 → 상세(판정 → 시간 프로필 → 관문별 근거 → 그림)
 // 앱 화면 글은 정보 전달용이다: 결론은 "~입니다"체, 근거는 개조식.
-import { PLACES, placeById, pointId } from './places.js?v=20261201164938';
-import { ACTIVITIES, activityById } from './activities/index.js?v=20261201164938';
-import { fetchConditions, SOURCE_CREDIT } from './sources/openmeteo.js?v=20261201164938';
-import { derive, buildDays, nextSummary, bestWindow, summarize, LEVELS, local, hhmm } from './engine/engine.js?v=20261201164938';
-import { lineChart, lineChartFull, compass, tideChart, skyChart, nightFacts } from './ui/graphics.js?v=20261201164938';
-import { mountMap, latestCloudTime, baseSwitch } from './ui/map.js?v=20261201164938';
-import { buildField, waveWord, MIN_ZOOM } from './ui/quickmaps.js?v=20261201164938';
-import { openViewer } from './ui/viewer.js?v=20261201164938';
-import { sectionsOf } from './activities/hub.js?v=20261201164938';
-import { renderTools, wireTools } from './ui/tools.js?v=20261201164938';
-import { moonPos, gcPos } from './engine/astro.js?v=20261201164938';
+import { PLACES, placeById, pointId } from './places.js?v=20261201165403';
+import { ACTIVITIES, activityById } from './activities/index.js?v=20261201165403';
+import { fetchConditions, SOURCE_CREDIT } from './sources/openmeteo.js?v=20261201165403';
+import { derive, buildDays, nextSummary, bestWindow, summarize, LEVELS, local, hhmm } from './engine/engine.js?v=20261201165403';
+import { lineChart, lineChartFull, compass, tideChart, skyChart, nightFacts } from './ui/graphics.js?v=20261201165403';
+import { mountMap, latestCloudTime, baseSwitch } from './ui/map.js?v=20261201165403';
+import { buildField, waveWord, MIN_ZOOM } from './ui/quickmaps.js?v=20261201165403';
+import { openViewer } from './ui/viewer.js?v=20261201165403';
+import { sectionsOf } from './activities/hub.js?v=20261201165403';
+import { renderTools, wireTools, TOOLS } from './ui/tools.js?v=20261201165403';
+import { moonPos, gcPos } from './engine/astro.js?v=20261201165403';
 
 const APP_NAME = '액티비티 조건';   // 가칭
-const BUILD = '20261201164938';   // tools/stamp.py 가 올릴 때마다 바꾼다
+const BUILD = '20261201165403';   // tools/stamp.py 가 올릴 때마다 바꾼다
 
 // 새 버전 확인: 폰이 옛 파일을 들고 있으면 알리고, 누르면 새 주소로 다시 연다(주소가 바뀌면 새로 받는다)
 if (BUILD !== 'dev') fetch(`version.json?t=${Date.now()}`, { cache: 'no-store' }).then(r => r.json()).then(({ v }) => {
@@ -90,6 +90,11 @@ const favBtn = p => `<button class="icon-btn fav ${isFav(p.id) ? 'on' : ''}" dat
 function wireFav(root, p) {
   root.querySelectorAll('[data-fav]').forEach(b => b.onclick = e => { e.preventDefault(); e.stopPropagation(); const on = toggleFav(p); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
 }
+
+// 사진: data/images.json(위키미디어 공용 CC0·PD·CC BY, NASA 공공영역만). 사진마다 저작자·라이선스 표기.
+let imagesP;
+const loadImages = () => (imagesP ||= fetch(`data/images.json?v=${BUILD}`).then(r => (r.ok ? r.json() : null)).catch(() => null));
+const photo = im => (im ? `<figure class="photo"><img src="${esc(im.url)}" alt="${esc(im.alt || '')}" loading="lazy"><figcaption><a href="${esc(im.page)}" target="_blank" rel="noopener">${esc(im.author || '저작자 표기')}</a>, ${im.licenseUrl ? `<a href="${esc(im.licenseUrl)}" target="_blank" rel="noopener">${esc(im.license)}</a>` : esc(im.license)}</figcaption></figure>` : '');
 
 const TABS = [
   { id: 'map', name: '지도', icon: 'map-trifold', href: '#/map' },
@@ -314,10 +319,10 @@ function activitiesTab() {
 }
 
 // 활동 허브: 대분류 칸들. 이미 되는 칸은 바로 쓰고, 나머지는 들어갈 내용을 보여 준다.
-function activity(id, sec) {
+function activity(id, sec, item) {
   const a = activityById(id);
   if (!a) return (location.hash = '#/activities');
-  if (sec) return activitySection(a, sec);
+  if (sec) return activitySection(a, sec, item);
   const secs = sectionsOf(a.id);
   frame(a.name, `
     <div class="hub">${secs.map(s => `
@@ -327,9 +332,10 @@ function activity(id, sec) {
         <small>${esc(s.ready ? s.desc : (s.items?.[0] || s.desc))}</small>
         ${s.ready ? '<span class="badge" data-lv="0">사용 가능</span>' : '<span class="soon">준비 중</span>'}
       </a>`).join('')}</div>`, { back: '#/activities', tab: 'acts' });
+  loadImages().then(im => { const c = im?.covers?.[a.id]; if (c) document.querySelector('.hub')?.insertAdjacentHTML('beforebegin', `<div class="hero">${photo(c)}</div>`); });
 }
 
-function activitySection(a, secId) {
+function activitySection(a, secId, item) {
   const s = sectionsOf(a.id).find(x => x.id === secId);
   if (!s) return (location.hash = `#/activity/${a.id}`);
   const back = `#/activity/${a.id}`;
@@ -362,18 +368,34 @@ function activitySection(a, secId) {
     return fillChips(ps, a);
   }
   if (s.id === 'sim') {
-    frame(s.name, `${a.id === 'astrophoto' ? `<a class="chipbtn big" href="#/detail/anbandegi/astrophoto">${icon('moon-stars')}3D 하늘·카메라 보기 열기</a>` : ''}
-      ${renderTools(a.id)}<p class="hint">참고용 계산입니다. 안전 판단은 교육과 현장 확인을 따르십시오.</p>`, opts);
-    return wireTools($app, a.id);
+    const tools = TOOLS[a.id] || [];
+    if (item != null && tools[+item]) {
+      frame(tools[+item].title, `${renderTools(a.id, +item)}<p class="hint">참고용 계산입니다. 안전 판단은 교육과 현장 확인을 따르십시오.</p>`, { ...opts, back: `#/activity/${a.id}/sim` });
+      return wireTools($app, a.id);
+    }
+    frame(s.name, `<ul class="list panel">
+      ${a.id === 'astrophoto' ? `<li><a href="#/detail/anbandegi/astrophoto"><span class="lead">${icon('moon-stars')}</span><span class="txt"><b>3D 하늘·카메라 보기</b><small>장소 상세의 하늘 탭에서 열립니다</small></span>${icon('caret-right').replace('ph ', 'ph chev ')}</a></li>` : ''}
+      ${tools.map((t, k) => `<li><a href="#/activity/${a.id}/sim/${k}"><span class="lead">${icon('calculator')}</span><span class="txt"><b>${esc(t.title)}</b><small>${t.inputs.map(i => i[1]).join(' · ')}</small></span>${icon('caret-right').replace('ph ', 'ph chev ')}</a></li>`).join('')}</ul>`, opts);
+    return;
   }
   if (s.id === 'learn' || s.id === 'safety') {
-    frame(s.name, `<div id="content">${skeleton(3)}</div>`, opts);
-    fetch(`data/content/${a.id}.json?v=${BUILD}`).then(r => r.json()).then(j => {
-      const list = j[s.id] || [];
-      document.getElementById('content').innerHTML = list.map(e => `<section class="panel article">
-        <h2>${esc(e.title)}</h2>${e.body.map(b => `<p>${esc(b)}</p>`).join('')}
-        <p class="src">${e.sources.map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>${x.type === '공식' ? '' : ' <span class="tag">출처 확인 전</span>'}`).join(' · ')}</p>
-      </section>`).join('') + '<p class="hint">이 글은 일반 정보입니다. 규정은 공식 원문을 확인하십시오. "출처 확인 전" 표시는 아직 원문 문장을 대조하지 않았다는 뜻입니다.</p>';
+    frame(s.name, `<div id="content">${skeleton(3)}</div>`, item != null ? { ...opts, back: `#/activity/${a.id}/${s.id}` } : opts);
+    Promise.all([fetch(`data/content/${a.id}.json?v=${BUILD}`).then(r => r.json()), loadImages()]).then(([j, im]) => {
+      const list = j[s.id] || [], pics = im?.articles?.[a.id]?.[s.id] || [];
+      const box = document.getElementById('content');
+      if (item != null && list[+item]) {
+        const e = list[+item];
+        document.querySelector('.title h1').textContent = e.title;
+        box.innerHTML = `<article class="panel article">${photo(pics[+item])}
+          ${e.body.map(b => `<p>${esc(b)}</p>`).join('')}
+          <p class="src">출처: ${e.sources.map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>${x.type === '공식' ? '' : ' <span class="tag">출처 확인 전</span>'}`).join(' · ')}</p></article>
+          <nav class="pager">${+item > 0 ? `<a class="chipbtn" href="#/activity/${a.id}/${s.id}/${+item - 1}">${icon('caret-left')}이전</a>` : '<span></span>'}${+item < list.length - 1 ? `<a class="chipbtn" href="#/activity/${a.id}/${s.id}/${+item + 1}">다음${icon('caret-right')}</a>` : ''}</nav>
+          <p class="hint">일반 정보입니다. 규정은 공식 원문을 확인하십시오. "출처 확인 전"은 아직 원문 문장을 대조하지 않았다는 뜻입니다.</p>`;
+        return;
+      }
+      box.innerHTML = `<div class="cards">${list.map((e, k) => `<a class="card panel" href="#/activity/${a.id}/${s.id}/${k}">
+          ${pics[k] ? `<img src="${esc(pics[k].url)}" alt="${esc(pics[k].alt || '')}" loading="lazy">` : `<span class="card-ph">${icon(s.icon)}</span>`}
+          <span class="card-t"><b>${esc(e.title)}</b><small>${esc((e.body[0] || '').slice(0, 48))}…</small></span></a>`).join('')}</div>`;
     }).catch(() => { document.getElementById('content').innerHTML = '<p class="muted">글을 준비 중입니다.</p>'; });
     return;
   }
@@ -457,7 +479,14 @@ async function detail(pid, aid) {
   const days = buildDays(a, data, pl);
   if (!days.length) { document.getElementById('d').innerHTML = '<p class="muted">계산할 시간이 없습니다.</p>'; return; }
   const night = a.window.to <= a.window.from;
-  let di = 0, hi = null;
+  let di = 0, hi = null, pane = 'why';
+  // 상세 아래쪽은 탭으로 나눈다: 근거 / 시간별 값 / 하늘(별 사진) / 현장 지도
+  const PANES = [
+    { id: 'why', name: '근거', icon: 'list-checks', show: true },
+    { id: 'charts', name: '시간별 값', icon: 'chart-line', show: true },
+    { id: 'sky', name: '하늘', icon: 'moon-stars', show: a.id === 'astrophoto' },
+    { id: 'map', name: '현장 지도', icon: 'map-trifold', show: true },
+  ];
   const host = document.getElementById('d');
   host.style.display = 'contents';
 
@@ -499,7 +528,9 @@ async function detail(pid, aid) {
         <div class="legend-line">${a.verdicts.map((v, k) => `<span data-lv="${k}"><i></i>${v}</span>`).join('')}<span><i class="block"></i>${a.gates[0].name} 관문에서 막힘</span></div>
       </section>
 
-      <section class="panel">
+      <nav class="panes" role="tablist" aria-label="자세히 보기">${PANES.filter(x => x.show).map(x => `<button role="tab" data-pane-btn="${x.id}" class="${pane === x.id ? 'on' : ''}" aria-selected="${pane === x.id}">${icon(x.icon)}${x.name}</button>`).join('')}</nav>
+
+      <section class="panel" data-pane="why">
         <div class="panel-h"><h2>판정 근거</h2><small>관문 순서대로 확인합니다</small></div>
         ${h.gates.map((g, k) => {
           const skip = h.blockedAt >= 0 && k > h.blockedAt;
@@ -511,11 +542,10 @@ async function detail(pid, aid) {
         }).join('')}
       </section>
 
-      <div id="slot-sky"></div>
-      <div id="slot-map"></div>
+      <div data-pane="sky"><div id="slot-sky"></div></div>
+      <div data-pane="map"><div id="slot-map"></div></div>
 
-      <h2 class="sec-title">시간별 값</h2>
-      <section class="figs">
+      <section class="figs" data-pane="charts">
         ${a.id === 'astrophoto' && skyFailed ? skyChart(h.ms, pl, data.offset) : ''}
         ${a.id === 'astrophoto' ? nightFacts(day, data, pl, hhmm) : ''}
         ${a.charts.map(c => lineChart(c, day.hours, data, hi)).join('')}
@@ -524,6 +554,13 @@ async function detail(pid, aid) {
       </section>
       ${status(data)}
       <p class="criteria">${criteria(a)}</p>`;
+    const showPane = () => {
+      host.querySelectorAll('[data-pane]').forEach(el => (el.hidden = el.dataset.pane !== pane));
+      host.querySelectorAll('[data-pane-btn]').forEach(b => { b.classList.toggle('on', b.dataset.paneBtn === pane); b.setAttribute('aria-selected', b.dataset.paneBtn === pane); });
+      requestAnimationFrame(() => { skyCtl?.resize(); mapCtl?.resize(); });
+    };
+    host.querySelectorAll('[data-pane-btn]').forEach(b => b.onclick = () => { pane = b.dataset.paneBtn; showPane(); });
+    setTimeout(showPane);
     host.querySelectorAll('[data-day]').forEach(b => b.onclick = () => { di = +b.dataset.day; hi = null; render(); });
     host.querySelectorAll('[data-hr]').forEach(b => b.onclick = () => { hi = +b.dataset.hr; render(); });
     // 그림마다 크게 보기
@@ -561,7 +598,7 @@ async function detail(pid, aid) {
       </div>
       <p class="note">선택한 시간의 하늘입니다. 지평선 아래 흙빛 부분은 땅에 가려 보이지 않는 하늘입니다. 카메라 보기는 휴대폰에서 방향 센서와 카메라 허락이 필요하며, 나침반 오차로 몇 도 어긋날 수 있습니다. 별 배경: NASA/GSFC Scientific Visualization Studio, Gaia DR2: ESA/Gaia/DPAC.</p>`;
     const wrap = skyEl.querySelector('.skywrap'), box = skyEl.querySelector('.sky3d');
-    import('./ui/sky3d.js?v=20261201164938').then(m => m.mountSky(box, { lat: p.lat, lon: p.lon, ms: curMs }))
+    import('./ui/sky3d.js?v=20261201165403').then(m => m.mountSky(box, { lat: p.lat, lon: p.lon, ms: curMs }))
       .then(c => { box.querySelector('.skel')?.remove(); skyCtl = c; c.setTime(curMs); })
       .catch(() => { skyFailed = true; skyEl.remove(); skyEl = null; render(); });
     const modeBtns = skyEl.querySelectorAll('[data-mode]');
@@ -659,7 +696,7 @@ function criteria(a) {
 
 // ---------- 길 찾기 ----------
 function route() {
-  const [, r, x, y] = (location.hash || '#/').split('/');
+  const [, r, x, y, z] = (location.hash || '#/').split('/');
   window.scrollTo(0, 0);
   if (!r) return splash();
   if (r === 'map' || r === 'choose') return mapHome(x);
@@ -667,7 +704,7 @@ function route() {
   if (r === 'places') return placesTab();
   if (r === 'mine') return mineTab();
   if (r === 'place') return place(decodeURIComponent(x));
-  if (r === 'activity') return activity(x, y);
+  if (r === 'activity') return activity(x, y, z);
   if (r === 'detail') return detail(decodeURIComponent(x), y);
   return mapHome();
 }

@@ -60,9 +60,9 @@ export const TOOLS = {
   ],
 };
 
-export function renderTools(actId) {
+export function renderTools(actId, only) {
   const list = TOOLS[actId] || [];
-  return list.map((t, k) => `<section class="panel tool" data-tool="${k}">
+  return list.map((t, k) => (only != null && k !== only) ? '' : `<section class="panel tool" data-tool="${k}">
     <div class="panel-h"><h2>${t.title}</h2></div>
     <div class="tool-in">${t.inputs.map(([id, label, unit, val]) => `<label><span>${label}</span><span class="inp"><input type="number" inputmode="decimal" step="any" data-id="${id}" value="${val}">${unit ? `<em>${unit}</em>` : ''}</span></label>`).join('')}</div>
     <dl class="tool-out"></dl>
