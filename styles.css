@@ -418,3 +418,37 @@ figcaption { padding-right: 32px; }
 .chipbtn.file { cursor: pointer; }
 .from-gear { font-style: normal; font-size: 11px; color: var(--accent); margin-left: 4px; }
 .stats .tool-out dd { color: var(--fg); }
+/* 배우기 도식 */
+.diagram { margin: 0 0 12px; background: var(--surface-2); border-radius: var(--r-ctl); padding: 8px; }
+.dg { width: 100%; height: auto; display: block; }
+.dg-t { font: 600 11px var(--font); fill: var(--fg); }
+.dg-s { font: 10px var(--font); fill: var(--fg-2); }
+.dg-h { font: 700 12px var(--font); fill: var(--fg); }
+.dg-cap { font: 600 10.5px var(--font); fill: var(--accent); }
+.dg-water { fill: var(--accent); opacity: .08; }
+.dg-surface { stroke: var(--accent); stroke-width: 1.5; opacity: .6; }
+.dg-box { fill: var(--surface); stroke: var(--line-strong); stroke-width: 1.2; }
+.dg-box2 { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.2; }
+.dg-strong { stroke: var(--fg); stroke-width: 3; fill: none; }
+.dg-tube { stroke: var(--fg-3); stroke-width: 6; fill: none; stroke-linecap: round; }
+.dg-press { stroke: var(--warn); stroke-width: 2.5; }
+.dg-air { stroke: var(--accent); stroke-width: 2.5; fill: none; }
+.dg-eye { stroke: var(--ok); stroke-width: 1.8; stroke-dasharray: 4 3; fill: none; }
+.dg-ah { fill: var(--accent); } .dg-aha { fill: var(--warn); }
+.dg-lung { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.5; }
+.dg-div { stroke: var(--line); stroke-dasharray: 3 3; }
+.dg-rope { stroke: var(--fg-3); stroke-width: 1.5; }
+.dg-buoy { fill: #f9ab00; stroke: var(--fg-3); }
+.dg-weight { fill: var(--fg-2); }
+.dg-lanyard { stroke: #e8710a; stroke-width: 2; fill: none; }
+.dg-diver circle, .dg-diver rect { fill: var(--fg-2); }
+.dg-fin { fill: var(--accent); }
+.dg-zone1 { fill: var(--ok-bg); } .dg-zone2 { fill: var(--fair-bg); } .dg-zone3 { fill: var(--accent-soft); }
+.dg-warn { fill: var(--warn-bg); stroke: var(--warn); }
+/* 배우기 비교표 */
+.cmp { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
+.cmp th, .cmp td { text-align: left; padding: 8px 10px; border-top: 1px solid var(--line); vertical-align: top; }
+.cmp th { font-size: var(--fs-xs); color: var(--fg-3); font-weight: 600; }
+.cmp-wrap { overflow-x: auto; padding: 0 6px 8px; }
+.sec h3 { font-size: var(--fs-md); margin: 14px 0 6px; }
+.sec ul { margin: 0; padding-left: 20px; display: grid; gap: 4px; }

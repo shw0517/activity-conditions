@@ -1,21 +1,22 @@
 // 화면 흐름: 앱 이름 → 장소(지도)로 볼까/활동으로 볼까 → 상세(판정 → 시간 프로필 → 관문별 근거 → 그림)
 // 앱 화면 글은 정보 전달용이다: 결론은 "~입니다"체, 근거는 개조식.
-import { PLACES, placeById, pointId, loadSpots } from './places.js?v=20261201172144';
-import { ACTIVITIES, activityById } from './activities/index.js?v=20261201172144';
-import { fetchConditions, SOURCE_CREDIT } from './sources/openmeteo.js?v=20261201172144';
-import { derive, buildDays, nextSummary, bestWindow, summarize, LEVELS, local, hhmm } from './engine/engine.js?v=20261201172144';
-import { lineChart, lineChartFull, compass, tideChart, skyChart, nightFacts } from './ui/graphics.js?v=20261201172144';
-import { mountMap, latestCloudTime, baseSwitch } from './ui/map.js?v=20261201172144';
-import { buildField, waveWord, MIN_ZOOM } from './ui/quickmaps.js?v=20261201172144';
-import { openViewer } from './ui/viewer.js?v=20261201172144';
-import { sectionsOf } from './activities/hub.js?v=20261201172144';
-import { GUIDES } from './activities/guides.js?v=20261201172144';
-import { typesOf, myGear, saveGear, overdue } from './gear.js?v=20261201172144';
-import { renderTools, wireTools, TOOLS } from './ui/tools.js?v=20261201172144';
-import { moonPos, gcPos } from './engine/astro.js?v=20261201172144';
+import { PLACES, placeById, pointId, loadSpots } from './places.js?v=20261201172439';
+import { ACTIVITIES, activityById } from './activities/index.js?v=20261201172439';
+import { fetchConditions, SOURCE_CREDIT } from './sources/openmeteo.js?v=20261201172439';
+import { derive, buildDays, nextSummary, bestWindow, summarize, LEVELS, local, hhmm } from './engine/engine.js?v=20261201172439';
+import { lineChart, lineChartFull, compass, tideChart, skyChart, nightFacts } from './ui/graphics.js?v=20261201172439';
+import { mountMap, latestCloudTime, baseSwitch } from './ui/map.js?v=20261201172439';
+import { buildField, waveWord, MIN_ZOOM } from './ui/quickmaps.js?v=20261201172439';
+import { openViewer } from './ui/viewer.js?v=20261201172439';
+import { sectionsOf } from './activities/hub.js?v=20261201172439';
+import { GUIDES } from './activities/guides.js?v=20261201172439';
+import { diagram } from './ui/diagrams.js?v=20261201172439';
+import { typesOf, myGear, saveGear, overdue } from './gear.js?v=20261201172439';
+import { renderTools, wireTools, TOOLS } from './ui/tools.js?v=20261201172439';
+import { moonPos, gcPos } from './engine/astro.js?v=20261201172439';
 
 const APP_NAME = '액티비티 조건';   // 가칭
-const BUILD = '20261201172144';   // tools/stamp.py 가 올릴 때마다 바꾼다
+const BUILD = '20261201172439';   // tools/stamp.py 가 올릴 때마다 바꾼다
 
 // 새 버전 확인: 폰이 옛 파일을 들고 있으면 알리고, 누르면 새 주소로 다시 연다(주소가 바뀌면 새로 받는다)
 if (BUILD !== 'dev') fetch(`version.json?t=${Date.now()}`, { cache: 'no-store' }).then(r => r.json()).then(({ v }) => {
@@ -360,6 +361,7 @@ function activity(id, sec, item) {
   loadImages().then(im => { const c = im?.covers?.[a.id]; if (c) document.querySelector('.hub')?.insertAdjacentHTML('beforebegin', `<div class="hero">${photo(c)}</div>`); });
 }
 
+const NO_DEEP = new Set(); // 깊은 배우기 자료가 없는 활동
 function activitySection(a, secId, item) {
   const s = sectionsOf(a.id).find(x => x.id === secId);
   if (!s) return (location.hash = `#/activity/${a.id}`);
@@ -410,6 +412,35 @@ function activitySection(a, secId, item) {
     frame(s.name, `<ul class="list panel">
       ${a.id === 'astrophoto' ? `<li><a href="#/detail/anbandegi/astrophoto"><span class="lead">${icon('moon-stars')}</span><span class="txt"><b>3D 하늘·카메라 보기</b><small>장소 상세의 하늘 탭에서 열립니다</small></span>${icon('caret-right').replace('ph ', 'ph chev ')}</a></li>` : ''}
       ${tools.map((t, k) => `<li><a href="#/activity/${a.id}/sim/${k}"><span class="lead">${icon('calculator')}</span><span class="txt"><b>${esc(t.title)}</b><small>${t.inputs.map(i => i[1]).join(' · ')}</small></span>${icon('caret-right').replace('ph ', 'ph chev ')}</a></li>`).join('')}</ul>`, opts);
+    return;
+  }
+  if (s.id === 'learn' && !NO_DEEP.has(a.id)) {
+    // 깊은 배우기(data/learn/<활동>.json): 탭(자격증·용어·안전 시스템·기술) → 항목 → 한 편. 없으면 아래 짧은 글로.
+    frame(s.name, `<div id="content">${skeleton(3)}</div>`, opts);
+    fetch(`data/learn/${a.id}.json?v=${BUILD}`).then(r => { if (!r.ok) throw 0; return r.json(); }).then(L => {
+      const all = L.tabs.flatMap(tb => tb.items.map(it => ({ ...it, tab: tb.id })));
+      const art = all.find(x => x.id === item), tabId = art ? art.tab : (L.tabs.find(tb => tb.id === item)?.id || L.tabs[0].id);
+      const tab = L.tabs.find(tb => tb.id === tabId), box = document.getElementById('content');
+      const srcs = list => `<p class="src">출처: ${(list || []).map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>${x.type === '공식' ? '' : ' <span class="tag">2차</span>'}`).join(' · ')}</p>`;
+      if (art) {
+        document.querySelector('.title h1').textContent = art.title;
+        document.querySelector('.bar a.icon-btn').setAttribute('href', `#/activity/${a.id}/learn/${tab.id}`);
+        const sibs = tab.items, k = sibs.findIndex(x => x.id === art.id);
+        box.innerHTML = `<article class="panel article sec">
+          ${art.summary ? `<p class="lead-text"><b>${esc(art.summary)}</b></p>` : ''}
+          ${art.diagram ? diagram(art.diagram) : ''}${({ equalization: 'boyle-lungs', 'skill-equalize': 'boyle-lungs' })[art.id] ? diagram('boyle-lungs') : ''}
+          ${art.sections.map(sc => `<h3>${esc(sc.h)}</h3>${(sc.p || []).map(x => `<p>${esc(x)}</p>`).join('')}${sc.list ? `<ul>${sc.list.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}`).join('')}
+          ${srcs(art.sources)}</article>
+          <nav class="pager">${k > 0 ? `<a class="chipbtn" href="#/activity/${a.id}/learn/${sibs[k - 1].id}">${icon('caret-left')}${esc(sibs[k - 1].title.split(' (')[0])}</a>` : '<span></span>'}${k < sibs.length - 1 ? `<a class="chipbtn" href="#/activity/${a.id}/learn/${sibs[k + 1].id}">${esc(sibs[k + 1].title.split(' (')[0])}${icon('caret-right')}</a>` : ''}</nav>
+          <p class="hint">기술과 안전 절차는 반드시 인증 강사에게 직접 배우십시오. "확인 필요"는 공식 페이지에서 아직 확인하지 못한 내용입니다.</p>`;
+        return;
+      }
+      box.innerHTML = `<nav class="panes" role="tablist">${L.tabs.map(tb => `<a role="tab" href="#/activity/${a.id}/learn/${tb.id}" class="${tb.id === tab.id ? 'on' : ''}">${esc(tb.name)}</a>`).join('')}</nav>
+        ${tab.intro ? `<p class="lead-text">${esc(tab.intro)}</p>` : ''}
+        ${tab.compare ? `<section class="panel"><div class="panel-h"><h2>한눈에 비교</h2></div><div class="cmp-wrap"><table class="cmp"><thead><tr><th>단체</th><th>중심</th><th>레벨</th></tr></thead><tbody>${tab.compare.map(c => `<tr><td><b>${esc(c.org)}</b></td><td>${esc(c.focus)}</td><td>${esc(c.levels)}${c.note ? `<br><small class="muted">${esc(c.note)}</small>` : ''}</td></tr>`).join('')}</tbody></table></div></section>` : ''}
+        <ul class="list panel">${tab.items.map((it, n) => `<li><a href="#/activity/${a.id}/learn/${it.id}"><span class="lead">${tab.id === 'terms' ? `<b style="font-size:13px">${n + 1}</b>` : icon(it.diagram ? 'shapes' : 'book-open')}</span><span class="txt"><b>${esc(it.title)}</b><small>${esc(it.summary || '')}</small></span>${icon('caret-right').replace('ph ', 'ph chev ')}</a></li>`).join('')}</ul>
+        ${tab.id === 'terms' ? '<p class="hint">배우는 순서대로 정리했습니다.</p>' : ''}`;
+    }).catch(() => { NO_DEEP.add(a.id); activitySection(a, secId, item); });
     return;
   }
   if (s.id === 'learn' || s.id === 'safety') {
@@ -747,7 +778,7 @@ async function detail(pid, aid) {
       </div>
       <p class="note">선택한 시간의 하늘입니다. 지평선 아래 흙빛 부분은 땅에 가려 보이지 않는 하늘입니다. 카메라 보기는 휴대폰에서 방향 센서와 카메라 허락이 필요하며, 나침반 오차로 몇 도 어긋날 수 있습니다. 별 배경: NASA/GSFC Scientific Visualization Studio, Gaia DR2: ESA/Gaia/DPAC.</p>`;
     const wrap = skyEl.querySelector('.skywrap'), box = skyEl.querySelector('.sky3d');
-    import('./ui/sky3d.js?v=20261201172144').then(m => m.mountSky(box, { lat: p.lat, lon: p.lon, ms: curMs }))
+    import('./ui/sky3d.js?v=20261201172439').then(m => m.mountSky(box, { lat: p.lat, lon: p.lon, ms: curMs }))
       .then(c => { box.querySelector('.skel')?.remove(); skyCtl = c; c.setTime(curMs); })
       .catch(() => { skyFailed = true; skyEl.remove(); skyEl = null; render(); });
     const modeBtns = skyEl.querySelectorAll('[data-mode]');

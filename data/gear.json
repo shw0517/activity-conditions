@@ -1,0 +1,4431 @@
+{
+ "cameras": [
+  {
+   "name": "Sony α7C II",
+   "sensor": "풀프레임",
+   "mp": 33.0,
+   "pitch_um": 5.12,
+   "crop": 1.0,
+   "src": "https://www.sony.com/electronics/support/e-mount-body-ilce-7-series/ilce-7cm2/specifications",
+   "type": "제조사 공개 사양"
+  },
+  {
+   "name": "Canon EOS R6 Mark II",
+   "sensor": "풀프레임",
+   "mp": 24.2,
+   "pitch_um": 6.0,
+   "crop": 1.0,
+   "src": "https://cam.start.canon/en/C012/manual/html/UG-10_Reference_0100.html",
+   "type": "제조사 공개 사양"
+  },
+  {
+   "name": "Nikon Z8",
+   "sensor": "풀프레임",
+   "mp": 45.7,
+   "pitch_um": 4.35,
+   "crop": 1.0,
+   "src": "https://onlinemanual.nikonimglib.com/z8/en/specifications_378.html",
+   "type": "제조사 공개 사양"
+  },
+  {
+   "name": "Nikon Z6III",
+   "sensor": "풀프레임",
+   "mp": 24.5,
+   "pitch_um": 5.94,
+   "crop": 1.0,
+   "src": "https://imaging.nikon.com/imaging/lineup/mirrorless/z6_3/",
+   "type": "제조사 공개 사양"
+  },
+  {
+   "name": "Fujifilm X-T5",
+   "sensor": "APS-C",
+   "mp": 40.2,
+   "pitch_um": 3.04,
+   "crop": 1.53,
+   "src": "https://www.fujifilm-x.com/en-us/products/cameras/x-t5/specifications",
+   "type": "제조사 공개 사양"
+  },
+  {
+   "name": "Sony A7 IV",
+   "sensor": "풀프레임",
+   "mp": 32.7,
+   "pitch_um": 5.08,
+   "crop": 1.01,
+   "src": "https://github.com/EmberLightVFX/Camera-Sensor-Database/blob/main/data/sensors.json",
+   "type": "오픈 데이터 MIT"
+  },
+  {
+   "name": "Canon EOS 5D Mark III",
+   "sensor": "풀프레임",
+   "mp": 22.3,
+   "pitch_um": 6.22,
+   "crop": 1.0,
+   "src": "https://github.com/openMVG/CameraSensorSizeDatabase/blob/master/sensor_database_detailed.csv",
+   "type": "오픈 데이터 MIT"
+  },
+  {
+   "name": "Canon EOS 5D Mark IV",
+   "sensor": "풀프레임",
+   "mp": 30.1,
+   "pitch_um": 5.36,
+   "crop": 1.0,
+   "src": "https://github.com/openMVG/CameraSensorSizeDatabase/blob/master/sensor_database_detailed.csv",
+   "type": "오픈 데이터 MIT"
+  },
+  {
+   "name": "Canon EOS 6D",
+   "sensor": "풀프레임",
+   "mp": 20.2,
+   "pitch_um": 6.5,
+   "crop": 1.01,
+   "src": "https://github.com/openMVG/CameraSensorSizeDatabase/blob/master/sensor_database_detailed.csv",
+   "type": "오픈 데이터 MIT"
+  },
+  {
+   "name": "Canon EOS M",
+   "sensor": "APS-C",
+   "mp": 18.0,
+   "pitch_um": 4.29,
+   "crop": 1.61,
+   "src": "https://github.com/openMVG/CameraSensorSizeDatabase/blob/master/sensor_database_detailed.csv",
+   "type": "오픈 데이터 MIT"
+  },
+  {
+   "name": "Fujifilm X-E2",
+   "sensor": "APS-C",
+   "mp": 16.3,
+   "pitch_um": 4.76,
+   "crop": 1.53,
+   "src": "https://github.com/openMVG/CameraSensorSizeDatabase/blob/master/sensor_database_detailed.csv",
+   "type": "오픈 데이터 MIT"
+  },
+  {
+   "name": "Fujifilm X-Pro1",
+   "sensor": "APS-C",
+   "mp": 16.3,
+   "pitch_um": 4.76,
+   "crop": 1.53,
+   "src": "https://github.com/openMVG/CameraSensorSizeDatabase/blob/master/sensor_database_detailed.csv",
+   "type": "오픈 데이터 MIT"
+  },
+  {
+   "name": "Fujifilm X-T1",
+   "sensor": "APS-C",
+   "mp": 16.3,
+   "pitch_um": 4.76,
+   "crop": 1.53,
+   "src": "https://github.com/openMVG/CameraSensorSizeDatabase/blob/master/sensor_database_detailed.csv",
+   "type": "오픈 데이터 MIT"
+  },
+  {
+   "name": "Fujifilm X100T",
+   "sensor": "APS-C",
+   "mp": 16.3,
+   "pitch_um": 4.76,
+   "crop": 1.53,
+   "src": "https://github.com/openMVG/CameraSensorSizeDatabase/blob/master/sensor_database_detailed.csv",
+   "type": "오픈 데이터 MIT"
+  },
+  {
+   "name": "Nikon D5300",
+   "sensor": "APS-C",
+   "mp": 24.2,
+   "pitch_um": 3.89,
+   "crop": 1.53,
+   "src": "https://github.com/openMVG/CameraSensorSizeDatabase/blob/master/sensor_database_detailed.csv",
+   "type": "오픈 데이터 MIT"
+  },
+  {
+   "name": "Nikon D600",
+   "sensor": "풀프레임",
+   "mp": 24.3,
+   "pitch_um": 5.95,
+   "crop": 1.0,
+   "src": "https://github.com/openMVG/CameraSensorSizeDatabase/blob/master/sensor_database_detailed.csv",
+   "type": "오픈 데이터 MIT"
+  },
+  {
+   "name": "Nikon D610",
+   "sensor": "풀프레임",
+   "mp": 24.3,
+   "pitch_um": 5.95,
+   "crop": 1.0,
+   "src": "https://github.com/openMVG/CameraSensorSizeDatabase/blob/master/sensor_database_detailed.csv",
+   "type": "오픈 데이터 MIT"
+  },
+  {
+   "name": "Nikon D7000",
+   "sensor": "APS-C",
+   "mp": 16.2,
+   "pitch_um": 4.77,
+   "crop": 1.53,
+   "src": "https://github.com/openMVG/CameraSensorSizeDatabase/blob/master/sensor_database_detailed.csv",
+   "type": "오픈 데이터 MIT"
+  },
+  {
+   "name": "Nikon D7100",
+   "sensor": "APS-C",
+   "mp": 24.1,
+   "pitch_um": 3.9,
+   "crop": 1.53,
+   "src": "https://github.com/openMVG/CameraSensorSizeDatabase/blob/master/sensor_database_detailed.csv",
+   "type": "오픈 데이터 MIT"
+  },
+  {
+   "name": "Nikon D750",
+   "sensor": "풀프레임",
+   "mp": 24.3,
+   "pitch_um": 5.95,
+   "crop": 1.0,
+   "src": "https://github.com/openMVG/CameraSensorSizeDatabase/blob/master/sensor_database_detailed.csv",
+   "type": "오픈 데이터 MIT"
+  },
+  {
+   "name": "Nikon D800",
+   "sensor": "풀프레임",
+   "mp": 36.3,
+   "pitch_um": 4.87,
+   "crop": 1.0,
+   "src": "https://github.com/openMVG/CameraSensorSizeDatabase/blob/master/sensor_database_detailed.csv",
+   "type": "오픈 데이터 MIT"
+  },
+  {
+   "name": "Nikon D810",
+   "sensor": "풀프레임",
+   "mp": 36.3,
+   "pitch_um": 4.87,
+   "crop": 1.0,
+   "src": "https://github.com/openMVG/CameraSensorSizeDatabase/blob/master/sensor_database_detailed.csv",
+   "type": "오픈 데이터 MIT"
+  },
+  {
+   "name": "Sony Alpha 7",
+   "sensor": "풀프레임",
+   "mp": 24.3,
+   "pitch_um": 5.93,
+   "crop": 1.01,
+   "src": "https://github.com/openMVG/CameraSensorSizeDatabase/blob/master/sensor_database_detailed.csv",
+   "type": "오픈 데이터 MIT"
+  },
+  {
+   "name": "Sony Alpha 7R",
+   "sensor": "풀프레임",
+   "mp": 36.4,
+   "pitch_um": 4.86,
+   "crop": 1.0,
+   "src": "https://github.com/openMVG/CameraSensorSizeDatabase/blob/master/sensor_database_detailed.csv",
+   "type": "오픈 데이터 MIT"
+  },
+  {
+   "name": "Sony Alpha 7S",
+   "sensor": "풀프레임",
+   "mp": 12.2,
+   "pitch_um": 8.32,
+   "crop": 1.01,
+   "src": "https://github.com/openMVG/CameraSensorSizeDatabase/blob/master/sensor_database_detailed.csv",
+   "type": "오픈 데이터 MIT"
+  },
+  {
+   "name": "Sony Alpha a5000",
+   "sensor": "APS-C",
+   "mp": 20.1,
+   "pitch_um": 4.27,
+   "crop": 1.53,
+   "src": "https://github.com/openMVG/CameraSensorSizeDatabase/blob/master/sensor_database_detailed.csv",
+   "type": "오픈 데이터 MIT"
+  },
+  {
+   "name": "Sony Alpha a5100",
+   "sensor": "APS-C",
+   "mp": 24.3,
+   "pitch_um": 3.88,
+   "crop": 1.53,
+   "src": "https://github.com/openMVG/CameraSensorSizeDatabase/blob/master/sensor_database_detailed.csv",
+   "type": "오픈 데이터 MIT"
+  },
+  {
+   "name": "Sony Alpha a6000",
+   "sensor": "APS-C",
+   "mp": 24.3,
+   "pitch_um": 3.88,
+   "crop": 1.53,
+   "src": "https://github.com/openMVG/CameraSensorSizeDatabase/blob/master/sensor_database_detailed.csv",
+   "type": "오픈 데이터 MIT"
+  }
+ ],
+ "lenses": [
+  {
+   "name": "7Artisans 10mm f/2.8 fisheye",
+   "focal": 10.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q126398820",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "7Artisans 12mm f/2.8 Mark II",
+   "focal": 12.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q126398824",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "7Artisans 15mm f/4",
+   "focal": 15.0,
+   "aperture": 4.0,
+   "src": "https://www.wikidata.org/wiki/Q126398828",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "7Artisans 18mm f/6.3",
+   "focal": 18.0,
+   "aperture": 6.3,
+   "src": "https://www.wikidata.org/wiki/Q126398830",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "7Artisans 18mm f/6.3 Mark II",
+   "focal": 18.0,
+   "aperture": 6.3,
+   "src": "https://www.wikidata.org/wiki/Q126398832",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "7Artisans 24mm f/1.4",
+   "focal": 24.0,
+   "aperture": 1.4,
+   "src": "https://www.wikidata.org/wiki/Q126398835",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "7Artisans 25mm f/0.95",
+   "focal": 25.0,
+   "aperture": 0.95,
+   "src": "https://www.wikidata.org/wiki/Q126398838",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "7Artisans 25mm f/1.8",
+   "focal": 25.0,
+   "aperture": 1.8,
+   "src": "https://www.wikidata.org/wiki/Q126398840",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "7Artisans 35mm f/0.95",
+   "focal": 35.0,
+   "aperture": 0.95,
+   "src": "https://www.wikidata.org/wiki/Q126398847",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "7Artisans 35mm f/1.2",
+   "focal": 35.0,
+   "aperture": 1.2,
+   "src": "https://www.wikidata.org/wiki/Q126398850",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "7Artisans 35mm f/1.2 Mark II",
+   "focal": 35.0,
+   "aperture": 1.2,
+   "src": "https://www.wikidata.org/wiki/Q126398852",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "7Artisans 35mm f/1.4",
+   "focal": 35.0,
+   "aperture": 1.4,
+   "src": "https://www.wikidata.org/wiki/Q126398854",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "7Artisans 35mm f/5.6",
+   "focal": 35.0,
+   "aperture": 5.6,
+   "src": "https://www.wikidata.org/wiki/Q126398855",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "7Artisans 4mm f/2.8",
+   "focal": 4.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q126398857",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "7Artisans 50mm f/0.95",
+   "focal": 50.0,
+   "aperture": 0.95,
+   "src": "https://www.wikidata.org/wiki/Q126398864",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "7Artisans 50mm f/1.05",
+   "focal": 50.0,
+   "aperture": 1.05,
+   "src": "https://www.wikidata.org/wiki/Q126398865",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "7Artisans 50mm f/1.4 Tilt",
+   "focal": 50.0,
+   "aperture": 1.4,
+   "src": "https://www.wikidata.org/wiki/Q126398866",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "7Artisans 50mm f/1.8",
+   "focal": 50.0,
+   "aperture": 1.8,
+   "src": "https://www.wikidata.org/wiki/Q126398867",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "7Artisans 55mm f/1.4",
+   "focal": 55.0,
+   "aperture": 1.4,
+   "src": "https://www.wikidata.org/wiki/Q126398868",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "7Artisans 55mm f/1.4 Mark II",
+   "focal": 55.0,
+   "aperture": 1.4,
+   "src": "https://www.wikidata.org/wiki/Q126398869",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "7Artisans 60mm f/2.8",
+   "focal": 60.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q126398870",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "7Artisans 60mm f/2.8 Mark II",
+   "focal": 60.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q126398872",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "7Artisans 7.5mm f/3.5 ultra",
+   "focal": 7.5,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q126398874",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "7Artisans 9mm f/5.6",
+   "focal": 9.0,
+   "aperture": 5.6,
+   "src": "https://www.wikidata.org/wiki/Q126398880",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "7Artisans M28mm f/1.4",
+   "focal": 28.0,
+   "aperture": 1.4,
+   "src": "https://www.wikidata.org/wiki/Q126398885",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "7Artisans M28mm f/5.6",
+   "focal": 28.0,
+   "aperture": 5.6,
+   "src": "https://www.wikidata.org/wiki/Q126398886",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "7Artisans M35mm f/1.4 WEN",
+   "focal": 35.0,
+   "aperture": 1.4,
+   "src": "https://www.wikidata.org/wiki/Q126398888",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "7Artisans M35mm f/2.0 Mark II",
+   "focal": 35.0,
+   "aperture": 2.0,
+   "src": "https://www.wikidata.org/wiki/Q126398890",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "7Artisans M35mm f/5.6 WEN",
+   "focal": 35.0,
+   "aperture": 5.6,
+   "src": "https://www.wikidata.org/wiki/Q126398892",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "7Artisans M50mm f/1.1",
+   "focal": 50.0,
+   "aperture": 1.1,
+   "src": "https://www.wikidata.org/wiki/Q126398894",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "7Artisans M75mm f/1.25",
+   "focal": 75.0,
+   "aperture": 1.25,
+   "src": "https://www.wikidata.org/wiki/Q126398895",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Canon EF 8–15mm lens",
+   "focal": 8.0,
+   "focal_max": 15.0,
+   "aperture": 8.0,
+   "src": "https://www.wikidata.org/wiki/Q4035819",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Canon EF-M 11-22mm f/4-5.6 IS STM",
+   "focal": 11.0,
+   "focal_max": 22.0,
+   "aperture": 4.0,
+   "src": "https://www.wikidata.org/wiki/Q24909454",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Canon EF-M 15-45mm f/3.5-6.3 IS STM",
+   "focal": 15.0,
+   "focal_max": 45.0,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q24907528",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Canon EF-M 18-150mm f/3.5-6.3 IS STM",
+   "focal": 18.0,
+   "focal_max": 150.0,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q28035405",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Canon EF-M 18-55mm f/3.5-5.6 IS STM",
+   "focal": 18.0,
+   "focal_max": 55.0,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q24909472",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Canon EF-M 22mm f/2 STM",
+   "focal": 22.0,
+   "aperture": 2.0,
+   "src": "https://www.wikidata.org/wiki/Q11689353",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Canon EF-M 28mm f/3.5 Macro IS STM",
+   "focal": 28.0,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q24909141",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Canon EF-M 32mm f/1.4 STM",
+   "focal": 32.0,
+   "aperture": 1.4,
+   "src": "https://www.wikidata.org/wiki/Q100876300",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Canon EF-M 55-200mm f/4.5-6.3 IS STM",
+   "focal": 55.0,
+   "focal_max": 200.0,
+   "aperture": 4.5,
+   "src": "https://www.wikidata.org/wiki/Q24909457",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Canon EF-S 10-22mm F3.5-4.5 USM",
+   "focal": 10.0,
+   "focal_max": 22.0,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q540600",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Canon EF-S 10–18mm lens",
+   "focal": 10.0,
+   "focal_max": 18.0,
+   "aperture": 4.5,
+   "src": "https://www.wikidata.org/wiki/Q17048807",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Canon EF-S 15-85mm lens",
+   "focal": 15.0,
+   "focal_max": 85.0,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q3880561",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Canon EF-S 17-85mm F4-5.6 IS USM",
+   "focal": 17.0,
+   "focal_max": 85.0,
+   "aperture": 4.0,
+   "src": "https://www.wikidata.org/wiki/Q4179316",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Canon EF-S 17–55mm lens",
+   "focal": 17.0,
+   "focal_max": 55.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q1148283",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Canon EF-S 18-135mm F3.5-5.6 IS",
+   "focal": 18.0,
+   "focal_max": 135.0,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q60221544",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Canon EF-S 18-135mm F3.5-5.6 IS STM",
+   "focal": 18.0,
+   "focal_max": 135.0,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q60221565",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Canon EF-S 18-200mm F3.5-5.6 IS",
+   "focal": 18.0,
+   "focal_max": 200.0,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q3880562",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Canon EF-S 18-55mm F3.5-5.6 II",
+   "focal": 18.0,
+   "focal_max": 55.0,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q60154249",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Canon EF-S 18-55mm F3.5-5.6 III",
+   "focal": 18.0,
+   "focal_max": 55.0,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q60154141",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Canon EF-S 18-55mm lens F4-5.6 IS STM",
+   "focal": 18.0,
+   "focal_max": 55.0,
+   "aperture": 4.0,
+   "src": "https://www.wikidata.org/wiki/Q104915001",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Canon EF-S 24mm F2.8 STM",
+   "focal": 24.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q20062347",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Canon EF-S 35mm F2.8 Macro IS STM",
+   "focal": 35.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q107975424",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Canon EF-S 55-250mm F4-5.6 IS",
+   "focal": 55.0,
+   "focal_max": 250.0,
+   "aperture": 4.0,
+   "src": "https://www.wikidata.org/wiki/Q68854498",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Canon EF-S 55-250mm F4-5.6 IS II",
+   "focal": 55.0,
+   "focal_max": 250.0,
+   "aperture": 4.0,
+   "src": "https://www.wikidata.org/wiki/Q68734939",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Canon EF-S 55-250mm F4-5.6 IS STM",
+   "focal": 55.0,
+   "focal_max": 250.0,
+   "aperture": 4.0,
+   "src": "https://www.wikidata.org/wiki/Q68853566",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Canon EF-S 60mm F2.8 Macro USM",
+   "focal": 60.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q5033194",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Canon FD 35mm f/2",
+   "focal": 35.0,
+   "aperture": 2.0,
+   "src": "https://www.wikidata.org/wiki/Q5033239",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Canon FD 500mm F8 reflex lens",
+   "focal": 500.0,
+   "aperture": 8.0,
+   "src": "https://www.wikidata.org/wiki/Q96954124",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Canon FD 55mm f/1.2 AL",
+   "focal": 55.0,
+   "aperture": 1.2,
+   "src": "https://www.wikidata.org/wiki/Q60772768",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Canon MP-E 65mm f/2.8 1–5x Macro lens",
+   "focal": 65.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q2936458",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Canon New FD 35-70 mm f/4 AF",
+   "focal": 35.0,
+   "focal_max": 70.0,
+   "aperture": 4.0,
+   "src": "https://www.wikidata.org/wiki/Q5033251",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Canon RF 5.2mm F2.8 L DUAL FISHEYE",
+   "focal": 5.2,
+   "aperture": 5.2,
+   "src": "https://www.wikidata.org/wiki/Q112756138",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Canon RF 7-14mm F2.8-3.5 L Fisheye STM",
+   "focal": 7.0,
+   "focal_max": 14.0,
+   "aperture": 7.0,
+   "src": "https://www.wikidata.org/wiki/Q138011609",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Canon RF-S 10-18mm F4.5-6.3 IS STM",
+   "focal": 10.0,
+   "focal_max": 18.0,
+   "aperture": 4.5,
+   "src": "https://www.wikidata.org/wiki/Q123399005",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Canon RF-S 14-30mm F4-6.3 IS STM PZ",
+   "focal": 14.0,
+   "focal_max": 30.0,
+   "aperture": 4.0,
+   "src": "https://www.wikidata.org/wiki/Q133540661",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Canon RF-S 18-150mm F3.5-6.3 IS STM",
+   "focal": 18.0,
+   "focal_max": 150.0,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q112756152",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Canon RF-S 18-45mm F4.5-6.3 IS STM",
+   "focal": 18.0,
+   "focal_max": 45.0,
+   "aperture": 4.5,
+   "src": "https://www.wikidata.org/wiki/Q112756151",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Canon RF-S 3.9mm F3.5 STM DUAL FISHEYE",
+   "focal": 3.9,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q126488145",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Canon RF-S 55-210 mm F5-7.1 IS STM",
+   "focal": 55.0,
+   "focal_max": 210.0,
+   "aperture": 5.0,
+   "src": "https://www.wikidata.org/wiki/Q116910908",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Canon RF-S 7.8mm F4 STM Dual Lens VR",
+   "focal": 7.8,
+   "aperture": 4.0,
+   "src": "https://www.wikidata.org/wiki/Q130732518",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Canon TS-E 135mm f/4L Macro",
+   "focal": 135.0,
+   "aperture": 4.0,
+   "src": "https://www.wikidata.org/wiki/Q39059782",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Canon TS-E 17 mm",
+   "focal": 17.0,
+   "aperture": 4.0,
+   "src": "https://www.wikidata.org/wiki/Q3880571",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Canon TS-E 24mm lens",
+   "focal": 24.0,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q2936464",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Canon TS-E 45mm lens",
+   "focal": 45.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q3880574",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Canon TS-E 50mm lens",
+   "focal": 50.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q39059726",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Canon zoom lens 3x 15-45mm F2.8-5.6 IS",
+   "focal": 15.0,
+   "focal_max": 45.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q115782662",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Fujifilm XC 15-45mm F3.5-5.6 OIS PZ Fujinon",
+   "focal": 15.0,
+   "focal_max": 45.0,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q116719165",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Fujifilm XC 16-50mm F3.5-5.6 OIS Fujinon",
+   "focal": 16.0,
+   "focal_max": 50.0,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q116719168",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Fujifilm XC 16-50mm F3.5-5.6 OIS II Fujinon",
+   "focal": 16.0,
+   "focal_max": 50.0,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q116719169",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Fujifilm XC 35mm F2 Fujinon",
+   "focal": 35.0,
+   "aperture": 2.0,
+   "src": "https://www.wikidata.org/wiki/Q116719188",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Fujifilm XC 50-230mm F4.5-6.7 OIS Fujinon",
+   "focal": 50.0,
+   "focal_max": 230.0,
+   "aperture": 4.5,
+   "src": "https://www.wikidata.org/wiki/Q116719193",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Fujifilm XC 50-230mm F4.5-6.7 OIS II Fujinon",
+   "focal": 50.0,
+   "focal_max": 230.0,
+   "aperture": 4.5,
+   "src": "https://www.wikidata.org/wiki/Q116719194",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Fujifilm XF 8-16mm F2.8 R LM WR Fujinon",
+   "focal": 8.0,
+   "focal_max": 16.0,
+   "aperture": 8.0,
+   "src": "https://www.wikidata.org/wiki/Q116719201",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Fujinon XF8mm F3.5 R WR",
+   "focal": 8.0,
+   "aperture": 8.0,
+   "src": "https://www.wikidata.org/wiki/Q137362606",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon 1 Nikkor 10mm f/2.8",
+   "focal": 10.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q116719346",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon 1 Nikkor 11-27.5mm f/3.5-5.6",
+   "focal": 11.0,
+   "focal_max": 27.5,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q116719347",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon 1 Nikkor AW 10mm f/2.8",
+   "focal": 10.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q116719350",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon 1 Nikkor AW 11-27.5mm f/3.5-5.6",
+   "focal": 11.0,
+   "focal_max": 27.5,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q116719351",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon 1 Nikkor VR 10-100mm f/4.5-5.6 PD-Zoom",
+   "focal": 10.0,
+   "focal_max": 100.0,
+   "aperture": 4.5,
+   "src": "https://www.wikidata.org/wiki/Q7036455",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon 1 Nikkor VR 10-30mm f/3.5-5.6",
+   "focal": 10.0,
+   "focal_max": 30.0,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q63633706",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon 1 Nikkor VR 10-30mm f/3.5-5.6 PD-Zoom",
+   "focal": 10.0,
+   "focal_max": 30.0,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q116719352",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon 1 Nikkor VR 30-110mm f/3.8-5.6",
+   "focal": 30.0,
+   "focal_max": 110.0,
+   "aperture": 3.8,
+   "src": "https://www.wikidata.org/wiki/Q63637257",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon 1 Nikkor VR 6.7-13mm f/3.5-5.6",
+   "focal": 6.7,
+   "focal_max": 13.0,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q116719353",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon 1 Nikkor VR 70-300mm f/4.5-5.6",
+   "focal": 70.0,
+   "focal_max": 300.0,
+   "aperture": 4.5,
+   "src": "https://www.wikidata.org/wiki/Q116719354",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon 24-70mm f/2.8G ED AF-S",
+   "focal": 24.0,
+   "focal_max": 70.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q17048847",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon 24mm f/2.8 AI-s",
+   "focal": 24.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q63635987",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon 50mm f/1.8 AI",
+   "focal": 50.0,
+   "aperture": 1.8,
+   "src": "https://www.wikidata.org/wiki/Q63637298",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF DC-Nikkor 105mm f/2D",
+   "focal": 105.0,
+   "aperture": 2.0,
+   "src": "https://www.wikidata.org/wiki/Q63633715",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF DC-Nikkor 135mm f/2D",
+   "focal": 135.0,
+   "aperture": 2.0,
+   "src": "https://www.wikidata.org/wiki/Q63633734",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF DX Fisheye-Nikkor 10.5mm f/2.8G ED",
+   "focal": 10.5,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q7036471",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF Micro-Nikkor 200mm f/4D ED-IF",
+   "focal": 200.0,
+   "aperture": 4.0,
+   "src": "https://www.wikidata.org/wiki/Q116719356",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF Nikkor 18-35mm f/3.5-4.5D IF ED",
+   "focal": 18.0,
+   "focal_max": 35.0,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q116719358",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF Nikkor 180mm f/2.8D IF-ED",
+   "focal": 180.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q63635820",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF Nikkor 20mm f/2.8D",
+   "focal": 20.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q116719359",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF Nikkor 24-85mm f/2.8-4D IF",
+   "focal": 24.0,
+   "focal_max": 85.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q116719360",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF Nikkor 24mm f/2.8D",
+   "focal": 24.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q63636075",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF Nikkor 35mm f/2D",
+   "focal": 35.0,
+   "aperture": 2.0,
+   "src": "https://www.wikidata.org/wiki/Q63637273",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF Nikkor 50 mm f/1.8D",
+   "focal": 50.0,
+   "aperture": 1.8,
+   "src": "https://www.wikidata.org/wiki/Q6960026",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF Nikkor 50mm f/1.4D",
+   "focal": 50.0,
+   "aperture": 1.4,
+   "src": "https://www.wikidata.org/wiki/Q63565023",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF Nikkor 50mm f/1.8D",
+   "focal": 50.0,
+   "aperture": 1.8,
+   "src": "https://www.wikidata.org/wiki/Q63637305",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF Nikkor 70-300mm f/4-5.6G ED",
+   "focal": 70.0,
+   "focal_max": 300.0,
+   "aperture": 4.0,
+   "src": "https://www.wikidata.org/wiki/Q63640022",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF Nikkor 80-200mm f/2.8 ED",
+   "focal": 80.0,
+   "focal_max": 200.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q63640407",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF Nikkor 80-400mm f/4.5-5.6D ED VR",
+   "focal": 80.0,
+   "focal_max": 400.0,
+   "aperture": 4.5,
+   "src": "https://www.wikidata.org/wiki/Q63640414",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF Nikkor 85mm f/1.4D IF",
+   "focal": 85.0,
+   "aperture": 1.4,
+   "src": "https://www.wikidata.org/wiki/Q63640437",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF Nikkor 85mm f/1.8D",
+   "focal": 85.0,
+   "aperture": 1.8,
+   "src": "https://www.wikidata.org/wiki/Q63640540",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF Zoom-Nikkor 28-105mm f/3.5-4.5D IF",
+   "focal": 28.0,
+   "focal_max": 105.0,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q63637034",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF Zoom-Nikkor 35-70 mm f/3.3-4.5",
+   "focal": 35.0,
+   "focal_max": 70.0,
+   "aperture": 3.3,
+   "src": "https://www.wikidata.org/wiki/Q7036473",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF-P DX Nikkor 10-20mm F4.5-5.6G VR",
+   "focal": 10.0,
+   "focal_max": 20.0,
+   "aperture": 4.5,
+   "src": "https://www.wikidata.org/wiki/Q116719362",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF-P DX Nikkor 70-300mm F4.5-6.3G VR",
+   "focal": 70.0,
+   "focal_max": 300.0,
+   "aperture": 4.5,
+   "src": "https://www.wikidata.org/wiki/Q116719363",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF-P Nikkor 70-300mm F4.5-5.6E ED VR",
+   "focal": 70.0,
+   "focal_max": 300.0,
+   "aperture": 4.5,
+   "src": "https://www.wikidata.org/wiki/Q116719364",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF-S 70-200mm f/2.8 G IF-ED VR",
+   "focal": 70.0,
+   "focal_max": 200.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q63639744",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF-S DX Micro Nikkor 40mm F2.8",
+   "focal": 40.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q116719365",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF-S DX Nikkor 10-24mm f/3.5-4.5G ED",
+   "focal": 10.0,
+   "focal_max": 24.0,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q63633683",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF-S DX Nikkor 16–80 mm f/2.8–4E ED VR",
+   "focal": 16.0,
+   "focal_max": 80.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q63633741",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF-S DX Nikkor 18-105mm f/3.5-5.6G ED VR",
+   "focal": 18.0,
+   "focal_max": 105.0,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q4651386",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF-S DX Nikkor 18-135mm f/3.5-5.6G ED-IF",
+   "focal": 18.0,
+   "focal_max": 135.0,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q116719367",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF-S DX Nikkor 18-200mm f/3.5-5.6G ED VR II",
+   "focal": 18.0,
+   "focal_max": 200.0,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q62595161",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF-S DX Nikkor 18-200mm f/3.5-5.6G IF-ED VR",
+   "focal": 18.0,
+   "focal_max": 200.0,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q16053980",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF-S DX Nikkor 18-55mm f/3.5-5.6G",
+   "focal": 18.0,
+   "focal_max": 55.0,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q63633868",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF-S DX Nikkor 18-55mm f/3.5-5.6G ED II",
+   "focal": 18.0,
+   "focal_max": 55.0,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q63633901",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF-S DX Nikkor 18-55mm f/3.5-5.6G VR",
+   "focal": 18.0,
+   "focal_max": 55.0,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q16958010",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF-S DX Nikkor 18-70mm f/3.5-4.5G IF-ED",
+   "focal": 18.0,
+   "focal_max": 70.0,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q63635420",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF-S DX Nikkor 35mm f/1.8G",
+   "focal": 35.0,
+   "aperture": 1.8,
+   "src": "https://www.wikidata.org/wiki/Q6960840",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF-S DX Nikkor 55-200mm F4-5.6G VR II",
+   "focal": 55.0,
+   "focal_max": 200.0,
+   "aperture": 4.0,
+   "src": "https://www.wikidata.org/wiki/Q116719369",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF-S DX Nikkor 55-200mm f/4-5.6G VR",
+   "focal": 55.0,
+   "focal_max": 200.0,
+   "aperture": 4.0,
+   "src": "https://www.wikidata.org/wiki/Q116719368",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF-S DX Nikkor 55-300mm f/4.5-5.6G ED VR",
+   "focal": 55.0,
+   "focal_max": 300.0,
+   "aperture": 4.5,
+   "src": "https://www.wikidata.org/wiki/Q24883646",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF-S DX Zoom-Nikkor 12-24mm f/4G IF-ED",
+   "focal": 12.0,
+   "focal_max": 24.0,
+   "aperture": 4.0,
+   "src": "https://www.wikidata.org/wiki/Q12797474",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF-S DX Zoom-Nikkor 16-85mm f/3.5-5.6G IF-ED VR",
+   "focal": 16.0,
+   "focal_max": 85.0,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q7036460",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF-S DX Zoom-Nikkor 17-55mm f/2.8G IF-ED",
+   "focal": 17.0,
+   "focal_max": 55.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q63633754",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF-S DX Zoom-Nikkor 18-300mm f/3.5-5.6G ED VR",
+   "focal": 18.0,
+   "focal_max": 300.0,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q28444724",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF-S DX Zoom-Nikkor 18-300mm f/3.5-6.3G ED VR",
+   "focal": 18.0,
+   "focal_max": 300.0,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q28127058",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF-S DX Zoom-Nikkor 18-70mm f/3.5-4.5G ED-IF",
+   "focal": 18.0,
+   "focal_max": 70.0,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q7036464",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF-S DX Zoom-Nikkor 55-200mm f/4-5.6G",
+   "focal": 55.0,
+   "focal_max": 200.0,
+   "aperture": 4.0,
+   "src": "https://www.wikidata.org/wiki/Q7036463",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF-S DX Zoom-Nikkor 55-200mm f/4-5.6G ED",
+   "focal": 55.0,
+   "focal_max": 200.0,
+   "aperture": 4.0,
+   "src": "https://www.wikidata.org/wiki/Q63637309",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF-S Micro-Nikkor 60mm f/2.8G ED",
+   "focal": 60.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q63637390",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF-S Nikkor 105mm f/1.4 ED",
+   "focal": 105.0,
+   "aperture": 1.4,
+   "src": "https://www.wikidata.org/wiki/Q63533198",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF-S Nikkor 120-300mm F2.8E FL ED SR VR",
+   "focal": 120.0,
+   "focal_max": 300.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q116719370",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF-S Nikkor 14-24mm f/2.8G ED",
+   "focal": 14.0,
+   "focal_max": 24.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q63565067",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF-S Nikkor 16-35mm f/4G ED VR",
+   "focal": 16.0,
+   "focal_max": 35.0,
+   "aperture": 4.0,
+   "src": "https://www.wikidata.org/wiki/Q63565076",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF-S Nikkor 17-35mm f/2.8G ED",
+   "focal": 17.0,
+   "focal_max": 35.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q63565084",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF-S Nikkor 18-35mm f/3.5-4.5G ED",
+   "focal": 18.0,
+   "focal_max": 35.0,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q116719372",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF-S Nikkor 180-400mm F4E TC1.4 FL ED VR",
+   "focal": 180.0,
+   "focal_max": 400.0,
+   "aperture": 4.0,
+   "src": "https://www.wikidata.org/wiki/Q116719371",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF-S Nikkor 200-400mm f/4G ED VR II",
+   "focal": 200.0,
+   "focal_max": 400.0,
+   "aperture": 4.0,
+   "src": "https://www.wikidata.org/wiki/Q116719373",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF-S Nikkor 200-400mm f/4G ED-IF VR",
+   "focal": 200.0,
+   "focal_max": 400.0,
+   "aperture": 4.0,
+   "src": "https://www.wikidata.org/wiki/Q116719374",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF-S Nikkor 200-500mm F5.6E ED VR",
+   "focal": 200.0,
+   "focal_max": 500.0,
+   "aperture": 5.6,
+   "src": "https://www.wikidata.org/wiki/Q116719375",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF-S Nikkor 200mm f/2G ED VR II",
+   "focal": 200.0,
+   "aperture": 2.0,
+   "src": "https://www.wikidata.org/wiki/Q116719376",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF-S Nikkor 200mm f/2G ED-IF VR",
+   "focal": 200.0,
+   "aperture": 2.0,
+   "src": "https://www.wikidata.org/wiki/Q116719377",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF-S Nikkor 20mm f/1.8G ED",
+   "focal": 20.0,
+   "aperture": 1.8,
+   "src": "https://www.wikidata.org/wiki/Q116719378",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF-S Nikkor 24-120mm f/3.5-5.6G IF-ED VR",
+   "focal": 24.0,
+   "focal_max": 120.0,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q7036469",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF-S Nikkor 24-120mm f/4G ED VR",
+   "focal": 24.0,
+   "focal_max": 120.0,
+   "aperture": 4.0,
+   "src": "https://www.wikidata.org/wiki/Q7036539",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF-S Nikkor 24-70mm f/2.8E ED VR",
+   "focal": 24.0,
+   "focal_max": 70.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q63636194",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF-S Nikkor 24-70mm f/2.8G ED",
+   "focal": 24.0,
+   "focal_max": 70.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q63636293",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF-S Nikkor 24-85mm F3.5-4.5G ED VR",
+   "focal": 24.0,
+   "focal_max": 85.0,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q116719379",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF-S Nikkor 28-300mm f/3.5-5.6G ED VR",
+   "focal": 28.0,
+   "focal_max": 300.0,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q63637153",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF-S Nikkor 28mm f/1.8G",
+   "focal": 28.0,
+   "aperture": 1.8,
+   "src": "https://www.wikidata.org/wiki/Q63636804",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF-S Nikkor 300mm f/2.8G ED VR II",
+   "focal": 300.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q116719382",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF-S Nikkor 300mm f/2.8G ED-IF VR",
+   "focal": 300.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q116719383",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF-S Nikkor 300mm f/4D IF-ED",
+   "focal": 300.0,
+   "aperture": 4.0,
+   "src": "https://www.wikidata.org/wiki/Q63637263",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF-S Nikkor 400mm f/2.8D ED-IF II",
+   "focal": 400.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q116719386",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF-S Nikkor 400mm f/2.8E FL ED VR",
+   "focal": 400.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q116719387",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF-S Nikkor 400mm f/2.8G ED VR II",
+   "focal": 400.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q116719388",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF-S Nikkor 500mm F4E FL ED VR",
+   "focal": 500.0,
+   "aperture": 4.0,
+   "src": "https://www.wikidata.org/wiki/Q116719391",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF-S Nikkor 500mm F5.6E PF ED VR",
+   "focal": 500.0,
+   "aperture": 5.6,
+   "src": "https://www.wikidata.org/wiki/Q116719392",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF-S Nikkor 500mm f/4D ED-IF II",
+   "focal": 500.0,
+   "aperture": 4.0,
+   "src": "https://www.wikidata.org/wiki/Q116719389",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF-S Nikkor 500mm f/4G ED VR",
+   "focal": 500.0,
+   "aperture": 4.0,
+   "src": "https://www.wikidata.org/wiki/Q116719390",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF-S Nikkor 50mm f/1.4G",
+   "focal": 50.0,
+   "aperture": 1.4,
+   "src": "https://www.wikidata.org/wiki/Q63565033",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF-S Nikkor 50mm f/1.8G",
+   "focal": 50.0,
+   "aperture": 1.8,
+   "src": "https://www.wikidata.org/wiki/Q63633673",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF-S Nikkor 600mm F4E FL ED VR",
+   "focal": 600.0,
+   "aperture": 4.0,
+   "src": "https://www.wikidata.org/wiki/Q116719396",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF-S Nikkor 600mm f/4D ED-IF II",
+   "focal": 600.0,
+   "aperture": 4.0,
+   "src": "https://www.wikidata.org/wiki/Q116719394",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF-S Nikkor 600mm f/4G ED VR",
+   "focal": 600.0,
+   "aperture": 4.0,
+   "src": "https://www.wikidata.org/wiki/Q116719395",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF-S Nikkor 70-200mm F2.8E FL ED VR",
+   "focal": 70.0,
+   "focal_max": 200.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q116719397",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF-S Nikkor 70-200mm f/2.8G ED VR II",
+   "focal": 70.0,
+   "focal_max": 200.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q63639623",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF-S Nikkor 70-200mm f/4G ED VR",
+   "focal": 70.0,
+   "focal_max": 200.0,
+   "aperture": 4.0,
+   "src": "https://www.wikidata.org/wiki/Q63639504",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF-S Nikkor 70-300mm f/4.5-5.6G IF-ED VR",
+   "focal": 70.0,
+   "focal_max": 300.0,
+   "aperture": 4.5,
+   "src": "https://www.wikidata.org/wiki/Q63640288",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF-S Nikkor 70-300mm f/4.5-5.6G VR",
+   "focal": 70.0,
+   "focal_max": 300.0,
+   "aperture": 4.5,
+   "src": "https://www.wikidata.org/wiki/Q116719398",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF-S Nikkor 80-200mm f/2.8D ED",
+   "focal": 80.0,
+   "focal_max": 200.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q63565057",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF-S Nikkor 80-400mm f/4.5-5.6G ED VR",
+   "focal": 80.0,
+   "focal_max": 400.0,
+   "aperture": 4.5,
+   "src": "https://www.wikidata.org/wiki/Q63565045",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF-S Nikkor 800mm f/5.6E FL ED VR",
+   "focal": 800.0,
+   "aperture": 5.6,
+   "src": "https://www.wikidata.org/wiki/Q116719399",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF-S Nikkor 85mm f/1.8G",
+   "focal": 85.0,
+   "aperture": 1.8,
+   "src": "https://www.wikidata.org/wiki/Q63640688",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF-S Nikkor Fisheye 8-15mm F3.5-4.5E ED",
+   "focal": 8.0,
+   "focal_max": 15.0,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q116719401",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF-S VR 105mm f/2.8G IF-ED",
+   "focal": 105.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q14055616",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF-S VR Micro-Nikkor 105mm f/2.8G IF-ED",
+   "focal": 105.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q63633719",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon AF-S Zoom-Nikkor 17-35mm f/2.8D ED-IF",
+   "focal": 17.0,
+   "focal_max": 35.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q7036467",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon Nikkor 28-45 mm f/ 4.5",
+   "focal": 28.0,
+   "focal_max": 45.0,
+   "aperture": 4.5,
+   "src": "https://www.wikidata.org/wiki/Q25038137",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon Nikkor 400mm F4.5 VR S",
+   "focal": 400.0,
+   "aperture": 4.5,
+   "src": "https://www.wikidata.org/wiki/Q116719402",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon Nikkor Z 100-400mm F4.5-5.6 VR S",
+   "focal": 100.0,
+   "focal_max": 400.0,
+   "aperture": 4.5,
+   "src": "https://www.wikidata.org/wiki/Q116719403",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon Nikkor Z 14-24mm F2.8 S",
+   "focal": 14.0,
+   "focal_max": 24.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q116719404",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon Nikkor Z 14-30mm F4 S",
+   "focal": 14.0,
+   "focal_max": 30.0,
+   "aperture": 4.0,
+   "src": "https://www.wikidata.org/wiki/Q116719405",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon Nikkor Z 20mm F1.8 S",
+   "focal": 20.0,
+   "aperture": 1.8,
+   "src": "https://www.wikidata.org/wiki/Q116719406",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon Nikkor Z 24-120mm F4 S",
+   "focal": 24.0,
+   "focal_max": 120.0,
+   "aperture": 4.0,
+   "src": "https://www.wikidata.org/wiki/Q116719408",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon Nikkor Z 24-200mm F4-6.3 VR",
+   "focal": 24.0,
+   "focal_max": 200.0,
+   "aperture": 4.0,
+   "src": "https://www.wikidata.org/wiki/Q116719409",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon Nikkor Z 24-50mm F4-6.3",
+   "focal": 24.0,
+   "focal_max": 50.0,
+   "aperture": 4.0,
+   "src": "https://www.wikidata.org/wiki/Q116719410",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon Nikkor Z 24-70mm F2.8 S",
+   "focal": 24.0,
+   "focal_max": 70.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q116719411",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon Nikkor Z 24-70mm F2.8 S II",
+   "focal": 24.0,
+   "focal_max": 70.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q136702146",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon Nikkor Z 24-70mm F4 S",
+   "focal": 24.0,
+   "focal_max": 70.0,
+   "aperture": 4.0,
+   "src": "https://www.wikidata.org/wiki/Q116719412",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon Nikkor Z 28-400mm F4-8 VR",
+   "focal": 28.0,
+   "focal_max": 400.0,
+   "aperture": 4.0,
+   "src": "https://www.wikidata.org/wiki/Q131754237",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon Nikkor Z 28-75mm F2.8",
+   "focal": 28.0,
+   "focal_max": 75.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q116719413",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon Nikkor Z 400mm F2.8 TC VR S",
+   "focal": 400.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q116719418",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon Nikkor Z 40mm F2",
+   "focal": 40.0,
+   "aperture": 2.0,
+   "src": "https://www.wikidata.org/wiki/Q116719419",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon Nikkor Z 40mm F2 SE",
+   "focal": 40.0,
+   "aperture": 2.0,
+   "src": "https://www.wikidata.org/wiki/Q116719420",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon Nikkor Z 50mm F1.2 S",
+   "focal": 50.0,
+   "aperture": 1.2,
+   "src": "https://www.wikidata.org/wiki/Q116719421",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon Nikkor Z 50mm F1.8 S",
+   "focal": 50.0,
+   "aperture": 1.8,
+   "src": "https://www.wikidata.org/wiki/Q116719423",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon Nikkor Z 58mm F0.95 S Noct",
+   "focal": 58.0,
+   "aperture": 0.95,
+   "src": "https://www.wikidata.org/wiki/Q116719424",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon Nikkor Z 70-200mm F2.8 VR S",
+   "focal": 70.0,
+   "focal_max": 200.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q116719425",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon Nikkor Z 70-200mm F2.8 VR S II",
+   "focal": 70.0,
+   "focal_max": 200.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q138457499",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon Nikkor Z 800mm F6.3 VR S",
+   "focal": 800.0,
+   "aperture": 6.3,
+   "src": "https://www.wikidata.org/wiki/Q116719426",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon Nikkor Z DX 16-50mm F3.5-6.3 VR",
+   "focal": 16.0,
+   "focal_max": 50.0,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q116719428",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon Nikkor Z DX 16-50mm f/2.8 VR",
+   "focal": 16.0,
+   "focal_max": 50.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q137796806",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon Nikkor Z DX 24mm F1.7",
+   "focal": 24.0,
+   "aperture": 1.7,
+   "src": "https://www.wikidata.org/wiki/Q133445006",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon Nikkor Z DX 50-250mm F4.5-6.3 VR",
+   "focal": 50.0,
+   "focal_max": 250.0,
+   "aperture": 4.5,
+   "src": "https://www.wikidata.org/wiki/Q116719430",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon Nikkor Z DX MC 35mm F1.7",
+   "focal": 35.0,
+   "aperture": 1.7,
+   "src": "https://www.wikidata.org/wiki/Q138316004",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon Nikkor Z MC 105mm F2.8 VR S",
+   "focal": 105.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q116719431",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon Nikkor Z MC 50mm F2.8",
+   "focal": 50.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q116719432",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon PC-E Nikkor 19mm f/4E ED",
+   "focal": 19.0,
+   "aperture": 4.0,
+   "src": "https://www.wikidata.org/wiki/Q63533260",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon PC-E Nikkor 24mm f/3.5D ED",
+   "focal": 24.0,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q7118467",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Nikon PC-Nikkor 28mm f/3.5",
+   "focal": 28.0,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q137009699",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Olympus M. Zuiko Digital ED 12mm f/2 lens",
+   "focal": 12.0,
+   "aperture": 2.0,
+   "src": "https://www.wikidata.org/wiki/Q6713293",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Olympus M.Zuiko Digital 14-42mm 1:3.5-5.6 II R",
+   "focal": 14.0,
+   "focal_max": 42.0,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q7089237",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Olympus M.Zuiko Digital 17mm f/1.8",
+   "focal": 17.0,
+   "aperture": 1.8,
+   "src": "https://www.wikidata.org/wiki/Q48965736",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Olympus M.Zuiko Digital 17mm f/2.8 lens",
+   "focal": 17.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q6712309",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Olympus M.Zuiko Digital 25mm F1.8",
+   "focal": 25.0,
+   "aperture": 1.8,
+   "src": "https://www.wikidata.org/wiki/Q116719293",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Olympus M.Zuiko Digital 300mm F4 IS Pro",
+   "focal": 300.0,
+   "aperture": 4.0,
+   "src": "https://www.wikidata.org/wiki/Q116719294",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Olympus M.Zuiko Digital ED 100-400mm F5.0-6.3 IS",
+   "focal": 100.0,
+   "focal_max": 400.0,
+   "aperture": 5.0,
+   "src": "https://www.wikidata.org/wiki/Q116719296",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Olympus M.Zuiko Digital ED 12-200mm F3.5-6.3",
+   "focal": 12.0,
+   "focal_max": 200.0,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q116719298",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Olympus M.Zuiko Digital ED 12-40mm F2.8 Pro",
+   "focal": 12.0,
+   "focal_max": 40.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q116719299",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Olympus M.Zuiko Digital ED 12-45mm F4 Pro",
+   "focal": 12.0,
+   "focal_max": 45.0,
+   "aperture": 4.0,
+   "src": "https://www.wikidata.org/wiki/Q116719300",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Olympus M.Zuiko Digital ED 12-50mm 1:3.5-6.3 EZ",
+   "focal": 12.0,
+   "focal_max": 50.0,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q116719301",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Olympus M.Zuiko Digital ED 14-150mm 1:4-5.6",
+   "focal": 14.0,
+   "focal_max": 150.0,
+   "aperture": 4.0,
+   "src": "https://www.wikidata.org/wiki/Q116719303",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Olympus M.Zuiko Digital ED 14-150mm F4-5.6 II",
+   "focal": 14.0,
+   "focal_max": 150.0,
+   "aperture": 4.0,
+   "src": "https://www.wikidata.org/wiki/Q116719304",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Olympus M.Zuiko Digital ED 14-150mm f/4-5.6 II",
+   "focal": 14.0,
+   "focal_max": 150.0,
+   "aperture": 4.0,
+   "src": "https://www.wikidata.org/wiki/Q97575702",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Olympus M.Zuiko Digital ED 14-42mm f/3.5-5.6 EZ",
+   "focal": 14.0,
+   "focal_max": 42.0,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q21233195",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Olympus M.Zuiko Digital ED 14-42mm f/3.5-5.6 II MSC lens",
+   "focal": 14.0,
+   "focal_max": 42.0,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q7089239",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Olympus M.Zuiko Digital ED 14-42mm f/3.5-5.6 L lens",
+   "focal": 14.0,
+   "focal_max": 42.0,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q13862568",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Olympus M.Zuiko Digital ED 14-42mm f/3.5-5.6 lens",
+   "focal": 14.0,
+   "focal_max": 42.0,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q14055626",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Olympus M.Zuiko Digital ED 150-400mm F4.5 TC 1.25x IS PRO",
+   "focal": 150.0,
+   "focal_max": 400.0,
+   "aperture": 4.5,
+   "src": "https://www.wikidata.org/wiki/Q116719307",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Olympus M.Zuiko Digital ED 300 mm f/4 IS Pro",
+   "focal": 300.0,
+   "aperture": 4.0,
+   "src": "https://www.wikidata.org/wiki/Q28448784",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Olympus M.Zuiko Digital ED 30mm F3.5 Macro",
+   "focal": 30.0,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q116719310",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Olympus M.Zuiko Digital ED 40-150mm 1:4-5.6",
+   "focal": 40.0,
+   "focal_max": 150.0,
+   "aperture": 4.0,
+   "src": "https://www.wikidata.org/wiki/Q116719311",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Olympus M.Zuiko Digital ED 40-150mm F4-5.6 R",
+   "focal": 40.0,
+   "focal_max": 150.0,
+   "aperture": 4.0,
+   "src": "https://www.wikidata.org/wiki/Q116719313",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Olympus M.Zuiko Digital ED 40-150mm f/2.8 PRO",
+   "focal": 40.0,
+   "focal_max": 150.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q24910294",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Olympus M.Zuiko Digital ED 60mm F2.8 Macro",
+   "focal": 60.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q116719315",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Olympus M.Zuiko Digital ED 7-14mm F2.8 PRO",
+   "focal": 7.0,
+   "focal_max": 14.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q116719316",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Olympus M.Zuiko Digital ED 75-300mm 1:4.8-6.7",
+   "focal": 75.0,
+   "focal_max": 300.0,
+   "aperture": 4.8,
+   "src": "https://www.wikidata.org/wiki/Q116719317",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Olympus M.Zuiko Digital ED 8 mm f/1.8 Fisheye Pro",
+   "focal": 8.0,
+   "aperture": 1.8,
+   "src": "https://www.wikidata.org/wiki/Q28448747",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Olympus M.Zuiko Digital ED 8-25mm F4 Pro",
+   "focal": 8.0,
+   "focal_max": 25.0,
+   "aperture": 4.0,
+   "src": "https://www.wikidata.org/wiki/Q116719319",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Olympus M.Zuiko Digital ED 9-18mm F4.0-5.6",
+   "focal": 9.0,
+   "focal_max": 18.0,
+   "aperture": 4.0,
+   "src": "https://www.wikidata.org/wiki/Q14086291",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Olympus M.Zuiko Digital ED II 14-42mm f/3.5-5.6 lens",
+   "focal": 14.0,
+   "focal_max": 42.0,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q6712318",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Olympus M.Zuiko ED 75-300mm 1:4.8-6.7 II",
+   "focal": 75.0,
+   "focal_max": 300.0,
+   "aperture": 4.8,
+   "src": "https://www.wikidata.org/wiki/Q116719322",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Olympus Zuiko Digital 11-22mm f/2.8-3.5",
+   "focal": 11.0,
+   "focal_max": 22.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q23306079",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Olympus Zuiko Digital 14-45mm f/3.5-5.6",
+   "focal": 14.0,
+   "focal_max": 45.0,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q65117894",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Olympus Zuiko Digital 14-54mm f/2.8-3.5",
+   "focal": 14.0,
+   "focal_max": 54.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q61152594",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Olympus Zuiko Digital 17.5-45mm f/3.5-5.6",
+   "focal": 17.5,
+   "focal_max": 45.0,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q24944724",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Olympus Zuiko Digital 25mm f/2.8",
+   "focal": 25.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q7089263",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Olympus Zuiko Digital 300mm 1:2.8",
+   "focal": 300.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q116719330",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Olympus Zuiko Digital 300mm f/2.8",
+   "focal": 300.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q23306080",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Olympus Zuiko Digital 35mm f/3.5 Macro",
+   "focal": 35.0,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q24944700",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Olympus Zuiko Digital 40-150mm f/3.5-4.5",
+   "focal": 40.0,
+   "focal_max": 150.0,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q65117897",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Olympus Zuiko Digital ED 12-60mm 1:2.8-4.0 SWD",
+   "focal": 12.0,
+   "focal_max": 60.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q116719332",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Olympus Zuiko Digital ED 14-35mm 1:2.0 SWD",
+   "focal": 14.0,
+   "focal_max": 35.0,
+   "aperture": 2.0,
+   "src": "https://www.wikidata.org/wiki/Q116719333",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Olympus Zuiko Digital ED 14-35mm f/2.0 SWD",
+   "focal": 14.0,
+   "focal_max": 35.0,
+   "aperture": 2.0,
+   "src": "https://www.wikidata.org/wiki/Q24944731",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Olympus Zuiko Digital ED 14-42mm f/3.5-5.6",
+   "focal": 14.0,
+   "focal_max": 42.0,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q24944722",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Olympus Zuiko Digital ED 150mm 1:2.0",
+   "focal": 150.0,
+   "aperture": 2.0,
+   "src": "https://www.wikidata.org/wiki/Q116719335",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Olympus Zuiko Digital ED 150mm f/2.0",
+   "focal": 150.0,
+   "aperture": 2.0,
+   "src": "https://www.wikidata.org/wiki/Q24944701",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Olympus Zuiko Digital ED 18-180mm 1:3.5-6.3",
+   "focal": 18.0,
+   "focal_max": 180.0,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q116719336",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Olympus Zuiko Digital ED 18-180mm f/3.5-6.3",
+   "focal": 18.0,
+   "focal_max": 180.0,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q24944714",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Olympus Zuiko Digital ED 35-100mm 1:2.0",
+   "focal": 35.0,
+   "focal_max": 100.0,
+   "aperture": 2.0,
+   "src": "https://www.wikidata.org/wiki/Q116719337",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Olympus Zuiko Digital ED 35-100mm f/2.0",
+   "focal": 35.0,
+   "focal_max": 100.0,
+   "aperture": 2.0,
+   "src": "https://www.wikidata.org/wiki/Q24944712",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Olympus Zuiko Digital ED 40-150mm f/4.0-5.6",
+   "focal": 40.0,
+   "focal_max": 150.0,
+   "aperture": 4.0,
+   "src": "https://www.wikidata.org/wiki/Q24944711",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Olympus Zuiko Digital ED 50-200mm 1:2.8-3.5 SWD",
+   "focal": 50.0,
+   "focal_max": 200.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q116719339",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Olympus Zuiko Digital ED 50-200mm f/2.8-3.5 SWD",
+   "focal": 50.0,
+   "focal_max": 200.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q24912740",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Olympus Zuiko Digital ED 50mm 1:2.0 Macro",
+   "focal": 50.0,
+   "aperture": 2.0,
+   "src": "https://www.wikidata.org/wiki/Q116719340",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Olympus Zuiko Digital ED 50mm f/2.0 Macro",
+   "focal": 50.0,
+   "aperture": 2.0,
+   "src": "https://www.wikidata.org/wiki/Q23306081",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Olympus Zuiko Digital ED 7-14mm 1:4.0",
+   "focal": 7.0,
+   "focal_max": 14.0,
+   "aperture": 4.0,
+   "src": "https://www.wikidata.org/wiki/Q116719342",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Olympus Zuiko Digital ED 7-14mm f/4.0",
+   "focal": 7.0,
+   "focal_max": 14.0,
+   "aperture": 4.0,
+   "src": "https://www.wikidata.org/wiki/Q24944696",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Olympus Zuiko Digital ED 70-300mm 1:4.0-5.6",
+   "focal": 70.0,
+   "focal_max": 300.0,
+   "aperture": 4.0,
+   "src": "https://www.wikidata.org/wiki/Q116719341",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Olympus Zuiko Digital ED 70-300mm f/4.0-5.6",
+   "focal": 70.0,
+   "focal_max": 300.0,
+   "aperture": 4.0,
+   "src": "https://www.wikidata.org/wiki/Q24912731",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Olympus Zuiko Digital ED 8mm f/3.5 Fisheye",
+   "focal": 8.0,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q24944697",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Olympus Zuiko Digital ED 9-18mm 1:4.0-5.6",
+   "focal": 9.0,
+   "focal_max": 18.0,
+   "aperture": 4.0,
+   "src": "https://www.wikidata.org/wiki/Q116719345",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Olympus Zuiko Digital ED 90-250mm 1:2.8",
+   "focal": 90.0,
+   "focal_max": 250.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q116719344",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Olympus Zuiko Digital ED 90-250mm f/2.8",
+   "focal": 90.0,
+   "focal_max": 250.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q24944705",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Panasonic Leica D Summilux Asph 25mm F1.4",
+   "focal": 25.0,
+   "aperture": 1.4,
+   "src": "https://www.wikidata.org/wiki/Q24912739",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Panasonic Leica D Vario-Elmar 14-50mm f/3.8-5.6 Mega OIS",
+   "focal": 14.0,
+   "focal_max": 50.0,
+   "aperture": 3.8,
+   "src": "https://www.wikidata.org/wiki/Q24912730",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Panasonic Leica D Vario-Elmarit 14-50mm f/2.8-3.5 ASPH Mega OIS",
+   "focal": 14.0,
+   "focal_max": 50.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q24944704",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Panasonic Lumix S 70-300mm F4.5-5.6 Macro O.I.S.",
+   "focal": 70.0,
+   "focal_max": 300.0,
+   "aperture": 4.5,
+   "src": "https://www.wikidata.org/wiki/Q140132310",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Panasonic Lumix S Pro 24-70mm F2.8",
+   "focal": 24.0,
+   "focal_max": 70.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q140196669",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Samyang 135mm f/2.0 ED UMC",
+   "focal": 135.0,
+   "aperture": 2.0,
+   "src": "https://www.wikidata.org/wiki/Q64490804",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Samyang 14mm f/2.8 IF ED UMC Aspherical",
+   "focal": 14.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q7413174",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Samyang 24mm T1.5 ED AS IF UMC VDSLR",
+   "focal": 24.0,
+   "aperture": 1.5,
+   "src": "https://www.wikidata.org/wiki/Q130240259",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Samyang 500mm f/8",
+   "focal": 500.0,
+   "aperture": 8.0,
+   "src": "https://www.wikidata.org/wiki/Q25038830",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Samyang 85mm f/1.4 IF Aspherical",
+   "focal": 85.0,
+   "aperture": 1.4,
+   "src": "https://www.wikidata.org/wiki/Q4049032",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sigma 10-20mm F3.5 EX DC HSM",
+   "focal": 10.0,
+   "focal_max": 20.0,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q112431635",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sigma 105mm F2.8 EX DG OS HSM Macro",
+   "focal": 105.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q101097021",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sigma 105mm f/2.8 EX DG lens",
+   "focal": 105.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q6962518",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sigma 10–20mm f/4–5.6 EX DC HSM lens",
+   "focal": 10.0,
+   "focal_max": 20.0,
+   "aperture": 4.0,
+   "src": "https://www.wikidata.org/wiki/Q7512238",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sigma 12-24mm F4.5-5.6 lens",
+   "focal": 12.0,
+   "focal_max": 24.0,
+   "aperture": 4.5,
+   "src": "https://www.wikidata.org/wiki/Q7512240",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sigma 135mm F1.8 DG HSM",
+   "focal": 135.0,
+   "aperture": 1.8,
+   "src": "https://www.wikidata.org/wiki/Q114795691",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sigma 14-24mm F2.8 DG HSM",
+   "focal": 14.0,
+   "focal_max": 24.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q118120513",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sigma 14mm F1.8 DG HSM Art",
+   "focal": 14.0,
+   "aperture": 1.8,
+   "src": "https://www.wikidata.org/wiki/Q111794229",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sigma 150mm f/2.8 APO Macro EX DG HSM lens",
+   "focal": 150.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q7512241",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sigma 17-40mm f/1.8 DC",
+   "focal": 17.0,
+   "focal_max": 40.0,
+   "aperture": 1.8,
+   "src": "https://www.wikidata.org/wiki/Q137842116",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sigma 17-70mm F2.8-4 DC Macro OS HSM C",
+   "focal": 17.0,
+   "focal_max": 70.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q125503645",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sigma 18-35mm f/1.8 DC HSM A",
+   "focal": 18.0,
+   "focal_max": 35.0,
+   "aperture": 1.8,
+   "src": "https://www.wikidata.org/wiki/Q24909445",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sigma 180mm F3.5 EX DG lens",
+   "focal": 180.0,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q7512245",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sigma 18–50mm f/2.8 EX DC Macro lens",
+   "focal": 18.0,
+   "focal_max": 50.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q7512246",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sigma 200–500mm f/2.8 EX DG lens",
+   "focal": 200.0,
+   "focal_max": 500.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q7512249",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sigma 20mm F1.4 DG HSM Art",
+   "focal": 20.0,
+   "aperture": 1.4,
+   "src": "https://www.wikidata.org/wiki/Q24833960",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sigma 24mm F1.4 DG HSM Art",
+   "focal": 24.0,
+   "aperture": 1.4,
+   "src": "https://www.wikidata.org/wiki/Q24907623",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sigma 24mm f/1.8 EX DG lens",
+   "focal": 24.0,
+   "aperture": 1.8,
+   "src": "https://www.wikidata.org/wiki/Q14055665",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sigma 28mm F1.4 DG HSM",
+   "focal": 28.0,
+   "aperture": 1.4,
+   "src": "https://www.wikidata.org/wiki/Q114796008",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sigma 300–800mm f/5.6 EX DG HSM lens",
+   "focal": 300.0,
+   "focal_max": 800.0,
+   "aperture": 5.6,
+   "src": "https://www.wikidata.org/wiki/Q18358525",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sigma 30mm f/1.4 EX DC HSM lens",
+   "focal": 30.0,
+   "aperture": 1.4,
+   "src": "https://www.wikidata.org/wiki/Q7512260",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sigma 35mm f/1.4 DG HSM lens",
+   "focal": 35.0,
+   "aperture": 1.4,
+   "src": "https://www.wikidata.org/wiki/Q17000067",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sigma 40mm F1.4 DG HSM",
+   "focal": 40.0,
+   "aperture": 1.4,
+   "src": "https://www.wikidata.org/wiki/Q114796320",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sigma 50mm f/1.4 DG HSM A lens",
+   "focal": 50.0,
+   "aperture": 1.4,
+   "src": "https://www.wikidata.org/wiki/Q18358531",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sigma 50mm f/1.4 EX DG HSM lens",
+   "focal": 50.0,
+   "aperture": 1.4,
+   "src": "https://www.wikidata.org/wiki/Q11893363",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sigma 50–500mm F4–6.3 DG lens",
+   "focal": 50.0,
+   "focal_max": 500.0,
+   "aperture": 4.0,
+   "src": "https://www.wikidata.org/wiki/Q7512252",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sigma 56mm F1.4 DC DN Contemporary",
+   "focal": 56.0,
+   "aperture": 1.4,
+   "src": "https://www.wikidata.org/wiki/Q137362577",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sigma 70-200mm f/2.8 EX DG OS HSM",
+   "focal": 70.0,
+   "focal_max": 200.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q17054472",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sigma 70–300mm f/4–5.6 APO DG Macro lens",
+   "focal": 70.0,
+   "focal_max": 300.0,
+   "aperture": 4.0,
+   "src": "https://www.wikidata.org/wiki/Q7512256",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sigma 70–300mm f/4–5.6 DG Macro lens",
+   "focal": 70.0,
+   "focal_max": 300.0,
+   "aperture": 4.0,
+   "src": "https://www.wikidata.org/wiki/Q140685137",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sigma APO 120-400mm F4.5-5.6 DG OS HSM lens",
+   "focal": 120.0,
+   "focal_max": 400.0,
+   "aperture": 4.5,
+   "src": "https://www.wikidata.org/wiki/Q14055607",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sigma APO 150–500mm F5–6.3 DG OS HSM lens",
+   "focal": 150.0,
+   "focal_max": 500.0,
+   "aperture": 5.0,
+   "src": "https://www.wikidata.org/wiki/Q7512264",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sigma APO 150–600mm f/5–6.3 DG OS HSM lens",
+   "focal": 150.0,
+   "focal_max": 600.0,
+   "aperture": 5.0,
+   "src": "https://www.wikidata.org/wiki/Q25220556",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony 100mm F2.8 Macro",
+   "focal": 100.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q116719220",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony 16-35mm F2.8 ZA SSM Carl Zeiss Vario-Sonnar T*",
+   "focal": 16.0,
+   "focal_max": 35.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q116719222",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony 28-75mm F2.8 SAM",
+   "focal": 28.0,
+   "focal_max": 75.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q116719227",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony 300mm F2.8 G",
+   "focal": 300.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q116719230",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony 300mm F2.8 G SSM II",
+   "focal": 300.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q116719231",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony 500mm F4 G SSM",
+   "focal": 500.0,
+   "aperture": 4.0,
+   "src": "https://www.wikidata.org/wiki/Q116719233",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony 50mm F1.4",
+   "focal": 50.0,
+   "aperture": 1.4,
+   "src": "https://www.wikidata.org/wiki/Q116719234",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony 70-200mm F2.8 G SSM II",
+   "focal": 70.0,
+   "focal_max": 200.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q116719235",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony 70-300mm F4.5-5.6 G SSM",
+   "focal": 70.0,
+   "focal_max": 300.0,
+   "aperture": 4.5,
+   "src": "https://www.wikidata.org/wiki/Q116719236",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony 70-300mm F4.5-5.6 G SSM II",
+   "focal": 70.0,
+   "focal_max": 300.0,
+   "aperture": 4.5,
+   "src": "https://www.wikidata.org/wiki/Q116719237",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony 70-400mm F4-5.6 G SSM",
+   "focal": 70.0,
+   "focal_max": 400.0,
+   "aperture": 4.0,
+   "src": "https://www.wikidata.org/wiki/Q116719238",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony 70-400mm F4-5.6 G SSM II",
+   "focal": 70.0,
+   "focal_max": 400.0,
+   "aperture": 4.0,
+   "src": "https://www.wikidata.org/wiki/Q116719239",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony 75-300mm F4.5-5.6",
+   "focal": 75.0,
+   "focal_max": 300.0,
+   "aperture": 4.5,
+   "src": "https://www.wikidata.org/wiki/Q116719240",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony Alpha Carl Zeiss Vario-Sonnar T* 24-70mm f/2.8 ZA SSM lens",
+   "focal": 24.0,
+   "focal_max": 70.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q17003895",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony Carl Zeiss Planar T* 50mm F1.4 ZA SSM",
+   "focal": 50.0,
+   "aperture": 1.4,
+   "src": "https://www.wikidata.org/wiki/Q116719242",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony Carl Zeiss Sonnar T* E 24mm F1.8 ZA",
+   "focal": 24.0,
+   "aperture": 1.8,
+   "src": "https://www.wikidata.org/wiki/Q30592076",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony Carl Zeiss Sonnar T* FE 35mm F2.8 ZA",
+   "focal": 35.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q30645812",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony Carl Zeiss Sonnar T* FE 55mm F1.8 ZA",
+   "focal": 55.0,
+   "aperture": 1.8,
+   "src": "https://www.wikidata.org/wiki/Q30646072",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony Carl Zeiss Vario-Tessar T* E 16-70mm F4 ZA OSS",
+   "focal": 16.0,
+   "focal_max": 70.0,
+   "aperture": 4.0,
+   "src": "https://www.wikidata.org/wiki/Q24833944",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony Carl Zeiss Vario-Tessar T* FE 24-70mm F4 ZA OSS",
+   "focal": 24.0,
+   "focal_max": 70.0,
+   "aperture": 4.0,
+   "src": "https://www.wikidata.org/wiki/Q30645918",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony DT 11-18mm F4.5-5.6",
+   "focal": 11.0,
+   "focal_max": 18.0,
+   "aperture": 4.5,
+   "src": "https://www.wikidata.org/wiki/Q18434361",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony DT 16-105mm F3.5-5.6",
+   "focal": 16.0,
+   "focal_max": 105.0,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q9339564",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony DT 16-50mm F2.8 SSM",
+   "focal": 16.0,
+   "focal_max": 50.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q9339563",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony DT 18-135mm F3.5-5.6 SAM",
+   "focal": 18.0,
+   "focal_max": 135.0,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q116719244",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony DT 18-200mm F3.5-6.3",
+   "focal": 18.0,
+   "focal_max": 200.0,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q116719246",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony DT 18-250mm F3.5-6.3",
+   "focal": 18.0,
+   "focal_max": 250.0,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q116719247",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony DT 18-55mm F3.5-5.6 SAM",
+   "focal": 18.0,
+   "focal_max": 55.0,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q116719248",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony DT 18-55mm F3.5-5.6 SAM II",
+   "focal": 18.0,
+   "focal_max": 55.0,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q116719249",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony DT 18-70mm F3.5-5.6",
+   "focal": 18.0,
+   "focal_max": 70.0,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q9339565",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony DT 30mm F2.8 Macro SAM",
+   "focal": 30.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q116719250",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony DT 50mm F1.8 SAM",
+   "focal": 50.0,
+   "aperture": 1.8,
+   "src": "https://www.wikidata.org/wiki/Q116719252",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony DT 55-200mm F4-5.6 SAM",
+   "focal": 55.0,
+   "focal_max": 200.0,
+   "aperture": 4.0,
+   "src": "https://www.wikidata.org/wiki/Q116719253",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony E 10-18mm F4 OSS",
+   "focal": 10.0,
+   "focal_max": 18.0,
+   "aperture": 4.0,
+   "src": "https://www.wikidata.org/wiki/Q30591733",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony E 11mm F1.8",
+   "focal": 11.0,
+   "aperture": 1.8,
+   "src": "https://www.wikidata.org/wiki/Q116719255",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony E 15mm F1.4 G",
+   "focal": 15.0,
+   "aperture": 1.4,
+   "src": "https://www.wikidata.org/wiki/Q116719256",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony E 16-55mm F2.8 G",
+   "focal": 16.0,
+   "focal_max": 55.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q133176369",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony E 16mm F2.8",
+   "focal": 16.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q30591737",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony E 16–55mm F2.8 G",
+   "focal": 16.0,
+   "focal_max": 55.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q116257049",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony E 18-135mm F3.5-5.6 OSS",
+   "focal": 18.0,
+   "focal_max": 135.0,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q116257084",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony E 18-200mm F3.5-6.3 OSS",
+   "focal": 18.0,
+   "focal_max": 200.0,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q30593649",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony E 18-200mm F3.5-6.3 OSS LE",
+   "focal": 18.0,
+   "focal_max": 200.0,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q39045668",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony E 18-50mm F4-5.6",
+   "focal": 18.0,
+   "focal_max": 50.0,
+   "aperture": 4.0,
+   "src": "https://www.wikidata.org/wiki/Q39045659",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony E 18-55mm F3.5-5.6 OSS",
+   "focal": 18.0,
+   "focal_max": 55.0,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q39045658",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony E 20mm F2.8",
+   "focal": 20.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q30592073",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony E 30mm F3.5 Macro",
+   "focal": 30.0,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q30591714",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony E 35mm F1.8 OSS",
+   "focal": 35.0,
+   "aperture": 1.8,
+   "src": "https://www.wikidata.org/wiki/Q30591676",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony E 50mm F1.8 OSS",
+   "focal": 50.0,
+   "aperture": 1.8,
+   "src": "https://www.wikidata.org/wiki/Q30591768",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony E 55-210mm F4.5-6.3 OSS",
+   "focal": 55.0,
+   "focal_max": 210.0,
+   "aperture": 4.5,
+   "src": "https://www.wikidata.org/wiki/Q30591673",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony E 70-350mm F4.5-6.3 G OSS",
+   "focal": 70.0,
+   "focal_max": 350.0,
+   "aperture": 4.5,
+   "src": "https://www.wikidata.org/wiki/Q116257099",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony E PZ 10-20mm F4 G",
+   "focal": 10.0,
+   "focal_max": 20.0,
+   "aperture": 4.0,
+   "src": "https://www.wikidata.org/wiki/Q116256994",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony E PZ 16-50mm F3.5-5.6 OSS",
+   "focal": 16.0,
+   "focal_max": 50.0,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q30591672",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony E PZ 16-50mm F3.5-5.6 OSS II",
+   "focal": 16.0,
+   "focal_max": 50.0,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q133189427",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony E PZ 18-105mm F4 G OSS",
+   "focal": 18.0,
+   "focal_max": 105.0,
+   "aperture": 4.0,
+   "src": "https://www.wikidata.org/wiki/Q30591715",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony E PZ 18-110mm F4 G OSS",
+   "focal": 18.0,
+   "focal_max": 110.0,
+   "aperture": 4.0,
+   "src": "https://www.wikidata.org/wiki/Q39045662",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony E PZ 18-200mm F3.5-6.3 OSS",
+   "focal": 18.0,
+   "focal_max": 200.0,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q116257088",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony FE 100mm F2.8 Macro GM OSS",
+   "focal": 100.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q136825406",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony FE 100mm F2.8 STF GM OSS",
+   "focal": 100.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q30645822",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony FE 12-24mm F2.8 GM",
+   "focal": 12.0,
+   "focal_max": 24.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q110481208",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony FE 12-24mm F4 G",
+   "focal": 12.0,
+   "focal_max": 24.0,
+   "aperture": 4.0,
+   "src": "https://www.wikidata.org/wiki/Q30646313",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony FE 135mm F1.8 GM",
+   "focal": 135.0,
+   "aperture": 1.8,
+   "src": "https://www.wikidata.org/wiki/Q107178096",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony FE 14mm F1.8 GM",
+   "focal": 14.0,
+   "aperture": 1.8,
+   "src": "https://www.wikidata.org/wiki/Q116719270",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony FE 16-25mm F2.8 G",
+   "focal": 16.0,
+   "focal_max": 25.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q133155027",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony FE 16-35mm F2.8 GM",
+   "focal": 16.0,
+   "focal_max": 35.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q30646312",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony FE 16-35mm F2.8 GM II",
+   "focal": 16.0,
+   "focal_max": 35.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q123760923",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony FE 16mm F1.8 G",
+   "focal": 16.0,
+   "aperture": 1.8,
+   "src": "https://www.wikidata.org/wiki/Q132778036",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony FE 20-70mm F4 G",
+   "focal": 20.0,
+   "focal_max": 70.0,
+   "aperture": 4.0,
+   "src": "https://www.wikidata.org/wiki/Q116719271",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony FE 200-600mm F5.6-6.3 G OSS",
+   "focal": 200.0,
+   "focal_max": 600.0,
+   "aperture": 5.6,
+   "src": "https://www.wikidata.org/wiki/Q110096014",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony FE 20mm F1.8 G",
+   "focal": 20.0,
+   "aperture": 1.8,
+   "src": "https://www.wikidata.org/wiki/Q107178408",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony FE 24-105mm F4 G OSS",
+   "focal": 24.0,
+   "focal_max": 105.0,
+   "aperture": 4.0,
+   "src": "https://www.wikidata.org/wiki/Q42954986",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony FE 24-240mm F3.5-6.3 OSS",
+   "focal": 24.0,
+   "focal_max": 240.0,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q20720778",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony FE 24-50mm F2.8 G",
+   "focal": 24.0,
+   "focal_max": 50.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q133176340",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony FE 24-70mm F2.8 GM",
+   "focal": 24.0,
+   "focal_max": 70.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q30646310",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony FE 24mm F1.4 GM",
+   "focal": 24.0,
+   "aperture": 1.4,
+   "src": "https://www.wikidata.org/wiki/Q107178829",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony FE 24mm F2.8 G",
+   "focal": 24.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q116719275",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony FE 28-60mm F4-5.6",
+   "focal": 28.0,
+   "focal_max": 60.0,
+   "aperture": 4.0,
+   "src": "https://www.wikidata.org/wiki/Q105044113",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony FE 28-70mm F2 GM",
+   "focal": 28.0,
+   "focal_max": 70.0,
+   "aperture": 2.0,
+   "src": "https://www.wikidata.org/wiki/Q131289665",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony FE 28-70mm F3.5-5.6 OSS",
+   "focal": 28.0,
+   "focal_max": 70.0,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q30646988",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony FE 28mm F2",
+   "focal": 28.0,
+   "aperture": 2.0,
+   "src": "https://www.wikidata.org/wiki/Q20720779",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony FE 300mm F2.8 GM OSS",
+   "focal": 300.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q123362566",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony FE 35mm F1.4 GM",
+   "focal": 35.0,
+   "aperture": 1.4,
+   "src": "https://www.wikidata.org/wiki/Q106570311",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony FE 35mm F1.8",
+   "focal": 35.0,
+   "aperture": 1.8,
+   "src": "https://www.wikidata.org/wiki/Q116719276",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony FE 400-800mm F6.3-8 G OSS",
+   "focal": 400.0,
+   "focal_max": 800.0,
+   "aperture": 6.3,
+   "src": "https://www.wikidata.org/wiki/Q132777182",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony FE 400mm F2.8 GM OSS",
+   "focal": 400.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q116719277",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony FE 40mm F2.5 G",
+   "focal": 40.0,
+   "aperture": 2.5,
+   "src": "https://www.wikidata.org/wiki/Q116719278",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony FE 50-150mm F2 GM",
+   "focal": 50.0,
+   "focal_max": 150.0,
+   "aperture": 2.0,
+   "src": "https://www.wikidata.org/wiki/Q134040737",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony FE 50mm F1.2 GM",
+   "focal": 50.0,
+   "aperture": 1.2,
+   "src": "https://www.wikidata.org/wiki/Q107178119",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony FE 50mm F1.4 GM",
+   "focal": 50.0,
+   "aperture": 1.4,
+   "src": "https://www.wikidata.org/wiki/Q132778344",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony FE 50mm F1.8",
+   "focal": 50.0,
+   "aperture": 1.8,
+   "src": "https://www.wikidata.org/wiki/Q30645819",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony FE 50mm F2.5 G",
+   "focal": 50.0,
+   "aperture": 2.5,
+   "src": "https://www.wikidata.org/wiki/Q133176353",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony FE 50mm F2.8 Macro",
+   "focal": 50.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q30646070",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony FE 600mm F4 GM OSS",
+   "focal": 600.0,
+   "aperture": 4.0,
+   "src": "https://www.wikidata.org/wiki/Q116719280",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony FE 70-200mm F2.8 GM OSS",
+   "focal": 70.0,
+   "focal_max": 200.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q30591743",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony FE 70-200mm F2.8 GM OSS II",
+   "focal": 70.0,
+   "focal_max": 200.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q116719281",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony FE 70-200mm F4 G OSS",
+   "focal": 70.0,
+   "focal_max": 200.0,
+   "aperture": 4.0,
+   "src": "https://www.wikidata.org/wiki/Q30645814",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony FE 70-200mm F4 Macro G OSS II",
+   "focal": 70.0,
+   "focal_max": 200.0,
+   "aperture": 4.0,
+   "src": "https://www.wikidata.org/wiki/Q131363686",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony FE 70-300mm F4.5-5.6 G OSS",
+   "focal": 70.0,
+   "focal_max": 300.0,
+   "aperture": 4.5,
+   "src": "https://www.wikidata.org/wiki/Q30645821",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony FE 85mm F1.4 GM",
+   "focal": 85.0,
+   "aperture": 1.4,
+   "src": "https://www.wikidata.org/wiki/Q30646115",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony FE 85mm F1.4 GM II",
+   "focal": 85.0,
+   "aperture": 1.4,
+   "src": "https://www.wikidata.org/wiki/Q132786945",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony FE 85mm F1.8",
+   "focal": 85.0,
+   "aperture": 1.8,
+   "src": "https://www.wikidata.org/wiki/Q30646108",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony FE 90mm F2.8 Macro G OSS",
+   "focal": 90.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q20720780",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony FE PZ 16-35mm F4 G",
+   "focal": 16.0,
+   "focal_max": 35.0,
+   "aperture": 4.0,
+   "src": "https://www.wikidata.org/wiki/Q116719284",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony FE PZ 28-135mm F4 G OSS",
+   "focal": 28.0,
+   "focal_max": 135.0,
+   "aperture": 4.0,
+   "src": "https://www.wikidata.org/wiki/Q21233299",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony Planar T* 85mm f/1.4 ZA lens",
+   "focal": 85.0,
+   "aperture": 1.4,
+   "src": "https://www.wikidata.org/wiki/Q4035887",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony Sonnar T* 135mm f/1.8 ZA lens",
+   "focal": 135.0,
+   "aperture": 1.8,
+   "src": "https://www.wikidata.org/wiki/Q7562516",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony Vario-Sonnar T* 16-35mm F2.8 ZA SSM II",
+   "focal": 16.0,
+   "focal_max": 35.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q116719285",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony Vario-Sonnar T* 24-70mm F2.8 ZA SSM II",
+   "focal": 24.0,
+   "focal_max": 70.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q116719286",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony Vario-Sonnar T* DT 16-80mm f/3.5-4.5 ZA lens",
+   "focal": 16.0,
+   "focal_max": 80.0,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q7562554",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony Zeiss Distagon T* FE 35mm F1.4 ZA",
+   "focal": 35.0,
+   "aperture": 1.4,
+   "src": "https://www.wikidata.org/wiki/Q20720782",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony Zeiss Planar T* FE 50mm F1.4 ZA",
+   "focal": 50.0,
+   "aperture": 1.4,
+   "src": "https://www.wikidata.org/wiki/Q30592436",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Sony Zeiss Vario-Tessar T* FE 16-35mm F4 ZA OSS",
+   "focal": 16.0,
+   "focal_max": 35.0,
+   "aperture": 4.0,
+   "src": "https://www.wikidata.org/wiki/Q21233301",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "TTArtisan 100mm f2.8 Bubble Bokeh",
+   "focal": 100.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q126393643",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "TTArtisan 11mm f2.8 Fisheye",
+   "focal": 11.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q126393644",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "TTArtisan 21mm f1.5",
+   "focal": 21.0,
+   "aperture": 1.5,
+   "src": "https://www.wikidata.org/wiki/Q126393645",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "TTArtisan 250mm f5.6 Reflex",
+   "focal": 250.0,
+   "aperture": 5.6,
+   "src": "https://www.wikidata.org/wiki/Q126393674",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "TTArtisan 28mm f5.6 LTM",
+   "focal": 28.0,
+   "aperture": 5.6,
+   "src": "https://www.wikidata.org/wiki/Q126393646",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "TTArtisan 32mm f2.8 AF",
+   "focal": 32.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q126393647",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "TTArtisan 500mm f6.3 Telephoto lens",
+   "focal": 500.0,
+   "aperture": 6.3,
+   "src": "https://www.wikidata.org/wiki/Q126393648",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "TTArtisan 50mm f1.4",
+   "focal": 50.0,
+   "aperture": 1.4,
+   "src": "https://www.wikidata.org/wiki/Q126393675",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "TTArtisan 50mm f2.0",
+   "focal": 50.0,
+   "aperture": 2.0,
+   "src": "https://www.wikidata.org/wiki/Q126393649",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "TTArtisan 90mm f1.25",
+   "focal": 90.0,
+   "aperture": 1.25,
+   "src": "https://www.wikidata.org/wiki/Q126393650",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "TTArtisan APO-M 35mm f2.0 ASPH",
+   "focal": 35.0,
+   "aperture": 2.0,
+   "src": "https://www.wikidata.org/wiki/Q126393651",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "TTArtisan APS-C 10mm f2 ASPH",
+   "focal": 10.0,
+   "aperture": 2.0,
+   "src": "https://www.wikidata.org/wiki/Q126393652",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "TTArtisan APS-C 17mm f1.4",
+   "focal": 17.0,
+   "aperture": 1.4,
+   "src": "https://www.wikidata.org/wiki/Q126393654",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "TTArtisan APS-C 23mm f1.4",
+   "focal": 23.0,
+   "aperture": 1.4,
+   "src": "https://www.wikidata.org/wiki/Q126393655",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "TTArtisan APS-C 25mm f2",
+   "focal": 25.0,
+   "aperture": 2.0,
+   "src": "https://www.wikidata.org/wiki/Q126393656",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "TTArtisan APS-C 35mm f0.95",
+   "focal": 35.0,
+   "aperture": 0.95,
+   "src": "https://www.wikidata.org/wiki/Q126393657",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "TTArtisan APS-C 35mm f1.4",
+   "focal": 35.0,
+   "aperture": 1.4,
+   "src": "https://www.wikidata.org/wiki/Q126393658",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "TTArtisan APS-C 40mm f2.8 Macro",
+   "focal": 40.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q126393659",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "TTArtisan APS-C 50mm f0.95",
+   "focal": 50.0,
+   "aperture": 0.95,
+   "src": "https://www.wikidata.org/wiki/Q126393660",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "TTArtisan APS-C 50mm f1.2",
+   "focal": 50.0,
+   "aperture": 1.2,
+   "src": "https://www.wikidata.org/wiki/Q126393661",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "TTArtisan APS-C 7.5mm f2",
+   "focal": 7.5,
+   "aperture": 2.0,
+   "src": "https://www.wikidata.org/wiki/Q126393662",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "TTArtisan M 100mm f2.8 Bubble Bokeh",
+   "focal": 100.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q126393664",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "TTArtisan M 11mm f2.8 Fisheye",
+   "focal": 11.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q126393665",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "TTArtisan M 21mm f1.5",
+   "focal": 21.0,
+   "aperture": 1.5,
+   "src": "https://www.wikidata.org/wiki/Q126393666",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "TTArtisan M 28mm f5.6",
+   "focal": 28.0,
+   "aperture": 5.6,
+   "src": "https://www.wikidata.org/wiki/Q126393667",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "TTArtisan M 50mm f0.95",
+   "focal": 50.0,
+   "aperture": 0.95,
+   "src": "https://www.wikidata.org/wiki/Q126393668",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "TTArtisan M 50mm f1.4",
+   "focal": 50.0,
+   "aperture": 1.4,
+   "src": "https://www.wikidata.org/wiki/Q126393669",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "TTArtisan M 90mm f1.25",
+   "focal": 90.0,
+   "aperture": 1.25,
+   "src": "https://www.wikidata.org/wiki/Q126393670",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "TTArtisan M TTArtisan 50mm f0.95",
+   "focal": 50.0,
+   "aperture": 0.95,
+   "src": "https://www.wikidata.org/wiki/Q126393671",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "TTArtisan Tilt 50mm f1.4",
+   "focal": 50.0,
+   "aperture": 1.4,
+   "src": "https://www.wikidata.org/wiki/Q126393672",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "TTArtisan Tilt-Shift 100mm f2.8 2X Macro",
+   "focal": 100.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q126393673",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Tamron 10-24mm F3.5-4.5 Di II VC HLD",
+   "focal": 10.0,
+   "focal_max": 24.0,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q116719496",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Tamron 100-400mm F4.5-6.3 Di VC USD",
+   "focal": 100.0,
+   "focal_max": 400.0,
+   "aperture": 4.5,
+   "src": "https://www.wikidata.org/wiki/Q116719495",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Tamron 11-20mm F/2.8 Di III-A RXD",
+   "focal": 11.0,
+   "focal_max": 20.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q107622674",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Tamron 11-20mm F2.8 Di III-A RXD",
+   "focal": 11.0,
+   "focal_max": 20.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q116719497",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Tamron 14-150mm f/3.5-5.8 Di III",
+   "focal": 14.0,
+   "focal_max": 150.0,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q22905942",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Tamron 150-500mm F/5-6.7 Di III VC VXD",
+   "focal": 150.0,
+   "focal_max": 500.0,
+   "aperture": 5.0,
+   "src": "https://www.wikidata.org/wiki/Q107591220",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Tamron 16-300mm F/3.5-6.3 Di II VC PZD Macro",
+   "focal": 16.0,
+   "focal_max": 300.0,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q116719498",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Tamron 17-28mm F2.8 Di III RXD",
+   "focal": 17.0,
+   "focal_max": 28.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q116719499",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Tamron 17-35mm F2.8-4 Di OSD",
+   "focal": 17.0,
+   "focal_max": 35.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q116719500",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Tamron 17-70mm F/2.8 Di III-A VC RXD",
+   "focal": 17.0,
+   "focal_max": 70.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q107311691",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Tamron 17–70mm F2.8 Di III-A VC RXD",
+   "focal": 17.0,
+   "focal_max": 70.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q116719502",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Tamron 18-200mm F/3.5-6.3 Di III VC",
+   "focal": 18.0,
+   "focal_max": 200.0,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q22905952",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Tamron 18-200mm F3.5-6.3 Di II VC",
+   "focal": 18.0,
+   "focal_max": 200.0,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q116719503",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Tamron 18-270mm F/3.5-6.3 Di II VC PZD",
+   "focal": 18.0,
+   "focal_max": 270.0,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q22905961",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Tamron 18-300mm F3.5-6.3 Di III-A VC VXD",
+   "focal": 18.0,
+   "focal_max": 300.0,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q116719504",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Tamron 18-400mm F3.5-6.3 Di II VC HLD",
+   "focal": 18.0,
+   "focal_max": 400.0,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q116719505",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Tamron 20-40mm F/2.8 Di III VXD (Model A062)",
+   "focal": 20.0,
+   "focal_max": 40.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q116719506",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Tamron 20mm F2.8 Di III OSD M1:2",
+   "focal": 20.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q116719507",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Tamron 28-200mm F/2.8-5.6 Di III RXD",
+   "focal": 28.0,
+   "focal_max": 200.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q107622676",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Tamron 28-300mm F/3.5-6.3 Di VC PZD",
+   "focal": 28.0,
+   "focal_max": 300.0,
+   "aperture": 3.5,
+   "src": "https://www.wikidata.org/wiki/Q22906064",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Tamron 28-75mm F2.8 Di III RXD",
+   "focal": 28.0,
+   "focal_max": 75.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q116719510",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Tamron 28-75mm F2.8 Di III VXD G2",
+   "focal": 28.0,
+   "focal_max": 75.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q116719511",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Tamron 35-150mm F2-2.8 Di III VXD",
+   "focal": 35.0,
+   "focal_max": 150.0,
+   "aperture": 2.0,
+   "src": "https://www.wikidata.org/wiki/Q116719513",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Tamron 35-150mm F2.8-4 Di VC OSD",
+   "focal": 35.0,
+   "focal_max": 150.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q116719512",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Tamron 50-400mm F4.5-6.3 Di III VC VXD",
+   "focal": 50.0,
+   "focal_max": 400.0,
+   "aperture": 4.5,
+   "src": "https://www.wikidata.org/wiki/Q116719516",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Tamron 70-180mm F/2.8 Di III VXD",
+   "focal": 70.0,
+   "focal_max": 180.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q107622677",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Tamron 70-210mm F4 Di VC USD",
+   "focal": 70.0,
+   "focal_max": 210.0,
+   "aperture": 4.0,
+   "src": "https://www.wikidata.org/wiki/Q116719517",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Tamron 70-300mm F/4.5-6.3 Di III RXD",
+   "focal": 70.0,
+   "focal_max": 300.0,
+   "aperture": 4.5,
+   "src": "https://www.wikidata.org/wiki/Q107622675",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Tamron SP 15-30mm F/2.8 Di VC USD",
+   "focal": 15.0,
+   "focal_max": 30.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q22905944",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Tamron SP 150-600mm F/5-6.3 Di VC USD",
+   "focal": 150.0,
+   "focal_max": 600.0,
+   "aperture": 5.0,
+   "src": "https://www.wikidata.org/wiki/Q22905946",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Tamron SP 150-600mm F/5-6.3 Di VC USD G2",
+   "focal": 150.0,
+   "focal_max": 600.0,
+   "aperture": 5.0,
+   "src": "https://www.wikidata.org/wiki/Q107591233",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Tamron SP 150-600mm F5-6.3 Di VC USD G2",
+   "focal": 150.0,
+   "focal_max": 600.0,
+   "aperture": 5.0,
+   "src": "https://www.wikidata.org/wiki/Q116719527",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Tamron SP 24-70mm F/2.8 Di VC USD G2",
+   "focal": 24.0,
+   "focal_max": 70.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q102354947",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Tamron SP 45mm F1.8 Di VC USD",
+   "focal": 45.0,
+   "aperture": 1.8,
+   "src": "https://www.wikidata.org/wiki/Q22906098",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Tamron SP 70-200mm F/2.8 Di VC USD",
+   "focal": 70.0,
+   "focal_max": 200.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q22906110",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Tamron SP 70-300mm F/4-5.6 Di USD",
+   "focal": 70.0,
+   "focal_max": 300.0,
+   "aperture": 4.0,
+   "src": "https://www.wikidata.org/wiki/Q116719531",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Tamron SP 70-300mm F4-5.6 Di VC USD",
+   "focal": 70.0,
+   "focal_max": 300.0,
+   "aperture": 4.0,
+   "src": "https://www.wikidata.org/wiki/Q116719532",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Tamron SP 90mm F/2.8 Di MACRO 1:1 VC USD",
+   "focal": 90.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q107668748",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Tamron SP 90mm F2.8 Di VC USD 1:1 Macro",
+   "focal": 90.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q116719534",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Tamron SP 90mm F2.8 Di VC USD 1:1 Macro (F004)",
+   "focal": 90.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q116719535",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Tokina AT-X PRO FX 16-28mm f/2.8",
+   "focal": 16.0,
+   "focal_max": 28.0,
+   "aperture": 2.8,
+   "src": "https://www.wikidata.org/wiki/Q130225359",
+   "type": "Wikidata CC0"
+  },
+  {
+   "name": "Zeiss Distagon 35mm f/2",
+   "focal": 35.0,
+   "aperture": 2.0,
+   "src": "https://www.wikidata.org/wiki/Q116159754",
+   "type": "Wikidata CC0"
+  }
+ ],
+ "drones": [
+  {
+   "name": "DJI Air 2S",
+   "mass_g": 595.0,
+   "flight_min": null,
+   "wind_ms": null,
+   "src": "https://www.wikidata.org/wiki/Q107674157",
+   "type": "Wikidata CC0 (무게)"
+  },
+  {
+   "name": "DJI Lito 1",
+   "mass_g": 249.0,
+   "flight_min": null,
+   "wind_ms": null,
+   "src": "https://www.wikidata.org/wiki/Q139603707",
+   "type": "Wikidata CC0 (무게)"
+  },
+  {
+   "name": "DJI Lito X1",
+   "mass_g": 249.0,
+   "flight_min": null,
+   "wind_ms": null,
+   "src": "https://www.wikidata.org/wiki/Q139603708",
+   "type": "Wikidata CC0 (무게)"
+  },
+  {
+   "name": "DJI Mavic 2 Pro",
+   "mass_g": 907.0,
+   "flight_min": null,
+   "wind_ms": null,
+   "src": "https://www.wikidata.org/wiki/Q66499018",
+   "type": "Wikidata CC0 (무게)"
+  },
+  {
+   "name": "DJI Mavic 2 Zoom",
+   "mass_g": 905.0,
+   "flight_min": null,
+   "wind_ms": null,
+   "src": "https://www.wikidata.org/wiki/Q111632125",
+   "type": "Wikidata CC0 (무게)"
+  },
+  {
+   "name": "DJI Mavic 3",
+   "mass_g": 895,
+   "flight_min": 46,
+   "wind_ms": 12,
+   "src": "https://www.dji.com/mavic-3/specs",
+   "type": "제조사 공개 사양",
+   "src_mass_alt": "https://www.wikidata.org/wiki/Q109920827"
+  },
+  {
+   "name": "DJI Mavic 3 Cine",
+   "mass_g": 895.0,
+   "flight_min": null,
+   "wind_ms": null,
+   "src": "https://www.wikidata.org/wiki/Q138608534",
+   "type": "Wikidata CC0 (무게)"
+  },
+  {
+   "name": "DJI Mavic 3 Classic",
+   "mass_g": 895.0,
+   "flight_min": null,
+   "wind_ms": null,
+   "src": "https://www.wikidata.org/wiki/Q138608456",
+   "type": "Wikidata CC0 (무게)"
+  },
+  {
+   "name": "DJI Mavic 4 Pro",
+   "mass_g": 1063.0,
+   "flight_min": null,
+   "wind_ms": null,
+   "src": "https://www.wikidata.org/wiki/Q135397488",
+   "type": "Wikidata CC0 (무게)"
+  },
+  {
+   "name": "DJI Mavic Air",
+   "mass_g": 430.0,
+   "flight_min": null,
+   "wind_ms": null,
+   "src": "https://www.wikidata.org/wiki/Q107674290",
+   "type": "Wikidata CC0 (무게)"
+  },
+  {
+   "name": "DJI Mavic Air 2",
+   "mass_g": 570.0,
+   "flight_min": null,
+   "wind_ms": null,
+   "src": "https://www.wikidata.org/wiki/Q107674252",
+   "type": "Wikidata CC0 (무게)"
+  },
+  {
+   "name": "DJI Mavic Pro",
+   "mass_g": 734.0,
+   "flight_min": null,
+   "wind_ms": null,
+   "src": "https://www.wikidata.org/wiki/Q28135244",
+   "type": "Wikidata CC0 (무게)"
+  },
+  {
+   "name": "DJI Mavic Pro Platinum",
+   "mass_g": 734.0,
+   "flight_min": null,
+   "wind_ms": null,
+   "src": "https://www.wikidata.org/wiki/Q74291261",
+   "type": "Wikidata CC0 (무게)"
+  },
+  {
+   "name": "DJI Mini 2",
+   "mass_g": 249.0,
+   "flight_min": null,
+   "wind_ms": null,
+   "src": "https://www.wikidata.org/wiki/Q101234027",
+   "type": "Wikidata CC0 (무게)"
+  },
+  {
+   "name": "DJI Mini 2 SE",
+   "mass_g": 246.0,
+   "flight_min": null,
+   "wind_ms": null,
+   "src": "https://www.wikidata.org/wiki/Q130616525",
+   "type": "Wikidata CC0 (무게)"
+  },
+  {
+   "name": "DJI Mini 3",
+   "mass_g": 248,
+   "flight_min": 38,
+   "wind_ms": 10.7,
+   "src": "https://www.dji.com/mini-3/specs",
+   "type": "제조사 공개 사양",
+   "src_mass_alt": "https://www.wikidata.org/wiki/Q115686889"
+  },
+  {
+   "name": "DJI Mini 3 Pro",
+   "mass_g": 249.0,
+   "flight_min": null,
+   "wind_ms": null,
+   "src": "https://www.wikidata.org/wiki/Q111753129",
+   "type": "Wikidata CC0 (무게)"
+  },
+  {
+   "name": "DJI Mini 4 Pro",
+   "mass_g": 249,
+   "flight_min": 34,
+   "wind_ms": 10.7,
+   "src": "https://www.dji.com/mini-4-pro/specs",
+   "type": "제조사 공개 사양",
+   "src_mass_alt": "https://www.wikidata.org/wiki/Q124432778"
+  },
+  {
+   "name": "DJI Mini 5 Pro",
+   "mass_g": 249.0,
+   "flight_min": null,
+   "wind_ms": null,
+   "src": "https://www.wikidata.org/wiki/Q136353843",
+   "type": "Wikidata CC0 (무게)"
+  },
+  {
+   "name": "DJI Mini SE",
+   "mass_g": 249.0,
+   "flight_min": null,
+   "wind_ms": null,
+   "src": "https://www.wikidata.org/wiki/Q107674365",
+   "type": "Wikidata CC0 (무게)"
+  },
+  {
+   "name": "DJI Neo",
+   "mass_g": 135.0,
+   "flight_min": null,
+   "wind_ms": null,
+   "src": "https://www.wikidata.org/wiki/Q135640678",
+   "type": "Wikidata CC0 (무게)"
+  },
+  {
+   "name": "DJI Neo 2",
+   "mass_g": 151.0,
+   "flight_min": null,
+   "wind_ms": null,
+   "src": "https://www.wikidata.org/wiki/Q137169117",
+   "type": "Wikidata CC0 (무게)"
+  },
+  {
+   "name": "DJI Phantom 4 Advanced",
+   "mass_g": 1368.0,
+   "flight_min": null,
+   "wind_ms": null,
+   "src": "https://www.wikidata.org/wiki/Q110996788",
+   "type": "Wikidata CC0 (무게)"
+  },
+  {
+   "name": "DJI Phantom 4 Pro",
+   "mass_g": 1388.0,
+   "flight_min": null,
+   "wind_ms": null,
+   "src": "https://www.wikidata.org/wiki/Q109928200",
+   "type": "Wikidata CC0 (무게)"
+  },
+  {
+   "name": "DJI Phantom 4 Pro V2.0",
+   "mass_g": 1375.0,
+   "flight_min": null,
+   "wind_ms": null,
+   "src": "https://www.wikidata.org/wiki/Q110996785",
+   "type": "Wikidata CC0 (무게)"
+  },
+  {
+   "name": "DJI Spark",
+   "mass_g": 300.0,
+   "flight_min": null,
+   "wind_ms": null,
+   "src": "https://www.wikidata.org/wiki/Q54932763",
+   "type": "Wikidata CC0 (무게)"
+  }
+ ],
+ "divecomputers": [
+  {
+   "name": "Shearwater Peregrine",
+   "maker": "Shearwater",
+   "modes": [
+    "scuba"
+   ],
+   "export": "unknown",
+   "src": "https://shearwater.com/products/peregrine",
+   "type": "제조사 공개 사양",
+   "note": "Air/Nitrox/3 Gas Nitrox/Gauge, 프리다이빙 모드 없음"
+  },
+  {
+   "name": "Shearwater Perdix 2",
+   "maker": "Shearwater",
+   "modes": [
+    "scuba"
+   ],
+   "export": "unknown",
+   "src": "https://shearwater.com/products/perdix-2",
+   "type": "제조사 공개 사양",
+   "note": "Air/Nitrox/OC Tec/CC/Gauge, 프리다이빙 모드 없음"
+  },
+  {
+   "name": "Suunto D5",
+   "maker": "Suunto",
+   "modes": [
+    "free",
+    "scuba"
+   ],
+   "export": "unknown",
+   "src": "https://www.suunto.com/Support/Product-support/suunto_d5/suunto_d5/features/dive-modes",
+   "type": "제조사 공개 사양"
+  },
+  {
+   "name": "Suunto Ocean",
+   "maker": "Suunto",
+   "modes": [
+    "free",
+    "scuba"
+   ],
+   "export": "unknown",
+   "src": "https://www.suunto.com/Support/Product-support/suunto_ocean/suunto_ocean/scuba-diving/dive-setup",
+   "type": "제조사 공개 사양"
+  },
+  {
+   "name": "Garmin Descent Mk3i",
+   "maker": "Garmin",
+   "modes": [
+    "free",
+    "scuba"
+   ],
+   "export": "unknown",
+   "src": "https://www.garmin.com/en-US/p/852217",
+   "type": "제조사 공개 사양",
+   "note": "apnea 모드 포함"
+  }
+ ]
+}
