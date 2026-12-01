@@ -1,0 +1,846 @@
+{
+ "covers": {
+  "diving": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Freediver_Moalboal.jpg/960px-Freediver_Moalboal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Freediver_Moalboal.jpg",
+   "author": "Andy Moreno",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "alt": "수면 아래로 내려가는 프리다이버"
+  },
+  "astrophoto": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Milky_way_in_Elbrus.jpg/960px-Milky_way_in_Elbrus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Milky_way_in_Elbrus.jpg",
+   "author": "oliwok",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "alt": "산 위로 펼쳐진 은하수"
+  },
+  "drone": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Quadcopter_camera_drone_in_flight.jpg/960px-Quadcopter_camera_drone_in_flight.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Quadcopter_camera_drone_in_flight.jpg",
+   "author": "Josh Sorenson",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "alt": "비행 중인 카메라 드론"
+  },
+  "skydive": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Skydive_Tandem_jump.jpg/960px-Skydive_Tandem_jump.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Skydive_Tandem_jump.jpg",
+   "author": "SkydivePhoto",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "alt": "탠덤 스카이다이빙"
+  },
+  "aviation": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Cessna_172_at_Gloucestershire_Airport.JPG/960px-Cessna_172_at_Gloucestershire_Airport.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Cessna_172_at_Gloucestershire_Airport.JPG",
+   "author": "Dunelmite1 at English Wikipedia",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "alt": "공항의 경비행기"
+  },
+  "surf": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Big_Surfer_riding_a_wave_Colac_Bay.jpg/960px-Big_Surfer_riding_a_wave_Colac_Bay.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Big_Surfer_riding_a_wave_Colac_Bay.jpg",
+   "author": "Ben Murrin",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "alt": "파도를 타는 서퍼"
+  },
+  "paraglide": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/ParaglidingAlps.JPG/960px-ParaglidingAlps.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:ParaglidingAlps.JPG",
+   "author": "LeToff",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "alt": "알프스 상공의 패러글라이더"
+  },
+  "hike": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Bukhansan_Summer_in_Korea.jpg/960px-Bukhansan_Summer_in_Korea.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Bukhansan_Summer_in_Korea.jpg",
+   "author": "Jo Hanshin",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "alt": "여름 북한산 풍경"
+  },
+  "fishing": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Surf_fishing_at_Ciutat_Jard%C3%AD_beach%2C_Palma%2C_January_2018.jpg/960px-Surf_fishing_at_Ciutat_Jard%C3%AD_beach%2C_Palma%2C_January_2018.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Surf_fishing_at_Ciutat_Jard%C3%AD_beach,_Palma,_January_2018.jpg",
+   "author": "Sergi Coll",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "alt": "해변에서 하는 서프 낚시"
+  },
+  "camping": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Zagedan_Ridge%2C_Camping_tent%2C_Caucasus_Mountains.jpg/960px-Zagedan_Ridge%2C_Camping_tent%2C_Caucasus_Mountains.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Zagedan_Ridge,_Camping_tent,_Caucasus_Mountains.jpg",
+   "author": "Vyacheslav Argenberg",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "alt": "산 능선 위의 캠핑 텐트"
+  }
+ },
+ "articles": {
+  "diving": {
+   "learn": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Discover_Scuba_Diving_course_at_Sand_Dollar_Sports.jpg/960px-Discover_Scuba_Diving_course_at_Sand_Dollar_Sports.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Discover_Scuba_Diving_course_at_Sand_Dollar_Sports.jpg",
+     "author": "Sand Dollar Sports",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+     "alt": "체험 다이빙 교육 장면"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/US_Navy_110628-N-KB666-042_Lt._Benjay_Kempner%2C_assigned_to_Mobile_Diving_and_Salvage_Unit_%28MDSU%29_2%2C_explains_the_effects_of_pressure_on_the_inner.jpg/960px-US_Navy_110628-N-KB666-042_Lt._Benjay_Kempner%2C_assigned_to_Mobile_Diving_and_Salvage_Unit_%28MDSU%29_2%2C_explains_the_effects_of_pressure_on_the_inner.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:US_Navy_110628-N-KB666-042_Lt._Benjay_Kempner,_assigned_to_Mobile_Diving_and_Salvage_Unit_(MDSU)_2,_explains_the_effects_of_pressure_on_the_inner.jpg",
+     "author": "U.S. Navy photo by Mass Communication Specialist 2nd Class Gregory N. Juday",
+     "license": "Public domain",
+     "licenseUrl": "",
+     "alt": "수압이 귓속에 미치는 영향을 설명하는 장면"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Reef_check_survey_buddy_pair.png/960px-Reef_check_survey_buddy_pair.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Reef_check_survey_buddy_pair.png",
+     "author": "Steveprutz",
+     "license": "CC BY 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+     "alt": "짝(버디)을 이뤄 함께 잠수하는 다이버"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Flickr_-_Official_U.S._Navy_Imagery_-_Navy_diver_gives_the_OK_signal_before_submerging_underwater.jpg/960px-Flickr_-_Official_U.S._Navy_Imagery_-_Navy_diver_gives_the_OK_signal_before_submerging_underwater.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Flickr_-_Official_U.S._Navy_Imagery_-_Navy_diver_gives_the_OK_signal_before_submerging_underwater.jpg",
+     "author": "Official Navy Page from United States of America MC1(SW) Peter D. Lawlor/U.S. Navy",
+     "license": "Public domain",
+     "licenseUrl": "",
+     "alt": "다이버 수신호 OK 사인"
+    }
+   ],
+   "safety": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Diver_down_flag_alpha.jpg/960px-Diver_down_flag_alpha.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Diver_down_flag_alpha.jpg",
+     "author": "Thomei08",
+     "license": "Public domain",
+     "licenseUrl": "",
+     "alt": "잠수 중임을 알리는 다이버 다운 깃발"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/US_Navy_100811-N-9769P-052_Navy_Diver_2nd_Class_Matt_Wilson_gives_the_signal_to_safety_observers_that_all_divers_are_Okay_during_re-compression_chamber_training_aboard_USNS_Grasp_%28T-ARS_51%29.jpg/960px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:US_Navy_100811-N-9769P-052_Navy_Diver_2nd_Class_Matt_Wilson_gives_the_signal_to_safety_observers_that_all_divers_are_Okay_during_re-compression_chamber_training_aboard_USNS_Grasp_(T-ARS_51).jpg",
+     "author": "U.S. Navy photo by Mass Communication Specialist 1st Class Jayme Pastoric",
+     "license": "Public domain",
+     "licenseUrl": "",
+     "alt": "재압 챔버 훈련 중 안전 요원에게 신호하는 다이버"
+    },
+    null
+   ]
+  },
+  "astrophoto": {
+   "learn": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/5_panel_mosaic_of_the_northern_summer_Milky_Way.jpg/960px-5_panel_mosaic_of_the_northern_summer_Milky_Way.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:5_panel_mosaic_of_the_northern_summer_Milky_Way.jpg",
+     "author": "Brainandforce",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+     "alt": "북반구 여름 은하수 모자이크"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/How_light_pollution_affects_the_dark_night_skies_%28dark-skies%29.jpg/960px-How_light_pollution_affects_the_dark_night_skies_%28dark-skies%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:How_light_pollution_affects_the_dark_night_skies_(dark-skies).jpg",
+     "author": "ESO/P. Horálek, M. Wallner",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+     "alt": "광해가 밤하늘에 미치는 영향 비교"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Milky_Way_over_Brod%2C_Dragash_%E2%80%93_Long-Exposure_Astrophotography.jpg/960px-Milky_Way_over_Brod%2C_Dragash_%E2%80%93_Long-Exposure_Astrophotography.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Milky_Way_over_Brod,_Dragash_%E2%80%93_Long-Exposure_Astrophotography.jpg",
+     "author": "Astroclubkosova",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "alt": "장노출로 촬영한 은하수 풍경"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/International_Space_Station_star_trails_-_JSC2012E039800.jpg/960px-International_Space_Station_star_trails_-_JSC2012E039800.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:International_Space_Station_star_trails_-_JSC2012E039800.jpg",
+     "author": "NASA/Don Pettit",
+     "license": "Public domain",
+     "licenseUrl": "",
+     "alt": "긴 노출로 찍힌 별궤적"
+    }
+   ],
+   "safety": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Stars_and_Milky_Way_over_%C3%85byfjorden_8.jpg/960px-Stars_and_Milky_Way_over_%C3%85byfjorden_8.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Stars_and_Milky_Way_over_%C3%85byfjorden_8.jpg",
+     "author": "W.carter",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "alt": "어두운 야외의 은하수와 별"
+    },
+    null,
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Infographic_Illustrating_the_Impact_of_Light_Pollution_on_Our_Ability_to_See_Stars_and_Other_Objects_in_the_Night_Sky_%28noirlab2302a%29.jpg/960px-Infographic_Illustrating_the_Impact_of_Light_Pollution_on_Our_Ability_to_See_Stars_and_Other_Objects_in_the_Night_Sky_%28noirlab2302a%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Infographic_Illustrating_the_Impact_of_Light_Pollution_on_Our_Ability_to_See_Stars_and_Other_Objects_in_the_Night_Sky_(noirlab2302a).jpg",
+     "author": "NOIRLab/NSF/AURA, P. Marenfeld",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+     "alt": "광해가 별 관측에 미치는 영향 인포그래픽"
+    }
+   ]
+  },
+  "drone": {
+   "learn": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/III_Marine_Expeditionary_Force_Information_Group_Marines_conduct_Basic_Drone_Operator_Course_%289908290%29.jpg/960px-III_Marine_Expeditionary_Force_Information_Group_Marines_conduct_Basic_Drone_Operator_Course_%289908290%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:III_Marine_Expeditionary_Force_Information_Group_Marines_conduct_Basic_Drone_Operator_Course_(9908290).jpg",
+     "author": "U.S. Marine Corps photo by Cpl. Meshaq Hylton",
+     "license": "Public domain",
+     "licenseUrl": "",
+     "alt": "드론 기초 조종 교육"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Quadcopter_drone_prototype_at_Komaba_Campus%2C_University_of_Tokyo.jpg/960px-Quadcopter_drone_prototype_at_Komaba_Campus%2C_University_of_Tokyo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Quadcopter_drone_prototype_at_Komaba_Campus,_University_of_Tokyo.jpg",
+     "author": "Syced",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "alt": "쿼드콥터 구조"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Aerodyne_drone_2.jpg/960px-Aerodyne_drone_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Aerodyne_drone_2.jpg",
+     "author": "Kistara",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "alt": "지상에 둔 드론 기체"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Wind_socks.jpg/960px-Wind_socks.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Wind_socks.jpg",
+     "author": "GMAX82",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "alt": "풍향·풍속을 보여주는 윈드삭"
+    }
+   ],
+   "safety": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/No_Drone_Zone_sign%2C_South_Korea.jpg/960px-No_Drone_Zone_sign%2C_South_Korea.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:No_Drone_Zone_sign,_South_Korea.jpg",
+     "author": "Ahmed",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+     "alt": "한국의 드론 비행금지 구역 표지"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/VFR-Kodiak_Sectional_Aeronautical_Chart%2C_%28FAA%29%2C_2024.jpg/960px-VFR-Kodiak_Sectional_Aeronautical_Chart%2C_%28FAA%29%2C_2024.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:VFR-Kodiak_Sectional_Aeronautical_Chart,_(FAA),_2024.jpg",
+     "author": "Federal Aviation Administration (FAA)",
+     "license": "Public domain",
+     "licenseUrl": "",
+     "alt": "공역 정보가 담긴 항공도"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/No_Drone_Zone_%2832364808291%29.jpg/960px-No_Drone_Zone_%2832364808291%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:No_Drone_Zone_(32364808291).jpg",
+     "author": "James McNellis from Washington, DC, United States",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "alt": "드론 비행금지 구역 표지"
+    }
+   ]
+  },
+  "skydive": {
+   "learn": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Parachuting_at_the_Lublin-Radawiec_airfield%2C_2022_02.jpg/960px-Parachuting_at_the_Lublin-Radawiec_airfield%2C_2022_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Parachuting_at_the_Lublin-Radawiec_airfield,_2022_02.jpg",
+     "author": "Unknown authorUnknown author",
+     "license": "Public domain",
+     "licenseUrl": "",
+     "alt": "스카이다이빙 입문 활동"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Parachuting_at_the_Lublin-Radawiec_airfield%2C_2022_04.jpg/960px-Parachuting_at_the_Lublin-Radawiec_airfield%2C_2022_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Parachuting_at_the_Lublin-Radawiec_airfield,_2022_04.jpg",
+     "author": "Unknown authorUnknown author",
+     "license": "Public domain",
+     "licenseUrl": "",
+     "alt": "낙하산 강하 활동"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/KTSO_wind_sock_and_wind_tee.jpg/960px-KTSO_wind_sock_and_wind_tee.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:KTSO_wind_sock_and_wind_tee.jpg",
+     "author": "Designism",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "alt": "바람을 알려주는 윈드삭"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Rekord_Polski_100_WAY_fot_SkyDivepl.jpg/960px-Rekord_Polski_100_WAY_fot_SkyDivepl.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Rekord_Polski_100_WAY_fot_SkyDivepl.jpg",
+     "author": "SkyDive.pl",
+     "license": "CC BY 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+     "alt": "대형 편대 비행(포메이션)"
+    }
+   ],
+   "safety": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Airfield_in_Gliwice-Drop_Zone_Silesia%2C_2022.05.14_10.jpg/960px-Airfield_in_Gliwice-Drop_Zone_Silesia%2C_2022.05.14_10.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Airfield_in_Gliwice-Drop_Zone_Silesia,_2022.05.14_10.jpg",
+     "author": "Wlodek k1",
+     "license": "CC BY 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+     "alt": "스카이다이빙 드롭존"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Tandem_Skydiving_Safety_Equipment_and_Risk_Factors.jpg/960px-Tandem_Skydiving_Safety_Equipment_and_Risk_Factors.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Tandem_Skydiving_Safety_Equipment_and_Risk_Factors.jpg",
+     "author": "MonuExplorer",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "alt": "탠덤 스카이다이빙 안전 장비"
+    },
+    null
+   ]
+  },
+  "aviation": {
+   "learn": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Cockpit_of_cessna_172e_g-asss_of_1964_arp.jpg/960px-Cockpit_of_cessna_172e_g-asss_of_1964_arp.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Cockpit_of_cessna_172e_g-asss_of_1964_arp.jpg",
+     "author": "Adrian Pingstone (Arpingstone)",
+     "license": "Public domain",
+     "licenseUrl": "",
+     "alt": "경비행기 조종석"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/CTAF_Unicom_radio_and_anemometer_at_Alexander_Salamon_Airport.jpg/960px-CTAF_Unicom_radio_and_anemometer_at_Alexander_Salamon_Airport.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:CTAF_Unicom_radio_and_anemometer_at_Alexander_Salamon_Airport.jpg",
+     "author": "FatalFit",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "alt": "공항의 풍속계와 무선 안테나"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Crosswind_component_chart.png/960px-Crosswind_component_chart.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Crosswind_component_chart.png",
+     "author": "Federal Aviation Administration",
+     "license": "Public domain",
+     "licenseUrl": "",
+     "alt": "측풍 성분 차트"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Cessna_172_3.jpg/960px-Cessna_172_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Cessna_172_3.jpg",
+     "author": "Arnaud 25",
+     "license": "Public domain",
+     "licenseUrl": "",
+     "alt": "훈련용 경비행기"
+    }
+   ],
+   "safety": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/NewarkAirportControlTower_01.jpg/960px-NewarkAirportControlTower_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:NewarkAirportControlTower_01.jpg",
+     "author": "Djflem",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "alt": "공항 관제탑"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Landing_in_a_cross_wind_-_Flickr_-_p_a_h.jpg/960px-Landing_in_a_cross_wind_-_Flickr_-_p_a_h.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Landing_in_a_cross_wind_-_Flickr_-_p_a_h.jpg",
+     "author": "Paul from United Kingdom",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "alt": "측풍 속 착륙"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/ICAO%2C_Sectional_Aeronautical_Chart%2C_San_Francisco%2C_2008.jpg/960px-ICAO%2C_Sectional_Aeronautical_Chart%2C_San_Francisco%2C_2008.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:ICAO,_Sectional_Aeronautical_Chart,_San_Francisco,_2008.jpg",
+     "author": "Amtliche ICAO Karte (USA)",
+     "license": "Public domain",
+     "licenseUrl": "",
+     "alt": "항공도(섹셔널 차트)"
+    }
+   ]
+  },
+  "surf": {
+   "learn": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Surf_IMG_0541-1_%283119240924%29.jpg/960px-Surf_IMG_0541-1_%283119240924%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Surf_IMG_0541-1_(3119240924).jpg",
+     "author": "Bengt Nyman from Vaxholm, Sweden",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "alt": "부서지는 파도"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/The_Arena_%2893915199%29.jpeg/960px-The_Arena_%2893915199%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:The_Arena_(93915199).jpeg",
+     "author": "Bj Murphy",
+     "license": "CC BY 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+     "alt": "라인업에서 파도를 기다리는 서퍼들"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Abandoned_surfboard_%28Unsplash%29.jpg/960px-Abandoned_surfboard_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Abandoned_surfboard_(Unsplash).jpg",
+     "author": "Louis Moncouyoux louis_moncouyoux",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "alt": "해변의 서핑보드"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Swim_at_Your_Own_Risk_Sign_Rip_Current_Sign_%289e4d5194-b59c-4624-9a90-dca7c1834ab5%29.JPG/960px-Swim_at_Your_Own_Risk_Sign_Rip_Current_Sign_%289e4d5194-b59c-4624-9a90-dca7c1834ab5%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Swim_at_Your_Own_Risk_Sign_Rip_Current_Sign_(9e4d5194-b59c-4624-9a90-dca7c1834ab5).JPG",
+     "author": "Breault",
+     "license": "Public domain",
+     "licenseUrl": "",
+     "alt": "이안류 경고 표지"
+    }
+   ],
+   "safety": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Personal_flotation_device_safety_check_140615-N-IK388-011.jpg/960px-Personal_flotation_device_safety_check_140615-N-IK388-011.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Personal_flotation_device_safety_check_140615-N-IK388-011.jpg",
+     "author": "Petty Officer 2nd Class Stacy Atkins Ricks",
+     "license": "Public domain",
+     "licenseUrl": "",
+     "alt": "구명조끼 착용 점검"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Surfingflags.jpg/960px-Surfingflags.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Surfingflags.jpg",
+     "author": "Stickpen",
+     "license": "Public domain",
+     "licenseUrl": "",
+     "alt": "해변 수영·서핑 구역 깃발"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Teddywaveheight.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "page": "https://commons.wikimedia.org/wiki/File:Teddywaveheight.png",
+     "author": "NOAA/NWS/NDBC",
+     "license": "Public domain",
+     "licenseUrl": "",
+     "alt": "파고 예측 지도"
+    }
+   ]
+  },
+  "paraglide": {
+   "learn": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/SEQ_Paragliding_learn_to_thermal_course_at_Dalby_%2821578721448%29.jpg/960px-SEQ_Paragliding_learn_to_thermal_course_at_Dalby_%2821578721448%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:SEQ_Paragliding_learn_to_thermal_course_at_Dalby_(21578721448).jpg",
+     "author": "texaus1",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "alt": "패러글라이딩 교육 과정"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Paragliding_in_the_Alps_%28Unsplash%29.jpg/960px-Paragliding_in_the_Alps_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Paragliding_in_the_Alps_(Unsplash).jpg",
+     "author": "Alexandre Chambon goodspleen",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "alt": "바람을 타고 활공하는 패러글라이더"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Paragliding_launch_preparations.jpg/960px-Paragliding_launch_preparations.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Paragliding_launch_preparations.jpg",
+     "author": "Ich (Goodbye)",
+     "license": "Public domain",
+     "licenseUrl": "",
+     "alt": "이륙 전 장비 준비"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Take_off_point._Taylors_Mistake._%2816111389750%29.jpg/960px-Take_off_point._Taylors_Mistake._%2816111389750%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Take_off_point._Taylors_Mistake._(16111389750).jpg",
+     "author": "Bernard Spragg. NZ from Christchurch, New Zealand",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "alt": "이륙장"
+    }
+   ],
+   "safety": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Paraglider_landing_in_Samoens.jpg/960px-Paraglider_landing_in_Samoens.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Paraglider_landing_in_Samoens.jpg",
+     "author": "Tangopaso",
+     "license": "Public domain",
+     "licenseUrl": "",
+     "alt": "패러글라이더 착륙"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/SEQ_Paragliding_learn_to_thermal_course_at_Dalby_%2821776462671%29.jpg/960px-SEQ_Paragliding_learn_to_thermal_course_at_Dalby_%2821776462671%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:SEQ_Paragliding_learn_to_thermal_course_at_Dalby_(21776462671).jpg",
+     "author": "texaus1",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "alt": "비행 전 점검과 이륙 준비"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Paraglider_Landing_In_Interlaken.jpg/960px-Paraglider_Landing_In_Interlaken.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Paraglider_Landing_In_Interlaken.jpg",
+     "author": "Tim Sheerman-Chase",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "alt": "착륙장에 내리는 패러글라이더"
+    }
+   ]
+  },
+  "hike": {
+   "learn": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Hiking_trail_on_N%C3%A1mafjall_Mountain%2C_Iceland%2C_20240716_1130_1348.jpg/960px-Hiking_trail_on_N%C3%A1mafjall_Mountain%2C_Iceland%2C_20240716_1130_1348.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Hiking_trail_on_N%C3%A1mafjall_Mountain,_Iceland,_20240716_1130_1348.jpg",
+     "author": "Jakub Hałun",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+     "alt": "산 능선의 등산로"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Hiker_with_a_large_backpack_%28Unsplash%29.jpg/960px-Hiker_with_a_large_backpack_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Hiker_with_a_large_backpack_(Unsplash).jpg",
+     "author": "Jake Melara jakemelara",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "alt": "배낭을 멘 등산객"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Blackrock_Summit_Sunset_-_Shenandoah_National_Park_%2852425318158%29.jpg/960px-Blackrock_Summit_Sunset_-_Shenandoah_National_Park_%2852425318158%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Blackrock_Summit_Sunset_-_Shenandoah_National_Park_(52425318158).jpg",
+     "author": "Andrew Parlette from Elkridge,MD, US",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "alt": "산 정상의 일몰"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Bukhansan_Winter_in_Korea.jpg/960px-Bukhansan_Winter_in_Korea.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Bukhansan_Winter_in_Korea.jpg",
+     "author": "Jo Hanshin",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "alt": "겨울 북한산"
+    }
+   ],
+   "safety": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Signs_at_Seoraksan_National_Park_02.jpg/960px-Signs_at_Seoraksan_National_Park_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Signs_at_Seoraksan_National_Park_02.jpg",
+     "author": "Bernard Gagnon",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "alt": "설악산 국립공원 안내 표지판"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Footbridge_at_Seoraksan_National_Park.jpg/960px-Footbridge_at_Seoraksan_National_Park.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Footbridge_at_Seoraksan_National_Park.jpg",
+     "author": "Bernard Gagnon",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "alt": "설악산 국립공원 탐방로"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Long%27s_Peak_helicopter_rescue_in_Rocky_Mountain_National_Park._NPS-Michael_B._Edwards_%2818499539829%29.jpg/960px-Long%27s_Peak_helicopter_rescue_in_Rocky_Mountain_National_Park._NPS-Michael_B._Edwards_%2818499539829%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Long%27s_Peak_helicopter_rescue_in_Rocky_Mountain_National_Park._NPS-Michael_B._Edwards_(18499539829).jpg",
+     "author": "NPS Natural Resources",
+     "license": "Public domain",
+     "licenseUrl": "",
+     "alt": "산악 헬기 구조"
+    }
+   ]
+  },
+  "fishing": {
+   "learn": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Surf_Fishing_%2824140787549%29.jpg/960px-Surf_Fishing_%2824140787549%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Surf_Fishing_(24140787549).jpg",
+     "author": "Ian D. Keating",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "alt": "서프 낚시"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Marmer_1927_Tide_types.png/960px-Marmer_1927_Tide_types.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Marmer_1927_Tide_types.png",
+     "author": "Harry A. Marmer",
+     "license": "Public domain",
+     "licenseUrl": "",
+     "alt": "조석 유형 그래프"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Fishing_reel_2025_G1.jpg/960px-Fishing_reel_2025_G1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Fishing_reel_2025_G1.jpg",
+     "author": "George Chernilevsky",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+     "alt": "낚시 릴"
+    },
+    null
+   ],
+   "safety": [
+    null,
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Trawl_fishermen_personal_flotation_devices.jpg/960px-Trawl_fishermen_personal_flotation_devices.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Trawl_fishermen_personal_flotation_devices.jpg",
+     "author": "National Institute for Occupational Safety and Health",
+     "license": "Public domain",
+     "licenseUrl": "",
+     "alt": "구명조끼를 착용한 어부"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Fishing_Vessel_Norwalk_CT_4.jpg/960px-Fishing_Vessel_Norwalk_CT_4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Fishing_Vessel_Norwalk_CT_4.jpg",
+     "author": "Hayden Soloviev",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+     "alt": "낚시·어업용 선박"
+    }
+   ]
+  },
+  "camping": {
+   "learn": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Krasnoyarsk_Stolby%2C_Campground%2C_Campsite_at_night%2C_Russia.jpg/960px-Krasnoyarsk_Stolby%2C_Campground%2C_Campsite_at_night%2C_Russia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Krasnoyarsk_Stolby,_Campground,_Campsite_at_night,_Russia.jpg",
+     "author": "Vyacheslav Argenberg",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+     "alt": "야영장의 밤"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Camping_tent_on_tarp.jpg/960px-Camping_tent_on_tarp.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Camping_tent_on_tarp.jpg",
+     "author": "Eden Aviv",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "alt": "타프 위에 친 텐트"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Green_tent_on_a_snow_covered_mountain_%28Unsplash%29.jpg/960px-Green_tent_on_a_snow_covered_mountain_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Green_tent_on_a_snow_covered_mountain_(Unsplash).jpg",
+     "author": "Sam X samx",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "alt": "눈 덮인 산의 텐트"
+    },
+    null
+   ],
+   "safety": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Carbon_Monoxide_Safety_-_Person_with_a_prosthetic_leg_testing_their_carbon_monoxide_alarm.jpg/960px-Carbon_Monoxide_Safety_-_Person_with_a_prosthetic_leg_testing_their_carbon_monoxide_alarm.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Carbon_Monoxide_Safety_-_Person_with_a_prosthetic_leg_testing_their_carbon_monoxide_alarm.jpg",
+     "author": "U.S. Consumer Product Safety Commission",
+     "license": "Public domain",
+     "licenseUrl": "",
+     "alt": "일산화탄소 경보기 점검"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Land_of_Memories_Campground_map_and_information_sign.jpg/960px-Land_of_Memories_Campground_map_and_information_sign.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Land_of_Memories_Campground_map_and_information_sign.jpg",
+     "author": "Pingnova",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "alt": "야영장 안내 지도 표지"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Bright_Angel_Flash_Flood_%2855504573056%29.jpg/960px-Bright_Angel_Flash_Flood_%2855504573056%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Bright_Angel_Flash_Flood_(55504573056).jpg",
+     "author": "Grand Canyon NPS",
+     "license": "Public domain",
+     "licenseUrl": "",
+     "alt": "계곡 호우 시 급류"
+    }
+   ]
+  }
+ },
+ "sections": {
+  "diving": {
+   "spots": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Yongmeori_Coast.jpg/960px-Yongmeori_Coast.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Yongmeori_Coast.jpg",
+    "author": "Bernard Gagnon",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "alt": "제주 용머리해안"
+   },
+   "gear": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Diving_mask_%2814414979699%29.jpg/960px-Diving_mask_%2814414979699%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Diving_mask_(14414979699).jpg",
+    "author": "Robbie Sproule from Montreal, Canada",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "alt": "다이빙 마스크"
+   }
+  },
+  "astrophoto": {
+   "spots": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Milky_Way_over_dunes_in_Great_Sand_Dunes_National_Park%2C_Colorado%2C_United_States.jpg/960px-Milky_Way_over_dunes_in_Great_Sand_Dunes_National_Park%2C_Colorado%2C_United_States.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Milky_Way_over_dunes_in_Great_Sand_Dunes_National_Park,_Colorado,_United_States.jpg",
+    "author": "NPS/Patrick Myers",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "alt": "모래언덕 위의 은하수"
+   },
+   "gear": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/AP_german_equatorial_mount_with_scope.JPG/960px-AP_german_equatorial_mount_with_scope.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:AP_german_equatorial_mount_with_scope.JPG",
+    "author": "Gn842",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "alt": "적도의 마운트에 얹은 망원경"
+   }
+  },
+  "drone": {
+   "spots": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/BLM_drone_training_above_Horning_Seed_Orchard_%2835179078385%29.jpg/960px-BLM_drone_training_above_Horning_Seed_Orchard_%2835179078385%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:BLM_drone_training_above_Horning_Seed_Orchard_(35179078385).jpg",
+    "author": "BLM Oregon & Washington",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "alt": "숲 위 드론 비행 장소"
+   },
+   "gear": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/BLM_drone_training_%2834216006294%29.jpg/960px-BLM_drone_training_%2834216006294%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:BLM_drone_training_(34216006294).jpg",
+    "author": "BLM Oregon & Washington",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "alt": "드론과 조종기 장비"
+   }
+  },
+  "skydive": {
+   "spots": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Airfield_in_Gliwice-Drop_Zone_Silesia%2C_2022.05.14_27.jpg/960px-Airfield_in_Gliwice-Drop_Zone_Silesia%2C_2022.05.14_27.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Airfield_in_Gliwice-Drop_Zone_Silesia,_2022.05.14_27.jpg",
+    "author": "Wlodek k1",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "alt": "드롭존 활주로 일대"
+   },
+   "gear": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Hand-mounted_skydiving_altimeter_with_analogue_display_being_used_in_free_fall.jpg/960px-Hand-mounted_skydiving_altimeter_with_analogue_display_being_used_in_free_fall.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Hand-mounted_skydiving_altimeter_with_analogue_display_being_used_in_free_fall.jpg",
+    "author": "Wes Harrison",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "alt": "손목에 착용한 스카이다이빙 고도계"
+   }
+  },
+  "aviation": {
+   "spots": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Aerial_view_of_Gibraltar_with_light_aircraft_Cessna_172.jpg/960px-Aerial_view_of_Gibraltar_with_light_aircraft_Cessna_172.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Gibraltar_with_light_aircraft_Cessna_172.jpg",
+    "author": "Ekki3",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "alt": "경비행기로 본 공중 풍경"
+   },
+   "gear": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Tableau_de_bord_dun_Cessna_172_%282297955649%29_%282%29.jpg/960px-Tableau_de_bord_dun_Cessna_172_%282297955649%29_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Tableau_de_bord_dun_Cessna_172_(2297955649)_(2).jpg",
+    "author": "abdallahh from Montréal, Canada",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "alt": "경비행기 계기판"
+   }
+  },
+  "surf": {
+   "spots": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Water_surf_%285009922749%29.jpg/960px-Water_surf_%285009922749%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Water_surf_(5009922749).jpg",
+    "author": "dakine kane",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "alt": "서핑 포인트의 파도"
+   },
+   "gear": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Man_in_wetsuit_%28Unsplash%29.jpg/960px-Man_in_wetsuit_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Man_in_wetsuit_(Unsplash).jpg",
+    "author": "Austin Neill arstyy",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "alt": "웨트슈트 차림"
+   }
+  },
+  "paraglide": {
+   "spots": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Just_before_%27Take-off%27_at_sarangkot_cliff_in_Pokhara.%28Tuesday_22-11-2011%29.JPG/960px-Just_before_%27Take-off%27_at_sarangkot_cliff_in_Pokhara.%28Tuesday_22-11-2011%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Just_before_%27Take-off%27_at_sarangkot_cliff_in_Pokhara.(Tuesday_22-11-2011).JPG",
+    "author": "Rudolph.A.furtado",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "alt": "절벽 위 이륙장"
+   },
+   "gear": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/SEQ_Paragliding_learn_to_thermal_course_at_Dalby_%2821130840884%29.jpg/960px-SEQ_Paragliding_learn_to_thermal_course_at_Dalby_%2821130840884%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:SEQ_Paragliding_learn_to_thermal_course_at_Dalby_(21130840884).jpg",
+    "author": "texaus1",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "alt": "패러글라이더 윙과 장비"
+   }
+  },
+  "hike": {
+   "spots": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Insubong_Peak_of_Bukhansan_in_spring_in_Korea.jpg/960px-Insubong_Peak_of_Bukhansan_in_spring_in_Korea.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Insubong_Peak_of_Bukhansan_in_spring_in_Korea.jpg",
+    "author": "Jo Hanshin",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "alt": "봄의 북한산 인수봉"
+   },
+   "gear": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Hiking_boots.tif/lossy-page1-960px-Hiking_boots.tif.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Hiking_boots.tif",
+    "author": "David Ring",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "alt": "등산화"
+   }
+  },
+  "fishing": {
+   "spots": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Fishing_hut%2C_jetties_and_boats_in_Loddebo.jpg/960px-Fishing_hut%2C_jetties_and_boats_in_Loddebo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Fishing_hut,_jetties_and_boats_in_Loddebo.jpg",
+    "author": "W.carter",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "alt": "부두와 배가 있는 어촌 풍경"
+   },
+   "gear": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Fishing_Reel.jpg/960px-Fishing_Reel.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Fishing_Reel.jpg",
+    "author": "Seabee314",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "alt": "낚시 릴"
+   }
+  },
+  "camping": {
+   "spots": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Wing_Mountain_Camping_Area_FR_222_%2836222133143%29.jpg/960px-Wing_Mountain_Camping_Area_FR_222_%2836222133143%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Wing_Mountain_Camping_Area_FR_222_(36222133143).jpg",
+    "author": "Coconino National Forest",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "alt": "산속 야영 구역"
+   },
+   "gear": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Portable_gas_stove_and_frying_pan.jpg/960px-Portable_gas_stove_and_frying_pan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Portable_gas_stove_and_frying_pan.jpg",
+    "author": "Itai",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "alt": "휴대용 가스 스토브"
+   }
+  }
+ }
+}
