@@ -7555,5 +7555,2188 @@
   "coord_src": "https://www.openstreetmap.org/node/415152329 (ODbL) 사천진리 근사(항구는 해안 쪽)",
   "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
   "src": "https://www.openstreetmap.org/node/415152329 (ODbL) 사천진리 근사(항구는 해안 쪽)"
+ },
+ {
+  "id": "misiryeong-old-road",
+  "name": "미시령 옛길(울산바위 은하수)",
+  "aliases": [
+   "Misiryeong Old Road",
+   "Misiryeong",
+   "미시령",
+   "울산바위 은하수",
+   "설악산 은하수"
+  ],
+  "region": "한국",
+  "area": "강원 고성·인제",
+  "lat": 38.21444,
+  "lon": 128.43889,
+  "sea": false,
+  "acts": [
+   "astrophoto"
+  ],
+  "acts_src": {
+   "astrophoto": "https://www.ktriptips.com/eng/tourspot/3095241"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "24시간 개방, 맑은 밤엔 사진가 차량으로 주차장이 참(관광공사 안내)",
+    "src": "https://www.ktriptips.com/eng/tourspot/3095241"
+   }
+  ],
+  "note": "울산바위 위로 뜨는 은하수로 유명한 고갯길 촬영지",
+  "coord_src": "https://www.wikidata.org/wiki/Q12596098",
+  "coord_note": null,
+  "src": "https://www.wikidata.org/wiki/Q12596098"
+ },
+ {
+  "id": "manhangjae",
+  "name": "만항재",
+  "aliases": [
+   "Manhangjae",
+   "함백산 만항재",
+   "정선 만항재",
+   "태백 만항재"
+  ],
+  "region": "한국",
+  "area": "강원 정선·태백",
+  "lat": 37.14849,
+  "lon": 128.89931,
+  "sea": false,
+  "acts": [
+   "astrophoto"
+  ],
+  "acts_src": {
+   "astrophoto": "https://www.esquirekorea.co.kr/article/61348"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "태백산국립공원은 입산 가능 시간 제한이 있어 방문 전 확인 필요",
+    "src": "https://www.esquirekorea.co.kr/article/61348"
+   }
+  ],
+  "note": "차로 오르는 해발 1,330m 고개, 야생화와 은하수를 함께 찍는 곳",
+  "coord_src": "https://www.openstreetmap.org/node/1871881078 (ODbL)",
+  "coord_note": null,
+  "src": "https://www.openstreetmap.org/node/1871881078 (ODbL)"
+ },
+ {
+  "id": "hambaeksan-bonghwadae",
+  "name": "함백산 봉화대(돌탑)",
+  "aliases": [
+   "Hambaeksan",
+   "함백산",
+   "함백산 돌탑",
+   "정선 함백산"
+  ],
+  "region": "한국",
+  "area": "강원 정선",
+  "lat": 37.16116,
+  "lon": 128.9176,
+  "sea": false,
+  "acts": [
+   "astrophoto"
+  ],
+  "acts_src": {
+   "astrophoto": "https://www.esquirekorea.co.kr/article/61348"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "태백산국립공원은 입산 가능 시간 제한이 있어 방문 전 확인 필요",
+    "src": "https://www.esquirekorea.co.kr/article/61348"
+   },
+   {
+    "kind": "camping",
+    "text": "국립공원 안은 지정 야영장 밖 야영·취사 불가(대피소·야영장만 가능)",
+    "src": "https://www.fnnews.com/listicle/backpacking"
+   }
+  ],
+  "note": "봉화대 돌탑을 앞에 두고 은하수를 담는 인기 포인트",
+  "coord_src": "https://www.openstreetmap.org/node/1871881179 (ODbL)",
+  "coord_note": null,
+  "src": "https://www.openstreetmap.org/node/1871881179 (ODbL)"
+ },
+ {
+  "id": "beotgogae-yangpyeong",
+  "name": "양평 벗고개 터널",
+  "aliases": [
+   "Beotgogae",
+   "벗고개",
+   "양평 은하수",
+   "금왕리 벗고개"
+  ],
+  "region": "한국",
+  "area": "경기 양평",
+  "lat": 37.4752,
+  "lon": 127.73295,
+  "sea": false,
+  "acts": [
+   "astrophoto"
+  ],
+  "acts_src": {
+   "astrophoto": "https://www.allurekorea.com/?p=202184"
+  },
+  "rules": [
+   {
+    "kind": "night",
+    "text": "도로변 갓길 주차, 야간 통행 적음. 삼각대 필수, 노출 30초 이상 정지 안내",
+    "src": "https://www.harpersbazaar.co.kr/article/49710"
+   }
+  ],
+  "note": "수도권에서 가깝고 은하수 촬영지로 알려진 터널 주변",
+  "coord_src": "https://www.openstreetmap.org/node/13073216052 (ODbL)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/node/13073216052 (ODbL)"
+ },
+ {
+  "id": "gudun-station",
+  "name": "구둔역 폐역",
+  "aliases": [
+   "Gudun Station",
+   "구둔역",
+   "양평 구둔역",
+   "지평 구둔역"
+  ],
+  "region": "한국",
+  "area": "경기 양평",
+  "lat": 37.43708,
+  "lon": 127.68847,
+  "sea": false,
+  "acts": [
+   "astrophoto"
+  ],
+  "acts_src": {
+   "astrophoto": "https://www.allurekorea.com/?p=202184"
+  },
+  "rules": [],
+  "note": "2012년 폐역, 스마트폰으로도 별이 보인다고 소개된 수도권 근교 별 사진 명소",
+  "coord_src": "https://www.openstreetmap.org/way/907331282 (ODbL)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/way/907331282 (ODbL)"
+ },
+ {
+  "id": "deokju-fortress",
+  "name": "제천 덕주산성",
+  "aliases": [
+   "Deokju Fortress",
+   "덕주산성",
+   "월악산 덕주산성",
+   "제천 은하수"
+  ],
+  "region": "한국",
+  "area": "충북 제천",
+  "lat": 36.86111,
+  "lon": 128.09944,
+  "sea": false,
+  "acts": [
+   "astrophoto"
+  ],
+  "acts_src": {
+   "astrophoto": "https://www.allurekorea.com/?p=202184"
+  },
+  "rules": [],
+  "note": "주변에 집과 가로등이 없고 야간 차량이 적은 산성 은하수 촬영지",
+  "coord_src": "https://www.wikidata.org/wiki/Q17564465",
+  "coord_note": null,
+  "src": "https://www.wikidata.org/wiki/Q17564465"
+ },
+ {
+  "id": "yuchae-plaza-pyoseon",
+  "name": "표선 유채꽃프라자",
+  "aliases": [
+   "Yuchae Flower Plaza",
+   "유채꽃프라자",
+   "가시리 유채꽃프라자",
+   "제주 표선 은하수"
+  ],
+  "region": "한국",
+  "area": "제주 서귀포",
+  "lat": 33.37354,
+  "lon": 126.75149,
+  "sea": false,
+  "acts": [
+   "astrophoto"
+  ],
+  "acts_src": {
+   "astrophoto": "https://www.allurekorea.com/?p=202184"
+  },
+  "rules": [],
+  "note": "날씨가 맑으면 은하수가 선명하다고 소개된 제주 중산간 지점",
+  "coord_src": "https://www.openstreetmap.org/way/546340561 (ODbL)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/way/546340561 (ODbL)"
+ },
+ {
+  "id": "hwahak-tunnel-park",
+  "name": "화악터널쌈지공원",
+  "aliases": [
+   "Hwaaksan Tunnel Pocket Park",
+   "화악터널",
+   "가평 화악터널",
+   "화악리"
+  ],
+  "region": "한국",
+  "area": "경기 가평·강원 화천",
+  "lat": 38.00141,
+  "lon": 127.52585,
+  "sea": false,
+  "acts": [
+   "astrophoto"
+  ],
+  "acts_src": {
+   "astrophoto": "https://www.harpersbazaar.co.kr/article/49710"
+  },
+  "rules": [
+   {
+    "kind": "night",
+    "text": "새벽 2시쯤 사진가가 몰려 붐빔, 그 전후 방문 권장",
+    "src": "https://www.harpersbazaar.co.kr/article/49710"
+   }
+  ],
+  "note": "주변 불빛이 없어 4계절 별·은하수 촬영 가능하다고 소개된 터널 앞",
+  "coord_src": "https://www.openstreetmap.org/way/37404971 (ODbL)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/way/37404971 (ODbL)"
+ },
+ {
+  "id": "baengma-goji",
+  "name": "철원 백마고지",
+  "aliases": [
+   "Baengma Goji",
+   "백마고지",
+   "철원 은하수",
+   "Cheorwon"
+  ],
+  "region": "한국",
+  "area": "강원 철원",
+  "lat": 38.25753,
+  "lon": 127.16603,
+  "sea": false,
+  "acts": [
+   "astrophoto"
+  ],
+  "acts_src": {
+   "astrophoto": "https://www.harpersbazaar.co.kr/article/49710"
+  },
+  "rules": [
+   {
+    "kind": "night",
+    "text": "주차장 진입 때 전조등을 꺼야 함(촬영자 매너)",
+    "src": "https://www.harpersbazaar.co.kr/article/49710"
+   }
+  ],
+  "note": "빛 공해가 적어 사진가들이 즐겨 찾는 철원 접경 촬영지",
+  "coord_src": "https://www.openstreetmap.org/node/1939806959 (ODbL)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/node/1939806959 (ODbL)"
+ },
+ {
+  "id": "cheorwon-labor-party",
+  "name": "철원 노동당사",
+  "aliases": [
+   "Former Labor Party Building",
+   "노동당사",
+   "철원 노동당사 은하수"
+  ],
+  "region": "한국",
+  "area": "강원 철원",
+  "lat": 38.25528,
+  "lon": 127.20194,
+  "sea": false,
+  "acts": [
+   "astrophoto"
+  ],
+  "acts_src": {
+   "astrophoto": "https://www.harpersbazaar.co.kr/article/49710"
+  },
+  "rules": [],
+  "note": "자정 이후 폐건물과 은하수를 함께 담는 곳으로 소개됨",
+  "coord_src": "https://www.wikidata.org/wiki/Q12619027",
+  "coord_note": null,
+  "src": "https://www.wikidata.org/wiki/Q12619027"
+ },
+ {
+  "id": "unyeo-beach",
+  "name": "태안 운여해변",
+  "aliases": [
+   "Unyeo Beach",
+   "운여해변",
+   "태안 은하수",
+   "안면도 운여해변",
+   "장삼포"
+  ],
+  "region": "한국",
+  "area": "충남 태안",
+  "lat": 36.42542,
+  "lon": 126.39843,
+  "sea": true,
+  "acts": [
+   "astrophoto"
+  ],
+  "acts_src": {
+   "astrophoto": "https://www.trvlogue.com/ko/unyeo-beach-star-gazing-guide"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "연중 상시 개방, 입장료 무료, 주차 가능",
+    "src": "https://www.trvlogue.com/ko/unyeo-beach-star-gazing-guide"
+   },
+   {
+    "kind": "other",
+    "text": "물때에 따라 풍경이 달라 출발 전 물때표 확인",
+    "src": "https://www.trvlogue.com/ko/unyeo-beach-star-gazing-guide"
+   }
+  ],
+  "note": "솔숲 방파제 반영과 은하수 사진으로 유명한 서해 해변",
+  "coord_src": "https://www.openstreetmap.org/way/1300376321 (ODbL)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/way/1300376321 (ODbL)"
+ },
+ {
+  "id": "munchijae",
+  "name": "정선 문치재",
+  "aliases": [
+   "Munchijae",
+   "문치재 전망대",
+   "정선 문치재 은하수"
+  ],
+  "region": "한국",
+  "area": "강원 정선",
+  "lat": 37.36563,
+  "lon": 128.79835,
+  "sea": false,
+  "acts": [
+   "astrophoto"
+  ],
+  "acts_src": {
+   "astrophoto": "https://travelmapjourney.com/milkyway-stargazing-spots-korea-best10/"
+  },
+  "rules": [],
+  "note": "차에서 내리자마자 은하수 뷰가 가능하다고 소개된 고개 전망대",
+  "coord_src": "https://www.openstreetmap.org/node/12011136452 (ODbL)",
+  "coord_note": null,
+  "src": "https://www.openstreetmap.org/node/12011136452 (ODbL)"
+ },
+ {
+  "id": "yeongdeok-windfarm",
+  "name": "영덕 풍력발전단지",
+  "aliases": [
+   "Yeongdeok Wind Farm",
+   "영덕 풍력발전소",
+   "창포리 풍력",
+   "영덕 은하수"
+  ],
+  "region": "한국",
+  "area": "경북 영덕",
+  "lat": 36.41605,
+  "lon": 129.42422,
+  "sea": false,
+  "acts": [
+   "astrophoto"
+  ],
+  "acts_src": {
+   "astrophoto": "https://r1.community.samsung.com/t5/%EA%B0%A4%EB%9F%AC%EB%A6%AC/%EC%98%81%EB%8D%95-%ED%92%8D%EB%A0%A5%EB%B0%9C%EC%A0%84%EC%86%8C%EC%97%90%EC%84%9C-%EC%9D%80%ED%95%98%EC%88%98%EB%A5%BC-%EC%B0%8D%EC%96%B4%EB%B3%B4%EC%95%98%EC%8A%B5%EB%8B%88%EB%8B%A4/m-p/21550052/highlight/true"
+  },
+  "rules": [],
+  "note": "풍력발전기를 앞에 둔 은하수 사진 후기가 올라오는 동해안 고지(좌표는 인근 마을 기준)",
+  "coord_src": "https://www.openstreetmap.org/node/415160202 (ODbL)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/node/415160202 (ODbL)"
+ },
+ {
+  "id": "odosan-hapcheon",
+  "name": "합천 오도산",
+  "aliases": [
+   "Odosan",
+   "오도산",
+   "합천 은하수",
+   "오도산 휴게소"
+  ],
+  "region": "한국",
+  "area": "경남 합천",
+  "lat": 35.67417,
+  "lon": 128.07472,
+  "sea": false,
+  "acts": [
+   "astrophoto"
+  ],
+  "acts_src": {
+   "astrophoto": "https://r1.community.samsung.com/t5/%EA%B0%A4%EB%9F%AC%EB%A6%AC/%ED%95%A9%EC%B2%9C-%EC%98%A4%EB%8F%84%EC%82%B0%EC%97%90%EC%84%9C-%EC%9D%80%ED%95%98%EC%88%98-%EC%99%80-%EC%9A%B4%ED%95%B4%EB%A5%BC-%EC%B0%8D%EC%96%B4-%EB%B3%B4%EC%95%98%EC%8A%B5%EB%8B%88%EB%8B%A4/td-p/22103672"
+  },
+  "rules": [],
+  "note": "은하수와 운해를 함께 찍은 사진이 올라오는 합천의 산",
+  "coord_src": "https://www.wikidata.org/wiki/Q16181317",
+  "coord_note": null,
+  "src": "https://www.wikidata.org/wiki/Q16181317"
+ },
+ {
+  "id": "hyeongjebong-hadong",
+  "name": "하동 형제봉",
+  "aliases": [
+   "Hyeongjebong",
+   "형제봉",
+   "하동 은하수",
+   "지리산 형제봉"
+  ],
+  "region": "한국",
+  "area": "경남 하동",
+  "lat": 35.19324,
+  "lon": 127.6808,
+  "sea": false,
+  "acts": [
+   "astrophoto"
+  ],
+  "acts_src": {
+   "astrophoto": "https://r1.community.samsung.com/t5/%EA%B0%A4%EB%9F%AC%EB%A6%AC/%EA%B0%A4%EB%9F%AD%EC%8B%9C-%EB%85%B8%ED%8A%B820%EC%9A%B8%ED%8A%B8%EB%9D%BC%EB%A1%9C-%EC%B4%AC%EC%98%81%ED%95%9C-%ED%95%98%EB%8F%99-%EC%A7%80%EB%A6%AC%EC%82%B0-%ED%98%95%EC%A0%9C%EB%B4%89-%EC%9D%80%ED%95%98%EC%88%98/m-p/29977125/highlight/true"
+  },
+  "rules": [],
+  "note": "지리산 자락 하동 형제봉에서 찍은 은하수 후기가 있는 곳",
+  "coord_src": "https://www.openstreetmap.org/node/1003293064 (ODbL)",
+  "coord_note": null,
+  "src": "https://www.openstreetmap.org/node/1003293064 (ODbL)"
+ },
+ {
+  "id": "chilbulsa-hadong",
+  "name": "하동 칠불사 주차장",
+  "aliases": [
+   "Chilbulsa",
+   "칠불사",
+   "하동 칠불사 은하수",
+   "지리산 칠불사"
+  ],
+  "region": "한국",
+  "area": "경남 하동",
+  "lat": 35.28219,
+  "lon": 127.60927,
+  "sea": false,
+  "acts": [
+   "astrophoto"
+  ],
+  "acts_src": {
+   "astrophoto": "https://r1.community.samsung.com/t5/%EA%B0%A4%EB%9F%AC%EB%A6%AC/%EA%B0%A4%EB%9F%AD%EC%8B%9C%EB%A1%9C-%EC%B4%AC%EC%98%81%ED%95%9C-%ED%95%98%EB%8F%99-%EC%A7%80%EB%A6%AC%EC%82%B0-%EC%B9%A0%EB%B6%88%EC%82%AC-%EC%9D%80%ED%95%98%EC%88%98/td-p/29907216"
+  },
+  "rules": [
+   {
+    "kind": "other",
+    "text": "사찰 경내 야간 출입은 별도 확인 필요(후기에는 주차장에서 촬영)",
+    "src": "https://r1.community.samsung.com/t5/%EA%B0%A4%EB%9F%AC%EB%A6%AC/%EA%B0%A4%EB%9F%AD%EC%8B%9C%EB%A1%9C-%EC%B4%AC%EC%98%81%ED%95%9C-%ED%95%98%EB%8F%99-%EC%A7%80%EB%A6%AC%EC%82%B0-%EC%B9%A0%EB%B6%88%EC%82%AC-%EC%9D%80%ED%95%98%EC%88%98/td-p/29907216"
+   }
+  ],
+  "note": "지리산 칠불사 주차장에서 10월 은하수를 찍은 후기가 있는 곳",
+  "coord_src": "https://www.openstreetmap.org/node/1003291496 (ODbL)",
+  "coord_note": null,
+  "src": "https://www.openstreetmap.org/node/1003291496 (ODbL)"
+ },
+ {
+  "id": "cheongsong-eoreumgol",
+  "name": "청송 얼음골",
+  "aliases": [
+   "Cheongsong Ice Valley",
+   "청송 얼음골",
+   "신성계곡 얼음골",
+   "청송 별사진"
+  ],
+  "region": "한국",
+  "area": "경북 청송",
+  "lat": 36.29314,
+  "lon": 129.1554,
+  "sea": false,
+  "acts": [
+   "astrophoto"
+  ],
+  "acts_src": {
+   "astrophoto": "https://r1.community.samsung.com/t5/%EA%B0%A4%EB%9F%AC%EB%A6%AC/%EA%B2%BD%EB%B6%81-%EC%B2%AD%EC%86%A1-%EC%96%BC%EC%9D%8C%EA%B3%A8%EC%97%90%EC%84%9C-%EB%B3%84%EC%82%AC%EC%A7%84%EC%9D%84-%EC%B0%8D%EC%96%B4-%EB%B3%B4%EC%95%98%EC%8A%B5%EB%8B%88%EB%8B%A4/m-p/20728089/highlight/true"
+  },
+  "rules": [],
+  "note": "청송 얼음골에서 별 사진을 찍은 후기가 있는 곳(좌표는 얼음골로 도로 기준)",
+  "coord_src": "https://www.openstreetmap.org/way/1258089161 (ODbL)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/way/1258089161 (ODbL)"
+ },
+ {
+  "id": "jeongnyeongchi",
+  "name": "남원 정령치",
+  "aliases": [
+   "Jeongnyeongchi",
+   "정령치 휴게소",
+   "정령치 하늘전망대",
+   "지리산 정령치"
+  ],
+  "region": "한국",
+  "area": "전북 남원",
+  "lat": 35.35271,
+  "lon": 127.53544,
+  "sea": false,
+  "acts": [
+   "astrophoto"
+  ],
+  "acts_src": {
+   "astrophoto": "https://r1.community.samsung.com/t5/%EA%B0%A4%EB%9F%AC%EB%A6%AC/%EB%82%A8%EC%9B%90-%EC%A0%95%EB%A0%B9%EC%B9%98-%EC%9D%80%ED%95%98%EC%88%98-%EC%9C%A1%EB%AA%A8%EC%A0%95/m-p/34261166/highlight/true"
+  },
+  "rules": [
+   {
+    "kind": "camping",
+    "text": "국립공원 안은 지정 야영장 밖 야영·취사 불가(대피소·야영장만 가능)",
+    "src": "https://www.fnnews.com/listicle/backpacking"
+   }
+  ],
+  "note": "지리산 능선 고개 전망대, 2025년 은하수 사진이 올라온 곳",
+  "coord_src": "https://www.openstreetmap.org/way/1181286116 (ODbL)",
+  "coord_note": null,
+  "src": "https://www.openstreetmap.org/way/1181286116 (ODbL)"
+ },
+ {
+  "id": "jeoksangsan-muju",
+  "name": "무주 적상산 전망대",
+  "aliases": [
+   "Jeoksangsan",
+   "적상산",
+   "적상산 전망대",
+   "무주 은하수"
+  ],
+  "region": "한국",
+  "area": "전북 무주",
+  "lat": 35.95638,
+  "lon": 127.69847,
+  "sea": false,
+  "acts": [
+   "astrophoto"
+  ],
+  "acts_src": {
+   "astrophoto": "https://v.daum.net/v/6gD0mTVZUe"
+  },
+  "rules": [],
+  "note": "해발 1,034m 고지, 은하수 시즌에 별띠가 선명하다고 소개됨",
+  "coord_src": "https://www.openstreetmap.org/node/4079442698 (ODbL)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/node/4079442698 (ODbL)"
+ },
+ {
+  "id": "jaeundo-sinan",
+  "name": "신안 자은도",
+  "aliases": [
+   "Jaeundo",
+   "자은도",
+   "신안 은하수",
+   "신안 자은도 은하수"
+  ],
+  "region": "한국",
+  "area": "전남 신안",
+  "lat": 34.8911,
+  "lon": 126.04662,
+  "sea": false,
+  "acts": [
+   "astrophoto"
+  ],
+  "acts_src": {
+   "astrophoto": "https://r1.community.samsung.com/t5/%EA%B0%A4%EB%9F%AC%EB%A6%AC/%EA%B0%A4%EB%9F%AD%EC%8B%9C%EB%85%B8%ED%8A%B820%EC%9A%B8%ED%8A%B8%EB%9D%BC%EB%A1%9C-%EC%B4%AC%EC%98%81%ED%95%9C-%EC%8B%A0%EC%95%88-%EC%9E%90%EC%9D%80%EB%8F%84-%EC%9D%80%ED%95%98%EC%88%98/m-p/29342086/highlight/true"
+  },
+  "rules": [],
+  "note": "눈으로도 은하수가 선명했다는 후기가 있는 서남해 섬",
+  "coord_src": "https://www.openstreetmap.org/relation/11305936 (ODbL)",
+  "coord_note": null,
+  "src": "https://www.openstreetmap.org/relation/11305936 (ODbL)"
+ },
+ {
+  "id": "dalgung-camp",
+  "name": "지리산 달궁자동차야영장",
+  "aliases": [
+   "Dalgung Camp Site",
+   "달궁 야영장",
+   "지리산 달궁",
+   "Jirisan Dalgung"
+  ],
+  "region": "한국",
+  "area": "전북 남원",
+  "lat": 35.35181,
+  "lon": 127.55541,
+  "sea": false,
+  "acts": [
+   "camping"
+  ],
+  "acts_src": {
+   "camping": "https://reservation.knps.or.kr/foreigner/information/campStatInfo.do"
+  },
+  "rules": [
+   {
+    "kind": "camping",
+    "text": "국립공원 안은 지정 야영장 밖 야영·취사 불가(대피소·야영장만 가능)",
+    "src": "https://www.fnnews.com/listicle/backpacking"
+   },
+   {
+    "kind": "camping",
+    "text": "지정 장소 밖 야영·취사는 자연공원법상 과태료 대상(최대 200만 원 이하)",
+    "src": "https://m.korea.kr/news/policyNewsView.do?newsId=148954680"
+   },
+   {
+    "kind": "entry",
+    "text": "국립공원 야영장 예약은 전면 추첨제, 취소분은 선착순",
+    "src": "https://www.kukinews.com/article/view/kuk202607100055"
+   }
+  ],
+  "note": "지리산국립공원 대표 자동차야영장, 성수기 예약률이 가장 높은 축",
+  "coord_src": "https://www.openstreetmap.org/node/1047428342 (ODbL)",
+  "coord_note": null,
+  "src": "https://www.openstreetmap.org/node/1047428342 (ODbL)"
+ },
+ {
+  "id": "deogyudae-camp",
+  "name": "덕유산 덕유대야영장",
+  "aliases": [
+   "Deogyudae Camping Ground",
+   "덕유대 야영장",
+   "덕유대오토캠핑장",
+   "구천동 야영장"
+  ],
+  "region": "한국",
+  "area": "전북 무주",
+  "lat": 35.89229,
+  "lon": 127.77438,
+  "sea": false,
+  "acts": [
+   "camping"
+  ],
+  "acts_src": {
+   "camping": "https://reservation.knps.or.kr/foreigner/information/campStatInfo.do"
+  },
+  "rules": [
+   {
+    "kind": "camping",
+    "text": "국립공원 안은 지정 야영장 밖 야영·취사 불가(대피소·야영장만 가능)",
+    "src": "https://www.fnnews.com/listicle/backpacking"
+   },
+   {
+    "kind": "camping",
+    "text": "지정 장소 밖 야영·취사는 자연공원법상 과태료 대상(최대 200만 원 이하)",
+    "src": "https://m.korea.kr/news/policyNewsView.do?newsId=148954680"
+   },
+   {
+    "kind": "entry",
+    "text": "국립공원 야영장 예약은 전면 추첨제, 취소분은 선착순",
+    "src": "https://www.kukinews.com/article/view/kuk202607100055"
+   }
+  ],
+  "note": "국립공원 직영 야영장, 예약은 추첨제",
+  "coord_src": "https://www.openstreetmap.org/way/71511606 (ODbL)",
+  "coord_note": null,
+  "src": "https://www.openstreetmap.org/way/71511606 (ODbL)"
+ },
+ {
+  "id": "seorakdong-camp",
+  "name": "설악산 설악동 야영장",
+  "aliases": [
+   "Seorakdong Campsite",
+   "설악동 자동차야영장",
+   "설악산 야영장",
+   "속초 설악동"
+  ],
+  "region": "한국",
+  "area": "강원 속초",
+  "lat": 38.16062,
+  "lon": 128.49588,
+  "sea": false,
+  "acts": [
+   "camping"
+  ],
+  "acts_src": {
+   "camping": "https://reservation.knps.or.kr/foreigner/information/campStatInfo.do"
+  },
+  "rules": [
+   {
+    "kind": "camping",
+    "text": "국립공원 안은 지정 야영장 밖 야영·취사 불가(대피소·야영장만 가능)",
+    "src": "https://www.fnnews.com/listicle/backpacking"
+   },
+   {
+    "kind": "camping",
+    "text": "지정 장소 밖 야영·취사는 자연공원법상 과태료 대상(최대 200만 원 이하)",
+    "src": "https://m.korea.kr/news/policyNewsView.do?newsId=148954680"
+   },
+   {
+    "kind": "entry",
+    "text": "국립공원 야영장 예약은 전면 추첨제, 취소분은 선착순",
+    "src": "https://www.kukinews.com/article/view/kuk202607100055"
+   },
+   {
+    "kind": "camping",
+    "text": "설악산 일대는 백패킹 금지, 야영장·대피소에서만 숙박",
+    "src": "https://www.fnnews.com/listicle/backpacking"
+   }
+  ],
+  "note": "설악산국립공원 자동차야영장(좌표는 설악동 마을 기준)",
+  "coord_src": "https://www.openstreetmap.org/node/415151966 (ODbL)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/node/415151966 (ODbL)"
+ },
+ {
+  "id": "sogeumgang-camp",
+  "name": "오대산 소금강 야영장",
+  "aliases": [
+   "Sogeumgang Campsite",
+   "소금강 야영장",
+   "오대산 야영장",
+   "강릉 소금강"
+  ],
+  "region": "한국",
+  "area": "강원 강릉",
+  "lat": 37.82181,
+  "lon": 128.71248,
+  "sea": false,
+  "acts": [
+   "camping"
+  ],
+  "acts_src": {
+   "camping": "https://reservation.knps.or.kr/foreigner/information/campStatInfo.do"
+  },
+  "rules": [
+   {
+    "kind": "camping",
+    "text": "국립공원 안은 지정 야영장 밖 야영·취사 불가(대피소·야영장만 가능)",
+    "src": "https://www.fnnews.com/listicle/backpacking"
+   },
+   {
+    "kind": "camping",
+    "text": "지정 장소 밖 야영·취사는 자연공원법상 과태료 대상(최대 200만 원 이하)",
+    "src": "https://m.korea.kr/news/policyNewsView.do?newsId=148954680"
+   },
+   {
+    "kind": "entry",
+    "text": "국립공원 야영장 예약은 전면 추첨제, 취소분은 선착순",
+    "src": "https://www.kukinews.com/article/view/kuk202607100055"
+   }
+  ],
+  "note": "오대산국립공원 소금강 지구 야영장(좌표는 소금강 정류장 기준)",
+  "coord_src": "https://www.openstreetmap.org/node/9295646137 (ODbL)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/node/9295646137 (ODbL)"
+ },
+ {
+  "id": "daddonjae-camp",
+  "name": "월악산 닷돈재야영장",
+  "aliases": [
+   "Daddonjae Campsite",
+   "닷돈재 야영장",
+   "월악산 야영장",
+   "제천 닷돈재"
+  ],
+  "region": "한국",
+  "area": "충북 제천",
+  "lat": 36.84602,
+  "lon": 128.09264,
+  "sea": false,
+  "acts": [
+   "camping"
+  ],
+  "acts_src": {
+   "camping": "https://reservation.knps.or.kr/foreigner/information/campStatInfo.do"
+  },
+  "rules": [
+   {
+    "kind": "camping",
+    "text": "국립공원 안은 지정 야영장 밖 야영·취사 불가(대피소·야영장만 가능)",
+    "src": "https://www.fnnews.com/listicle/backpacking"
+   },
+   {
+    "kind": "camping",
+    "text": "지정 장소 밖 야영·취사는 자연공원법상 과태료 대상(최대 200만 원 이하)",
+    "src": "https://m.korea.kr/news/policyNewsView.do?newsId=148954680"
+   },
+   {
+    "kind": "entry",
+    "text": "국립공원 야영장 예약은 전면 추첨제, 취소분은 선착순",
+    "src": "https://www.kukinews.com/article/view/kuk202607100055"
+   }
+  ],
+  "note": "월악산 야영장, 2026년 여름 예약률 전국 1위(98.5%)로 보도(좌표는 닷돈재휴게소 기준)",
+  "coord_src": "https://www.openstreetmap.org/node/368974755 (ODbL)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/node/368974755 (ODbL)"
+ },
+ {
+  "id": "gosapo-camp",
+  "name": "변산반도 고사포야영장",
+  "aliases": [
+   "Gosapo Campsite",
+   "고사포 야영장",
+   "변산반도 야영장",
+   "부안 고사포"
+  ],
+  "region": "한국",
+  "area": "전북 부안",
+  "lat": 35.66054,
+  "lon": 126.50565,
+  "sea": false,
+  "acts": [
+   "camping"
+  ],
+  "acts_src": {
+   "camping": "https://reservation.knps.or.kr/foreigner/information/campStatInfo.do"
+  },
+  "rules": [
+   {
+    "kind": "camping",
+    "text": "국립공원 안은 지정 야영장 밖 야영·취사 불가(대피소·야영장만 가능)",
+    "src": "https://www.fnnews.com/listicle/backpacking"
+   },
+   {
+    "kind": "camping",
+    "text": "지정 장소 밖 야영·취사는 자연공원법상 과태료 대상(최대 200만 원 이하)",
+    "src": "https://m.korea.kr/news/policyNewsView.do?newsId=148954680"
+   },
+   {
+    "kind": "entry",
+    "text": "국립공원 야영장 예약은 전면 추첨제, 취소분은 선착순",
+    "src": "https://www.kukinews.com/article/view/kuk202607100055"
+   }
+  ],
+  "note": "변산반도국립공원 바닷가 야영장(좌표는 고사포해수욕장 기준)",
+  "coord_src": "https://www.openstreetmap.org/way/1319824957 (ODbL)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/way/1319824957 (ODbL)"
+ },
+ {
+  "id": "hakdong-camp",
+  "name": "한려해상 학동야영장",
+  "aliases": [
+   "Hakdong Campsite",
+   "학동 야영장",
+   "거제 학동 몽돌해변",
+   "한려해상 야영장"
+  ],
+  "region": "한국",
+  "area": "경남 거제",
+  "lat": 34.77309,
+  "lon": 128.6392,
+  "sea": false,
+  "acts": [
+   "camping"
+  ],
+  "acts_src": {
+   "camping": "https://reservation.knps.or.kr/foreigner/information/campStatInfo.do"
+  },
+  "rules": [
+   {
+    "kind": "camping",
+    "text": "국립공원 안은 지정 야영장 밖 야영·취사 불가(대피소·야영장만 가능)",
+    "src": "https://www.fnnews.com/listicle/backpacking"
+   },
+   {
+    "kind": "camping",
+    "text": "지정 장소 밖 야영·취사는 자연공원법상 과태료 대상(최대 200만 원 이하)",
+    "src": "https://m.korea.kr/news/policyNewsView.do?newsId=148954680"
+   },
+   {
+    "kind": "entry",
+    "text": "국립공원 야영장 예약은 전면 추첨제, 취소분은 선착순",
+    "src": "https://www.kukinews.com/article/view/kuk202607100055"
+   }
+  ],
+  "note": "한려해상국립공원 거제 학동 몽돌해변 쪽 야영장(좌표는 학동 정류장 기준)",
+  "coord_src": "https://www.openstreetmap.org/node/2494806761 (ODbL)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/node/2494806761 (ODbL)"
+ },
+ {
+  "id": "guryong-camp",
+  "name": "치악산 구룡야영장",
+  "aliases": [
+   "Guryong Campsite",
+   "구룡 야영장",
+   "치악산 야영장",
+   "원주 구룡사"
+  ],
+  "region": "한국",
+  "area": "강원 원주",
+  "lat": 37.3997,
+  "lon": 128.04966,
+  "sea": false,
+  "acts": [
+   "camping"
+  ],
+  "acts_src": {
+   "camping": "https://reservation.knps.or.kr/foreigner/information/campStatInfo.do"
+  },
+  "rules": [
+   {
+    "kind": "camping",
+    "text": "국립공원 안은 지정 야영장 밖 야영·취사 불가(대피소·야영장만 가능)",
+    "src": "https://www.fnnews.com/listicle/backpacking"
+   },
+   {
+    "kind": "camping",
+    "text": "지정 장소 밖 야영·취사는 자연공원법상 과태료 대상(최대 200만 원 이하)",
+    "src": "https://m.korea.kr/news/policyNewsView.do?newsId=148954680"
+   },
+   {
+    "kind": "entry",
+    "text": "국립공원 야영장 예약은 전면 추첨제, 취소분은 선착순",
+    "src": "https://www.kukinews.com/article/view/kuk202607100055"
+   }
+  ],
+  "note": "치악산국립공원 구룡 지구 야영장(좌표는 구룡사 기준)",
+  "coord_src": "https://www.openstreetmap.org/way/798358727 (ODbL)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/way/798358727 (ODbL)"
+ },
+ {
+  "id": "donghaksa-camp",
+  "name": "계룡산 동학사야영장",
+  "aliases": [
+   "Donghaksa Campsite",
+   "동학사 야영장",
+   "계룡산 야영장",
+   "공주 동학사"
+  ],
+  "region": "한국",
+  "area": "충남 공주",
+  "lat": 36.35324,
+  "lon": 127.21978,
+  "sea": false,
+  "acts": [
+   "camping"
+  ],
+  "acts_src": {
+   "camping": "https://reservation.knps.or.kr/foreigner/information/campStatInfo.do"
+  },
+  "rules": [
+   {
+    "kind": "camping",
+    "text": "국립공원 안은 지정 야영장 밖 야영·취사 불가(대피소·야영장만 가능)",
+    "src": "https://www.fnnews.com/listicle/backpacking"
+   },
+   {
+    "kind": "camping",
+    "text": "지정 장소 밖 야영·취사는 자연공원법상 과태료 대상(최대 200만 원 이하)",
+    "src": "https://m.korea.kr/news/policyNewsView.do?newsId=148954680"
+   },
+   {
+    "kind": "entry",
+    "text": "국립공원 야영장 예약은 전면 추첨제, 취소분은 선착순",
+    "src": "https://www.kukinews.com/article/view/kuk202607100055"
+   }
+  ],
+  "note": "계룡산국립공원 동학사 지구 야영장(좌표는 동학사 기준)",
+  "coord_src": "https://www.openstreetmap.org/node/368861044 (ODbL)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/node/368861044 (ODbL)"
+ },
+ {
+  "id": "naejang-camp",
+  "name": "내장산 내장야영장",
+  "aliases": [
+   "Naejang Campsite",
+   "내장 야영장",
+   "내장산 야영장",
+   "정읍 내장산"
+  ],
+  "region": "한국",
+  "area": "전북 정읍",
+  "lat": 35.48974,
+  "lon": 126.90198,
+  "sea": false,
+  "acts": [
+   "camping"
+  ],
+  "acts_src": {
+   "camping": "https://reservation.knps.or.kr/foreigner/information/campStatInfo.do"
+  },
+  "rules": [
+   {
+    "kind": "camping",
+    "text": "국립공원 안은 지정 야영장 밖 야영·취사 불가(대피소·야영장만 가능)",
+    "src": "https://www.fnnews.com/listicle/backpacking"
+   },
+   {
+    "kind": "camping",
+    "text": "지정 장소 밖 야영·취사는 자연공원법상 과태료 대상(최대 200만 원 이하)",
+    "src": "https://m.korea.kr/news/policyNewsView.do?newsId=148954680"
+   },
+   {
+    "kind": "entry",
+    "text": "국립공원 야영장 예약은 전면 추첨제, 취소분은 선착순",
+    "src": "https://www.kukinews.com/article/view/kuk202607100055"
+   }
+  ],
+  "note": "내장산국립공원 야영장(좌표는 내장사 기준)",
+  "coord_src": "https://www.openstreetmap.org/way/376266513 (ODbL)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/way/376266513 (ODbL)"
+ },
+ {
+  "id": "sagimak-camp",
+  "name": "북한산 사기막야영장",
+  "aliases": [
+   "Sagimak Campsite",
+   "사기막 야영장",
+   "북한산 야영장",
+   "고양 사기막골"
+  ],
+  "region": "한국",
+  "area": "경기 고양",
+  "lat": 37.67886,
+  "lon": 126.95861,
+  "sea": false,
+  "acts": [
+   "camping"
+  ],
+  "acts_src": {
+   "camping": "https://reservation.knps.or.kr/foreigner/information/campStatInfo.do"
+  },
+  "rules": [
+   {
+    "kind": "camping",
+    "text": "국립공원 안은 지정 야영장 밖 야영·취사 불가(대피소·야영장만 가능)",
+    "src": "https://www.fnnews.com/listicle/backpacking"
+   },
+   {
+    "kind": "camping",
+    "text": "지정 장소 밖 야영·취사는 자연공원법상 과태료 대상(최대 200만 원 이하)",
+    "src": "https://m.korea.kr/news/policyNewsView.do?newsId=148954680"
+   },
+   {
+    "kind": "entry",
+    "text": "국립공원 야영장 예약은 전면 추첨제, 취소분은 선착순",
+    "src": "https://www.kukinews.com/article/view/kuk202607100055"
+   }
+  ],
+  "note": "수도권에서 가까운 북한산국립공원 야영장(좌표는 사기막골 정류장 기준)",
+  "coord_src": "https://www.openstreetmap.org/node/357856129 (ODbL)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/node/357856129 (ODbL)"
+ },
+ {
+  "id": "chiin-camp",
+  "name": "가야산 치인야영장",
+  "aliases": [
+   "Chiin Campsite",
+   "치인 야영장",
+   "가야산 야영장",
+   "합천 해인사"
+  ],
+  "region": "한국",
+  "area": "경남 합천",
+  "lat": 35.79219,
+  "lon": 128.08882,
+  "sea": false,
+  "acts": [
+   "camping"
+  ],
+  "acts_src": {
+   "camping": "https://reservation.knps.or.kr/foreigner/information/campStatInfo.do"
+  },
+  "rules": [
+   {
+    "kind": "camping",
+    "text": "국립공원 안은 지정 야영장 밖 야영·취사 불가(대피소·야영장만 가능)",
+    "src": "https://www.fnnews.com/listicle/backpacking"
+   },
+   {
+    "kind": "camping",
+    "text": "지정 장소 밖 야영·취사는 자연공원법상 과태료 대상(최대 200만 원 이하)",
+    "src": "https://m.korea.kr/news/policyNewsView.do?newsId=148954680"
+   },
+   {
+    "kind": "entry",
+    "text": "국립공원 야영장 예약은 전면 추첨제, 취소분은 선착순",
+    "src": "https://www.kukinews.com/article/view/kuk202607100055"
+   }
+  ],
+  "note": "가야산국립공원 치인 지구 야영장(좌표는 해인사 터미널 기준)",
+  "coord_src": "https://www.openstreetmap.org/node/3202530852 (ODbL)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/node/3202530852 (ODbL)"
+ },
+ {
+  "id": "sodo-camp",
+  "name": "태백산 소도야영장",
+  "aliases": [
+   "Sodo Campsite",
+   "소도 야영장",
+   "태백산 야영장",
+   "태백 소도동"
+  ],
+  "region": "한국",
+  "area": "강원 태백",
+  "lat": 37.11209,
+  "lon": 128.92677,
+  "sea": false,
+  "acts": [
+   "camping"
+  ],
+  "acts_src": {
+   "camping": "https://reservation.knps.or.kr/foreigner/information/campStatInfo.do"
+  },
+  "rules": [
+   {
+    "kind": "camping",
+    "text": "국립공원 안은 지정 야영장 밖 야영·취사 불가(대피소·야영장만 가능)",
+    "src": "https://www.fnnews.com/listicle/backpacking"
+   },
+   {
+    "kind": "camping",
+    "text": "지정 장소 밖 야영·취사는 자연공원법상 과태료 대상(최대 200만 원 이하)",
+    "src": "https://m.korea.kr/news/policyNewsView.do?newsId=148954680"
+   },
+   {
+    "kind": "entry",
+    "text": "국립공원 야영장 예약은 전면 추첨제, 취소분은 선착순",
+    "src": "https://www.kukinews.com/article/view/kuk202607100055"
+   }
+  ],
+  "note": "태백산국립공원 소도 지구 야영장(좌표는 소도동 기준)",
+  "coord_src": "https://www.openstreetmap.org/node/415155486 (ODbL)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/node/415155486 (ODbL)"
+ },
+ {
+  "id": "sangeui-camp",
+  "name": "주왕산 상의야영장",
+  "aliases": [
+   "Sangeui Campsite",
+   "상의 야영장",
+   "주왕산 야영장",
+   "청송 주왕산"
+  ],
+  "region": "한국",
+  "area": "경북 청송",
+  "lat": 36.39296,
+  "lon": 129.14217,
+  "sea": false,
+  "acts": [
+   "camping"
+  ],
+  "acts_src": {
+   "camping": "https://reservation.knps.or.kr/foreigner/information/campStatInfo.do"
+  },
+  "rules": [
+   {
+    "kind": "camping",
+    "text": "국립공원 안은 지정 야영장 밖 야영·취사 불가(대피소·야영장만 가능)",
+    "src": "https://www.fnnews.com/listicle/backpacking"
+   },
+   {
+    "kind": "camping",
+    "text": "지정 장소 밖 야영·취사는 자연공원법상 과태료 대상(최대 200만 원 이하)",
+    "src": "https://m.korea.kr/news/policyNewsView.do?newsId=148954680"
+   },
+   {
+    "kind": "entry",
+    "text": "국립공원 야영장 예약은 전면 추첨제, 취소분은 선착순",
+    "src": "https://www.kukinews.com/article/view/kuk202607100055"
+   }
+  ],
+  "note": "주왕산국립공원 야영장(좌표는 주왕암 인근 기준)",
+  "coord_src": "https://www.openstreetmap.org/way/281243182 (ODbL)",
+  "coord_note": null,
+  "src": "https://www.openstreetmap.org/way/281243182 (ODbL)"
+ },
+ {
+  "id": "palyeongsan-camp",
+  "name": "다도해 팔영산야영장",
+  "aliases": [
+   "Palyeongsan Campsite",
+   "팔영산 야영장",
+   "고흥 팔영산",
+   "다도해해상 야영장"
+  ],
+  "region": "한국",
+  "area": "전남 고흥",
+  "lat": 34.63105,
+  "lon": 127.4426,
+  "sea": false,
+  "acts": [
+   "camping"
+  ],
+  "acts_src": {
+   "camping": "https://reservation.knps.or.kr/foreigner/information/campStatInfo.do"
+  },
+  "rules": [
+   {
+    "kind": "camping",
+    "text": "국립공원 안은 지정 야영장 밖 야영·취사 불가(대피소·야영장만 가능)",
+    "src": "https://www.fnnews.com/listicle/backpacking"
+   },
+   {
+    "kind": "camping",
+    "text": "지정 장소 밖 야영·취사는 자연공원법상 과태료 대상(최대 200만 원 이하)",
+    "src": "https://m.korea.kr/news/policyNewsView.do?newsId=148954680"
+   },
+   {
+    "kind": "entry",
+    "text": "국립공원 야영장 예약은 전면 추첨제, 취소분은 선착순",
+    "src": "https://www.kukinews.com/article/view/kuk202607100055"
+   }
+  ],
+  "note": "다도해해상국립공원 팔영산 지구 야영장(좌표는 팔영산 등산로 기준)",
+  "coord_src": "https://www.openstreetmap.org/way/1153916829 (ODbL)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/way/1153916829 (ODbL)"
+ },
+ {
+  "id": "samga-camp",
+  "name": "소백산 삼가야영장",
+  "aliases": [
+   "Samga Campsite",
+   "삼가 야영장",
+   "소백산 야영장",
+   "영주 삼가리"
+  ],
+  "region": "한국",
+  "area": "경북 영주",
+  "lat": 36.86936,
+  "lon": 128.52505,
+  "sea": false,
+  "acts": [
+   "camping"
+  ],
+  "acts_src": {
+   "camping": "https://reservation.knps.or.kr/foreigner/information/campStatInfo.do"
+  },
+  "rules": [
+   {
+    "kind": "camping",
+    "text": "국립공원 안은 지정 야영장 밖 야영·취사 불가(대피소·야영장만 가능)",
+    "src": "https://www.fnnews.com/listicle/backpacking"
+   },
+   {
+    "kind": "camping",
+    "text": "지정 장소 밖 야영·취사는 자연공원법상 과태료 대상(최대 200만 원 이하)",
+    "src": "https://m.korea.kr/news/policyNewsView.do?newsId=148954680"
+   },
+   {
+    "kind": "entry",
+    "text": "국립공원 야영장 예약은 전면 추첨제, 취소분은 선착순",
+    "src": "https://www.kukinews.com/article/view/kuk202607100055"
+   }
+  ],
+  "note": "소백산국립공원 삼가 지구 야영장(좌표는 삼가리 정류장 기준)",
+  "coord_src": "https://www.openstreetmap.org/node/9295726462 (ODbL)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/node/9295726462 (ODbL)"
+ },
+ {
+  "id": "biyangdo-camp",
+  "name": "우도 옆 비양도 연평리 야영지",
+  "aliases": [
+   "Biyangdo",
+   "비양도",
+   "우도 비양도 캠핑",
+   "연평리 야영지"
+  ],
+  "region": "한국",
+  "area": "제주 구좌",
+  "lat": 33.51458,
+  "lon": 126.96804,
+  "sea": true,
+  "acts": [
+   "camping"
+  ],
+  "acts_src": {
+   "camping": "https://www.fnnews.com/listicle/backpacking"
+  },
+  "rules": [
+   {
+    "kind": "camping",
+    "text": "연평리 야영지만 가능, 전기시설 없고 화기 사용 엄격 제한",
+    "src": "https://www.fnnews.com/listicle/backpacking"
+   }
+  ],
+  "note": "백패커가 텐트 칠 수 있는 야영지가 있는 작은 섬",
+  "coord_src": "https://www.openstreetmap.org/way/894574211 (ODbL)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/way/894574211 (ODbL)"
+ },
+ {
+  "id": "gwanridoo-camp",
+  "name": "군산 관리도 캠핑장",
+  "aliases": [
+   "Gwanridoo",
+   "관리도",
+   "군산 관리도 백패킹",
+   "Gwanri Island"
+  ],
+  "region": "한국",
+  "area": "전북 군산",
+  "lat": 35.81147,
+  "lon": 126.37243,
+  "sea": true,
+  "acts": [
+   "camping"
+  ],
+  "acts_src": {
+   "camping": "https://www.fnnews.com/listicle/backpacking"
+  },
+  "rules": [
+   {
+    "kind": "camping",
+    "text": "백패커 대부분 관리도캠핑장에서 숙박",
+    "src": "https://www.fnnews.com/listicle/backpacking"
+   }
+  ],
+  "note": "섬 백패킹으로 알려진 군산 앞바다 섬",
+  "coord_src": "https://www.openstreetmap.org/relation/12337243 (ODbL)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/relation/12337243 (ODbL)"
+ },
+ {
+  "id": "ishigaki-darksky",
+  "name": "이시가키섬 별하늘",
+  "aliases": [
+   "Ishigaki",
+   "石垣島",
+   "이시가키 다크스카이",
+   "이리오모테 이시가키 국립공원",
+   "오키나와 은하수",
+   "야에야마"
+  ],
+  "region": "일본",
+  "area": "오키나와 야에야마",
+  "lat": 24.47102,
+  "lon": 124.23851,
+  "sea": false,
+  "acts": [
+   "astrophoto"
+  ],
+  "acts_src": {
+   "astrophoto": "https://darksky.org/places/iriomote-ishigaki-national-park/"
+  },
+  "rules": [
+   {
+    "kind": "other",
+    "text": "이리오모테-이시가키 국립공원은 일본 최초 국제 다크스카이 플레이스(DarkSky 안내)",
+    "src": "https://darksky.org/places/iriomote-ishigaki-national-park/"
+   },
+   {
+    "kind": "other",
+    "text": "별사진 가이드 투어 다수 운영, 삼각대 필요",
+    "src": "https://ishigaki-tours.com/en/activitys/starry-sky-phototour.html"
+   }
+  ],
+  "note": "남십자성과 여름 은하수를 함께 찍는 일본 최남단 별 명소",
+  "coord_src": "https://www.openstreetmap.org/relation/4858186 (ODbL)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/relation/4858186 (ODbL)"
+ },
+ {
+  "id": "hateruma-tower",
+  "name": "하테루마섬 별관측타워",
+  "aliases": [
+   "Hateruma",
+   "波照間島",
+   "하테루마 천문대",
+   "일본 최남단 별",
+   "남십자성 하테루마"
+  ],
+  "region": "일본",
+  "area": "오키나와 야에야마",
+  "lat": 24.05875,
+  "lon": 123.78216,
+  "sea": false,
+  "acts": [
+   "astrophoto"
+  ],
+  "acts_src": {
+   "astrophoto": "https://www.japan.travel/ko/spot/532/"
+  },
+  "rules": [
+   {
+    "kind": "night",
+    "text": "JNTO 한국어 페이지는 타워 운영 13~16시, 야간 폐쇄로 표기. 다른 안내는 저녁 세션 있음, 방문 전 확인",
+    "src": "https://www.japan.travel/ko/spot/532/"
+   },
+   {
+    "kind": "other",
+    "text": "이시가키행 고속선이 야간에 없어 섬에서 1박 권장",
+    "src": "https://www.japan.travel/ko/spot/532/"
+   }
+  ],
+  "note": "일본 최남단 섬, 남십자성이 보이는 별 관측 타워",
+  "coord_src": "https://www.openstreetmap.org/relation/4858184 (ODbL)",
+  "coord_note": null,
+  "src": "https://www.openstreetmap.org/relation/4858184 (ODbL)"
+ },
+ {
+  "id": "taketomi-stars",
+  "name": "다케토미섬 별하늘",
+  "aliases": [
+   "Taketomi",
+   "竹富島",
+   "호시노야 다케토미",
+   "다케토미 은하수"
+  ],
+  "region": "일본",
+  "area": "오키나와 야에야마",
+  "lat": 24.32631,
+  "lon": 124.08903,
+  "sea": false,
+  "acts": [
+   "astrophoto"
+  ],
+  "acts_src": {
+   "astrophoto": "https://hoshinoresorts.com/en/hotels/hoshinoyataketomijima/sp/star"
+  },
+  "rules": [
+   {
+    "kind": "other",
+    "text": "이리오모테-이시가키 국립공원 구역, 호시노야는 지면 조명만 켜서 별을 보호",
+    "src": "https://hoshinoresorts.com/en/hotels/hoshinoyataketomijima/sp/star"
+   }
+  ],
+  "note": "겨울 1등성과 오리온 성운까지 보인다고 소개된 섬",
+  "coord_src": "https://www.openstreetmap.org/relation/4858187 (ODbL)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/relation/4858187 (ODbL)"
+ },
+ {
+  "id": "aso-kusasenri",
+  "name": "아소 구사센리가하마",
+  "aliases": [
+   "Kusasenri",
+   "草千里ヶ浜",
+   "아소산 구사센리",
+   "구마모토 은하수",
+   "Aso"
+  ],
+  "region": "일본",
+  "area": "구마모토 아소",
+  "lat": 32.8818,
+  "lon": 131.05376,
+  "sea": false,
+  "acts": [
+   "astrophoto"
+  ],
+  "acts_src": {
+   "astrophoto": "https://www.walkerplus.com/spot/ar1043s308466"
+  },
+  "rules": [
+   {
+    "kind": "other",
+    "text": "안개·흐림이 잦아 보이지 않는 날이 있음(후기)",
+    "src": "https://co-trip.jp/post/578946"
+   }
+  ],
+  "note": "아소 중앙 분화구 초원, 봄여름 은하수와 가을겨울 유성군 후기",
+  "coord_src": "https://www.wikidata.org/wiki/Q31454860",
+  "coord_note": null,
+  "src": "https://www.wikidata.org/wiki/Q31454860"
+ },
+ {
+  "id": "aso-milkroad-daikanbo",
+  "name": "아소 밀크로드·다이칸보",
+  "aliases": [
+   "Daikanbo",
+   "大観峰",
+   "Milk Road",
+   "ミルクロード",
+   "아소 대관봉"
+  ],
+  "region": "일본",
+  "area": "구마모토 아소",
+  "lat": 32.9606,
+  "lon": 131.0996,
+  "sea": false,
+  "acts": [
+   "astrophoto"
+  ],
+  "acts_src": {
+   "astrophoto": "https://jafmate.jp/drive/driveroute_20231106.html"
+  },
+  "rules": [
+   {
+    "kind": "night",
+    "text": "가부토이와 전망대에 주차장·화장실, 밤에 아소 시가지 불빛과 별을 함께 촬영",
+    "src": "https://jafmate.jp/drive/driveroute_20231106.html"
+   }
+  ],
+  "note": "외륜산 능선 도로, 대관봉과 전망대에서 별·야경 촬영",
+  "coord_src": "https://jafmate.jp/drive/driveroute_20231106.html (장소 소개, 좌표는 대략값)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://jafmate.jp/drive/driveroute_20231106.html (장소 소개, 좌표는 대략값)"
+ },
+ {
+  "id": "shikaribetsu-lake",
+  "name": "홋카이도 시카리베쓰호",
+  "aliases": [
+   "Lake Shikaribetsu",
+   "然別湖",
+   "홋카이도 은하수",
+   "도카치 은하수"
+  ],
+  "region": "일본",
+  "area": "홋카이도 도카치",
+  "lat": 43.27417,
+  "lon": 143.11667,
+  "sea": false,
+  "acts": [
+   "astrophoto"
+  ],
+  "acts_src": {
+   "astrophoto": "https://xn--29sob207cg49a.com/calendar/stargazing-spots-hokkaido-2026/"
+  },
+  "rules": [
+   {
+    "kind": "other",
+    "text": "신월 전후 맑은 여름밤이 적기, 가장 가까운 교통은 오비히로역에서 버스(소개글)",
+    "src": "https://xn--29sob207cg49a.com/calendar/stargazing-spots-hokkaido-2026/"
+   }
+  ],
+  "note": "주변에 민가가 거의 없어 호수에 비치는 은하수로 소개된 홋카이도 암흑지",
+  "coord_src": "https://www.wikidata.org/wiki/Q11567611",
+  "coord_note": null,
+  "src": "https://www.wikidata.org/wiki/Q11567611"
+ },
+ {
+  "id": "kurodake-daisetsu",
+  "name": "다이세쓰산 구로다케",
+  "aliases": [
+   "Kurodake",
+   "黒岳",
+   "소운쿄",
+   "다이세쓰잔",
+   "홋카이도 구로다케"
+  ],
+  "region": "일본",
+  "area": "홋카이도 가미카와",
+  "lat": 43.6975,
+  "lon": 142.92028,
+  "sea": false,
+  "acts": [
+   "astrophoto"
+  ],
+  "acts_src": {
+   "astrophoto": "https://xn--29sob207cg49a.com/calendar/stargazing-spots-hokkaido-2026/"
+  },
+  "rules": [
+   {
+    "kind": "other",
+    "text": "로프웨이로 중턱까지 오름, 로프웨이 시간 밖 산행·야영 규정은 현지 확인",
+    "src": "https://xn--29sob207cg49a.com/calendar/stargazing-spots-hokkaido-2026/"
+   }
+  ],
+  "note": "소운쿄 로프웨이 위쪽에서 은하수를 찍는 홋카이도 산악 명소(좌표는 로프웨이 기준)",
+  "coord_src": "https://www.wikidata.org/wiki/Q6921733",
+  "coord_note": null,
+  "src": "https://www.wikidata.org/wiki/Q6921733"
+ },
+ {
+  "id": "hehuanshan",
+  "name": "타이완 허환산 다크스카이파크",
+  "aliases": [
+   "Hehuanshan",
+   "合歡山",
+   "허환산",
+   "Hehuan Mountain Dark Sky Park",
+   "대만 은하수",
+   "난터우"
+  ],
+  "region": "대만",
+  "area": "난터우",
+  "lat": 24.14261,
+  "lon": 121.2712,
+  "sea": false,
+  "acts": [
+   "astrophoto"
+  ],
+  "acts_src": {
+   "astrophoto": "https://darksky.org/places/hehuan-mountain-dark-sky-park/"
+  },
+  "rules": [
+   {
+    "kind": "other",
+    "text": "도로 양쪽 500m 구역이 별 관측 구역, 주요 관측지 5곳 소개",
+    "src": "https://m.traveloka.com/id-id/activities/taiwan/product/taiwan-nantou-hehuan-mountain-stargazing-night-tourcingjing-bb-pick-up-4577262870491"
+   },
+   {
+    "kind": "other",
+    "text": "난터우현이 야간 보호·안전 관리 규정을 둠",
+    "src": "https://www.taipeitimes.com/News/lang/archives/2022/06/07/2003779454"
+   }
+  ],
+  "note": "해발 3,000m대, 2019년 대만 첫 국제 다크스카이파크",
+  "coord_src": "https://www.openstreetmap.org/node/1660542386 (ODbL)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/node/1660542386 (ODbL)"
+ },
+ {
+  "id": "khongoryn-els",
+  "name": "몽골 홍고르 모래언덕",
+  "aliases": [
+   "Khongoryn Els",
+   "Khongor Sand Dunes",
+   "홍고린 엘스",
+   "고비사막 은하수",
+   "몽골 은하수",
+   "Singing Sands"
+  ],
+  "region": "몽골",
+  "area": "남고비",
+  "lat": 43.65581,
+  "lon": 102.79649,
+  "sea": false,
+  "acts": [
+   "astrophoto"
+  ],
+  "acts_src": {
+   "astrophoto": "https://photocontest.smithsonianmag.com/photocontest/detail/under-the-night-sky-khongoryn-els-dunes-in-the-gobi-desert-mongolia"
+  },
+  "rules": [
+   {
+    "kind": "other",
+    "text": "구름·달 위상 확인 필요, 새벽에 구름이 걷혀야 은하수가 보였다는 사례",
+    "src": "https://photocontest.smithsonianmag.com/photocontest/detail/under-the-night-sky-khongoryn-els-dunes-in-the-gobi-desert-mongolia"
+   }
+  ],
+  "note": "최고 300m 모래언덕 위로 은하수를 찍는 고비사막 명소(좌표는 길 기준 대략)",
+  "coord_src": "https://www.openstreetmap.org/way/496272364 (ODbL)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/way/496272364 (ODbL)"
+ },
+ {
+  "id": "terelj-mongolia",
+  "name": "몽골 테를지 국립공원",
+  "aliases": [
+   "Terelj",
+   "Gorkhi-Terelj National Park",
+   "테를지",
+   "울란바토르 별",
+   "몽골 별 투어"
+  ],
+  "region": "몽골",
+  "area": "울란바토르 근교",
+  "lat": 47.88843,
+  "lon": 107.42282,
+  "sea": false,
+  "acts": [
+   "astrophoto"
+  ],
+  "acts_src": {
+   "astrophoto": "https://fstoppers.com/media/523260"
+  },
+  "rules": [
+   {
+    "kind": "other",
+    "text": "야외 별 관측 적기는 5월 말~9월 초",
+    "src": "https://www.kkday.com/product/578968"
+   }
+  ],
+  "note": "울란바토르에서 가까운 게르 숙박·별 관측 지역",
+  "coord_src": "https://www.openstreetmap.org/way/455178739 (ODbL)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/way/455178739 (ODbL)"
+ },
+ {
+  "id": "tekapo",
+  "name": "뉴질랜드 테카포호",
+  "aliases": [
+   "Lake Tekapo",
+   "Takapō",
+   "Aoraki Mackenzie Dark Sky Reserve",
+   "아오라키 맥켄지",
+   "테카포 별"
+  ],
+  "region": "뉴질랜드",
+  "area": "캔터베리",
+  "lat": -44.00452,
+  "lon": 170.47773,
+  "sea": false,
+  "acts": [
+   "astrophoto"
+  ],
+  "acts_src": {
+   "astrophoto": "https://darkskyreserve.org.nz/the-reserve"
+  },
+  "rules": [
+   {
+    "kind": "other",
+    "text": "아오라키 맥켄지 국제 다크스카이 보호구역, 연중 방문 가능",
+    "src": "https://darkskyreserve.org.nz/the-reserve"
+   }
+  ],
+  "note": "면적 4,367㎢ 남반구 최대급 암흑 보호구역의 중심 마을",
+  "coord_src": "https://www.openstreetmap.org/node/166733708 (ODbL)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/node/166733708 (ODbL)"
+ },
+ {
+  "id": "mt-john",
+  "name": "테카포 마운트존 천문대",
+  "aliases": [
+   "Mount John Observatory",
+   "Mt John",
+   "마운트 존",
+   "Dark Sky Project"
+  ],
+  "region": "뉴질랜드",
+  "area": "캔터베리",
+  "lat": -43.98541,
+  "lon": 170.46444,
+  "sea": false,
+  "acts": [
+   "astrophoto"
+  ],
+  "acts_src": {
+   "astrophoto": "https://goingplaces.malaysiaairlines.com/where-to-stargaze-new-zealand/"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "망원경 관측은 Dark Sky Project 투어 예약",
+    "src": "https://goingplaces.malaysiaairlines.com/where-to-stargaze-new-zealand/"
+   }
+  ],
+  "note": "테카포 호수 위 언덕의 연구 천문대, 투어와 별 사진 명소",
+  "coord_src": "https://www.openstreetmap.org/node/166716354 (ODbL)",
+  "coord_note": null,
+  "src": "https://www.openstreetmap.org/node/166716354 (ODbL)"
+ },
+ {
+  "id": "uluru",
+  "name": "울루루-카타추타 국립공원",
+  "aliases": [
+   "Uluru",
+   "Ayers Rock",
+   "울룰루",
+   "에어즈록",
+   "울루루 은하수"
+  ],
+  "region": "호주",
+  "area": "노던 테리토리",
+  "lat": -25.345,
+  "lon": 131.03611,
+  "sea": false,
+  "acts": [
+   "astrophoto"
+  ],
+  "acts_src": {
+   "astrophoto": "https://parksaustralia.gov.au/uluru/do/photography"
+  },
+  "rules": [
+   {
+    "kind": "drone",
+    "text": "공원 안 드론·원격조종기기 금지(EPBC법)",
+    "src": "https://parksaustralia.gov.au/uluru/do/photography"
+   },
+   {
+    "kind": "night",
+    "text": "겨울 공원 개방 약 06:00~19:30이라 야간 촬영은 공원 밖·리조트 쪽 전망대에서(여행자 보고)",
+    "src": "https://astrobackyard.com/astrophotography-uluru/"
+   },
+   {
+    "kind": "other",
+    "text": "아난구 성지: 일부 구역은 촬영 금지·자제 요청",
+    "src": "https://parksaustralia.gov.au/uluru/do/photography"
+   }
+  ],
+  "note": "울루루 실루엣과 은하수를 담는 호주 대표 별 사진",
+  "coord_src": "https://www.wikidata.org/wiki/Q33910",
+  "coord_note": null,
+  "src": "https://www.wikidata.org/wiki/Q33910"
+ },
+ {
+  "id": "valle-de-la-luna",
+  "name": "칠레 달의 계곡(산페드로 데 아타카마)",
+  "aliases": [
+   "Valle de la Luna",
+   "San Pedro de Atacama",
+   "아타카마 은하수",
+   "아타카마 사막"
+  ],
+  "region": "칠레",
+  "area": "안토파가스타",
+  "lat": -22.9112,
+  "lon": -68.32303,
+  "sea": false,
+  "acts": [
+   "astrophoto"
+  ],
+  "acts_src": {
+   "astrophoto": "https://www.livescience.com/space/astronomy/space-photo-of-the-week-magical-milky-way-cuts-through-the-valley-of-the-moon-in-chiles-atacama-desert"
+  },
+  "rules": [],
+  "note": "아타카마 사막 건조한 공기, 달의 계곡 위 은하수 사진 사례",
+  "coord_src": "https://www.wikidata.org/wiki/Q119498",
+  "coord_note": null,
+  "src": "https://www.wikidata.org/wiki/Q119498"
+ },
+ {
+  "id": "mamalluca",
+  "name": "칠레 엘키 계곡 마말루카 천문대",
+  "aliases": [
+   "Observatorio Cerro Mamalluca",
+   "Elqui Valley",
+   "Vicuña",
+   "엘키 밸리",
+   "피스코 엘키"
+  ],
+  "region": "칠레",
+  "area": "코킴보",
+  "lat": -29.98333,
+  "lon": -70.68333,
+  "sea": false,
+  "acts": [
+   "astrophoto"
+  ],
+  "acts_src": {
+   "astrophoto": "https://www.lonelyplanet.com/articles/the-celestial-wonders-of-the-elqui-valley"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "관측 투어는 매일 밤 진행, 사전 예약 권장",
+    "src": "https://www.lonelyplanet.com/pois/1305202"
+   }
+  ],
+  "note": "연 300일 가까이 맑은 엘키 계곡의 별 관측·별 사진 거점",
+  "coord_src": "https://www.wikidata.org/wiki/Q6048205",
+  "coord_note": null,
+  "src": "https://www.wikidata.org/wiki/Q6048205"
+ },
+ {
+  "id": "namibrand",
+  "name": "나미비아 나미브랜드 다크스카이 보호구역",
+  "aliases": [
+   "NamibRand",
+   "NamibRand Nature Reserve",
+   "나미브랜드",
+   "나미비아 은하수",
+   "Wolwedans"
+  ],
+  "region": "나미비아",
+  "area": "하르다프",
+  "lat": -25.2108,
+  "lon": 15.98307,
+  "sea": false,
+  "acts": [
+   "astrophoto"
+  ],
+  "acts_src": {
+   "astrophoto": "https://darksky.org/places/namibrand-dark-sky-reserve/"
+  },
+  "rules": [
+   {
+    "kind": "other",
+    "text": "골드 티어 국제 다크스카이 보호구역(2012), 로지 조명 차폐·야간 차량 제한",
+    "src": "https://www.space.com/15877-africa-night-sky-reserve.html"
+   }
+  ],
+  "note": "아프리카 최초의 다크스카이 보호구역, 맨눈으로 은하수가 보이는 사막",
+  "coord_src": "https://www.openstreetmap.org/way/1315944523 (ODbL)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/way/1315944523 (ODbL)"
+ },
+ {
+  "id": "sossusvlei",
+  "name": "나미비아 소수스블레이",
+  "aliases": [
+   "Sossusvlei",
+   "소서스블라이",
+   "나미브 사막",
+   "Namib-Naukluft"
+  ],
+  "region": "나미비아",
+  "area": "하르다프",
+  "lat": -24.73983,
+  "lon": 15.28765,
+  "sea": false,
+  "acts": [
+   "astrophoto"
+  ],
+  "acts_src": {
+   "astrophoto": "https://www.viatu.com/en/blog/namibia/photographing-namibias-starry-skies-part-1"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "공원 게이트는 일출~일몰 운영(2022 후기), 야간 촬영은 별도 허가나 공원 내 숙박",
+    "src": "https://photopills.com/blog/photography-workshop-namibia-expedition-2022"
+   },
+   {
+    "kind": "entry",
+    "text": "입장 허가 필요, 일출·일몰 외 접근은 야간 촬영 허가 별도(촬영가 보고)",
+    "src": "https://luminous-landscape.com/landscape-photography-in-southern-namibia/"
+   }
+  ],
+  "note": "붉은 사구와 은하수, 5~8월에 은하수 중심이 높음",
+  "coord_src": "https://www.wikidata.org/wiki/Q1932730",
+  "coord_note": null,
+  "src": "https://www.wikidata.org/wiki/Q1932730"
+ },
+ {
+  "id": "deadvlei",
+  "name": "나미비아 데드블레이",
+  "aliases": [
+   "Deadvlei",
+   "Dead Vlei",
+   "데드 블라이",
+   "죽은 나무 사막"
+  ],
+  "region": "나미비아",
+  "area": "하르다프",
+  "lat": -24.76333,
+  "lon": 15.29472,
+  "sea": false,
+  "acts": [
+   "astrophoto"
+  ],
+  "acts_src": {
+   "astrophoto": "https://photopills.com/blog/photography-workshop-namibia-expedition-2022"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "일출 전후(블루아워) 출입은 특별 허가, 일반은 게이트 시간 제한",
+    "src": "https://luminous-landscape.com/landscape-photography-in-southern-namibia/"
+   }
+  ],
+  "note": "죽은 나무와 은하수, 달이 밝아도 마젤란 성운이 보였다는 후기",
+  "coord_src": "https://www.wikidata.org/wiki/Q1180957",
+  "coord_note": null,
+  "src": "https://www.wikidata.org/wiki/Q1180957"
+ },
+ {
+  "id": "la-palma-roque",
+  "name": "스페인 라팔마 로케 데 로스 무차초스",
+  "aliases": [
+   "La Palma",
+   "Roque de los Muchachos",
+   "라 팔마",
+   "카나리아 제도",
+   "Starlight Reserve"
+  ],
+  "region": "스페인",
+  "area": "카나리아 제도",
+  "lat": 28.75423,
+  "lon": -17.88489,
+  "sea": false,
+  "acts": [
+   "astrophoto"
+  ],
+  "acts_src": {
+   "astrophoto": "https://capturetheatlas.com/la-palma-photo-tour/"
+  },
+  "rules": [
+   {
+    "kind": "other",
+    "text": "스타라이트 보호구역, 조명 규제가 엄격",
+    "src": "https://space.com/stargazing/i-thought-i-knew-the-night-sky-but-what-i-saw-from-the-canary-islands-left-me-speechless"
+   }
+  ],
+  "note": "천문대 망원경과 은하수 중심부를 함께 찍는 세계적 관측지",
+  "coord_src": "https://www.openstreetmap.org/node/29011809 (ODbL)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/node/29011809 (ODbL)"
+ },
+ {
+  "id": "teide",
+  "name": "스페인 테이데 국립공원",
+  "aliases": [
+   "Teide",
+   "Mount Teide",
+   "테네리페",
+   "Tenerife",
+   "Parque Nacional del Teide",
+   "카나리아 별"
+  ],
+  "region": "스페인",
+  "area": "카나리아 제도",
+  "lat": 28.27264,
+  "lon": -16.64361,
+  "sea": false,
+  "acts": [
+   "astrophoto"
+  ],
+  "acts_src": {
+   "astrophoto": "https://www.nationalgeographic.com/travel/article/best-stargazing-tenerife-spain"
+  },
+  "rules": [
+   {
+    "kind": "other",
+    "text": "스타라이트 인증, 조명 규제 엄격",
+    "src": "https://space.com/stargazing/i-thought-i-knew-the-night-sky-but-what-i-saw-from-the-canary-islands-left-me-speechless"
+   }
+  ],
+  "note": "테네리페 최고의 별 관측지, 구아하라 산·파라도르 주변이 촬영 포인트로 소개됨",
+  "coord_src": "https://www.wikidata.org/wiki/Q38954",
+  "coord_note": null,
+  "src": "https://www.wikidata.org/wiki/Q38954"
+ },
+ {
+  "id": "death-valley-badwater",
+  "name": "데스밸리 배드워터",
+  "aliases": [
+   "Death Valley",
+   "Badwater Basin",
+   "데스 밸리",
+   "캘리포니아 은하수",
+   "Death Valley Dark Sky"
+  ],
+  "region": "미국",
+  "area": "캘리포니아",
+  "lat": 36.22969,
+  "lon": -116.76792,
+  "sea": false,
+  "acts": [
+   "astrophoto"
+  ],
+  "acts_src": {
+   "astrophoto": "https://www.nps.gov/deva/planyourvisit/darkskyastrophotography.htm"
+  },
+  "rules": [
+   {
+    "kind": "drone",
+    "text": "국립공원 안 드론 이착륙·운용 금지(NPS 정책)",
+    "src": "https://www.nps.gov/articles/uncrewed-aircraft-in-the-national-parks.htm"
+   },
+   {
+    "kind": "other",
+    "text": "골드 티어 국제 다크스카이 파크, 달 위상 확인 권장",
+    "src": "https://www.nps.gov/deva/learn/nature/lightscape.htm"
+   }
+  ],
+  "note": "소금 평원 반영과 은하수, 2013년 다크스카이 파크 인증",
+  "coord_src": "https://www.openstreetmap.org/node/5146842521 (ODbL)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/node/5146842521 (ODbL)"
+ },
+ {
+  "id": "bryce-canyon",
+  "name": "브라이스 캐니언",
+  "aliases": [
+   "Bryce Canyon",
+   "Bryce Canyon National Park",
+   "브라이스",
+   "유타 은하수"
+  ],
+  "region": "미국",
+  "area": "유타",
+  "lat": 37.64,
+  "lon": -112.17,
+  "sea": false,
+  "acts": [
+   "astrophoto"
+  ],
+  "acts_src": {
+   "astrophoto": "https://www.nps.gov/brca/planyourvisit/astronomyprograms.htm"
+  },
+  "rules": [
+   {
+    "kind": "drone",
+    "text": "국립공원 안 드론 운용 금지(NPS 정책)",
+    "src": "https://www.nps.gov/articles/uncrewed-aircraft-in-the-national-parks.htm"
+   },
+   {
+    "kind": "other",
+    "text": "매년 6월 4일간 천문 축제, 연 100회 안팎 천문 프로그램",
+    "src": "https://www.nps.gov/brca/planyourvisit/astrofest.htm"
+   }
+  ],
+  "note": "후두 암석 위로 은하수, 골드 티어 다크스카이 파크",
+  "coord_src": "https://www.wikidata.org/wiki/Q219562",
+  "coord_note": null,
+  "src": "https://www.wikidata.org/wiki/Q219562"
+ },
+ {
+  "id": "natural-bridges",
+  "name": "내추럴 브리지스 오와초모",
+  "aliases": [
+   "Natural Bridges",
+   "Owachomo Bridge",
+   "내추럴 브릿지",
+   "세계 첫 다크스카이"
+  ],
+  "region": "미국",
+  "area": "유타",
+  "lat": 37.60138,
+  "lon": -110.01374,
+  "sea": false,
+  "acts": [
+   "astrophoto"
+  ],
+  "acts_src": {
+   "astrophoto": "https://www.nps.gov/nabr/learn/nature/darkskypark.htm"
+  },
+  "rules": [
+   {
+    "kind": "drone",
+    "text": "국립공원 계열 지역 드론 운용 금지(NPS 정책)",
+    "src": "https://www.nps.gov/articles/uncrewed-aircraft-in-the-national-parks.htm"
+   }
+  ],
+  "note": "2007년 세계 최초 국제 다크스카이 파크, 아치와 은하수",
+  "coord_src": "https://www.wikidata.org/wiki/Q1936970",
+  "coord_note": null,
+  "src": "https://www.wikidata.org/wiki/Q1936970"
+ },
+ {
+  "id": "canyonlands",
+  "name": "캐니언랜즈 아일랜드 인 더 스카이",
+  "aliases": [
+   "Canyonlands",
+   "Island in the Sky",
+   "캐니언랜즈",
+   "유타 별"
+  ],
+  "region": "미국",
+  "area": "유타",
+  "lat": 38.45981,
+  "lon": -109.82098,
+  "sea": false,
+  "acts": [
+   "astrophoto"
+  ],
+  "acts_src": {
+   "astrophoto": "https://www.nps.gov/cany/learn/nature/lightscape.htm"
+  },
+  "rules": [
+   {
+    "kind": "drone",
+    "text": "국립공원 안 드론 운용 금지(NPS 정책)",
+    "src": "https://www.nps.gov/articles/uncrewed-aircraft-in-the-national-parks.htm"
+   }
+  ],
+  "note": "2015년 골드 티어 인증, 도우 하우스 지형 위 은하수(좌표는 방문자센터)",
+  "coord_src": "https://www.openstreetmap.org/way/257514262 (ODbL)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/way/257514262 (ODbL)"
+ },
+ {
+  "id": "joshua-tree-keys-view",
+  "name": "조슈아 트리 키스 뷰",
+  "aliases": [
+   "Joshua Tree",
+   "Keys View",
+   "조슈아트리",
+   "남부 캘리포니아 은하수"
+  ],
+  "region": "미국",
+  "area": "캘리포니아",
+  "lat": 33.9278,
+  "lon": -116.1881,
+  "sea": false,
+  "acts": [
+   "astrophoto"
+  ],
+  "acts_src": {
+   "astrophoto": "https://www.nps.gov/jotr/planyourvisit/stargazing.htm"
+  },
+  "rules": [
+   {
+    "kind": "night",
+    "text": "야간 촬영·관측은 붉은 조명만 사용 권장(공원 안내)",
+    "src": "https://www.nps.gov/jotr/planyourvisit/stargazing.htm"
+   },
+   {
+    "kind": "drone",
+    "text": "국립공원 안 드론 운용 금지(NPS 정책)",
+    "src": "https://www.nps.gov/articles/uncrewed-aircraft-in-the-national-parks.htm"
+   }
+  ],
+  "note": "남부 캘리포니아에서 가장 어두운 밤 중 하나로 소개됨",
+  "coord_src": "https://www.nps.gov/jotr/planyourvisit/stargazing.htm (전망대 위치, 좌표는 대략값)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.nps.gov/jotr/planyourvisit/stargazing.htm (전망대 위치, 좌표는 대략값)"
  }
 ]
