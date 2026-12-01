@@ -1,19 +1,19 @@
 // 화면 흐름: 앱 이름 → 장소(지도)로 볼까/활동으로 볼까 → 상세(판정 → 시간 프로필 → 관문별 근거 → 그림)
 // 앱 화면 글은 정보 전달용이다: 결론은 "~입니다"체, 근거는 개조식.
-import { PLACES, placeById, pointId } from './places.js?v=20261201165403';
-import { ACTIVITIES, activityById } from './activities/index.js?v=20261201165403';
-import { fetchConditions, SOURCE_CREDIT } from './sources/openmeteo.js?v=20261201165403';
-import { derive, buildDays, nextSummary, bestWindow, summarize, LEVELS, local, hhmm } from './engine/engine.js?v=20261201165403';
-import { lineChart, lineChartFull, compass, tideChart, skyChart, nightFacts } from './ui/graphics.js?v=20261201165403';
-import { mountMap, latestCloudTime, baseSwitch } from './ui/map.js?v=20261201165403';
-import { buildField, waveWord, MIN_ZOOM } from './ui/quickmaps.js?v=20261201165403';
-import { openViewer } from './ui/viewer.js?v=20261201165403';
-import { sectionsOf } from './activities/hub.js?v=20261201165403';
-import { renderTools, wireTools, TOOLS } from './ui/tools.js?v=20261201165403';
-import { moonPos, gcPos } from './engine/astro.js?v=20261201165403';
+import { PLACES, placeById, pointId, loadSpots } from './places.js?v=20261201165922';
+import { ACTIVITIES, activityById } from './activities/index.js?v=20261201165922';
+import { fetchConditions, SOURCE_CREDIT } from './sources/openmeteo.js?v=20261201165922';
+import { derive, buildDays, nextSummary, bestWindow, summarize, LEVELS, local, hhmm } from './engine/engine.js?v=20261201165922';
+import { lineChart, lineChartFull, compass, tideChart, skyChart, nightFacts } from './ui/graphics.js?v=20261201165922';
+import { mountMap, latestCloudTime, baseSwitch } from './ui/map.js?v=20261201165922';
+import { buildField, waveWord, MIN_ZOOM } from './ui/quickmaps.js?v=20261201165922';
+import { openViewer } from './ui/viewer.js?v=20261201165922';
+import { sectionsOf } from './activities/hub.js?v=20261201165922';
+import { renderTools, wireTools, TOOLS } from './ui/tools.js?v=20261201165922';
+import { moonPos, gcPos } from './engine/astro.js?v=20261201165922';
 
 const APP_NAME = '액티비티 조건';   // 가칭
-const BUILD = '20261201165403';   // tools/stamp.py 가 올릴 때마다 바꾼다
+const BUILD = '20261201165922';   // tools/stamp.py 가 올릴 때마다 바꾼다
 
 // 새 버전 확인: 폰이 옛 파일을 들고 있으면 알리고, 누르면 새 주소로 다시 연다(주소가 바뀌면 새로 받는다)
 if (BUILD !== 'dev') fetch(`version.json?t=${Date.now()}`, { cache: 'no-store' }).then(r => r.json()).then(({ v }) => {
@@ -68,7 +68,7 @@ function loadPlace(place) {
   return p;
 }
 
-const fits = (a, p, data) => a.ready && (!a.needsSea || (data ? data.sea : p.sea !== false));
+const fits = (a, p, data) => a.ready && (!a.needsSea || (data ? data.sea : p.sea !== false)) && (data || !p.acts || p.acts.includes(a.id));
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const icon = name => `<i class="ph ph-${name}" aria-hidden="true"></i>`;
 const badge = (n, text) => `<span class="badge" data-lv="${n}">${esc(text)}</span>`;
@@ -244,7 +244,7 @@ async function mapHome(initial) {
   } catch (e) { document.getElementById('map').innerHTML = `<p class="err">${esc(e.message)}</p>`; }
 }
 
-const placeRow = (p, href) => `<li><a href="${href}"><span class="txt"><b>${esc(p.name)}</b><small>${esc(p.region)}</small></span><span class="end" data-place="${p.id}">${skeleton(1)}</span>${icon('caret-right').replace('ph ', 'ph chev ')}</a></li>`;
+const placeRow = (p, href) => `<li><a href="${href}"><span class="txt"><b>${esc(p.name)}</b><small>${esc([p.area, p.region].filter(Boolean).join(' · '))}</small></span><span class="end" data-place="${p.id}">${skeleton(1)}</span>${icon('caret-right').replace('ph ', 'ph chev ')}</a></li>`;
 
 // 목록의 배지: 활동별 "오늘 최적" 판정(아이콘으로 활동 구분)
 function fillChips(list, only) {
@@ -262,23 +262,30 @@ function fillChips(list, only) {
   });
 }
 
-// 장소 탭: 검색 + 나라·지역별 묶음. 장소가 늘어도 찾을 수 있게.
-function placesTab() {
-  frame('장소', `
-    <label class="search">${icon('magnifying-glass')}<input id="q" type="search" placeholder="장소 이름이나 나라" autocomplete="off"></label>
-    <div id="groups"></div>
-    <p class="hint">배지는 활동별 오늘 최적 판정입니다. 등록되지 않은 곳은 지도에서 아무 지점이나 누르면 됩니다.</p>`, { tab: 'places' });
-  const draw = qs => {
-    const list = PLACES.filter(p => !qs || `${p.name} ${p.region}`.toLowerCase().includes(qs.toLowerCase()));
-    const groups = [...new Set(list.map(p => p.region))];
-    document.getElementById('groups').innerHTML = groups.length ? groups.map(g => `
-      <h2 class="sec-title">${esc(g)} <small>${list.filter(p => p.region === g).length}</small></h2>
-      <ul class="list panel">${list.filter(p => p.region === g).map(p => placeRow(p, `#/place/${p.id}`)).join('')}</ul>`).join('')
-      : '<p class="muted">찾는 장소가 없습니다.</p>';
+// 장소 탭: 나라 → 지역 → 장소로 눌러 들어간다. 검색하면 바로 장소가 나온다.
+const areaOf = p => (p.area || '기타').split(' ')[0];
+function placesTab(country, area) {
+  country = country && decodeURIComponent(country); area = area && decodeURIComponent(area);
+  const crumb = country ? { back: area ? `#/places/${encodeURIComponent(country)}` : '#/places', sub: area ? country : '' } : {};
+  frame(area || country || '장소', `
+    ${!country ? `<label class="search">${icon('magnifying-glass')}<input id="q" type="search" placeholder="장소 이름, 지역, 나라" autocomplete="off"></label>` : ''}
+    <div id="groups"></div>`, { tab: 'places', ...crumb });
+  const box = document.getElementById('groups');
+  const count = list => list.length;
+  const listRows = list => `<ul class="list panel">${list.map(p => placeRow(p, `#/place/${p.id}`)).join('')}</ul>`;
+  const navRows = (items, href) => `<ul class="list panel">${items.map(([name, n]) => `<li><a href="${href(name)}"><span class="txt"><b>${esc(name)}</b><small>${n}곳</small></span>${icon('caret-right').replace('ph ', 'ph chev ')}</a></li>`).join('')}</ul>`;
+  const groupBy = (list, key) => { const m = new Map(); list.forEach(p => m.set(key(p), (m.get(key(p)) || 0) + 1)); return [...m.entries()].sort((a, b) => b[1] - a[1]); };
+  if (area) { const list = PLACES.filter(p => p.region === country && areaOf(p) === area); box.innerHTML = listRows(list); return fillChips(list); }
+  if (country) { box.innerHTML = navRows(groupBy(PLACES.filter(p => p.region === country), areaOf), a => `#/places/${encodeURIComponent(country)}/${encodeURIComponent(a)}`); return; }
+  const top = () => { box.innerHTML = `<h2 class="sec-title">나라</h2>${navRows(groupBy(PLACES, p => p.region), c => `#/places/${encodeURIComponent(c)}`)}<p class="hint">등록되지 않은 곳은 지도에서 아무 지점이나 누르면 됩니다.</p>`; };
+  top();
+  document.getElementById('q').oninput = e => {
+    const q = e.target.value.trim().toLowerCase();
+    if (!q) return top();
+    const list = PLACES.filter(p => `${p.name} ${p.area || ''} ${p.region}`.toLowerCase().includes(q)).slice(0, 20);
+    box.innerHTML = list.length ? listRows(list) : '<p class="muted">찾는 장소가 없습니다.</p>';
     fillChips(list);
   };
-  draw('');
-  document.getElementById('q').oninput = e => draw(e.target.value.trim());
 }
 
 function mineTab() {
@@ -598,7 +605,7 @@ async function detail(pid, aid) {
       </div>
       <p class="note">선택한 시간의 하늘입니다. 지평선 아래 흙빛 부분은 땅에 가려 보이지 않는 하늘입니다. 카메라 보기는 휴대폰에서 방향 센서와 카메라 허락이 필요하며, 나침반 오차로 몇 도 어긋날 수 있습니다. 별 배경: NASA/GSFC Scientific Visualization Studio, Gaia DR2: ESA/Gaia/DPAC.</p>`;
     const wrap = skyEl.querySelector('.skywrap'), box = skyEl.querySelector('.sky3d');
-    import('./ui/sky3d.js?v=20261201165403').then(m => m.mountSky(box, { lat: p.lat, lon: p.lon, ms: curMs }))
+    import('./ui/sky3d.js?v=20261201165922').then(m => m.mountSky(box, { lat: p.lat, lon: p.lon, ms: curMs }))
       .then(c => { box.querySelector('.skel')?.remove(); skyCtl = c; c.setTime(curMs); })
       .catch(() => { skyFailed = true; skyEl.remove(); skyEl = null; render(); });
     const modeBtns = skyEl.querySelectorAll('[data-mode]');
@@ -701,7 +708,7 @@ function route() {
   if (!r) return splash();
   if (r === 'map' || r === 'choose') return mapHome(x);
   if (r === 'activities') return activitiesTab();
-  if (r === 'places') return placesTab();
+  if (r === 'places') return placesTab(x, y);
   if (r === 'mine') return mineTab();
   if (r === 'place') return place(decodeURIComponent(x));
   if (r === 'activity') return activity(x, y, z);
@@ -710,4 +717,4 @@ function route() {
 }
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (theme() === 'auto') route(); });
 window.addEventListener('hashchange', route);
-route();
+loadSpots(BUILD).then(route);

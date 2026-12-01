@@ -1,0 +1,1139 @@
+[
+ {
+  "id": "munseom",
+  "name": "문섬",
+  "region": "한국",
+  "area": "제주 서귀포",
+  "lat": 33.2263,
+  "lon": 126.5659,
+  "acts": [
+   "diving"
+  ],
+  "sea": true,
+  "note": "서귀포 앞바다 무인도, 보트 입수",
+  "src": "https://www.openstreetmap.org/way/301241684"
+ },
+ {
+  "id": "beomseom",
+  "name": "범섬",
+  "region": "한국",
+  "area": "제주 서귀포",
+  "lat": 33.2181,
+  "lon": 126.5166,
+  "acts": [
+   "diving"
+  ],
+  "sea": true,
+  "note": "서귀포 앞바다 무인도, 보트 입수",
+  "src": "https://www.openstreetmap.org/way/103409077"
+ },
+ {
+  "id": "seopseom",
+  "name": "섶섬",
+  "region": "한국",
+  "area": "제주 서귀포",
+  "lat": 33.2302,
+  "lon": 126.5991,
+  "acts": [
+   "diving"
+  ],
+  "sea": true,
+  "note": "서귀포 앞바다 섬, 보트 입수",
+  "src": "https://ko.wikipedia.org/wiki/섶섬"
+ },
+ {
+  "id": "chagwido",
+  "name": "차귀도",
+  "region": "한국",
+  "area": "제주 한경",
+  "lat": 33.3153,
+  "lon": 126.1614,
+  "acts": [
+   "diving",
+   "fishing"
+  ],
+  "sea": true,
+  "note": "제주 서쪽 무인도, 보트 접근",
+  "src": "https://ko.wikipedia.org/wiki/차귀도"
+ },
+ {
+  "id": "seogeondo",
+  "name": "서건도",
+  "region": "한국",
+  "area": "제주 서귀포",
+  "lat": 33.2299,
+  "lon": 126.4986,
+  "acts": [
+   "diving"
+  ],
+  "sea": true,
+  "note": "서귀포 대천동 앞 섬",
+  "src": "https://www.openstreetmap.org/way/22787242"
+ },
+ {
+  "id": "marado",
+  "name": "마라도",
+  "region": "한국",
+  "area": "제주 서귀포",
+  "lat": 33.1173,
+  "lon": 126.2681,
+  "acts": [
+   "diving",
+   "fishing",
+   "astrophoto"
+  ],
+  "sea": true,
+  "note": "국토 최남단 섬, 보트 접근",
+  "src": "https://ko.wikipedia.org/wiki/마라도"
+ },
+ {
+  "id": "ulleungdo",
+  "name": "울릉도",
+  "region": "한국",
+  "area": "경북 울릉",
+  "lat": 37.5011,
+  "lon": 130.8586,
+  "acts": [
+   "diving",
+   "fishing"
+  ],
+  "sea": true,
+  "note": "동해 화산섬, 좌표는 섬 중심 기준",
+  "src": "https://www.openstreetmap.org/relation/12907714"
+ },
+ {
+  "id": "moalboal",
+  "name": "모알보알",
+  "region": "필리핀",
+  "area": "세부",
+  "lat": 9.95,
+  "lon": 123.4,
+  "acts": [
+   "diving"
+  ],
+  "sea": true,
+  "note": "세부 남서 해안 마을, 해안 입수 다이빙, 좌표는 인근 마을 기준",
+  "src": "https://en.wikipedia.org/wiki/Moalboal"
+ },
+ {
+  "id": "malapascua",
+  "name": "말라파스쿠아",
+  "region": "필리핀",
+  "area": "세부",
+  "lat": 11.3272,
+  "lon": 124.1124,
+  "acts": [
+   "diving"
+  ],
+  "sea": true,
+  "note": "세부 북단 섬, 보트 입수, 좌표는 섬 내 마을 기준",
+  "src": "https://www.openstreetmap.org/way/638080879"
+ },
+ {
+  "id": "balicasag",
+  "name": "발리카삭",
+  "region": "필리핀",
+  "area": "보홀",
+  "lat": 9.5173,
+  "lon": 123.6844,
+  "acts": [
+   "diving"
+  ],
+  "sea": true,
+  "note": "팡라오 앞 섬, 보트 입수",
+  "src": "https://www.openstreetmap.org/way/28916900"
+ },
+ {
+  "id": "anilao",
+  "name": "아닐라오",
+  "region": "필리핀",
+  "area": "바탕가스",
+  "lat": 13.7608,
+  "lon": 120.928,
+  "acts": [
+   "diving"
+  ],
+  "sea": true,
+  "note": "마비니 해안 마을, 좌표는 인근 마을 기준",
+  "src": "https://www.openstreetmap.org/node/260748914"
+ },
+ {
+  "id": "tubbataha",
+  "name": "투바타하",
+  "region": "필리핀",
+  "area": "팔라완",
+  "lat": 8.9533,
+  "lon": 119.8675,
+  "acts": [
+   "diving"
+  ],
+  "sea": true,
+  "note": "술루해 산호초 국립공원, 리브어보드 보트 접근",
+  "src": "https://en.wikipedia.org/wiki/Tubbataha_Reef"
+ },
+ {
+  "id": "tulamben",
+  "name": "툴람벤 리버티 난파선",
+  "region": "인도네시아",
+  "area": "발리",
+  "lat": -8.2739,
+  "lon": 115.5926,
+  "acts": [
+   "diving"
+  ],
+  "sea": true,
+  "note": "USAT Liberty 난파선, 해안 입수",
+  "src": "https://www.openstreetmap.org/node/2480654035"
+ },
+ {
+  "id": "manta-point-penida",
+  "name": "누사페니다 만타 포인트",
+  "region": "인도네시아",
+  "area": "발리",
+  "lat": -8.7985,
+  "lon": 115.5295,
+  "acts": [
+   "diving"
+  ],
+  "sea": true,
+  "note": "누사페니다 남동 해안 포인트, 보트 입수",
+  "src": "https://www.openstreetmap.org/node/2484537149"
+ },
+ {
+  "id": "gili-trawangan",
+  "name": "길리 트라와강",
+  "region": "인도네시아",
+  "area": "롬복",
+  "lat": -8.3503,
+  "lon": 116.0363,
+  "acts": [
+   "diving"
+  ],
+  "sea": true,
+  "note": "롬복 북서 섬, 좌표는 섬 기준",
+  "src": "https://www.openstreetmap.org/way/34890127"
+ },
+ {
+  "id": "cape-kri",
+  "name": "케이프 크리(라자암팟)",
+  "region": "인도네시아",
+  "area": "서파푸아",
+  "lat": -0.5562,
+  "lon": 130.6914,
+  "acts": [
+   "diving"
+  ],
+  "sea": true,
+  "note": "라자암팟 지역 곶, 보트 입수",
+  "src": "https://www.openstreetmap.org/way/565524431"
+ },
+ {
+  "id": "ko-tao",
+  "name": "꼬따오",
+  "region": "태국",
+  "area": "수랏타니",
+  "lat": 10.0922,
+  "lon": 99.8395,
+  "acts": [
+   "diving"
+  ],
+  "sea": true,
+  "note": "타이만 섬, 좌표는 섬 기준",
+  "src": "https://www.openstreetmap.org/way/23897168"
+ },
+ {
+  "id": "similan",
+  "name": "시밀란 제도",
+  "region": "태국",
+  "area": "팡아",
+  "lat": 8.5771,
+  "lon": 97.6464,
+  "acts": [
+   "diving"
+  ],
+  "sea": true,
+  "note": "안다만해 국립공원, 보트 접근, 좌표는 공원 중심 기준",
+  "src": "https://www.openstreetmap.org/relation/3263607"
+ },
+ {
+  "id": "richelieu-rock",
+  "name": "리슐리외 락",
+  "region": "태국",
+  "area": "팡아",
+  "lat": 9.3634,
+  "lon": 98.0221,
+  "acts": [
+   "diving"
+  ],
+  "sea": true,
+  "note": "안다만해 단독 암초, 보트 입수",
+  "src": "https://www.openstreetmap.org/node/270804074"
+ },
+ {
+  "id": "sipadan",
+  "name": "시파단",
+  "region": "말레이시아",
+  "area": "사바",
+  "lat": 4.1148,
+  "lon": 118.6288,
+  "acts": [
+   "diving"
+  ],
+  "sea": true,
+  "note": "셈포르나 앞 해양섬, 직벽",
+  "src": "https://www.openstreetmap.org/way/96698692"
+ },
+ {
+  "id": "kapalai",
+  "name": "카팔라이",
+  "region": "말레이시아",
+  "area": "사바",
+  "lat": 4.2208,
+  "lon": 118.6891,
+  "acts": [
+   "diving"
+  ],
+  "sea": true,
+  "note": "셈포르나 앞 사주섬",
+  "src": "https://www.openstreetmap.org/relation/17265194"
+ },
+ {
+  "id": "apo-island",
+  "name": "아포섬",
+  "region": "필리핀",
+  "area": "네그로스",
+  "lat": 9.0779,
+  "lon": 123.2715,
+  "acts": [
+   "diving"
+  ],
+  "sea": true,
+  "note": "두마게티 인근 섬, 보트 입수",
+  "src": "https://www.openstreetmap.org/way/4243816"
+ },
+ {
+  "id": "menjangan",
+  "name": "메장안섬",
+  "region": "인도네시아",
+  "area": "발리",
+  "lat": -8.096,
+  "lon": 114.5169,
+  "acts": [
+   "diving"
+  ],
+  "sea": true,
+  "note": "발리 서북단 섬, 보트 입수",
+  "src": "https://www.openstreetmap.org/way/24056423"
+ },
+ {
+  "id": "bunaken",
+  "name": "부나켄",
+  "region": "인도네시아",
+  "area": "북술라웨시",
+  "lat": 1.6143,
+  "lon": 124.7755,
+  "acts": [
+   "diving"
+  ],
+  "sea": true,
+  "note": "부나켄 해양공원 섬, 직벽, 좌표는 섬 기준",
+  "src": "https://www.openstreetmap.org/relation/18125094"
+ },
+ {
+  "id": "gato-island",
+  "name": "가토섬",
+  "region": "필리핀",
+  "area": "세부",
+  "lat": 11.447,
+  "lon": 124.0203,
+  "acts": [
+   "diving"
+  ],
+  "sea": true,
+  "note": "세부 북부 소도, 보트 입수",
+  "src": "https://www.openstreetmap.org/way/247482207"
+ },
+ {
+  "id": "pulau-weh",
+  "name": "와섬(사방)",
+  "region": "인도네시아",
+  "area": "아체",
+  "lat": 5.8394,
+  "lon": 95.3375,
+  "acts": [
+   "diving"
+  ],
+  "sea": true,
+  "note": "수마트라 북단 섬, 좌표는 섬 기준",
+  "src": "https://www.openstreetmap.org/relation/8930368"
+ },
+ {
+  "id": "yeongyang-firefly",
+  "name": "영양 반딧불이천문대",
+  "region": "한국",
+  "area": "경북 영양",
+  "lat": 36.8305,
+  "lon": 129.2695,
+  "acts": [
+   "astrophoto"
+  ],
+  "sea": false,
+  "note": "영양 반딧불이 생태공원 일대는 국제밤하늘보호공원 지정, 천문대 소재",
+  "src": "https://www.openstreetmap.org/way/1293830240"
+ },
+ {
+  "id": "yeongyang-county",
+  "name": "영양군",
+  "region": "한국",
+  "area": "경북 영양",
+  "lat": 36.6667,
+  "lon": 129.1122,
+  "acts": [
+   "astrophoto"
+  ],
+  "sea": false,
+  "note": "국제밤하늘보호공원 지정 지역(영양 반딧불이 생태공원), 좌표는 군 중심 기준",
+  "src": "https://en.wikipedia.org/wiki/Yeongyang_County"
+ },
+ {
+  "id": "ilwolsan",
+  "name": "일월산",
+  "region": "한국",
+  "area": "경북 영양",
+  "lat": 36.8033,
+  "lon": 129.1029,
+  "acts": [
+   "astrophoto",
+   "hike"
+  ],
+  "sea": false,
+  "note": "영양군 소재 산",
+  "src": "https://www.openstreetmap.org/node/7972724238"
+ },
+ {
+  "id": "jo-gyeongcheol",
+  "name": "조경철천문대",
+  "region": "한국",
+  "area": "강원 화천",
+  "lat": 38.1187,
+  "lon": 127.4341,
+  "acts": [
+   "astrophoto"
+  ],
+  "sea": false,
+  "note": "광덕산 인근 천문대",
+  "src": "https://www.openstreetmap.org/way/792421172"
+ },
+ {
+  "id": "bohyeonsan",
+  "name": "보현산천문대",
+  "region": "한국",
+  "area": "경북 영천",
+  "lat": 36.1641,
+  "lon": 128.9767,
+  "acts": [
+   "astrophoto"
+  ],
+  "sea": false,
+  "note": "천문대",
+  "src": "https://www.openstreetmap.org/way/655989013"
+ },
+ {
+  "id": "byeolmaro",
+  "name": "별마로천문대",
+  "region": "한국",
+  "area": "강원 영월",
+  "lat": 37.1934,
+  "lon": 128.4955,
+  "acts": [
+   "astrophoto"
+  ],
+  "sea": false,
+  "note": "봉래산 천문대",
+  "src": "https://www.openstreetmap.org/node/368928003"
+ },
+ {
+  "id": "sobaeksan-obs",
+  "name": "소백산천문대",
+  "region": "한국",
+  "area": "충북 단양",
+  "lat": 36.9344,
+  "lon": 128.457,
+  "acts": [
+   "astrophoto"
+  ],
+  "sea": false,
+  "note": "천문대",
+  "src": "https://www.openstreetmap.org/way/1300182568"
+ },
+ {
+  "id": "cosmopia",
+  "name": "코스모피아 천문대",
+  "region": "한국",
+  "area": "경기 가평",
+  "lat": 37.8326,
+  "lon": 127.3421,
+  "acts": [
+   "astrophoto"
+  ],
+  "sea": false,
+  "note": "천문대",
+  "src": "https://www.openstreetmap.org/node/368927981"
+ },
+ {
+  "id": "cheongoksan",
+  "name": "청옥산(육백마지기)",
+  "region": "한국",
+  "area": "강원 평창",
+  "lat": 37.4103,
+  "lon": 128.5084,
+  "acts": [
+   "astrophoto",
+   "camping"
+  ],
+  "sea": false,
+  "note": "육백마지기는 청옥산 일대, 좌표는 청옥산 정상 기준",
+  "src": "https://www.openstreetmap.org/node/8120381622"
+ },
+ {
+  "id": "seonjaryeong",
+  "name": "선자령",
+  "region": "한국",
+  "area": "강원 평창",
+  "lat": 37.7224,
+  "lon": 128.7452,
+  "acts": [
+   "astrophoto",
+   "hike"
+  ],
+  "sea": false,
+  "note": "대관령 능선 고개",
+  "src": "https://www.openstreetmap.org/node/1878890652"
+ },
+ {
+  "id": "hwangmaesan",
+  "name": "황매산",
+  "region": "한국",
+  "area": "경남 합천",
+  "lat": 35.4942,
+  "lon": 127.9746,
+  "acts": [
+   "astrophoto",
+   "hike"
+  ],
+  "sea": false,
+  "note": "합천 황매산 정상",
+  "src": "https://www.openstreetmap.org/node/3426219616"
+ },
+ {
+  "id": "gureopdo",
+  "name": "굴업도",
+  "region": "한국",
+  "area": "인천 옹진",
+  "lat": 37.1932,
+  "lon": 125.9786,
+  "acts": [
+   "astrophoto",
+   "camping",
+   "fishing"
+  ],
+  "sea": true,
+  "note": "서해 섬, 좌표는 섬 중심 기준",
+  "src": "https://www.openstreetmap.org/way/15474098"
+ },
+ {
+  "id": "gombaeryeong",
+  "name": "곰배령",
+  "region": "한국",
+  "area": "강원 인제",
+  "lat": 38.028,
+  "lon": 128.4323,
+  "acts": [
+   "astrophoto",
+   "hike"
+  ],
+  "sea": false,
+  "note": "점봉산 고개",
+  "src": "https://www.openstreetmap.org/node/1881933262"
+ },
+ {
+  "id": "deogyusan-hyangjeok",
+  "name": "덕유산 향적봉",
+  "region": "한국",
+  "area": "전북 무주",
+  "lat": 35.86,
+  "lon": 127.7465,
+  "acts": [
+   "astrophoto",
+   "hike"
+  ],
+  "sea": false,
+  "note": "덕유산 정상부",
+  "src": "https://www.openstreetmap.org/node/444235774"
+ },
+ {
+  "id": "taebaeksan",
+  "name": "태백산 천제단",
+  "region": "한국",
+  "area": "강원 태백",
+  "lat": 37.0964,
+  "lon": 128.9165,
+  "acts": [
+   "astrophoto",
+   "hike"
+  ],
+  "sea": false,
+  "note": "태백산 정상 천제단",
+  "src": "https://www.openstreetmap.org/node/1871881116"
+ },
+ {
+  "id": "sobaeksan-birobong",
+  "name": "소백산 비로봉",
+  "region": "한국",
+  "area": "충북 단양",
+  "lat": 36.9575,
+  "lon": 128.4849,
+  "acts": [
+   "astrophoto",
+   "hike"
+  ],
+  "sea": false,
+  "note": "소백산 주봉",
+  "src": "https://www.openstreetmap.org/node/444326662"
+ },
+ {
+  "id": "bromo",
+  "name": "브로모 화산",
+  "region": "인도네시아",
+  "area": "동자바",
+  "lat": -7.9417,
+  "lon": 112.95,
+  "acts": [
+   "astrophoto",
+   "hike"
+  ],
+  "sea": false,
+  "note": "브로모 테게르 산 국립공원 내 활화산",
+  "src": "https://en.wikipedia.org/wiki/Mount_Bromo"
+ },
+ {
+  "id": "mauna-kea",
+  "name": "마우나케아",
+  "region": "미국",
+  "area": "하와이",
+  "lat": 19.8206,
+  "lon": -155.4681,
+  "acts": [
+   "astrophoto"
+  ],
+  "sea": false,
+  "note": "천문대 밀집 산정",
+  "src": "https://en.wikipedia.org/wiki/Mauna_Kea"
+ },
+ {
+  "id": "jukdo-yangyang",
+  "name": "양양 죽도해변",
+  "region": "한국",
+  "area": "강원 양양",
+  "lat": 37.9756,
+  "lon": 128.7596,
+  "acts": [
+   "surf"
+  ],
+  "sea": true,
+  "note": "동해 해변",
+  "src": "https://www.openstreetmap.org/way/937003451"
+ },
+ {
+  "id": "gisamun",
+  "name": "기사문",
+  "region": "한국",
+  "area": "강원 양양",
+  "lat": 38.0084,
+  "lon": 128.726,
+  "acts": [
+   "surf"
+  ],
+  "sea": true,
+  "note": "양양 현북면 마을, 좌표는 인근 마을 기준",
+  "src": "https://www.openstreetmap.org/node/415151947"
+ },
+ {
+  "id": "songjeong-busan",
+  "name": "부산 송정해수욕장",
+  "region": "한국",
+  "area": "부산",
+  "lat": 35.1777,
+  "lon": 129.1986,
+  "acts": [
+   "surf"
+  ],
+  "sea": true,
+  "note": "해운대구 해수욕장",
+  "src": "https://www.openstreetmap.org/relation/21218076"
+ },
+ {
+  "id": "jungmun-saekdal",
+  "name": "제주 중문색달해변",
+  "region": "한국",
+  "area": "제주 서귀포",
+  "lat": 33.2449,
+  "lon": 126.409,
+  "acts": [
+   "surf"
+  ],
+  "sea": true,
+  "note": "남쪽 해변",
+  "src": "https://www.openstreetmap.org/way/242454273"
+ },
+ {
+  "id": "kuta-bali",
+  "name": "꾸따 비치",
+  "region": "인도네시아",
+  "area": "발리",
+  "lat": -8.7182,
+  "lon": 115.1688,
+  "acts": [
+   "surf"
+  ],
+  "sea": true,
+  "note": "발리 남부 해변",
+  "src": "https://www.openstreetmap.org/way/260605192"
+ },
+ {
+  "id": "padang-padang",
+  "name": "파당파당(울루와뚜 일대)",
+  "region": "인도네시아",
+  "area": "발리",
+  "lat": -8.8112,
+  "lon": 115.1036,
+  "acts": [
+   "surf"
+  ],
+  "sea": true,
+  "note": "울루와뚜 인근 해변, 서핑 포인트는 울루와뚜 일대",
+  "src": "https://www.openstreetmap.org/way/156791354"
+ },
+ {
+  "id": "canggu",
+  "name": "짱구 해변",
+  "region": "인도네시아",
+  "area": "발리",
+  "lat": -8.66,
+  "lon": 115.1307,
+  "acts": [
+   "surf"
+  ],
+  "sea": true,
+  "note": "발리 서남 해변",
+  "src": "https://www.openstreetmap.org/relation/9799758"
+ },
+ {
+  "id": "siargao",
+  "name": "시아르가오",
+  "region": "필리핀",
+  "area": "시아르가오",
+  "lat": 9.905,
+  "lon": 126.0667,
+  "acts": [
+   "surf"
+  ],
+  "sea": true,
+  "note": "클라우드나인 소재 섬, 좌표는 섬 기준",
+  "src": "https://en.wikipedia.org/wiki/Siargao"
+ },
+ {
+  "id": "baler-sabang",
+  "name": "발레르 사방 비치",
+  "region": "필리핀",
+  "area": "아우로라",
+  "lat": 15.7637,
+  "lon": 121.5672,
+  "acts": [
+   "surf"
+  ],
+  "sea": true,
+  "note": "루손 동해안 해변",
+  "src": "https://www.openstreetmap.org/way/200248088"
+ },
+ {
+  "id": "hossegor",
+  "name": "오스고르",
+  "region": "프랑스",
+  "area": "랑드",
+  "lat": 43.6584,
+  "lon": -1.4262,
+  "acts": [
+   "surf"
+  ],
+  "sea": true,
+  "note": "대서양 해안 마을, 좌표는 마을 기준",
+  "src": "https://www.openstreetmap.org/relation/75973"
+ },
+ {
+  "id": "arugam-bay",
+  "name": "아루감 베이",
+  "region": "스리랑카",
+  "area": "동부",
+  "lat": 6.8617,
+  "lon": 81.8369,
+  "acts": [
+   "surf"
+  ],
+  "sea": true,
+  "note": "스리랑카 동해안",
+  "src": "https://www.openstreetmap.org/way/176935534"
+ },
+ {
+  "id": "yangbangsan",
+  "name": "양방산",
+  "region": "한국",
+  "area": "충북 단양",
+  "lat": 36.9674,
+  "lon": 128.3839,
+  "acts": [
+   "paraglide",
+   "hike"
+  ],
+  "sea": false,
+  "note": "단양 활공장이 있는 산",
+  "src": "https://www.openstreetmap.org/node/9334058557"
+ },
+ {
+  "id": "daecheongbong",
+  "name": "설악산 대청봉",
+  "region": "한국",
+  "area": "강원 속초·양양·인제",
+  "lat": 38.1195,
+  "lon": 128.4656,
+  "acts": [
+   "hike"
+  ],
+  "sea": false,
+  "note": "설악산 최고봉",
+  "src": "https://ko.wikipedia.org/wiki/대청봉"
+ },
+ {
+  "id": "cheonwangbong",
+  "name": "지리산 천왕봉",
+  "region": "한국",
+  "area": "경남 산청·함양",
+  "lat": 35.3369,
+  "lon": 127.7306,
+  "acts": [
+   "hike"
+  ],
+  "sea": false,
+  "note": "지리산 주봉",
+  "src": "https://ko.wikipedia.org/wiki/지리산"
+ },
+ {
+  "id": "hallasan",
+  "name": "한라산 백록담",
+  "region": "한국",
+  "area": "제주",
+  "lat": 33.3617,
+  "lon": 126.5292,
+  "acts": [
+   "hike",
+   "astrophoto"
+  ],
+  "sea": false,
+  "note": "한라산 정상 화구호",
+  "src": "https://ko.wikipedia.org/wiki/한라산"
+ },
+ {
+  "id": "baegundae",
+  "name": "북한산 백운대",
+  "region": "한국",
+  "area": "경기 고양",
+  "lat": 37.6586,
+  "lon": 126.978,
+  "acts": [
+   "hike"
+  ],
+  "sea": false,
+  "note": "북한산 정상",
+  "src": "https://www.openstreetmap.org/node/5515194671"
+ },
+ {
+  "id": "woraksan",
+  "name": "월악산 영봉",
+  "region": "한국",
+  "area": "충북 제천",
+  "lat": 36.8861,
+  "lon": 128.1058,
+  "acts": [
+   "hike"
+  ],
+  "sea": false,
+  "note": "월악산 정상",
+  "src": "https://www.openstreetmap.org/node/7972716276"
+ },
+ {
+  "id": "gayasan",
+  "name": "가야산 상왕봉",
+  "region": "한국",
+  "area": "경북 성주",
+  "lat": 35.8236,
+  "lon": 128.1206,
+  "acts": [
+   "hike"
+  ],
+  "sea": false,
+  "note": "가야산 정상",
+  "src": "https://www.openstreetmap.org/node/5750034440"
+ },
+ {
+  "id": "mudeungsan",
+  "name": "무등산 천왕봉",
+  "region": "한국",
+  "area": "광주",
+  "lat": 35.1244,
+  "lon": 127.0091,
+  "acts": [
+   "hike"
+  ],
+  "sea": false,
+  "note": "무등산 정상부",
+  "src": "https://www.openstreetmap.org/node/5204274494"
+ },
+ {
+  "id": "wolchulsan",
+  "name": "월출산 천황봉",
+  "region": "한국",
+  "area": "전남 영암",
+  "lat": 34.7666,
+  "lon": 126.704,
+  "acts": [
+   "hike"
+  ],
+  "sea": false,
+  "note": "월출산 정상",
+  "src": "https://www.openstreetmap.org/node/7972724224"
+ },
+ {
+  "id": "naejangsan",
+  "name": "내장산 신선봉",
+  "region": "한국",
+  "area": "전북 순창",
+  "lat": 35.4783,
+  "lon": 126.889,
+  "acts": [
+   "hike"
+  ],
+  "sea": false,
+  "note": "내장산 봉우리",
+  "src": "https://www.openstreetmap.org/node/5750036192"
+ },
+ {
+  "id": "hongdo",
+  "name": "홍도",
+  "region": "한국",
+  "area": "전남 신안",
+  "lat": 34.6914,
+  "lon": 125.2003,
+  "acts": [
+   "fishing"
+  ],
+  "sea": true,
+  "note": "서해 도서 지역, 좌표는 섬 중심 기준",
+  "src": "https://www.openstreetmap.org/relation/9157486"
+ },
+ {
+  "id": "gageodo",
+  "name": "가거도",
+  "region": "한국",
+  "area": "전남 신안",
+  "lat": 34.0716,
+  "lon": 125.1084,
+  "acts": [
+   "fishing"
+  ],
+  "sea": true,
+  "note": "국토 서남단 섬, 좌표는 섬 중심 기준",
+  "src": "https://www.openstreetmap.org/relation/9157487"
+ },
+ {
+  "id": "heuksando",
+  "name": "흑산도",
+  "region": "한국",
+  "area": "전남 신안",
+  "lat": 34.6609,
+  "lon": 125.4061,
+  "acts": [
+   "fishing"
+  ],
+  "sea": true,
+  "note": "서남해 섬, 좌표는 섬 중심 기준",
+  "src": "https://www.openstreetmap.org/relation/9157488"
+ },
+ {
+  "id": "geomundo",
+  "name": "거문도",
+  "region": "한국",
+  "area": "전남 여수",
+  "lat": 34.0476,
+  "lon": 127.3176,
+  "acts": [
+   "fishing"
+  ],
+  "sea": true,
+  "note": "남해 군도, 좌표는 군도 중심 기준",
+  "src": "https://www.openstreetmap.org/relation/21391309"
+ },
+ {
+  "id": "yokjido",
+  "name": "욕지도",
+  "region": "한국",
+  "area": "경남 통영",
+  "lat": 34.6319,
+  "lon": 128.2511,
+  "acts": [
+   "fishing"
+  ],
+  "sea": true,
+  "note": "남해 섬, 좌표는 섬 중심 기준",
+  "src": "https://www.openstreetmap.org/relation/11591061"
+ },
+ {
+  "id": "nanji-camp",
+  "name": "난지캠핑장",
+  "region": "한국",
+  "area": "서울 마포",
+  "lat": 37.5698,
+  "lon": 126.8722,
+  "acts": [
+   "camping"
+  ],
+  "sea": false,
+  "note": "한강공원 내 캠핑장",
+  "src": "https://www.openstreetmap.org/way/474325902"
+ },
+ {
+  "id": "jaraseom",
+  "name": "자라섬",
+  "region": "한국",
+  "area": "경기 가평",
+  "lat": 37.814,
+  "lon": 127.528,
+  "acts": [
+   "camping"
+  ],
+  "sea": false,
+  "note": "북한강 섬, 좌표는 섬 기준",
+  "src": "https://www.openstreetmap.org/way/500817236"
+ },
+ {
+  "id": "apt-rktl",
+  "name": "울진공항 (RKTL)",
+  "region": "한국",
+  "area": "경북 울진",
+  "lat": 36.777,
+  "lon": 129.4619,
+  "acts": [
+   "aviation"
+  ],
+  "sea": false,
+  "note": "ICAO RKTL, OurAirports 분류 소형 공항",
+  "src": "https://ourairports.com/airports/RKTL/"
+ },
+ {
+  "id": "apt-rkjb",
+  "name": "무안국제공항 (RKJB)",
+  "region": "한국",
+  "area": "전남 무안",
+  "lat": 34.9914,
+  "lon": 126.3828,
+  "acts": [
+   "aviation"
+  ],
+  "sea": false,
+  "note": "ICAO RKJB, OurAirports 분류 대형 공항",
+  "src": "https://ourairports.com/airports/RKJB/"
+ },
+ {
+  "id": "apt-rkny",
+  "name": "양양국제공항 (RKNY)",
+  "region": "한국",
+  "area": "강원 양양",
+  "lat": 38.0605,
+  "lon": 128.6698,
+  "acts": [
+   "aviation"
+  ],
+  "sea": false,
+  "note": "ICAO RKNY, OurAirports 분류 대형 공항",
+  "src": "https://ourairports.com/airports/RKNY/"
+ },
+ {
+  "id": "apt-rkpd",
+  "name": "정석비행장 (RKPD)",
+  "region": "한국",
+  "area": "제주",
+  "lat": 33.3996,
+  "lon": 126.712,
+  "acts": [
+   "aviation"
+  ],
+  "sea": false,
+  "note": "ICAO RKPD, OurAirports 분류 중형 공항",
+  "src": "https://ourairports.com/airports/RKPD/"
+ },
+ {
+  "id": "apt-rknn",
+  "name": "강릉공항 (RKNN)",
+  "region": "한국",
+  "area": "강원 강릉",
+  "lat": 37.7536,
+  "lon": 128.9439,
+  "acts": [
+   "aviation"
+  ],
+  "sea": false,
+  "note": "ICAO RKNN, OurAirports 분류 중형 공항",
+  "src": "https://ourairports.com/airports/RKNN/"
+ },
+ {
+  "id": "apt-rkta",
+  "name": "태안공항 (RKTA)",
+  "region": "한국",
+  "area": "충남 태안",
+  "lat": 36.5938,
+  "lon": 126.2966,
+  "acts": [
+   "aviation"
+  ],
+  "sea": false,
+  "note": "ICAO RKTA, OurAirports 분류 소형 공항",
+  "src": "https://ourairports.com/airports/RKTA/"
+ },
+ {
+  "id": "apt-rkte",
+  "name": "성무공항 (RKTE)",
+  "region": "한국",
+  "area": "충북 청주",
+  "lat": 36.5682,
+  "lon": 127.5,
+  "acts": [
+   "aviation"
+  ],
+  "sea": false,
+  "note": "ICAO RKTE, OurAirports 분류 소형 공항",
+  "src": "https://ourairports.com/airports/RKTE/"
+ },
+ {
+  "id": "apt-rkpu",
+  "name": "울산공항 (RKPU)",
+  "region": "한국",
+  "area": "울산",
+  "lat": 35.5935,
+  "lon": 129.352,
+  "acts": [
+   "aviation"
+  ],
+  "sea": false,
+  "note": "ICAO RKPU, OurAirports 분류 중형 공항",
+  "src": "https://ourairports.com/airports/RKPU/"
+ }
+]
