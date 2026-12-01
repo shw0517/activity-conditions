@@ -1,6 +1,6 @@
 // 별·은하수 사진. 관문 순서: 1 하늘(밝기·구름·비) → 2 달 → 3 대기·장비 → 4 대상(은하수).
-import { sunAlt, skyPhase, moonPos, moonIllum, gcPos } from '../engine/astro.js?v=20261202024940';
-import { dirName } from './diving.js?v=20261202024940';
+import { sunAlt, skyPhase, moonPos, moonIllum, gcPos } from '../engine/astro.js?v=20261202025209';
+import { dirName } from './diving.js?v=20261202025209';
 
 export const LIMITS = {
   cloud: [15, 35, 60],   // %
@@ -33,7 +33,7 @@ export default {
         if (ph.id === 'astro') out.push({ level: 1, label: '하늘 밝기', value: '천문 박명', effect: '지평선 쪽이 아직 밝습니다. 은하수 대비가 낮습니다.' });
         const c = v.cloud[i];
         const cl = c <= LIMITS.cloud[0] ? 0 : c <= LIMITS.cloud[1] ? 1 : c <= LIMITS.cloud[2] ? 2 : 3;
-        out.push({ level: cl, label: '구름', value: `${f0(c)}% (낮은 ${f0(v.cloudLow[i])}, 중간 ${f0(v.cloudMid[i])}, 높은 ${f0(v.cloudHigh[i])})`,
+        out.push({ level: cl, num: c, lim: LIMITS.cloud, unit: '%', label: '구름', value: `${f0(c)}% (낮은 ${f0(v.cloudLow[i])}, 중간 ${f0(v.cloudMid[i])}, 높은 ${f0(v.cloudHigh[i])})`,
           effect: cl === 0 ? '하늘이 대부분 열려 있습니다.'
             : (v.cloudHigh[i] > v.cloudLow[i] ? '높은 엷은 구름이 많아 별빛이 흐려지고 빛 번짐이 생깁니다.' : '낮은 구름이 하늘 일부를 가립니다.') });
         if ((v.rain[i] ?? 0) > 0.1) out.push({ level: 3, label: '강수', value: `시간당 ${f1(v.rain[i])}mm`, effect: '비가 예보된 시간입니다. 촬영 불가.' });
@@ -71,7 +71,7 @@ export default {
         const aod = v.aod?.[i], pm = v.pm25?.[i];
         if (aod != null || pm != null) {
           const al = aod != null ? (aod < 0.1 ? 0 : aod < 0.2 ? 1 : aod < 0.4 ? 2 : 3) : (pm < 15 ? 0 : pm < 35 ? 1 : pm < 75 ? 2 : 3);
-          out.push({ level: al, label: '미세먼지·연무', value: `${aod != null ? `AOD ${aod.toFixed(2)}` : ''}${aod != null && pm != null ? ', ' : ''}${pm != null ? `초미세먼지 ${f0(pm)}㎍/㎥` : ''}`,
+          out.push({ level: al, ...(aod != null ? { num: aod, lim: [0.1, 0.2, 0.4], unit: '' } : {}), label: '미세먼지·연무', value: `${aod != null ? `AOD ${aod.toFixed(2)}` : ''}${aod != null && pm != null ? ', ' : ''}${pm != null ? `초미세먼지 ${f0(pm)}㎍/㎥` : ''}`,
             effect: al === 0 ? '대기가 투명합니다. 구름만 없으면 은하수가 선명합니다.'
               : al === 1 ? '약간 뿌옇습니다. 지평선 근처 별이 흐려집니다.'
               : '구름이 없어도 하늘이 뿌옇게 막힙니다. 은하수 대비가 크게 떨어지고 도시 불빛이 퍼집니다.' });

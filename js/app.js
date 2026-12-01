@@ -1,25 +1,25 @@
 // 화면 흐름: 앱 이름 → 장소(지도)로 볼까/활동으로 볼까 → 상세(판정 → 시간 프로필 → 관문별 근거 → 그림)
 // 앱 화면 글은 정보 전달용이다: 결론은 "~입니다"체, 근거는 개조식.
-import { PLACES, placeById, pointId, loadSpots } from './places.js?v=20261202024940';
-import { ACTIVITIES, activityById } from './activities/index.js?v=20261202024940';
-import { fetchConditions, SOURCE_CREDIT, AIR_CREDIT } from './sources/openmeteo.js?v=20261202024940';
-import { derive, buildDays, nextSummary, bestWindow, summarize, LEVELS, local, hhmm, agreement, farLabel } from './engine/engine.js?v=20261202024940';
-import { SKILLS, skillOf, setSkill, skillInfo, criteriaRows } from './engine/skill.js?v=20261202024940';
-import { lineChart, lineChartFull, compass, tideChart, skyChart, nightFacts, nightFull } from './ui/graphics.js?v=20261202024940';
-import { mountMap, latestCloudTime, baseSwitch, ACT_COLOR } from './ui/map.js?v=20261202024940';
-import { buildField, waveWord, MIN_ZOOM } from './ui/quickmaps.js?v=20261202024940';
-import { openViewer } from './ui/viewer.js?v=20261202024940';
-import { sectionsOf } from './activities/hub.js?v=20261202024940';
-import { GUIDES } from './activities/guides.js?v=20261202024940';
-import { diagram } from './ui/diagrams.js?v=20261202024940';
-import { droneGuideHtml, wireDroneGuide } from './ui/droneguide.js?v=20261202024940';
-import { gearArt } from './ui/gearart.js?v=20261202024940';
-import { typesOf, myGear, saveGear, overdue, spec } from './gear.js?v=20261202024940';
-import { renderTools, wireTools, TOOLS } from './ui/tools.js?v=20261202024940';
-import { moonPos, gcPos, sunAlt, moonIllum, sunTimes } from './engine/astro.js?v=20261202024940';
+import { PLACES, placeById, pointId, loadSpots } from './places.js?v=20261202025209';
+import { ACTIVITIES, activityById } from './activities/index.js?v=20261202025209';
+import { fetchConditions, SOURCE_CREDIT, AIR_CREDIT } from './sources/openmeteo.js?v=20261202025209';
+import { derive, buildDays, nextSummary, bestWindow, summarize, LEVELS, local, hhmm, agreement, farLabel } from './engine/engine.js?v=20261202025209';
+import { SKILLS, skillOf, setSkill, skillInfo, criteriaRows } from './engine/skill.js?v=20261202025209';
+import { lineChart, lineChartFull, compass, tideChart, skyChart, nightFacts, nightFull } from './ui/graphics.js?v=20261202025209';
+import { mountMap, latestCloudTime, baseSwitch, ACT_COLOR } from './ui/map.js?v=20261202025209';
+import { buildField, waveWord, MIN_ZOOM } from './ui/quickmaps.js?v=20261202025209';
+import { openViewer } from './ui/viewer.js?v=20261202025209';
+import { sectionsOf } from './activities/hub.js?v=20261202025209';
+import { GUIDES } from './activities/guides.js?v=20261202025209';
+import { diagram } from './ui/diagrams.js?v=20261202025209';
+import { droneGuideHtml, wireDroneGuide } from './ui/droneguide.js?v=20261202025209';
+import { gearArt } from './ui/gearart.js?v=20261202025209';
+import { typesOf, myGear, saveGear, overdue, spec } from './gear.js?v=20261202025209';
+import { renderTools, wireTools, TOOLS } from './ui/tools.js?v=20261202025209';
+import { moonPos, gcPos, sunAlt, moonIllum, sunTimes } from './engine/astro.js?v=20261202025209';
 
 const APP_NAME = '액티비티 조건';   // 가칭
-const BUILD = '20261202024940';   // tools/stamp.py 가 올릴 때마다 바꾼다
+const BUILD = '20261202025209';   // tools/stamp.py 가 올릴 때마다 바꾼다
 
 // 새 버전 확인: 폰이 옛 파일을 들고 있으면 알리고, 누르면 새 주소로 다시 연다(주소가 바뀌면 새로 받는다)
 if (BUILD !== 'dev') fetch(`version.json?t=${Date.now()}`, { cache: 'no-store' }).then(r => r.json()).then(({ v }) => {
@@ -571,7 +571,7 @@ function activitySection(a, secId, item) {
       document.getElementById('skyname').textContent = p.name;
       const box = document.getElementById('csky');
       sky?.dispose(); box.innerHTML = '';
-      import('./ui/sky3d.js?v=20261202024940').then(mm => mm.mountSky(box, { lat: p.lat, lon: p.lon, ms: tonight() })).then(c => { sky = c; }).catch(() => { box.innerHTML = '<p class="muted" style="padding:16px">3D 하늘을 열지 못했습니다.</p>'; });
+      import('./ui/sky3d.js?v=20261202025209').then(mm => mm.mountSky(box, { lat: p.lat, lon: p.lon, ms: tonight() })).then(c => { sky = c; }).catch(() => { box.innerHTML = '<p class="muted" style="padding:16px">3D 하늘을 열지 못했습니다.</p>'; });
     };
     if (a.id === 'astrophoto') document.getElementById('csky').innerHTML = '<p class="muted" style="padding:16px">장소를 고르면 그곳의 오늘 밤 하늘이 나옵니다.</p>';
     const markMode = id => document.querySelectorAll('[data-mode]').forEach(x => x.classList.toggle('on', x.dataset.mode === id));
@@ -646,9 +646,8 @@ function activitySection(a, secId, item) {
       const link = `#/detail/${encodeURIComponent(p.id)}/${a.id}`;
       box.innerHTML = `<section class="panel verdict" data-lv="${h.level}">
           <div class="v-top"><span class="v-icon">${icon(LV_ICON[h.level])}</span><div><div class="v-word">${sum.verdict}</div><div class="v-when">${esc(p.name)} · ${dayLabel(L)} ${String(L.h).padStart(2, '0')}:00 기준</div></div></div>
-          <p class="v-text">${esc(sum.text)}</p>
-          <ul class="check">${h.gates.map((g, k) => { const skip = h.blockedAt >= 0 && k > h.blockedAt; const w = g.items.length ? g.items.reduce((x, y) => (y.level > x.level ? y : x)) : null;
-            return `<li data-lv="${g.level}" class="${skip ? 'skip' : ''}">${icon(LV_ICON[g.level])}<b>${g.name}</b><span>${w ? esc(`${w.label} ${w.value}`) : '-'}</span><em>${skip ? '참고' : GATE_STATE[g.level]}</em></li>`; }).join('')}</ul>
+          ${verdictCore(a, h)}
+          ${h.blockedAt >= 0 ? `<p class="v-sub">${esc(sum.text)}</p>` : ''}
           <div class="v-best">${best.level >= 3 ? `오늘은 ${a.verdicts[3]} 상태가 이어집니다.` : `${di === 0 ? '오늘' : dayLabel(day.label)} 최적 시간 <b>${hhmm(best.from, data.offset)}~${hhmm(best.to, data.offset)}</b> · ${a.verdicts[best.level]}`}</div>
         </section>
         <div class="days" role="list">${days.map((d, k) => `<a class="day ${k === di ? 'on' : ''}" role="listitem" href="${link}"><span>${k === 0 ? '오늘' : dayLabel(d.label)}</span><b data-lv="${d.best.level}">${a.verdicts[d.best.level].split(' ')[1]}</b></a>`).join('')}</div>
@@ -1165,12 +1164,8 @@ async function detail(pid, aid) {
           <span class="v-icon">${icon(LV_ICON[h.level])}</span>
           <div><div class="v-word">${sum.verdict}</div><div class="v-when">${dayLabel(L)} ${String(L.h).padStart(2, '0')}:00 기준</div></div>
         </div>
-        <p class="v-text">${esc(sum.text)}</p>
-        <ul class="check">${h.gates.map((g, k) => {
-          const skip = h.blockedAt >= 0 && k > h.blockedAt;
-          const worst = g.items.length ? g.items.reduce((x, y) => (y.level > x.level ? y : x)) : null;
-          return `<li data-lv="${g.level}" class="${skip ? 'skip' : ''}">${icon(LV_ICON[g.level])}<b>${g.name}</b><span>${worst ? esc(`${worst.label} ${worst.value}`) : '-'}</span><em>${skip ? '참고' : GATE_STATE[g.level]}</em></li>`;
-        }).join('')}</ul>
+        ${verdictCore(a, h)}
+        ${h.blockedAt >= 0 ? `<p class="v-sub">${esc(sum.text)}</p>` : ''}
         <div class="v-best">${best.level >= 3 ? `이 날은 ${a.verdicts[3]} 상태가 이어집니다. 다른 날짜를 확인하십시오.`
           : `이 날 최적 시간 <b>${hhmm(best.from, data.offset)}~${hhmm(best.to, data.offset)}</b> · ${a.verdicts[best.level]} · ${best.count}시간`}</div>
         ${(() => { const ag = agreement(data, h.i, ['astrophoto', 'skydive', 'aviation', 'paraglide', 'camping'].includes(a.id)), far = farLabel(di);
@@ -1200,7 +1195,7 @@ async function detail(pid, aid) {
         <div class="panel-h"><h2>판정 근거</h2><small>관문 순서대로 확인합니다</small></div>
         ${h.gates.map((g, k) => {
           const skip = h.blockedAt >= 0 && k > h.blockedAt;
-          return `<details class="gate" data-lv="${g.level}" ${skip ? '' : 'open'}>
+          return `<details class="gate" data-lv="${g.level}" ${!skip && g.level >= 2 ? 'open' : ''}>
             <summary><span class="n">${k + 1}</span><b>${g.name}</b>${badge(skip ? 1 : g.level, skip ? '참고' : GATE_STATE[g.level])}${icon('caret-down').replace('ph ', 'ph caret ')}</summary>
             ${skip ? `<p class="note-skip">${h.gates[h.blockedAt].name} 관문에서 막혀 판정에 쓰지 않았습니다.</p>` : ''}
             <ul class="items">${g.items.map(it => `<li data-lv="${it.level}"><i></i><span class="k">${esc(it.label)}</span><span class="v">${esc(it.value)}</span><p>${esc(it.effect)}</p></li>`).join('')}</ul>
@@ -1217,6 +1212,7 @@ async function detail(pid, aid) {
       <div data-pane="sky"><div id="slot-sky"></div></div>
       ${astro ? `<section class="panel" data-pane="shoot" id="shoot">${shootPanel(h)}</section>` : ''}
 
+      ${heatTable(a, day, data, hi)}
       <h2 class="sec-title" data-pane="charts">시간별 값 <small>그림을 누르면 크게 봅니다</small></h2>
       <section class="figs" data-pane="charts">
         ${a.id === 'astrophoto' && skyFailed ? skyChart(h.ms, pl, data.offset) : ''}
@@ -1236,6 +1232,7 @@ async function detail(pid, aid) {
     host.querySelectorAll('[data-pane-btn]').forEach(b => b.onclick = () => { pane = b.dataset.paneBtn; showPane(); });
     setTimeout(showPane);
     host.querySelectorAll('[data-day]').forEach(b => b.onclick = () => { di = +b.dataset.day; hi = null; render(); });
+    host.querySelectorAll('.check.gauged [data-gate]').forEach(li => li.onclick = () => { const d = host.querySelectorAll('details.gate')[+li.dataset.gate]; if (!d) return; d.open = true; if (pane !== 'all' && pane !== 'why') { pane = 'why'; showPane(); } d.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
     host.querySelectorAll('[data-skill]').forEach(b => b.onclick = () => { setSkill(a.id, b.dataset.skill); const keep = di; days = buildDays(a, data, pl); di = Math.min(keep, days.length - 1); render(); });
     host.querySelector('[data-crit]')?.addEventListener('click', () => { const c = host.querySelector('#crit'); if (!c) return; c.open = true; if (pane !== 'all' && pane !== 'why') { pane = 'why'; showPane(); } c.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
     host.querySelectorAll('[data-hr]').forEach(b => b.onclick = () => { hi = +b.dataset.hr; render(); });
@@ -1350,7 +1347,7 @@ async function detail(pid, aid) {
       </div>
       <p class="note">선택한 시간의 하늘입니다. 지평선 아래 흙빛 부분은 땅에 가려 보이지 않는 하늘입니다. 카메라 보기는 휴대폰에서 방향 센서와 카메라 허락이 필요하며, 나침반 오차로 몇 도 어긋날 수 있습니다. 별 배경: NASA/GSFC Scientific Visualization Studio, Gaia DR2: ESA/Gaia/DPAC.</p>`;
     const wrap = skyEl.querySelector('.skywrap'), box = skyEl.querySelector('.sky3d');
-    import('./ui/sky3d.js?v=20261202024940').then(m => m.mountSky(box, { lat: p.lat, lon: p.lon, ms: curMs }))
+    import('./ui/sky3d.js?v=20261202025209').then(m => m.mountSky(box, { lat: p.lat, lon: p.lon, ms: curMs }))
       .then(c => { box.querySelector('.skel')?.remove(); skyCtl = c; c.setTime(curMs); })
       .catch(() => { skyFailed = true; skyEl.remove(); skyEl = null; render(); });
     const modeBtns = skyEl.querySelectorAll('[data-mode]');
@@ -1439,6 +1436,55 @@ async function detail(pid, aid) {
     }
   }
   render();
+}
+
+// ---- 3층 화면: 1층 결론 한 줄(결정적 숫자 vs 기준), 2층 기준선 막대, 3층 시간×항목 비교표 ----
+const fmtN = x => (x == null ? '-' : Math.abs(x) >= 10 ? String(Math.round(x)) : (Math.round(x * 10) / 10).toString());
+// 기준선과 같아 보이는 값(0.52 → 0.5)은 둘째 자리까지 보여 "기준 넘음"이 어색하지 않게
+const fmtIt = it => (it.num == null ? it.value : `${it.lim && it.num < 10 && it.lim.some(l => Math.abs(l - Math.round(it.num * 10) / 10) < 1e-9 && Math.abs(l - it.num) > 1e-9) ? it.num.toFixed(2) : fmtN(it.num)}${it.unit || ''}`);
+// 판정을 가른 항목: 막힌 관문의 항목, 없으면 가장 나쁜 항목(같으면 숫자 기준이 있는 것)
+function keyItem(h) {
+  if (h.blockedAt >= 0) return h.gates[h.blockedAt].items.find(x => x.level >= 3);
+  const all = h.gates.flatMap(g => g.items);
+  const top = Math.max(...all.map(x => x.level));
+  return all.filter(x => x.level === top).sort((x, y) => (y.lim ? 1 : 0) - (x.lim ? 1 : 0))[0];
+}
+function limText(it, a) {
+  if (!it?.lim || it.num == null) return '';
+  const [x, y, z] = it.lim, u = it.unit || '', sk = skillInfo(a.id).name;
+  if (it.num <= x) return `${sk} 기준 ${x}${u}까지 좋음`;
+  if (it.num <= y) return `${sk} 기준 ${x}${u} 넘음`;
+  if (it.num <= z) return `${sk} 기준 ${y}${u} 넘음`;
+  return `${sk} 기준 ${z}${u} 넘음`;
+}
+function gauge(it) {
+  if (!it?.lim || it.num == null) return '';
+  const [x, y, z] = it.lim, max = Math.max(z * 1.35, it.num * 1.05), pc = v => Math.max(0, Math.min(100, (v / max) * 100));
+  return `<span class="gauge" aria-hidden="true"><i data-lv="0" style="width:${pc(x)}%"></i><i data-lv="1" style="width:${pc(y) - pc(x)}%"></i><i data-lv="2" style="width:${pc(z) - pc(y)}%"></i><i data-lv="3" style="width:${100 - pc(z)}%"></i><em style="left:${pc(it.num)}%"></em></span>`;
+}
+// 1층 + 2층: 결론 한 줄과 관문별 대표 항목 막대
+function verdictCore(a, h) {
+  const k = keyItem(h), lt = limText(k, a);
+  const rows = h.gates.map((g, n) => {
+    const skip = h.blockedAt >= 0 && n > h.blockedAt;
+    const w = g.items.length ? g.items.reduce((x, y) => (y.level > x.level || (y.level === x.level && y.lim && !x.lim) ? y : x)) : null;
+    return `<li data-lv="${g.level}" class="${skip ? 'skip' : ''}" data-gate="${n}">${icon(LV_ICON[g.level])}<b>${g.name}</b><span class="cv">${w ? `${esc(w.label)} <strong>${esc(fmtIt(w))}</strong>` : '-'}</span><em>${skip ? '참고' : GATE_STATE[g.level]}</em>${w && w.lim && !skip ? gauge(w) : ''}</li>`;
+  }).join('');
+  return `${k ? `<p class="v-key">${esc(k.label)} <strong>${esc(fmtIt(k))}</strong>${lt ? `<span> · ${esc(lt)}</span>` : `<span> · ${['좋음', '보통', '주의', '나쁨'][k.level]}</span>`}</p>` : ''}
+    <ul class="check gauged">${rows}</ul>`;
+}
+// 3층: 시간×항목 비교표. 칸 색은 그 그래프의 기준선으로 정한다(선을 넘은 만큼 나빠짐).
+function heatTable(a, day, data, hi) {
+  const v = data.v, hrs = day.hours;
+  const rows = a.charts.filter(c => v[c.key] && c.heat !== false && hrs.some(h => v[c.key][h.i] != null));
+  if (!rows.length) return '';
+  const lvOf = (c, x) => { if (x == null || !c.lines?.length) return ''; const n = c.lines.length, over = c.invert ? c.lines.filter(l => x < l).length : c.lines.filter(l => x > l).length; return String(Math.min(3, Math.round(over * 3 / n))); };
+  const val = (c, x) => (x == null ? '' : c.key === 'vis' ? fmtN(x / 1000) : fmtN(x));
+  return `<section class="panel heat" data-pane="charts"><div class="panel-h"><h2>시간 × 항목 한눈에</h2><small>같은 시각의 값을 세로로 맞춰 봅니다 · 색은 기준선 대비</small></div>
+    <div class="heat-scroll"><table><thead><tr><th></th>${hrs.map((h, k) => `<th class="${k === hi ? 'on' : ''}">${local(h.ms, data.offset).h}</th>`).join('')}</tr></thead><tbody>
+      <tr class="vrow"><th>판정</th>${hrs.map((h, k) => `<td data-lv="${h.level}" class="${k === hi ? 'on' : ''}"><i></i></td>`).join('')}</tr>
+      ${rows.map(c => `<tr><th>${esc(c.label)}<small>${esc(c.key === 'vis' ? 'km' : c.unit || '')}</small></th>${hrs.map((h, k) => { const x = v[c.key][h.i], l = lvOf(c, x); return `<td ${l ? `data-lv="${l}"` : ''} class="${k === hi ? 'on' : ''}">${val(c, x)}</td>`; }).join('')}</tr>`).join('')}
+    </tbody></table></div></section>`;
 }
 
 // 판정 기준 표: 지금 고른 실력 기준의 숫자. 배율을 쓰지 않는 안전 기준은 그대로 적는다.

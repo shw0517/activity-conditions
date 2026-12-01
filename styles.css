@@ -826,3 +826,31 @@ details.guidewrap > summary .caret { margin-left: auto; color: var(--fg-3); tran
 details.guidewrap[open] > summary .caret { transform: rotate(180deg); }
 details.guidewrap .guide { padding-bottom: 8px; border-top: 1px solid var(--line); }
 .cp-res[hidden] { display: none; }
+
+/* ---- 3층 화면 ---- */
+.v-key { margin: 2px 0 0; font-size: var(--fs-lg, 18px); line-height: 1.45; color: var(--fg); }
+.v-key strong { font-weight: 750; font-variant-numeric: tabular-nums; }
+.v-key span { color: var(--fg-2); font-size: var(--fs-md); }
+.v-sub { margin: 0; font-size: var(--fs-sm); line-height: 1.6; color: var(--fg-2); }
+.check.gauged li { cursor: pointer; align-items: center; }
+.check.gauged li:hover { background: var(--surface-2, rgba(127,127,127,.06)); }
+.check.gauged .cv strong { color: var(--fg); font-weight: 700; font-variant-numeric: tabular-nums; }
+.check.gauged .gauge { grid-column: 2 / -1; }
+.gauge { position: relative; display: flex; height: 6px; border-radius: 3px; overflow: visible; margin: 2px 0 2px; }
+.gauge i { display: block; height: 100%; background: var(--c); opacity: .28; }
+.gauge i:first-child { border-radius: 3px 0 0 3px; } .gauge i:nth-child(4) { border-radius: 0 3px 3px 0; }
+.gauge em { position: absolute; top: -4px; width: 3px; height: 14px; margin-left: -1.5px; border-radius: 2px; background: var(--fg); box-shadow: 0 0 0 2px var(--surface); }
+.heat { padding-bottom: 12px; }
+.heat-scroll { overflow-x: auto; margin: 0 -4px; padding: 0 4px; scrollbar-width: thin; }
+.heat table { border-collapse: separate; border-spacing: 2px; font-size: var(--fs-xs); font-variant-numeric: tabular-nums; min-width: 100%; }
+.heat th { position: sticky; left: 0; background: var(--surface); text-align: left; font-weight: 600; color: var(--fg-2); white-space: nowrap; padding: 4px 8px 4px 0; z-index: 1; }
+.heat th small { display: block; font-weight: 400; color: var(--fg-3); font-size: 10px; }
+.heat thead th { position: static; text-align: center; color: var(--fg-3); font-weight: 500; padding: 2px 0; }
+.heat thead th.on { color: var(--fg); font-weight: 700; }
+.heat td { min-width: 34px; height: 30px; text-align: center; border-radius: 5px; background: var(--line); color: var(--fg); }
+.heat td[data-lv] { background: var(--cb); }
+.heat td.on { outline: 2px solid var(--fg); outline-offset: -2px; }
+.heat .vrow td i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
+.heat { min-width: 0; max-width: 100%; overflow: hidden; }
+.heat-scroll { max-width: 100%; }
+.heat table { min-width: 0; width: max-content; }

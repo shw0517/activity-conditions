@@ -1,10 +1,10 @@
 // 프리다이빙(스쿠버는 scuba.js가 같은 관문을 기준만 바꿔 쓴다). 관문 순서: 1 날씨 → 2 바다 → 3 물속.
 // 앞 관문에서 막히면 결론은 그 관문에서 나온다. 근거마다 값, 영향, 다른 요인과의 연관을 적는다.
 // 기준값은 사용자(프리다이버) 기준이 기본이다: 비가 오면 입수하지 않는다.
-import { sunAlt } from '../engine/astro.js?v=20261202024940';
-import { spec } from '../gear.js?v=20261202024940';
-import { th } from '../engine/skill.js?v=20261202024940';
-import { suitAdvice, waterFeel, coldUpwelling, shoreWind, tideTalk } from '../engine/sea.js?v=20261202024940';
+import { sunAlt } from '../engine/astro.js?v=20261202025209';
+import { spec } from '../gear.js?v=20261202025209';
+import { th } from '../engine/skill.js?v=20261202025209';
+import { suitAdvice, waterFeel, coldUpwelling, shoreWind, tideTalk } from '../engine/sea.js?v=20261202025209';
 
 export const LIMITS = {
   rain: { block: 0.3, warn: 0.1 },   // mm/h
@@ -60,7 +60,7 @@ export default {
         const w = v.wave[i], wd = v.waveDir[i], wp = v.wavePeriod[i];
         const W = th(act, LIMITS.wave), wl = w <= W[0] ? 0 : w <= W[1] ? 1 : w <= W[2] ? 2 : 3;
         out.push({
-          level: wl, label: '파도', value: `${f1(w)}m, ${dirName(wd)}쪽에서, 주기 ${f0(wp)}초`,
+          level: wl, num: w, lim: W, unit: 'm', label: '파도', value: `${f1(w)}m, ${dirName(wd)}쪽에서, 주기 ${f0(wp)}초`,
           effect: wl === 0 ? '수면이 잔잔합니다. 입수와 수면 휴식이 수월합니다.'
             : wl === 1 ? '수면 출렁임이 있습니다. 부이를 잡고 호흡을 고르기가 다소 어렵습니다.'
             : wl === 2 ? '수면이 거칩니다. 입출수와 수면 휴식이 어렵고 얕은 곳은 쓸림이 있습니다.'
@@ -80,7 +80,7 @@ export default {
         const WI = th(act, LIMITS.wind), wil = wi < WI[0] ? 0 : wi < WI[1] ? 1 : 2;
         const same = wi >= 4 && wd != null && angleDiff(wdir, wd) < 45;
         out.push({
-          level: wil, label: '바람', value: `${f1(wi)}m/s, ${dirName(wdir)}풍, 돌풍 ${f1(v.gust[i])}m/s`,
+          level: wil, num: wi, lim: [WI[0], WI[1], LIMITS.windStorm], unit: 'm/s', label: '바람', value: `${f1(wi)}m/s, ${dirName(wdir)}풍, 돌풍 ${f1(v.gust[i])}m/s`,
           effect: (wil === 0 ? '수면 잔물결이 적습니다.' : '수면에 잔물결과 물보라가 생겨 수면 호흡이 불편합니다.')
             + (same ? ' 바람과 파도 방향이 같아 파도가 커지는 중입니다.' : ''),
         });
@@ -100,7 +100,7 @@ export default {
         const c = v.current[i];
         if (c != null) {
           const C = th(act, LIMITS.current), cl = c < C[0] ? 0 : c < C[1] ? 1 : 2;
-          out.push({ level: cl, label: '해류', value: `${c.toFixed(2)}m/s, ${dirName(v.currentDir[i])}쪽으로`,
+          out.push({ level: cl, num: c, lim: [C[0], C[1], +(C[1] * 1.6).toFixed(2)], unit: 'm/s', label: '해류', value: `${c.toFixed(2)}m/s, ${dirName(v.currentDir[i])}쪽으로`,
             effect: (cl === 0 ? '흐름이 약합니다.' : cl === 1 ? '수면 휴식 중 부이 줄이 끌리는 정도입니다.' : '수평 이동이 생깁니다. 부이 고정과 보트 지원이 필요합니다.')
               + ' 8km 격자 모델 값이며 포인트 조류와 다를 수 있습니다.' });
         }
