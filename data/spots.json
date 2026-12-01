@@ -1902,5 +1902,5658 @@
    }
   ],
   "hidden": true
+ },
+ {
+  "id": "maeda-blue-cave",
+  "name": "마에다곶 푸른동굴",
+  "aliases": [
+   "Cape Maeda Blue Cave",
+   "青の洞窟",
+   "Ao no Dokutsu",
+   "오키나와",
+   "Okinawa",
+   "온나손",
+   "Onna"
+  ],
+  "region": "일본",
+  "area": "오키나와 본섬 온나손",
+  "lat": 26.444,
+  "lon": 127.773,
+  "sea": true,
+  "acts": [
+   "diving",
+   "scuba"
+  ],
+  "acts_src": {
+   "diving": "https://www.klook.com/activity/30585-blue-cave-snorkeling-diving-experience-okinawa/",
+   "scuba": "https://www.klook.com/activity/43060-blue-cave-marine-diving-snorkeling-experience/"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "동굴 깃발 확인: 파랑=입장 가능, 노랑=다이빙 업체 동반 그룹만, 빨강·주황=폐쇄",
+    "src": "https://www.gltjp.com/en/directory/item/11553/"
+   }
+  ],
+  "note": "오키나와 본섬 대표 푸른동굴 스노클링·다이빙 포인트",
+  "coord_src": "https://www.openstreetmap.org/?mlat=26.444&mlon=127.773#map=14/26.444/127.773 (ODbL, 좌표는 기억 기반 근사값이라 확인 필요)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/?mlat=26.444&mlon=127.773#map=14/26.444/127.773 (ODbL, 좌표는 기억 기반 근사값이라 확인 필요)"
+ },
+ {
+  "id": "kerama-tokashiki",
+  "name": "도카시키섬 (케라마 제도)",
+  "aliases": [
+   "Tokashiki",
+   "渡嘉敷島",
+   "Kerama Islands",
+   "케라마",
+   "慶良間",
+   "오키나와",
+   "Okinawa"
+  ],
+  "region": "일본",
+  "area": "오키나와 케라마 제도",
+  "lat": 26.19739,
+  "lon": 127.36433,
+  "sea": true,
+  "acts": [
+   "diving",
+   "scuba"
+  ],
+  "acts_src": {
+   "diving": "https://www.japan.travel/national-parks/parks/keramashoto/see-and-do/marine-sports-activities-on-tokashikijima-zamamijima-islands",
+   "scuba": "https://visitokinawajapan.com/discover/dive-sites-okinawa/kerama-islands-diving/"
+  },
+  "rules": [
+   {
+    "kind": "other",
+    "text": "케라마쇼토 국립공원(2014 지정) 구역이라 공원 규정 적용",
+    "src": "https://www.japan.travel/national-parks/parks/keramashoto/explore/"
+   }
+  ],
+  "note": "나하에서 가까운 케라마 블루 다이빙 섬",
+  "coord_src": "https://www.wikidata.org/wiki/Q1351168",
+  "coord_note": null,
+  "src": "https://www.wikidata.org/wiki/Q1351168"
+ },
+ {
+  "id": "kerama-zamami",
+  "name": "자마미섬 (케라마 제도)",
+  "aliases": [
+   "Zamami",
+   "座間味島",
+   "Kerama Islands",
+   "케라마",
+   "오키나와",
+   "Okinawa"
+  ],
+  "region": "일본",
+  "area": "오키나와 케라마 제도",
+  "lat": 26.22889,
+  "lon": 127.30322,
+  "sea": true,
+  "acts": [
+   "diving",
+   "scuba"
+  ],
+  "acts_src": {
+   "diving": "https://www.japan.travel/national-parks/parks/keramashoto/see-and-do/marine-sports-activities-on-tokashikijima-zamamijima-islands",
+   "scuba": "https://visitokinawajapan.com/discover/dive-sites-okinawa/kerama-islands-diving/"
+  },
+  "rules": [
+   {
+    "kind": "other",
+    "text": "케라마쇼토 국립공원 구역",
+    "src": "https://www.env.go.jp/en/nature/nps/park/kerama/guide/view.html"
+   }
+  ],
+  "note": "겨울 혹등고래와 여름 케라마 블루로 유명한 섬",
+  "coord_src": "https://www.wikidata.org/wiki/Q145373",
+  "coord_note": null,
+  "src": "https://www.wikidata.org/wiki/Q145373"
+ },
+ {
+  "id": "miyako-toriike",
+  "name": "도리이케 (시모지섬)",
+  "aliases": [
+   "Toriike",
+   "通り池",
+   "Shimoji",
+   "下地島",
+   "미야코지마",
+   "Miyakojima",
+   "미야코섬"
+  ],
+  "region": "일본",
+  "area": "오키나와 미야코지마",
+  "lat": 24.8313,
+  "lon": 125.1403,
+  "sea": true,
+  "acts": [
+   "diving",
+   "scuba"
+  ],
+  "acts_src": {
+   "diving": "https://miyako-tour.com/en/plan/diving065",
+   "scuba": "https://www.japan.travel/hk/sports/diving/guides/miyakojima/"
+  },
+  "rules": [],
+  "note": "바다와 수중으로 이어지는 두 연못, 시모지섬 대표 포인트",
+  "coord_src": "https://www.openstreetmap.org/?mlat=24.8313&mlon=125.1403#map=14/24.8313/125.1403 (ODbL, 좌표는 기억 기반 근사값이라 확인 필요)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/?mlat=24.8313&mlon=125.1403#map=14/24.8313/125.1403 (ODbL, 좌표는 기억 기반 근사값이라 확인 필요)"
+ },
+ {
+  "id": "miyako-nakanoshima",
+  "name": "나카노시마 비치 (카야파)",
+  "aliases": [
+   "Nakanoshima Beach",
+   "中の島ビーチ",
+   "Kayaffa",
+   "시모지섬",
+   "Irabu",
+   "이라부",
+   "미야코지마",
+   "Miyakojima",
+   "미야코섬"
+  ],
+  "region": "일본",
+  "area": "오키나와 미야코지마",
+  "lat": 24.827,
+  "lon": 125.127,
+  "sea": true,
+  "acts": [
+   "diving",
+   "scuba"
+  ],
+  "acts_src": {
+   "diving": "https://miyako-tour.com/en/plan/diving065",
+   "scuba": "https://www.japan.travel/hk/sports/diving/guides/miyakojima/"
+  },
+  "rules": [
+   {
+    "kind": "other",
+    "text": "해변에 화장실·샤워·탈의실 없음. 비치 무료이용 조례로 상업 목적의 해변 점유 불가",
+    "src": "https://au.trip.com/travel-guide/attraction/miyakojima/nakanoshima-beach-32778142/"
+   }
+  ],
+  "note": "산호 100여 종이 보이는 해변 스노클·다이빙 포인트",
+  "coord_src": "https://www.openstreetmap.org/?mlat=24.827&mlon=125.127#map=14/24.827/125.127 (ODbL, 좌표는 기억 기반 근사값이라 확인 필요)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/?mlat=24.827&mlon=125.127#map=14/24.827/125.127 (ODbL, 좌표는 기억 기반 근사값이라 확인 필요)"
+ },
+ {
+  "id": "ishigaki-manta-scramble",
+  "name": "만타 스크램블 (이시가키 카비라)",
+  "aliases": [
+   "Manta Scramble",
+   "Kabira Ishizaki",
+   "川平石崎",
+   "이시가키",
+   "Ishigaki",
+   "石垣島"
+  ],
+  "region": "일본",
+  "area": "오키나와 이시가키",
+  "lat": 24.47917,
+  "lon": 124.11306,
+  "sea": true,
+  "acts": [
+   "scuba",
+   "diving"
+  ],
+  "acts_src": {
+   "scuba": "https://en.marinediving.com/area/okinawa/ishigaki",
+   "diving": "https://ishigaki-tours.com/en/activities/manta.html"
+  },
+  "rules": [],
+  "note": "여름~가을 만타가 몰리는 이시가키 대표 포인트, 수심 8~25m 조류 약함",
+  "coord_src": "https://www.wikidata.org/wiki/Q34952756",
+  "coord_note": null,
+  "src": "https://www.wikidata.org/wiki/Q34952756"
+ },
+ {
+  "id": "ishigaki-kabira-bay",
+  "name": "카비라만",
+  "aliases": [
+   "Kabira Bay",
+   "川平湾",
+   "이시가키",
+   "Ishigaki",
+   "카비라"
+  ],
+  "region": "일본",
+  "area": "오키나와 이시가키",
+  "lat": 24.457,
+  "lon": 124.152,
+  "sea": true,
+  "acts": [
+   "scuba",
+   "diving"
+  ],
+  "acts_src": {
+   "scuba": "https://www.japan.travel/national-parks/wildlife/fish-and-marine-life/beginner-scuba-diving-experience-in-kabira-bay/",
+   "diving": "https://www.japan.travel/national-parks/wildlife/fish-and-marine-life/snorkeling-in-ishigakis-beautiful-kabira-bay/"
+  },
+  "rules": [
+   {
+    "kind": "diving",
+    "text": "카비라만은 조류가 빨라 일반 수영 금지라는 업체 설명이 있고 JNTO 페이지와 내용이 엇갈림, 업체에 확인",
+    "src": "https://ishigaki-tours.com/en/activities/manta.html"
+   }
+  ],
+  "note": "만타 투어 출발지이자 비치 스노클·체험다이빙 만",
+  "coord_src": "https://www.openstreetmap.org/?mlat=24.457&mlon=124.152#map=14/24.457/124.152 (ODbL, 좌표는 기억 기반 근사값이라 확인 필요)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/?mlat=24.457&mlon=124.152#map=14/24.457/124.152 (ODbL, 좌표는 기억 기반 근사값이라 확인 필요)"
+ },
+ {
+  "id": "yonaguni-irizaki",
+  "name": "요나구니 이리자키 (해머헤드)",
+  "aliases": [
+   "Yonaguni",
+   "与那国島",
+   "Irizaki",
+   "해머헤드",
+   "귀상어"
+  ],
+  "region": "일본",
+  "area": "오키나와 요나구니",
+  "lat": 24.45,
+  "lon": 122.938,
+  "sea": true,
+  "acts": [
+   "scuba"
+  ],
+  "acts_src": {
+   "scuba": "https://en.marinediving.com/area/okinawa/yonaguni/"
+  },
+  "rules": [
+   {
+    "kind": "diving",
+    "text": "빠른 조류 드리프트 다이빙, 중급 이상 권장, 겨울 해상 악화로 취소 잦음",
+    "src": "https://blog.padi.com/dive-sites-where-you-can-see-sharks-in-japan/"
+   }
+  ],
+  "note": "11~5월 귀상어 떼, 강한 조류의 드리프트 다이빙",
+  "coord_src": "https://www.openstreetmap.org/?mlat=24.45&mlon=122.938#map=14/24.45/122.938 (ODbL, 좌표는 기억 기반 근사값이라 확인 필요)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/?mlat=24.45&mlon=122.938#map=14/24.45/122.938 (ODbL, 좌표는 기억 기반 근사값이라 확인 필요)"
+ },
+ {
+  "id": "yonaguni-iseki",
+  "name": "요나구니 해저유적",
+  "aliases": [
+   "Iseki Point",
+   "遺跡ポイント",
+   "Yonaguni Monument",
+   "Yonaguni"
+  ],
+  "region": "일본",
+  "area": "오키나와 요나구니",
+  "lat": 24.43583,
+  "lon": 123.01139,
+  "sea": true,
+  "acts": [
+   "scuba"
+  ],
+  "acts_src": {
+   "scuba": "https://www.xray-mag.com/content/yonaguni-jima"
+  },
+  "rules": [],
+  "note": "계단형 해저 지형(인공 여부 논쟁)을 보는 다이빙",
+  "coord_src": "https://www.wikidata.org/wiki/Q995511",
+  "coord_note": null,
+  "src": "https://www.wikidata.org/wiki/Q995511"
+ },
+ {
+  "id": "izu-osezaki",
+  "name": "이즈 오세자키",
+  "aliases": [
+   "Osezaki",
+   "大瀬崎",
+   "Izu",
+   "이즈",
+   "시즈오카",
+   "Shizuoka",
+   "누마즈"
+  ],
+  "region": "일본",
+  "area": "시즈오카 이즈반도",
+  "lat": 35.0245,
+  "lon": 138.893,
+  "sea": true,
+  "acts": [
+   "scuba"
+  ],
+  "acts_src": {
+   "scuba": "https://www.japan.travel/en/sports/diving/where-to-dive/shizuoka/"
+  },
+  "rules": [
+   {
+    "kind": "night",
+    "text": "야간 다이빙은 와난이(만 안쪽) 포인트에서만 허용",
+    "src": "https://www.xray-mag.com/content/japans-osezaki-biodiversity-hotspot"
+   }
+  ],
+  "note": "도쿄에서 가까운 이즈 비치 매크로 다이빙 명소",
+  "coord_src": "https://www.openstreetmap.org/?mlat=35.0245&mlon=138.893#map=14/35.0245/138.893 (ODbL, 좌표는 기억 기반 근사값이라 확인 필요)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/?mlat=35.0245&mlon=138.893#map=14/35.0245/138.893 (ODbL, 좌표는 기억 기반 근사값이라 확인 필요)"
+ },
+ {
+  "id": "panglao-alona",
+  "name": "팡라오 알로나 비치",
+  "aliases": [
+   "Panglao",
+   "Bohol",
+   "보홀",
+   "Alona"
+  ],
+  "region": "필리핀",
+  "area": "보홀 팡라오",
+  "lat": 9.548,
+  "lon": 123.769,
+  "sea": true,
+  "acts": [
+   "scuba"
+  ],
+  "acts_src": {
+   "scuba": "https://blog.padi.com/best-dive-sites-in-the-philippines/"
+  },
+  "rules": [],
+  "note": "30여 개 포인트, 발리카삭 보트 출발지",
+  "coord_src": "https://www.openstreetmap.org/?mlat=9.548&mlon=123.769#map=14/9.548/123.769 (ODbL, 좌표는 기억 기반 근사값이라 확인 필요)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/?mlat=9.548&mlon=123.769#map=14/9.548/123.769 (ODbL, 좌표는 기억 기반 근사값이라 확인 필요)"
+ },
+ {
+  "id": "coron-wrecks",
+  "name": "코론 난파선",
+  "aliases": [
+   "Coron",
+   "Busuanga",
+   "팔라완",
+   "Palawan",
+   "Lusong Gunboat",
+   "Kogyo Maru"
+  ],
+  "region": "필리핀",
+  "area": "팔라완 코론",
+  "lat": 11.989,
+  "lon": 120.152,
+  "sea": true,
+  "acts": [
+   "scuba"
+  ],
+  "acts_src": {
+   "scuba": "https://divernet.com/world-dives/philippines-diving-hotspots-anda-anilao-malapascua-dumaguete-coron/"
+  },
+  "rules": [],
+  "note": "2차대전 일본 함선 11척이 가라앉은 난파선 다이빙",
+  "coord_src": "https://www.openstreetmap.org/?mlat=11.989&mlon=120.152#map=14/11.989/120.152 (ODbL, 좌표는 기억 기반 근사값이라 확인 필요)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/?mlat=11.989&mlon=120.152#map=14/11.989/120.152 (ODbL, 좌표는 기억 기반 근사값이라 확인 필요)"
+ },
+ {
+  "id": "elnido-miniloc",
+  "name": "엘니도 미닐록 일대",
+  "aliases": [
+   "El Nido",
+   "엘니도",
+   "Twin Rocks",
+   "Miniloc",
+   "Paradise Beach",
+   "팔라완"
+  ],
+  "region": "필리핀",
+  "area": "팔라완 엘니도",
+  "lat": 11.155,
+  "lon": 119.345,
+  "sea": true,
+  "acts": [
+   "scuba"
+  ],
+  "acts_src": {
+   "scuba": "https://www.padi.com/ae/en/blog/best-dive-sites-in-the-philippines"
+  },
+  "rules": [],
+  "note": "트윈락·사우스 미닐록 등 엘니도 보트 다이빙",
+  "coord_src": "https://www.openstreetmap.org/?mlat=11.155&mlon=119.345#map=14/11.155/119.345 (ODbL, 좌표는 기억 기반 근사값이라 확인 필요)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/?mlat=11.155&mlon=119.345#map=14/11.155/119.345 (ODbL, 좌표는 기억 기반 근사값이라 확인 필요)"
+ },
+ {
+  "id": "puerto-galera-sabang",
+  "name": "푸에르토갈레라 사바앙",
+  "aliases": [
+   "Puerto Galera",
+   "Sabang",
+   "The Canyons",
+   "민도로",
+   "Mindoro",
+   "푸에르토 갈레라"
+  ],
+  "region": "필리핀",
+  "area": "민도로 푸에르토갈레라",
+  "lat": 13.532,
+  "lon": 120.968,
+  "sea": true,
+  "acts": [
+   "scuba"
+  ],
+  "acts_src": {
+   "scuba": "https://blog.padi.com/best-dive-sites-in-the-philippines/"
+  },
+  "rules": [],
+  "note": "마닐라에서 가까운 40여 포인트, 캐니언 드리프트",
+  "coord_src": "https://www.openstreetmap.org/?mlat=13.532&mlon=120.968#map=14/13.532/120.968 (ODbL, 좌표는 기억 기반 근사값이라 확인 필요)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/?mlat=13.532&mlon=120.968#map=14/13.532/120.968 (ODbL, 좌표는 기억 기반 근사값이라 확인 필요)"
+ },
+ {
+  "id": "dauin-dumaguete",
+  "name": "도마게티 다우인",
+  "aliases": [
+   "Dumaguete",
+   "Dauin",
+   "도마게티",
+   "두마게티",
+   "네그로스",
+   "Negros",
+   "마크로"
+  ],
+  "region": "필리핀",
+  "area": "네그로스 오리엔탈",
+  "lat": 9.2,
+  "lon": 123.26667,
+  "sea": true,
+  "acts": [
+   "scuba"
+  ],
+  "acts_src": {
+   "scuba": "https://divernet.com/world-dives/philippines-diving-hotspots-anda-anilao-malapascua-dumaguete-coron/"
+  },
+  "rules": [],
+  "note": "마크로(작은 생물) 다이빙의 성지, 아포섬 출발지",
+  "coord_src": "https://www.wikidata.org/wiki/Q194940",
+  "coord_note": null,
+  "src": "https://www.wikidata.org/wiki/Q194940"
+ },
+ {
+  "id": "siquijor",
+  "name": "시키호르",
+  "aliases": [
+   "Siquijor",
+   "시키조르",
+   "Siquijor Island",
+   "시퀴조르"
+  ],
+  "region": "필리핀",
+  "area": "시키호르",
+  "lat": 9.162,
+  "lon": 123.49,
+  "sea": true,
+  "acts": [
+   "scuba"
+  ],
+  "acts_src": {
+   "scuba": "https://theculturetrip.com/asia/philippines/articles/the-most-beautiful-places-to-go-scuba-diving-in-the-philippines"
+  },
+  "rules": [],
+  "note": "우기 영향이 적은 섬, 난파 비행기 포인트",
+  "coord_src": "https://www.openstreetmap.org/?mlat=9.162&mlon=123.49#map=14/9.162/123.49 (ODbL, 좌표는 기억 기반 근사값이라 확인 필요)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/?mlat=9.162&mlon=123.49#map=14/9.162/123.49 (ODbL, 좌표는 기억 기반 근사값이라 확인 필요)"
+ },
+ {
+  "id": "raja-ampat-arborek",
+  "name": "라자암팟 아보렉",
+  "aliases": [
+   "Arborek",
+   "Raja Ampat",
+   "라자 암팟",
+   "Dampier Strait",
+   "Waisai"
+  ],
+  "region": "인도네시아",
+  "area": "서파푸아 라자암팟",
+  "lat": -0.56506,
+  "lon": 130.51758,
+  "sea": true,
+  "acts": [
+   "scuba"
+  ],
+  "acts_src": {
+   "scuba": "https://www.diveplanit.com/indonesia/raja-ampat"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "해양공원 입장 태그 필수(금액은 자료마다 달라 공식 사이트 확인, 현금 위주)",
+    "src": "https://kkprajaampat.com/en/entry-card/"
+   }
+  ],
+  "note": "만타·와비 등 댐피어 해협 보트 다이빙",
+  "coord_src": "https://www.wikidata.org/wiki/Q25273108",
+  "coord_note": null,
+  "src": "https://www.wikidata.org/wiki/Q25273108"
+ },
+ {
+  "id": "komodo-manta-point",
+  "name": "코모도 만타 포인트",
+  "aliases": [
+   "Manta Point",
+   "Karang Makassar",
+   "Komodo",
+   "코모도",
+   "Labuan Bajo",
+   "라부안바조"
+  ],
+  "region": "인도네시아",
+  "area": "플로레스 코모도",
+  "lat": -8.587,
+  "lon": 119.57,
+  "sea": true,
+  "acts": [
+   "scuba"
+  ],
+  "acts_src": {
+   "scuba": "https://www.scubadiving.com/guide-to-scuba-diving-in-komodo-national-park"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "국립공원 입장료 및 SiORA 사전 예약(현장 구매 불가)",
+    "src": "https://divebooker.com/blog/?p=5113"
+   },
+   {
+    "kind": "drone",
+    "text": "드론 허가 1대 1일 약 200만 루피아, 용 서식지·번식지 부근 제한",
+    "src": "https://divebooker.com/blog/?p=5113"
+   }
+  ],
+  "note": "수심 10~15m 만타 청소 포인트",
+  "coord_src": "https://www.openstreetmap.org/?mlat=-8.587&mlon=119.57#map=14/-8.587/119.57 (ODbL, 좌표는 기억 기반 근사값이라 확인 필요)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/?mlat=-8.587&mlon=119.57#map=14/-8.587/119.57 (ODbL, 좌표는 기억 기반 근사값이라 확인 필요)"
+ },
+ {
+  "id": "wakatobi-tomia",
+  "name": "와카토비 토미아",
+  "aliases": [
+   "Wakatobi",
+   "와카토비",
+   "Tomia",
+   "Sulawesi"
+  ],
+  "region": "인도네시아",
+  "area": "술라웨시 남동부",
+  "lat": -5.58,
+  "lon": 123.9,
+  "sea": true,
+  "acts": [
+   "scuba"
+  ],
+  "acts_src": {
+   "scuba": "https://indonesia.travel/nl-nl/explore-indonesia/sulawesi/southeast-sulawesi/diving-wakatobi"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "국립공원 구역(와카토비 국립공원청 관리), 허가 상세는 업체에 확인",
+    "src": "https://en.wikipedia.com/wiki/Wakatobi_National_Park"
+   }
+  ],
+  "note": "국립공원 내 토미아 28개 포인트",
+  "coord_src": "https://www.openstreetmap.org/?mlat=-5.58&mlon=123.9#map=14/-5.58/123.9 (ODbL, 좌표는 기억 기반 근사값이라 확인 필요)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/?mlat=-5.58&mlon=123.9#map=14/-5.58/123.9 (ODbL, 좌표는 기억 기반 근사값이라 확인 필요)"
+ },
+ {
+  "id": "wakatobi-hoga",
+  "name": "와카토비 호가섬",
+  "aliases": [
+   "Hoga",
+   "Wakatobi",
+   "와카토비"
+  ],
+  "region": "인도네시아",
+  "area": "술라웨시 남동부",
+  "lat": -5.46639,
+  "lon": 123.7714,
+  "sea": true,
+  "acts": [
+   "scuba"
+  ],
+  "acts_src": {
+   "scuba": "https://blog.padi.com/guide-to-diving-in-wakatobi/"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "국립공원 구역",
+    "src": "https://en.wikipedia.com/wiki/Wakatobi_National_Park"
+   }
+  ],
+  "note": "호가 아우터 피너클 등 포인트",
+  "coord_src": "https://www.wikidata.org/wiki/Q12506764",
+  "coord_note": null,
+  "src": "https://www.wikidata.org/wiki/Q12506764"
+ },
+ {
+  "id": "manado-bay",
+  "name": "마나도 만 (부나켄 출발지)",
+  "aliases": [
+   "Manado",
+   "마나도",
+   "Manado Adventure Diving",
+   "Bangka",
+   "부나켄",
+   "Bunaken"
+  ],
+  "region": "인도네시아",
+  "area": "북술라웨시",
+  "lat": 1.52,
+  "lon": 124.82,
+  "sea": true,
+  "acts": [
+   "scuba"
+  ],
+  "acts_src": {
+   "scuba": "https://travel.padi.com/dive-trip/north-sulawesi/lembeh-diving-trip-96517"
+  },
+  "rules": [],
+  "note": "마나도 다이빙센터에서 부나켄·방카 보트 출발",
+  "coord_src": "https://www.openstreetmap.org/?mlat=1.52&mlon=124.82#map=14/1.52/124.82 (ODbL, 좌표는 기억 기반 근사값이라 확인 필요)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/?mlat=1.52&mlon=124.82#map=14/1.52/124.82 (ODbL, 좌표는 기억 기반 근사값이라 확인 필요)"
+ },
+ {
+  "id": "koh-lanta-hin-daeng",
+  "name": "꼬란따 힌댕·힌무앙",
+  "aliases": [
+   "Koh Lanta",
+   "Hin Daeng",
+   "Hin Muang",
+   "꼬 란타",
+   "란타",
+   "Koh Ha"
+  ],
+  "region": "태국",
+  "area": "끄라비",
+  "lat": 7.19,
+  "lon": 99.08,
+  "sea": true,
+  "acts": [
+   "scuba"
+  ],
+  "acts_src": {
+   "scuba": "https://blog.padi.com/tag/koh-lanta/"
+  },
+  "rules": [],
+  "note": "만타가 오는 힌댕·힌무앙, 섬에는 포인트가 없고 보트 필수",
+  "coord_src": "https://www.openstreetmap.org/?mlat=7.19&mlon=99.08#map=14/7.19/99.08 (ODbL, 좌표는 기억 기반 근사값이라 확인 필요)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/?mlat=7.19&mlon=99.08#map=14/7.19/99.08 (ODbL, 좌표는 기억 기반 근사값이라 확인 필요)"
+ },
+ {
+  "id": "phi-phi",
+  "name": "피피섬",
+  "aliases": [
+   "Phi Phi",
+   "Koh Phi Phi",
+   "피피",
+   "꼬피피"
+  ],
+  "region": "태국",
+  "area": "끄라비",
+  "lat": 7.73333,
+  "lon": 98.76667,
+  "sea": true,
+  "acts": [
+   "scuba"
+  ],
+  "acts_src": {
+   "scuba": "https://www.padi.com/ae/en/blog/a-locals-guide-to-diving-in-thailand"
+  },
+  "rules": [],
+  "note": "동굴과 월, 스윔스루가 많은 다양한 포인트",
+  "coord_src": "https://www.wikidata.org/wiki/Q511957",
+  "coord_note": null,
+  "src": "https://www.wikidata.org/wiki/Q511957"
+ },
+ {
+  "id": "palau-blue-corner",
+  "name": "팔라우 블루코너",
+  "aliases": [
+   "Palau",
+   "Blue Corner",
+   "블루 코너",
+   "Koror"
+  ],
+  "region": "팔라우",
+  "area": "코로르",
+  "lat": 7.13361,
+  "lon": 134.22028,
+  "sea": true,
+  "acts": [
+   "scuba"
+  ],
+  "acts_src": {
+   "scuba": "https://scubadiving.com/node/22646"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "입국 시 팔라우 환경보호비(PPEF) 100달러가 항공권에 포함",
+    "src": "https://pristineparadisepalau.com/happenings/public-notice-palau-pristine-paradise-environmental-fee-ppef"
+   }
+  ],
+  "note": "세계 최고급 드리프트 다이빙 포인트",
+  "coord_src": "https://www.wikidata.org/wiki/Q96373713",
+  "coord_note": null,
+  "src": "https://www.wikidata.org/wiki/Q96373713"
+ },
+ {
+  "id": "palau-german-channel",
+  "name": "팔라우 저먼 채널",
+  "aliases": [
+   "German Channel",
+   "Palau",
+   "저먼채널"
+  ],
+  "region": "팔라우",
+  "area": "코로르",
+  "lat": 7.101,
+  "lon": 134.224,
+  "sea": true,
+  "acts": [
+   "scuba"
+  ],
+  "acts_src": {
+   "scuba": "https://www.nationalgeographic.com/travel/article/passport-stamp-ecotourism-pledge"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "록 아일랜드 허가 50달러, 5일 유효",
+    "src": "https://pristineparadisepalau.com/travelers-tips/"
+   }
+  ],
+  "note": "만타 청소 스테이션",
+  "coord_src": "https://www.openstreetmap.org/?mlat=7.101&mlon=134.224#map=14/7.101/134.224 (ODbL, 좌표는 기억 기반 근사값이라 확인 필요)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/?mlat=7.101&mlon=134.224#map=14/7.101/134.224 (ODbL, 좌표는 기억 기반 근사값이라 확인 필요)"
+ },
+ {
+  "id": "guam-blue-hole",
+  "name": "괌 블루홀",
+  "aliases": [
+   "Guam",
+   "괌",
+   "Blue Hole",
+   "Piti",
+   "피티"
+  ],
+  "region": "괌",
+  "area": "피티",
+  "lat": 13.46,
+  "lon": 144.625,
+  "sea": true,
+  "acts": [
+   "scuba"
+  ],
+  "acts_src": {
+   "scuba": "https://guam.stripes.com/travel/best-dives-on-guam.html"
+  },
+  "rules": [],
+  "note": "지름 18m 입구, 90m까지 떨어지는 괌 대표 포인트",
+  "coord_src": "https://www.openstreetmap.org/?mlat=13.46&mlon=144.625#map=14/13.46/144.625 (ODbL, 좌표는 기억 기반 근사값이라 확인 필요)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/?mlat=13.46&mlon=144.625#map=14/13.46/144.625 (ODbL, 좌표는 기억 기반 근사값이라 확인 필요)"
+ },
+ {
+  "id": "maldives-maaya-thila",
+  "name": "몰디브 마아야 틸라",
+  "aliases": [
+   "Maaya Thila",
+   "Maldives",
+   "몰디브",
+   "Ari Atoll",
+   "아리 환초"
+  ],
+  "region": "몰디브",
+  "area": "아리 환초",
+  "lat": 3.9,
+  "lon": 72.8,
+  "sea": true,
+  "acts": [
+   "scuba"
+  ],
+  "acts_src": {
+   "scuba": "https://padi.com/dive-site/maldives/maaya-thila"
+  },
+  "rules": [
+   {
+    "kind": "diving",
+    "text": "해양보호구역, 조류 강하면 고급 다이버+안전 부이 권장",
+    "src": "https://padi.com/dive-site/maldives/maaya-thila"
+   }
+  ],
+  "note": "화이트팁 군무 포인트, 해양보호구역",
+  "coord_src": "https://www.openstreetmap.org/?mlat=3.9&mlon=72.8#map=14/3.9/72.8 (ODbL, 좌표는 기억 기반 근사값이라 확인 필요)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/?mlat=3.9&mlon=72.8#map=14/3.9/72.8 (ODbL, 좌표는 기억 기반 근사값이라 확인 필요)"
+ },
+ {
+  "id": "maldives-banana-reef",
+  "name": "몰디브 바나나 리프",
+  "aliases": [
+   "Banana Reef",
+   "Maldives",
+   "몰디브",
+   "Male",
+   "말레"
+  ],
+  "region": "몰디브",
+  "area": "북말레 환초",
+  "lat": 4.26,
+  "lon": 73.53,
+  "sea": true,
+  "acts": [
+   "scuba"
+  ],
+  "acts_src": {
+   "scuba": "https://files.epa.gov.mv/file/997"
+  },
+  "rules": [
+   {
+    "kind": "other",
+    "text": "1995년 10월 1일 보호구역 지정",
+    "src": "https://files.epa.gov.mv/file/997"
+   }
+  ],
+  "note": "오버행·동굴 많은 고전 드리프트(1995 보호 지정)",
+  "coord_src": "https://www.openstreetmap.org/?mlat=4.26&mlon=73.53#map=14/4.26/73.53 (ODbL, 좌표는 기억 기반 근사값이라 확인 필요)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/?mlat=4.26&mlon=73.53#map=14/4.26/73.53 (ODbL, 좌표는 기억 기반 근사값이라 확인 필요)"
+ },
+ {
+  "id": "maldives-hanifaru",
+  "name": "몰디브 하니파루 베이",
+  "aliases": [
+   "Hanifaru Bay",
+   "Maldives",
+   "몰디브",
+   "Baa Atoll",
+   "바 환초",
+   "만타"
+  ],
+  "region": "몰디브",
+  "area": "바 환초",
+  "lat": 5.15,
+  "lon": 73.0,
+  "sea": true,
+  "acts": [
+   "scuba"
+  ],
+  "acts_src": {
+   "scuba": "https://www.padi.com/dive-site/maldives/hanifaru-bay/"
+  },
+  "rules": [
+   {
+    "kind": "diving",
+    "text": "프리다이빙·플래시·셀카봉 금지, 방문 45분 제한, 시즌 중 스쿠버 금지 여부 업체 확인",
+    "src": "https://www.cms.int/sites/default/files/publication/Elasmobranch%20Tourism_Factsheets_Hanifaru%20Bay.pdf"
+   },
+   {
+    "kind": "entry",
+    "text": "업체가 입장 허가 필요, 인원 제한",
+    "src": "https://www.padi.com/dive-site/maldives/hanifaru-bay/"
+   }
+  ],
+  "note": "만타 집단 먹이 활동, 시즌 중엔 스노클링만",
+  "coord_src": "https://www.openstreetmap.org/?mlat=5.15&mlon=73.0#map=14/5.15/73.0 (ODbL, 좌표는 기억 기반 근사값이라 확인 필요)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/?mlat=5.15&mlon=73.0#map=14/5.15/73.0 (ODbL, 좌표는 기억 기반 근사값이라 확인 필요)"
+ },
+ {
+  "id": "dahab-blue-hole",
+  "name": "다합 블루홀",
+  "aliases": [
+   "Dahab",
+   "Blue Hole",
+   "다합",
+   "다하브",
+   "이집트",
+   "Egypt",
+   "The Bells",
+   "벨스"
+  ],
+  "region": "이집트",
+  "area": "남시나이",
+  "lat": 28.572,
+  "lon": 34.537,
+  "sea": true,
+  "acts": [
+   "diving",
+   "scuba"
+  ],
+  "acts_src": {
+   "diving": "https://www.divessi.com/ko/blog/freediving-dahab-10001.html",
+   "scuba": "https://www.divessi.com/ko/blog/freediving-dahab-10001.html"
+  },
+  "rules": [
+   {
+    "kind": "diving",
+    "text": "프리다이빙 트레이닝 인기, 상급 훈련 필요한 수직 벽 구간",
+    "src": "https://www.divessi.com/ko/blog/freediving-dahab-10001.html"
+   }
+  ],
+  "note": "수심 92m 해변 접근 프리다이빙 성지, 상급자용 수직벽",
+  "coord_src": "https://www.openstreetmap.org/?mlat=28.572&mlon=34.537#map=14/28.572/34.537 (ODbL, 좌표는 기억 기반 근사값이라 확인 필요)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/?mlat=28.572&mlon=34.537#map=14/28.572/34.537 (ODbL, 좌표는 기억 기반 근사값이라 확인 필요)"
+ },
+ {
+  "id": "gbr-cod-hole",
+  "name": "그레이트배리어리프 코드홀",
+  "aliases": [
+   "Great Barrier Reef",
+   "GBR",
+   "그레이트 배리어 리프",
+   "Cod Hole",
+   "Ribbon Reefs",
+   "케언즈",
+   "Cairns"
+  ],
+  "region": "호주",
+  "area": "퀸즐랜드",
+  "lat": -14.66417,
+  "lon": 145.66361,
+  "sea": true,
+  "acts": [
+   "scuba"
+  ],
+  "acts_src": {
+   "scuba": "https://elibrary.gbrmpa.gov.au/jspui/bitstream/11017/3967/2/Cairns%20Guide%20to%20commercial%20activities.pdf"
+  },
+  "rules": [
+   {
+    "kind": "fishing",
+    "text": "그린존(해양국립공원)에서는 낚시·채집 금지, GBRMPA 서면 허가 있을 때만",
+    "src": "https://www.gbrmpa.gov.au/access/zoning/how-it-works"
+   }
+  ],
+  "note": "리본 리프 10번 코드홀",
+  "coord_src": "https://www.wikidata.org/wiki/Q5139931",
+  "coord_note": null,
+  "src": "https://www.wikidata.org/wiki/Q5139931"
+ },
+ {
+  "id": "ningaloo-coral-bay",
+  "name": "닝갈루 코랄베이",
+  "aliases": [
+   "Coral Bay",
+   "Ningaloo",
+   "코랄 베이",
+   "만타"
+  ],
+  "region": "호주",
+  "area": "서호주",
+  "lat": -23.1447,
+  "lon": 113.776,
+  "sea": true,
+  "acts": [
+   "scuba"
+  ],
+  "acts_src": {
+   "scuba": "https://www.australiascoralcoast.com/destination/swim-whale-sharks"
+  },
+  "rules": [
+   {
+    "kind": "fishing",
+    "text": "해양공원 Sanctuary zone 낚시 제한",
+    "src": "https://parksaustralia.gov.au/marine/parks/north-west/ningaloo"
+   }
+  ],
+  "note": "만타 수영, 6월까지 고래상어",
+  "coord_src": "https://www.wikidata.org/wiki/Q384798",
+  "coord_note": null,
+  "src": "https://www.wikidata.org/wiki/Q384798"
+ },
+ {
+  "id": "uljin-wangdolcho",
+  "name": "울진 왕돌초",
+  "aliases": [
+   "Wangdolcho",
+   "왕돌초",
+   "울진",
+   "후포",
+   "후포항",
+   "구산항"
+  ],
+  "region": "한국",
+  "area": "경북 울진",
+  "lat": 36.7,
+  "lon": 129.7,
+  "sea": true,
+  "acts": [
+   "scuba"
+  ],
+  "acts_src": {
+   "scuba": "https://news.tf.co.kr/read/ogmeta/2353945.htm"
+  },
+  "rules": [
+   {
+    "kind": "other",
+    "text": "폐그물이 많아 장비 점검 필수",
+    "src": "https://nocutnews.co.kr/news/6559178"
+   }
+  ],
+  "note": "후포항 동쪽 약 23km 대형 수중 암초, 경북 수중비경 10+1",
+  "coord_src": "https://www.openstreetmap.org/?mlat=36.7&mlon=129.7#map=14/36.7/129.7 (ODbL, 좌표는 기억 기반 근사값이라 확인 필요)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/?mlat=36.7&mlon=129.7#map=14/36.7/129.7 (ODbL, 좌표는 기억 기반 근사값이라 확인 필요)"
+ },
+ {
+  "id": "goseong-munam",
+  "name": "고성 문암",
+  "aliases": [
+   "문암",
+   "Munam",
+   "고성",
+   "Goseong",
+   "문암다이브리조트",
+   "금강산 포인트"
+  ],
+  "region": "한국",
+  "area": "강원 고성",
+  "lat": 38.3,
+  "lon": 128.55,
+  "sea": true,
+  "acts": [
+   "scuba"
+  ],
+  "acts_src": {
+   "scuba": "https://www.ktriptips.com/kor/leisure/3065391"
+  },
+  "rules": [],
+  "note": "인공어초·금강산·낙산대기 포인트, 비치·보트 다이빙",
+  "coord_src": "https://www.openstreetmap.org/?mlat=38.3&mlon=128.55#map=14/38.3/128.55 (ODbL, 좌표는 기억 기반 근사값이라 확인 필요)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/?mlat=38.3&mlon=128.55#map=14/38.3/128.55 (ODbL, 좌표는 기억 기반 근사값이라 확인 필요)"
+ },
+ {
+  "id": "tongyeong-hongdo",
+  "name": "통영 홍도",
+  "aliases": [
+   "Hongdo",
+   "홍도",
+   "통영",
+   "Tongyeong"
+  ],
+  "region": "한국",
+  "area": "경남 통영",
+  "lat": 34.65,
+  "lon": 128.4,
+  "sea": true,
+  "acts": [
+   "scuba"
+  ],
+  "acts_src": {
+   "scuba": "https://www.padi.com/ko/destinations/south-korea"
+  },
+  "rules": [],
+  "note": "수중 절벽 지형으로 인기",
+  "coord_src": "https://www.openstreetmap.org/?mlat=34.65&mlon=128.4#map=14/34.65/128.4 (ODbL, 좌표는 기억 기반 근사값이라 확인 필요)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/?mlat=34.65&mlon=128.4#map=14/34.65/128.4 (ODbL, 좌표는 기억 기반 근사값이라 확인 필요)"
+ },
+ {
+  "id": "tongyeong-saryangdo",
+  "name": "통영 사량도 대섬",
+  "aliases": [
+   "사량도",
+   "Saryangdo",
+   "대섬",
+   "통영"
+  ],
+  "region": "한국",
+  "area": "경남 통영",
+  "lat": 34.82556,
+  "lon": 128.20528,
+  "sea": true,
+  "acts": [
+   "scuba"
+  ],
+  "acts_src": {
+   "scuba": "https://knnews.co.kr/news/articleView.php?idxno=820499"
+  },
+  "rules": [],
+  "note": "2009년 기사에 소개된 다이빙 포인트(현재 운영 확인 필요)",
+  "coord_src": "https://www.wikidata.org/wiki/Q22974041",
+  "coord_note": null,
+  "src": "https://www.wikidata.org/wiki/Q22974041"
+ },
+ {
+  "id": "geoje",
+  "name": "거제 다이빙 일대",
+  "aliases": [
+   "Geoje",
+   "거제",
+   "거제도",
+   "학동"
+  ],
+  "region": "한국",
+  "area": "경남 거제",
+  "lat": 34.78,
+  "lon": 128.75,
+  "sea": true,
+  "acts": [
+   "scuba"
+  ],
+  "acts_src": {
+   "scuba": "https://www.padi.com/ko/destinations/south-korea"
+  },
+  "rules": [],
+  "note": "PADI가 꼽은 남해 대표 다이빙 지역(개별 포인트는 미확인)",
+  "coord_src": "https://www.openstreetmap.org/?mlat=34.78&mlon=128.75#map=14/34.78/128.75 (ODbL, 좌표는 기억 기반 근사값이라 확인 필요)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/?mlat=34.78&mlon=128.75#map=14/34.78/128.75 (ODbL, 좌표는 기억 기반 근사값이라 확인 필요)"
+ },
+ {
+  "id": "mungyeong-flyingland",
+  "name": "문경 활공랜드",
+  "aliases": [
+   "문경활공랜드",
+   "Mungyeong Flying Land",
+   "문경 패러글라이딩",
+   "주흘산"
+  ],
+  "region": "한국",
+  "area": "경북 문경",
+  "lat": 36.733,
+  "lon": 128.185,
+  "sea": false,
+  "acts": [
+   "paraglide"
+  ],
+  "acts_src": {
+   "paraglide": "https://www.ktriptips.com/eng/leisure/1059839"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "패러글라이딩은 초경량비행장치라 협회 소속·자격 있는 조종사와 체험 업체를 통해 비행. 기상 나쁘면 운영 안 함",
+    "src": "https://airportal.go.kr/airplane/leisure.do"
+   },
+   {
+    "kind": "entry",
+    "text": "주소 문경읍 활공장길 80, 비 오면 운영 안 함, 주차 무료(영문 안내 기준)",
+    "src": "https://www.ktriptips.com/eng/leisure/1059839"
+   }
+  ],
+  "note": "제2이륙장 해발 866m, 국내에서 가장 높게 타는 활공장으로 소개",
+  "coord_src": "https://www.openstreetmap.org/#map=14/36.733/128.185 (ODbL, 근사)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/#map=14/36.733/128.185 (ODbL, 근사)"
+ },
+ {
+  "id": "jecheon-bibongsan",
+  "name": "제천 비봉산 활공장",
+  "aliases": [
+   "청풍호 활공장",
+   "제천 청풍 패러글라이딩",
+   "Jecheon Bibongsan",
+   "청풍호반 케이블카"
+  ],
+  "region": "한국",
+  "area": "충북 제천",
+  "lat": 36.989,
+  "lon": 128.188,
+  "sea": false,
+  "acts": [
+   "paraglide"
+  ],
+  "acts_src": {
+   "paraglide": "https://weekly.khan.co.kr/article/201208271654371"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "패러글라이딩은 초경량비행장치라 협회 소속·자격 있는 조종사와 체험 업체를 통해 비행. 기상 나쁘면 운영 안 함",
+    "src": "https://airportal.go.kr/airplane/leisure.do"
+   }
+  ],
+  "note": "비봉산 정상(531m) 활공장 2500㎡, 청풍호 위로 비행. 비행구역 지정 정보는 못 찾음",
+  "coord_src": "https://www.openstreetmap.org/#map=14/36.989/128.188 (ODbL, 근사)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/#map=14/36.989/128.188 (ODbL, 근사)"
+ },
+ {
+  "id": "yeongwol-bongraesan",
+  "name": "영월 봉래산 활공장 (별마로)",
+  "aliases": [
+   "봉래산",
+   "별마로천문대 활공장",
+   "Yeongwol paragliding"
+  ],
+  "region": "한국",
+  "area": "강원 영월",
+  "lat": 37.19339,
+  "lon": 128.49547,
+  "sea": false,
+  "acts": [
+   "paraglide",
+   "astrophoto"
+  ],
+  "acts_src": {
+   "paraglide": "https://www.reportera.co.kr/travel/yeongwol-byeolmaro-observatory/",
+   "astrophoto": "https://www.reportera.co.kr/travel/yeongwol-byeolmaro-observatory/"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "패러글라이딩은 초경량비행장치라 협회 소속·자격 있는 조종사와 체험 업체를 통해 비행. 기상 나쁘면 운영 안 함",
+    "src": "https://airportal.go.kr/airplane/leisure.do"
+   },
+   {
+    "kind": "other",
+    "text": "체험 상품은 천문대 관람과 별도 운영, 업체·요금은 개별 확인 필요",
+    "src": "https://www.reportera.co.kr/travel/yeongwol-byeolmaro-observatory/"
+   }
+  ],
+  "note": "봉래산 정상(799.8m) 별마로천문대 옆 활공장",
+  "coord_src": "https://www.openstreetmap.org/node/368928003 (ODbL, 별마로천문대 노드)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/node/368928003 (ODbL, 별마로천문대 노드)"
+ },
+ {
+  "id": "yangpyeong-yumyeongsan",
+  "name": "양평 유명산 활공장",
+  "aliases": [
+   "유명산",
+   "Yangpyeong paragliding",
+   "양평 패러글라이딩"
+  ],
+  "region": "한국",
+  "area": "경기 양평",
+  "lat": 37.576,
+  "lon": 127.483,
+  "sea": false,
+  "acts": [
+   "paraglide"
+  ],
+  "acts_src": {
+   "paraglide": "https://lady.khan.co.kr/issue/article/11318"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "패러글라이딩은 초경량비행장치라 협회 소속·자격 있는 조종사와 체험 업체를 통해 비행. 기상 나쁘면 운영 안 함",
+    "src": "https://airportal.go.kr/airplane/leisure.do"
+   },
+   {
+    "kind": "entry",
+    "text": "장비 대여·활공장 이용은 교육기관 회비(기사 기준 일 3만원) 방식, 시기별 변동",
+    "src": "https://lady.khan.co.kr/issue/article/11318"
+   }
+  ],
+  "note": "나무 없이 넓은 이륙장, 수도권에서 가장 가까운 활공장 중 하나",
+  "coord_src": "https://www.openstreetmap.org/#map=14/37.576/127.483 (ODbL, 근사)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/#map=14/37.576/127.483 (ODbL, 근사)"
+ },
+ {
+  "id": "hadong-gujaebong",
+  "name": "하동 구재봉 활공장",
+  "aliases": [
+   "구재봉",
+   "하동 패러글라이딩",
+   "악양",
+   "평사리",
+   "섬진강 패러글라이딩"
+  ],
+  "region": "한국",
+  "area": "경남 하동",
+  "lat": 35.042,
+  "lon": 127.616,
+  "sea": false,
+  "acts": [
+   "paraglide"
+  ],
+  "acts_src": {
+   "paraglide": "https://xn--ok0b236bp0a.com/place/25996"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "패러글라이딩은 초경량비행장치라 협회 소속·자격 있는 조종사와 체험 업체를 통해 비행. 기상 나쁘면 운영 안 함",
+    "src": "https://airportal.go.kr/airplane/leisure.do"
+   },
+   {
+    "kind": "entry",
+    "text": "진입로 좁고 험함, 착륙장은 섬진강 백사장(안내 기준)",
+    "src": "https://xn--ok0b236bp0a.com/place/25996"
+   }
+  ],
+  "note": "악양면 구재봉 정상부, 발아래 평사리와 섬진강. 형제봉이 아니라 구재봉",
+  "coord_src": "https://www.openstreetmap.org/#map=14/35.042/127.616 (ODbL, 근사)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/#map=14/35.042/127.616 (ODbL, 근사)"
+ },
+ {
+  "id": "boryeong-okmasan",
+  "name": "보령 옥마산 활공장",
+  "aliases": [
+   "옥마산",
+   "대천 패러글라이딩",
+   "Boryeong paragliding"
+  ],
+  "region": "한국",
+  "area": "충남 보령",
+  "lat": 36.35,
+  "lon": 126.56,
+  "sea": false,
+  "acts": [
+   "paraglide"
+  ],
+  "acts_src": {
+   "paraglide": "https://xn--ok0b236bp0a.com/place/25869"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "패러글라이딩은 초경량비행장치라 협회 소속·자격 있는 조종사와 체험 업체를 통해 비행. 기상 나쁘면 운영 안 함",
+    "src": "https://airportal.go.kr/airplane/leisure.do"
+   },
+   {
+    "kind": "entry",
+    "text": "체험은 만 5세 이상·25kg 이상, 임산부·허리디스크는 사전 고지",
+    "src": "https://xn--ok0b236bp0a.com/place/25869"
+   }
+  ],
+  "note": "서해안 유일하게 차로 올라가는 활공장, 해풍 비행",
+  "coord_src": "https://www.openstreetmap.org/#map=14/36.35/126.56 (ODbL, 근사)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/#map=14/36.35/126.56 (ODbL, 근사)"
+ },
+ {
+  "id": "sangju-flyingland",
+  "name": "상주 활공랜드",
+  "aliases": [
+   "상주활공랜드",
+   "Sangju paragliding"
+  ],
+  "region": "한국",
+  "area": "경북 상주",
+  "lat": 36.4,
+  "lon": 128.16,
+  "sea": false,
+  "acts": [
+   "paraglide"
+  ],
+  "acts_src": {
+   "paraglide": "https://view.nate.com/travel/view/401096/"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "패러글라이딩은 초경량비행장치라 협회 소속·자격 있는 조종사와 체험 업체를 통해 비행. 기상 나쁘면 운영 안 함",
+    "src": "https://airportal.go.kr/airplane/leisure.do"
+   },
+   {
+    "kind": "entry",
+    "text": "이용권 구매 후 현장에 전화 예약 필요",
+    "src": "https://view.nate.com/travel/view/401096/"
+   }
+  ],
+  "note": "강사 동반 탠덤·교육 운영",
+  "coord_src": "https://www.openstreetmap.org/#map=14/36.4/128.16 (ODbL, 근사)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/#map=14/36.4/128.16 (ODbL, 근사)"
+ },
+ {
+  "id": "jeju-geumoreum",
+  "name": "제주 금오름 활공장",
+  "aliases": [
+   "금악",
+   "금악오름",
+   "Geumoreum",
+   "한림 활공장",
+   "제주 패러글라이딩"
+  ],
+  "region": "한국",
+  "area": "제주 한림",
+  "lat": 33.35583,
+  "lon": 126.30556,
+  "sea": false,
+  "acts": [
+   "paraglide"
+  ],
+  "acts_src": {
+   "paraglide": "https://www.trazy.com/ko/experience/detail/jeju-paragliding"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "패러글라이딩은 초경량비행장치라 협회 소속·자격 있는 조종사와 체험 업체를 통해 비행. 기상 나쁘면 운영 안 함",
+    "src": "https://airportal.go.kr/airplane/leisure.do"
+   },
+   {
+    "kind": "other",
+    "text": "금오름활공장은 행글라이더 이용권 상품도 있음(한림읍 금악리 1902-1)",
+    "src": "https://www.waug.com/ko/activities/118959"
+   }
+  ],
+  "note": "금오름 일대 탠덤 패러글라이딩, 바다와 오름 조망. 새별오름 업체는 확인 못 함",
+  "coord_src": "https://www.wikidata.org/wiki/Q27296148",
+  "coord_note": null,
+  "src": "https://www.wikidata.org/wiki/Q27296148"
+ },
+ {
+  "id": "pokhara-sarangkot",
+  "name": "포카라 사랑곳",
+  "aliases": [
+   "Sarangkot",
+   "Pokhara paragliding",
+   "네팔 패러글라이딩",
+   "Toripani",
+   "Mandredhunga",
+   "페와호수"
+  ],
+  "region": "네팔",
+  "area": "포카라",
+  "lat": 28.24167,
+  "lon": 83.96667,
+  "sea": false,
+  "acts": [
+   "paraglide"
+  ],
+  "acts_src": {
+   "paraglide": "https://kathmandupost.com/gandaki-province/2019/06/10/paragliding-has-taken-off-in-pokhara-but-the-risks-are-numerous"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "포카라 공항 개항 후 이륙장이 사랑곳에서 Mandredhunga/Toripani로 옮겨졌다는 보도 있음. 최신 이륙장은 업체 확인",
+    "src": "https://thehimalayantimes.com/nepal/paragliding-activities-in-pokhara-limited-to-mandredhunga-to-avoid-accidents"
+   },
+   {
+    "kind": "other",
+    "text": "관제공역과 겹쳐 네팔 민항청(CAAN)이 비행 구역을 제한",
+    "src": "https://kathmandupost.com/gandaki-province/2019/06/10/paragliding-has-taken-off-in-pokhara-but-the-risks-are-numerous"
+   }
+  ],
+  "note": "히말라야 조망 탠덤으로 유명",
+  "coord_src": "https://www.wikidata.org/wiki/Q906285",
+  "coord_note": null,
+  "src": "https://www.wikidata.org/wiki/Q906285"
+ },
+ {
+  "id": "oludeniz-babadag",
+  "name": "욜루데니즈 바바다으",
+  "aliases": [
+   "Ölüdeniz",
+   "Oludeniz",
+   "Babadağ",
+   "Fethiye",
+   "파라글라이딩 튀르키예",
+   "페티예",
+   "블루라군"
+  ],
+  "region": "튀르키예",
+  "area": "페티예",
+  "lat": 36.533,
+  "lon": 29.15,
+  "sea": false,
+  "acts": [
+   "paraglide"
+  ],
+  "acts_src": {
+   "paraglide": "https://www.headout.com/outdoor-activities/fethiye-tandem-paragliding-flight-from-babadag-e-51723/"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "약 1,700~2,000m 여러 이륙장 중 당일 바람에 맞춰 선택, 탠덤은 몸무게 100kg 상한 안내 있음",
+    "src": "https://www.headout.com/outdoor-activities/fethiye-tandem-paragliding-flight-from-babadag-e-51723/"
+   }
+  ],
+  "note": "약 2,000m에서 블루라군 위를 날아 해변에 착륙",
+  "coord_src": "https://www.openstreetmap.org/#map=14/36.533/29.15 (ODbL, 근사)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/#map=14/36.533/29.15 (ODbL, 근사)"
+ },
+ {
+  "id": "interlaken-beatenberg",
+  "name": "인터라켄 베아텐베르크",
+  "aliases": [
+   "Beatenberg",
+   "Interlaken paragliding",
+   "인터라켄 패러글라이딩",
+   "스위스 패러글라이딩",
+   "Höhematte"
+  ],
+  "region": "스위스",
+  "area": "베른 인터라켄",
+  "lat": 46.69972,
+  "lon": 7.8,
+  "sea": false,
+  "acts": [
+   "paraglide"
+  ],
+  "acts_src": {
+   "paraglide": "https://www.interlaken.ch/en/experiences/sport-adventure/experiences-in-the-air/paragliding"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "인터라켄 시내 Höhematte에 착륙, 10~20분 비행(관광청 안내)",
+    "src": "https://www.interlaken.ch/en/experiences/sport-adventure/experiences-in-the-air/paragliding"
+   }
+  ],
+  "note": "이륙 약 1,350m, 툰 호수·브리엔츠 호수 위 비행",
+  "coord_src": "https://www.wikidata.org/wiki/Q68108",
+  "coord_note": null,
+  "src": "https://www.wikidata.org/wiki/Q68108"
+ },
+ {
+  "id": "interlaken-niederhorn",
+  "name": "인터라켄 니더호른",
+  "aliases": [
+   "Niederhorn",
+   "Beatenberg Niederhorn"
+  ],
+  "region": "스위스",
+  "area": "베른 인터라켄",
+  "lat": 46.71083,
+  "lon": 7.77333,
+  "sea": false,
+  "acts": [
+   "paraglide"
+  ],
+  "acts_src": {
+   "paraglide": "https://www.swissactivities.com/en-us/interlaken/paragliding/"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "이륙 약 1,950m, 케이블카로 올라감, 비행 20~30분",
+    "src": "https://www.swissactivities.com/en-us/interlaken/paragliding/"
+   }
+  ],
+  "note": "베아텐베르크보다 높은 이륙장",
+  "coord_src": "https://www.wikidata.org/wiki/Q507577",
+  "coord_note": null,
+  "src": "https://www.wikidata.org/wiki/Q507577"
+ },
+ {
+  "id": "puncak-gunung-mas",
+  "name": "푼착 군중마스",
+  "aliases": [
+   "Puncak",
+   "Gantole Hill",
+   "Gunung Mas",
+   "Bogor",
+   "보고르",
+   "자카르타 패러글라이딩"
+  ],
+  "region": "인도네시아",
+  "area": "서자바 보고르",
+  "lat": -6.6445,
+  "lon": 106.999,
+  "sea": false,
+  "acts": [
+   "paraglide"
+  ],
+  "acts_src": {
+   "paraglide": "https://flyappi.org/flyzone/5830/"
+  },
+  "rules": [
+   {
+    "kind": "other",
+    "text": "인도네시아 항공스포츠연맹(FASI)이 규칙 설정(비행장소 목록 안내)",
+    "src": "https://flyappi.org/flyzone/5830/"
+   }
+  ],
+  "note": "자카르타에서 1~2시간, Gantole Hill 이륙장",
+  "coord_src": "https://www.openstreetmap.org/#map=14/-6.6445/106.999 (ODbL, 근사)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/#map=14/-6.6445/106.999 (ODbL, 근사)"
+ },
+ {
+  "id": "carmona-cavite",
+  "name": "카르모나 (카비테)",
+  "aliases": [
+   "Carmona",
+   "Cavite paragliding",
+   "필리핀 패러글라이딩",
+   "마닐라 패러글라이딩"
+  ],
+  "region": "필리핀",
+  "area": "카비테",
+  "lat": 14.31667,
+  "lon": 121.05,
+  "sea": false,
+  "acts": [
+   "paraglide"
+  ],
+  "acts_src": {
+   "paraglide": "https://www.rappler.com/life-and-style/20791-phtravel-flying-fun-in-carmona"
+  },
+  "rules": [
+   {
+    "kind": "other",
+    "text": "이륙 지점 지상 약 150ft 능선, 필리핀 선수들의 훈련장이었다고 소개",
+    "src": "https://www.rappler.com/life-and-style/20791-phtravel-flying-fun-in-carmona"
+   }
+  ],
+  "note": "마닐라에서 가까운 패러글라이딩 훈련 능선",
+  "coord_src": "https://www.wikidata.org/wiki/Q62611",
+  "coord_note": null,
+  "src": "https://www.wikidata.org/wiki/Q62611"
+ },
+ {
+  "id": "skydive-chungju",
+  "name": "스카이다이브코리아 충주 앙성",
+  "aliases": [
+   "Skydive Korea",
+   "충주 스카이다이빙",
+   "앙성 강하장",
+   "스카이어드벤처",
+   "국내 스카이다이빙"
+  ],
+  "region": "한국",
+  "area": "충북 충주",
+  "lat": 36.993,
+  "lon": 127.74,
+  "sea": false,
+  "acts": [
+   "skydive"
+  ],
+  "acts_src": {
+   "skydive": "https://www.ktriptips.com/kor/leisure/2560460"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "충주시 앙성면 단암길 19-1, 날씨·공군 비행훈련으로 대기·취소 가능, 예약 필수",
+    "src": "https://www.ktriptips.com/kor/leisure/2560460"
+   },
+   {
+    "kind": "entry",
+    "text": "연령은 출처마다 만16세/18세 이상으로 달라 확인 필요",
+    "src": "https://xn--ok0b236bp0a.com/place/26611"
+   }
+  ],
+  "note": "국내에서 확인된 유일한 상업 스카이다이빙 강하장, 3,800m 점프 안내",
+  "coord_src": "https://www.openstreetmap.org/#map=14/36.993/127.74 (ODbL, 근사)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/#map=14/36.993/127.74 (ODbL, 근사)"
+ },
+ {
+  "id": "skydive-cairns",
+  "name": "스카이다이브 케언즈",
+  "aliases": [
+   "Skydive Cairns",
+   "Cairns skydive",
+   "케언즈",
+   "Great Barrier Reef skydive"
+  ],
+  "region": "호주",
+  "area": "퀸즐랜드 케언즈",
+  "lat": -16.92177,
+  "lon": 145.78009,
+  "sea": false,
+  "acts": [
+   "skydive"
+  ],
+  "acts_src": {
+   "skydive": "https://skydive.com.au/locations/cairns"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "최대 15,000ft 탠덤, 체중 상한 110kg(예약 사이트 안내), 숙소 무료 픽업",
+    "src": "https://www.bookme.com.au/things-to-do/cairns-port-douglas/activity/skydive-cairns-up-to-15000ft/658"
+   }
+  ],
+  "note": "산호해 위 탠덤",
+  "coord_src": "https://www.openstreetmap.org/node/9684235709 (ODbL)",
+  "coord_note": null,
+  "src": "https://www.openstreetmap.org/node/9684235709 (ODbL)"
+ },
+ {
+  "id": "skydive-byron-bay",
+  "name": "스카이다이브 바이런베이",
+  "aliases": [
+   "Skydive Byron Bay",
+   "Byron Bay",
+   "Tyagarah",
+   "바이런 베이"
+  ],
+  "region": "호주",
+  "area": "뉴사우스웨일스",
+  "lat": -28.6217,
+  "lon": 153.5628,
+  "sea": false,
+  "acts": [
+   "skydive"
+  ],
+  "acts_src": {
+   "skydive": "https://www.skydive.com.au/locations/byron-bay/"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "강하장은 Tyagarah 공항, 최대 15,000ft 탠덤",
+    "src": "https://www.skydive.com.au/locations/byron-bay/"
+   }
+  ],
+  "note": "바다와 등대 위로 뛰는 탠덤",
+  "coord_src": "https://www.openstreetmap.org/#map=14/-28.6217/153.5628 (ODbL, 근사)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/#map=14/-28.6217/153.5628 (ODbL, 근사)"
+ },
+ {
+  "id": "skydive-taupo",
+  "name": "타우포 탠덤 스카이다이빙",
+  "aliases": [
+   "Taupo skydive",
+   "Taupō",
+   "Lake Taupo",
+   "뉴질랜드 스카이다이빙"
+  ],
+  "region": "뉴질랜드",
+  "area": "타우포",
+  "lat": -38.7397,
+  "lon": 176.0842,
+  "sea": false,
+  "acts": [
+   "skydive"
+  ],
+  "acts_src": {
+   "skydive": "https://www.newzealand.com/int/plan/business/taupo-tandem-skydiving/"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "타우포 공항에서 운영, 크리스마스·박싱데이·새해 첫날만 휴무",
+    "src": "https://lovetaupo.com/en/operators/taupo-tandem-skydiving.amp.html"
+   }
+  ],
+  "note": "타우포 호수와 화산 위, 높이 옵션 여러 개",
+  "coord_src": "https://www.openstreetmap.org/#map=14/-38.7397/176.0842 (ODbL, 근사)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/#map=14/-38.7397/176.0842 (ODbL, 근사)"
+ },
+ {
+  "id": "skydive-wanaka",
+  "name": "와나카 스카이다이빙",
+  "aliases": [
+   "Skydive Wanaka",
+   "Wanaka",
+   "와나카 공항"
+  ],
+  "region": "뉴질랜드",
+  "area": "오타고 와나카",
+  "lat": -44.7222,
+  "lon": 169.2461,
+  "sea": false,
+  "acts": [
+   "skydive"
+  ],
+  "acts_src": {
+   "skydive": "https://www.airnewzealand.co.nz/activity-deals/queenstown/activity/skydive-wanaka-12000ft-tandem-skydive/1090/lang/fr"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "와나카 공항(14 Mustang Lane), 9,000·12,000·15,000ft 옵션",
+    "src": "https://www.travelocity.com/things-to-do/wanaka-tandem-skydive-experience-9-000-12-000-or-15-000-ft.a4750626.activity-details"
+   }
+  ],
+  "note": "알프스 호수 위 탠덤",
+  "coord_src": "https://www.openstreetmap.org/#map=14/-44.7222/169.2461 (ODbL, 근사)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/#map=14/-44.7222/169.2461 (ODbL, 근사)"
+ },
+ {
+  "id": "skydive-queenstown",
+  "name": "퀸스타운 스카이다이빙",
+  "aliases": [
+   "Skydive Queenstown",
+   "Queenstown",
+   "Glenorchy",
+   "Shotover"
+  ],
+  "region": "뉴질랜드",
+  "area": "오타고 퀸스타운",
+  "lat": -45.03122,
+  "lon": 168.6597,
+  "sea": false,
+  "acts": [
+   "skydive"
+  ],
+  "acts_src": {
+   "skydive": "https://www.NZPocketGuide.com/11-places-to-tandem-skydive-in-new-zealand/"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "Shotover St 35번지 출발, 시내 왕복 이동 포함. Glenorchy 공항 별도 운영, 주말만이라는 안내는 오래됐을 수 있음",
+    "src": "https://backpackerboard.co.nz/activities/type/skydiving/"
+   }
+  ],
+  "note": "리마커블스 산맥 위 탠덤",
+  "coord_src": "https://www.openstreetmap.org/node/4884640823 (ODbL)",
+  "coord_note": null,
+  "src": "https://www.openstreetmap.org/node/4884640823 (ODbL)"
+ },
+ {
+  "id": "skydive-franz-josef",
+  "name": "프란츠조제프 스카이다이브",
+  "aliases": [
+   "Skydive Franz",
+   "Franz Josef",
+   "Fox Glacier",
+   "프란츠 요제프"
+  ],
+  "region": "뉴질랜드",
+  "area": "웨스트코스트",
+  "lat": -43.392,
+  "lon": 170.179,
+  "sea": false,
+  "acts": [
+   "skydive"
+  ],
+  "acts_src": {
+   "skydive": "https://backpackerboard.co.nz/activities/type/skydiving/"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "최대 20,000ft 옵션이 있다고 소개, 숙소 이동 포함",
+    "src": "https://backpackerboard.co.nz/activities/type/skydiving/"
+   }
+  ],
+  "note": "빙하와 태즈먼해 조망 탠덤",
+  "coord_src": "https://www.openstreetmap.org/#map=14/-43.392/170.179 (ODbL, 근사)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/#map=14/-43.392/170.179 (ODbL, 근사)"
+ },
+ {
+  "id": "skydive-dubai-palm",
+  "name": "스카이다이브 두바이 팜 드롭존",
+  "aliases": [
+   "Skydive Dubai",
+   "Palm Drop Zone",
+   "Palm Jumeirah",
+   "두바이 스카이다이빙",
+   "Desert Campus"
+  ],
+  "region": "아랍에미리트",
+  "area": "두바이",
+  "lat": 25.11722,
+  "lon": 55.13444,
+  "sea": false,
+  "acts": [
+   "skydive"
+  ],
+  "acts_src": {
+   "skydive": "https://www.skydivedubai.ae/experiences/tandem-skydive"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "팜 드롭존 탠덤 13,000ft, 사막 드롭존은 여름에 쉬었다는 안내 있음, 날씨 대비 일정 앞쪽에 예약 권장",
+    "src": "https://www.skydivedubai.ae/experiences/tandem-skydive"
+   }
+  ],
+  "note": "야자수 모양 인공섬 위 탠덤",
+  "coord_src": "https://www.wikidata.org/wiki/Q277294",
+  "coord_note": null,
+  "src": "https://www.wikidata.org/wiki/Q277294"
+ },
+ {
+  "id": "skydive-pattaya",
+  "name": "타이 스카이 어드벤처 (파타야)",
+  "aliases": [
+   "Thai Sky Adventures",
+   "Pattaya skydive",
+   "파타야 스카이다이빙",
+   "Chonburi",
+   "방콕 스카이다이빙"
+  ],
+  "region": "태국",
+  "area": "촌부리",
+  "lat": 13.1,
+  "lon": 101.05,
+  "sea": false,
+  "acts": [
+   "skydive"
+  ],
+  "acts_src": {
+   "skydive": "https://www.booking.com/attractions/th/prn4jy2ytf1f-drop-zone-thai-sky-adventures-pattaya-with-return-transfer.html"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "Nong Kham(촌부리) 강하장, 최대 13,000ft, 방콕 셔틀은 추가요금",
+    "src": "https://www.aaa.com/tripcanvas/thing-to-do/drop-zone-thai-sky-adventures-pattaya-with-return-transfer-91960P314"
+   }
+  ],
+  "note": "동남아 유일의 상시 운영 강하장이라고 소개",
+  "coord_src": "https://www.openstreetmap.org/#map=14/13.1/101.05 (ODbL, 근사)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/#map=14/13.1/101.05 (ODbL, 근사)"
+ },
+ {
+  "id": "skydive-hawaii-dillingham",
+  "name": "스카이다이브 하와이 (딜링햄)",
+  "aliases": [
+   "Skydive Hawaii",
+   "Dillingham Airfield",
+   "Kawaihapai",
+   "Mokuleia",
+   "North Shore Oahu",
+   "오아후 스카이다이빙"
+  ],
+  "region": "미국",
+  "area": "하와이 오아후",
+  "lat": 21.57944,
+  "lon": -158.19722,
+  "sea": true,
+  "acts": [
+   "skydive"
+  ],
+  "acts_src": {
+   "skydive": "https://uspa.org/jumppilot/blue-skies-ahead-for-skydiving-at-hawaiis-kawaihapai-dillingham-airfield"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "18세 이상(USPA 기준), 현장 신분증 확인, 공항 임대 분쟁 이력 있어 운영 상태 확인",
+    "src": "https://www.hawaii-guide.com/blog/hawaii-skydiving-summer-2026-guide"
+   }
+  ],
+  "note": "오아후 노스쇼어 해안 위 탠덤",
+  "coord_src": "https://www.wikidata.org/wiki/Q1655266",
+  "coord_note": null,
+  "src": "https://www.wikidata.org/wiki/Q1655266"
+ },
+ {
+  "id": "skydive-interlaken",
+  "name": "인터라켄 스카이다이빙",
+  "aliases": [
+   "Skydive Interlaken",
+   "Reichenbach",
+   "Lauterbrunnen",
+   "스위스 스카이다이빙"
+  ],
+  "region": "스위스",
+  "area": "베른 인터라켄",
+  "lat": 46.627,
+  "lon": 7.693,
+  "sea": false,
+  "acts": [
+   "skydive"
+  ],
+  "acts_src": {
+   "skydive": "https://www.interlaken.swiss/en/experiences/poi/skydive-interlaken"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "비행기 13,000ft 탠덤, 착륙은 Reichenbach, 헬기 점프 상품도 있음",
+    "src": "https://www.outdoor.ch/en/outdoor-adventures-interlaken/skydiving-in-interlaken"
+   }
+  ],
+  "note": "알프스와 두 호수 위 탠덤",
+  "coord_src": "https://www.openstreetmap.org/#map=14/46.627/7.693 (ODbL, 근사)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/#map=14/46.627/7.693 (ODbL, 근사)"
+ },
+ {
+  "id": "airfield-hwaseong-skynuri",
+  "name": "화성 하늘누리 비행학교",
+  "aliases": [
+   "하늘누리",
+   "Skynuri",
+   "화성 경비행기",
+   "우정읍 평밭길",
+   "경량항공기 체험"
+  ],
+  "region": "한국",
+  "area": "경기 화성",
+  "lat": 37.04,
+  "lon": 126.825,
+  "sea": false,
+  "acts": [
+   "aviation"
+  ],
+  "acts_src": {
+   "aviation": "https://docs.channel.io/skynuri/ko/"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "체험 예약 시 안전교육 때문에 최소 15~20분 먼저 도착, 국토부 지정 경량항공기 교육기관",
+    "src": "https://docs.channel.io/skynuri/ko/articles/%EC%B2%B4%ED%97%98-%EC%98%88%EC%95%BD%EC%9D%80-%EC%96%B4%EB%96%BB%EA%B2%8C-%ED%95%98%EB%82%98%EC%9A%94-5275b55a"
+   }
+  ],
+  "note": "주소 우정읍 평밭길 365, 경량항공기 체험비행·교육",
+  "coord_src": "https://www.openstreetmap.org/#map=14/37.04/126.825 (ODbL, 근사)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/#map=14/37.04/126.825 (ODbL, 근사)"
+ },
+ {
+  "id": "airfield-gongju-sucheon",
+  "name": "공주 비행마을 (공주경량비행교육원)",
+  "aliases": [
+   "비행마을공주",
+   "공주 경비행기",
+   "수촌리",
+   "정안천"
+  ],
+  "region": "한국",
+  "area": "충남 공주",
+  "lat": 36.44,
+  "lon": 127.095,
+  "sea": false,
+  "acts": [
+   "aviation"
+  ],
+  "acts_src": {
+   "aviation": "https://v.daum.net/v/7D7uq8HRQu"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "기상 나쁘면 휴무, 방문 전 예약 필요, 체험 5분·10분 상품",
+    "src": "https://v.daum.net/v/7D7uq8HRQu"
+   }
+  ],
+  "note": "정안천변 경비행기 활주로, 국토부 지정 교육기관",
+  "coord_src": "https://www.openstreetmap.org/#map=14/36.44/127.095 (ODbL, 근사)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/#map=14/36.44/127.095 (ODbL, 근사)"
+ },
+ {
+  "id": "airfield-namwon-konewon",
+  "name": "남원 케이원항공교육원",
+  "aliases": [
+   "K1 항공",
+   "남원 경비행기",
+   "요천로"
+  ],
+  "region": "한국",
+  "area": "전북 남원",
+  "lat": 35.415,
+  "lon": 127.365,
+  "sea": false,
+  "acts": [
+   "aviation"
+  ],
+  "acts_src": {
+   "aviation": "https://www.ktriptips.com/kor/leisure/3040312"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "550m 활주로, 체험비행과 조종체험 코스, 경량항공기 자격 과정 운영(안내 기준)",
+    "src": "https://www.ktriptips.com/kor/leisure/3040312"
+   }
+  ],
+  "note": "주소 남원시 요천로 2272",
+  "coord_src": "https://www.openstreetmap.org/#map=14/35.415/127.365 (ODbL, 근사)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/#map=14/35.415/127.365 (ODbL, 근사)"
+ },
+ {
+  "id": "airfield-taean-hanseo",
+  "name": "한서대 태안비행장",
+  "aliases": [
+   "태안비행장",
+   "Hanseo University airfield",
+   "곰섬",
+   "신온리"
+  ],
+  "region": "한국",
+  "area": "충남 태안",
+  "lat": 36.6,
+  "lon": 126.29,
+  "sea": false,
+  "acts": [
+   "aviation"
+  ],
+  "acts_src": {
+   "aviation": "https://www.hankyung.com/amp/2007112650071"
+  },
+  "rules": [
+   {
+    "kind": "other",
+    "text": "활주로 1,180m 교육용 비행장. 일반인 체험비행 운영은 2007년 계획 보도뿐, 현재 여부 미확인",
+    "src": "https://www.hankyung.com/amp/2007112650071"
+   }
+  ],
+  "note": "한서대 비행교육용 비행장(세스나 교육기), 일반 체험은 확인 필요",
+  "coord_src": "https://www.openstreetmap.org/#map=14/36.6/126.29 (ODbL, 근사)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/#map=14/36.6/126.29 (ODbL, 근사)"
+ },
+ {
+  "id": "airfield-eoseom",
+  "name": "화성 어섬 이착륙장",
+  "aliases": [
+   "어섬",
+   "Eoseom",
+   "경량항공기 이착륙장 어섬"
+  ],
+  "region": "한국",
+  "area": "경기 화성",
+  "lat": 37.24778,
+  "lon": 126.6525,
+  "sea": false,
+  "acts": [
+   "aviation"
+  ],
+  "acts_src": {
+   "aviation": "https://koreascience.kr/article/JAKO200910348031474.pdf"
+  },
+  "rules": [
+   {
+    "kind": "other",
+    "text": "2009년 논문의 경량항공기 이착륙장 목록 기준, 현재 운영 여부 미확인",
+    "src": "https://koreascience.kr/article/JAKO200910348031474.pdf"
+   }
+  ],
+  "note": "경량항공기 이착륙장 (2009년 자료 기준)",
+  "coord_src": "https://www.wikidata.org/wiki/Q16174030",
+  "coord_note": null,
+  "src": "https://www.wikidata.org/wiki/Q16174030"
+ },
+ {
+  "id": "airfield-yeongam",
+  "name": "영암 경량항공기 이착륙장",
+  "aliases": [
+   "영암 이착륙장",
+   "Yeongam airstrip"
+  ],
+  "region": "한국",
+  "area": "전남 영암",
+  "lat": 34.76917,
+  "lon": 126.64417,
+  "sea": false,
+  "acts": [
+   "aviation"
+  ],
+  "acts_src": {
+   "aviation": "https://koreascience.kr/article/JAKO200910348031474.pdf"
+  },
+  "rules": [
+   {
+    "kind": "other",
+    "text": "2009년 논문의 경량항공기 이착륙장 목록 기준, 현재 운영 여부 미확인",
+    "src": "https://koreascience.kr/article/JAKO200910348031474.pdf"
+   }
+  ],
+  "note": "경량항공기 이착륙장 (2009년 자료 기준)",
+  "coord_src": "https://koreascience.kr/article/JAKO200910348031474.pdf (논문 좌표 34-46-09N 126-38-39E)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://koreascience.kr/article/JAKO200910348031474.pdf (논문 좌표 34-46-09N 126-38-39E)"
+ },
+ {
+  "id": "drone-gwangnaru",
+  "name": "광나루 한강드론공원",
+  "aliases": [
+   "광나루 드론장",
+   "한강드론공원",
+   "Gwangnaru drone park",
+   "광나루 비행장",
+   "광나루 모형비행장"
+  ],
+  "region": "한국",
+  "area": "서울 광진·강동",
+  "lat": 37.547,
+  "lon": 127.119,
+  "sea": false,
+  "acts": [
+   "drone"
+  ],
+  "acts_src": {
+   "drone": "https://mediahub.seoul.go.kr/archives/1268232"
+  },
+  "rules": [
+   {
+    "kind": "drone",
+    "text": "비행구역(전국 29곳) 안에서는 비행승인 없이 비행 가능. 단 관제권(공항 반경 9.3km)·비행금지 공역은 구역 안에서도 불가",
+    "src": "https://www.molit.go.kr/USR/policyTarget/dtl.jsp?idx=584"
+   },
+   {
+    "kind": "drone",
+    "text": "구역 밖은 취미용도 비행승인 필요(25kg 이하·낮·150m 미만 비승인 가능 범위는 구역 지정 공역 기준), 장치 신고는 드론원스톱",
+    "src": "https://www.molit.go.kr/USR/policyTarget/dtl.jsp?idx=584"
+   },
+   {
+    "kind": "drone",
+    "text": "서울시 안내: 12kg 이하 취미용, 공역이 레이싱·회전익·고정익으로 나뉘고 사전 예약제",
+    "src": "https://mediahub.seoul.go.kr/archives/2001922"
+   },
+   {
+    "kind": "drone",
+    "text": "서울은 비행금지·제한공역, 구역 밖은 3~5일 전 드론원스톱 승인",
+    "src": "https://news.seoul.go.kr/gov/archives/528178"
+   }
+  ],
+  "note": "서울 안에서 합법적으로 날릴 수 있는 대표 장소",
+  "coord_src": "https://www.openstreetmap.org/#map=14/37.547/127.119 (ODbL, 근사)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/#map=14/37.547/127.119 (ODbL, 근사)"
+ },
+ {
+  "id": "drone-sinjeonggyo",
+  "name": "신정교 드론 비행장 (구로)",
+  "aliases": [
+   "신정교",
+   "Sinjeonggyo",
+   "안양천 드론"
+  ],
+  "region": "한국",
+  "area": "서울 구로·양천",
+  "lat": 37.51678,
+  "lon": 126.87938,
+  "sea": false,
+  "acts": [
+   "drone"
+  ],
+  "acts_src": {
+   "drone": "https://www.korea.kr/news/policyNewsView.do?newsId=148921462"
+  },
+  "rules": [
+   {
+    "kind": "drone",
+    "text": "비행구역(전국 29곳) 안에서는 비행승인 없이 비행 가능. 단 관제권(공항 반경 9.3km)·비행금지 공역은 구역 안에서도 불가",
+    "src": "https://www.molit.go.kr/USR/policyTarget/dtl.jsp?idx=584"
+   },
+   {
+    "kind": "drone",
+    "text": "구역 밖은 취미용도 비행승인 필요(25kg 이하·낮·150m 미만 비승인 가능 범위는 구역 지정 공역 기준), 장치 신고는 드론원스톱",
+    "src": "https://www.molit.go.kr/USR/policyTarget/dtl.jsp?idx=584"
+   },
+   {
+    "kind": "drone",
+    "text": "사전 예약 후 비행 가능하다고 소개(2021년 기사 기준)",
+    "src": "https://mediahub.seoul.go.kr/archives/2001922"
+   },
+   {
+    "kind": "drone",
+    "text": "김포공항 관제권 인근, 구역 밖은 승인 필요",
+    "src": "https://news.seoul.go.kr/gov/archives/528178"
+   }
+  ],
+  "note": "국토부가 취미 비행 장소로 든 곳",
+  "coord_src": "https://www.openstreetmap.org/way/71701228 (ODbL)",
+  "coord_note": null,
+  "src": "https://www.openstreetmap.org/way/71701228 (ODbL)"
+ },
+ {
+  "id": "drone-hojanggyo",
+  "name": "의정부 호장교 드론 비행장",
+  "aliases": [
+   "호장교",
+   "중랑천 드론",
+   "Uijeongbu drone"
+  ],
+  "region": "한국",
+  "area": "경기 의정부",
+  "lat": 37.739,
+  "lon": 127.068,
+  "sea": false,
+  "acts": [
+   "drone"
+  ],
+  "acts_src": {
+   "drone": "https://mediahub.seoul.go.kr/archives/2001922"
+  },
+  "rules": [
+   {
+    "kind": "drone",
+    "text": "비행구역(전국 29곳) 안에서는 비행승인 없이 비행 가능. 단 관제권(공항 반경 9.3km)·비행금지 공역은 구역 안에서도 불가",
+    "src": "https://www.molit.go.kr/USR/policyTarget/dtl.jsp?idx=584"
+   },
+   {
+    "kind": "drone",
+    "text": "구역 밖은 취미용도 비행승인 필요(25kg 이하·낮·150m 미만 비승인 가능 범위는 구역 지정 공역 기준), 장치 신고는 드론원스톱",
+    "src": "https://www.molit.go.kr/USR/policyTarget/dtl.jsp?idx=584"
+   },
+   {
+    "kind": "drone",
+    "text": "사전 예약 후 비행(2021년 기사 기준)",
+    "src": "https://mediahub.seoul.go.kr/archives/2001922"
+   }
+  ],
+  "note": "수도권 합법 비행장소로 소개",
+  "coord_src": "https://www.openstreetmap.org/#map=14/37.739/127.068 (ODbL, 근사)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/#map=14/37.739/127.068 (ODbL, 근사)"
+ },
+ {
+  "id": "drone-goyang-gayang",
+  "name": "고양 가양 드론 비행장",
+  "aliases": [
+   "가양 비행장",
+   "고양 드론",
+   "Goyang drone"
+  ],
+  "region": "한국",
+  "area": "경기 고양",
+  "lat": 37.635,
+  "lon": 126.813,
+  "sea": false,
+  "acts": [
+   "drone"
+  ],
+  "acts_src": {
+   "drone": "https://mediahub.seoul.go.kr/archives/2001922"
+  },
+  "rules": [
+   {
+    "kind": "drone",
+    "text": "비행구역(전국 29곳) 안에서는 비행승인 없이 비행 가능. 단 관제권(공항 반경 9.3km)·비행금지 공역은 구역 안에서도 불가",
+    "src": "https://www.molit.go.kr/USR/policyTarget/dtl.jsp?idx=584"
+   },
+   {
+    "kind": "drone",
+    "text": "구역 밖은 취미용도 비행승인 필요(25kg 이하·낮·150m 미만 비승인 가능 범위는 구역 지정 공역 기준), 장치 신고는 드론원스톱",
+    "src": "https://www.molit.go.kr/USR/policyTarget/dtl.jsp?idx=584"
+   },
+   {
+    "kind": "drone",
+    "text": "사전 예약 후 비행(2021년 기사 기준). 서울 서쪽은 김포공항 관제권·P-73과 가까워 공역 확인",
+    "src": "https://news.seoul.go.kr/gov/archives/528178"
+   }
+  ],
+  "note": "수도권 합법 비행장소로 소개",
+  "coord_src": "https://www.openstreetmap.org/#map=14/37.635/126.813 (ODbL, 근사)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/#map=14/37.635/126.813 (ODbL, 근사)"
+ },
+ {
+  "id": "drone-wangsukcheon",
+  "name": "왕숙천 드론 비행구역",
+  "aliases": [
+   "왕숙천",
+   "남양주 드론",
+   "Wangsukcheon"
+  ],
+  "region": "한국",
+  "area": "경기 남양주",
+  "lat": 37.635,
+  "lon": 127.18,
+  "sea": false,
+  "acts": [
+   "drone"
+  ],
+  "acts_src": {
+   "drone": "https://www.molit.go.kr/USR/policyTarget/m_24066/dtl.jsp?cr=4&idx=584"
+  },
+  "rules": [
+   {
+    "kind": "drone",
+    "text": "비행구역(전국 29곳) 안에서는 비행승인 없이 비행 가능. 단 관제권(공항 반경 9.3km)·비행금지 공역은 구역 안에서도 불가",
+    "src": "https://www.molit.go.kr/USR/policyTarget/dtl.jsp?idx=584"
+   },
+   {
+    "kind": "drone",
+    "text": "구역 밖은 취미용도 비행승인 필요(25kg 이하·낮·150m 미만 비승인 가능 범위는 구역 지정 공역 기준), 장치 신고는 드론원스톱",
+    "src": "https://www.molit.go.kr/USR/policyTarget/dtl.jsp?idx=584"
+   }
+  ],
+  "note": "국토부가 취미 비행 장소로 든 곳",
+  "coord_src": "https://www.openstreetmap.org/#map=14/37.635/127.18 (ODbL, 근사)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/#map=14/37.635/127.18 (ODbL, 근사)"
+ },
+ {
+  "id": "drone-siwha",
+  "name": "시화 초경량비행장치 비행구역",
+  "aliases": [
+   "시화",
+   "시화호",
+   "Siwha",
+   "시흥 드론"
+  ],
+  "region": "한국",
+  "area": "경기 시흥·안산",
+  "lat": 37.33533,
+  "lon": 126.72709,
+  "sea": false,
+  "acts": [
+   "drone"
+  ],
+  "acts_src": {
+   "drone": "https://www.molit.go.kr/USR/policyTarget/dtl.jsp?idx=584"
+  },
+  "rules": [
+   {
+    "kind": "drone",
+    "text": "비행구역(전국 29곳) 안에서는 비행승인 없이 비행 가능. 단 관제권(공항 반경 9.3km)·비행금지 공역은 구역 안에서도 불가",
+    "src": "https://www.molit.go.kr/USR/policyTarget/dtl.jsp?idx=584"
+   },
+   {
+    "kind": "drone",
+    "text": "구역 밖은 취미용도 비행승인 필요(25kg 이하·낮·150m 미만 비승인 가능 범위는 구역 지정 공역 기준), 장치 신고는 드론원스톱",
+    "src": "https://www.molit.go.kr/USR/policyTarget/dtl.jsp?idx=584"
+   },
+   {
+    "kind": "other",
+    "text": "정확한 구역 경계는 드론원스톱 비행가능지역 지도에서 확인 필요",
+    "src": "https://drone.onestop.go.kr/common/flightArea"
+   }
+  ],
+  "note": "국토부가 비행구역 예시로 든 곳(정확한 경계는 지도에서 확인)",
+  "coord_src": "https://www.openstreetmap.org/node/1710918865 (ODbL)",
+  "coord_note": null,
+  "src": "https://www.openstreetmap.org/node/1710918865 (ODbL)"
+ },
+ {
+  "id": "drone-daejeon-geumgang",
+  "name": "대전 금강변 드론 비행구역",
+  "aliases": [
+   "대전 금강",
+   "Daejeon Geumgang"
+  ],
+  "region": "한국",
+  "area": "대전",
+  "lat": 36.43,
+  "lon": 127.39,
+  "sea": false,
+  "acts": [
+   "drone"
+  ],
+  "acts_src": {
+   "drone": "https://www.molit.go.kr/USR/policyTarget/m_24066/dtl.jsp?cr=4&idx=584"
+  },
+  "rules": [
+   {
+    "kind": "drone",
+    "text": "비행구역(전국 29곳) 안에서는 비행승인 없이 비행 가능. 단 관제권(공항 반경 9.3km)·비행금지 공역은 구역 안에서도 불가",
+    "src": "https://www.molit.go.kr/USR/policyTarget/dtl.jsp?idx=584"
+   },
+   {
+    "kind": "drone",
+    "text": "구역 밖은 취미용도 비행승인 필요(25kg 이하·낮·150m 미만 비승인 가능 범위는 구역 지정 공역 기준), 장치 신고는 드론원스톱",
+    "src": "https://www.molit.go.kr/USR/policyTarget/dtl.jsp?idx=584"
+   }
+  ],
+  "note": "국토부가 취미 비행 장소로 든 곳(정확한 위치는 지도에서 확인)",
+  "coord_src": "https://www.openstreetmap.org/#map=14/36.43/127.39 (ODbL, 근사)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/#map=14/36.43/127.39 (ODbL, 근사)"
+ },
+ {
+  "id": "drone-gwangju-yeongsan",
+  "name": "광주 북구 영산강변 드론 비행구역",
+  "aliases": [
+   "영산강",
+   "Gwangju Yeongsangang"
+  ],
+  "region": "한국",
+  "area": "광주 북구",
+  "lat": 35.21,
+  "lon": 126.87,
+  "sea": false,
+  "acts": [
+   "drone"
+  ],
+  "acts_src": {
+   "drone": "https://www.molit.go.kr/USR/policyTarget/m_24066/dtl.jsp?cr=4&idx=584"
+  },
+  "rules": [
+   {
+    "kind": "drone",
+    "text": "비행구역(전국 29곳) 안에서는 비행승인 없이 비행 가능. 단 관제권(공항 반경 9.3km)·비행금지 공역은 구역 안에서도 불가",
+    "src": "https://www.molit.go.kr/USR/policyTarget/dtl.jsp?idx=584"
+   },
+   {
+    "kind": "drone",
+    "text": "구역 밖은 취미용도 비행승인 필요(25kg 이하·낮·150m 미만 비승인 가능 범위는 구역 지정 공역 기준), 장치 신고는 드론원스톱",
+    "src": "https://www.molit.go.kr/USR/policyTarget/dtl.jsp?idx=584"
+   }
+  ],
+  "note": "국토부가 취미 비행 장소로 든 곳(정확한 위치는 지도에서 확인)",
+  "coord_src": "https://www.openstreetmap.org/#map=14/35.21/126.87 (ODbL, 근사)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/#map=14/35.21/126.87 (ODbL, 근사)"
+ },
+ {
+  "id": "odaesan",
+  "name": "오대산 비로봉",
+  "aliases": [
+   "Odaesan",
+   "오대산국립공원",
+   "월정사",
+   "평창"
+  ],
+  "region": "한국",
+  "area": "강원 평창·강릉",
+  "lat": 37.79806,
+  "lon": 128.54306,
+  "sea": false,
+  "acts": [
+   "hike"
+  ],
+  "acts_src": {
+   "hike": "https://www.forest.go.kr/kfsweb/kfi/kfs/foreston/main/contents/FmmntSrch/selectFmmntSrchList.do?mn=AR02_02_05_01&mntUnit=100"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "국립공원 가을철 탐방로 통제 2026.11.15~12.15(18개 공원 148구간). 통제 탐방로 무허가 출입 시 과태료 50만원 이하, 공원 안 인화물질 소지·흡연은 연중 금지(200만원 이하)",
+    "src": "https://www.korea.kr/common/download.do?fileId=198581838&tblKey=GMN"
+   },
+   {
+    "kind": "drone",
+    "text": "국립공원 안 무인비행장치(드론)는 자연공원법 제29조와 국립공원공단 제한 공고(2017-29호)로 원칙적 비행 제한, 비행 승인이 있어야 함",
+    "src": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%9E%90%EC%97%B0%EA%B3%B5%EC%9B%90%EB%B2%95"
+   },
+   {
+    "kind": "drone",
+    "text": "2026.1 보도 기준 국립공원 드론 제한 공고(2017년)가 그대로 유지 중이라고 함",
+    "src": "https://biz.chosun.com/it-science/ict/2026/01/02/ZF2ZCF6JXVFPZINTRJEBYORIMQ"
+   },
+   {
+    "kind": "camping",
+    "text": "국립공원은 지정 야영장 외 야영·취사 금지, 예약은 국립공원공단 예약시스템에서",
+    "src": "https://res.knps.or.kr/"
+   },
+   {
+    "kind": "entry",
+    "text": "산불조심기간(가을 11.1~12.15, 봄은 연초~5.15 안팎)에는 산림청·지자체가 입산통제구역·등산로를 지정함. 통제 구간 무허가 출입 시 과태료, 입산해도 라이터·버너 등 화기 휴대 금지. 올해 구간은 지도·고시로 확인",
+    "src": "https://hiking.kworks.co.kr/"
+   },
+   {
+    "kind": "entry",
+    "text": "봄철 산불조심기간은 해마다 1월 하순~5월 15일 안팎(변동 가능). 입산통제구역·통행제한 등산로 출입 금지, 입산 가능 지역도 화기·인화물질 휴대 금지",
+    "src": "https://www.foresttrip.go.kr/pot/cc/nm/selectNticBbrssDtlView.do?bbrssMsterId=BBRSSMSTER_00000051&hmpgId=0188&menuId=005001&twbbsId=187333"
+   }
+  ],
+  "note": "오대산국립공원의 최고봉 비로봉(1563m), 월정사~상원사 전나무길로 유명",
+  "coord_src": "https://www.wikidata.org/wiki/Q491028",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.wikidata.org/wiki/Q491028"
+ },
+ {
+  "id": "chiaksan",
+  "name": "치악산 비로봉",
+  "aliases": [
+   "Chiaksan",
+   "치악산국립공원",
+   "구룡사",
+   "원주"
+  ],
+  "region": "한국",
+  "area": "강원 원주",
+  "lat": 37.365,
+  "lon": 128.05528,
+  "sea": false,
+  "acts": [
+   "hike"
+  ],
+  "acts_src": {
+   "hike": "https://www.forest.go.kr/kfsweb/kfi/kfs/foreston/main/contents/FmmntSrch/selectFmmntSrchList.do?mn=AR02_02_05_01&mntUnit=100"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "국립공원 가을철 탐방로 통제 2026.11.15~12.15(18개 공원 148구간). 통제 탐방로 무허가 출입 시 과태료 50만원 이하, 공원 안 인화물질 소지·흡연은 연중 금지(200만원 이하)",
+    "src": "https://www.korea.kr/common/download.do?fileId=198581838&tblKey=GMN"
+   },
+   {
+    "kind": "drone",
+    "text": "국립공원 안 무인비행장치(드론)는 자연공원법 제29조와 국립공원공단 제한 공고(2017-29호)로 원칙적 비행 제한, 비행 승인이 있어야 함",
+    "src": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%9E%90%EC%97%B0%EA%B3%B5%EC%9B%90%EB%B2%95"
+   },
+   {
+    "kind": "drone",
+    "text": "2026.1 보도 기준 국립공원 드론 제한 공고(2017년)가 그대로 유지 중이라고 함",
+    "src": "https://biz.chosun.com/it-science/ict/2026/01/02/ZF2ZCF6JXVFPZINTRJEBYORIMQ"
+   },
+   {
+    "kind": "camping",
+    "text": "국립공원은 지정 야영장 외 야영·취사 금지, 예약은 국립공원공단 예약시스템에서",
+    "src": "https://res.knps.or.kr/"
+   },
+   {
+    "kind": "entry",
+    "text": "산불조심기간(가을 11.1~12.15, 봄은 연초~5.15 안팎)에는 산림청·지자체가 입산통제구역·등산로를 지정함. 통제 구간 무허가 출입 시 과태료, 입산해도 라이터·버너 등 화기 휴대 금지. 올해 구간은 지도·고시로 확인",
+    "src": "https://hiking.kworks.co.kr/"
+   },
+   {
+    "kind": "entry",
+    "text": "봄철 산불조심기간은 해마다 1월 하순~5월 15일 안팎(변동 가능). 입산통제구역·통행제한 등산로 출입 금지, 입산 가능 지역도 화기·인화물질 휴대 금지",
+    "src": "https://www.foresttrip.go.kr/pot/cc/nm/selectNticBbrssDtlView.do?bbrssMsterId=BBRSSMSTER_00000051&hmpgId=0188&menuId=005001&twbbsId=187333"
+   }
+  ],
+  "note": "원주 치악산국립공원, 구룡사 코스로 비로봉에 오름",
+  "coord_src": "https://www.wikidata.org/wiki/Q5095160",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.wikidata.org/wiki/Q5095160"
+ },
+ {
+  "id": "songnisan",
+  "name": "속리산 천왕봉",
+  "aliases": [
+   "Songnisan",
+   "속리산국립공원",
+   "법주사",
+   "문장대"
+  ],
+  "region": "한국",
+  "area": "충북 보은·경북 상주",
+  "lat": 36.53333,
+  "lon": 127.9,
+  "sea": false,
+  "acts": [
+   "hike"
+  ],
+  "acts_src": {
+   "hike": "https://www.forest.go.kr/kfsweb/kfi/kfs/foreston/main/contents/FmmntSrch/selectFmmntSrchList.do?mn=AR02_02_05_01&mntUnit=100"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "국립공원 가을철 탐방로 통제 2026.11.15~12.15(18개 공원 148구간). 통제 탐방로 무허가 출입 시 과태료 50만원 이하, 공원 안 인화물질 소지·흡연은 연중 금지(200만원 이하)",
+    "src": "https://www.korea.kr/common/download.do?fileId=198581838&tblKey=GMN"
+   },
+   {
+    "kind": "drone",
+    "text": "국립공원 안 무인비행장치(드론)는 자연공원법 제29조와 국립공원공단 제한 공고(2017-29호)로 원칙적 비행 제한, 비행 승인이 있어야 함",
+    "src": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%9E%90%EC%97%B0%EA%B3%B5%EC%9B%90%EB%B2%95"
+   },
+   {
+    "kind": "drone",
+    "text": "2026.1 보도 기준 국립공원 드론 제한 공고(2017년)가 그대로 유지 중이라고 함",
+    "src": "https://biz.chosun.com/it-science/ict/2026/01/02/ZF2ZCF6JXVFPZINTRJEBYORIMQ"
+   },
+   {
+    "kind": "camping",
+    "text": "국립공원은 지정 야영장 외 야영·취사 금지, 예약은 국립공원공단 예약시스템에서",
+    "src": "https://res.knps.or.kr/"
+   },
+   {
+    "kind": "entry",
+    "text": "산불조심기간(가을 11.1~12.15, 봄은 연초~5.15 안팎)에는 산림청·지자체가 입산통제구역·등산로를 지정함. 통제 구간 무허가 출입 시 과태료, 입산해도 라이터·버너 등 화기 휴대 금지. 올해 구간은 지도·고시로 확인",
+    "src": "https://hiking.kworks.co.kr/"
+   },
+   {
+    "kind": "entry",
+    "text": "봄철 산불조심기간은 해마다 1월 하순~5월 15일 안팎(변동 가능). 입산통제구역·통행제한 등산로 출입 금지, 입산 가능 지역도 화기·인화물질 휴대 금지",
+    "src": "https://www.foresttrip.go.kr/pot/cc/nm/selectNticBbrssDtlView.do?bbrssMsterId=BBRSSMSTER_00000051&hmpgId=0188&menuId=005001&twbbsId=187333"
+   }
+  ],
+  "note": "법주사와 문장대로 유명한 국립공원",
+  "coord_src": "https://www.wikidata.org/wiki/Q482720",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.wikidata.org/wiki/Q482720"
+ },
+ {
+  "id": "gyeryongsan",
+  "name": "계룡산 천황봉",
+  "aliases": [
+   "Gyeryongsan",
+   "계룡산국립공원",
+   "동학사",
+   "갑사"
+  ],
+  "region": "한국",
+  "area": "충남 공주·대전",
+  "lat": 36.34333,
+  "lon": 127.20611,
+  "sea": false,
+  "acts": [
+   "hike"
+  ],
+  "acts_src": {
+   "hike": "https://www.forest.go.kr/kfsweb/kfi/kfs/foreston/main/contents/FmmntSrch/selectFmmntSrchList.do?mn=AR02_02_05_01&mntUnit=100"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "국립공원 가을철 탐방로 통제 2026.11.15~12.15(18개 공원 148구간). 통제 탐방로 무허가 출입 시 과태료 50만원 이하, 공원 안 인화물질 소지·흡연은 연중 금지(200만원 이하)",
+    "src": "https://www.korea.kr/common/download.do?fileId=198581838&tblKey=GMN"
+   },
+   {
+    "kind": "drone",
+    "text": "국립공원 안 무인비행장치(드론)는 자연공원법 제29조와 국립공원공단 제한 공고(2017-29호)로 원칙적 비행 제한, 비행 승인이 있어야 함",
+    "src": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%9E%90%EC%97%B0%EA%B3%B5%EC%9B%90%EB%B2%95"
+   },
+   {
+    "kind": "drone",
+    "text": "2026.1 보도 기준 국립공원 드론 제한 공고(2017년)가 그대로 유지 중이라고 함",
+    "src": "https://biz.chosun.com/it-science/ict/2026/01/02/ZF2ZCF6JXVFPZINTRJEBYORIMQ"
+   },
+   {
+    "kind": "camping",
+    "text": "국립공원은 지정 야영장 외 야영·취사 금지, 예약은 국립공원공단 예약시스템에서",
+    "src": "https://res.knps.or.kr/"
+   },
+   {
+    "kind": "entry",
+    "text": "산불조심기간(가을 11.1~12.15, 봄은 연초~5.15 안팎)에는 산림청·지자체가 입산통제구역·등산로를 지정함. 통제 구간 무허가 출입 시 과태료, 입산해도 라이터·버너 등 화기 휴대 금지. 올해 구간은 지도·고시로 확인",
+    "src": "https://hiking.kworks.co.kr/"
+   },
+   {
+    "kind": "entry",
+    "text": "봄철 산불조심기간은 해마다 1월 하순~5월 15일 안팎(변동 가능). 입산통제구역·통행제한 등산로 출입 금지, 입산 가능 지역도 화기·인화물질 휴대 금지",
+    "src": "https://www.foresttrip.go.kr/pot/cc/nm/selectNticBbrssDtlView.do?bbrssMsterId=BBRSSMSTER_00000051&hmpgId=0188&menuId=005001&twbbsId=187333"
+   }
+  ],
+  "note": "동학사·갑사 코스, 천황봉은 군 시설로 일반 출입 제한",
+  "coord_src": "https://www.wikidata.org/wiki/Q496427",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.wikidata.org/wiki/Q496427"
+ },
+ {
+  "id": "juwangsan",
+  "name": "주왕산 주봉",
+  "aliases": [
+   "Juwangsan",
+   "주왕산국립공원",
+   "주산지",
+   "청송"
+  ],
+  "region": "한국",
+  "area": "경북 청송",
+  "lat": 36.38922,
+  "lon": 129.16259,
+  "sea": false,
+  "acts": [
+   "hike"
+  ],
+  "acts_src": {
+   "hike": "https://www.forest.go.kr/kfsweb/kfi/kfs/foreston/main/contents/FmmntSrch/selectFmmntSrchList.do?mn=AR02_02_05_01&mntUnit=100"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "국립공원 가을철 탐방로 통제 2026.11.15~12.15(18개 공원 148구간). 통제 탐방로 무허가 출입 시 과태료 50만원 이하, 공원 안 인화물질 소지·흡연은 연중 금지(200만원 이하)",
+    "src": "https://www.korea.kr/common/download.do?fileId=198581838&tblKey=GMN"
+   },
+   {
+    "kind": "drone",
+    "text": "국립공원 안 무인비행장치(드론)는 자연공원법 제29조와 국립공원공단 제한 공고(2017-29호)로 원칙적 비행 제한, 비행 승인이 있어야 함",
+    "src": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%9E%90%EC%97%B0%EA%B3%B5%EC%9B%90%EB%B2%95"
+   },
+   {
+    "kind": "drone",
+    "text": "2026.1 보도 기준 국립공원 드론 제한 공고(2017년)가 그대로 유지 중이라고 함",
+    "src": "https://biz.chosun.com/it-science/ict/2026/01/02/ZF2ZCF6JXVFPZINTRJEBYORIMQ"
+   },
+   {
+    "kind": "camping",
+    "text": "국립공원은 지정 야영장 외 야영·취사 금지, 예약은 국립공원공단 예약시스템에서",
+    "src": "https://res.knps.or.kr/"
+   },
+   {
+    "kind": "entry",
+    "text": "산불조심기간(가을 11.1~12.15, 봄은 연초~5.15 안팎)에는 산림청·지자체가 입산통제구역·등산로를 지정함. 통제 구간 무허가 출입 시 과태료, 입산해도 라이터·버너 등 화기 휴대 금지. 올해 구간은 지도·고시로 확인",
+    "src": "https://hiking.kworks.co.kr/"
+   },
+   {
+    "kind": "entry",
+    "text": "봄철 산불조심기간은 해마다 1월 하순~5월 15일 안팎(변동 가능). 입산통제구역·통행제한 등산로 출입 금지, 입산 가능 지역도 화기·인화물질 휴대 금지",
+    "src": "https://www.foresttrip.go.kr/pot/cc/nm/selectNticBbrssDtlView.do?bbrssMsterId=BBRSSMSTER_00000051&hmpgId=0188&menuId=005001&twbbsId=187333"
+   }
+  ],
+  "note": "청송 주왕산국립공원, 기암 협곡과 주산지",
+  "coord_src": "https://www.wikidata.org/wiki/Q6319107",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.wikidata.org/wiki/Q6319107"
+ },
+ {
+  "id": "palgongsan",
+  "name": "팔공산 비로봉",
+  "aliases": [
+   "Palgongsan",
+   "팔공산국립공원",
+   "갓바위",
+   "동화사"
+  ],
+  "region": "한국",
+  "area": "대구·경북",
+  "lat": 36.0151,
+  "lon": 128.69977,
+  "sea": false,
+  "acts": [
+   "hike"
+  ],
+  "acts_src": {
+   "hike": "https://www.forest.go.kr/kfsweb/kfi/kfs/foreston/main/contents/FmmntSrch/selectFmmntSrchList.do?mn=AR02_02_05_01&mntUnit=100"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "국립공원 가을철 탐방로 통제 2026.11.15~12.15(18개 공원 148구간). 통제 탐방로 무허가 출입 시 과태료 50만원 이하, 공원 안 인화물질 소지·흡연은 연중 금지(200만원 이하)",
+    "src": "https://www.korea.kr/common/download.do?fileId=198581838&tblKey=GMN"
+   },
+   {
+    "kind": "drone",
+    "text": "국립공원 안 무인비행장치(드론)는 자연공원법 제29조와 국립공원공단 제한 공고(2017-29호)로 원칙적 비행 제한, 비행 승인이 있어야 함",
+    "src": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%9E%90%EC%97%B0%EA%B3%B5%EC%9B%90%EB%B2%95"
+   },
+   {
+    "kind": "drone",
+    "text": "2026.1 보도 기준 국립공원 드론 제한 공고(2017년)가 그대로 유지 중이라고 함",
+    "src": "https://biz.chosun.com/it-science/ict/2026/01/02/ZF2ZCF6JXVFPZINTRJEBYORIMQ"
+   },
+   {
+    "kind": "camping",
+    "text": "국립공원은 지정 야영장 외 야영·취사 금지, 예약은 국립공원공단 예약시스템에서",
+    "src": "https://res.knps.or.kr/"
+   },
+   {
+    "kind": "entry",
+    "text": "산불조심기간(가을 11.1~12.15, 봄은 연초~5.15 안팎)에는 산림청·지자체가 입산통제구역·등산로를 지정함. 통제 구간 무허가 출입 시 과태료, 입산해도 라이터·버너 등 화기 휴대 금지. 올해 구간은 지도·고시로 확인",
+    "src": "https://hiking.kworks.co.kr/"
+   },
+   {
+    "kind": "entry",
+    "text": "봄철 산불조심기간은 해마다 1월 하순~5월 15일 안팎(변동 가능). 입산통제구역·통행제한 등산로 출입 금지, 입산 가능 지역도 화기·인화물질 휴대 금지",
+    "src": "https://www.foresttrip.go.kr/pot/cc/nm/selectNticBbrssDtlView.do?bbrssMsterId=BBRSSMSTER_00000051&hmpgId=0188&menuId=005001&twbbsId=187333"
+   }
+  ],
+  "note": "대구 팔공산(국립공원 지정), 갓바위와 동화사가 유명",
+  "coord_src": "https://www.wikidata.org/wiki/Q624313",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.wikidata.org/wiki/Q624313"
+ },
+ {
+  "id": "dobongsan",
+  "name": "도봉산 자운봉",
+  "aliases": [
+   "Dobongsan",
+   "도봉산",
+   "북한산국립공원",
+   "신선대",
+   "의정부"
+  ],
+  "region": "한국",
+  "area": "서울 도봉",
+  "lat": 37.70056,
+  "lon": 127.01556,
+  "sea": false,
+  "acts": [
+   "hike"
+  ],
+  "acts_src": {
+   "hike": "https://www.forest.go.kr/kfsweb/kfi/kfs/foreston/main/contents/FmmntSrch/selectFmmntSrchList.do?mn=AR02_02_05_01&mntUnit=100"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "국립공원 가을철 탐방로 통제 2026.11.15~12.15(18개 공원 148구간). 통제 탐방로 무허가 출입 시 과태료 50만원 이하, 공원 안 인화물질 소지·흡연은 연중 금지(200만원 이하)",
+    "src": "https://www.korea.kr/common/download.do?fileId=198581838&tblKey=GMN"
+   },
+   {
+    "kind": "drone",
+    "text": "국립공원 안 무인비행장치(드론)는 자연공원법 제29조와 국립공원공단 제한 공고(2017-29호)로 원칙적 비행 제한, 비행 승인이 있어야 함",
+    "src": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%9E%90%EC%97%B0%EA%B3%B5%EC%9B%90%EB%B2%95"
+   },
+   {
+    "kind": "drone",
+    "text": "2026.1 보도 기준 국립공원 드론 제한 공고(2017년)가 그대로 유지 중이라고 함",
+    "src": "https://biz.chosun.com/it-science/ict/2026/01/02/ZF2ZCF6JXVFPZINTRJEBYORIMQ"
+   },
+   {
+    "kind": "camping",
+    "text": "국립공원은 지정 야영장 외 야영·취사 금지, 예약은 국립공원공단 예약시스템에서",
+    "src": "https://res.knps.or.kr/"
+   },
+   {
+    "kind": "entry",
+    "text": "산불조심기간(가을 11.1~12.15, 봄은 연초~5.15 안팎)에는 산림청·지자체가 입산통제구역·등산로를 지정함. 통제 구간 무허가 출입 시 과태료, 입산해도 라이터·버너 등 화기 휴대 금지. 올해 구간은 지도·고시로 확인",
+    "src": "https://hiking.kworks.co.kr/"
+   },
+   {
+    "kind": "entry",
+    "text": "봄철 산불조심기간은 해마다 1월 하순~5월 15일 안팎(변동 가능). 입산통제구역·통행제한 등산로 출입 금지, 입산 가능 지역도 화기·인화물질 휴대 금지",
+    "src": "https://www.foresttrip.go.kr/pot/cc/nm/selectNticBbrssDtlView.do?bbrssMsterId=BBRSSMSTER_00000051&hmpgId=0188&menuId=005001&twbbsId=187333"
+   }
+  ],
+  "note": "북한산국립공원 도봉 지구, 자운봉·신선대 암릉",
+  "coord_src": "https://www.wikidata.org/wiki/Q626000",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.wikidata.org/wiki/Q626000"
+ },
+ {
+  "id": "gwanaksan",
+  "name": "관악산 연주대",
+  "aliases": [
+   "Gwanaksan",
+   "관악산",
+   "연주대",
+   "과천"
+  ],
+  "region": "한국",
+  "area": "서울 관악·경기 과천",
+  "lat": 37.44556,
+  "lon": 126.96361,
+  "sea": false,
+  "acts": [
+   "hike"
+  ],
+  "acts_src": {
+   "hike": "https://www.forest.go.kr/kfsweb/kfi/kfs/foreston/main/contents/FmmntSrch/selectFmmntSrchList.do?mn=AR02_02_05_01&mntUnit=100"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "산불조심기간(가을 11.1~12.15, 봄은 연초~5.15 안팎)에는 산림청·지자체가 입산통제구역·등산로를 지정함. 통제 구간 무허가 출입 시 과태료, 입산해도 라이터·버너 등 화기 휴대 금지. 올해 구간은 지도·고시로 확인",
+    "src": "https://hiking.kworks.co.kr/"
+   },
+   {
+    "kind": "entry",
+    "text": "봄철 산불조심기간은 해마다 1월 하순~5월 15일 안팎(변동 가능). 입산통제구역·통행제한 등산로 출입 금지, 입산 가능 지역도 화기·인화물질 휴대 금지",
+    "src": "https://www.foresttrip.go.kr/pot/cc/nm/selectNticBbrssDtlView.do?bbrssMsterId=BBRSSMSTER_00000051&hmpgId=0188&menuId=005001&twbbsId=187333"
+   }
+  ],
+  "note": "서울 남쪽 바위산, 연주대가 정상 일대",
+  "coord_src": "https://www.wikidata.org/wiki/Q626275",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.wikidata.org/wiki/Q626275"
+ },
+ {
+  "id": "geumosan",
+  "name": "금오산 현월봉",
+  "aliases": [
+   "Geumosan",
+   "금오산도립공원",
+   "구미"
+  ],
+  "region": "한국",
+  "area": "경북 구미",
+  "lat": 36.0925,
+  "lon": 128.3,
+  "sea": false,
+  "acts": [
+   "hike"
+  ],
+  "acts_src": {
+   "hike": "https://www.forest.go.kr/kfsweb/kfi/kfs/foreston/main/contents/FmmntSrch/selectFmmntSrchList.do?mn=AR02_02_05_01&mntUnit=100"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "산불조심기간(가을 11.1~12.15, 봄은 연초~5.15 안팎)에는 산림청·지자체가 입산통제구역·등산로를 지정함. 통제 구간 무허가 출입 시 과태료, 입산해도 라이터·버너 등 화기 휴대 금지. 올해 구간은 지도·고시로 확인",
+    "src": "https://hiking.kworks.co.kr/"
+   },
+   {
+    "kind": "entry",
+    "text": "봄철 산불조심기간은 해마다 1월 하순~5월 15일 안팎(변동 가능). 입산통제구역·통행제한 등산로 출입 금지, 입산 가능 지역도 화기·인화물질 휴대 금지",
+    "src": "https://www.foresttrip.go.kr/pot/cc/nm/selectNticBbrssDtlView.do?bbrssMsterId=BBRSSMSTER_00000051&hmpgId=0188&menuId=005001&twbbsId=187333"
+   }
+  ],
+  "note": "구미 금오산도립공원, 해운사·대혜폭포",
+  "coord_src": "https://www.wikidata.org/wiki/Q27279491",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.wikidata.org/wiki/Q27279491"
+ },
+ {
+  "id": "geumjeongsan",
+  "name": "금정산 고당봉",
+  "aliases": [
+   "Geumjeongsan",
+   "금정산성",
+   "범어사",
+   "동래"
+  ],
+  "region": "한국",
+  "area": "부산",
+  "lat": 35.28306,
+  "lon": 129.05556,
+  "sea": false,
+  "acts": [
+   "hike"
+  ],
+  "acts_src": {
+   "hike": "https://www.forest.go.kr/kfsweb/kfi/kfs/foreston/main/contents/FmmntSrch/selectFmmntSrchList.do?mn=AR02_02_05_01&mntUnit=100"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "산불조심기간(가을 11.1~12.15, 봄은 연초~5.15 안팎)에는 산림청·지자체가 입산통제구역·등산로를 지정함. 통제 구간 무허가 출입 시 과태료, 입산해도 라이터·버너 등 화기 휴대 금지. 올해 구간은 지도·고시로 확인",
+    "src": "https://hiking.kworks.co.kr/"
+   },
+   {
+    "kind": "entry",
+    "text": "봄철 산불조심기간은 해마다 1월 하순~5월 15일 안팎(변동 가능). 입산통제구역·통행제한 등산로 출입 금지, 입산 가능 지역도 화기·인화물질 휴대 금지",
+    "src": "https://www.foresttrip.go.kr/pot/cc/nm/selectNticBbrssDtlView.do?bbrssMsterId=BBRSSMSTER_00000051&hmpgId=0188&menuId=005001&twbbsId=187333"
+   }
+  ],
+  "note": "부산 대표 산, 금정산성과 범어사",
+  "coord_src": "https://www.wikidata.org/wiki/Q482647",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.wikidata.org/wiki/Q482647"
+ },
+ {
+  "id": "daedunsan",
+  "name": "대둔산 마천대",
+  "aliases": [
+   "Daedunsan",
+   "대둔산도립공원",
+   "구름다리",
+   "완주"
+  ],
+  "region": "한국",
+  "area": "전북 완주·충남 논산",
+  "lat": 36.12,
+  "lon": 127.32333,
+  "sea": false,
+  "acts": [
+   "hike"
+  ],
+  "acts_src": {
+   "hike": "https://www.forest.go.kr/kfsweb/kfi/kfs/foreston/main/contents/FmmntSrch/selectFmmntSrchList.do?mn=AR02_02_05_01&mntUnit=100"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "산불조심기간(가을 11.1~12.15, 봄은 연초~5.15 안팎)에는 산림청·지자체가 입산통제구역·등산로를 지정함. 통제 구간 무허가 출입 시 과태료, 입산해도 라이터·버너 등 화기 휴대 금지. 올해 구간은 지도·고시로 확인",
+    "src": "https://hiking.kworks.co.kr/"
+   },
+   {
+    "kind": "entry",
+    "text": "봄철 산불조심기간은 해마다 1월 하순~5월 15일 안팎(변동 가능). 입산통제구역·통행제한 등산로 출입 금지, 입산 가능 지역도 화기·인화물질 휴대 금지",
+    "src": "https://www.foresttrip.go.kr/pot/cc/nm/selectNticBbrssDtlView.do?bbrssMsterId=BBRSSMSTER_00000051&hmpgId=0188&menuId=005001&twbbsId=187333"
+   }
+  ],
+  "note": "구름다리·삼선계단, 케이블카로 오르는 암산",
+  "coord_src": "https://www.wikidata.org/wiki/Q5208179",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.wikidata.org/wiki/Q5208179"
+ },
+ {
+  "id": "maisan",
+  "name": "마이산",
+  "aliases": [
+   "Maisan",
+   "마이산도립공원",
+   "말 귀 산",
+   "진안"
+  ],
+  "region": "한국",
+  "area": "전북 진안",
+  "lat": 35.76111,
+  "lon": 127.41222,
+  "sea": false,
+  "acts": [
+   "hike"
+  ],
+  "acts_src": {
+   "hike": "https://www.forest.go.kr/kfsweb/kfi/kfs/foreston/main/contents/FmmntSrch/selectFmmntSrchList.do?mn=AR02_02_05_01&mntUnit=100"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "산불조심기간(가을 11.1~12.15, 봄은 연초~5.15 안팎)에는 산림청·지자체가 입산통제구역·등산로를 지정함. 통제 구간 무허가 출입 시 과태료, 입산해도 라이터·버너 등 화기 휴대 금지. 올해 구간은 지도·고시로 확인",
+    "src": "https://hiking.kworks.co.kr/"
+   },
+   {
+    "kind": "entry",
+    "text": "봄철 산불조심기간은 해마다 1월 하순~5월 15일 안팎(변동 가능). 입산통제구역·통행제한 등산로 출입 금지, 입산 가능 지역도 화기·인화물질 휴대 금지",
+    "src": "https://www.foresttrip.go.kr/pot/cc/nm/selectNticBbrssDtlView.do?bbrssMsterId=BBRSSMSTER_00000051&hmpgId=0188&menuId=005001&twbbsId=187333"
+   }
+  ],
+  "note": "말 귀 모양 두 봉우리, 탑사로 유명",
+  "coord_src": "https://www.wikidata.org/wiki/Q562938",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.wikidata.org/wiki/Q562938"
+ },
+ {
+  "id": "jogyesan",
+  "name": "조계산 장군봉",
+  "aliases": [
+   "Jogyesan",
+   "조계산도립공원",
+   "선암사",
+   "송광사",
+   "순천"
+  ],
+  "region": "한국",
+  "area": "전남 순천",
+  "lat": 35.0025,
+  "lon": 127.31361,
+  "sea": false,
+  "acts": [
+   "hike"
+  ],
+  "acts_src": {
+   "hike": "https://www.forest.go.kr/kfsweb/kfi/kfs/foreston/main/contents/FmmntSrch/selectFmmntSrchList.do?mn=AR02_02_05_01&mntUnit=100"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "산불조심기간(가을 11.1~12.15, 봄은 연초~5.15 안팎)에는 산림청·지자체가 입산통제구역·등산로를 지정함. 통제 구간 무허가 출입 시 과태료, 입산해도 라이터·버너 등 화기 휴대 금지. 올해 구간은 지도·고시로 확인",
+    "src": "https://hiking.kworks.co.kr/"
+   },
+   {
+    "kind": "entry",
+    "text": "봄철 산불조심기간은 해마다 1월 하순~5월 15일 안팎(변동 가능). 입산통제구역·통행제한 등산로 출입 금지, 입산 가능 지역도 화기·인화물질 휴대 금지",
+    "src": "https://www.foresttrip.go.kr/pot/cc/nm/selectNticBbrssDtlView.do?bbrssMsterId=BBRSSMSTER_00000051&hmpgId=0188&menuId=005001&twbbsId=187333"
+   }
+  ],
+  "note": "선암사와 송광사를 잇는 종주 코스",
+  "coord_src": "https://www.wikidata.org/wiki/Q6214838",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.wikidata.org/wiki/Q6214838"
+ },
+ {
+  "id": "duryunsan",
+  "name": "두륜산 가련봉",
+  "aliases": [
+   "Duryunsan",
+   "두륜산도립공원",
+   "대흥사",
+   "해남"
+  ],
+  "region": "한국",
+  "area": "전남 해남",
+  "lat": 34.47278,
+  "lon": 126.63778,
+  "sea": false,
+  "acts": [
+   "hike"
+  ],
+  "acts_src": {
+   "hike": "https://www.forest.go.kr/kfsweb/kfi/kfs/foreston/main/contents/FmmntSrch/selectFmmntSrchList.do?mn=AR02_02_05_01&mntUnit=100"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "산불조심기간(가을 11.1~12.15, 봄은 연초~5.15 안팎)에는 산림청·지자체가 입산통제구역·등산로를 지정함. 통제 구간 무허가 출입 시 과태료, 입산해도 라이터·버너 등 화기 휴대 금지. 올해 구간은 지도·고시로 확인",
+    "src": "https://hiking.kworks.co.kr/"
+   },
+   {
+    "kind": "entry",
+    "text": "봄철 산불조심기간은 해마다 1월 하순~5월 15일 안팎(변동 가능). 입산통제구역·통행제한 등산로 출입 금지, 입산 가능 지역도 화기·인화물질 휴대 금지",
+    "src": "https://www.foresttrip.go.kr/pot/cc/nm/selectNticBbrssDtlView.do?bbrssMsterId=BBRSSMSTER_00000051&hmpgId=0188&menuId=005001&twbbsId=187333"
+   }
+  ],
+  "note": "대흥사와 케이블카, 해남 땅끝 가는 길",
+  "coord_src": "https://www.wikidata.org/wiki/Q5316834",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.wikidata.org/wiki/Q5316834"
+ },
+ {
+  "id": "gariwangsan",
+  "name": "가리왕산",
+  "aliases": [
+   "Gariwangsan",
+   "정선",
+   "가리왕산 자연휴양림"
+  ],
+  "region": "한국",
+  "area": "강원 정선",
+  "lat": 37.46139,
+  "lon": 128.56333,
+  "sea": false,
+  "acts": [
+   "hike"
+  ],
+  "acts_src": {
+   "hike": "https://www.forest.go.kr/kfsweb/kfi/kfs/foreston/main/contents/FmmntSrch/selectFmmntSrchList.do?mn=AR02_02_05_01&mntUnit=100"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "산불조심기간(가을 11.1~12.15, 봄은 연초~5.15 안팎)에는 산림청·지자체가 입산통제구역·등산로를 지정함. 통제 구간 무허가 출입 시 과태료, 입산해도 라이터·버너 등 화기 휴대 금지. 올해 구간은 지도·고시로 확인",
+    "src": "https://hiking.kworks.co.kr/"
+   },
+   {
+    "kind": "entry",
+    "text": "봄철 산불조심기간은 해마다 1월 하순~5월 15일 안팎(변동 가능). 입산통제구역·통행제한 등산로 출입 금지, 입산 가능 지역도 화기·인화물질 휴대 금지",
+    "src": "https://www.foresttrip.go.kr/pot/cc/nm/selectNticBbrssDtlView.do?bbrssMsterId=BBRSSMSTER_00000051&hmpgId=0188&menuId=005001&twbbsId=187333"
+   }
+  ],
+  "note": "정선의 1561m 고산, 평창올림픽 활강 경기장이었던 곳",
+  "coord_src": "https://www.wikidata.org/wiki/Q5523374",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.wikidata.org/wiki/Q5523374"
+ },
+ {
+  "id": "bangtaesan",
+  "name": "방태산",
+  "aliases": [
+   "Bangtaesan",
+   "인제",
+   "방태산자연휴양림"
+  ],
+  "region": "한국",
+  "area": "강원 인제",
+  "lat": 37.89472,
+  "lon": 128.35556,
+  "sea": false,
+  "acts": [
+   "hike"
+  ],
+  "acts_src": {
+   "hike": "https://www.forest.go.kr/kfsweb/kfi/kfs/foreston/main/contents/FmmntSrch/selectFmmntSrchList.do?mn=AR02_02_05_01&mntUnit=100"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "산불조심기간(가을 11.1~12.15, 봄은 연초~5.15 안팎)에는 산림청·지자체가 입산통제구역·등산로를 지정함. 통제 구간 무허가 출입 시 과태료, 입산해도 라이터·버너 등 화기 휴대 금지. 올해 구간은 지도·고시로 확인",
+    "src": "https://hiking.kworks.co.kr/"
+   },
+   {
+    "kind": "entry",
+    "text": "봄철 산불조심기간은 해마다 1월 하순~5월 15일 안팎(변동 가능). 입산통제구역·통행제한 등산로 출입 금지, 입산 가능 지역도 화기·인화물질 휴대 금지",
+    "src": "https://www.foresttrip.go.kr/pot/cc/nm/selectNticBbrssDtlView.do?bbrssMsterId=BBRSSMSTER_00000051&hmpgId=0188&menuId=005001&twbbsId=187333"
+   }
+  ],
+  "note": "인제 깊은 산, 단풍과 계곡 명소",
+  "coord_src": "https://www.wikidata.org/wiki/Q626912",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.wikidata.org/wiki/Q626912"
+ },
+ {
+  "id": "duta-san",
+  "name": "두타산",
+  "aliases": [
+   "Dutasan",
+   "무릉계곡",
+   "청옥산",
+   "동해"
+  ],
+  "region": "한국",
+  "area": "강원 동해·삼척",
+  "lat": 37.42663,
+  "lon": 129.00388,
+  "sea": false,
+  "acts": [
+   "hike"
+  ],
+  "acts_src": {
+   "hike": "https://www.forest.go.kr/kfsweb/kfi/kfs/foreston/main/contents/FmmntSrch/selectFmmntSrchList.do?mn=AR02_02_05_01&mntUnit=100"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "산불조심기간(가을 11.1~12.15, 봄은 연초~5.15 안팎)에는 산림청·지자체가 입산통제구역·등산로를 지정함. 통제 구간 무허가 출입 시 과태료, 입산해도 라이터·버너 등 화기 휴대 금지. 올해 구간은 지도·고시로 확인",
+    "src": "https://hiking.kworks.co.kr/"
+   },
+   {
+    "kind": "entry",
+    "text": "봄철 산불조심기간은 해마다 1월 하순~5월 15일 안팎(변동 가능). 입산통제구역·통행제한 등산로 출입 금지, 입산 가능 지역도 화기·인화물질 휴대 금지",
+    "src": "https://www.foresttrip.go.kr/pot/cc/nm/selectNticBbrssDtlView.do?bbrssMsterId=BBRSSMSTER_00000051&hmpgId=0188&menuId=005001&twbbsId=187333"
+   }
+  ],
+  "note": "무릉계곡을 끼고 오르는 동해 두타산",
+  "coord_src": "https://www.wikidata.org/wiki/Q27266902",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.wikidata.org/wiki/Q27266902"
+ },
+ {
+  "id": "gyebangsan",
+  "name": "계방산",
+  "aliases": [
+   "Gyebangsan",
+   "평창",
+   "운두령"
+  ],
+  "region": "한국",
+  "area": "강원 평창·홍천",
+  "lat": 37.72833,
+  "lon": 128.46556,
+  "sea": false,
+  "acts": [
+   "hike"
+  ],
+  "acts_src": {
+   "hike": "https://www.forest.go.kr/kfsweb/kfi/kfs/foreston/main/contents/FmmntSrch/selectFmmntSrchList.do?mn=AR02_02_05_01&mntUnit=100"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "산불조심기간(가을 11.1~12.15, 봄은 연초~5.15 안팎)에는 산림청·지자체가 입산통제구역·등산로를 지정함. 통제 구간 무허가 출입 시 과태료, 입산해도 라이터·버너 등 화기 휴대 금지. 올해 구간은 지도·고시로 확인",
+    "src": "https://hiking.kworks.co.kr/"
+   },
+   {
+    "kind": "entry",
+    "text": "봄철 산불조심기간은 해마다 1월 하순~5월 15일 안팎(변동 가능). 입산통제구역·통행제한 등산로 출입 금지, 입산 가능 지역도 화기·인화물질 휴대 금지",
+    "src": "https://www.foresttrip.go.kr/pot/cc/nm/selectNticBbrssDtlView.do?bbrssMsterId=BBRSSMSTER_00000051&hmpgId=0188&menuId=005001&twbbsId=187333"
+   }
+  ],
+  "note": "남한 5위 고봉, 겨울 눈꽃 산행지",
+  "coord_src": "https://www.wikidata.org/wiki/Q623665",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.wikidata.org/wiki/Q623665"
+ },
+ {
+  "id": "gajisan",
+  "name": "가지산",
+  "aliases": [
+   "Gajisan",
+   "영남알프스",
+   "석남사",
+   "울주"
+  ],
+  "region": "한국",
+  "area": "울산·경남 밀양",
+  "lat": 35.62111,
+  "lon": 129.00306,
+  "sea": false,
+  "acts": [
+   "hike"
+  ],
+  "acts_src": {
+   "hike": "https://www.forest.go.kr/kfsweb/kfi/kfs/foreston/main/contents/FmmntSrch/selectFmmntSrchList.do?mn=AR02_02_05_01&mntUnit=100"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "산불조심기간(가을 11.1~12.15, 봄은 연초~5.15 안팎)에는 산림청·지자체가 입산통제구역·등산로를 지정함. 통제 구간 무허가 출입 시 과태료, 입산해도 라이터·버너 등 화기 휴대 금지. 올해 구간은 지도·고시로 확인",
+    "src": "https://hiking.kworks.co.kr/"
+   },
+   {
+    "kind": "entry",
+    "text": "봄철 산불조심기간은 해마다 1월 하순~5월 15일 안팎(변동 가능). 입산통제구역·통행제한 등산로 출입 금지, 입산 가능 지역도 화기·인화물질 휴대 금지",
+    "src": "https://www.foresttrip.go.kr/pot/cc/nm/selectNticBbrssDtlView.do?bbrssMsterId=BBRSSMSTER_00000051&hmpgId=0188&menuId=005001&twbbsId=187333"
+   }
+  ],
+  "note": "영남알프스 최고봉 중 하나(1241m)",
+  "coord_src": "https://www.wikidata.org/wiki/Q5517618",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.wikidata.org/wiki/Q5517618"
+ },
+ {
+  "id": "sinbulsan",
+  "name": "신불산",
+  "aliases": [
+   "Sinbulsan",
+   "영남알프스",
+   "신불산 억새",
+   "울주"
+  ],
+  "region": "한국",
+  "area": "울산 울주",
+  "lat": 35.54,
+  "lon": 129.056,
+  "sea": false,
+  "acts": [
+   "hike"
+  ],
+  "acts_src": {
+   "hike": "https://www.forest.go.kr/kfsweb/kfi/kfs/foreston/main/contents/FmmntSrch/selectFmmntSrchList.do?mn=AR02_02_05_01&mntUnit=100"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "산불조심기간(가을 11.1~12.15, 봄은 연초~5.15 안팎)에는 산림청·지자체가 입산통제구역·등산로를 지정함. 통제 구간 무허가 출입 시 과태료, 입산해도 라이터·버너 등 화기 휴대 금지. 올해 구간은 지도·고시로 확인",
+    "src": "https://hiking.kworks.co.kr/"
+   },
+   {
+    "kind": "entry",
+    "text": "봄철 산불조심기간은 해마다 1월 하순~5월 15일 안팎(변동 가능). 입산통제구역·통행제한 등산로 출입 금지, 입산 가능 지역도 화기·인화물질 휴대 금지",
+    "src": "https://www.foresttrip.go.kr/pot/cc/nm/selectNticBbrssDtlView.do?bbrssMsterId=BBRSSMSTER_00000051&hmpgId=0188&menuId=005001&twbbsId=187333"
+   }
+  ],
+  "note": "영남알프스 억새평원",
+  "coord_src": "https://www.wikidata.org/wiki/Q7521890",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.wikidata.org/wiki/Q7521890"
+ },
+ {
+  "id": "jaeyaksan",
+  "name": "재약산 수미봉",
+  "aliases": [
+   "Jaeyaksan",
+   "영남알프스",
+   "사자평",
+   "표충사"
+  ],
+  "region": "한국",
+  "area": "경남 밀양",
+  "lat": 35.54667,
+  "lon": 128.98056,
+  "sea": false,
+  "acts": [
+   "hike"
+  ],
+  "acts_src": {
+   "hike": "https://www.forest.go.kr/kfsweb/kfi/kfs/foreston/main/contents/FmmntSrch/selectFmmntSrchList.do?mn=AR02_02_05_01&mntUnit=100"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "산불조심기간(가을 11.1~12.15, 봄은 연초~5.15 안팎)에는 산림청·지자체가 입산통제구역·등산로를 지정함. 통제 구간 무허가 출입 시 과태료, 입산해도 라이터·버너 등 화기 휴대 금지. 올해 구간은 지도·고시로 확인",
+    "src": "https://hiking.kworks.co.kr/"
+   },
+   {
+    "kind": "entry",
+    "text": "봄철 산불조심기간은 해마다 1월 하순~5월 15일 안팎(변동 가능). 입산통제구역·통행제한 등산로 출입 금지, 입산 가능 지역도 화기·인화물질 휴대 금지",
+    "src": "https://www.foresttrip.go.kr/pot/cc/nm/selectNticBbrssDtlView.do?bbrssMsterId=BBRSSMSTER_00000051&hmpgId=0188&menuId=005001&twbbsId=187333"
+   }
+  ],
+  "note": "사자평 억새와 표충사, 영남알프스",
+  "coord_src": "https://www.wikidata.org/wiki/Q6121735",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.wikidata.org/wiki/Q6121735"
+ },
+ {
+  "id": "hwawangsan",
+  "name": "화왕산",
+  "aliases": [
+   "Hwawangsan",
+   "창녕",
+   "억새"
+  ],
+  "region": "한국",
+  "area": "경남 창녕",
+  "lat": 35.54778,
+  "lon": 128.53278,
+  "sea": false,
+  "acts": [
+   "hike"
+  ],
+  "acts_src": {
+   "hike": "https://www.forest.go.kr/kfsweb/kfi/kfs/foreston/main/contents/FmmntSrch/selectFmmntSrchList.do?mn=AR02_02_05_01&mntUnit=100"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "산불조심기간(가을 11.1~12.15, 봄은 연초~5.15 안팎)에는 산림청·지자체가 입산통제구역·등산로를 지정함. 통제 구간 무허가 출입 시 과태료, 입산해도 라이터·버너 등 화기 휴대 금지. 올해 구간은 지도·고시로 확인",
+    "src": "https://hiking.kworks.co.kr/"
+   },
+   {
+    "kind": "entry",
+    "text": "봄철 산불조심기간은 해마다 1월 하순~5월 15일 안팎(변동 가능). 입산통제구역·통행제한 등산로 출입 금지, 입산 가능 지역도 화기·인화물질 휴대 금지",
+    "src": "https://www.foresttrip.go.kr/pot/cc/nm/selectNticBbrssDtlView.do?bbrssMsterId=BBRSSMSTER_00000051&hmpgId=0188&menuId=005001&twbbsId=187333"
+   }
+  ],
+  "note": "창녕 억새 명산",
+  "coord_src": "https://www.wikidata.org/wiki/Q5952091",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.wikidata.org/wiki/Q5952091"
+ },
+ {
+  "id": "hwaaksan",
+  "name": "화악산",
+  "aliases": [
+   "Hwaaksan",
+   "가평",
+   "경기 최고봉"
+  ],
+  "region": "한국",
+  "area": "경기 가평",
+  "lat": 37.995,
+  "lon": 127.50306,
+  "sea": false,
+  "acts": [
+   "hike"
+  ],
+  "acts_src": {
+   "hike": "https://www.forest.go.kr/kfsweb/kfi/kfs/foreston/main/contents/FmmntSrch/selectFmmntSrchList.do?mn=AR02_02_05_01&mntUnit=100"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "산불조심기간(가을 11.1~12.15, 봄은 연초~5.15 안팎)에는 산림청·지자체가 입산통제구역·등산로를 지정함. 통제 구간 무허가 출입 시 과태료, 입산해도 라이터·버너 등 화기 휴대 금지. 올해 구간은 지도·고시로 확인",
+    "src": "https://hiking.kworks.co.kr/"
+   },
+   {
+    "kind": "entry",
+    "text": "봄철 산불조심기간은 해마다 1월 하순~5월 15일 안팎(변동 가능). 입산통제구역·통행제한 등산로 출입 금지, 입산 가능 지역도 화기·인화물질 휴대 금지",
+    "src": "https://www.foresttrip.go.kr/pot/cc/nm/selectNticBbrssDtlView.do?bbrssMsterId=BBRSSMSTER_00000051&hmpgId=0188&menuId=005001&twbbsId=187333"
+   }
+  ],
+  "note": "경기도 최고봉(1468m), 군 시설이 있어 정상 접근 제한",
+  "coord_src": "https://www.wikidata.org/wiki/Q626975",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.wikidata.org/wiki/Q626975"
+ },
+ {
+  "id": "myeongseongsan",
+  "name": "명성산",
+  "aliases": [
+   "Myeongseongsan",
+   "산정호수",
+   "억새",
+   "포천"
+  ],
+  "region": "한국",
+  "area": "경기 포천·강원 철원",
+  "lat": 38.10694,
+  "lon": 127.33778,
+  "sea": false,
+  "acts": [
+   "hike"
+  ],
+  "acts_src": {
+   "hike": "https://www.forest.go.kr/kfsweb/kfi/kfs/foreston/main/contents/FmmntSrch/selectFmmntSrchList.do?mn=AR02_02_05_01&mntUnit=100"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "산불조심기간(가을 11.1~12.15, 봄은 연초~5.15 안팎)에는 산림청·지자체가 입산통제구역·등산로를 지정함. 통제 구간 무허가 출입 시 과태료, 입산해도 라이터·버너 등 화기 휴대 금지. 올해 구간은 지도·고시로 확인",
+    "src": "https://hiking.kworks.co.kr/"
+   },
+   {
+    "kind": "entry",
+    "text": "봄철 산불조심기간은 해마다 1월 하순~5월 15일 안팎(변동 가능). 입산통제구역·통행제한 등산로 출입 금지, 입산 가능 지역도 화기·인화물질 휴대 금지",
+    "src": "https://www.foresttrip.go.kr/pot/cc/nm/selectNticBbrssDtlView.do?bbrssMsterId=BBRSSMSTER_00000051&hmpgId=0188&menuId=005001&twbbsId=187333"
+   }
+  ],
+  "note": "산정호수 위 억새 군락 산",
+  "coord_src": "https://www.wikidata.org/wiki/Q6947377",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.wikidata.org/wiki/Q6947377"
+ },
+ {
+  "id": "unaksan",
+  "name": "운악산",
+  "aliases": [
+   "Unaksan",
+   "운악산",
+   "현등사",
+   "가평"
+  ],
+  "region": "한국",
+  "area": "경기 가평·포천",
+  "lat": 37.87806,
+  "lon": 127.325,
+  "sea": false,
+  "acts": [
+   "hike"
+  ],
+  "acts_src": {
+   "hike": "https://www.forest.go.kr/kfsweb/kfi/kfs/foreston/main/contents/FmmntSrch/selectFmmntSrchList.do?mn=AR02_02_05_01&mntUnit=100"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "산불조심기간(가을 11.1~12.15, 봄은 연초~5.15 안팎)에는 산림청·지자체가 입산통제구역·등산로를 지정함. 통제 구간 무허가 출입 시 과태료, 입산해도 라이터·버너 등 화기 휴대 금지. 올해 구간은 지도·고시로 확인",
+    "src": "https://hiking.kworks.co.kr/"
+   },
+   {
+    "kind": "entry",
+    "text": "봄철 산불조심기간은 해마다 1월 하순~5월 15일 안팎(변동 가능). 입산통제구역·통행제한 등산로 출입 금지, 입산 가능 지역도 화기·인화물질 휴대 금지",
+    "src": "https://www.foresttrip.go.kr/pot/cc/nm/selectNticBbrssDtlView.do?bbrssMsterId=BBRSSMSTER_00000051&hmpgId=0188&menuId=005001&twbbsId=187333"
+   }
+  ],
+  "note": "경기 5악 중 하나, 현등사와 병풍바위 암릉",
+  "coord_src": "https://www.wikidata.org/wiki/Q8528375",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.wikidata.org/wiki/Q8528375"
+ },
+ {
+  "id": "yongmunsan",
+  "name": "용문산",
+  "aliases": [
+   "Yongmunsan",
+   "용문사",
+   "은행나무",
+   "양평"
+  ],
+  "region": "한국",
+  "area": "경기 양평",
+  "lat": 37.5622,
+  "lon": 127.552,
+  "sea": false,
+  "acts": [
+   "hike"
+  ],
+  "acts_src": {
+   "hike": "https://www.forest.go.kr/kfsweb/kfi/kfs/foreston/main/contents/FmmntSrch/selectFmmntSrchList.do?mn=AR02_02_05_01&mntUnit=100"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "산불조심기간(가을 11.1~12.15, 봄은 연초~5.15 안팎)에는 산림청·지자체가 입산통제구역·등산로를 지정함. 통제 구간 무허가 출입 시 과태료, 입산해도 라이터·버너 등 화기 휴대 금지. 올해 구간은 지도·고시로 확인",
+    "src": "https://hiking.kworks.co.kr/"
+   },
+   {
+    "kind": "entry",
+    "text": "봄철 산불조심기간은 해마다 1월 하순~5월 15일 안팎(변동 가능). 입산통제구역·통행제한 등산로 출입 금지, 입산 가능 지역도 화기·인화물질 휴대 금지",
+    "src": "https://www.foresttrip.go.kr/pot/cc/nm/selectNticBbrssDtlView.do?bbrssMsterId=BBRSSMSTER_00000051&hmpgId=0188&menuId=005001&twbbsId=187333"
+   }
+  ],
+  "note": "용문사 은행나무로 알려진 양평 용문산",
+  "coord_src": "https://www.wikidata.org/wiki/Q8055033",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.wikidata.org/wiki/Q8055033"
+ },
+ {
+  "id": "palyeongsan",
+  "name": "팔영산",
+  "aliases": [
+   "Palyeongsan",
+   "고흥",
+   "팔봉"
+  ],
+  "region": "한국",
+  "area": "전남 고흥",
+  "lat": 34.61833,
+  "lon": 127.43417,
+  "sea": false,
+  "acts": [
+   "hike"
+  ],
+  "acts_src": {
+   "hike": "https://www.forest.go.kr/kfsweb/kfi/kfs/foreston/main/contents/FmmntSrch/selectFmmntSrchList.do?mn=AR02_02_05_01&mntUnit=100"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "산불조심기간(가을 11.1~12.15, 봄은 연초~5.15 안팎)에는 산림청·지자체가 입산통제구역·등산로를 지정함. 통제 구간 무허가 출입 시 과태료, 입산해도 라이터·버너 등 화기 휴대 금지. 올해 구간은 지도·고시로 확인",
+    "src": "https://hiking.kworks.co.kr/"
+   },
+   {
+    "kind": "entry",
+    "text": "봄철 산불조심기간은 해마다 1월 하순~5월 15일 안팎(변동 가능). 입산통제구역·통행제한 등산로 출입 금지, 입산 가능 지역도 화기·인화물질 휴대 금지",
+    "src": "https://www.foresttrip.go.kr/pot/cc/nm/selectNticBbrssDtlView.do?bbrssMsterId=BBRSSMSTER_00000051&hmpgId=0188&menuId=005001&twbbsId=187333"
+   }
+  ],
+  "note": "여덟 봉우리 능선, 바다가 보이는 고흥 명산",
+  "coord_src": "https://www.wikidata.org/wiki/Q8533837",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.wikidata.org/wiki/Q8533837"
+ },
+ {
+  "id": "cheongwansan",
+  "name": "천관산",
+  "aliases": [
+   "Cheongwansan",
+   "장흥",
+   "억새"
+  ],
+  "region": "한국",
+  "area": "전남 장흥",
+  "lat": 34.53222,
+  "lon": 126.91583,
+  "sea": false,
+  "acts": [
+   "hike"
+  ],
+  "acts_src": {
+   "hike": "https://www.forest.go.kr/kfsweb/kfi/kfs/foreston/main/contents/FmmntSrch/selectFmmntSrchList.do?mn=AR02_02_05_01&mntUnit=100"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "산불조심기간(가을 11.1~12.15, 봄은 연초~5.15 안팎)에는 산림청·지자체가 입산통제구역·등산로를 지정함. 통제 구간 무허가 출입 시 과태료, 입산해도 라이터·버너 등 화기 휴대 금지. 올해 구간은 지도·고시로 확인",
+    "src": "https://hiking.kworks.co.kr/"
+   },
+   {
+    "kind": "entry",
+    "text": "봄철 산불조심기간은 해마다 1월 하순~5월 15일 안팎(변동 가능). 입산통제구역·통행제한 등산로 출입 금지, 입산 가능 지역도 화기·인화물질 휴대 금지",
+    "src": "https://www.foresttrip.go.kr/pot/cc/nm/selectNticBbrssDtlView.do?bbrssMsterId=BBRSSMSTER_00000051&hmpgId=0188&menuId=005001&twbbsId=187333"
+   }
+  ],
+  "note": "장흥 천관산, 억새와 바위 능선",
+  "coord_src": "https://www.wikidata.org/wiki/Q5091668",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.wikidata.org/wiki/Q5091668"
+ },
+ {
+  "id": "seonunsan",
+  "name": "선운산",
+  "aliases": [
+   "Seonunsan",
+   "선운사",
+   "동백",
+   "고창"
+  ],
+  "region": "한국",
+  "area": "전북 고창",
+  "lat": 35.50806,
+  "lon": 126.57111,
+  "sea": false,
+  "acts": [
+   "hike"
+  ],
+  "acts_src": {
+   "hike": "https://www.forest.go.kr/kfsweb/kfi/kfs/foreston/main/contents/FmmntSrch/selectFmmntSrchList.do?mn=AR02_02_05_01&mntUnit=100"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "산불조심기간(가을 11.1~12.15, 봄은 연초~5.15 안팎)에는 산림청·지자체가 입산통제구역·등산로를 지정함. 통제 구간 무허가 출입 시 과태료, 입산해도 라이터·버너 등 화기 휴대 금지. 올해 구간은 지도·고시로 확인",
+    "src": "https://hiking.kworks.co.kr/"
+   },
+   {
+    "kind": "entry",
+    "text": "봄철 산불조심기간은 해마다 1월 하순~5월 15일 안팎(변동 가능). 입산통제구역·통행제한 등산로 출입 금지, 입산 가능 지역도 화기·인화물질 휴대 금지",
+    "src": "https://www.foresttrip.go.kr/pot/cc/nm/selectNticBbrssDtlView.do?bbrssMsterId=BBRSSMSTER_00000051&hmpgId=0188&menuId=005001&twbbsId=187333"
+   }
+  ],
+  "note": "선운사 동백과 도립공원",
+  "coord_src": "https://www.wikidata.org/wiki/Q7451618",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.wikidata.org/wiki/Q7451618"
+ },
+ {
+  "id": "moaksan",
+  "name": "모악산",
+  "aliases": [
+   "Moaksan",
+   "금산사",
+   "전주",
+   "김제"
+  ],
+  "region": "한국",
+  "area": "전북 전주·김제",
+  "lat": 35.72917,
+  "lon": 127.08528,
+  "sea": false,
+  "acts": [
+   "hike"
+  ],
+  "acts_src": {
+   "hike": "https://www.forest.go.kr/kfsweb/kfi/kfs/foreston/main/contents/FmmntSrch/selectFmmntSrchList.do?mn=AR02_02_05_01&mntUnit=100"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "산불조심기간(가을 11.1~12.15, 봄은 연초~5.15 안팎)에는 산림청·지자체가 입산통제구역·등산로를 지정함. 통제 구간 무허가 출입 시 과태료, 입산해도 라이터·버너 등 화기 휴대 금지. 올해 구간은 지도·고시로 확인",
+    "src": "https://hiking.kworks.co.kr/"
+   },
+   {
+    "kind": "entry",
+    "text": "봄철 산불조심기간은 해마다 1월 하순~5월 15일 안팎(변동 가능). 입산통제구역·통행제한 등산로 출입 금지, 입산 가능 지역도 화기·인화물질 휴대 금지",
+    "src": "https://www.foresttrip.go.kr/pot/cc/nm/selectNticBbrssDtlView.do?bbrssMsterId=BBRSSMSTER_00000051&hmpgId=0188&menuId=005001&twbbsId=187333"
+   }
+  ],
+  "note": "전주 근교 모악산도립공원, 금산사",
+  "coord_src": "https://www.wikidata.org/wiki/Q6886370",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.wikidata.org/wiki/Q6886370"
+ },
+ {
+  "id": "minjujisan",
+  "name": "민주지산",
+  "aliases": [
+   "Minjujisan",
+   "영동",
+   "각호산"
+  ],
+  "region": "한국",
+  "area": "충북 영동·전북 무주",
+  "lat": 36.04,
+  "lon": 127.84917,
+  "sea": false,
+  "acts": [
+   "hike"
+  ],
+  "acts_src": {
+   "hike": "https://www.forest.go.kr/kfsweb/kfi/kfs/foreston/main/contents/FmmntSrch/selectFmmntSrchList.do?mn=AR02_02_05_01&mntUnit=100"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "산불조심기간(가을 11.1~12.15, 봄은 연초~5.15 안팎)에는 산림청·지자체가 입산통제구역·등산로를 지정함. 통제 구간 무허가 출입 시 과태료, 입산해도 라이터·버너 등 화기 휴대 금지. 올해 구간은 지도·고시로 확인",
+    "src": "https://hiking.kworks.co.kr/"
+   },
+   {
+    "kind": "entry",
+    "text": "봄철 산불조심기간은 해마다 1월 하순~5월 15일 안팎(변동 가능). 입산통제구역·통행제한 등산로 출입 금지, 입산 가능 지역도 화기·인화물질 휴대 금지",
+    "src": "https://www.foresttrip.go.kr/pot/cc/nm/selectNticBbrssDtlView.do?bbrssMsterId=BBRSSMSTER_00000051&hmpgId=0188&menuId=005001&twbbsId=187333"
+   }
+  ],
+  "note": "삼도(충북·전북·경북)가 만나는 1242m 산",
+  "coord_src": "https://www.wikidata.org/wiki/Q8533668",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.wikidata.org/wiki/Q8533668"
+ },
+ {
+  "id": "hwangaksan",
+  "name": "황악산",
+  "aliases": [
+   "Hwangaksan",
+   "직지사",
+   "김천"
+  ],
+  "region": "한국",
+  "area": "경북 김천·충북 영동",
+  "lat": 36.11917,
+  "lon": 127.96611,
+  "sea": false,
+  "acts": [
+   "hike"
+  ],
+  "acts_src": {
+   "hike": "https://www.forest.go.kr/kfsweb/kfi/kfs/foreston/main/contents/FmmntSrch/selectFmmntSrchList.do?mn=AR02_02_05_01&mntUnit=100"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "산불조심기간(가을 11.1~12.15, 봄은 연초~5.15 안팎)에는 산림청·지자체가 입산통제구역·등산로를 지정함. 통제 구간 무허가 출입 시 과태료, 입산해도 라이터·버너 등 화기 휴대 금지. 올해 구간은 지도·고시로 확인",
+    "src": "https://hiking.kworks.co.kr/"
+   },
+   {
+    "kind": "entry",
+    "text": "봄철 산불조심기간은 해마다 1월 하순~5월 15일 안팎(변동 가능). 입산통제구역·통행제한 등산로 출입 금지, 입산 가능 지역도 화기·인화물질 휴대 금지",
+    "src": "https://www.foresttrip.go.kr/pot/cc/nm/selectNticBbrssDtlView.do?bbrssMsterId=BBRSSMSTER_00000051&hmpgId=0188&menuId=005001&twbbsId=187333"
+   }
+  ],
+  "note": "직지사에서 오르는 김천 황악산",
+  "coord_src": "https://www.wikidata.org/wiki/Q5951990",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.wikidata.org/wiki/Q5951990"
+ },
+ {
+  "id": "manisan",
+  "name": "마니산",
+  "aliases": [
+   "Manisan",
+   "강화도",
+   "참성단",
+   "강화"
+  ],
+  "region": "한국",
+  "area": "인천 강화",
+  "lat": 37.61667,
+  "lon": 126.43333,
+  "sea": false,
+  "acts": [
+   "hike"
+  ],
+  "acts_src": {
+   "hike": "https://www.forest.go.kr/kfsweb/kfi/kfs/foreston/main/contents/FmmntSrch/selectFmmntSrchList.do?mn=AR02_02_05_01&mntUnit=100"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "산불조심기간(가을 11.1~12.15, 봄은 연초~5.15 안팎)에는 산림청·지자체가 입산통제구역·등산로를 지정함. 통제 구간 무허가 출입 시 과태료, 입산해도 라이터·버너 등 화기 휴대 금지. 올해 구간은 지도·고시로 확인",
+    "src": "https://hiking.kworks.co.kr/"
+   },
+   {
+    "kind": "entry",
+    "text": "봄철 산불조심기간은 해마다 1월 하순~5월 15일 안팎(변동 가능). 입산통제구역·통행제한 등산로 출입 금지, 입산 가능 지역도 화기·인화물질 휴대 금지",
+    "src": "https://www.foresttrip.go.kr/pot/cc/nm/selectNticBbrssDtlView.do?bbrssMsterId=BBRSSMSTER_00000051&hmpgId=0188&menuId=005001&twbbsId=187333"
+   }
+  ],
+  "note": "강화도 참성단이 있는 산",
+  "coord_src": "https://www.wikidata.org/wiki/Q624003",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.wikidata.org/wiki/Q624003"
+ },
+ {
+  "id": "gamaksan",
+  "name": "감악산",
+  "aliases": [
+   "Gamaksan",
+   "출렁다리",
+   "파주",
+   "양주"
+  ],
+  "region": "한국",
+  "area": "경기 파주·양주",
+  "lat": 37.94207,
+  "lon": 126.96947,
+  "sea": false,
+  "acts": [
+   "hike"
+  ],
+  "acts_src": {
+   "hike": "https://www.forest.go.kr/kfsweb/kfi/kfs/foreston/main/contents/FmmntSrch/selectFmmntSrchList.do?mn=AR02_02_05_01&mntUnit=100"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "산불조심기간(가을 11.1~12.15, 봄은 연초~5.15 안팎)에는 산림청·지자체가 입산통제구역·등산로를 지정함. 통제 구간 무허가 출입 시 과태료, 입산해도 라이터·버너 등 화기 휴대 금지. 올해 구간은 지도·고시로 확인",
+    "src": "https://hiking.kworks.co.kr/"
+   },
+   {
+    "kind": "entry",
+    "text": "봄철 산불조심기간은 해마다 1월 하순~5월 15일 안팎(변동 가능). 입산통제구역·통행제한 등산로 출입 금지, 입산 가능 지역도 화기·인화물질 휴대 금지",
+    "src": "https://www.foresttrip.go.kr/pot/cc/nm/selectNticBbrssDtlView.do?bbrssMsterId=BBRSSMSTER_00000051&hmpgId=0188&menuId=005001&twbbsId=187333"
+   }
+  ],
+  "note": "파주 감악산 출렁다리가 유명",
+  "coord_src": "https://www.wikidata.org/wiki/Q27290854",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.wikidata.org/wiki/Q27290854"
+ },
+ {
+  "id": "juheulsan",
+  "name": "주흘산",
+  "aliases": [
+   "Juheulsan",
+   "문경새재",
+   "문경"
+  ],
+  "region": "한국",
+  "area": "경북 문경",
+  "lat": 36.78861,
+  "lon": 128.10056,
+  "sea": false,
+  "acts": [
+   "hike"
+  ],
+  "acts_src": {
+   "hike": "https://www.forest.go.kr/kfsweb/kfi/kfs/foreston/main/contents/FmmntSrch/selectFmmntSrchList.do?mn=AR02_02_05_01&mntUnit=100"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "산불조심기간(가을 11.1~12.15, 봄은 연초~5.15 안팎)에는 산림청·지자체가 입산통제구역·등산로를 지정함. 통제 구간 무허가 출입 시 과태료, 입산해도 라이터·버너 등 화기 휴대 금지. 올해 구간은 지도·고시로 확인",
+    "src": "https://hiking.kworks.co.kr/"
+   },
+   {
+    "kind": "entry",
+    "text": "봄철 산불조심기간은 해마다 1월 하순~5월 15일 안팎(변동 가능). 입산통제구역·통행제한 등산로 출입 금지, 입산 가능 지역도 화기·인화물질 휴대 금지",
+    "src": "https://www.foresttrip.go.kr/pot/cc/nm/selectNticBbrssDtlView.do?bbrssMsterId=BBRSSMSTER_00000051&hmpgId=0188&menuId=005001&twbbsId=187333"
+   }
+  ],
+  "note": "문경새재를 끼고 오르는 문경 주흘산",
+  "coord_src": "https://www.wikidata.org/wiki/Q6305114",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.wikidata.org/wiki/Q6305114"
+ },
+ {
+  "id": "biseulsan",
+  "name": "비슬산 대견봉",
+  "aliases": [
+   "Biseulsan",
+   "비슬산",
+   "참꽃",
+   "대구 달성"
+  ],
+  "region": "한국",
+  "area": "대구 달성",
+  "lat": 35.7156,
+  "lon": 128.52318,
+  "sea": false,
+  "acts": [
+   "hike"
+  ],
+  "acts_src": {
+   "hike": "https://www.forest.go.kr/kfsweb/kfi/kfs/foreston/main/contents/FmmntSrch/selectFmmntSrchList.do?mn=AR02_02_05_01&mntUnit=100"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "산불조심기간(가을 11.1~12.15, 봄은 연초~5.15 안팎)에는 산림청·지자체가 입산통제구역·등산로를 지정함. 통제 구간 무허가 출입 시 과태료, 입산해도 라이터·버너 등 화기 휴대 금지. 올해 구간은 지도·고시로 확인",
+    "src": "https://hiking.kworks.co.kr/"
+   },
+   {
+    "kind": "entry",
+    "text": "봄철 산불조심기간은 해마다 1월 하순~5월 15일 안팎(변동 가능). 입산통제구역·통행제한 등산로 출입 금지, 입산 가능 지역도 화기·인화물질 휴대 금지",
+    "src": "https://www.foresttrip.go.kr/pot/cc/nm/selectNticBbrssDtlView.do?bbrssMsterId=BBRSSMSTER_00000051&hmpgId=0188&menuId=005001&twbbsId=187333"
+   }
+  ],
+  "note": "봄 참꽃 군락으로 유명한 대구 근교 산",
+  "coord_src": "https://www.openstreetmap.org/node/7592786296 (ODbL)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/node/7592786296 (ODbL)"
+ },
+ {
+  "id": "saryangdo-jirimangsan",
+  "name": "사량도 지리망산",
+  "aliases": [
+   "Saryangdo",
+   "사량도",
+   "지리산(통영)",
+   "옥녀봉",
+   "통영"
+  ],
+  "region": "한국",
+  "area": "경남 통영",
+  "lat": 34.84593,
+  "lon": 128.18216,
+  "sea": false,
+  "acts": [
+   "hike"
+  ],
+  "acts_src": {
+   "hike": "https://www.forest.go.kr/kfsweb/kfi/kfs/foreston/main/contents/FmmntSrch/selectFmmntSrchList.do?mn=AR02_02_05_01&mntUnit=100"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "산불조심기간(가을 11.1~12.15, 봄은 연초~5.15 안팎)에는 산림청·지자체가 입산통제구역·등산로를 지정함. 통제 구간 무허가 출입 시 과태료, 입산해도 라이터·버너 등 화기 휴대 금지. 올해 구간은 지도·고시로 확인",
+    "src": "https://hiking.kworks.co.kr/"
+   },
+   {
+    "kind": "entry",
+    "text": "봄철 산불조심기간은 해마다 1월 하순~5월 15일 안팎(변동 가능). 입산통제구역·통행제한 등산로 출입 금지, 입산 가능 지역도 화기·인화물질 휴대 금지",
+    "src": "https://www.foresttrip.go.kr/pot/cc/nm/selectNticBbrssDtlView.do?bbrssMsterId=BBRSSMSTER_00000051&hmpgId=0188&menuId=005001&twbbsId=187333"
+   }
+  ],
+  "note": "100대 명산 목록의 지리산(통영). 사량도 상도 능선(옥녀봉 구름다리)",
+  "coord_src": "https://www.openstreetmap.org/node/5376906399 (ODbL)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/node/5376906399 (ODbL)"
+ },
+ {
+  "id": "surfyy-beach",
+  "name": "양양 서피비치(하조대)",
+  "aliases": [
+   "Surfyy Beach",
+   "서피비치",
+   "하조대",
+   "Hajodae",
+   "양양"
+  ],
+  "region": "한국",
+  "area": "강원 양양",
+  "lat": 38.02314,
+  "lon": 128.72516,
+  "sea": true,
+  "acts": [
+   "surf"
+  ],
+  "acts_src": {
+   "surf": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=34381"
+  },
+  "rules": [
+   {
+    "kind": "other",
+    "text": "한국관광공사 안내: 서핑스쿨 운영 10:00~18:00, 연중 무휴(폐쇄 시 사전 공지)",
+    "src": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=34381"
+   },
+   {
+    "kind": "other",
+    "text": "양양군 안내: 서핑스쿨이 허가업체인지, 강사의 CPR·인명구조 자격과 보험이 있는지 확인하고, 파도 순서·보드 관리 등 서퍼 룰을 지킬 것",
+    "src": "https://tour.yangyang.go.kr/pub/funsurfing.do"
+   }
+  ],
+  "note": "서핑 전용 1km 해변, 서핑스쿨·보드 렌탈·캠핑 시설",
+  "coord_src": "https://www.openstreetmap.org/way/169093337 (ODbL) 하조대 해수욕장 기준, 서피비치는 바로 북쪽",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/way/169093337 (ODbL) 하조대 해수욕장 기준, 서피비치는 바로 북쪽"
+ },
+ {
+  "id": "namae-yangyang",
+  "name": "양양 남애3리해변",
+  "aliases": [
+   "Namae Beach",
+   "남애",
+   "남애3리",
+   "남애항"
+  ],
+  "region": "한국",
+  "area": "강원 양양",
+  "lat": 37.94002,
+  "lon": 128.77755,
+  "sea": true,
+  "acts": [
+   "surf"
+  ],
+  "acts_src": {
+   "surf": "https://experiences.myrealtrip.com/products/3827514"
+  },
+  "rules": [
+   {
+    "kind": "other",
+    "text": "양양군 안내: 서핑스쿨이 허가업체인지, 강사의 CPR·인명구조 자격과 보험이 있는지 확인하고, 파도 순서·보드 관리 등 서퍼 룰을 지킬 것",
+    "src": "https://tour.yangyang.go.kr/pub/funsurfing.do"
+   }
+  ],
+  "note": "수심 얕고 모래 고운 해변, 서핑샵 여러 곳",
+  "coord_src": "https://www.openstreetmap.org/node/415152352 (ODbL) 남애리 마을 기준 근사",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/node/415152352 (ODbL) 남애리 마을 기준 근사"
+ },
+ {
+  "id": "songjiho-goseong",
+  "name": "고성 송지호해변",
+  "aliases": [
+   "Songjiho Beach",
+   "송지호",
+   "고성"
+  ],
+  "region": "한국",
+  "area": "강원 고성",
+  "lat": 38.33974,
+  "lon": 128.51833,
+  "sea": true,
+  "acts": [
+   "surf"
+  ],
+  "acts_src": {
+   "surf": "https://blog.naver.com/PostView.naver?blogId=winnersurf&directAccess=false&logNo=223898580670&noTrackingCode=true&redirect=Dlog&widgetTypeCall=true"
+  },
+  "rules": [
+   {
+    "kind": "other",
+    "text": "해수욕장 개장 기간에는 송지호해변에서 서핑을 할 수 없음(성수기는 봉수대로 이동)",
+    "src": "https://blog.naver.com/PostView.naver?blogId=winnersurf&directAccess=false&logNo=223898580670&noTrackingCode=true&redirect=Dlog&widgetTypeCall=true"
+   },
+   {
+    "kind": "other",
+    "text": "고성군 관내 서핑 사업 등록업체 목록이 군 관광포털에 있음, 등록업체 이용 권장",
+    "src": "https://gwgs.go.kr/prog/tursmCn/tour/sub02_12/view.do?cntno=38"
+   }
+  ],
+  "note": "얕은 수심의 초보자용 서핑 해변, 서핑샵 밀집",
+  "coord_src": "https://www.openstreetmap.org/way/567399442 (ODbL)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/way/567399442 (ODbL)"
+ },
+ {
+  "id": "bongsudae-goseong",
+  "name": "고성 봉수대해변",
+  "aliases": [
+   "Bongsudae Beach",
+   "봉수대",
+   "고성"
+  ],
+  "region": "한국",
+  "area": "강원 고성",
+  "lat": 38.32318,
+  "lon": 128.52742,
+  "sea": true,
+  "acts": [
+   "surf"
+  ],
+  "acts_src": {
+   "surf": "https://blog.naver.com/PostView.naver?blogId=winnersurf&directAccess=false&logNo=223898580670&noTrackingCode=true&redirect=Dlog&widgetTypeCall=true"
+  },
+  "rules": [
+   {
+    "kind": "other",
+    "text": "여름 해수욕장 기간에는 서핑 강습 구간과 해수욕 구역이 분리되어 운영됨",
+    "src": "https://blog.naver.com/PostView.naver?blogId=winnersurf&directAccess=false&logNo=223898580670&noTrackingCode=true&redirect=Dlog&widgetTypeCall=true"
+   }
+  ],
+  "note": "송지호 옆 넓은 해변, 성수기에도 서핑 강습이 이뤄짐",
+  "coord_src": "https://www.openstreetmap.org/way/567399441 (ODbL)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/way/567399441 (ODbL)"
+ },
+ {
+  "id": "gonghyeonjin-goseong",
+  "name": "고성 공현진해변",
+  "aliases": [
+   "Gonghyeonjin Beach",
+   "공현진",
+   "밍글서프"
+  ],
+  "region": "한국",
+  "area": "강원 고성",
+  "lat": 38.35735,
+  "lon": 128.50803,
+  "sea": true,
+  "acts": [
+   "surf"
+  ],
+  "acts_src": {
+   "surf": "https://blog.naver.com/PostView.naver?blogId=romantrip_official&directAccess=false&logNo=222259836315&noTrackingCode=true&redirect=Dlog&widgetTypeCall=true"
+  },
+  "rules": [
+   {
+    "kind": "other",
+    "text": "고성군 관내 서핑 사업 등록업체 목록이 군 관광포털에 있음",
+    "src": "https://gwgs.go.kr/prog/tursmCn/tour/sub02_12/view.do?cntno=38"
+   }
+  ],
+  "note": "고성 북쪽의 한적한 서핑 해변",
+  "coord_src": "https://www.openstreetmap.org/node/9357634154 (ODbL) 공현진해수욕장앞 정류장",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/node/9357634154 (ODbL) 공현진해수욕장앞 정류장"
+ },
+ {
+  "id": "cheonjin-goseong",
+  "name": "고성 천진해변",
+  "aliases": [
+   "Cheonjin Beach",
+   "천진",
+   "속초 서핑",
+   "렛미서프"
+  ],
+  "region": "한국",
+  "area": "강원 고성",
+  "lat": 38.25692,
+  "lon": 128.55998,
+  "sea": true,
+  "acts": [
+   "surf"
+  ],
+  "acts_src": {
+   "surf": "https://letmesurf.kr/"
+  },
+  "rules": [
+   {
+    "kind": "camping",
+    "text": "해수욕장 개장 기간을 뺀 나머지 기간에는 해변 무료 캠핑 가능(스쿨 안내), 숯불 금지",
+    "src": "https://letmesurf.kr/"
+   }
+  ],
+  "note": "속초 가까운 서핑스쿨 해변",
+  "coord_src": "https://www.openstreetmap.org/node/9357634184 (ODbL) 천진해수욕장입구 정류장",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/node/9357634184 (ODbL) 천진해수욕장입구 정류장"
+ },
+ {
+  "id": "sacheon-gangneung",
+  "name": "강릉 사천해변",
+  "aliases": [
+   "Sacheon Beach",
+   "사천",
+   "강릉",
+   "캔디서프"
+  ],
+  "region": "한국",
+  "area": "강원 강릉",
+  "lat": 37.82789,
+  "lon": 128.88042,
+  "sea": true,
+  "acts": [
+   "surf"
+  ],
+  "acts_src": {
+   "surf": "https://creatrip.com/en/blog/12773"
+  },
+  "rules": [],
+  "note": "파도가 높지 않아 초보가 배우기 좋다고 소개되는 강릉 해변",
+  "coord_src": "https://www.openstreetmap.org/way/1469021670 (ODbL)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/way/1469021670 (ODbL)"
+ },
+ {
+  "id": "dadaepo-busan",
+  "name": "부산 다대포해변",
+  "aliases": [
+   "Dadaepo Beach",
+   "다대포",
+   "다대포 서핑"
+  ],
+  "region": "한국",
+  "area": "부산",
+  "lat": 35.04722,
+  "lon": 128.96168,
+  "sea": true,
+  "acts": [
+   "surf"
+  ],
+  "acts_src": {
+   "surf": "http://busanddp.co.kr/"
+  },
+  "rules": [],
+  "note": "얕은 수심과 넓은 모래사장, 서핑·카이트·SUP 교육센터가 있는 도심 해변",
+  "coord_src": "https://www.openstreetmap.org/way/474959825 (ODbL)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/way/474959825 (ODbL)"
+ },
+ {
+  "id": "iho-jeju",
+  "name": "제주 이호테우해변",
+  "aliases": [
+   "Iho Tewoo Beach",
+   "이호테우",
+   "이호해수욕장",
+   "제주시"
+  ],
+  "region": "한국",
+  "area": "제주 제주시",
+  "lat": 33.49766,
+  "lon": 126.45277,
+  "sea": true,
+  "acts": [
+   "surf"
+  ],
+  "acts_src": {
+   "surf": "https://www.myrealtrip.com/community/posts/57600"
+  },
+  "rules": [],
+  "note": "제주공항에서 가까운 서핑 해변, 이호서프 강습",
+  "coord_src": "https://www.openstreetmap.org/way/289861442 (ODbL)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/way/289861442 (ODbL)"
+ },
+ {
+  "id": "woljeong-jeju",
+  "name": "제주 월정리해변",
+  "aliases": [
+   "Woljeong Beach",
+   "월정리",
+   "구좌"
+  ],
+  "region": "한국",
+  "area": "제주 구좌",
+  "lat": 33.55599,
+  "lon": 126.79603,
+  "sea": true,
+  "acts": [
+   "surf"
+  ],
+  "acts_src": {
+   "surf": "https://www.trvlogue.com/ko/woljeongri-beach-surfing-guide"
+  },
+  "rules": [],
+  "note": "제주 동쪽 서핑샵 밀집 해변",
+  "coord_src": "https://www.openstreetmap.org/way/335845433 (ODbL)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/way/335845433 (ODbL)"
+ },
+ {
+  "id": "gwakji-jeju",
+  "name": "제주 곽지해변",
+  "aliases": [
+   "Gwakji Beach",
+   "곽지",
+   "애월",
+   "서피플"
+  ],
+  "region": "한국",
+  "area": "제주 애월",
+  "lat": 33.44843,
+  "lon": 126.30746,
+  "sea": true,
+  "acts": [
+   "surf"
+  ],
+  "acts_src": {
+   "surf": "https://experiences.myrealtrip.com/products/3881391"
+  },
+  "rules": [],
+  "note": "에메랄드빛 바다와 큰 파도로 서퍼에게 알려진 애월 해변",
+  "coord_src": "https://www.openstreetmap.org/node/11338573327 (ODbL) 곽지해수욕장 정류장",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/node/11338573327 (ODbL) 곽지해수욕장 정류장"
+ },
+ {
+  "id": "hamdeok-jeju",
+  "name": "제주 함덕해변",
+  "aliases": [
+   "Hamdeok Beach",
+   "함덕",
+   "조천"
+  ],
+  "region": "한국",
+  "area": "제주 조천",
+  "lat": 33.54319,
+  "lon": 126.66988,
+  "sea": true,
+  "acts": [
+   "surf"
+  ],
+  "acts_src": {
+   "surf": "https://www.myrealtrip.com/community/posts/57600"
+  },
+  "rules": [],
+  "note": "제주 서핑 스팟 5곳에 꼽히는 에메랄드빛 해변",
+  "coord_src": "https://www.openstreetmap.org/way/200720586 (ODbL)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/way/200720586 (ODbL)"
+ },
+ {
+  "id": "mallipo-taean",
+  "name": "태안 만리포해변",
+  "aliases": [
+   "Mallipo Beach",
+   "만리포",
+   "만리포니아",
+   "태안"
+  ],
+  "region": "한국",
+  "area": "충남 태안",
+  "lat": 36.78794,
+  "lon": 126.14398,
+  "sea": true,
+  "acts": [
+   "surf"
+  ],
+  "acts_src": {
+   "surf": "https://m.go.seoul.co.kr/news/2019/09/24/20190924017009"
+  },
+  "rules": [],
+  "note": "서해에서 서핑객이 몰리는 해변(별명 만리포니아), 파도는 동해보다 작음",
+  "coord_src": "https://www.openstreetmap.org/way/495225199 (ODbL)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/way/495225199 (ODbL)"
+ },
+ {
+  "id": "yonghan-pohang",
+  "name": "포항 용한리(신항만) 서핑",
+  "aliases": [
+   "Yonghan Surfer Beach",
+   "신항만",
+   "용한서퍼비치",
+   "포항",
+   "흥해"
+  ],
+  "region": "한국",
+  "area": "경북 포항",
+  "lat": 36.11,
+  "lon": 129.42712,
+  "sea": true,
+  "acts": [
+   "surf"
+  ],
+  "acts_src": {
+   "surf": "https://www.imaeil.com/page/view/2024051411321313422"
+  },
+  "rules": [],
+  "note": "서퍼들이 신항만이라 부르는 포항 흥해 용한리 해변, 용한서퍼비치 조성",
+  "coord_src": "https://www.openstreetmap.org/node/12247924464 (ODbL) 용한리 정류장 근사",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/node/12247924464 (ODbL) 용한리 정류장 근사"
+ },
+ {
+  "id": "zaimokuza-shonan",
+  "name": "쇼난·가마쿠라 자이모쿠자",
+  "aliases": [
+   "Shonan",
+   "湘南",
+   "Kamakura",
+   "鎌倉",
+   "Zaimokuza",
+   "材木座",
+   "쿠게누마",
+   "가나가와"
+  ],
+  "region": "일본",
+  "area": "가나가와 가마쿠라",
+  "lat": 35.30485,
+  "lon": 139.55055,
+  "sea": true,
+  "acts": [
+   "surf"
+  ],
+  "acts_src": {
+   "surf": "https://en.wikivoyage.org/wiki/Kamakura"
+  },
+  "rules": [
+   {
+    "kind": "drone",
+    "text": "일본: 100g 이상 드론은 인구집중지구(DID) 위·공항 주변 등에서 국토교통성 허가 필요, 방위 시설 주변은 드론법으로 금지",
+    "src": "https://www.mlit.go.jp/en/koku/uas.html"
+   }
+  ],
+  "note": "도쿄에서 가까운 서핑 해변, 서핑 렌탈샵이 있음",
+  "coord_src": "https://www.openstreetmap.org/way/53749626 (ODbL)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/way/53749626 (ODbL)"
+ },
+ {
+  "id": "tsurigasaki-chiba",
+  "name": "지바 이치노미야 쓰리가사키",
+  "aliases": [
+   "Chiba",
+   "千葉",
+   "Ichinomiya",
+   "一宮",
+   "Tsurigasaki",
+   "釣ヶ崎",
+   "지바 서핑"
+  ],
+  "region": "일본",
+  "area": "지바 이치노미야",
+  "lat": 35.38249,
+  "lon": 140.39235,
+  "sea": true,
+  "acts": [
+   "surf"
+  ],
+  "acts_src": {
+   "surf": "https://www.2020games.metro.tokyo.lg.jp/eng/taikaijyunbi/taikai/kaijyou/kaijyou_32/index.html"
+  },
+  "rules": [
+   {
+    "kind": "drone",
+    "text": "일본: 100g 이상 드론은 인구집중지구(DID) 위·공항 주변 등에서 국토교통성 허가 필요, 방위 시설 주변은 드론법으로 금지",
+    "src": "https://www.mlit.go.jp/en/koku/uas.html"
+   }
+  ],
+  "note": "도쿄 2020 올림픽 서핑 경기장",
+  "coord_src": "https://www.openstreetmap.org/node/6294570010 (ODbL)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/node/6294570010 (ODbL)"
+ },
+ {
+  "id": "kisakihama-miyazaki",
+  "name": "미야자키 기자키하마",
+  "aliases": [
+   "Miyazaki",
+   "宮崎",
+   "Kisakihama",
+   "木崎浜",
+   "아오시마",
+   "큐슈 서핑"
+  ],
+  "region": "일본",
+  "area": "미야자키",
+  "lat": 31.82824,
+  "lon": 131.45289,
+  "sea": true,
+  "acts": [
+   "surf"
+  ],
+  "acts_src": {
+   "surf": "https://en.wikivoyage.org/wiki/Miyazaki"
+  },
+  "rules": [
+   {
+    "kind": "drone",
+    "text": "일본: 100g 이상 드론은 인구집중지구(DID) 위·공항 주변 등에서 국토교통성 허가 필요, 방위 시설 주변은 드론법으로 금지",
+    "src": "https://www.mlit.go.jp/en/koku/uas.html"
+   }
+  ],
+  "note": "일본에서 서핑으로 손꼽히는 미야자키의 서핑 포인트",
+  "coord_src": "https://www.openstreetmap.org/node/13371547944 (ODbL)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/node/13371547944 (ODbL)"
+ },
+ {
+  "id": "jinshan-zhongjiao",
+  "name": "타이완 진산 중자오만",
+  "aliases": [
+   "Jinshan",
+   "金山",
+   "Zhongjiao Bay",
+   "中角灣",
+   "Jhongjiao",
+   "신베이",
+   "대만 서핑",
+   "타이베이"
+  ],
+  "region": "대만",
+  "area": "신베이 진산",
+  "lat": 25.239,
+  "lon": 121.63236,
+  "sea": true,
+  "acts": [
+   "surf"
+  ],
+  "acts_src": {
+   "surf": "https://newtaipei.travel/en/attractions/detail/403168"
+  },
+  "rules": [
+   {
+    "kind": "drone",
+    "text": "대만: 250g 이상 드론은 민항국에 온라인 등록 필요, 공항·핵시설 주변 비행금지(민항국 지도 확인)",
+    "src": "https://www.dji.com/flyingtips/tw"
+   }
+  ],
+  "note": "북부 대만 최고의 서핑 스팟, 입문자도 가능",
+  "coord_src": "https://www.openstreetmap.org/way/1289409302 (ODbL)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/way/1289409302 (ODbL)"
+ },
+ {
+  "id": "jinzun-taitung",
+  "name": "타이둥 진준 항구",
+  "aliases": [
+   "Taitung",
+   "台東",
+   "Jinzun",
+   "金樽",
+   "Dulan",
+   "都蘭",
+   "대만 동부"
+  ],
+  "region": "대만",
+  "area": "타이둥",
+  "lat": 22.9542,
+  "lon": 121.29233,
+  "sea": true,
+  "acts": [
+   "surf"
+  ],
+  "acts_src": {
+   "surf": "https://www.worldsurfleague.com/posts/433192/taiwan-open-of-surfing-essentials"
+  },
+  "rules": [
+   {
+    "kind": "drone",
+    "text": "대만: 250g 이상 드론은 민항국에 온라인 등록 필요",
+    "src": "https://www.dji.com/flyingtips/tw"
+   }
+  ],
+  "note": "대만 오픈 서핑 대회가 열리는 동부 서핑 포인트",
+  "coord_src": "https://www.openstreetmap.org/relation/5763392 (ODbL)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/relation/5763392 (ODbL)"
+ },
+ {
+  "id": "mykhe-danang",
+  "name": "다낭 미케비치",
+  "aliases": [
+   "Da Nang",
+   "Đà Nẵng",
+   "My Khe",
+   "Mỹ Khê",
+   "미케",
+   "다낭 서핑",
+   "베트남"
+  ],
+  "region": "베트남",
+  "area": "다낭",
+  "lat": 16.07563,
+  "lon": 108.24688,
+  "sea": true,
+  "acts": [
+   "surf"
+  ],
+  "acts_src": {
+   "surf": "https://en.wikipedia.org/wiki/Da_Nang"
+  },
+  "rules": [
+   {
+    "kind": "drone",
+    "text": "베트남: 드론 등록과 비행마다 국방부 비행 허가가 필요하다고 안내됨(단기 여행자는 받기 어려움), 근거 법령 판은 확인 못 함",
+    "src": "https://www.vietnamtourism.com/en/flying-a-drone-in-vietnam-rules-permits-and-no-fly-zones"
+   }
+  ],
+  "note": "다낭 해변, 리조트와 서핑 시설이 있는 베트남 중부 해변",
+  "coord_src": "https://www.openstreetmap.org/relation/19000664 (ODbL)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/relation/19000664 (ODbL)"
+ },
+ {
+  "id": "weligama",
+  "name": "스리랑카 웰리가마",
+  "aliases": [
+   "Weligama",
+   "Sri Lanka",
+   "스리랑카 서핑",
+   "마타라",
+   "남부"
+  ],
+  "region": "스리랑카",
+  "area": "남부주 마타라",
+  "lat": 5.96884,
+  "lon": 80.42516,
+  "sea": true,
+  "acts": [
+   "surf"
+  ],
+  "acts_src": {
+   "surf": "https://en.wikivoyage.org/wiki/Weligama"
+  },
+  "rules": [
+   {
+    "kind": "drone",
+    "text": "스리랑카: 드론은 민간항공청(CAASL)의 특별 허가가 필요함(민간항공법 제80조), 관광객은 온라인 신청",
+    "src": "https://www.caa.lk/si/drones"
+   }
+  ],
+  "note": "초중급용 레프트 리프 브레이크가 도보권에 모인 서핑 마을",
+  "coord_src": "https://www.openstreetmap.org/way/392336871 (ODbL)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/way/392336871 (ODbL)"
+ },
+ {
+  "id": "hikkaduwa",
+  "name": "스리랑카 히카두와",
+  "aliases": [
+   "Hikkaduwa",
+   "Sri Lanka",
+   "스리랑카 서핑",
+   "갈레"
+  ],
+  "region": "스리랑카",
+  "area": "남부주 갈레",
+  "lat": 6.13469,
+  "lon": 80.09971,
+  "sea": true,
+  "acts": [
+   "surf"
+  ],
+  "acts_src": {
+   "surf": "https://en.wikivoyage.org/wiki/Hikkaduwa"
+  },
+  "rules": [
+   {
+    "kind": "drone",
+    "text": "스리랑카: 드론은 민간항공청(CAASL)의 특별 허가가 필요함(민간항공법 제80조), 관광객은 온라인 신청",
+    "src": "https://www.caa.lk/si/drones"
+   }
+  ],
+  "note": "서핑 스팟이 여럿이고 국제 서핑 대회가 열린 해변 마을",
+  "coord_src": "https://www.openstreetmap.org/way/195275709 (ODbL)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/way/195275709 (ODbL)"
+ },
+ {
+  "id": "medewi-bali",
+  "name": "발리 메데위",
+  "aliases": [
+   "Medewi",
+   "Bali",
+   "발리 서핑",
+   "자나라",
+   "Jembrana"
+  ],
+  "region": "인도네시아",
+  "area": "발리 서부",
+  "lat": -8.419814,
+  "lon": 114.805219,
+  "sea": true,
+  "acts": [
+   "surf"
+  ],
+  "acts_src": {
+   "surf": "https://en.wikivoyage.org/wiki/Medewi"
+  },
+  "rules": [
+   {
+    "kind": "drone",
+    "text": "인도네시아: 소형 취미용은 허용된다는 안내가 많지만 기준이 출처마다 다름, 발리는 성지 주변·마을별 제한이 있어 현지 확인 필요(공식 확인 못 함)",
+    "src": "https://www.whatsnewindonesia.com/bali/ultimate-guide/things-do/flying-drone-bali-updated-rules-and-essential-tips"
+   }
+  ],
+  "note": "연중 길게 밀려오는 레프트 파도로 유명한 서부 발리 해변",
+  "coord_src": "https://www.openstreetmap.org/node/429570887 (ODbL)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/node/429570887 (ODbL)"
+ },
+ {
+  "id": "keramas-bali",
+  "name": "발리 케라마스",
+  "aliases": [
+   "Keramas",
+   "Bali",
+   "발리 서핑",
+   "기아니아르",
+   "Gianyar"
+  ],
+  "region": "인도네시아",
+  "area": "발리 동부",
+  "lat": -8.6,
+  "lon": 115.33299,
+  "sea": true,
+  "acts": [
+   "surf"
+  ],
+  "acts_src": {
+   "surf": "https://www.bali.com/places/keramas/"
+  },
+  "rules": [
+   {
+    "kind": "other",
+    "text": "얕은 리프라 조류가 강하고, 파도는 새벽에 잘 정리된다고 안내됨",
+    "src": "https://www.bali.com/places/keramas/"
+   },
+   {
+    "kind": "drone",
+    "text": "인도네시아: 소형 취미용은 허용된다는 안내가 많지만 기준이 출처마다 다름, 발리는 성지 주변·마을별 제한이 있어 현지 확인 필요(공식 확인 못 함)",
+    "src": "https://www.whatsnewindonesia.com/bali/ultimate-guide/things-do/flying-drone-bali-updated-rules-and-essential-tips"
+   }
+  ],
+  "note": "배럴 파도가 나오는 오른쪽 리프 브레이크, 초보용은 아님",
+  "coord_src": "https://www.openstreetmap.org/node/11925078295 (ODbL) 해변 앞 호텔 위치 근사",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/node/11925078295 (ODbL) 해변 앞 호텔 위치 근사"
+ },
+ {
+  "id": "chujado",
+  "name": "추자도",
+  "aliases": [
+   "Chujado",
+   "Chuja Islands",
+   "제주 추자",
+   "상추자도",
+   "하추자도",
+   "묵리",
+   "신양"
+  ],
+  "region": "한국",
+  "area": "제주 추자",
+  "lat": 33.96237,
+  "lon": 126.29535,
+  "sea": true,
+  "acts": [
+   "fishing"
+  ],
+  "acts_src": {
+   "fishing": "https://www.badatime.com/66/spots"
+  },
+  "rules": [
+   {
+    "kind": "fishing",
+    "text": "지자체가 낚시통제구역을 지정할 수 있고 지정 구역 낚시는 과태료 300만원 이하. 현장 안내판과 시·군 고시 확인",
+    "src": "https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1025998223"
+   },
+   {
+    "kind": "fishing",
+    "text": "금어기·금지체장 예: 감성돔 금어기 5.1~5.31, 감성돔 25cm·참돔 24cm·돌돔 24cm·농어 30cm·조피볼락 23cm 이하 포획 금지, 주꾸미 5.11~8.31. 위반 시 비어업인도 1천만원 이하 벌금",
+    "src": "https://www.nifs.go.kr/cmmn/file/file_04.pdf"
+   },
+   {
+    "kind": "other",
+    "text": "해양수산부 안내: 구명조끼 착용, 갯바위·썰물바위는 추락과 고립 위험, 기상·물때 확인, 풍랑특보 시 안전조치 명령 가능",
+    "src": "https://www.mof.go.kr/doc/ko/selectDoc.do?bbsSeq=22&docSeq=11290&menuSeq=1009"
+   },
+   {
+    "kind": "fishing",
+    "text": "소라 금어기: 제주 6.1~8.31, 추자도 7.1~8.31(2023년 완화 이후 기준)",
+    "src": "https://www.nifs.go.kr/cmmn/file/file_04.pdf"
+   }
+  ],
+  "note": "감성돔·참돔·돌돔 갯바위 낚시로 이름난 제주와 완도 사이의 섬",
+  "coord_src": "https://www.openstreetmap.org/node/4745382609 (ODbL) 상추자도항",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/node/4745382609 (ODbL) 상추자도항"
+ },
+ {
+  "id": "gadeokdo-daehang",
+  "name": "가덕도 대항방파제",
+  "aliases": [
+   "Gadeokdo",
+   "가덕도",
+   "대항",
+   "부산 방파제 낚시"
+  ],
+  "region": "한국",
+  "area": "부산 가덕도",
+  "lat": 35.0228,
+  "lon": 128.81723,
+  "sea": true,
+  "acts": [
+   "fishing"
+  ],
+  "acts_src": {
+   "fishing": "https://www.badatime.com/5/spots"
+  },
+  "rules": [
+   {
+    "kind": "fishing",
+    "text": "지자체가 낚시통제구역을 지정할 수 있고 지정 구역 낚시는 과태료 300만원 이하. 현장 안내판과 시·군 고시 확인",
+    "src": "https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1025998223"
+   },
+   {
+    "kind": "fishing",
+    "text": "금어기·금지체장 예: 감성돔 금어기 5.1~5.31, 감성돔 25cm·참돔 24cm·돌돔 24cm·농어 30cm·조피볼락 23cm 이하 포획 금지, 주꾸미 5.11~8.31. 위반 시 비어업인도 1천만원 이하 벌금",
+    "src": "https://www.nifs.go.kr/cmmn/file/file_04.pdf"
+   },
+   {
+    "kind": "other",
+    "text": "해양수산부 안내: 구명조끼 착용, 갯바위·썰물바위는 추락과 고립 위험, 기상·물때 확인, 풍랑특보 시 안전조치 명령 가능",
+    "src": "https://www.mof.go.kr/doc/ko/selectDoc.do?bbsSeq=22&docSeq=11290&menuSeq=1009"
+   }
+  ],
+  "note": "부산에서 가까운 가덕도 대항항 방파제 낚시터",
+  "coord_src": "https://www.openstreetmap.org/node/415145119 (ODbL) 대항동 근사",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/node/415145119 (ODbL) 대항동 근사"
+ },
+ {
+  "id": "jiseopo-geoje",
+  "name": "거제 지세포항 방파제",
+  "aliases": [
+   "Jiseopo",
+   "지세포",
+   "거제 방파제 낚시"
+  ],
+  "region": "한국",
+  "area": "경남 거제",
+  "lat": 34.82678,
+  "lon": 128.70536,
+  "sea": true,
+  "acts": [
+   "fishing"
+  ],
+  "acts_src": {
+   "fishing": "https://www.badatime.com/20/spots"
+  },
+  "rules": [
+   {
+    "kind": "fishing",
+    "text": "지자체가 낚시통제구역을 지정할 수 있고 지정 구역 낚시는 과태료 300만원 이하. 현장 안내판과 시·군 고시 확인",
+    "src": "https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1025998223"
+   },
+   {
+    "kind": "fishing",
+    "text": "금어기·금지체장 예: 감성돔 금어기 5.1~5.31, 감성돔 25cm·참돔 24cm·돌돔 24cm·농어 30cm·조피볼락 23cm 이하 포획 금지, 주꾸미 5.11~8.31. 위반 시 비어업인도 1천만원 이하 벌금",
+    "src": "https://www.nifs.go.kr/cmmn/file/file_04.pdf"
+   },
+   {
+    "kind": "other",
+    "text": "해양수산부 안내: 구명조끼 착용, 갯바위·썰물바위는 추락과 고립 위험, 기상·물때 확인, 풍랑특보 시 안전조치 명령 가능",
+    "src": "https://www.mof.go.kr/doc/ko/selectDoc.do?bbsSeq=22&docSeq=11290&menuSeq=1009"
+   }
+  ],
+  "note": "거제 지세포항 방파제 낚시",
+  "coord_src": "https://www.openstreetmap.org/node/415146726 (ODbL) 지세포리 근사",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/node/415146726 (ODbL) 지세포리 근사"
+ },
+ {
+  "id": "jangseungpo-geoje",
+  "name": "거제 장승포항",
+  "aliases": [
+   "Jangseungpo",
+   "장승포",
+   "나래바위",
+   "거제"
+  ],
+  "region": "한국",
+  "area": "경남 거제",
+  "lat": 34.86314,
+  "lon": 128.72424,
+  "sea": true,
+  "acts": [
+   "fishing"
+  ],
+  "acts_src": {
+   "fishing": "https://www.badatime.com/19/spots"
+  },
+  "rules": [
+   {
+    "kind": "fishing",
+    "text": "지자체가 낚시통제구역을 지정할 수 있고 지정 구역 낚시는 과태료 300만원 이하. 현장 안내판과 시·군 고시 확인",
+    "src": "https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1025998223"
+   },
+   {
+    "kind": "fishing",
+    "text": "금어기·금지체장 예: 감성돔 금어기 5.1~5.31, 감성돔 25cm·참돔 24cm·돌돔 24cm·농어 30cm·조피볼락 23cm 이하 포획 금지, 주꾸미 5.11~8.31. 위반 시 비어업인도 1천만원 이하 벌금",
+    "src": "https://www.nifs.go.kr/cmmn/file/file_04.pdf"
+   },
+   {
+    "kind": "other",
+    "text": "해양수산부 안내: 구명조끼 착용, 갯바위·썰물바위는 추락과 고립 위험, 기상·물때 확인, 풍랑특보 시 안전조치 명령 가능",
+    "src": "https://www.mof.go.kr/doc/ko/selectDoc.do?bbsSeq=22&docSeq=11290&menuSeq=1009"
+   }
+  ],
+  "note": "장승포 나래바위 일대 갯바위 낚시",
+  "coord_src": "https://www.openstreetmap.org/node/4666787744 (ODbL)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/node/4666787744 (ODbL)"
+ },
+ {
+  "id": "samcheonpo",
+  "name": "삼천포항 방파제",
+  "aliases": [
+   "Samcheonpo",
+   "삼천포",
+   "사천",
+   "삼천포 방파제 낚시"
+  ],
+  "region": "한국",
+  "area": "경남 사천",
+  "lat": 34.92647,
+  "lon": 128.07342,
+  "sea": true,
+  "acts": [
+   "fishing"
+  ],
+  "acts_src": {
+   "fishing": "https://www.badatime.com/31/spots"
+  },
+  "rules": [
+   {
+    "kind": "fishing",
+    "text": "지자체가 낚시통제구역을 지정할 수 있고 지정 구역 낚시는 과태료 300만원 이하. 현장 안내판과 시·군 고시 확인",
+    "src": "https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1025998223"
+   },
+   {
+    "kind": "fishing",
+    "text": "금어기·금지체장 예: 감성돔 금어기 5.1~5.31, 감성돔 25cm·참돔 24cm·돌돔 24cm·농어 30cm·조피볼락 23cm 이하 포획 금지, 주꾸미 5.11~8.31. 위반 시 비어업인도 1천만원 이하 벌금",
+    "src": "https://www.nifs.go.kr/cmmn/file/file_04.pdf"
+   },
+   {
+    "kind": "other",
+    "text": "해양수산부 안내: 구명조끼 착용, 갯바위·썰물바위는 추락과 고립 위험, 기상·물때 확인, 풍랑특보 시 안전조치 명령 가능",
+    "src": "https://www.mof.go.kr/doc/ko/selectDoc.do?bbsSeq=22&docSeq=11290&menuSeq=1009"
+   }
+  ],
+  "note": "삼천포항 방파제 낚시와 선상낚시 출항지",
+  "coord_src": "https://www.openstreetmap.org/way/1377688831 (ODbL) 삼천포항 공영주차장 근사",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/way/1377688831 (ODbL) 삼천포항 공영주차장 근사"
+ },
+ {
+  "id": "dangsa-ulsan",
+  "name": "울산 당사해양낚시공원",
+  "aliases": [
+   "Dangsa",
+   "당사낚시공원",
+   "당사항",
+   "울산 낚시공원",
+   "우가포"
+  ],
+  "region": "한국",
+  "area": "울산 울주",
+  "lat": 35.58087,
+  "lon": 129.45651,
+  "sea": true,
+  "acts": [
+   "fishing"
+  ],
+  "acts_src": {
+   "fishing": "https://www.badatime.com/1186/spots"
+  },
+  "rules": [
+   {
+    "kind": "fishing",
+    "text": "지자체가 낚시통제구역을 지정할 수 있고 지정 구역 낚시는 과태료 300만원 이하. 현장 안내판과 시·군 고시 확인",
+    "src": "https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1025998223"
+   },
+   {
+    "kind": "fishing",
+    "text": "금어기·금지체장 예: 감성돔 금어기 5.1~5.31, 감성돔 25cm·참돔 24cm·돌돔 24cm·농어 30cm·조피볼락 23cm 이하 포획 금지, 주꾸미 5.11~8.31. 위반 시 비어업인도 1천만원 이하 벌금",
+    "src": "https://www.nifs.go.kr/cmmn/file/file_04.pdf"
+   },
+   {
+    "kind": "other",
+    "text": "해양수산부 안내: 구명조끼 착용, 갯바위·썰물바위는 추락과 고립 위험, 기상·물때 확인, 풍랑특보 시 안전조치 명령 가능",
+    "src": "https://www.mof.go.kr/doc/ko/selectDoc.do?bbsSeq=22&docSeq=11290&menuSeq=1009"
+   }
+  ],
+  "note": "울산의 해양낚시공원, 주변 우가포·제전항 갯바위 낚시",
+  "coord_src": "https://www.openstreetmap.org/way/997333233 (ODbL)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/way/997333233 (ODbL)"
+ },
+ {
+  "id": "gangyang-ulsan",
+  "name": "울산 강양항",
+  "aliases": [
+   "Gangyang",
+   "강양항",
+   "울산 방파제 낚시",
+   "대바위공원"
+  ],
+  "region": "한국",
+  "area": "울산 울주",
+  "lat": 35.39419,
+  "lon": 129.34006,
+  "sea": true,
+  "acts": [
+   "fishing"
+  ],
+  "acts_src": {
+   "fishing": "https://www.badatime.com/494/spots"
+  },
+  "rules": [
+   {
+    "kind": "fishing",
+    "text": "지자체가 낚시통제구역을 지정할 수 있고 지정 구역 낚시는 과태료 300만원 이하. 현장 안내판과 시·군 고시 확인",
+    "src": "https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1025998223"
+   },
+   {
+    "kind": "fishing",
+    "text": "금어기·금지체장 예: 감성돔 금어기 5.1~5.31, 감성돔 25cm·참돔 24cm·돌돔 24cm·농어 30cm·조피볼락 23cm 이하 포획 금지, 주꾸미 5.11~8.31. 위반 시 비어업인도 1천만원 이하 벌금",
+    "src": "https://www.nifs.go.kr/cmmn/file/file_04.pdf"
+   },
+   {
+    "kind": "other",
+    "text": "해양수산부 안내: 구명조끼 착용, 갯바위·썰물바위는 추락과 고립 위험, 기상·물때 확인, 풍랑특보 시 안전조치 명령 가능",
+    "src": "https://www.mof.go.kr/doc/ko/selectDoc.do?bbsSeq=22&docSeq=11290&menuSeq=1009"
+   }
+  ],
+  "note": "강양항 방파제와 대바위공원 일대 낚시",
+  "coord_src": "https://www.openstreetmap.org/node/414979517 (ODbL) 강양리 근사",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/node/414979517 (ODbL) 강양리 근사"
+ },
+ {
+  "id": "gukhwado",
+  "name": "국화도",
+  "aliases": [
+   "Gukhwado",
+   "국화도",
+   "화성 국화도",
+   "입파도",
+   "서해 갯바위"
+  ],
+  "region": "한국",
+  "area": "경기 화성",
+  "lat": 37.06058,
+  "lon": 126.5553,
+  "sea": true,
+  "acts": [
+   "fishing"
+  ],
+  "acts_src": {
+   "fishing": "https://www.badatime.com/147/spots"
+  },
+  "rules": [
+   {
+    "kind": "fishing",
+    "text": "지자체가 낚시통제구역을 지정할 수 있고 지정 구역 낚시는 과태료 300만원 이하. 현장 안내판과 시·군 고시 확인",
+    "src": "https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1025998223"
+   },
+   {
+    "kind": "fishing",
+    "text": "금어기·금지체장 예: 감성돔 금어기 5.1~5.31, 감성돔 25cm·참돔 24cm·돌돔 24cm·농어 30cm·조피볼락 23cm 이하 포획 금지, 주꾸미 5.11~8.31. 위반 시 비어업인도 1천만원 이하 벌금",
+    "src": "https://www.nifs.go.kr/cmmn/file/file_04.pdf"
+   },
+   {
+    "kind": "other",
+    "text": "해양수산부 안내: 구명조끼 착용, 갯바위·썰물바위는 추락과 고립 위험, 기상·물때 확인, 풍랑특보 시 안전조치 명령 가능",
+    "src": "https://www.mof.go.kr/doc/ko/selectDoc.do?bbsSeq=22&docSeq=11290&menuSeq=1009"
+   }
+  ],
+  "note": "서해 섬 갯바위 낚시, 선착장·해수욕장 일대",
+  "coord_src": "https://www.openstreetmap.org/way/22787527 (ODbL)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/way/22787527 (ODbL)"
+ },
+ {
+  "id": "yeongheungdo",
+  "name": "영흥도 십리포",
+  "aliases": [
+   "Yeongheungdo",
+   "영흥도",
+   "십리포",
+   "인천 낚시"
+  ],
+  "region": "한국",
+  "area": "인천 옹진",
+  "lat": 37.28045,
+  "lon": 126.48326,
+  "sea": true,
+  "acts": [
+   "fishing"
+  ],
+  "acts_src": {
+   "fishing": "https://www.badatime.com/151/spots"
+  },
+  "rules": [
+   {
+    "kind": "fishing",
+    "text": "지자체가 낚시통제구역을 지정할 수 있고 지정 구역 낚시는 과태료 300만원 이하. 현장 안내판과 시·군 고시 확인",
+    "src": "https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1025998223"
+   },
+   {
+    "kind": "fishing",
+    "text": "금어기·금지체장 예: 감성돔 금어기 5.1~5.31, 감성돔 25cm·참돔 24cm·돌돔 24cm·농어 30cm·조피볼락 23cm 이하 포획 금지, 주꾸미 5.11~8.31. 위반 시 비어업인도 1천만원 이하 벌금",
+    "src": "https://www.nifs.go.kr/cmmn/file/file_04.pdf"
+   },
+   {
+    "kind": "other",
+    "text": "해양수산부 안내: 구명조끼 착용, 갯바위·썰물바위는 추락과 고립 위험, 기상·물때 확인, 풍랑특보 시 안전조치 명령 가능",
+    "src": "https://www.mof.go.kr/doc/ko/selectDoc.do?bbsSeq=22&docSeq=11290&menuSeq=1009"
+   }
+  ],
+  "note": "십리포해수욕장과 양로봉 갯바위 일대 낚시",
+  "coord_src": "https://www.openstreetmap.org/way/1013826558 (ODbL) 십리포 주차장 근사",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/way/1013826558 (ODbL) 십리포 주차장 근사"
+ },
+ {
+  "id": "oeyeondo",
+  "name": "외연도",
+  "aliases": [
+   "Oeyeondo",
+   "외연도",
+   "보령 섬 낚시"
+  ],
+  "region": "한국",
+  "area": "충남 보령",
+  "lat": 36.2285,
+  "lon": 126.08516,
+  "sea": true,
+  "acts": [
+   "fishing"
+  ],
+  "acts_src": {
+   "fishing": "https://www.badatime.com/125/spots"
+  },
+  "rules": [
+   {
+    "kind": "fishing",
+    "text": "지자체가 낚시통제구역을 지정할 수 있고 지정 구역 낚시는 과태료 300만원 이하. 현장 안내판과 시·군 고시 확인",
+    "src": "https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1025998223"
+   },
+   {
+    "kind": "fishing",
+    "text": "금어기·금지체장 예: 감성돔 금어기 5.1~5.31, 감성돔 25cm·참돔 24cm·돌돔 24cm·농어 30cm·조피볼락 23cm 이하 포획 금지, 주꾸미 5.11~8.31. 위반 시 비어업인도 1천만원 이하 벌금",
+    "src": "https://www.nifs.go.kr/cmmn/file/file_04.pdf"
+   },
+   {
+    "kind": "other",
+    "text": "해양수산부 안내: 구명조끼 착용, 갯바위·썰물바위는 추락과 고립 위험, 기상·물때 확인, 풍랑특보 시 안전조치 명령 가능",
+    "src": "https://www.mof.go.kr/doc/ko/selectDoc.do?bbsSeq=22&docSeq=11290&menuSeq=1009"
+   }
+  ],
+  "note": "보령 앞바다 외딴 섬, 갯바위 낚시",
+  "coord_src": "https://www.openstreetmap.org/way/22783848 (ODbL)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/way/22783848 (ODbL)"
+ },
+ {
+  "id": "anheung-sinjindo",
+  "name": "태안 안흥항·신진도",
+  "aliases": [
+   "Anheung",
+   "안흥항",
+   "신진도",
+   "태안 선상낚시",
+   "서해 선상낚시"
+  ],
+  "region": "한국",
+  "area": "충남 태안",
+  "lat": 36.68023,
+  "lon": 126.1404,
+  "sea": true,
+  "acts": [
+   "fishing"
+  ],
+  "acts_src": {
+   "fishing": "https://www.badatime.com/132/spots"
+  },
+  "rules": [
+   {
+    "kind": "fishing",
+    "text": "지자체가 낚시통제구역을 지정할 수 있고 지정 구역 낚시는 과태료 300만원 이하. 현장 안내판과 시·군 고시 확인",
+    "src": "https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1025998223"
+   },
+   {
+    "kind": "fishing",
+    "text": "금어기·금지체장 예: 감성돔 금어기 5.1~5.31, 감성돔 25cm·참돔 24cm·돌돔 24cm·농어 30cm·조피볼락 23cm 이하 포획 금지, 주꾸미 5.11~8.31. 위반 시 비어업인도 1천만원 이하 벌금",
+    "src": "https://www.nifs.go.kr/cmmn/file/file_04.pdf"
+   },
+   {
+    "kind": "other",
+    "text": "해양수산부 안내: 구명조끼 착용, 갯바위·썰물바위는 추락과 고립 위험, 기상·물때 확인, 풍랑특보 시 안전조치 명령 가능",
+    "src": "https://www.mof.go.kr/doc/ko/selectDoc.do?bbsSeq=22&docSeq=11290&menuSeq=1009"
+   },
+   {
+    "kind": "fishing",
+    "text": "주꾸미 금어기 5.11~8.31(서해 선상낚시 주요 대상)",
+    "src": "https://www.mof.go.kr/doc/ko/selectDoc.do?bbsSeq=16&docSeq=35248&menuSeq=382"
+   }
+  ],
+  "note": "낚싯배·유람선이 출항하는 항구, 인근 섬 낚시",
+  "coord_src": "https://www.openstreetmap.org/node/4705474232 (ODbL) 신진도리 근사",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/node/4705474232 (ODbL) 신진도리 근사"
+ },
+ {
+  "id": "ocheonhang-boryeong",
+  "name": "보령 오천항 선상낚시",
+  "aliases": [
+   "Ocheon",
+   "오천항",
+   "보령 선상낚시",
+   "갑오징어",
+   "쭈꾸미"
+  ],
+  "region": "한국",
+  "area": "충남 보령",
+  "lat": 36.43965,
+  "lon": 126.51945,
+  "sea": true,
+  "acts": [
+   "fishing"
+  ],
+  "acts_src": {
+   "fishing": "https://goodinfo.leedolife.com/2026-boryeong-ocheonhang-squid-fishing/"
+  },
+  "rules": [
+   {
+    "kind": "fishing",
+    "text": "지자체가 낚시통제구역을 지정할 수 있고 지정 구역 낚시는 과태료 300만원 이하. 현장 안내판과 시·군 고시 확인",
+    "src": "https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1025998223"
+   },
+   {
+    "kind": "fishing",
+    "text": "금어기·금지체장 예: 감성돔 금어기 5.1~5.31, 감성돔 25cm·참돔 24cm·돌돔 24cm·농어 30cm·조피볼락 23cm 이하 포획 금지, 주꾸미 5.11~8.31. 위반 시 비어업인도 1천만원 이하 벌금",
+    "src": "https://www.nifs.go.kr/cmmn/file/file_04.pdf"
+   },
+   {
+    "kind": "other",
+    "text": "해양수산부 안내: 구명조끼 착용, 갯바위·썰물바위는 추락과 고립 위험, 기상·물때 확인, 풍랑특보 시 안전조치 명령 가능",
+    "src": "https://www.mof.go.kr/doc/ko/selectDoc.do?bbsSeq=22&docSeq=11290&menuSeq=1009"
+   },
+   {
+    "kind": "entry",
+    "text": "낚시어선은 출항 30분 전 도착해 승선명부를 쓰고 신분증을 지참해야 함, 쭈꾸미·갑오징어는 당일 추첨으로 자리 배정(선단 안내)",
+    "src": "https://goodinfo.leedolife.com/2026-boryeong-ocheonhang-squid-fishing/"
+   },
+   {
+    "kind": "fishing",
+    "text": "주꾸미 금어기 5.11~8.31",
+    "src": "https://www.mof.go.kr/doc/ko/selectDoc.do?bbsSeq=16&docSeq=35248&menuSeq=382"
+   }
+  ],
+  "note": "쭈꾸미·갑오징어·우럭 선상낚시 출항지",
+  "coord_src": "https://www.openstreetmap.org/node/13411773037 (ODbL)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/node/13411773037 (ODbL)"
+ },
+ {
+  "id": "daecheonhang-boryeong",
+  "name": "보령 대천항",
+  "aliases": [
+   "Daecheon",
+   "대천항",
+   "보령",
+   "원산도"
+  ],
+  "region": "한국",
+  "area": "충남 보령",
+  "lat": 36.33036,
+  "lon": 126.51045,
+  "sea": true,
+  "acts": [
+   "fishing"
+  ],
+  "acts_src": {
+   "fishing": "https://www.badatime.com/126/spots"
+  },
+  "rules": [
+   {
+    "kind": "fishing",
+    "text": "지자체가 낚시통제구역을 지정할 수 있고 지정 구역 낚시는 과태료 300만원 이하. 현장 안내판과 시·군 고시 확인",
+    "src": "https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1025998223"
+   },
+   {
+    "kind": "fishing",
+    "text": "금어기·금지체장 예: 감성돔 금어기 5.1~5.31, 감성돔 25cm·참돔 24cm·돌돔 24cm·농어 30cm·조피볼락 23cm 이하 포획 금지, 주꾸미 5.11~8.31. 위반 시 비어업인도 1천만원 이하 벌금",
+    "src": "https://www.nifs.go.kr/cmmn/file/file_04.pdf"
+   },
+   {
+    "kind": "other",
+    "text": "해양수산부 안내: 구명조끼 착용, 갯바위·썰물바위는 추락과 고립 위험, 기상·물때 확인, 풍랑특보 시 안전조치 명령 가능",
+    "src": "https://www.mof.go.kr/doc/ko/selectDoc.do?bbsSeq=22&docSeq=11290&menuSeq=1009"
+   }
+  ],
+  "note": "대천항 출항 선상낚시와 원산도 갯바위",
+  "coord_src": "https://www.openstreetmap.org/way/1123555490 (ODbL)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/way/1123555490 (ODbL)"
+ },
+ {
+  "id": "samgilpo",
+  "name": "서산 삼길포항",
+  "aliases": [
+   "Samgilpo",
+   "삼길포",
+   "서산",
+   "서해 방파제 낚시"
+  ],
+  "region": "한국",
+  "area": "충남 서산",
+  "lat": 37.00427,
+  "lon": 126.45333,
+  "sea": true,
+  "acts": [
+   "fishing"
+  ],
+  "acts_src": {
+   "fishing": "https://www.badatime.com/144/spots"
+  },
+  "rules": [
+   {
+    "kind": "fishing",
+    "text": "지자체가 낚시통제구역을 지정할 수 있고 지정 구역 낚시는 과태료 300만원 이하. 현장 안내판과 시·군 고시 확인",
+    "src": "https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1025998223"
+   },
+   {
+    "kind": "fishing",
+    "text": "금어기·금지체장 예: 감성돔 금어기 5.1~5.31, 감성돔 25cm·참돔 24cm·돌돔 24cm·농어 30cm·조피볼락 23cm 이하 포획 금지, 주꾸미 5.11~8.31. 위반 시 비어업인도 1천만원 이하 벌금",
+    "src": "https://www.nifs.go.kr/cmmn/file/file_04.pdf"
+   },
+   {
+    "kind": "other",
+    "text": "해양수산부 안내: 구명조끼 착용, 갯바위·썰물바위는 추락과 고립 위험, 기상·물때 확인, 풍랑특보 시 안전조치 명령 가능",
+    "src": "https://www.mof.go.kr/doc/ko/selectDoc.do?bbsSeq=22&docSeq=11290&menuSeq=1009"
+   }
+  ],
+  "note": "삼길포항과 주변 섬 낚시",
+  "coord_src": "https://www.openstreetmap.org/way/892901809 (ODbL)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/way/892901809 (ODbL)"
+ },
+ {
+  "id": "bieunghang",
+  "name": "군산 비응항",
+  "aliases": [
+   "Bieung",
+   "비응항",
+   "군산",
+   "서해 선상낚시"
+  ],
+  "region": "한국",
+  "area": "전북 군산",
+  "lat": 35.94032,
+  "lon": 126.53425,
+  "sea": true,
+  "acts": [
+   "fishing"
+  ],
+  "acts_src": {
+   "fishing": "https://www.badatime.com/118/spots"
+  },
+  "rules": [
+   {
+    "kind": "fishing",
+    "text": "지자체가 낚시통제구역을 지정할 수 있고 지정 구역 낚시는 과태료 300만원 이하. 현장 안내판과 시·군 고시 확인",
+    "src": "https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1025998223"
+   },
+   {
+    "kind": "fishing",
+    "text": "금어기·금지체장 예: 감성돔 금어기 5.1~5.31, 감성돔 25cm·참돔 24cm·돌돔 24cm·농어 30cm·조피볼락 23cm 이하 포획 금지, 주꾸미 5.11~8.31. 위반 시 비어업인도 1천만원 이하 벌금",
+    "src": "https://www.nifs.go.kr/cmmn/file/file_04.pdf"
+   },
+   {
+    "kind": "other",
+    "text": "해양수산부 안내: 구명조끼 착용, 갯바위·썰물바위는 추락과 고립 위험, 기상·물때 확인, 풍랑특보 시 안전조치 명령 가능",
+    "src": "https://www.mof.go.kr/doc/ko/selectDoc.do?bbsSeq=22&docSeq=11290&menuSeq=1009"
+   }
+  ],
+  "note": "군산 비응항, 작은여 등대 갯바위 낚시",
+  "coord_src": "https://www.openstreetmap.org/node/8447431739 (ODbL) 비응항 정류장",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/node/8447431739 (ODbL) 비응항 정류장"
+ },
+ {
+  "id": "baengnyeongdo",
+  "name": "백령도",
+  "aliases": [
+   "Baengnyeongdo",
+   "백령도",
+   "용기포",
+   "서해5도"
+  ],
+  "region": "한국",
+  "area": "인천 옹진",
+  "lat": 37.95511,
+  "lon": 124.73552,
+  "sea": true,
+  "acts": [
+   "fishing"
+  ],
+  "acts_src": {
+   "fishing": "https://www.badatime.com/178/spots"
+  },
+  "rules": [
+   {
+    "kind": "fishing",
+    "text": "지자체가 낚시통제구역을 지정할 수 있고 지정 구역 낚시는 과태료 300만원 이하. 현장 안내판과 시·군 고시 확인",
+    "src": "https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1025998223"
+   },
+   {
+    "kind": "fishing",
+    "text": "금어기·금지체장 예: 감성돔 금어기 5.1~5.31, 감성돔 25cm·참돔 24cm·돌돔 24cm·농어 30cm·조피볼락 23cm 이하 포획 금지, 주꾸미 5.11~8.31. 위반 시 비어업인도 1천만원 이하 벌금",
+    "src": "https://www.nifs.go.kr/cmmn/file/file_04.pdf"
+   },
+   {
+    "kind": "other",
+    "text": "해양수산부 안내: 구명조끼 착용, 갯바위·썰물바위는 추락과 고립 위험, 기상·물때 확인, 풍랑특보 시 안전조치 명령 가능",
+    "src": "https://www.mof.go.kr/doc/ko/selectDoc.do?bbsSeq=22&docSeq=11290&menuSeq=1009"
+   },
+   {
+    "kind": "entry",
+    "text": "서해5도 해역은 군사 지역으로 어업·낚시 가능 구역·시간이 따로 정해질 수 있음(현장 확인 필요, 별도 근거 확인 못 함)",
+    "src": "https://www.badatime.com/178/spots"
+   }
+  ],
+  "note": "서해 최북단 섬",
+  "coord_src": "https://www.openstreetmap.org/node/3788716138 (ODbL) 용기포신항",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/node/3788716138 (ODbL) 용기포신항"
+ },
+ {
+  "id": "udo-jeju",
+  "name": "제주 우도",
+  "aliases": [
+   "Udo",
+   "우도",
+   "하우목동",
+   "제주 갯바위"
+  ],
+  "region": "한국",
+  "area": "제주",
+  "lat": 33.50962,
+  "lon": 126.94324,
+  "sea": true,
+  "acts": [
+   "fishing"
+  ],
+  "acts_src": {
+   "fishing": "https://www.badatime.com/69/spots"
+  },
+  "rules": [
+   {
+    "kind": "fishing",
+    "text": "지자체가 낚시통제구역을 지정할 수 있고 지정 구역 낚시는 과태료 300만원 이하. 현장 안내판과 시·군 고시 확인",
+    "src": "https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1025998223"
+   },
+   {
+    "kind": "fishing",
+    "text": "금어기·금지체장 예: 감성돔 금어기 5.1~5.31, 감성돔 25cm·참돔 24cm·돌돔 24cm·농어 30cm·조피볼락 23cm 이하 포획 금지, 주꾸미 5.11~8.31. 위반 시 비어업인도 1천만원 이하 벌금",
+    "src": "https://www.nifs.go.kr/cmmn/file/file_04.pdf"
+   },
+   {
+    "kind": "other",
+    "text": "해양수산부 안내: 구명조끼 착용, 갯바위·썰물바위는 추락과 고립 위험, 기상·물때 확인, 풍랑특보 시 안전조치 명령 가능",
+    "src": "https://www.mof.go.kr/doc/ko/selectDoc.do?bbsSeq=22&docSeq=11290&menuSeq=1009"
+   }
+  ],
+  "note": "하도해수욕장 갯바위 등 우도 일대 낚시",
+  "coord_src": "https://www.openstreetmap.org/node/10694705118 (ODbL) 하우목동항",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/node/10694705118 (ODbL) 하우목동항"
+ },
+ {
+  "id": "seongsanpo",
+  "name": "제주 성산포항",
+  "aliases": [
+   "Seongsanpo",
+   "성산포",
+   "성산",
+   "제주 방파제 낚시"
+  ],
+  "region": "한국",
+  "area": "제주 서귀포",
+  "lat": 33.47539,
+  "lon": 126.93051,
+  "sea": true,
+  "acts": [
+   "fishing"
+  ],
+  "acts_src": {
+   "fishing": "https://www.badatime.com/71/spots"
+  },
+  "rules": [
+   {
+    "kind": "fishing",
+    "text": "지자체가 낚시통제구역을 지정할 수 있고 지정 구역 낚시는 과태료 300만원 이하. 현장 안내판과 시·군 고시 확인",
+    "src": "https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1025998223"
+   },
+   {
+    "kind": "fishing",
+    "text": "금어기·금지체장 예: 감성돔 금어기 5.1~5.31, 감성돔 25cm·참돔 24cm·돌돔 24cm·농어 30cm·조피볼락 23cm 이하 포획 금지, 주꾸미 5.11~8.31. 위반 시 비어업인도 1천만원 이하 벌금",
+    "src": "https://www.nifs.go.kr/cmmn/file/file_04.pdf"
+   },
+   {
+    "kind": "other",
+    "text": "해양수산부 안내: 구명조끼 착용, 갯바위·썰물바위는 추락과 고립 위험, 기상·물때 확인, 풍랑특보 시 안전조치 명령 가능",
+    "src": "https://www.mof.go.kr/doc/ko/selectDoc.do?bbsSeq=22&docSeq=11290&menuSeq=1009"
+   }
+  ],
+  "note": "성산포항 외 방파제 낚시",
+  "coord_src": "https://www.openstreetmap.org/node/3739781342 (ODbL)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/node/3739781342 (ODbL)"
+ },
+ {
+  "id": "moseulpo",
+  "name": "제주 모슬포항",
+  "aliases": [
+   "Moseulpo",
+   "모슬포",
+   "마라도",
+   "가파도",
+   "제주 방파제 낚시"
+  ],
+  "region": "한국",
+  "area": "제주 서귀포",
+  "lat": 33.21641,
+  "lon": 126.25031,
+  "sea": true,
+  "acts": [
+   "fishing"
+  ],
+  "acts_src": {
+   "fishing": "https://www.badatime.com/73/spots"
+  },
+  "rules": [
+   {
+    "kind": "fishing",
+    "text": "지자체가 낚시통제구역을 지정할 수 있고 지정 구역 낚시는 과태료 300만원 이하. 현장 안내판과 시·군 고시 확인",
+    "src": "https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1025998223"
+   },
+   {
+    "kind": "fishing",
+    "text": "금어기·금지체장 예: 감성돔 금어기 5.1~5.31, 감성돔 25cm·참돔 24cm·돌돔 24cm·농어 30cm·조피볼락 23cm 이하 포획 금지, 주꾸미 5.11~8.31. 위반 시 비어업인도 1천만원 이하 벌금",
+    "src": "https://www.nifs.go.kr/cmmn/file/file_04.pdf"
+   },
+   {
+    "kind": "other",
+    "text": "해양수산부 안내: 구명조끼 착용, 갯바위·썰물바위는 추락과 고립 위험, 기상·물때 확인, 풍랑특보 시 안전조치 명령 가능",
+    "src": "https://www.mof.go.kr/doc/ko/selectDoc.do?bbsSeq=22&docSeq=11290&menuSeq=1009"
+   }
+  ],
+  "note": "모슬포항 방파제와 마라도·가파도 출조 항구",
+  "coord_src": "https://www.openstreetmap.org/node/1658582303 (ODbL)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/node/1658582303 (ODbL)"
+ },
+ {
+  "id": "sacheonjin-gangneung",
+  "name": "강릉 사천진항 방파제",
+  "aliases": [
+   "Sacheonjin",
+   "사천진",
+   "사천항",
+   "강릉 방파제 낚시"
+  ],
+  "region": "한국",
+  "area": "강원 강릉",
+  "lat": 37.84159,
+  "lon": 128.86784,
+  "sea": true,
+  "acts": [
+   "fishing"
+  ],
+  "acts_src": {
+   "fishing": "https://bf.gn.go.kr/home/kor/M118973891/tourist/place/edit.do?act=detail&idx=cb00d1a0008a85e71a41b8741facbffee77fc6bd9e4df33e43a740570a03b5fb"
+  },
+  "rules": [
+   {
+    "kind": "fishing",
+    "text": "지자체가 낚시통제구역을 지정할 수 있고 지정 구역 낚시는 과태료 300만원 이하. 현장 안내판과 시·군 고시 확인",
+    "src": "https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1025998223"
+   },
+   {
+    "kind": "fishing",
+    "text": "금어기·금지체장 예: 감성돔 금어기 5.1~5.31, 감성돔 25cm·참돔 24cm·돌돔 24cm·농어 30cm·조피볼락 23cm 이하 포획 금지, 주꾸미 5.11~8.31. 위반 시 비어업인도 1천만원 이하 벌금",
+    "src": "https://www.nifs.go.kr/cmmn/file/file_04.pdf"
+   },
+   {
+    "kind": "other",
+    "text": "해양수산부 안내: 구명조끼 착용, 갯바위·썰물바위는 추락과 고립 위험, 기상·물때 확인, 풍랑특보 시 안전조치 명령 가능",
+    "src": "https://www.mof.go.kr/doc/ko/selectDoc.do?bbsSeq=22&docSeq=11290&menuSeq=1009"
+   }
+  ],
+  "note": "방파제 안팎에서 감성돔·노래미·가자미 낚시(강릉시 관광 안내)",
+  "coord_src": "https://www.openstreetmap.org/node/415152329 (ODbL) 사천진리 근사(항구는 해안 쪽)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/node/415152329 (ODbL) 사천진리 근사(항구는 해안 쪽)"
  }
 ]

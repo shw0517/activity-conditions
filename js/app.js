@@ -1,23 +1,23 @@
 // 화면 흐름: 앱 이름 → 장소(지도)로 볼까/활동으로 볼까 → 상세(판정 → 시간 프로필 → 관문별 근거 → 그림)
 // 앱 화면 글은 정보 전달용이다: 결론은 "~입니다"체, 근거는 개조식.
-import { PLACES, placeById, pointId, loadSpots } from './places.js?v=20261201232209';
-import { ACTIVITIES, activityById } from './activities/index.js?v=20261201232209';
-import { fetchConditions, SOURCE_CREDIT } from './sources/openmeteo.js?v=20261201232209';
-import { derive, buildDays, nextSummary, bestWindow, summarize, LEVELS, local, hhmm } from './engine/engine.js?v=20261201232209';
-import { lineChart, lineChartFull, compass, tideChart, skyChart, nightFacts, nightFull } from './ui/graphics.js?v=20261201232209';
-import { mountMap, latestCloudTime, baseSwitch, ACT_COLOR } from './ui/map.js?v=20261201232209';
-import { buildField, waveWord, MIN_ZOOM } from './ui/quickmaps.js?v=20261201232209';
-import { openViewer } from './ui/viewer.js?v=20261201232209';
-import { sectionsOf } from './activities/hub.js?v=20261201232209';
-import { GUIDES } from './activities/guides.js?v=20261201232209';
-import { diagram } from './ui/diagrams.js?v=20261201232209';
-import { gearArt } from './ui/gearart.js?v=20261201232209';
-import { typesOf, myGear, saveGear, overdue, spec } from './gear.js?v=20261201232209';
-import { renderTools, wireTools, TOOLS } from './ui/tools.js?v=20261201232209';
-import { moonPos, gcPos, sunAlt, moonIllum, sunTimes } from './engine/astro.js?v=20261201232209';
+import { PLACES, placeById, pointId, loadSpots } from './places.js?v=20261201232838';
+import { ACTIVITIES, activityById } from './activities/index.js?v=20261201232838';
+import { fetchConditions, SOURCE_CREDIT } from './sources/openmeteo.js?v=20261201232838';
+import { derive, buildDays, nextSummary, bestWindow, summarize, LEVELS, local, hhmm } from './engine/engine.js?v=20261201232838';
+import { lineChart, lineChartFull, compass, tideChart, skyChart, nightFacts, nightFull } from './ui/graphics.js?v=20261201232838';
+import { mountMap, latestCloudTime, baseSwitch, ACT_COLOR } from './ui/map.js?v=20261201232838';
+import { buildField, waveWord, MIN_ZOOM } from './ui/quickmaps.js?v=20261201232838';
+import { openViewer } from './ui/viewer.js?v=20261201232838';
+import { sectionsOf } from './activities/hub.js?v=20261201232838';
+import { GUIDES } from './activities/guides.js?v=20261201232838';
+import { diagram } from './ui/diagrams.js?v=20261201232838';
+import { gearArt } from './ui/gearart.js?v=20261201232838';
+import { typesOf, myGear, saveGear, overdue, spec } from './gear.js?v=20261201232838';
+import { renderTools, wireTools, TOOLS } from './ui/tools.js?v=20261201232838';
+import { moonPos, gcPos, sunAlt, moonIllum, sunTimes } from './engine/astro.js?v=20261201232838';
 
 const APP_NAME = '액티비티 조건';   // 가칭
-const BUILD = '20261201232209';   // tools/stamp.py 가 올릴 때마다 바꾼다
+const BUILD = '20261201232838';   // tools/stamp.py 가 올릴 때마다 바꾼다
 
 // 새 버전 확인: 폰이 옛 파일을 들고 있으면 알리고, 누르면 새 주소로 다시 연다(주소가 바뀌면 새로 받는다)
 if (BUILD !== 'dev') fetch(`version.json?t=${Date.now()}`, { cache: 'no-store' }).then(r => r.json()).then(({ v }) => {
@@ -558,7 +558,7 @@ function activitySection(a, secId, item) {
       document.getElementById('skyname').textContent = p.name;
       const box = document.getElementById('csky');
       sky?.dispose(); box.innerHTML = '';
-      import('./ui/sky3d.js?v=20261201232209').then(mm => mm.mountSky(box, { lat: p.lat, lon: p.lon, ms: tonight() })).then(c => { sky = c; }).catch(() => { box.innerHTML = '<p class="muted" style="padding:16px">3D 하늘을 열지 못했습니다.</p>'; });
+      import('./ui/sky3d.js?v=20261201232838').then(mm => mm.mountSky(box, { lat: p.lat, lon: p.lon, ms: tonight() })).then(c => { sky = c; }).catch(() => { box.innerHTML = '<p class="muted" style="padding:16px">3D 하늘을 열지 못했습니다.</p>'; });
     };
     if (ps[0]) showSky(ps[0]);
     const markMode = id => document.querySelectorAll('[data-mode]').forEach(x => x.classList.toggle('on', x.dataset.mode === id));
@@ -1279,7 +1279,7 @@ async function detail(pid, aid) {
       </div>
       <p class="note">선택한 시간의 하늘입니다. 지평선 아래 흙빛 부분은 땅에 가려 보이지 않는 하늘입니다. 카메라 보기는 휴대폰에서 방향 센서와 카메라 허락이 필요하며, 나침반 오차로 몇 도 어긋날 수 있습니다. 별 배경: NASA/GSFC Scientific Visualization Studio, Gaia DR2: ESA/Gaia/DPAC.</p>`;
     const wrap = skyEl.querySelector('.skywrap'), box = skyEl.querySelector('.sky3d');
-    import('./ui/sky3d.js?v=20261201232209').then(m => m.mountSky(box, { lat: p.lat, lon: p.lon, ms: curMs }))
+    import('./ui/sky3d.js?v=20261201232838').then(m => m.mountSky(box, { lat: p.lat, lon: p.lon, ms: curMs }))
       .then(c => { box.querySelector('.skel')?.remove(); skyCtl = c; c.setTime(curMs); })
       .catch(() => { skyFailed = true; skyEl.remove(); skyEl = null; render(); });
     const modeBtns = skyEl.querySelectorAll('[data-mode]');
