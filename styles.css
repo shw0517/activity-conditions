@@ -469,3 +469,4 @@ figcaption { padding-right: 32px; }
 .bb-row span:first-of-type { flex: 1; }
 .bb-row .ph { color: var(--accent); }
 .bb-more { display: flex; justify-content: flex-end; align-items: center; gap: 2px; padding-top: 6px; font-size: var(--fs-sm); font-weight: 650; color: var(--accent); border-top: 1px solid var(--line); }
+.map-legend.static { position: static; margin: 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; box-shadow: none; }

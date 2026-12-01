@@ -1,22 +1,22 @@
 // 화면 흐름: 앱 이름 → 장소(지도)로 볼까/활동으로 볼까 → 상세(판정 → 시간 프로필 → 관문별 근거 → 그림)
 // 앱 화면 글은 정보 전달용이다: 결론은 "~입니다"체, 근거는 개조식.
-import { PLACES, placeById, pointId, loadSpots } from './places.js?v=20261201175647';
-import { ACTIVITIES, activityById } from './activities/index.js?v=20261201175647';
-import { fetchConditions, SOURCE_CREDIT } from './sources/openmeteo.js?v=20261201175647';
-import { derive, buildDays, nextSummary, bestWindow, summarize, LEVELS, local, hhmm } from './engine/engine.js?v=20261201175647';
-import { lineChart, lineChartFull, compass, tideChart, skyChart, nightFacts } from './ui/graphics.js?v=20261201175647';
-import { mountMap, latestCloudTime, baseSwitch } from './ui/map.js?v=20261201175647';
-import { buildField, waveWord, MIN_ZOOM } from './ui/quickmaps.js?v=20261201175647';
-import { openViewer } from './ui/viewer.js?v=20261201175647';
-import { sectionsOf } from './activities/hub.js?v=20261201175647';
-import { GUIDES } from './activities/guides.js?v=20261201175647';
-import { diagram } from './ui/diagrams.js?v=20261201175647';
-import { typesOf, myGear, saveGear, overdue } from './gear.js?v=20261201175647';
-import { renderTools, wireTools, TOOLS } from './ui/tools.js?v=20261201175647';
-import { moonPos, gcPos } from './engine/astro.js?v=20261201175647';
+import { PLACES, placeById, pointId, loadSpots } from './places.js?v=20261201175824';
+import { ACTIVITIES, activityById } from './activities/index.js?v=20261201175824';
+import { fetchConditions, SOURCE_CREDIT } from './sources/openmeteo.js?v=20261201175824';
+import { derive, buildDays, nextSummary, bestWindow, summarize, LEVELS, local, hhmm } from './engine/engine.js?v=20261201175824';
+import { lineChart, lineChartFull, compass, tideChart, skyChart, nightFacts } from './ui/graphics.js?v=20261201175824';
+import { mountMap, latestCloudTime, baseSwitch } from './ui/map.js?v=20261201175824';
+import { buildField, waveWord, MIN_ZOOM } from './ui/quickmaps.js?v=20261201175824';
+import { openViewer } from './ui/viewer.js?v=20261201175824';
+import { sectionsOf } from './activities/hub.js?v=20261201175824';
+import { GUIDES } from './activities/guides.js?v=20261201175824';
+import { diagram } from './ui/diagrams.js?v=20261201175824';
+import { typesOf, myGear, saveGear, overdue } from './gear.js?v=20261201175824';
+import { renderTools, wireTools, TOOLS } from './ui/tools.js?v=20261201175824';
+import { moonPos, gcPos } from './engine/astro.js?v=20261201175824';
 
 const APP_NAME = '액티비티 조건';   // 가칭
-const BUILD = '20261201175647';   // tools/stamp.py 가 올릴 때마다 바꾼다
+const BUILD = '20261201175824';   // tools/stamp.py 가 올릴 때마다 바꾼다
 
 // 새 버전 확인: 폰이 옛 파일을 들고 있으면 알리고, 누르면 새 주소로 다시 연다(주소가 바뀌면 새로 받는다)
 if (BUILD !== 'dev') fetch(`version.json?t=${Date.now()}`, { cache: 'no-store' }).then(r => r.json()).then(({ v }) => {
@@ -373,21 +373,56 @@ function activitySection(a, secId, item) {
   if (!s) return (location.hash = `#/activity/${a.id}`);
   const back = `#/activity/${a.id}`;
   if (s.id === 'conditions') {
-    // 조건 안내 → 장소별 판정. 안내가 먼저다(이 조건들이 무엇이고 왜 보는지).
-    const view = item || 'guide';
+    // 한 화면에 쭉: 조건 안내 → 이 활동 기준으로 칠한 지도 → (별 사진) 3D 하늘 → 장소별 판정
     const ps = PLACES.filter(p => fits(a, p));
-    const tabs = `<nav class="panes" role="tablist">${[['guide', '조건 안내', 'info'], ['places', '장소별 판정', 'list-checks']].map(([k, n, ic]) => `<a role="tab" href="#/activity/${a.id}/conditions/${k}" class="${view === k ? 'on' : ''}">${icon(ic)}${n}</a>`).join('')}${ACT_MAP[a.id] ? `<a href="#/map/${ACT_MAP[a.id]}">${icon('map-trifold')}지도</a>` : ''}</nav>`;
-    if (view === 'places') {
-      frame('조건', `${tabs}<ul class="list panel">${ps.map(p => placeRow(p, `#/detail/${p.id}/${a.id}`)).join('') || '<li><div class="row muted">등록된 장소가 없습니다. 지도에서 아무 지점이나 누르면 됩니다.</div></li>'}</ul>`, { back, sub: a.name, tab: 'acts' });
-      return fillChips(ps, a);
-    }
     const g = GUIDES[a.id] || [];
-    frame('조건', `${tabs}
+    const kind = ACT_MAP[a.id];
+    frame('조건', `
       <p class="lead-text">${esc(a.name)} 판정은 아래 관문을 <b>순서대로</b> 봅니다. 앞 관문에서 막히면 뒤는 참고만 합니다.</p>
       ${g.map(([gate, rows], k) => `<section class="panel guide"><div class="panel-h"><h2><span class="n">${k + 1}</span>${esc(gate)}</h2></div>
         <ul>${rows.map(([n, good, eff]) => `<li><div class="g-top"><b>${esc(n)}</b><span class="good">${esc(good)}</span></div><p>${esc(eff)}</p></li>`).join('')}</ul></section>`).join('')}
-      ${ps[0] ? `<a class="chipbtn big" href="#/detail/${ps[0].id}/${a.id}">${icon(a.id === 'astrophoto' ? 'moon-stars' : 'chart-line')}상세 보기: ${a.id === 'astrophoto' ? '3D 하늘 · ' : ''}현장 지도 · 시간별 그래프 (${esc(ps[0].name)})</a>` : ''}
-      <p class="hint">기준은 이 앱의 초기값입니다. 경험과 장비에 따라 다를 수 있습니다. 다른 장소의 상세는 장소별 판정 탭에서 장소를 누르면 열립니다.</p>`, { back, sub: a.name, tab: 'acts' });
+      <h2 class="sec-title">지도${kind ? ` <small>${kind === 'star' ? '오늘 밤 23시 구름과 도시 불빛' : '지금 파도'}</small>` : ''}</h2>
+      <section class="panel"><div class="mapbox"><div class="map small" id="cmap"></div>
+        <div class="map-ui bottom"><span class="baseslot"></span><span class="btns"><button class="fab" data-world title="지구 전체">${icon('globe-hemisphere-east')}</button><button class="fab" data-terrain title="3D 지형">${icon('mountains')}</button><button class="fab" data-big title="크게 보기">${icon('arrows-out')}</button></span></div></div>
+        <div class="map-legend static" id="clg">${kind ? QUICK[kind].legend : '<span class="lg-note">점을 누르면 그 장소의 판정이 뜹니다</span>'}</div></section>
+      ${a.id === 'astrophoto' ? `<h2 class="sec-title">하늘 보기 <small id="skyname"></small></h2><section class="panel"><div class="skywrap"><div class="sky3d" id="csky"><div class="skel" style="padding:16px"><span></span></div></div>
+        <div class="map-ui top"><span class="seg"><button data-mode="look" class="on">올려다보기</button><button data-mode="dome">하늘 전체</button></span></div></div>
+        <p class="note">장소 목록이나 지도에서 장소를 누르면 그곳 하늘로 바뀝니다. 오늘 밤 22시 기준입니다.</p></section>` : ''}
+      <h2 class="sec-title">장소별 판정 <small>오늘 최적</small></h2>
+      <ul class="list panel">${ps.map(p => placeRow(p, `#/detail/${p.id}/${a.id}`)).join('') || '<li><div class="row muted">등록된 장소가 없습니다. 지도에서 아무 지점이나 누르면 됩니다.</div></li>'}</ul>
+      <p class="hint">장소를 누르면 시간별 판정, 근거, 현장 지도, 그래프가 있는 상세로 들어갑니다. 기준은 이 앱의 초기값입니다.</p>`, { back, sub: a.name, tab: 'acts' });
+    fillChips(ps, a);
+    // 3D 하늘(별 사진): 첫 장소의 오늘 밤 22시
+    let sky;
+    const tonight = () => { const d = new Date(); d.setHours(22, 0, 0, 0); return d.getTime(); };
+    const showSky = p => {
+      if (a.id !== 'astrophoto') return;
+      document.getElementById('skyname').textContent = p.name;
+      const box = document.getElementById('csky');
+      sky?.dispose(); box.innerHTML = '';
+      import('./ui/sky3d.js?v=20261201175824').then(mm => mm.mountSky(box, { lat: p.lat, lon: p.lon, ms: tonight() })).then(c => { sky = c; }).catch(() => { box.innerHTML = '<p class="muted" style="padding:16px">3D 하늘을 열지 못했습니다.</p>'; });
+    };
+    if (ps[0]) showSky(ps[0]);
+    document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { sky?.setMode(b.dataset.mode); document.querySelectorAll('[data-mode]').forEach(x => x.classList.toggle('on', x === b)); });
+    // 지도: 이 활동 장소만 점으로, 이 활동 기준으로 칠한다
+    mountMap(document.getElementById('cmap'), { places: ps, dark: isDark(), zoom: 5, center: ps[0] ? { lat: ps[0].lat, lon: ps[0].lon } : undefined,
+      onPlace: async ({ place: p }) => {
+        showSky(p);
+        const b = cm.bubble([p.lon, p.lat], `<div class="bb-h"><b>${esc(p.name)}</b><small>${esc([p.area, p.region].filter(Boolean).join(' · '))}</small></div><div class="bb-body">${skeleton(1)}</div>`);
+        try { const data = await loadPlace(p); const { now, best } = nowAndBest(a, p, data); const L = now || best;
+          b.setHTML(`<div class="bb-h"><b>${esc(p.name)}</b><small>${esc([p.area, p.region].filter(Boolean).join(' · '))}</small></div><div class="bb-body"><a class="bb-row" href="#/detail/${p.id}/${a.id}">${icon(a.icon)}<span>${esc(a.short)} ${now ? '지금' : '오늘 최적'}</span>${L ? badge(L.level, a.verdicts[L.level].split(' ')[1]) : '-'}</a><a class="bb-more" href="#/detail/${p.id}/${a.id}">상세 보기 ${icon('caret-right')}</a></div>`); } catch { /* 신호 없음 */ }
+      },
+      onPick: ({ lat, lon }) => { location.hash = `#/detail/${encodeURIComponent(pointId(lat, lon))}/${a.id}`; } }).then(cm_ => {
+      window.cm = cm_; // 위 콜백에서 쓴다
+      cm_.ready.then(async () => {
+        document.querySelector('.baseslot').appendChild(baseSwitch(cm_));
+        document.querySelector('[data-world]').onclick = () => cm_.world();
+        document.querySelector('[data-terrain]').onclick = e => e.currentTarget.classList.toggle('on', cm_.toggleTerrain());
+        document.querySelector('[data-big]').onclick = () => openViewer({ title: `${a.name} 지도`, node: document.querySelector('#cmap').parentNode, onResize: () => cm_.resize() });
+        if (kind) { try { cm_.setField(await buildField(kind, cm_.bounds())); cm_.setOverlay(kind); } catch { /* 계산 실패 시 기본 지도 */ } }
+      });
+    }).catch(() => {});
+    var cm = { bubble: (...x) => window.cm.bubble(...x) };
     return;
   }
   const opts = { back, sub: a.name, tab: 'acts' };
@@ -790,7 +825,7 @@ async function detail(pid, aid) {
       </div>
       <p class="note">선택한 시간의 하늘입니다. 지평선 아래 흙빛 부분은 땅에 가려 보이지 않는 하늘입니다. 카메라 보기는 휴대폰에서 방향 센서와 카메라 허락이 필요하며, 나침반 오차로 몇 도 어긋날 수 있습니다. 별 배경: NASA/GSFC Scientific Visualization Studio, Gaia DR2: ESA/Gaia/DPAC.</p>`;
     const wrap = skyEl.querySelector('.skywrap'), box = skyEl.querySelector('.sky3d');
-    import('./ui/sky3d.js?v=20261201175647').then(m => m.mountSky(box, { lat: p.lat, lon: p.lon, ms: curMs }))
+    import('./ui/sky3d.js?v=20261201175824').then(m => m.mountSky(box, { lat: p.lat, lon: p.lon, ms: curMs }))
       .then(c => { box.querySelector('.skel')?.remove(); skyCtl = c; c.setTime(curMs); })
       .catch(() => { skyFailed = true; skyEl.remove(); skyEl = null; render(); });
     const modeBtns = skyEl.querySelectorAll('[data-mode]');
