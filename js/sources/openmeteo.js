@@ -1,0 +1,79 @@
+// 자료처 어댑터: Open-Meteo (무료판은 비상업 전용 — 혼자 시험하는 동안만 쓴다).
+// 다른 자료처로 갈아 끼울 때는 같은 모양을 돌려주면 된다:
+//   { times: [UTC ms...], offset: 초, source: '이름', v: { 변수이름: [값...] } }
+// 변수 이름과 단위는 아래 VARS 가 기준이다(바람 m/s, 해류 m/s, 온도 °C, 시정 m).
+
+const WEATHER = [
+  'temperature_2m', 'relative_humidity_2m', 'dew_point_2m', 'precipitation_probability',
+  'precipitation', 'weather_code', 'cloud_cover', 'cloud_cover_low', 'cloud_cover_mid',
+  'cloud_cover_high', 'visibility', 'wind_speed_10m', 'wind_direction_10m', 'wind_gusts_10m',
+];
+const MARINE = [
+  'wave_height', 'wave_direction', 'wave_period', 'swell_wave_height', 'swell_wave_direction',
+  'swell_wave_period', 'sea_surface_temperature', 'ocean_current_velocity', 'ocean_current_direction',
+];
+
+// 앱 안에서 쓰는 이름
+const RENAME = {
+  temperature_2m: 'temp', relative_humidity_2m: 'rh', dew_point_2m: 'dew',
+  precipitation_probability: 'pop', precipitation: 'rain', weather_code: 'wcode',
+  cloud_cover: 'cloud', cloud_cover_low: 'cloudLow', cloud_cover_mid: 'cloudMid', cloud_cover_high: 'cloudHigh',
+  visibility: 'vis', wind_speed_10m: 'wind', wind_direction_10m: 'windDir', wind_gusts_10m: 'gust',
+  wave_height: 'wave', wave_direction: 'waveDir', wave_period: 'wavePeriod',
+  swell_wave_height: 'swell', swell_wave_direction: 'swellDir', swell_wave_period: 'swellPeriod',
+  sea_surface_temperature: 'sst', ocean_current_velocity: 'current', ocean_current_direction: 'currentDir',
+};
+
+export const SOURCE_CREDIT = { text: 'Weather data by Open-Meteo.com', url: 'https://open-meteo.com/' };
+
+const PAST_DAYS = 2;   // 지난 48시간 비(시야 추정)에 쓴다
+const DAYS = 7;
+
+function parseLocal(iso, offset) {
+  // "2026-12-01T13:00" 은 그 장소의 현지 시각이다 → UTC ms 로 바꾼다
+  const [d, t] = iso.split('T');
+  const [y, m, day] = d.split('-').map(Number);
+  const [hh, mm] = t.split(':').map(Number);
+  return Date.UTC(y, m - 1, day, hh, mm) - offset * 1000;
+}
+
+async function getJSON(url) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(`자료를 못 받았어 (${r.status})`);
+  return r.json();
+}
+
+export async function fetchConditions(place) {
+  const base = `latitude=${place.lat}&longitude=${place.lon}&timezone=auto&forecast_days=${DAYS}&past_days=${PAST_DAYS}`;
+  const wUrl = `https://api.open-meteo.com/v1/forecast?${base}&wind_speed_unit=ms&hourly=${WEATHER.join(',')}`;
+  const mUrl = `https://marine-api.open-meteo.com/v1/marine?${base}&cell_selection=sea&hourly=${MARINE.join(',')}`;
+
+  const [w, m] = await Promise.all([
+    getJSON(wUrl),
+    place.sea ? getJSON(mUrl).catch(() => null) : Promise.resolve(null),
+  ]);
+
+  const offset = w.utc_offset_seconds;
+  const times = w.hourly.time.map(t => parseLocal(t, offset));
+  const v = {};
+  for (const k of WEATHER) v[RENAME[k]] = w.hourly[k];
+
+  if (m && m.hourly) {
+    // 바다 자료를 날씨 시간축에 맞춘다
+    const idx = new Map(m.hourly.time.map((t, i) => [parseLocal(t, m.utc_offset_seconds), i]));
+    for (const k of MARINE) {
+      const src = m.hourly[k];
+      v[RENAME[k]] = times.map(ms => {
+        const i = idx.get(ms);
+        if (i === undefined || src[i] == null) return null;
+        return k === 'ocean_current_velocity' ? src[i] / 3.6 : src[i]; // km/h → m/s
+      });
+    }
+  }
+
+  return {
+    times, offset, timezone: w.timezone, fetchedAt: Date.now(), source: 'Open-Meteo',
+    grid: { lat: w.latitude, lon: w.longitude, seaLat: m?.latitude, seaLon: m?.longitude },
+    v,
+  };
+}
