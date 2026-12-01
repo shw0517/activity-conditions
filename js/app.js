@@ -1,23 +1,23 @@
 // 화면 흐름: 앱 이름 → 장소(지도)로 볼까/활동으로 볼까 → 상세(판정 → 시간 프로필 → 관문별 근거 → 그림)
 // 앱 화면 글은 정보 전달용이다: 결론은 "~입니다"체, 근거는 개조식.
-import { PLACES, placeById, pointId, loadSpots } from './places.js?v=20261201223837';
-import { ACTIVITIES, activityById } from './activities/index.js?v=20261201223837';
-import { fetchConditions, SOURCE_CREDIT } from './sources/openmeteo.js?v=20261201223837';
-import { derive, buildDays, nextSummary, bestWindow, summarize, LEVELS, local, hhmm } from './engine/engine.js?v=20261201223837';
-import { lineChart, lineChartFull, compass, tideChart, skyChart, nightFacts, nightFull } from './ui/graphics.js?v=20261201223837';
-import { mountMap, latestCloudTime, baseSwitch } from './ui/map.js?v=20261201223837';
-import { buildField, waveWord, MIN_ZOOM } from './ui/quickmaps.js?v=20261201223837';
-import { openViewer } from './ui/viewer.js?v=20261201223837';
-import { sectionsOf } from './activities/hub.js?v=20261201223837';
-import { GUIDES } from './activities/guides.js?v=20261201223837';
-import { diagram } from './ui/diagrams.js?v=20261201223837';
-import { gearArt } from './ui/gearart.js?v=20261201223837';
-import { typesOf, myGear, saveGear, overdue, spec } from './gear.js?v=20261201223837';
-import { renderTools, wireTools, TOOLS } from './ui/tools.js?v=20261201223837';
-import { moonPos, gcPos, sunAlt, moonIllum, sunTimes } from './engine/astro.js?v=20261201223837';
+import { PLACES, placeById, pointId, loadSpots } from './places.js?v=20261201225100';
+import { ACTIVITIES, activityById } from './activities/index.js?v=20261201225100';
+import { fetchConditions, SOURCE_CREDIT } from './sources/openmeteo.js?v=20261201225100';
+import { derive, buildDays, nextSummary, bestWindow, summarize, LEVELS, local, hhmm } from './engine/engine.js?v=20261201225100';
+import { lineChart, lineChartFull, compass, tideChart, skyChart, nightFacts, nightFull } from './ui/graphics.js?v=20261201225100';
+import { mountMap, latestCloudTime, baseSwitch } from './ui/map.js?v=20261201225100';
+import { buildField, waveWord, MIN_ZOOM } from './ui/quickmaps.js?v=20261201225100';
+import { openViewer } from './ui/viewer.js?v=20261201225100';
+import { sectionsOf } from './activities/hub.js?v=20261201225100';
+import { GUIDES } from './activities/guides.js?v=20261201225100';
+import { diagram } from './ui/diagrams.js?v=20261201225100';
+import { gearArt } from './ui/gearart.js?v=20261201225100';
+import { typesOf, myGear, saveGear, overdue, spec } from './gear.js?v=20261201225100';
+import { renderTools, wireTools, TOOLS } from './ui/tools.js?v=20261201225100';
+import { moonPos, gcPos, sunAlt, moonIllum, sunTimes } from './engine/astro.js?v=20261201225100';
 
 const APP_NAME = '액티비티 조건';   // 가칭
-const BUILD = '20261201223837';   // tools/stamp.py 가 올릴 때마다 바꾼다
+const BUILD = '20261201225100';   // tools/stamp.py 가 올릴 때마다 바꾼다
 
 // 새 버전 확인: 폰이 옛 파일을 들고 있으면 알리고, 누르면 새 주소로 다시 연다(주소가 바뀌면 새로 받는다)
 if (BUILD !== 'dev') fetch(`version.json?t=${Date.now()}`, { cache: 'no-store' }).then(r => r.json()).then(({ v }) => {
@@ -117,6 +117,18 @@ function rulesPanel(p) {
   return `<section class="panel rules"><div class="panel-h"><h2>${icon('warning-circle')}이곳 규정</h2><small>출발 전 공식 안내를 다시 확인하십시오</small></div>
     <ul>${r.map(x => `<li><span class="tag">${esc(KIND[x.kind] || '기타')}</span><span>${esc(x.text)}${x.src ? ` <a href="${esc(x.src)}" target="_blank" rel="noopener">출처</a>` : ''}</span></li>`).join('')}</ul></section>`;
 }
+// 공식 해수욕장 예보(국립해양조사원 해수욕지수, beaches.json): 가까운 해수욕장 하나의 오전·오후 값
+let beachesP;
+async function beachPanel(p, km = 15) {
+  const j = await (beachesP ||= fetch(`data/beaches.json?t=${Math.floor(Date.now() / 1800000)}`).then(r => (r.ok ? r.json() : { beaches: [] })).catch(() => ({ beaches: [] })));
+  const b = (j.beaches || []).filter(x => x.lat).map(x => ({ ...x, km: kmBetween(p, x) })).filter(x => x.km <= km).sort((x, y) => x.km - y.km)[0];
+  if (!b) return '';
+  const rows = b.days.slice(0, 6).map(d => `<tr><th>${esc((d.date || '').slice(5).replace('-', '/'))} ${esc(d.half || '')}</th><td>${esc(d.wave ?? '-')}m</td><td>${esc(d.wtemp ?? '-')}°C</td><td>${esc(d.atemp ?? '-')}°C</td><td>${esc(d.wind ?? '-')}m/s</td></tr>`).join('');
+  const open = b.days[0]?.open;
+  return `<section class="panel beachp"><div class="panel-h"><h2>공식 해수욕장 예보</h2><small>${esc(b.name)} · 약 ${Math.round(b.km)}km${open ? ` · ${esc(open)}` : ''}</small></div>
+    <div class="env-wrap"><table class="envt"><thead><tr><th>때</th><th>최대 파고</th><th>수온</th><th>기온</th><th>최대 풍속</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <p class="note">해양수산부 국립해양조사원 해수욕지수(공공누리 제1유형). 30분마다 새로 받습니다. 위 판정은 모델 값으로 계산하며, 이 표는 공식 예보를 나란히 보여 줍니다.</p></section>`;
+}
 // 이 장소 날씨·환경 자료: 모든 종목이 쓰는 값을 겹치지 않게 한데 모아 접어 둔다(지금 값, 오늘 범위)
 const ENV = [
   ['하늘·비', [['rain', '강수', 'mm/h', 1], ['pop', '강수 확률', '%', 0], ['cloud', '구름 전체', '%', 0], ['cloudLow', '낮은 구름', '%', 0], ['cloudMid', '중간 구름', '%', 0], ['cloudHigh', '높은 구름', '%', 0], ['vis', '시정', 'km', 1, 0.001], ['cape', '대기 불안정(CAPE)', 'J/kg', 0]]],
@@ -147,8 +159,11 @@ const kmBetween = (a, b) => { const R = 6371, r = Math.PI / 180, dLa = (b.lat - 
 // 두 곳을 합친다: 유튜브 공개 라이브(livecams.json) + Windy 웹캠(windycams.json, tools/windycams.py 로 만든다)
 const camsNear = async (p, km = 120) => {
   const get = f => fetch(`data/${f}?v=${BUILD}`).then(r => (r.ok ? r.json() : { cams: [] })).catch(() => ({ cams: [] }));
-  const [yt, wd] = await (camsP ||= Promise.all([get('livecams.json'), get('windycams.json')]));
-  const all = [...(yt.cams || []).map(c => ({ ...c, src: 'yt' })), ...(wd.cams || []).map(c => ({ ...c, src: 'windy', kind: '웹캠', ch: 'Windy', embed: true }))];
+  // 항구 해무 CCTV(seafog.json)는 깃허브가 30분마다 새로 받는다. 파일 주소에 10분 단위 꼬리를 붙여 오래된 사본을 피한다.
+  const t10 = Math.floor(Date.now() / 600000);
+  const [yt, wd, sf] = await (camsP ||= Promise.all([get('livecams.json'), get('windycams.json'), fetch(`data/seafog.json?t=${t10}`).then(r => (r.ok ? r.json() : { ports: [] })).catch(() => ({ ports: [] }))]));
+  const all = [...(yt.cams || []).map(c => ({ ...c, src: 'yt' })), ...(wd.cams || []).map(c => ({ ...c, src: 'windy', kind: '웹캠', ch: 'Windy', embed: true })),
+    ...(sf.ports || []).filter(x => x.lat).map(x => ({ ...x, src: 'khoa', kind: '항구 CCTV', name: `${x.name} 해무 CCTV`, embed: true }))];
   return all.map(c => ({ ...c, km: kmBetween(p, c) })).filter(c => c.km <= (c.src === 'windy' ? 60 : km)).sort((x, y) => x.km - y.km).slice(0, 8);
 };
 function camPanel(cams) {
@@ -164,6 +179,11 @@ function wireCam(root, cams) {
   const show = k => {
     const c = cams[k], v = el.querySelector('.cam-view');
     el.querySelectorAll('[data-cam]').forEach(b => b.classList.toggle('on', +b.dataset.cam === k));
+    if (c.src === 'khoa') {
+      v.innerHTML = `<a class="cam-thumb" href="${esc(c.img)}" target="_blank" rel="noopener"><img src="${esc(c.img)}" alt="${esc(c.name)}"><span class="cam-cap">${esc(c.name)} · ${esc(c.time)} 사진</span></a>`;
+      el.querySelector('.cam-note').innerHTML = `국립해양조사원 해무 CCTV · 10분 간격 정지 사진, 30분마다 새로 받음 · 장소에서 약 ${Math.round(c.km)}km · 출처: 해양수산부 국립해양조사원(공공누리 제1유형)`;
+      return;
+    }
     const yt = c.src === 'yt', live = yt ? `https://www.youtube.com/channel/${c.cid}/live` : c.detail, watch = yt ? `https://www.youtube.com/watch?v=${c.id}` : c.detail;
     v.innerHTML = `<button class="cam-thumb" aria-label="${esc(c.name)} ${yt ? '영상 재생' : '타임랩스 보기'}"><img src="${yt ? `https://i.ytimg.com/vi/${c.id}/hqdefault.jpg` : esc(c.img)}" alt=""><span class="cam-play">${icon('play-circle')}</span><span class="cam-cap">${esc(c.name)} · ${esc(c.kind)}${yt ? ' · 라이브' : ' · 최신 사진'}</span></button>`;
     v.querySelector('.cam-thumb').onclick = () => { if (!c.embed) { window.open(watch, '_blank', 'noopener'); return; }
@@ -500,7 +520,7 @@ function activitySection(a, secId, item) {
       document.getElementById('skyname').textContent = p.name;
       const box = document.getElementById('csky');
       sky?.dispose(); box.innerHTML = '';
-      import('./ui/sky3d.js?v=20261201223837').then(mm => mm.mountSky(box, { lat: p.lat, lon: p.lon, ms: tonight() })).then(c => { sky = c; }).catch(() => { box.innerHTML = '<p class="muted" style="padding:16px">3D 하늘을 열지 못했습니다.</p>'; });
+      import('./ui/sky3d.js?v=20261201225100').then(mm => mm.mountSky(box, { lat: p.lat, lon: p.lon, ms: tonight() })).then(c => { sky = c; }).catch(() => { box.innerHTML = '<p class="muted" style="padding:16px">3D 하늘을 열지 못했습니다.</p>'; });
     };
     if (ps[0]) showSky(ps[0]);
     const markMode = id => document.querySelectorAll('[data-mode]').forEach(x => x.classList.toggle('on', x.dataset.mode === id));
@@ -589,6 +609,7 @@ function activitySection(a, secId, item) {
         </section>
         <div class="nowcam"></div>
         <a class="chipbtn big" href="${link}">${icon('arrow-right')}${esc(p.name)} 상세(시간별 판정·근거·현장 지도·3D)</a>`;
+      if (['diving', 'scuba', 'surf', 'fishing'].includes(a.id)) beachPanel(p).then(h => { if (my === nowReq && h) box.querySelector('.nowcam')?.insertAdjacentHTML('beforebegin', h); });
       camsNear(p).then(cs => { if (my !== nowReq) return; const slot = box.querySelector('.nowcam'); if (!slot || !cs.length) return; slot.innerHTML = camPanel(cs); wireCam(slot, cs); });
       box.querySelectorAll('.figs .fig').forEach(f => {
         const b = document.createElement('button'); b.className = 'icon-btn fig-zoom'; b.setAttribute('aria-label', '크게 보기'); b.innerHTML = icon('arrows-out');
@@ -1054,6 +1075,7 @@ async function detail(pid, aid) {
           <ul class="list">${past.map(e => `<li><div class="row"><span class="txt"><b>${esc(e.title)}</b><small>${esc(e.detail)}</small>${e.cond ? `<small class="cond">${esc(e.cond)}</small>` : ''}</span></div></li>`).join('')}</ul></section>` : ''; })()}
       <div data-pane="map"><div id="slot-map"></div></div>
       <div data-pane="cam"><div id="slot-cam"></div></div>
+      <div data-pane="why"><div id="slot-beach"></div></div>
       <div data-pane="sky"><div id="slot-sky"></div></div>
       ${astro ? `<section class="panel" data-pane="shoot" id="shoot">${shootPanel(h)}</section>` : ''}
 
@@ -1094,6 +1116,7 @@ async function detail(pid, aid) {
     if (a.id === 'astrophoto' && !skyFailed) host.querySelector('#slot-sky').replaceWith(skyBox());
     host.querySelector('#slot-map').replaceWith(mapBox());
     host.querySelector('#slot-cam')?.replaceWith(camBox());
+    if (['diving', 'scuba', 'surf', 'fishing'].includes(a.id)) beachPanel(p).then(h => { const sl = host.querySelector('#slot-beach'); if (sl && h) sl.innerHTML = h; });
     updateOverlays(h);
   };
 
@@ -1162,7 +1185,7 @@ async function detail(pid, aid) {
       </div>
       <p class="note">선택한 시간의 하늘입니다. 지평선 아래 흙빛 부분은 땅에 가려 보이지 않는 하늘입니다. 카메라 보기는 휴대폰에서 방향 센서와 카메라 허락이 필요하며, 나침반 오차로 몇 도 어긋날 수 있습니다. 별 배경: NASA/GSFC Scientific Visualization Studio, Gaia DR2: ESA/Gaia/DPAC.</p>`;
     const wrap = skyEl.querySelector('.skywrap'), box = skyEl.querySelector('.sky3d');
-    import('./ui/sky3d.js?v=20261201223837').then(m => m.mountSky(box, { lat: p.lat, lon: p.lon, ms: curMs }))
+    import('./ui/sky3d.js?v=20261201225100').then(m => m.mountSky(box, { lat: p.lat, lon: p.lon, ms: curMs }))
       .then(c => { box.querySelector('.skel')?.remove(); skyCtl = c; c.setTime(curMs); })
       .catch(() => { skyFailed = true; skyEl.remove(); skyEl = null; render(); });
     const modeBtns = skyEl.querySelectorAll('[data-mode]');

@@ -1,17 +1,76 @@
 {
- "_note": "유튜브 공개 라이브(임베드 허용 확인: oEmbed 200, 2026-12-01). 좌표는 화면에서 어림한 대략 위치. 방송이 다시 시작되면 영상 번호가 바뀔 수 있어 채널 라이브 링크를 함께 둔다. 유튜브 약관: 임베드 허용, 시청에 돈을 받으면 안 됨.",
+ "_note": "유튜브 공개 라이브(임베드 허용 확인: oEmbed 200, 2026-12-01). 좌표는 화면에서 어림한 대략 위치. 방송이 다시 시작되면 영상 번호가 바뀔 수 있어 채널 라이브 링크를 함께 둔다. 유튜브 약관: 임베드 허용, 시청에 돈을 받으면 안 됨. 2026-12-01: 같은 곳을 Windy 웹캠이나 공공 CCTV로 볼 수 있는 것(송정 2, 발리, 마우나케아 2)은 뺐다. 남은 것은 대체할 공식·Windy 자료가 없는 곳.",
  "cams": [
-  {"id": "gzAbZT2kuwU", "cid": "UCZdhOOA8O39dB9r56PGlcmQ", "ch": "산책 TV", "name": "부산 송정해수욕장", "lat": 35.178, "lon": 129.200, "kind": "바다", "embed": true},
-  {"id": "NBZdNZYF1gI", "cid": "UCS5xp6vv3fbSdx9zhxkz4HA", "ch": "올라호텔 송정", "name": "부산 송정해수욕장(호텔 전망)", "lat": 35.179, "lon": 129.199, "kind": "바다", "embed": true},
-  {"id": "SpzwpCaAUAM", "cid": "UCErdWhc59-yJxr8KBszwjkQ", "ch": "KIOST 울릉도독도해양연구기지", "name": "울릉도 해중전망대(물속)", "lat": 37.53, "lon": 130.82, "kind": "물속", "embed": true},
-  {"id": "fehpiqUmdl0", "cid": "UCPu1YbF9wNHLWqBd6MRqeGw", "ch": "속초바다", "name": "속초 바다", "lat": 38.19, "lon": 128.60, "kind": "바다", "embed": true},
-  {"id": "kMlbgbUh0s4", "cid": "UCyjC8Vk4AGIXVP0zhWokf4w", "ch": "강원고성군", "name": "강원 고성 해변", "lat": 38.30, "lon": 128.55, "kind": "바다", "embed": true},
-  {"id": "L1duJDAqbJY", "cid": "UCjc3XanPPTV1Ar1ec6ElXTg", "ch": "Bali Weather Live", "name": "발리 날씨 웹캠(넓은 전망)", "lat": -8.70, "lon": 115.17, "kind": "하늘", "embed": true, "note": "정확한 촬영 위치는 채널에 적혀 있지 않습니다"},
-  {"id": "UAftAOHzoZA", "cid": "UC1btI5t8Ad6dkEjULQvZj5A", "ch": "Badan Geologi", "name": "브로모 화산 관측", "lat": -7.94, "lon": 112.95, "kind": "산", "embed": true},
-  {"id": "OVcVOJYXUsc", "cid": "UCiN7OwV8g8dMm_E0xphBVig", "ch": "Asahi Astro LIVE", "name": "마우나케아 동쪽 하늘", "lat": 19.82, "lon": -155.47, "kind": "하늘", "embed": true},
-  {"id": "Q3UhCgsWDw8", "cid": "UCiN7OwV8g8dMm_E0xphBVig", "ch": "Asahi Astro LIVE", "name": "마우나케아 서쪽 하늘", "lat": 19.82, "lon": -155.47, "kind": "하늘", "embed": true},
-  {"id": "gtSsnmLXJV4", "cid": "UChBTNg9bsO2RCjZkeLU_Tdg", "ch": "Scuba Birds", "name": "꼬따오", "lat": 10.09, "lon": 99.83, "kind": "바다", "embed": true},
-  {"id": "1JjwCfcFjy4", "cid": "UCDQ9-OMttGoiRHzLrg-xKRA", "ch": "Khao Lak Land Discovery", "name": "카오락(시밀란 출발 해안)", "lat": 8.64, "lon": 98.25, "kind": "바다", "embed": true},
-  {"id": "V-0V-2Du11o", "cid": "UCIJ4L1RPzqZzJW83UlqI_Lg", "ch": "NotCousteau", "name": "모알보알", "lat": 9.95, "lon": 123.37, "kind": "바다", "embed": false, "note": "채널이 다른 사이트 임베드를 막아 두어 유튜브에서 엽니다"}
+  {
+   "id": "SpzwpCaAUAM",
+   "cid": "UCErdWhc59-yJxr8KBszwjkQ",
+   "ch": "KIOST 울릉도독도해양연구기지",
+   "name": "울릉도 해중전망대(물속)",
+   "lat": 37.53,
+   "lon": 130.82,
+   "kind": "물속",
+   "embed": true
+  },
+  {
+   "id": "fehpiqUmdl0",
+   "cid": "UCPu1YbF9wNHLWqBd6MRqeGw",
+   "ch": "속초바다",
+   "name": "속초 바다",
+   "lat": 38.19,
+   "lon": 128.6,
+   "kind": "바다",
+   "embed": true
+  },
+  {
+   "id": "kMlbgbUh0s4",
+   "cid": "UCyjC8Vk4AGIXVP0zhWokf4w",
+   "ch": "강원고성군",
+   "name": "강원 고성 해변",
+   "lat": 38.3,
+   "lon": 128.55,
+   "kind": "바다",
+   "embed": true
+  },
+  {
+   "id": "UAftAOHzoZA",
+   "cid": "UC1btI5t8Ad6dkEjULQvZj5A",
+   "ch": "Badan Geologi",
+   "name": "브로모 화산 관측",
+   "lat": -7.94,
+   "lon": 112.95,
+   "kind": "산",
+   "embed": true
+  },
+  {
+   "id": "gtSsnmLXJV4",
+   "cid": "UChBTNg9bsO2RCjZkeLU_Tdg",
+   "ch": "Scuba Birds",
+   "name": "꼬따오",
+   "lat": 10.09,
+   "lon": 99.83,
+   "kind": "바다",
+   "embed": true
+  },
+  {
+   "id": "1JjwCfcFjy4",
+   "cid": "UCDQ9-OMttGoiRHzLrg-xKRA",
+   "ch": "Khao Lak Land Discovery",
+   "name": "카오락(시밀란 출발 해안)",
+   "lat": 8.64,
+   "lon": 98.25,
+   "kind": "바다",
+   "embed": true
+  },
+  {
+   "id": "V-0V-2Du11o",
+   "cid": "UCIJ4L1RPzqZzJW83UlqI_Lg",
+   "ch": "NotCousteau",
+   "name": "모알보알",
+   "lat": 9.95,
+   "lon": 123.37,
+   "kind": "바다",
+   "embed": false,
+   "note": "채널이 다른 사이트 임베드를 막아 두어 유튜브에서 엽니다"
+  }
  ]
 }
