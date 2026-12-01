@@ -1,7 +1,7 @@
-// 프리다이빙·스쿠버. 관문 순서: 1 날씨 → 2 바다 → 3 물속.
+// 프리다이빙(스쿠버는 scuba.js가 같은 관문을 기준만 바꿔 쓴다). 관문 순서: 1 날씨 → 2 바다 → 3 물속.
 // 앞 관문에서 막히면 결론은 그 관문에서 나온다. 근거마다 값, 영향, 다른 요인과의 연관을 적는다.
 // 기준값은 사용자(프리다이버) 기준이 기본이다: 비가 오면 입수하지 않는다.
-import { sunAlt } from '../engine/astro.js?v=20261201171102';
+import { sunAlt } from '../engine/astro.js?v=20261201171455';
 
 export const LIMITS = {
   rain: { block: 0.3, warn: 0.1 },   // mm/h
@@ -22,8 +22,8 @@ const angleDiff = (a, b) => { const d = Math.abs(a - b) % 360; return d > 180 ? 
 
 export default {
   id: 'diving',
-  name: '프리다이빙·스쿠버',
-  short: '다이빙',
+  name: '프리다이빙',
+  short: '프리다이빙',
   icon: 'person-simple-swim',
   ready: true,
   needsSea: true,

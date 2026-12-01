@@ -24,6 +24,15 @@ export const HUB = {
     safety: { items: ['버디 수칙과 블랙아웃·삼바 대처', '감압 기초(스쿠버)', '비상 연락처와 가까운 고압 챔버'] },
     learn: { items: ['자격 단체와 레벨', '이퀄라이징 기초', '용어 사전'] },
   },
+  scuba: {
+    spots: { name: '다이빙 포인트', items: ['포인트별 수심, 바닥, 입수 방법', '내 포인트'] },
+    gear: { items: ['BCD·호흡기·탱크·다이브 컴퓨터', '내 장비와 점검일(호흡기 오버홀 등)'] },
+    sim: { items: ['공기 소모량(SAC)', '나이트록스 최대 운용 수심'] },
+    log: { name: '다이브 로그', items: ['수심·시간·공기 사용량', '그날 조건 자동 첨부'] },
+    reports: { items: REPORTS },
+    safety: { items: ['감압과 안전 정지', '버디 점검 순서'] },
+    learn: { items: ['자격 단계(오픈워터·어드밴스드 등)', '용어'] },
+  },
   astrophoto: {
     conditions: { ready: true },
     spots: { name: '촬영지', items: ['어두운 곳(불빛 지도), 고도, 지평선 트인 방향', '접근로·주차·출입 가능 여부', '내 촬영지'] },
