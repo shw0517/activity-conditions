@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>드론 비행 시뮬 · 시안</title>
+<meta name="theme-color" content="#070b0f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.css">
+<link rel="stylesheet" href="../vendor/phosphor/style.css">
+<link rel="stylesheet" href="sim.css?v=1">
+</head>
+<body>
+<div id="sim" data-state="ground">
+  <div id="map" aria-label="3D 지형 위 드론. 조종 막대나 키보드로 날립니다"></div>
+
+  <header class="bar">
+    <button class="back" aria-label="뒤로" onclick="history.length > 1 ? history.back() : (location.href = './')"><i class="ph ph-arrow-left"></i></button>
+    <div class="ttl"><span class="eyebrow">비행 시뮬 · 이해용</span><b id="pname">불러오는 중…</b></div>
+    <button class="cond-btn" id="condBtn" aria-expanded="false"><i class="ph ph-sliders-horizontal"></i><span>조건</span></button>
+  </header>
+
+  <section class="hud" aria-live="polite">
+    <div class="g"><small>고도</small><b id="hAgl">0</b><em>m</em></div>
+    <div class="g"><small>속도</small><b id="hSpd">0</b><em>m/s</em></div>
+    <div class="g"><small>이 높이 바람</small><b id="hWind">-</b><em>m/s</em></div>
+    <div class="g"><small>거리</small><b id="hDist">0</b><em>m</em></div>
+    <div class="g bat"><small>배터리</small><b id="hBat">100</b><em>%</em><i class="batbar"><span id="batFill"></span><span id="batNeed"></span></i></div>
+  </section>
+  <p class="warn" id="warn" hidden></p>
+
+  <aside class="cond" id="cond" hidden>
+    <div class="cond-h"><b>조건</b><small>값을 바꾸면 바로 바람이 바뀝니다</small></div>
+    <div class="cond-when"><select id="when" aria-label="예보 시각"></select><button id="now">지금</button></div>
+    <label>지상(10m) 바람 <output id="o_w10"></output><input type="range" id="w10" min="0" max="25" step="0.5"></label>
+    <label>120m 바람 <output id="o_w120"></output><input type="range" id="w120" min="0" max="30" step="0.5"></label>
+    <label>바람이 오는 방향 <output id="o_dir"></output><input type="range" id="dir" min="0" max="355" step="5"></label>
+    <label>돌풍 <output id="o_gust"></output><input type="range" id="gust" min="0" max="30" step="0.5"></label>
+    <label>기온 <output id="o_temp"></output><input type="range" id="temp" min="-20" max="40" step="1"></label>
+    <div class="cond-h sub"><b>기체</b><small id="craftNote"></small></div>
+    <label>최대 속도 <output id="o_vmax"></output><input type="range" id="vmax" min="6" max="25" step="0.5"></label>
+    <label>비행 시간(배터리) <output id="o_tmin"></output><input type="range" id="tmin" min="8" max="45" step="1"></label>
+    <p class="cond-foot">바람은 지상과 120m 예보 사이를 높이에 따라 이어 붙인 값이고, 돌풍은 그 범위에서 무작위로 흔듭니다. 실제 기체·지형 바람과 다를 수 있습니다. 비행 판단은 기체 설명서와 현장 확인을 따르십시오.</p>
+  </aside>
+
+  <div class="pads">
+    <div class="stick" id="stickL" aria-label="왼쪽 막대: 위아래로 상승·하강, 좌우로 방향 돌리기"><i></i><small>상승·회전</small></div>
+    <div class="acts">
+      <button id="takeoff" class="primary"><i class="ph ph-arrow-line-up"></i><span>이륙</span></button>
+      <button id="rth"><i class="ph ph-house-line"></i><span>귀환</span></button>
+      <button id="camBtn"><i class="ph ph-video-camera"></i><span>뒤에서</span></button>
+    </div>
+    <div class="stick" id="stickR" aria-label="오른쪽 막대: 앞뒤좌우 이동"><i></i><small>이동</small></div>
+  </div>
+  <p class="keys">키보드: W·A·S·D 이동 · ↑↓ 상승·하강 · ←→ 회전 · Space 이륙/착륙 · H 귀환</p>
+  <p class="credit">이해용 시뮬 · 바람 예보 Open-Meteo · 지형 Mapzen Terrain Tiles(AWS) · 지도 OpenFreeMap © OpenMapTiles © OpenStreetMap · 3D three.js</p>
+</div>
+<script src="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.js"></script>
+<script src="../vendor/astronomy.browser.min.js"></script>
+<script type="module" src="drone.js?v=2"></script>
+</body>
+</html>
