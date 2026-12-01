@@ -1,17 +1,18 @@
 // 화면 흐름: 앱 이름 → 장소(지도)로 볼까/활동으로 볼까 → 상세(판정 → 시간 프로필 → 관문별 근거 → 그림)
 // 앱 화면 글은 정보 전달용이다: 결론은 "~입니다"체, 근거는 개조식.
-import { PLACES, placeById, pointId } from './places.js?v=20261201163226';
-import { ACTIVITIES, activityById } from './activities/index.js?v=20261201163226';
-import { fetchConditions, SOURCE_CREDIT } from './sources/openmeteo.js?v=20261201163226';
-import { derive, buildDays, nextSummary, bestWindow, summarize, LEVELS, local, hhmm } from './engine/engine.js?v=20261201163226';
-import { lineChart, lineChartFull, compass, tideChart, skyChart, nightFacts } from './ui/graphics.js?v=20261201163226';
-import { mountMap, latestCloudTime, baseSwitch } from './ui/map.js?v=20261201163226';
-import { buildField, waveWord, MIN_ZOOM } from './ui/quickmaps.js?v=20261201163226';
-import { openViewer } from './ui/viewer.js?v=20261201163226';
-import { moonPos, gcPos } from './engine/astro.js?v=20261201163226';
+import { PLACES, placeById, pointId } from './places.js?v=20261201164202';
+import { ACTIVITIES, activityById } from './activities/index.js?v=20261201164202';
+import { fetchConditions, SOURCE_CREDIT } from './sources/openmeteo.js?v=20261201164202';
+import { derive, buildDays, nextSummary, bestWindow, summarize, LEVELS, local, hhmm } from './engine/engine.js?v=20261201164202';
+import { lineChart, lineChartFull, compass, tideChart, skyChart, nightFacts } from './ui/graphics.js?v=20261201164202';
+import { mountMap, latestCloudTime, baseSwitch } from './ui/map.js?v=20261201164202';
+import { buildField, waveWord, MIN_ZOOM } from './ui/quickmaps.js?v=20261201164202';
+import { openViewer } from './ui/viewer.js?v=20261201164202';
+import { sectionsOf } from './activities/hub.js?v=20261201164202';
+import { moonPos, gcPos } from './engine/astro.js?v=20261201164202';
 
 const APP_NAME = '액티비티 조건';   // 가칭
-const BUILD = '20261201163226';   // tools/stamp.py 가 올릴 때마다 바꾼다
+const BUILD = '20261201164202';   // tools/stamp.py 가 올릴 때마다 바꾼다
 
 // 새 버전 확인: 폰이 옛 파일을 들고 있으면 알리고, 누르면 새 주소로 다시 연다(주소가 바뀌면 새로 받는다)
 if (BUILD !== 'dev') fetch(`version.json?t=${Date.now()}`, { cache: 'no-store' }).then(r => r.json()).then(({ v }) => {
@@ -300,25 +301,51 @@ async function place(id) {
   } catch (e) { document.getElementById('cards').innerHTML = `<p class="err">${esc(e.message)}</p>`; }
 }
 
-// 활동 탭: 종목 전부. 준비 중인 종목도 빼지 않고 보여 준다.
+// 활동 탭: 종목 전부. 준비 중인 종목도 들어가서 무엇이 들어갈지 볼 수 있다.
 const ACT_MAP = { astrophoto: 'star', diving: 'sea' };
 function activitiesTab() {
   const ready = ACTIVITIES.filter(a => a.ready), soon = ACTIVITIES.filter(a => !a.ready);
+  const row = a => `<li><a href="#/activity/${a.id}"><span class="lead">${icon(a.icon)}</span><span class="txt"><b>${esc(a.name)}</b>${a.ready ? '' : '<small>준비 중</small>'}</span>${icon('caret-right').replace('ph ', 'ph chev ')}</a></li>`;
   frame('활동', `
-    <ul class="list panel">${ready.map(a => `<li><a href="#/activity/${a.id}"><span class="lead">${icon(a.icon)}</span><span class="txt"><b>${esc(a.name)}</b><small>장소별 판정 비교 · 지도에서 보기</small></span>${icon('caret-right').replace('ph ', 'ph chev ')}</a></li>`).join('')}</ul>
+    <ul class="list panel">${ready.map(row).join('')}</ul>
     <h2 class="sec-title">준비 중 <small>${soon.length}</small></h2>
-    <ul class="list panel">${soon.map(a => `<li class="off"><div class="row"><span class="lead">${icon(a.icon)}</span><span class="txt"><b>${esc(a.name)}</b><small>${esc(a.note)}</small></span></div></li>`).join('')}</ul>`, { tab: 'acts' });
+    <ul class="list panel">${soon.map(row).join('')}</ul>`, { tab: 'acts' });
 }
 
-function activity(id) {
+// 활동 허브: 대분류 칸들. 이미 되는 칸은 바로 쓰고, 나머지는 들어갈 내용을 보여 준다.
+function activity(id, sec) {
   const a = activityById(id);
-  if (!a || !a.ready) return (location.hash = '#/activities');
-  const ps = PLACES.filter(p => fits(a, p));
+  if (!a) return (location.hash = '#/activities');
+  if (sec) return activitySection(a, sec);
+  const secs = sectionsOf(a.id);
   frame(a.name, `
-    ${ACT_MAP[a.id] ? `<a class="chipbtn big" href="#/map/${ACT_MAP[a.id]}">${icon('map-trifold')}지도에서 ${a.id === 'astrophoto' ? '별 보기 좋은 곳' : '바다 상태'} 보기</a>` : ''}
-    <h2 class="sec-title">등록된 장소 <small>오늘 최적 판정</small></h2>
-    <ul class="list panel">${ps.map(p => placeRow(p, `#/detail/${p.id}/${a.id}`)).join('')}</ul>`, { back: '#/activities', tab: 'acts' });
-  fillChips(ps, a);
+    <div class="hub">${secs.map(s => `
+      <a class="hub-t panel" href="#/activity/${a.id}/${s.id}">
+        <span class="lead">${icon(s.icon)}</span>
+        <b>${esc(s.name)}</b>
+        <small>${esc(s.ready ? s.desc : (s.items?.[0] || s.desc))}</small>
+        ${s.ready ? '<span class="badge" data-lv="0">사용 가능</span>' : '<span class="soon">준비 중</span>'}
+      </a>`).join('')}</div>`, { back: '#/activities', tab: 'acts' });
+}
+
+function activitySection(a, secId) {
+  const s = sectionsOf(a.id).find(x => x.id === secId);
+  if (!s) return (location.hash = `#/activity/${a.id}`);
+  const back = `#/activity/${a.id}`;
+  if (s.id === 'conditions' && s.ready) {
+    const ps = PLACES.filter(p => fits(a, p));
+    frame(s.name, `
+      ${ACT_MAP[a.id] ? `<a class="chipbtn big" href="#/map/${ACT_MAP[a.id]}">${icon('map-trifold')}지도에서 ${a.id === 'astrophoto' ? '별 보기 좋은 곳' : '바다 상태'} 보기</a>` : ''}
+      <h2 class="sec-title">등록된 장소 <small>오늘 최적 판정</small></h2>
+      <ul class="list panel">${ps.map(p => placeRow(p, `#/detail/${p.id}/${a.id}`)).join('')}</ul>`, { back, sub: a.name, tab: 'acts' });
+    return fillChips(ps, a);
+  }
+  frame(s.name, `
+    <section class="panel plan">
+      <div class="pick-h"><span class="lead">${icon(s.icon)}</span><div><b>${esc(s.name)}</b><small>${esc(a.name)} · 준비 중</small></div></div>
+      <h3>들어갈 내용</h3>
+      <ul>${(s.items || [s.desc]).map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+    </section>`, { back, sub: a.name, tab: 'acts' });
 }
 
 function status(data) {
@@ -441,7 +468,7 @@ async function detail(pid, aid) {
       </div>
       <p class="note">선택한 시간의 하늘입니다. 지평선 아래 흙빛 부분은 땅에 가려 보이지 않는 하늘입니다. 카메라 보기는 휴대폰에서 방향 센서와 카메라 허락이 필요하며, 나침반 오차로 몇 도 어긋날 수 있습니다. 별 배경: NASA/GSFC Scientific Visualization Studio, Gaia DR2: ESA/Gaia/DPAC.</p>`;
     const wrap = skyEl.querySelector('.skywrap'), box = skyEl.querySelector('.sky3d');
-    import('./ui/sky3d.js?v=20261201163226').then(m => m.mountSky(box, { lat: p.lat, lon: p.lon, ms: curMs }))
+    import('./ui/sky3d.js?v=20261201164202').then(m => m.mountSky(box, { lat: p.lat, lon: p.lon, ms: curMs }))
       .then(c => { box.querySelector('.skel')?.remove(); skyCtl = c; c.setTime(curMs); })
       .catch(() => { skyFailed = true; skyEl.remove(); skyEl = null; render(); });
     const modeBtns = skyEl.querySelectorAll('[data-mode]');
@@ -547,7 +574,7 @@ function route() {
   if (r === 'places') return placesTab();
   if (r === 'mine') return mineTab();
   if (r === 'place') return place(decodeURIComponent(x));
-  if (r === 'activity') return activity(x);
+  if (r === 'activity') return activity(x, y);
   if (r === 'detail') return detail(decodeURIComponent(x), y);
   return mapHome();
 }
