@@ -1,26 +1,27 @@
 // 화면 흐름: 앱 이름 → 장소(지도)로 볼까/활동으로 볼까 → 상세(판정 → 시간 프로필 → 관문별 근거 → 그림)
 // 앱 화면 글은 정보 전달용이다: 결론은 "~입니다"체, 근거는 개조식.
-import { PLACES, placeById, pointId, loadSpots } from './places.js?v=20261202040544';
-import { ACTIVITIES, activityById } from './activities/index.js?v=20261202040544';
-import { fetchConditions, SOURCE_CREDIT, AIR_CREDIT } from './sources/openmeteo.js?v=20261202040544';
-import { derive, buildDays, nextSummary, bestWindow, summarize, LEVELS, local, hhmm, agreement, farLabel } from './engine/engine.js?v=20261202040544';
-import { SKILLS, skillOf, setSkill, skillInfo, criteriaRows } from './engine/skill.js?v=20261202040544';
-import { lineChart, lineChartFull, compass, tideChart, skyChart, nightFacts, nightFull } from './ui/graphics.js?v=20261202040544';
-import { mountMap, latestCloudTime, baseSwitch, ACT_COLOR } from './ui/map.js?v=20261202040544';
-import { buildField, waveWord, MIN_ZOOM } from './ui/quickmaps.js?v=20261202040544';
-import { openViewer } from './ui/viewer.js?v=20261202040544';
-import { sectionsOf } from './activities/hub.js?v=20261202040544';
-import { GUIDES } from './activities/guides.js?v=20261202040544';
-import { diagram } from './ui/diagrams.js?v=20261202040544';
-import { mountHome, judgeFrom } from './ui/home.js?v=20261202040544';
-import { droneGuideHtml, wireDroneGuide } from './ui/droneguide.js?v=20261202040544';
-import { gearArt } from './ui/gearart.js?v=20261202040544';
-import { typesOf, myGear, saveGear, overdue, spec } from './gear.js?v=20261202040544';
-import { renderTools, wireTools, TOOLS } from './ui/tools.js?v=20261202040544';
-import { moonPos, gcPos, sunAlt, moonIllum, sunTimes } from './engine/astro.js?v=20261202040544';
+import { PLACES, placeById, pointId, loadSpots } from './places.js?v=20261202040849';
+import { ACTIVITIES, activityById } from './activities/index.js?v=20261202040849';
+import { fetchConditions, SOURCE_CREDIT, AIR_CREDIT } from './sources/openmeteo.js?v=20261202040849';
+import { derive, buildDays, nextSummary, bestWindow, summarize, LEVELS, local, hhmm, agreement, farLabel } from './engine/engine.js?v=20261202040849';
+import { SKILLS, skillOf, setSkill, skillInfo, criteriaRows } from './engine/skill.js?v=20261202040849';
+import { lineChart, lineChartFull, compass, tideChart, skyChart, nightFacts, nightFull } from './ui/graphics.js?v=20261202040849';
+import { mountMap, latestCloudTime, baseSwitch, ACT_COLOR } from './ui/map.js?v=20261202040849';
+import { buildField, waveWord, MIN_ZOOM } from './ui/quickmaps.js?v=20261202040849';
+import { openViewer } from './ui/viewer.js?v=20261202040849';
+import { sectionsOf } from './activities/hub.js?v=20261202040849';
+import { GUIDES } from './activities/guides.js?v=20261202040849';
+import { diagram } from './ui/diagrams.js?v=20261202040849';
+import { motionPanel, startMotion } from './ui/motion.js?v=20261202040849';
+import { mountHome, judgeFrom } from './ui/home.js?v=20261202040849';
+import { droneGuideHtml, wireDroneGuide } from './ui/droneguide.js?v=20261202040849';
+import { gearArt } from './ui/gearart.js?v=20261202040849';
+import { typesOf, myGear, saveGear, overdue, spec } from './gear.js?v=20261202040849';
+import { renderTools, wireTools, TOOLS } from './ui/tools.js?v=20261202040849';
+import { moonPos, gcPos, sunAlt, moonIllum, sunTimes } from './engine/astro.js?v=20261202040849';
 
 const APP_NAME = '액티비티 조건';   // 가칭
-const BUILD = '20261202040544';   // tools/stamp.py 가 올릴 때마다 바꾼다
+const BUILD = '20261202040849';   // tools/stamp.py 가 올릴 때마다 바꾼다
 
 // 새 버전 확인: 폰이 옛 파일을 들고 있으면 알리고, 누르면 새 주소로 다시 연다(주소가 바뀌면 새로 받는다)
 if (BUILD !== 'dev') fetch(`version.json?t=${Date.now()}`, { cache: 'no-store' }).then(r => r.json()).then(({ v }) => {
@@ -32,7 +33,7 @@ if (BUILD !== 'dev') fetch(`version.json?t=${Date.now()}`, { cache: 'no-store' }
 }).catch(() => {});
 const $app = document.getElementById('app');
 const FRESH_MIN = 60;
-const CACHE = 'data5:';
+const CACHE = 'data6:';
 
 // ---------- 저장(브라우저에만, 실패해도 앱은 돈다) ----------
 const store = {
@@ -637,7 +638,7 @@ function activitySection(a, secId, item) {
       document.getElementById('skyname').textContent = p.name;
       const box = document.getElementById('csky');
       sky?.dispose(); box.innerHTML = '';
-      import('./ui/sky3d.js?v=20261202040544').then(mm => mm.mountSky(box, { lat: p.lat, lon: p.lon, ms: tonight() })).then(c => { sky = c; }).catch(() => { box.innerHTML = '<p class="muted" style="padding:16px">3D 하늘을 열지 못했습니다.</p>'; });
+      import('./ui/sky3d.js?v=20261202040849').then(mm => mm.mountSky(box, { lat: p.lat, lon: p.lon, ms: tonight() })).then(c => { sky = c; }).catch(() => { box.innerHTML = '<p class="muted" style="padding:16px">3D 하늘을 열지 못했습니다.</p>'; });
     };
     if (a.id === 'astrophoto') document.getElementById('csky').innerHTML = `<div class="sky-wait">${icon('moon-stars')}<p>장소를 고르면 그곳의 오늘 밤 하늘이 3D로 나옵니다.</p></div>`;
     const markMode = id => document.querySelectorAll('[data-mode]').forEach(x => x.classList.toggle('on', x.dataset.mode === id));
@@ -1208,7 +1209,7 @@ async function detail(pid, aid) {
   if (!days.length) { document.getElementById('d').innerHTML = '<p class="muted">계산할 시간이 없습니다.</p>'; return; }
   const night = a.window.to <= a.window.from;
   const cams = await camsNear(p);
-  let di = 0, hi = null, pane = 'all';
+  let di = 0, hi = null, pane = 'all', stopMo = null;
   // 상세 아래쪽: "전체"는 전부를 순서대로 깐다(근거 → 현장 지도 → 하늘 → 촬영 설정 → 시간별 값). 나머지 탭은 하나씩.
   const astro = a.id === 'astrophoto';
   const PANES = [
@@ -1262,6 +1263,7 @@ async function detail(pid, aid) {
 
       <nav class="panes" role="tablist" aria-label="자세히 보기">${PANES.filter(x => x.show).map(x => `<button role="tab" data-pane-btn="${x.id}" class="${pane === x.id ? 'on' : ''}" aria-selected="${pane === x.id}">${icon(x.icon)}${x.name}</button>`).join('')}</nav>
 
+      ${motionPanel(a, data, h)}
       ${critPanel(a)}
       ${a.id === 'drone' ? droneGuideHtml() : ''}
       <section class="panel" data-pane="why">
@@ -1312,6 +1314,7 @@ async function detail(pid, aid) {
     // 그림마다 크게 보기
     wireShoot();
     wireDroneGuide(host);
+    stopMo?.(); stopMo = startMotion(host, a, data, h, pl);
     host.querySelectorAll('.figs .fig').forEach(f => {
       const b = document.createElement('button'); b.className = 'icon-btn fig-zoom'; b.setAttribute('aria-label', '크게 보기'); b.innerHTML = icon('arrows-out');
       const title = f.querySelector('figcaption span')?.textContent || '그림';
@@ -1420,7 +1423,7 @@ async function detail(pid, aid) {
       </div>
       <p class="note">선택한 시간의 하늘입니다. 지평선 아래 흙빛 부분은 땅에 가려 보이지 않는 하늘입니다. 카메라 보기는 휴대폰에서 방향 센서와 카메라 허락이 필요하며, 나침반 오차로 몇 도 어긋날 수 있습니다. 별 배경: NASA/GSFC Scientific Visualization Studio, Gaia DR2: ESA/Gaia/DPAC.</p>`;
     const wrap = skyEl.querySelector('.skywrap'), box = skyEl.querySelector('.sky3d');
-    import('./ui/sky3d.js?v=20261202040544').then(m => m.mountSky(box, { lat: p.lat, lon: p.lon, ms: curMs }))
+    import('./ui/sky3d.js?v=20261202040849').then(m => m.mountSky(box, { lat: p.lat, lon: p.lon, ms: curMs }))
       .then(c => { box.querySelector('.skel')?.remove(); skyCtl = c; c.setTime(curMs); })
       .catch(() => { skyFailed = true; skyEl.remove(); skyEl = null; render(); });
     const modeBtns = skyEl.querySelectorAll('[data-mode]');

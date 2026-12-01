@@ -1,5 +1,5 @@
 // 종목별 계산기. 입력값을 바꾸면 바로 다시 계산한다. 처방이 아니라 참고 계산이다.
-import { spec } from '../gear.js?v=20261202040544';
+import { spec } from '../gear.js?v=20261202040849';
 const r1 = x => Math.round(x * 10) / 10;
 // 내 장비가 있으면 계산기 칸을 그 값으로 채운다: [종목, 계산기 번호, 칸] → [장비 종류, 사양]
 const FROM_GEAR = { astrophoto: { 0: { f: ['lens', 'focal'], n: ['lens', 'aperture'], p: ['camera', 'pitch_um'], crop: ['camera', 'crop'] } }, drone: { 0: { bat: ['drone', 'flight_min'], v: ['drone', 'speed_ms'] } }, scuba: { 0: { size: ['tank', 'size_L'] } }, paraglide: { 0: { g: ['wing', 'glide'] } }, camping: { 0: { comfort: ['bag', 'comfort_c'] } }, skydive: { 1: { size: ['canopy', 'size_sqft'], w: ['canopy', 'exit_lb'] } } };

@@ -100,6 +100,6 @@ export async function fetchConditions(place) {
   return {
     sea, times, offset, timezone: w.timezone, fetchedAt: Date.now(), source: 'Open-Meteo',
     grid: { lat: w.latitude, lon: w.longitude, seaLat: m?.latitude, seaLon: m?.longitude },
-    v, models, air: !!aq?.hourly,
+    v, models, air: !!aq?.hourly, elevation: w.elevation,
   };
 }

@@ -1018,3 +1018,7 @@ main > * { animation: none; }
 .sky-wait .ph { font-size: 34px; color: #b9a3ff; } .sky-wait p { margin: 0; font-size: var(--fs-sm); max-width: 26ch; color: #9fb0c0; }
 .sky3d { position: relative; }
 .h2 .h2-map canvas { opacity: 0; transition: opacity .9s var(--ease); } .h2 .h2-map.ready canvas { opacity: 1; }
+.motion { padding-bottom: 10px; overflow: hidden; }
+.mo-c { display: block; width: 100%; height: 210px; }
+.mo-cap { margin: 8px 16px 2px; font-size: var(--fs-sm); color: var(--fg-2); line-height: 1.6; }
+@media (min-width: 760px) { .mo-c { height: 240px; } }
