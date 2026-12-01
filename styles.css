@@ -597,3 +597,6 @@ input[type=number] { -moz-appearance: textfield; appearance: textfield; }
 .hero .photo img { aspect-ratio: 16 / 9; max-height: none; height: auto; width: 100%; object-fit: cover; }
 @media (min-width: 700px) { .hero .photo img { aspect-ratio: 21 / 9; } }
 .gg-item .photo img { aspect-ratio: 4 / 3; object-fit: contain; background: #eef1f4; }
+/* 배우기 목록 작은 그림, 글 위 넓은 그림 */
+.list .thumb { width: 56px; height: 40px; object-fit: cover; border-radius: 6px; flex: 0 0 auto; }
+.article > .photo img, .article .photo.wide img { aspect-ratio: 16 / 9; max-height: none; object-fit: cover; }
