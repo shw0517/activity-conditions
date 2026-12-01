@@ -1,8 +1,8 @@
 // 첫 화면: 지구본에서 장소를 고르고(찍기·지명·주소·좌표) → 확대 전환 → 판정 카드 → 자세히 보기.
 // 지도 스타일은 하나(positron)를 쓰고 다크는 색만 바꾼다(라이트·다크에서 글씨 배치가 같다).
-import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261202042203';
-import { skillInfo } from '../engine/skill.js?v=20261202042203';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261202042203';
+import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261202043732';
+import { skillInfo } from '../engine/skill.js?v=20261202043732';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261202043732';
 
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';

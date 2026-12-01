@@ -91,3 +91,17 @@ button { background: none; border: 0; cursor: pointer; }
 .map-wait .ph { color: var(--accent); animation: spin 1s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .map-wait .ph { animation: none; } }
+.mseg { display: inline-flex; padding: 4px; gap: 2px; border-radius: 12px; background: var(--panel); border: 1px solid var(--line-2); backdrop-filter: blur(12px); }
+.mseg button { height: 40px; padding: 0 12px; border-radius: 9px; color: var(--fg2); font-size: 13px; font-weight: 600; }
+.mseg button[aria-selected="true"] { background: rgba(255, 255, 255, .12); color: var(--fg); }
+.scale-note { position: absolute; left: 12px; bottom: calc(176px + env(safe-area-inset-bottom)); max-width: min(300px, 42vw); margin: 0; font-size: 11px; line-height: 1.45; color: var(--fg3); z-index: 3; }
+.scale-note b { color: #ffc94d; font-weight: 600; }
+@media (min-width: 721px) { .scale-note { bottom: calc(30px + env(safe-area-inset-bottom)); left: 170px; max-width: 260px; } }
+@media (max-width: 720px) { .scale-note { max-width: calc(50vw - 52px); bottom: calc(172px + env(safe-area-inset-bottom)); } .scale-note .long { display: none; } }
+/* 캔버스 시뮬 아래 묶음: 경고 → 설명 */
+.bstack { position: absolute; left: 12px; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 5; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; max-width: min(560px, calc(100vw - 24px)); pointer-events: none; }
+.bstack > * { pointer-events: auto; }
+.bstack .warn, .cv .bstack .warn { position: static; transform: none; left: auto; top: auto; bottom: auto; max-width: 100%; animation: none; }
+.bstack .legend2 { position: static; max-width: 100%; }
+@media (min-width: 721px) { .bstack { bottom: calc(76px + env(safe-area-inset-bottom)); } }
+@media (max-width: 720px) { .bstack { right: 12px; bottom: calc(90px + env(safe-area-inset-bottom)); } }

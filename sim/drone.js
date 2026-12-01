@@ -24,6 +24,7 @@ const S0 = await shell({
   note: '바람은 지상과 120m 예보 사이를 높이에 따라 이어 붙인 값이고, 돌풍은 그 범위에서 무작위로 흔듭니다. 기체는 보이게 크게 그렸습니다. 비행 판단은 기체 설명서와 현장 확인을 따르십시오.',
   credit: '지형 Mapzen Terrain Tiles(AWS) · 지도 OpenFreeMap © OpenMapTiles © OpenStreetMap · 3D three.js',
 });
+S0.root.insertAdjacentHTML('beforeend', '<p class="scale-note">기체는 실제보다 크게 그림<br><b>노란 선</b> = 지나온 길<span class="long">(바람에 밀린 만큼 휘어짐)</span></p>');
 const C = S0.V;
 // ---------- 바람: 높이별(로그 분포) + 돌풍 ----------
 let gustT = 0, gustV = 0, gustDir = 0;
@@ -78,6 +79,10 @@ const layer = {
     this.ceiling = new THREE.Mesh(new THREE.RingGeometry(0, 80, 64), new THREE.MeshBasicMaterial({ color: 0xff5a5f, side: THREE.DoubleSide, transparent: true, opacity: 0.06, depthWrite: false }));
     this.ceiling.rotation.x = -Math.PI / 2; this.scene.add(this.ceiling);
     this.wind = buildWind(); this.scene.add(this.wind.mesh);
+    // 지나온 길(최근 약 2천 점): 바람에 얼마나 밀렸는지 눈에 보이게
+    this.trackPos = new Float32Array(2000 * 3); this.trackN = 0;
+    const tg = new THREE.BufferGeometry(); tg.setAttribute('position', new THREE.BufferAttribute(this.trackPos, 3)); tg.setDrawRange(0, 0);
+    this.track = new THREE.Line(tg, new THREE.LineBasicMaterial({ color: 0xffc94d, transparent: true, opacity: 0.75 })); this.track.frustumCulled = false; this.scene.add(this.track);
     this.renderer = new THREE.WebGLRenderer({ canvas: m.getCanvas(), context: gl, antialias: true });
     this.renderer.autoClear = false;
   },
@@ -93,7 +98,15 @@ const layer = {
     this.drone.rotation.set(0, 0, 0); this.drone.rotateY(-S.hdg * D2R); this.drone.rotateX(-S.tiltP); this.drone.rotateZ(-S.tiltR);
     for (const r of this.drone.userData.rotors) r.rotation.y += S.flying ? 0.9 : 0.05;
     this.tether.geometry.setFromPoints([new THREE.Vector3(S.e, gh, -S.n), new THREE.Vector3(S.e, y, -S.n)]); this.tether.computeLineDistances();
-    this.ceiling.position.set(S.e, gh + 150, -S.n); this.ceiling.visible = S.agl > 90;
+    this.ceiling.position.set(S.e, gh + 150, -S.n); this.ceiling.visible = S.agl > 90; this.ceiling.material.opacity = 0.04 + 0.16 * Math.min(1, Math.max(0, (S.agl - 90) / 60));
+    if (S.flying) {
+      const n = this.trackN, lp = n ? [this.trackPos[(n - 1) * 3], this.trackPos[(n - 1) * 3 + 1], this.trackPos[(n - 1) * 3 + 2]] : null;
+      if (!lp || Math.hypot(lp[0] - S.e, lp[1] - y, lp[2] + S.n) > 1.5) {
+        if (n >= 2000) { this.trackPos.copyWithin(0, 3); this.trackN = 1999; }
+        this.trackPos.set([S.e, y, -S.n], this.trackN * 3); this.trackN++;
+        this.track.geometry.attributes.position.needsUpdate = true; this.track.geometry.setDrawRange(0, this.trackN);
+      }
+    }
     stepWind(this.wind, S, gh);
     this.renderer.resetState(); this.renderer.render(this.scene, this.cam);
     map.triggerRepaint();
@@ -124,7 +137,7 @@ function buildDrone() {
 // 바람 입자: 기체 주변 상자 안의 짧은 선이 그 높이 바람으로 흐른다(색: 청록→노랑→빨강)
 function buildWind() {
   const N = 520, pos = new Float32Array(N * 6), col = new Float32Array(N * 6), P = [];
-  for (let i = 0; i < N; i++) P.push({ x: (Math.random() - 0.5) * 360, y: Math.random() * 200, z: (Math.random() - 0.5) * 360, life: Math.random() });
+  for (let i = 0; i < N; i++) P.push({ x: (Math.random() - 0.5) * 360, y: Math.random() * 200, z: (Math.random() - 0.5) * 360, life: Math.random(), g: null });
   const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
   const mesh = new THREE.LineSegments(geo, new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false }));
   mesh.frustumCulled = false;
@@ -132,13 +145,15 @@ function buildWind() {
 }
 const cA = new THREE.Color(0x35d0c4), cB = new THREE.Color(0xffc94d), cC = new THREE.Color(0xff5a5f), tmpC = new THREE.Color();
 function stepWind(W, S, gh) {
-  const now = performance.now(), dt = Math.min(0.05, (now - W.t) / 1000); W.t = now;
+  const now = performance.now(), dt = Math.min(0.05, (now - W.t) / 1000); W.t = now; W.k = ((W.k || 0) + 1) % 40;
   const cx = S.e, cz = -S.n;
   W.P.forEach((p, i) => {
     const h = p.y, w = windAt(h);
     p.x += w.e * dt * 3; p.z -= w.n * dt * 3; p.life -= dt * 0.35;   // 3배 빠르게 보여 흐름이 읽히게
-    if (p.life <= 0 || Math.abs(p.x - cx) > 180 || Math.abs(p.z - cz) > 180) { p.x = cx + (Math.random() - 0.5) * 360; p.z = cz + (Math.random() - 0.5) * 360; p.y = Math.random() * 200; p.life = 0.6 + Math.random() * 0.4; }
-    const len = 4 + w.sp * 2.2, ux = w.sp ? w.e / w.sp : 0, uz = w.sp ? -w.n / w.sp : 0, y = gh + h;
+    if (p.life <= 0 || Math.abs(p.x - cx) > 180 || Math.abs(p.z - cz) > 180) { p.x = cx + (Math.random() - 0.5) * 360; p.z = cz + (Math.random() - 0.5) * 360; p.y = Math.random() * 200; p.life = 0.6 + Math.random() * 0.4; p.g = null; }
+    // 입자 높이는 그 자리 지면 기준(산을 넘는 바람이 땅을 뚫지 않게). 지면 높이는 태어날 때와 가끔만 다시 잰다.
+    if (p.g == null || (i + W.k) % 40 === 0) p.g = groundAt(p.x, -p.z) - groundH0;
+    const len = 4 + w.sp * 2.2, ux = w.sp ? w.e / w.sp : 0, uz = w.sp ? -w.n / w.sp : 0, y = p.g + h;
     W.pos.set([p.x, y, p.z, p.x + ux * len, y, p.z + uz * len], i * 6);
     const t = Math.min(1, w.sp / Math.max(8, C.vmax)); t < 0.5 ? tmpC.copy(cA).lerp(cB, t * 2) : tmpC.copy(cB).lerp(cC, (t - 0.5) * 2);
     const a = Math.min(1, p.life * 2) * (0.35 + 0.65 * Math.min(1, w.sp / 6));

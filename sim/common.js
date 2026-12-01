@@ -32,9 +32,9 @@ export async function shell({ title, conds, hud = [], note = '', credit = '' }) 
   const show = () => conds.forEach(c => { const el = root.querySelector(`[data-c="${c.id}"]`); el.value = V[c.id]; root.querySelector(`[data-o="${c.id}"]`).textContent = c.fmt ? c.fmt(V[c.id]) : `${V[c.id]}${c.unit || ''}`; });
   conds.forEach(c => root.querySelector(`[data-c="${c.id}"]`).oninput = e => { V[c.id] = +e.target.value; show(); listeners.forEach(f => f(V)); });
   show();
-  let fc = null;
+  let fc = null, curI = 0;
   const sel = root.querySelector('.cond-when select');
-  const apply = i => { conds.forEach(c => { if (c.from) { const x = c.from(fc.v, i, fc); if (x != null && isFinite(x)) V[c.id] = Math.min(c.max, Math.max(c.min, Math.round(x / c.step) * c.step)); } }); show(); listeners.forEach(f => f(V)); };
+  const apply = i => { curI = i; conds.forEach(c => { if (c.from) { const x = c.from(fc.v, i, fc); if (x != null && isFinite(x)) V[c.id] = Math.min(c.max, Math.max(c.min, Math.round(x / c.step) * c.step)); } }); show(); listeners.forEach(f => f(V)); };
   try {
     fc = await fetchConditions({ ...place });
     const fmt = ms => { const d = new Date(ms + fc.offset * 1000); return `${d.getUTCMonth() + 1}/${d.getUTCDate()} ${String(d.getUTCHours()).padStart(2, '0')}:00`; };
@@ -47,9 +47,10 @@ export async function shell({ title, conds, hud = [], note = '', credit = '' }) 
   } catch { sel.innerHTML = '<option>예보를 못 받음 · 값을 직접 정하세요</option>'; }
   const warnEl = root.querySelector('.warn');
   return {
-    V, fc, root,
+    V, fc, root, get i() { return curI; },
     onChange: f => listeners.push(f),
     hud: (id, val) => { const el = root.querySelector(`[data-h="${id}"]`); if (el) el.textContent = val; },
+    hudLabel: (id, label, unit) => { const b = root.querySelector(`[data-h="${id}"]`); if (!b) return; b.previousElementSibling.textContent = label; if (unit != null) b.nextElementSibling.textContent = unit; },
     warn: t => { warnEl.textContent = t || ''; warnEl.hidden = !t; },
   };
 }
@@ -83,6 +84,9 @@ export const windVec = (sp, dir) => ({ e: -sp * Math.sin(dir * D2R), n: -sp * Ma
 // 그림 시뮬용 캔버스: 크기 맞추기·매 프레임 그리기·색
 export function canvasStage() {
   const el = document.getElementById('stage'), cv = document.createElement('canvas'); el.appendChild(cv); document.body.classList.add('cv');
+  // 경고와 설명판을 아래에 한 묶음으로 쌓는다(그림은 bottomSafe 위까지만 그린다)
+  const lg = document.getElementById('leg'), wn = document.querySelector('#sim .warn');
+  if (lg && !lg.parentElement.classList.contains('bstack')) { const bs = document.createElement('div'); bs.className = 'bstack'; lg.before(bs); if (wn) bs.append(wn); bs.append(lg); }
   const ctx = cv.getContext('2d'); let W = 0, H = 0;
   const size = () => { const r = devicePixelRatio || 1; W = cv.clientWidth; H = cv.clientHeight; cv.width = W * r; cv.height = H * r; ctx.setTransform(r, 0, 0, r, 0, 0); };
   size(); addEventListener('resize', size);
@@ -95,5 +99,19 @@ export function canvasStage() {
 // 아래 설명 줄(캔버스 위에 글자를 그리지 않고 읽히는 판에 쓴다). 바뀔 때만 다시 쓴다.
 let legLast = '';
 export const leg = html => { if (html === legLast) return; legLast = html; const el = document.getElementById('leg'); if (el) el.innerHTML = html; };
+// 캔버스 그림이 아래 경고·설명판과 겹치지 않게 쓸 수 있는 가장 아래 y
+export const bottomSafe = H => { const b = document.querySelector('.bstack'); const top = b && b.offsetHeight ? b.getBoundingClientRect().top : H - 90; return Math.min(H - 110, top - 30); };
 export const COL = { bg: '#070b0f', panel: '#0e141c', fg: '#eef4f6', fg2: '#a7b7bf', fg3: '#6f828b', line: 'rgba(255,255,255,.1)', acc: '#35d0c4', ok: '#3ddc97', fair: '#e3cf5f', warn: '#ffc94d', bad: '#ff5a5f', sea: '#0a2a3a' };
 export const label = (ctx, s, x, y, c = COL.fg2, al = 'left', w = 500, sz = 12) => { ctx.fillStyle = c; ctx.font = `${w} ${sz}px "IBM Plex Mono", ui-monospace, monospace`; ctx.textAlign = al; ctx.fillText(s, x, y); };
+
+// 보기 바꾸기(예: 부력 | 조류). 아래 버튼 줄 왼쪽에 붙는다. 고른 값은 주소에 남겨 새로고침해도 같은 보기.
+export function modes(list, onChange) {
+  const row = document.querySelector('.ctl-row'); if (!row) return list[0][0];
+  let cur = list.some(m => m[0] === qs.get('m')) ? qs.get('m') : list[0][0];
+  row.insertAdjacentHTML('afterbegin', `<span class="mseg" role="tablist">${list.map(([id, name]) => `<button role="tab" data-m="${id}" aria-selected="${id === cur}">${name}</button>`).join('')}</span>`);
+  row.querySelectorAll('[data-m]').forEach(b => b.onclick = () => {
+    cur = b.dataset.m; row.querySelectorAll('[data-m]').forEach(x => x.setAttribute('aria-selected', x === b));
+    const u = new URL(location.href); u.searchParams.set('m', cur); history.replaceState(null, '', u); onChange(cur);
+  });
+  return cur;
+}
