@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>액티비티 조건 · 시안</title>
+<meta name="theme-color" content="#070b0f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.css">
+<link rel="stylesheet" href="../vendor/phosphor/style.css">
+<link rel="stylesheet" href="globe.css?v=6">
+</head>
+<body>
+<div id="app" data-skin="instrument" data-state="globe">
+  <div id="globe" aria-label="지구본. 끌어서 돌리고 눌러서 장소를 고릅니다"></div>
+  <div class="scrim" aria-hidden="true"></div>
+  <div class="cover" aria-hidden="true"></div>
+
+  <header class="top">
+    <div class="brand"><b>액티비티 조건</b><span>시안</span></div>
+    <div class="skins" role="radiogroup" aria-label="시안 분위기">
+      <button role="radio" data-skin="instrument" aria-checked="true" class="on">A 계기판</button>
+      <button role="radio" data-skin="field" aria-checked="false">B 관측 기록지</button>
+      <button role="radio" data-skin="editorial" aria-checked="false">C 화보</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <p class="eyebrow"><span>01</span> 장소 고르기</p>
+    <h1>어디로 갈까요?</h1>
+    <p class="lede">지구본을 돌려서 눌러도 되고, 지명·주소·좌표로 찾아도 됩니다. 전 세계 어디든 됩니다.</p>
+  </section>
+
+  <nav class="acts" aria-label="종목"></nav>
+
+  <form class="search" autocomplete="off" role="search">
+    <label><i class="ph ph-magnifying-glass"></i><input id="q" type="search" enterkeyhint="search" placeholder="지명·주소·좌표 (예: 울진, 우도, 33.25 126.56)"></label>
+    <ul class="results" id="res" hidden></ul>
+  </form>
+
+  <aside class="sheet" aria-live="polite" aria-label="고른 장소의 판정">
+    <button class="grip" aria-label="판정 창 크게/작게"></button>
+    <div class="sheet-body" id="sheet"></div>
+  </aside>
+
+  <p class="credit">시안 · 판정 Open-Meteo · 대기질 CAMS · 지명·주소 © OpenStreetMap (Photon·Nominatim) · 지도 OpenFreeMap</p>
+</div>
+<script src="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.js"></script>
+<script src="../vendor/astronomy.browser.min.js"></script>
+<script type="module" src="globe.js?v=6"></script>
+</body>
+</html>
