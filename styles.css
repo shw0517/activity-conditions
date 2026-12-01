@@ -633,3 +633,7 @@ input[type=number] { -moz-appearance: textfield; appearance: textfield; }
 .gx-body p { margin: 0; display: grid; grid-template-columns: 68px 1fr; column-gap: 10px; font-size: var(--fs-sm); line-height: 1.55; color: var(--fg-2); }
 .gx-body p b { color: var(--fg); font-weight: 650; }
 .gx-body .chipbtn { justify-self: start; }
+/* 조건 화면의 현재 조건 묶음: 날짜 줄이 넓어도 화면 밖으로 밀지 않게 */
+#nowbox { min-width: 0; display: grid; gap: 12px; }
+#nowbox > * { min-width: 0; margin: 0; }
+#nowbox .days { overflow-x: auto; }
