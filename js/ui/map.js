@@ -72,6 +72,15 @@ function setSky(map, base) {
   } catch { /* 대기 효과를 못 쓰는 브라우저 */ }
 }
 
+// 바탕 지도 글자를 한글로: 한국어 이름(name:ko)이 있으면 그것, 없으면 현지 이름
+function koreanLabels(map) {
+  for (const l of map.getStyle().layers) {
+    if (l.type !== 'symbol' || !l.layout?.['text-field'] || l.id.startsWith('pl-') || l.id.startsWith('dirs') || l.id.startsWith('storms')) continue;
+    const tf = JSON.stringify(l.layout['text-field']);
+    if (!/name/.test(tf) || /ref|housenumber/.test(l.id)) continue;
+    try { map.setLayoutProperty(l.id, 'text-field', ['coalesce', ['get', 'name:ko'], ['get', 'name']]); } catch { /* 그대로 */ }
+  }
+}
 // 종목 색(점 색). 여러 종목인 장소는 첫 종목 색.
 export const ACT_COLOR = { diving: '#1a73e8', scuba: '#12b5cb', astrophoto: '#8e6bd8', camping: '#e37400', hike: '#188038', surf: '#00a38c', fishing: '#9c6b4e', paraglide: '#f4511e', skydive: '#d81b60', aviation: '#3f51b5', drone: '#e8a400' };
 export async function mountMap(el, { places = [], dark, onPick, onPlace, center, zoom, pickable = true, cluster = false }) {
@@ -125,6 +134,8 @@ export async function mountMap(el, { places = [], dark, onPick, onPlace, center,
     // 다시 깔린 경우 이전 상태를 되살린다
     applyOverlay(); if (field) placeField(field); if (lastDirs) setDirs(lastDirs.c, lastDirs.dirs);
     if (terrainOn) { terrainOn = false; api.toggleTerrain(true); }
+    // 글자 바꾸기는 맨 끝에(바꾸는 순간 styledata 가 다시 불려 setup 이 겹치지 않게, 위에서 우리 층이 이미 있으면 바로 돌아간다)
+    koreanLabels(map);
     readyRes();
   };
   map.on('style.load', setup);
