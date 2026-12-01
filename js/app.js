@@ -1,23 +1,23 @@
 // 화면 흐름: 앱 이름 → 장소(지도)로 볼까/활동으로 볼까 → 상세(판정 → 시간 프로필 → 관문별 근거 → 그림)
 // 앱 화면 글은 정보 전달용이다: 결론은 "~입니다"체, 근거는 개조식.
-import { PLACES, placeById, pointId, loadSpots } from './places.js?v=20261201223052';
-import { ACTIVITIES, activityById } from './activities/index.js?v=20261201223052';
-import { fetchConditions, SOURCE_CREDIT } from './sources/openmeteo.js?v=20261201223052';
-import { derive, buildDays, nextSummary, bestWindow, summarize, LEVELS, local, hhmm } from './engine/engine.js?v=20261201223052';
-import { lineChart, lineChartFull, compass, tideChart, skyChart, nightFacts, nightFull } from './ui/graphics.js?v=20261201223052';
-import { mountMap, latestCloudTime, baseSwitch } from './ui/map.js?v=20261201223052';
-import { buildField, waveWord, MIN_ZOOM } from './ui/quickmaps.js?v=20261201223052';
-import { openViewer } from './ui/viewer.js?v=20261201223052';
-import { sectionsOf } from './activities/hub.js?v=20261201223052';
-import { GUIDES } from './activities/guides.js?v=20261201223052';
-import { diagram } from './ui/diagrams.js?v=20261201223052';
-import { gearArt } from './ui/gearart.js?v=20261201223052';
-import { typesOf, myGear, saveGear, overdue, spec } from './gear.js?v=20261201223052';
-import { renderTools, wireTools, TOOLS } from './ui/tools.js?v=20261201223052';
-import { moonPos, gcPos, sunAlt, moonIllum, sunTimes } from './engine/astro.js?v=20261201223052';
+import { PLACES, placeById, pointId, loadSpots } from './places.js?v=20261201223544';
+import { ACTIVITIES, activityById } from './activities/index.js?v=20261201223544';
+import { fetchConditions, SOURCE_CREDIT } from './sources/openmeteo.js?v=20261201223544';
+import { derive, buildDays, nextSummary, bestWindow, summarize, LEVELS, local, hhmm } from './engine/engine.js?v=20261201223544';
+import { lineChart, lineChartFull, compass, tideChart, skyChart, nightFacts, nightFull } from './ui/graphics.js?v=20261201223544';
+import { mountMap, latestCloudTime, baseSwitch } from './ui/map.js?v=20261201223544';
+import { buildField, waveWord, MIN_ZOOM } from './ui/quickmaps.js?v=20261201223544';
+import { openViewer } from './ui/viewer.js?v=20261201223544';
+import { sectionsOf } from './activities/hub.js?v=20261201223544';
+import { GUIDES } from './activities/guides.js?v=20261201223544';
+import { diagram } from './ui/diagrams.js?v=20261201223544';
+import { gearArt } from './ui/gearart.js?v=20261201223544';
+import { typesOf, myGear, saveGear, overdue, spec } from './gear.js?v=20261201223544';
+import { renderTools, wireTools, TOOLS } from './ui/tools.js?v=20261201223544';
+import { moonPos, gcPos, sunAlt, moonIllum, sunTimes } from './engine/astro.js?v=20261201223544';
 
 const APP_NAME = '액티비티 조건';   // 가칭
-const BUILD = '20261201223052';   // tools/stamp.py 가 올릴 때마다 바꾼다
+const BUILD = '20261201223544';   // tools/stamp.py 가 올릴 때마다 바꾼다
 
 // 새 버전 확인: 폰이 옛 파일을 들고 있으면 알리고, 누르면 새 주소로 다시 연다(주소가 바뀌면 새로 받는다)
 if (BUILD !== 'dev') fetch(`version.json?t=${Date.now()}`, { cache: 'no-store' }).then(r => r.json()).then(({ v }) => {
@@ -144,11 +144,17 @@ function wireEnv() { /* 접기는 details 기본 동작 */ }
 // 현장 영상: 유튜브 공개 라이브(data/livecams.json) 중 장소에서 가까운 것. 누르기 전에는 썸네일만(데이터 아끼기).
 let camsP;
 const kmBetween = (a, b) => { const R = 6371, r = Math.PI / 180, dLa = (b.lat - a.lat) * r, dLo = (b.lon - a.lon) * r; const x = Math.sin(dLa / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLo / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(x)); };
-const camsNear = async (p, km = 120) => { const j = await (camsP ||= fetch(`data/livecams.json?v=${BUILD}`).then(r => (r.ok ? r.json() : { cams: [] })).catch(() => ({ cams: [] }))); return (j.cams || []).map(c => ({ ...c, km: kmBetween(p, c) })).filter(c => c.km <= km).sort((x, y) => x.km - y.km); };
+// 두 곳을 합친다: 유튜브 공개 라이브(livecams.json) + Windy 웹캠(windycams.json, tools/windycams.py 로 만든다)
+const camsNear = async (p, km = 120) => {
+  const get = f => fetch(`data/${f}?v=${BUILD}`).then(r => (r.ok ? r.json() : { cams: [] })).catch(() => ({ cams: [] }));
+  const [yt, wd] = await (camsP ||= Promise.all([get('livecams.json'), get('windycams.json')]));
+  const all = [...(yt.cams || []).map(c => ({ ...c, src: 'yt' })), ...(wd.cams || []).map(c => ({ ...c, src: 'windy', kind: '웹캠', ch: 'Windy', embed: true }))];
+  return all.map(c => ({ ...c, km: kmBetween(p, c) })).filter(c => c.km <= (c.src === 'windy' ? 60 : km)).sort((x, y) => x.km - y.km).slice(0, 8);
+};
 function camPanel(cams) {
   if (!cams.length) return '';
   const one = (c, k) => `<button class="chipbtn ${k === 0 ? 'on' : ''}" data-cam="${k}">${esc(c.name)} <small>${c.km < 1 ? '바로 앞' : Math.round(c.km) + 'km'}</small></button>`;
-  return `<section class="panel campanel"><div class="panel-h"><h2>현장 영상</h2><small>가까운 공개 라이브 · 유튜브</small></div>
+  return `<section class="panel campanel"><div class="panel-h"><h2>현장 영상</h2><small>가까운 공개 라이브·웹캠</small></div>
     <div class="cam-view" data-k="0"></div>
     ${cams.length > 1 ? `<div class="chips-row wrap" style="padding:0 16px">${cams.map(one).join('')}</div>` : ''}
     <p class="note cam-note"></p></section>`;
@@ -158,11 +164,13 @@ function wireCam(root, cams) {
   const show = k => {
     const c = cams[k], v = el.querySelector('.cam-view');
     el.querySelectorAll('[data-cam]').forEach(b => b.classList.toggle('on', +b.dataset.cam === k));
-    const live = `https://www.youtube.com/channel/${c.cid}/live`, watch = `https://www.youtube.com/watch?v=${c.id}`;
-    v.innerHTML = `<button class="cam-thumb" aria-label="${esc(c.name)} 영상 재생"><img src="https://i.ytimg.com/vi/${c.id}/hqdefault.jpg" alt="" loading="lazy"><span class="cam-play">${icon('play-circle')}</span><span class="cam-cap">${esc(c.name)} · ${esc(c.kind)}</span></button>`;
+    const yt = c.src === 'yt', live = yt ? `https://www.youtube.com/channel/${c.cid}/live` : c.detail, watch = yt ? `https://www.youtube.com/watch?v=${c.id}` : c.detail;
+    v.innerHTML = `<button class="cam-thumb" aria-label="${esc(c.name)} ${yt ? '영상 재생' : '타임랩스 보기'}"><img src="${yt ? `https://i.ytimg.com/vi/${c.id}/hqdefault.jpg` : esc(c.img)}" alt=""><span class="cam-play">${icon('play-circle')}</span><span class="cam-cap">${esc(c.name)} · ${esc(c.kind)}${yt ? ' · 라이브' : ' · 최신 사진'}</span></button>`;
     v.querySelector('.cam-thumb').onclick = () => { if (!c.embed) { window.open(watch, '_blank', 'noopener'); return; }
-      v.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${c.id}?autoplay=1&mute=1&playsinline=1" title="${esc(c.name)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`; };
-    el.querySelector('.cam-note').innerHTML = `${esc(c.ch)} 채널 · 장소에서 약 ${Math.round(c.km)}km${c.note ? ` · ${esc(c.note)}` : ''}. 방송이 끝났으면 <a href="${live}" target="_blank" rel="noopener">채널의 지금 라이브</a>에서 봅니다.${c.embed ? '' : ' 이 영상은 유튜브에서 열립니다.'}`;
+      v.innerHTML = `<iframe src="${yt ? `https://www.youtube-nocookie.com/embed/${c.id}?autoplay=1&mute=1&playsinline=1` : esc(c.player)}" title="${esc(c.name)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`; };
+    el.querySelector('.cam-note').innerHTML = yt
+      ? `유튜브 ${esc(c.ch)} 채널 · 장소에서 약 ${Math.round(c.km)}km${c.note ? ` · ${esc(c.note)}` : ''}. 방송이 끝났으면 <a href="${live}" target="_blank" rel="noopener">채널의 지금 라이브</a>에서 봅니다.${c.embed ? '' : ' 이 영상은 유튜브에서 열립니다.'}`
+      : `웹캠 최신 사진 · 장소에서 약 ${Math.round(c.km)}km · 누르면 오늘 타임랩스. Webcams provided by <a href="https://www.windy.com/" target="_blank" rel="noopener">windy.com</a> · <a href="${esc(c.detail)}" target="_blank" rel="noopener">Windy에서 보기</a>`;
   };
   el.querySelectorAll('[data-cam]').forEach(b => b.onclick = () => show(+b.dataset.cam));
   show(0);
@@ -492,7 +500,7 @@ function activitySection(a, secId, item) {
       document.getElementById('skyname').textContent = p.name;
       const box = document.getElementById('csky');
       sky?.dispose(); box.innerHTML = '';
-      import('./ui/sky3d.js?v=20261201223052').then(mm => mm.mountSky(box, { lat: p.lat, lon: p.lon, ms: tonight() })).then(c => { sky = c; }).catch(() => { box.innerHTML = '<p class="muted" style="padding:16px">3D 하늘을 열지 못했습니다.</p>'; });
+      import('./ui/sky3d.js?v=20261201223544').then(mm => mm.mountSky(box, { lat: p.lat, lon: p.lon, ms: tonight() })).then(c => { sky = c; }).catch(() => { box.innerHTML = '<p class="muted" style="padding:16px">3D 하늘을 열지 못했습니다.</p>'; });
     };
     if (ps[0]) showSky(ps[0]);
     const markMode = id => document.querySelectorAll('[data-mode]').forEach(x => x.classList.toggle('on', x.dataset.mode === id));
@@ -1154,7 +1162,7 @@ async function detail(pid, aid) {
       </div>
       <p class="note">선택한 시간의 하늘입니다. 지평선 아래 흙빛 부분은 땅에 가려 보이지 않는 하늘입니다. 카메라 보기는 휴대폰에서 방향 센서와 카메라 허락이 필요하며, 나침반 오차로 몇 도 어긋날 수 있습니다. 별 배경: NASA/GSFC Scientific Visualization Studio, Gaia DR2: ESA/Gaia/DPAC.</p>`;
     const wrap = skyEl.querySelector('.skywrap'), box = skyEl.querySelector('.sky3d');
-    import('./ui/sky3d.js?v=20261201223052').then(m => m.mountSky(box, { lat: p.lat, lon: p.lon, ms: curMs }))
+    import('./ui/sky3d.js?v=20261201223544').then(m => m.mountSky(box, { lat: p.lat, lon: p.lon, ms: curMs }))
       .then(c => { box.querySelector('.skel')?.remove(); skyCtl = c; c.setTime(curMs); })
       .catch(() => { skyFailed = true; skyEl.remove(); skyEl = null; render(); });
     const modeBtns = skyEl.querySelectorAll('[data-mode]');
