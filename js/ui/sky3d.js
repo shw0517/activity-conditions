@@ -4,7 +4,7 @@
 //  ar    카메라로 보기: 폰 방향 센서로 하늘을 돌리고 뒤 카메라 화면 위에 겹친다.
 // 지평선 아래(지구 반대편 하늘)는 흙빛으로 가라앉혀 보여 준다.
 // 별 배경: NASA SVS Deep Star Maps 2020(적경·적위, 0h 가운데, 적경은 왼쪽으로 증가). three.js(MIT).
-import { galacticToHorizon } from '../engine/astro.js?v=20261201161057';
+import { galacticToHorizon } from '../engine/astro.js?v=20261201162904';
 
 const THREE_URL = 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
 const D = Math.PI / 180;
@@ -30,6 +30,28 @@ function disc(THREE, color, r, ring = false) {
   if (ring) { g.lineWidth = 8; g.strokeStyle = color; g.stroke(); } else { g.fillStyle = color; g.fill(); }
   const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), depthTest: false, transparent: true }));
   s.renderOrder = 4; return s;
+}
+
+async function floorMap(THREE, lat, lon) {
+  const z = 8, KM = 60, n = 2 ** z;
+  const tx = (lon + 180) / 360 * n, ty = (1 - Math.log(Math.tan(lat * D) + 1 / Math.cos(lat * D)) / Math.PI) / 2 * n;
+  const mpp = 156543.03 * Math.cos(lat * D) / n;             // 미터/픽셀
+  const half = Math.round(KM * 1000 / mpp), size = half * 2;
+  const cv = document.createElement('canvas'); cv.width = cv.height = 512;
+  const g = cv.getContext('2d'), sc = 512 / size;
+  const x0 = tx * 256 - half, y0 = ty * 256 - half;
+  const jobs = [];
+  for (let X = Math.floor(x0 / 256); X <= Math.floor((x0 + size) / 256); X++) for (let Y = Math.floor(y0 / 256); Y <= Math.floor((y0 + size) / 256); Y++) {
+    jobs.push(new Promise(res => {
+      const im = new Image(); im.crossOrigin = 'anonymous';
+      im.onload = () => { g.drawImage(im, (X * 256 - x0) * sc, (Y * 256 - y0) * sc, 256 * sc, 256 * sc); res(); };
+      im.onerror = res;
+      im.src = `https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_NextGeneration/default/2004-08-01/GoogleMapsCompatible_Level8/${z}/${((Y % n) + n) % n}/${((X % n) + n) % n}.jpeg`;
+    }));
+  }
+  await Promise.all(jobs);
+  g.fillStyle = 'rgba(0,0,0,.25)'; g.fillRect(0, 0, 512, 512);
+  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t;
 }
 
 export async function mountSky(el, { lat, lon, ms }) {
@@ -66,8 +88,10 @@ export async function mountSky(el, { lat, lon, ms }) {
 
   // 하늘 전체(돔) 보기 전용: 지평선 원판, 반구 윤곽, 은하수 띠
   const dome = new THREE.Group(); dome.visible = false; scene.add(dome);
-  const floor = new THREE.Mesh(new THREE.CircleGeometry(100, 96), new THREE.MeshBasicMaterial({ color: COL.ground, transparent: true, opacity: 0.9, side: THREE.DoubleSide }));
+  const floor = new THREE.Mesh(new THREE.CircleGeometry(100, 96), new THREE.MeshBasicMaterial({ color: COL.ground, transparent: true, opacity: 0.95, side: THREE.DoubleSide }));
   floor.rotation.x = -Math.PI / 2; dome.add(floor);
+  // 바닥에 주변 위성 지도(반경 약 60km, NASA GIBS Blue Marble, CC0): 은하수가 바다 쪽인지 산 쪽인지 보이게
+  floorMap(THREE, lat, lon).then(t => { if (t) { floor.material.map = t; floor.material.color.set(0xffffff); floor.material.needsUpdate = true; draw(); } }).catch(() => {});
   const shell = new THREE.Mesh(new THREE.SphereGeometry(100, 48, 24, 0, Math.PI * 2, 0, Math.PI / 2),
     new THREE.MeshBasicMaterial({ color: 0x8ab4f8, wireframe: true, transparent: true, opacity: 0.1 }));
   dome.add(shell);

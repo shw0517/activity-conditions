@@ -274,3 +274,65 @@ figcaption { padding-right: 32px; }
 .viewer-body > .skywrap.in-viewer, .viewer-body > .mapbox.in-viewer, .viewer-body > .mapwrap.in-viewer { width: 100%; height: 100%; margin: 0; border: 0; }
 .viewer-body > .skywrap.in-viewer .sky3d { height: 100%; }
 .viewer-body > .mapwrap.in-viewer .map { height: 100%; }
+
+/* 아래 탭 */
+#app { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+.tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; display: grid; grid-template-columns: repeat(3, 1fr); max-width: 840px; margin: 0 auto;
+  background: var(--surface); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
+.tabbar a { display: grid; justify-items: center; gap: 2px; padding: 8px 0 10px; font-size: var(--fs-xs); color: var(--fg-3); }
+.tabbar a .ph { font-size: 22px; }
+.tabbar a.on { color: var(--accent); font-weight: 650; }
+.bar { grid-template-columns: auto 1fr auto; }
+.bar-r { display: flex; gap: 2px; justify-content: flex-end; }
+.fav.on { color: #f9ab00; }
+.fav.on .ph::before { font-weight: 900; }
+
+/* 활동 표: 지금 / 오늘 최적 */
+.pick-h { display: flex; align-items: center; gap: 12px; padding: 14px 16px; }
+.pick-h > div { flex: 1; min-width: 0; }
+.pick-h b { display: block; font-size: var(--fs-lg); font-weight: 650; }
+.pick-h small { color: var(--fg-3); font-size: var(--fs-sm); }
+.lead { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 10px; background: var(--accent-soft); color: var(--accent); flex: 0 0 auto; }
+.ag { display: grid; }
+.ag-h, .ag-r { display: grid; grid-template-columns: 1.3fr 1fr 1.4fr; gap: 8px; align-items: center; padding: 10px 16px; }
+.ag-h { font-size: var(--fs-xs); color: var(--fg-3); padding-top: 0; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+.ag-r + .ag-r { border-top: 1px solid var(--line); }
+.ag-r:hover { background: var(--surface-2); }
+.ag-a { display: flex; align-items: center; gap: 10px; }
+.ag-a b { font-weight: 600; }
+.ag-r small { display: block; font-size: var(--fs-xs); color: var(--fg-3); margin-top: 2px; }
+.ag-r .badge { font-size: var(--fs-sm); padding: 3px 10px; }
+
+/* 장소 검색, 빈 상태 */
+.search { display: flex; align-items: center; gap: 8px; padding: 0 14px; height: 48px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line-strong); }
+.search input { flex: 1; border: 0; background: transparent; font: inherit; color: var(--fg); outline: none; }
+.sec-title small { color: var(--fg-3); font-weight: 400; margin-left: 4px; }
+.list a .chev { color: var(--fg-3); font-size: 18px; }
+.empty { display: grid; justify-items: center; gap: 8px; text-align: center; padding: 48px 16px; color: var(--fg-2); }
+.empty > .ph { font-size: 40px; color: var(--fg-3); }
+.empty small { color: var(--fg-3); max-width: 28ch; }
+
+/* 지도: 첫 화면, 고른 지점 핀, 범례 */
+.mapwrap.home .map { height: 60dvh; }
+.pick-pin { color: var(--accent); filter: drop-shadow(0 2px 2px rgb(0 0 0 / .35)); }
+.pick-pin .ph { font-size: 36px; }
+.map-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; }
+.map-legend .lg { display: inline-flex; align-items: center; gap: 5px; }
+.map-legend .lg-note { color: var(--fg-3); font-size: var(--fs-xs); width: 100%; }
+.sw { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
+.sw.cloud { background: #ffffff; border: 1px solid #bdc1c6; }
+.sw.lights { background: radial-gradient(circle, #ffe9a8 0 30%, #2a2a2a 70%); }
+.chips-row .chipbtn.on { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+.map-ui .seg + .seg { margin-left: 6px; }
+
+/* 7일 값 곡선(크게 보기) */
+.fullchart { width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: center; padding: 8px 0; }
+.fc-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.fc-scroll svg { display: block; }
+.fullchart .note { padding: 0 16px; }
+.g-mean { font: 600 11px var(--font); fill: var(--fg-2); }
+.g-val { font: 10px var(--font); fill: var(--fg); }
+.g-day { stroke: var(--line-strong); stroke-width: 1; }
+.g-dayl { font: 600 11px var(--font); fill: var(--fg-2); }
+.map-legend[hidden] { display: none; }
+.chipbtn .ph { font-size: 15px; line-height: 1; }

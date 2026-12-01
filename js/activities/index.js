@@ -1,8 +1,8 @@
 // 활동 목록. 종목은 빼지 않는다. 아직 기준을 안 만든 종목은 "준비 중"으로 보인다.
 // 새 종목은 diving.js 처럼 파일 하나를 만들어 여기 넣으면 엔진과 화면이 그대로 받는다.
 // icon 은 Phosphor 아이콘 이름이다(vendor/phosphor, MIT).
-import diving from './diving.js?v=20261201161057';
-import astrophoto from './astrophoto.js?v=20261201161057';
+import diving from './diving.js?v=20261201162904';
+import astrophoto from './astrophoto.js?v=20261201162904';
 
 const planned = (id, name, icon, note) => ({ id, name, short: name, icon, ready: false, note });
 

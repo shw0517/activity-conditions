@@ -1,8 +1,8 @@
 // 직접 계산해서 그리는 그림들(저작권 걱정 없음): 값 곡선, 방향 나침반, 조석 곡선, 밤하늘.
 // 색은 CSS 변수(--fg, --muted, --line, --c, --accent)를 따른다.
-import { local } from '../engine/engine.js?v=20261201161057';
-import { moonPos, moonIllum, gcPos, galacticToHorizon, nightSummary } from '../engine/astro.js?v=20261201161057';
-import { dirName } from '../activities/diving.js?v=20261201161057';
+import { local } from '../engine/engine.js?v=20261201162904';
+import { moonPos, moonIllum, gcPos, galacticToHorizon, nightSummary } from '../engine/astro.js?v=20261201162904';
+import { dirName } from '../activities/diving.js?v=20261201162904';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -27,7 +27,7 @@ export function lineChart(spec, hours, data, hi) {
   }
   const ticks = hours.map((h, k) => k % 2 === 0 ? `<text x="${x(k)}" y="${H - 3}" class="g-tick" text-anchor="middle">${local(h.ms, data.offset).h}</text>` : '').join('');
   const cur = vals[hi];
-  return `<figure class="fig panel">
+  return `<figure class="fig panel" data-chart="${spec.key}">
     <figcaption><span>${esc(spec.label)}</span><b>${cur == null ? '-' : (Math.round(cur * 10) / 10)}<em>${spec.unit}</em></b></figcaption>
     <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(spec.label)} 시간별 값">
       <defs><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" class="g-hatch"/></pattern></defs>
@@ -148,4 +148,48 @@ export function nightFacts(day, data, place, hhmm) {
     <div><dt>월출 / 월몰</dt><dd>${t(n.moonrise)} / ${t(n.moonset)}</dd></div>
     <div><dt>달 밝기</dt><dd>${Math.round(n.illum * 100)}%</dd></div>
   </dl></figure>`;
+}
+
+// ---------- 크게 보기용 값 곡선: 7일 전체, 시간마다 값, 기준선마다 뜻(그 위·아래 판정), 날짜 구분 ----------
+// 화면보다 넓으면 옆으로 밀어서 본다. 손가락을 대면 그 시간 값을 크게 보여 준다.
+export function lineChartFull(spec, days, data, activity) {
+  const hours = days.flatMap(d => d.hours.map(h => ({ ...h, day: d })));
+  const n = hours.length, CW = 34, W = 56 + n * CW + 16, H = 300, P = { l: 56, r: 16, t: 24, b: 44 };
+  const vals = hours.map(h => data.v[spec.key]?.[h.i]);
+  const max = Math.max(spec.max, ...vals.filter(v => v != null)) * 1.05;
+  const y = v => P.t + (H - P.t - P.b) * (1 - Math.min(v, max) / max);
+  const x = k => P.l + CW * k + CW / 2;
+  // 기준선: 선을 넘으면(기온-이슬점은 밑돌면) 다음 판정이 된다
+  const names = activity.verdicts;
+  const lines = spec.lines.map((t, k) => {
+    const lv = spec.invert ? spec.lines.length - k : k + 1;
+    const word = names[Math.min(3, lv)].split(' ')[1];
+    return `<line x1="${P.l}" x2="${W - P.r}" y1="${y(t)}" y2="${y(t)}" class="g-th"/>
+      <text x="${P.l - 6}" y="${y(t) + 4}" class="g-tick" text-anchor="end">${t}</text>
+      <text x="${P.l + 4}" y="${y(t) - 4}" class="g-mean">${spec.invert ? '이 아래' : '이 위'} ${word}</text>`;
+  }).join('');
+  let sep = '', prev = null;
+  hours.forEach((h, k) => {
+    if (h.day !== prev) {
+      const L = local(h.ms, data.offset);
+      sep += `<line x1="${P.l + CW * k}" x2="${P.l + CW * k}" y1="${P.t - 14}" y2="${H - P.b}" class="g-day"/><text x="${P.l + CW * k + 4}" y="${P.t - 6}" class="g-dayl">${L.m}/${L.d}(${L.wd})</text>`;
+      prev = h.day;
+    }
+  });
+  const pts = vals.map((v, k) => (v == null ? null : `${x(k)},${y(v)}`)).filter(Boolean).join(' ');
+  const marks = spec.bars
+    ? vals.map((v, k) => v ? `<rect x="${x(k) - CW * 0.3}" y="${y(v)}" width="${CW * 0.6}" height="${y(0) - y(v)}" class="g-bar"/>` : '').join('')
+    : `<polyline points="${pts}" class="g-line"/>`;
+  const labels = vals.map((v, k) => v == null ? '' : `<circle cx="${x(k)}" cy="${y(v)}" r="3" class="g-dot"/><text x="${x(k)}" y="${y(v) - 8}" class="g-val" text-anchor="middle">${Math.round(v * 10) / 10}</text>`).join('');
+  const blocked = hours.map((h, k) => h.blockedAt === 0 ? `<rect x="${P.l + CW * k}" y="${P.t}" width="${CW}" height="${H - P.t - P.b}" fill="url(#hatchF)"/>` : '').join('');
+  const ticks = hours.map((h, k) => `<text x="${x(k)}" y="${H - P.b + 16}" class="g-tick" text-anchor="middle">${local(h.ms, data.offset).h}</text>`).join('');
+  const wrap = document.createElement('div');
+  wrap.className = 'fullchart';
+  wrap.innerHTML = `<div class="fc-scroll"><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(spec.label)} 7일 시간별 값">
+      <defs><pattern id="hatchF" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" class="g-hatch"/></pattern></defs>
+      ${blocked}${sep}${lines}${marks}${labels}${ticks}
+      <text x="${P.l}" y="${H - 6}" class="g-tick">시(현지 시각) · 단위 ${spec.unit}</text>
+    </svg></div>
+    <p class="note">빗금은 ${esc(activity.gates[0].name)} 관문에서 막힌 시간입니다. 옆으로 밀어 7일을 봅니다.</p>`;
+  return wrap;
 }

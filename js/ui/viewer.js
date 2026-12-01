@@ -2,8 +2,9 @@
 // 지도와 3D 하늘은 같은 요소를 그대로 옮겨 와서(상태 유지) 크게 보여 주고, 닫으면 제자리로 돌려놓는다.
 
 export function openViewer({ title, node, onResize, zoomable = false }) {
+  // 화면에 있던 요소면 자리표를 남기고 옮겨 온다(상태 유지). 새로 만든 요소면 그대로 띄운다.
   const home = node.parentNode, mark = document.createComment('viewer');
-  home.replaceChild(mark, node);
+  if (home) home.replaceChild(mark, node);
   const ov = document.createElement('div');
   ov.className = 'viewer'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', title);
   ov.innerHTML = `<div class="viewer-bar"><b>${title}</b><button class="icon-btn" aria-label="닫기"><i class="ph ph-x"></i></button></div><div class="viewer-body"></div>`;
@@ -17,7 +18,8 @@ export function openViewer({ title, node, onResize, zoomable = false }) {
   requestAnimationFrame(() => onResize?.());
   const close = () => {
     undo(); node.classList.remove('in-viewer'); node.style.transform = '';
-    mark.parentNode.replaceChild(node, mark); ov.remove(); document.body.style.overflow = '';
+    if (home && mark.parentNode) mark.parentNode.replaceChild(node, mark); else node.remove();
+    ov.remove(); document.body.style.overflow = '';
     document.removeEventListener('keydown', onKey);
     requestAnimationFrame(() => onResize?.());
   };
