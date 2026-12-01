@@ -143,6 +143,8 @@ export async function mountMap(el, { places = [], dark, onPick, onPlace, center,
   if (pickable) map.on('click', e => {
     // 추천 장소 점을 누른 경우는 그 점이 처리한다(지도 클릭으로 좌표 핀을 찍지 않는다)
     if (e.originalEvent?.target?.closest?.('.pin')) return;
+    // 말풍선이 열려 있으면 이 누름은 '닫기'로만 쓴다(다른 곳으로 이동하지 않는다)
+    if (bubbleP && bubbleP.isOpen()) { bubbleP.remove(); return; }
     if (map.getLayer('dirs-line') && map.queryRenderedFeatures(e.point, { layers: ['dirs-line'] }).length) return;
     const { lat, lng } = e.lngLat;
     if (!picked) { const m = document.createElement('div'); m.className = 'pick-pin'; m.innerHTML = '<i class="ph ph-map-pin"></i>'; picked = new window.maplibregl.Marker({ element: m, anchor: 'bottom' }); }
@@ -212,7 +214,13 @@ export async function mountMap(el, { places = [], dark, onPick, onPlace, center,
     },
     clearPick() { picked?.remove(); },
     // 점 옆 말풍선. 내용은 나중에 바꿀 수 있게 팝업을 돌려준다.
-    bubble(lngLat, html) { if (bubbleP) { bubbleP.off('close', onBubbleClose); bubbleP.remove(); } bubbleP = new window.maplibregl.Popup({ closeButton: true, offset: 14, maxWidth: '300px', className: 'bubble' }).setLngLat(lngLat).setHTML(html).addTo(map); bubbleP.on('close', onBubbleClose); return bubbleP; },
+    bubble(lngLat, html) {
+      if (bubbleP) { bubbleP.off('close', onBubbleClose); bubbleP.remove(); }
+      // 작은 지도에서 말풍선이 잘리지 않게: 점을 화면 아래쪽으로 옮겨 위로 펼칠 자리를 만든다
+      const h = el.clientHeight; map.easeTo({ center: lngLat, offset: [0, Math.min(110, h * 0.3)], duration: 300 });
+      bubbleP = new window.maplibregl.Popup({ closeButton: true, closeOnClick: false, offset: 14, maxWidth: '300px', className: 'bubble', anchor: 'bottom' }).setLngLat(lngLat).setHTML(html).addTo(map);
+      bubbleP.on('close', onBubbleClose); return bubbleP;
+    },
     world() { map.flyTo({ center: [127, 25], zoom: 1.4, pitch: 0, duration: 1200 }); },
     popup(lngLat, html) { new window.maplibregl.Popup({ closeButton: false, offset: 30 }).setLngLat(lngLat).setHTML(html).addTo(map); },
     bounds() { const b = map.getBounds(); return { w: b.getWest(), e: b.getEast(), s: b.getSouth(), n: b.getNorth() }; },
