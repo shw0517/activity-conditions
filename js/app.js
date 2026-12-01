@@ -1,15 +1,25 @@
 // 화면 흐름: 앱 이름 → 장소(지도)로 볼까/활동으로 볼까 → 상세(판정 → 시간 프로필 → 관문별 근거 → 그림)
 // 앱 화면 글은 정보 전달용이다: 결론은 "~입니다"체, 근거는 개조식.
-import { PLACES, placeById, pointId } from './places.js';
-import { ACTIVITIES, activityById } from './activities/index.js';
-import { fetchConditions, SOURCE_CREDIT } from './sources/openmeteo.js';
-import { derive, buildDays, nextSummary, bestWindow, summarize, LEVELS, local, hhmm } from './engine/engine.js';
-import { lineChart, compass, tideChart, skyChart, nightFacts } from './ui/graphics.js';
-import { mountMap } from './ui/map.js';
-import { openViewer } from './ui/viewer.js';
-import { moonPos, gcPos } from './engine/astro.js';
+import { PLACES, placeById, pointId } from './places.js?v=20261201152746';
+import { ACTIVITIES, activityById } from './activities/index.js?v=20261201152746';
+import { fetchConditions, SOURCE_CREDIT } from './sources/openmeteo.js?v=20261201152746';
+import { derive, buildDays, nextSummary, bestWindow, summarize, LEVELS, local, hhmm } from './engine/engine.js?v=20261201152746';
+import { lineChart, compass, tideChart, skyChart, nightFacts } from './ui/graphics.js?v=20261201152746';
+import { mountMap } from './ui/map.js?v=20261201152746';
+import { openViewer } from './ui/viewer.js?v=20261201152746';
+import { moonPos, gcPos } from './engine/astro.js?v=20261201152746';
 
 const APP_NAME = '액티비티 조건';   // 가칭
+const BUILD = '20261201152746';   // tools/stamp.py 가 올릴 때마다 바꾼다
+
+// 새 버전 확인: 폰이 옛 파일을 들고 있으면 알리고, 누르면 새 주소로 다시 연다(주소가 바뀌면 새로 받는다)
+if (BUILD !== 'dev') fetch(`version.json?t=${Date.now()}`, { cache: 'no-store' }).then(r => r.json()).then(({ v }) => {
+  if (v === BUILD) return;
+  const b = document.createElement('button');
+  b.className = 'update-bar'; b.textContent = '새 버전이 있습니다. 눌러서 새로고침';
+  b.onclick = () => location.replace(`${location.pathname}?v=${v}${location.hash}`);
+  document.body.appendChild(b);
+}).catch(() => {});
 const $app = document.getElementById('app');
 const FRESH_MIN = 60;
 const CACHE = 'data3:';
@@ -299,7 +309,7 @@ async function detail(pid, aid) {
       <div class="tools"><button data-look="gc">${icon('star-four')}은하수 중심 쪽</button><button data-look="moon">${icon('moon')}달 쪽</button><button data-big>${icon('arrows-out')}크게 보기</button></div>
       <p class="note">선택한 시간의 하늘입니다. 별 배경: NASA/GSFC Scientific Visualization Studio, Gaia DR2: ESA/Gaia/DPAC. 지형은 반영하지 않습니다.</p>`;
     const box = skyEl.querySelector('.sky3d');
-    import('./ui/sky3d.js').then(m => m.mountSky(box, { lat: p.lat, lon: p.lon, ms: curMs }))
+    import('./ui/sky3d.js?v=20261201152746').then(m => m.mountSky(box, { lat: p.lat, lon: p.lon, ms: curMs }))
       .then(c => { box.querySelector('.skel')?.remove(); skyCtl = c; c.setTime(curMs); })
       .catch(() => { skyFailed = true; skyEl.remove(); skyEl = null; render(); });
     skyEl.querySelector('[data-look="gc"]').onclick = () => { const g = gcPos(curMs, p.lat, p.lon); skyCtl?.lookAt(g.altitude, g.azimuth); };
