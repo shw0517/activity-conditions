@@ -8,6 +8,28 @@ const LAYERS = {
   sat: { tiles: [`${GIBS}/BlueMarble_NextGeneration/default/2004-08-01/GoogleMapsCompatible_Level8/{z}/{y}/{x}.jpeg`], maxzoom: 8, attribution: 'NASA GIBS Blue Marble' },
   lights: { tiles: [`${GIBS}/VIIRS_Black_Marble/default/2016-01-01/GoogleMapsCompatible_Level8/{z}/{y}/{x}.png`], maxzoom: 8, attribution: 'NASA GIBS Black Marble' },
 };
+// 구름 위성(적외선, 10분 간격, 약 30~40분 지연): 히마와리(아시아·태평양) + GOES 동·서(미주). 근거: reports/별자리·구름위성·태풍 자료 약관
+const CLOUD_IDS = ['Himawari_AHI_Band13_Clean_Infrared', 'GOES-East_ABI_Band13_Clean_Infrared', 'GOES-West_ABI_Band13_Clean_Infrared'];
+const cloudTiles = (id, t) => [`${GIBS}/${id}/default/${t}/GoogleMapsCompatible_Level6/{z}/{y}/{x}.png`];
+const iso10 = ms => new Date(Math.floor(ms / 600e3) * 600e3).toISOString().slice(0, 17) + '00Z';
+// 가장 최근에 올라온 위성 시각을 찾는다(미래 시각은 404라서 10분씩 거슬러 간다)
+export async function latestCloudTime() {
+  let t = Date.now() - 20 * 60e3;
+  for (let k = 0; k < 12; k++, t -= 600e3) {
+    const r = await fetch(cloudTiles(CLOUD_IDS[0], iso10(t))[0].replace('{z}/{y}/{x}', '0/0/0')).catch(() => null);
+    if (r?.ok) return Math.floor(t / 600e3) * 600e3;
+  }
+  return Math.floor((Date.now() - 60 * 60e3) / 600e3) * 600e3;
+}
+// 지금 활동 중인 열대저기압(태풍): GDACS(EC JRC) GeoJSON. 상업 이용 문장이 없어 시험용으로만 쓴다.
+async function storms() {
+  const r = await fetch('https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH?eventlist=TC');
+  if (!r.ok) return [];
+  const j = await r.json();
+  return (j.features || []).filter(f => f.properties?.iscurrent === true || f.properties?.iscurrent === 'true')
+    .map(f => ({ type: 'Feature', geometry: f.geometry, properties: { name: f.properties.name || f.properties.eventname || '열대저기압', level: f.properties.alertlevel || '' } }));
+}
+
 const DEM = {
   type: 'raster-dem', encoding: 'terrarium', tileSize: 256, maxzoom: 15,
   tiles: ['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],
@@ -41,10 +63,12 @@ export async function mountMap(el, { places = [], dark, onPick, center, zoom, pi
     center: center ? [center.lon, center.lat] : [125, 22], zoom: zoom ?? (center ? 9 : 2.2),
     attributionControl: { compact: true }, maxPitch: 80,
   });
+  el.__map = map; // 디버그용
   map.addControl(new window.maplibregl.NavigationControl({ visualizePitch: true }), 'top-right');
   if (pickable) map.addControl(new window.maplibregl.GeolocateControl({ positionOptions: { enableHighAccuracy: false } }), 'top-right');
 
-  const ready = new Promise(res => map.on('load', res));
+  // 타일이 다 받아질 때(load)까지 기다리지 않고, 스타일만 준비되면 바로 층을 얹는다
+  const ready = new Promise(res => { let done = false; const go = () => { if (!done && map.isStyleLoaded()) { done = true; res(); } }; map.on('style.load', go); map.on('styledata', go); map.on('load', go); });
   ready.then(() => {
     try { map.setProjection({ type: 'globe' }); } catch { /* 구버전 브라우저는 평면 */ }
     // 출처 표시는 접어 둔다(ⓘ를 누르면 펼쳐짐). 작은 지도를 가리지 않게.
@@ -53,6 +77,15 @@ export async function mountMap(el, { places = [], dark, onPick, center, zoom, pi
       map.addSource(id, { type: 'raster', tiles: src.tiles, tileSize: 256, maxzoom: src.maxzoom, attribution: src.attribution });
       map.addLayer({ id, type: 'raster', source: id, layout: { visibility: 'none' }, paint: { 'raster-opacity': id === 'lights' ? 0.85 : 1 } });
     }
+    const t0 = iso10(Date.now() - 60 * 60e3);
+    for (const id of CLOUD_IDS) {
+      map.addSource(id, { type: 'raster', tiles: cloudTiles(id, t0), tileSize: 256, maxzoom: 6, attribution: 'NASA GIBS, 위성: JMA Himawari / NOAA GOES' });
+      map.addLayer({ id, type: 'raster', source: id, layout: { visibility: 'none' }, paint: { 'raster-opacity': 0.75, 'raster-fade-duration': 0 } });
+    }
+    map.addSource('storms', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+    map.addLayer({ id: 'storms', type: 'circle', source: 'storms', layout: { visibility: 'none' }, paint: { 'circle-radius': 9, 'circle-color': '#d93025', 'circle-stroke-color': '#ffffff', 'circle-stroke-width': 2 } });
+    map.addLayer({ id: 'storms-label', type: 'symbol', source: 'storms', layout: { visibility: 'none', 'text-field': ['get', 'name'], 'text-size': 12, 'text-offset': [0, 1.4], 'text-font': ['Noto Sans Bold'] },
+      paint: { 'text-color': '#d93025', 'text-halo-color': '#ffffff', 'text-halo-width': 2 } });
     map.addSource('dem', DEM);
     map.addSource('dirs', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
     map.addLayer({ id: 'dirs-line', type: 'line', source: 'dirs', paint: {
@@ -90,8 +123,18 @@ export async function mountMap(el, { places = [], dark, onPick, center, zoom, pi
   let terrainOn = false, lastDirs = null;
   return {
     map, ready,
-    setLayer(id) { for (const k of Object.keys(LAYERS)) if (map.getLayer(k)) map.setLayoutProperty(k, 'visibility', k === id ? 'visible' : 'none'); },
+    setLayer(id) {
+      ready.then(() => {
+        for (const k of Object.keys(LAYERS)) if (map.getLayer(k)) map.setLayoutProperty(k, 'visibility', k === id ? 'visible' : 'none');
+        const cl = id === 'clouds' ? 'visible' : 'none';
+        for (const k of [...CLOUD_IDS, 'storms', 'storms-label']) if (map.getLayer(k)) map.setLayoutProperty(k, 'visibility', cl);
+      });
+    },
+    // 구름 위성 시각 바꾸기(재생에도 쓴다)
+    setCloudTime(ms) { ready.then(() => { for (const id of CLOUD_IDS) map.getSource(id)?.setTiles(cloudTiles(id, iso10(ms))); }); },
+    async loadStorms() { const f = await storms().catch(() => []); await ready; map.getSource('storms')?.setData({ type: 'FeatureCollection', features: f }); return f; },
     toggleTerrain(on = !terrainOn) {
+      if (!map.getSource('dem')) return terrainOn;
       terrainOn = on;
       if (on) {
         map.setTerrain({ source: 'dem', exaggeration: 1.5 });

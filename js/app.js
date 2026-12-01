@@ -1,16 +1,16 @@
 // 화면 흐름: 앱 이름 → 장소(지도)로 볼까/활동으로 볼까 → 상세(판정 → 시간 프로필 → 관문별 근거 → 그림)
 // 앱 화면 글은 정보 전달용이다: 결론은 "~입니다"체, 근거는 개조식.
-import { PLACES, placeById, pointId } from './places.js?v=20261201155828';
-import { ACTIVITIES, activityById } from './activities/index.js?v=20261201155828';
-import { fetchConditions, SOURCE_CREDIT } from './sources/openmeteo.js?v=20261201155828';
-import { derive, buildDays, nextSummary, bestWindow, summarize, LEVELS, local, hhmm } from './engine/engine.js?v=20261201155828';
-import { lineChart, compass, tideChart, skyChart, nightFacts } from './ui/graphics.js?v=20261201155828';
-import { mountMap } from './ui/map.js?v=20261201155828';
-import { openViewer } from './ui/viewer.js?v=20261201155828';
-import { moonPos, gcPos } from './engine/astro.js?v=20261201155828';
+import { PLACES, placeById, pointId } from './places.js?v=20261201161057';
+import { ACTIVITIES, activityById } from './activities/index.js?v=20261201161057';
+import { fetchConditions, SOURCE_CREDIT } from './sources/openmeteo.js?v=20261201161057';
+import { derive, buildDays, nextSummary, bestWindow, summarize, LEVELS, local, hhmm } from './engine/engine.js?v=20261201161057';
+import { lineChart, compass, tideChart, skyChart, nightFacts } from './ui/graphics.js?v=20261201161057';
+import { mountMap, latestCloudTime } from './ui/map.js?v=20261201161057';
+import { openViewer } from './ui/viewer.js?v=20261201161057';
+import { moonPos, gcPos } from './engine/astro.js?v=20261201161057';
 
 const APP_NAME = '액티비티 조건';   // 가칭
-const BUILD = '20261201155828';   // tools/stamp.py 가 올릴 때마다 바꾼다
+const BUILD = '20261201161057';   // tools/stamp.py 가 올릴 때마다 바꾼다
 
 // 새 버전 확인: 폰이 옛 파일을 들고 있으면 알리고, 누르면 새 주소로 다시 연다(주소가 바뀌면 새로 받는다)
 if (BUILD !== 'dev') fetch(`version.json?t=${Date.now()}`, { cache: 'no-store' }).then(r => r.json()).then(({ v }) => {
@@ -87,7 +87,7 @@ function frame(title, body, { back = '#/choose', sub = '', wide = false } = {}) 
     <main class="${wide ? 'wide' : ''}">${body}</main>
     <footer class="foot">
       <p>정보 제공용 추정치입니다. 안전 판단의 단독 근거로 사용하지 마십시오.</p>
-      <p>자료: <a href="${SOURCE_CREDIT.url}" target="_blank" rel="noopener">${SOURCE_CREDIT.text}</a> · 천체 계산 astronomy-engine · 지도 OpenFreeMap, OpenMapTiles, OpenStreetMap · 위성 NASA GIBS</p>
+      <p>자료: <a href="${SOURCE_CREDIT.url}" target="_blank" rel="noopener">${SOURCE_CREDIT.text}</a> · 천체 계산 astronomy-engine · 지도 OpenFreeMap, OpenMapTiles, OpenStreetMap · 위성 We acknowledge the use of imagery provided by services from NASA's Global Imagery Browse Services (GIBS) · 구름 위성 JMA Himawari(가공), NOAA GOES · 열대저기압 GDACS (EC JRC) · 지형 Mapzen Terrain Tiles</p>
     </footer>`;
   document.getElementById('theme').onclick = () => { setTheme(next.id); route(); };
 }
@@ -112,7 +112,7 @@ async function places() {
     <div class="mapwrap">
       <div id="map" class="map"></div>
       <div class="map-ui top"><span class="seg" role="group" aria-label="한눈 지도">
-        <button data-quick="" class="on">기본</button><button data-quick="star">${icon('moon-stars')}오늘 밤 별 지도</button><button data-quick="sea">${icon('waves')}바다 상태</button>
+        <button data-quick="" class="on">기본</button><button data-quick="star">${icon('moon-stars')}오늘 밤 별 지도</button><button data-quick="sea">${icon('waves')}바다 상태</button><button data-quick="cloud">${icon('cloud')}구름·태풍</button>
       </span></div>
       <div class="map-ui bottom">
         <span class="seg" role="group" aria-label="지도 종류"><button data-layer="" class="on">지도</button><button data-layer="sat">위성</button><button data-layer="lights">야간 불빛</button></span>
@@ -147,11 +147,30 @@ async function places() {
     // 한눈 지도
     const lg = document.getElementById('qlegend');
     let quick = '', timer;
+    let play;
+    const cloudMode = async () => {
+      m.setGrid([]); lg.hidden = false; lg.innerHTML = '불러오는 중…';
+      const last = await latestCloudTime();
+      const frames = Array.from({ length: 12 }, (_, k) => last - (11 - k) * 600e3);
+      const hhmm2 = ms => new Date(ms).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit', hour12: false });
+      const show = k => { m.setCloudTime(frames[k]); lg.querySelector('.t').textContent = `${hhmm2(frames[k])} 관측`; };
+      const st = await m.loadStorms();
+      lg.innerHTML = `<b>구름 위성(적외선)</b> 흰색일수록 높고 차가운 구름입니다. <span class="t"></span> · 내 기기 시각 기준, 약 30~40분 전 관측.
+        ${st.length ? `<br><b style="color:#d93025">●</b> 활동 중인 열대저기압 ${st.length}개 (GDACS)` : '<br>현재 활동 중인 열대저기압 없음 (GDACS)'}
+        <br><button class="chipbtn" id="cplay">${icon('play')}최근 2시간 재생</button>`;
+      show(11);
+      lg.querySelector('#cplay').onclick = () => {
+        clearInterval(play); let k = 0;
+        play = setInterval(() => { show(k); if (++k >= frames.length) clearInterval(play); }, 700);
+      };
+    };
     const refresh = async () => {
+      clearInterval(play);
+      if (quick === 'cloud') return cloudMode();
       if (!quick) { m.setGrid([]); lg.hidden = true; return; }
       lg.hidden = false; lg.innerHTML = '불러오는 중…';
       try {
-        const { starGrid, seaGrid } = await import('./ui/quickmaps.js?v=20261201155828');
+        const { starGrid, seaGrid } = await import('./ui/quickmaps.js?v=20261201161057');
         const feats = quick === 'star' ? await starGrid(m.bounds()) : await seaGrid(m.bounds());
         m.setGrid(feats);
         lg.innerHTML = quick === 'star'
@@ -162,10 +181,10 @@ async function places() {
     document.querySelectorAll('[data-quick]').forEach(b => b.onclick = () => {
       quick = b.dataset.quick;
       document.querySelectorAll('[data-quick]').forEach(x => x.classList.toggle('on', x === b));
-      setLayer(quick === 'star' ? 'lights' : '');
+      setLayer(quick === 'star' ? 'lights' : quick === 'cloud' ? 'clouds' : '');
       refresh();
     });
-    m.onMoveEnd(() => { clearTimeout(timer); if (quick) timer = setTimeout(refresh, 500); });
+    m.onMoveEnd(() => { clearTimeout(timer); if (quick && quick !== 'cloud') timer = setTimeout(refresh, 500); });
   } catch (e) { document.getElementById('map').innerHTML = `<p class="err">${esc(e.message)}</p>`; }
 }
 
@@ -342,7 +361,7 @@ async function detail(pid, aid) {
       </div>
       <p class="note">선택한 시간의 하늘입니다. 지평선 아래 흙빛 부분은 땅에 가려 보이지 않는 하늘입니다. 카메라 보기는 휴대폰에서 방향 센서와 카메라 허락이 필요하며, 나침반 오차로 몇 도 어긋날 수 있습니다. 별 배경: NASA/GSFC Scientific Visualization Studio, Gaia DR2: ESA/Gaia/DPAC.</p>`;
     const wrap = skyEl.querySelector('.skywrap'), box = skyEl.querySelector('.sky3d');
-    import('./ui/sky3d.js?v=20261201155828').then(m => m.mountSky(box, { lat: p.lat, lon: p.lon, ms: curMs }))
+    import('./ui/sky3d.js?v=20261201161057').then(m => m.mountSky(box, { lat: p.lat, lon: p.lon, ms: curMs }))
       .then(c => { box.querySelector('.skel')?.remove(); skyCtl = c; c.setTime(curMs); })
       .catch(() => { skyFailed = true; skyEl.remove(); skyEl = null; render(); });
     const modeBtns = skyEl.querySelectorAll('[data-mode]');
@@ -380,7 +399,7 @@ async function detail(pid, aid) {
         <div class="map small"></div>
         <div class="map-ui top"><span class="chips-row">${focus}</span></div>
         <div class="map-ui bottom">
-          <span class="seg" role="group" aria-label="지도 종류"><button data-layer="" class="on">지도</button><button data-layer="sat">위성</button><button data-layer="lights">야간 불빛</button></span>
+          <span class="seg" role="group" aria-label="지도 종류"><button data-layer="" class="on">지도</button><button data-layer="sat">위성</button><button data-layer="lights">야간 불빛</button><button data-layer="clouds">구름</button></span>
           <span class="btns"><button class="fab" data-terrain aria-pressed="false" title="3D 지형">${icon('mountains')}</button><button class="fab" data-big title="크게 보기">${icon('arrows-out')}</button></span>
         </div>
       </div>
@@ -388,7 +407,10 @@ async function detail(pid, aid) {
     const mapDiv = mapEl.querySelector('.map'), box = mapEl.querySelector('.mapbox');
     mountMap(mapDiv, { center: { lat: p.lat, lon: p.lon }, zoom: 10, dark: isDark(), pickable: false, places: [{ ...p, name: p.name }] }).then(c => {
       mapCtl = c; updateOverlays(curHour);
-      box.querySelectorAll('[data-layer]').forEach(b => b.onclick = () => { box.querySelectorAll('[data-layer]').forEach(x => x.classList.toggle('on', x === b)); c.setLayer(b.dataset.layer); });
+      box.querySelectorAll('[data-layer]').forEach(b => b.onclick = async () => {
+        box.querySelectorAll('[data-layer]').forEach(x => x.classList.toggle('on', x === b)); c.setLayer(b.dataset.layer);
+        if (b.dataset.layer === 'clouds') { c.setCloudTime(await latestCloudTime()); c.loadStorms(); }
+      });
       box.querySelector('[data-terrain]').onclick = e => { const on = c.toggleTerrain(); e.currentTarget.setAttribute('aria-pressed', on); e.currentTarget.classList.toggle('on', on); };
       box.querySelectorAll('[data-focus]').forEach(b => b.onclick = () => c.focusDirection(b.dataset.focus));
     }).catch(err => { mapDiv.innerHTML = `<p class="err" style="padding:16px">${esc(err.message)}</p>`; });
