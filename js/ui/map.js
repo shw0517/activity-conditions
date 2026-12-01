@@ -72,7 +72,9 @@ function setSky(map, base) {
   } catch { /* 대기 효과를 못 쓰는 브라우저 */ }
 }
 
-export async function mountMap(el, { places = [], dark, onPick, onPlace, center, zoom, pickable = true }) {
+// 종목 색(점 색). 여러 종목인 장소는 첫 종목 색.
+export const ACT_COLOR = { diving: '#1a73e8', scuba: '#12b5cb', astrophoto: '#8e6bd8', camping: '#e37400', hike: '#188038', surf: '#00a38c', fishing: '#9c6b4e', paraglide: '#f4511e', skydive: '#d81b60', aviation: '#3f51b5', drone: '#e8a400' };
+export async function mountMap(el, { places = [], dark, onPick, onPlace, center, zoom, pickable = true, cluster = false }) {
   await loadLib();
   let base = dark ? 'dark' : 'light', overlay = '', cloudTime = Date.now() - 60 * 60e3;
   let bubbleP = null, lastDirs = null, gridData = { type: 'FeatureCollection', features: [] }, field = null, stormData = { type: 'FeatureCollection', features: [] }, terrainOn = false;
@@ -119,6 +121,7 @@ export async function mountMap(el, { places = [], dark, onPick, onPlace, center,
     map.addSource('grid', { type: 'geojson', data: gridData });
     map.addLayer({ id: 'grid-dot', type: 'circle', source: 'grid', paint: {
       'circle-color': ['get', 'color'], 'circle-radius': 7, 'circle-stroke-color': '#ffffff', 'circle-stroke-width': 2 } });
+    if (cluster) addPlaceLayers();
     // 다시 깔린 경우 이전 상태를 되살린다
     applyOverlay(); if (field) placeField(field); if (lastDirs) setDirs(lastDirs.c, lastDirs.dirs);
     if (terrainOn) { terrainOn = false; api.toggleTerrain(true); }
@@ -132,7 +135,39 @@ export async function mountMap(el, { places = [], dark, onPick, onPlace, center,
     new window.maplibregl.Popup({ closeButton: false }).setLngLat(e.lngLat).setHTML(`<b>${f.properties.label}</b><br>${f.properties.info || ''}`).addTo(map);
   });
 
-  for (const p of places) {
+  // ----- 장소 점: 묶음(클러스터)으로 그린다. 멀리서 보면 숫자 원, 가까이 가면 종목 색 점과 이름 -----
+  let placeList = places, placeFilter = null;
+  const toFeatures = () => ({ type: 'FeatureCollection', features: placeList.filter(p => !placeFilter || (p.acts || []).some(a => placeFilter.includes(a))).map(p => {
+    const acts = p.acts || [], main = (placeFilter && acts.find(a => placeFilter.includes(a))) || acts[0];
+    return { type: 'Feature', properties: { id: p.id, name: p.name, color: ACT_COLOR[main] || '#5f6368' }, geometry: { type: 'Point', coordinates: [p.lon, p.lat] } };
+  }) });
+  function addPlaceLayers() {
+    if (map.getSource('places')) return;
+    map.addSource('places', { type: 'geojson', data: toFeatures(), cluster: true, clusterRadius: 42, clusterMaxZoom: 9 });
+    const halo = base === 'light' ? '#ffffff' : '#111418';
+    map.addLayer({ id: 'pl-cluster', type: 'circle', source: 'places', filter: ['has', 'point_count'], paint: {
+      'circle-color': base === 'light' ? '#1f2937' : '#e8eaed', 'circle-opacity': 0.88,
+      'circle-radius': ['step', ['get', 'point_count'], 14, 10, 18, 30, 23, 100, 28], 'circle-stroke-color': halo, 'circle-stroke-width': 2 } });
+    map.addLayer({ id: 'pl-count', type: 'symbol', source: 'places', filter: ['has', 'point_count'], layout: { 'text-field': ['get', 'point_count_abbreviated'], 'text-size': 12, 'text-font': ['Noto Sans Bold'], 'text-allow-overlap': true },
+      paint: { 'text-color': base === 'light' ? '#ffffff' : '#111418' } });
+    map.addLayer({ id: 'pl-point', type: 'circle', source: 'places', filter: ['!', ['has', 'point_count']], paint: {
+      'circle-color': ['get', 'color'], 'circle-radius': ['interpolate', ['linear'], ['zoom'], 3, 6, 10, 9], 'circle-stroke-color': halo, 'circle-stroke-width': 2 } });
+    map.addLayer({ id: 'pl-label', type: 'symbol', source: 'places', filter: ['!', ['has', 'point_count']], minzoom: 7, layout: {
+      'text-field': ['get', 'name'], 'text-size': 12, 'text-font': ['Noto Sans Regular'], 'text-offset': [0, 1.1], 'text-anchor': 'top', 'text-optional': true },
+      paint: { 'text-color': base === 'light' ? '#202124' : '#e8eaed', 'text-halo-color': halo, 'text-halo-width': 1.6 } });
+  }
+  if (cluster) {
+    map.on('click', 'pl-cluster', async e => {
+      const f = e.features[0]; const z = await map.getSource('places').getClusterExpansionZoom(f.properties.cluster_id);
+      quietUntil = Date.now() + 600; map.easeTo({ center: f.geometry.coordinates, zoom: Math.min(z + 0.3, 14) });
+    });
+    map.on('click', 'pl-point', e => {
+      const id = e.features[0].properties.id, p = placeList.find(x => x.id === id); if (!p) return;
+      quietUntil = Date.now() + 300; picked?.remove(); (onPlace || onPick)?.({ lat: p.lat, lon: p.lon, place: p });
+    });
+    for (const l of ['pl-cluster', 'pl-point']) { map.on('mouseenter', l, () => (map.getCanvas().style.cursor = 'pointer')); map.on('mouseleave', l, () => (map.getCanvas().style.cursor = '')); }
+  }
+  for (const p of (cluster ? [] : places)) {
     const dot = document.createElement('button');
     dot.className = 'pin'; dot.setAttribute('aria-label', p.name); dot.title = p.name;
     dot.addEventListener('click', e => { e.stopPropagation(); picked?.remove(); (onPlace || onPick)?.({ lat: p.lat, lon: p.lon, place: p }); });
@@ -143,6 +178,7 @@ export async function mountMap(el, { places = [], dark, onPick, onPlace, center,
   if (pickable) map.on('click', e => {
     // 추천 장소 점을 누른 경우는 그 점이 처리한다(지도 클릭으로 좌표 핀을 찍지 않는다)
     if (e.originalEvent?.target?.closest?.('.pin')) return;
+    if (cluster && map.getLayer('pl-point') && map.queryRenderedFeatures(e.point, { layers: ['pl-point', 'pl-cluster'] }).length) return;
     if (Date.now() < quietUntil) return; // 검색 직후 들어오는 누름은 무시
     // 말풍선이 열려 있으면 이 누름은 '닫기'로만 쓴다(다른 곳으로 이동하지 않는다)
     if (bubbleP && bubbleP.isOpen()) { bubbleP.remove(); return; }
@@ -179,6 +215,9 @@ export async function mountMap(el, { places = [], dark, onPick, onPlace, center,
   }
 
   const api = {
+    // 종목 고르기: null 이면 전부. 묶음은 고른 종목 장소만으로 다시 계산된다
+    setPlaceFilter(acts) { placeFilter = acts && acts.length ? acts : null; map.getSource('places')?.setData(toFeatures()); },
+    setPlaces(list) { placeList = list; map.getSource('places')?.setData(toFeatures()); },
     map, ready,
     get base() { return base; },
     // 바탕 지도: light / dark / sat(위성 사진). 앱 화면 모드와 따로 고른다.
@@ -224,6 +263,7 @@ export async function mountMap(el, { places = [], dark, onPick, onPlace, center,
       bubbleP = new window.maplibregl.Popup({ closeButton: true, closeOnClick: false, offset: 14, maxWidth: '300px', className: 'bubble', anchor: 'bottom' }).setLngLat(lngLat).setHTML(html).addTo(map);
       bubbleP.on('close', onBubbleClose); return bubbleP;
     },
+    zoomTo(z) { map.easeTo({ zoom: z, duration: 900 }); },
     world() { map.flyTo({ center: [127, 25], zoom: 1.4, pitch: 0, duration: 1200 }); },
     popup(lngLat, html) { new window.maplibregl.Popup({ closeButton: false, offset: 30 }).setLngLat(lngLat).setHTML(html).addTo(map); },
     bounds() { const b = map.getBounds(); return { w: b.getWest(), e: b.getEast(), s: b.getSouth(), n: b.getNorth() }; },

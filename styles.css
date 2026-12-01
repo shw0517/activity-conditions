@@ -681,3 +681,16 @@ input[type=number] { -moz-appearance: textfield; appearance: textfield; }
 .rules li { display: grid; grid-template-columns: auto 1fr; gap: 8px; align-items: baseline; font-size: var(--fs-sm); line-height: 1.5; }
 .rules .tag { font-size: var(--fs-xs); font-weight: 650; padding: 1px 8px; border-radius: 999px; background: color-mix(in srgb, var(--warn) 18%, transparent); color: var(--warn); }
 .rules a { text-decoration: underline; color: var(--fg-3); font-size: var(--fs-xs); }
+/* 지도 종목 고르기 줄 */
+.map-ui.filters { top: 108px; left: 10px; right: 56px; pointer-events: none; }
+.actfilter { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; pointer-events: auto; padding: 2px; }
+.actfilter::-webkit-scrollbar { display: none; }
+.actfilter button { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--fg); font: 600 12px var(--font); box-shadow: 0 1px 4px rgba(0,0,0,.18); cursor: pointer; }
+.actfilter button i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.actfilter button.on { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+/* 지도 위 안내(전체 화면에서도 보이게) */
+.map-ui.note { left: 50%; transform: translateX(-50%); bottom: 64px; z-index: 3; display: flex; align-items: center; gap: 10px; max-width: min(92%, 560px); padding: 10px 12px; border-radius: 12px; background: color-mix(in srgb, var(--surface) 92%, transparent); border: 1px solid var(--line-strong); box-shadow: 0 4px 18px rgba(0,0,0,.25); font-size: var(--fs-sm); color: var(--fg); }
+.map-ui.note[hidden] { display: none; }
+.map-ui.note .chipbtn { flex: 0 0 auto; }
+.map-ui.note { width: min(92%, 560px); right: auto; top: auto; }
+.map-ui.note > span { flex: 1; min-width: 0; line-height: 1.5; }
