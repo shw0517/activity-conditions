@@ -1,16 +1,16 @@
 // 화면 흐름: 앱 이름 → 장소(지도)로 볼까/활동으로 볼까 → 상세(판정 → 시간 프로필 → 관문별 근거 → 그림)
 // 앱 화면 글은 정보 전달용이다: 결론은 "~입니다"체, 근거는 개조식.
-import { PLACES, placeById, pointId } from './places.js?v=20261201152746';
-import { ACTIVITIES, activityById } from './activities/index.js?v=20261201152746';
-import { fetchConditions, SOURCE_CREDIT } from './sources/openmeteo.js?v=20261201152746';
-import { derive, buildDays, nextSummary, bestWindow, summarize, LEVELS, local, hhmm } from './engine/engine.js?v=20261201152746';
-import { lineChart, compass, tideChart, skyChart, nightFacts } from './ui/graphics.js?v=20261201152746';
-import { mountMap } from './ui/map.js?v=20261201152746';
-import { openViewer } from './ui/viewer.js?v=20261201152746';
-import { moonPos, gcPos } from './engine/astro.js?v=20261201152746';
+import { PLACES, placeById, pointId } from './places.js?v=20261201155828';
+import { ACTIVITIES, activityById } from './activities/index.js?v=20261201155828';
+import { fetchConditions, SOURCE_CREDIT } from './sources/openmeteo.js?v=20261201155828';
+import { derive, buildDays, nextSummary, bestWindow, summarize, LEVELS, local, hhmm } from './engine/engine.js?v=20261201155828';
+import { lineChart, compass, tideChart, skyChart, nightFacts } from './ui/graphics.js?v=20261201155828';
+import { mountMap } from './ui/map.js?v=20261201155828';
+import { openViewer } from './ui/viewer.js?v=20261201155828';
+import { moonPos, gcPos } from './engine/astro.js?v=20261201155828';
 
 const APP_NAME = '액티비티 조건';   // 가칭
-const BUILD = '20261201152746';   // tools/stamp.py 가 올릴 때마다 바꾼다
+const BUILD = '20261201155828';   // tools/stamp.py 가 올릴 때마다 바꾼다
 
 // 새 버전 확인: 폰이 옛 파일을 들고 있으면 알리고, 누르면 새 주소로 다시 연다(주소가 바뀌면 새로 받는다)
 if (BUILD !== 'dev') fetch(`version.json?t=${Date.now()}`, { cache: 'no-store' }).then(r => r.json()).then(({ v }) => {
@@ -109,12 +109,17 @@ function choose() {
 
 async function places() {
   frame('장소', `
-    <div class="mapwrap"><div id="map" class="map"></div>
-      <div class="maplayers seg" role="group" aria-label="지도 종류">
-        <button data-layer="" class="on">지도</button><button data-layer="sat">위성</button><button data-layer="lights">야간 불빛</button>
+    <div class="mapwrap">
+      <div id="map" class="map"></div>
+      <div class="map-ui top"><span class="seg" role="group" aria-label="한눈 지도">
+        <button data-quick="" class="on">기본</button><button data-quick="star">${icon('moon-stars')}오늘 밤 별 지도</button><button data-quick="sea">${icon('waves')}바다 상태</button>
+      </span></div>
+      <div class="map-ui bottom">
+        <span class="seg" role="group" aria-label="지도 종류"><button data-layer="" class="on">지도</button><button data-layer="sat">위성</button><button data-layer="lights">야간 불빛</button></span>
+        <span class="btns"><button class="fab" data-terrain aria-pressed="false" title="3D 지형">${icon('mountains')}</button><button class="fab" data-big title="크게 보기">${icon('arrows-out')}</button></span>
       </div>
+      <div class="map-legend" id="qlegend" hidden></div>
     </div>
-    <div class="tools"><button data-terrain aria-pressed="false">${icon('mountains')}3D 지형</button><button data-big>${icon('arrows-out')}크게 보기</button></div>
     <p class="hint">지도에서 지점을 누르면 그 지점의 조건을 계산합니다. 축소하면 지구 전체가 3D로 보입니다.</p>
     <section id="pick" class="panel" hidden></section>
     <h2 class="sec-title">등록된 장소</h2>
@@ -130,16 +135,37 @@ async function places() {
       const acts = ACTIVITIES.filter(a => fits(a, p, data));
       pickEl.innerHTML = `<div class="panel-h"><h2>${esc(p.name)}</h2><small>${data.sea ? '해상 지점' : '육상 지점'}</small></div>
         <ul class="list">${acts.map(a => actRow(a, p, data)).join('') || '<li><div class="row muted">이 지점에서 계산할 수 있는 활동이 아직 없습니다.</div></li>'}</ul>`;
+      pickEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     } catch (e) { pickEl.innerHTML = `<p class="err" style="padding:16px">${esc(e.message)}</p>`; }
   };
   try {
     const m = await mountMap(document.getElementById('map'), { places: PLACES, dark: isDark(), onPick });
-    document.querySelectorAll('[data-layer]').forEach(b => b.onclick = () => {
-      document.querySelectorAll('[data-layer]').forEach(x => x.classList.toggle('on', x === b));
-      m.setLayer(b.dataset.layer);
-    });
+    const setLayer = id => { document.querySelectorAll('[data-layer]').forEach(x => x.classList.toggle('on', x.dataset.layer === id)); m.setLayer(id); };
+    document.querySelectorAll('[data-layer]').forEach(b => b.onclick = () => setLayer(b.dataset.layer));
     document.querySelector('[data-terrain]').onclick = e => { const on = m.toggleTerrain(); e.currentTarget.classList.toggle('on', on); e.currentTarget.setAttribute('aria-pressed', on); };
     document.querySelector('[data-big]').onclick = () => openViewer({ title: '장소 지도', node: document.querySelector('.mapwrap'), onResize: () => m.resize() });
+    // 한눈 지도
+    const lg = document.getElementById('qlegend');
+    let quick = '', timer;
+    const refresh = async () => {
+      if (!quick) { m.setGrid([]); lg.hidden = true; return; }
+      lg.hidden = false; lg.innerHTML = '불러오는 중…';
+      try {
+        const { starGrid, seaGrid } = await import('./ui/quickmaps.js?v=20261201155828');
+        const feats = quick === 'star' ? await starGrid(m.bounds()) : await seaGrid(m.bounds());
+        m.setGrid(feats);
+        lg.innerHTML = quick === 'star'
+          ? '<b>오늘 밤 23시</b> 어두운 땅 = 불빛 적음 · 흰 막 = 구름. 어둡고 막이 없는 곳이 별 보기 좋은 곳입니다.'
+          : '<b>파도</b> <i style="background:#188038"></i>잔잔 <i style="background:#f9ab00"></i>약간 <i style="background:#e8710a"></i>거침 <i style="background:#d93025"></i>높음';
+      } catch (e) { lg.textContent = e.message; }
+    };
+    document.querySelectorAll('[data-quick]').forEach(b => b.onclick = () => {
+      quick = b.dataset.quick;
+      document.querySelectorAll('[data-quick]').forEach(x => x.classList.toggle('on', x === b));
+      setLayer(quick === 'star' ? 'lights' : '');
+      refresh();
+    });
+    m.onMoveEnd(() => { clearTimeout(timer); if (quick) timer = setTimeout(refresh, 500); });
   } catch (e) { document.getElementById('map').innerHTML = `<p class="err">${esc(e.message)}</p>`; }
 }
 
@@ -298,69 +324,102 @@ async function detail(pid, aid) {
     updateOverlays(h);
   };
 
-  // ----- 3D 하늘 -----
+  // ----- 3D 하늘: 올려다보기 / 하늘 전체 / 카메라(AR). 도구는 하늘 안에 얹어 크게 보기에도 따라간다 -----
   let skyEl, skyCtl, skyFailed = false;
   function skyBox() {
     if (skyEl) return skyEl;
     skyEl = document.createElement('section');
     skyEl.className = 'panel';
     skyEl.innerHTML = `<div class="panel-h"><h2>하늘 보기</h2><small>끌어서 둘러보기, 두 손가락으로 확대</small></div>
-      <div class="sky3d"><div class="skel" style="padding:16px"><span></span></div></div>
-      <div class="tools"><button data-look="gc">${icon('star-four')}은하수 중심 쪽</button><button data-look="moon">${icon('moon')}달 쪽</button><button data-big>${icon('arrows-out')}크게 보기</button></div>
-      <p class="note">선택한 시간의 하늘입니다. 별 배경: NASA/GSFC Scientific Visualization Studio, Gaia DR2: ESA/Gaia/DPAC. 지형은 반영하지 않습니다.</p>`;
-    const box = skyEl.querySelector('.sky3d');
-    import('./ui/sky3d.js?v=20261201152746').then(m => m.mountSky(box, { lat: p.lat, lon: p.lon, ms: curMs }))
+      <div class="skywrap">
+        <div class="sky3d"><div class="skel" style="padding:16px"><span></span></div></div>
+        <div class="map-ui top"><span class="seg" role="group" aria-label="하늘 보기 방식">
+          <button data-mode="look" class="on">올려다보기</button><button data-mode="dome">하늘 전체</button><button data-mode="ar">${icon('camera')}카메라</button>
+        </span></div>
+        <div class="map-ui bottom right"><span class="btns">
+          <button class="fab" data-look="gc" title="은하수 중심 쪽 보기">${icon('star-four')}</button><button class="fab" data-look="moon" title="달 쪽 보기">${icon('moon')}</button><button class="fab" data-big title="크게 보기">${icon('arrows-out')}</button>
+        </span></div>
+      </div>
+      <p class="note">선택한 시간의 하늘입니다. 지평선 아래 흙빛 부분은 땅에 가려 보이지 않는 하늘입니다. 카메라 보기는 휴대폰에서 방향 센서와 카메라 허락이 필요하며, 나침반 오차로 몇 도 어긋날 수 있습니다. 별 배경: NASA/GSFC Scientific Visualization Studio, Gaia DR2: ESA/Gaia/DPAC.</p>`;
+    const wrap = skyEl.querySelector('.skywrap'), box = skyEl.querySelector('.sky3d');
+    import('./ui/sky3d.js?v=20261201155828').then(m => m.mountSky(box, { lat: p.lat, lon: p.lon, ms: curMs }))
       .then(c => { box.querySelector('.skel')?.remove(); skyCtl = c; c.setTime(curMs); })
       .catch(() => { skyFailed = true; skyEl.remove(); skyEl = null; render(); });
+    const modeBtns = skyEl.querySelectorAll('[data-mode]');
+    const markMode = id => modeBtns.forEach(x => x.classList.toggle('on', x.dataset.mode === id));
+    modeBtns.forEach(b => b.onclick = async () => {
+      if (!skyCtl) return;
+      const id = b.dataset.mode;
+      if (skyCtl.mode === 'ar' && id !== 'ar') skyCtl.stopAR();
+      if (id === 'ar') {
+        try { await skyCtl.startAR(); markMode('ar'); } catch (e) { alert(e.message); markMode(skyCtl.mode); }
+      } else { skyCtl.setMode(id); markMode(id); }
+    });
     skyEl.querySelector('[data-look="gc"]').onclick = () => { const g = gcPos(curMs, p.lat, p.lon); skyCtl?.lookAt(g.altitude, g.azimuth); };
     skyEl.querySelector('[data-look="moon"]').onclick = () => { const m = moonPos(curMs, p.lat, p.lon); skyCtl?.lookAt(m.altitude, m.azimuth); };
-    skyEl.querySelector('[data-big]').onclick = () => openViewer({ title: '하늘 보기', node: box, onResize: () => skyCtl?.resize() });
+    skyEl.querySelector('[data-big]').onclick = () => openViewer({ title: '하늘 보기', node: wrap, onResize: () => skyCtl?.resize() });
     return skyEl;
   }
 
-  // ----- 현장 지도: 방향선, 위성, 야간 불빛, 3D 지형, 지구 3D -----
+  // ----- 현장 지도: 방향선(누르면 설명), 위성, 야간 불빛, 3D 지형. 도구는 지도 안에 얹는다 -----
   let mapEl, mapCtl;
+  const C = { gc: '#f9ab00', moon: () => (isDark() ? '#e8eaed' : '#5f6368'), wind: () => (isDark() ? '#e8eaed' : '#202124'), wave: '#1a73e8', cur: '#188038' };
   function mapBox() {
     if (mapEl) return mapEl;
     mapEl = document.createElement('section');
     mapEl.className = 'panel';
-    const legend = a.id === 'astrophoto'
-      ? '<span><i style="background:#f59e0b"></i>은하수 중심 방향</span><span><i style="background:#94a3b8"></i>달 방향</span>'
-      : '<span><i style="background:var(--fg)"></i>바람이 오는 쪽</span><span><i style="background:#2563eb"></i>파도가 오는 쪽</span><span><i style="background:#16a34a"></i>해류가 가는 쪽</span>';
-    mapEl.innerHTML = `<div class="panel-h"><h2>현장 지도</h2><small>선택한 시간 기준 방향</small></div>
-      <div class="mapbox"><div class="map small"></div></div>
-      <div class="tools">
-        <span class="seg" role="group" aria-label="지도 종류"><button data-layer="" class="on">지도</button><button data-layer="sat">위성</button><button data-layer="lights">야간 불빛</button></span>
-        <button data-terrain aria-pressed="false">${icon('mountains')}3D 지형</button><button data-big>${icon('arrows-out')}크게 보기</button>
+    const astro = a.id === 'astrophoto';
+    const focus = astro
+      ? `<button class="chipbtn" data-focus="gc"><i style="background:${C.gc}"></i>은하수 중심</button><button class="chipbtn" data-focus="moon"><i style="background:${C.moon()}"></i>달</button>`
+      : `<button class="chipbtn" data-focus="wind"><i style="background:${C.wind()}"></i>바람</button><button class="chipbtn" data-focus="wave"><i style="background:${C.wave}"></i>파도</button><button class="chipbtn" data-focus="cur"><i style="background:${C.cur}"></i>해류</button>`;
+    const explain = astro
+      ? '선은 이 지점에서 그 방향을 바라본 쪽입니다. 그 방향에 산이 있으면 가리고, 도시 불빛이 있으면 하늘이 밝아집니다. 점선은 지평선 아래에 있다는 뜻입니다.'
+      : '바람·파도 선은 바깥에서 지점 쪽으로 들어옵니다. 선이 시작되는 쪽에서 불어오고 밀려온다는 뜻입니다. 해류 점선은 지점에서 물이 흘러가는 쪽입니다. 포인트가 그 방향으로 열려 있으면 영향이 크고, 섬이나 곶 뒤라면 줄어듭니다.';
+    mapEl.innerHTML = `<div class="panel-h"><h2>현장 지도</h2><small>선을 누르면 설명이 뜹니다</small></div>
+      <div class="mapbox">
+        <div class="map small"></div>
+        <div class="map-ui top"><span class="chips-row">${focus}</span></div>
+        <div class="map-ui bottom">
+          <span class="seg" role="group" aria-label="지도 종류"><button data-layer="" class="on">지도</button><button data-layer="sat">위성</button><button data-layer="lights">야간 불빛</button></span>
+          <span class="btns"><button class="fab" data-terrain aria-pressed="false" title="3D 지형">${icon('mountains')}</button><button class="fab" data-big title="크게 보기">${icon('arrows-out')}</button></span>
+        </div>
       </div>
-      <div class="legend-line">${legend}</div>`;
-    const mapDiv = mapEl.querySelector('.map');
+      <p class="note">${explain}</p>`;
+    const mapDiv = mapEl.querySelector('.map'), box = mapEl.querySelector('.mapbox');
     mountMap(mapDiv, { center: { lat: p.lat, lon: p.lon }, zoom: 10, dark: isDark(), pickable: false, places: [{ ...p, name: p.name }] }).then(c => {
       mapCtl = c; updateOverlays(curHour);
-      mapEl.querySelectorAll('[data-layer]').forEach(b => b.onclick = () => { mapEl.querySelectorAll('[data-layer]').forEach(x => x.classList.toggle('on', x === b)); c.setLayer(b.dataset.layer); });
-      mapEl.querySelector('[data-terrain]').onclick = e => { const on = c.toggleTerrain(); e.currentTarget.setAttribute('aria-pressed', on); e.currentTarget.classList.toggle('on', on); };
+      box.querySelectorAll('[data-layer]').forEach(b => b.onclick = () => { box.querySelectorAll('[data-layer]').forEach(x => x.classList.toggle('on', x === b)); c.setLayer(b.dataset.layer); });
+      box.querySelector('[data-terrain]').onclick = e => { const on = c.toggleTerrain(); e.currentTarget.setAttribute('aria-pressed', on); e.currentTarget.classList.toggle('on', on); };
+      box.querySelectorAll('[data-focus]').forEach(b => b.onclick = () => c.focusDirection(b.dataset.focus));
     }).catch(err => { mapDiv.innerHTML = `<p class="err" style="padding:16px">${esc(err.message)}</p>`; });
-    mapEl.querySelector('[data-big]').onclick = () => openViewer({ title: `${p.name} 지도`, node: mapEl.querySelector('.mapbox'), onResize: () => mapCtl?.resize() });
+    box.querySelector('[data-big]').onclick = () => openViewer({ title: `${p.name} 지도`, node: box, onResize: () => mapCtl?.resize() });
     return mapEl;
   }
 
   let curMs = days[0].hours[0].ms, curHour = null;
+  const DIR8 = ['북', '북동', '동', '남동', '남', '남서', '서', '북서'];
+  const dn = d => (d == null ? '-' : DIR8[Math.round(d / 45) % 8]);
   function updateOverlays(h) {
     curHour = h; curMs = h.ms;
     skyCtl?.setTime(h.ms);
     if (!mapCtl) return;
-    const v = data.v, i = h.i, dark = isDark();
+    const v = data.v, i = h.i;
     if (a.id === 'astrophoto') {
       const g = gcPos(h.ms, p.lat, p.lon), m = moonPos(h.ms, p.lat, p.lon);
       mapCtl.setDirections(p, [
-        { az: g.azimuth, label: `은하수 중심 ${g.altitude > 0 ? Math.round(g.altitude) + '°' : '(지평선 아래)'}`, color: '#f59e0b', km: 30, width: 4, dash: g.altitude <= 0 },
-        { az: m.azimuth, label: `달 ${m.altitude > 0 ? Math.round(m.altitude) + '°' : '(지평선 아래)'}`, color: dark ? '#e2e8f0' : '#64748b', km: 22, dash: m.altitude <= 0 },
+        { key: 'gc', az: g.azimuth, label: '은하수 중심', color: C.gc, km: 30, width: 4, dash: g.altitude <= 0,
+          info: `${dn(g.azimuth)} ${Math.round(g.azimuth)}°, 고도 ${Math.round(g.altitude)}°${g.altitude <= 0 ? ' (지평선 아래)' : ''}` },
+        { key: 'moon', az: m.azimuth, label: '달', color: C.moon(), km: 22, dash: m.altitude <= 0,
+          info: `${dn(m.azimuth)} ${Math.round(m.azimuth)}°, 고도 ${Math.round(m.altitude)}°${m.altitude <= 0 ? ' (지평선 아래)' : ''}` },
       ]);
     } else {
       mapCtl.setDirections(p, [
-        { az: v.windDir[i], label: `바람 ${v.wind[i]?.toFixed(1)}m/s`, color: dark ? '#e5e7eb' : '#111827', km: 14, inbound: true, width: 4 },
-        { az: v.waveDir?.[i], label: `파도 ${v.wave?.[i]?.toFixed(1)}m`, color: '#2563eb', km: 10, inbound: true, width: 4 },
-        { az: v.currentDir?.[i], label: `해류 ${v.current?.[i]?.toFixed(2)}m/s`, color: '#16a34a', km: 7, dash: true },
+        { key: 'wind', az: v.windDir[i], label: '바람', color: C.wind(), km: 14, inbound: true, width: 4,
+          info: `${dn(v.windDir[i])}쪽에서 불어옴, ${v.wind[i]?.toFixed(1)}m/s (돌풍 ${v.gust[i]?.toFixed(1)})` },
+        { key: 'wave', az: v.waveDir?.[i], label: '파도', color: C.wave, km: 10, inbound: true, width: 4,
+          info: `${dn(v.waveDir?.[i])}쪽에서 밀려옴, 높이 ${v.wave?.[i]?.toFixed(1)}m, 주기 ${Math.round(v.wavePeriod?.[i] ?? 0)}초` },
+        { key: 'cur', az: v.currentDir?.[i], label: '해류', color: C.cur, km: 7, dash: true,
+          info: `${dn(v.currentDir?.[i])}쪽으로 흐름, ${v.current?.[i]?.toFixed(2)}m/s (모델 값)` },
       ]);
     }
   }

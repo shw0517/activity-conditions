@@ -5,26 +5,27 @@
   --font: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   --fs-xs: 12px; --fs-sm: 13px; --fs-md: 15px; --fs-lg: 17px; --fs-xl: 20px; --fs-2xl: 24px;
   --r-card: 12px; --r-ctl: 8px;
-  --bg: #f3f5f8; --surface: #ffffff; --surface-2: #f8fafc; --fg: #121417; --fg-2: #4a5260; --fg-3: #6b7380;
-  --line: #e3e7ec; --line-strong: #cfd5dc; --accent: #0b5cad; --accent-soft: #e6effa;
-  --ok: #18794e; --fair: #4f7a12; --warn: #b54708; --bad: #b42318;
-  --ok-bg: #e7f5ee; --fair-bg: #edf5df; --warn-bg: #fdefe3; --bad-bg: #fde9e7;
-  --shadow: 0 1px 2px rgb(16 24 40 / .06), 0 1px 3px rgb(16 24 40 / .05);
+  --bg: #f1f3f4; --surface: #ffffff; --surface-2: #f8f9fa; --fg: #202124; --fg-2: #3c4043; --fg-3: #5f6368;
+  --line: #dadce0; --line-strong: #bdc1c6; --accent: #1a73e8; --accent-soft: #e8f0fe;
+  --ok: #188038; --fair: #9a6700; --warn: #c25e00; --bad: #d93025;
+  --ok-bg: #e6f4ea; --fair-bg: #fef7e0; --warn-bg: #feefe3; --bad-bg: #fce8e6;
+  --shadow: 0 1px 2px rgb(60 64 67 / .15), 0 1px 3px 1px rgb(60 64 67 / .08);
 }
+/* 다크: 구글 앱 계열 중립 회색(남색 기운 없음) */
 :root[data-theme="dark"] {
-  --bg: #0f1115; --surface: #171a20; --surface-2: #1d2128; --fg: #e8eaed; --fg-2: #b4bac3; --fg-3: #8b929c;
-  --line: #2a2f37; --line-strong: #3a404a; --accent: #7cb3ff; --accent-soft: #1b2a3f;
-  --ok: #5cc98f; --fair: #a9d46b; --warn: #f39a5b; --bad: #f2776c;
-  --ok-bg: #16281f; --fair-bg: #1e2913; --warn-bg: #2e1d10; --bad-bg: #2f1513;
-  --shadow: 0 1px 2px rgb(0 0 0 / .4);
+  --bg: #131314; --surface: #1e1f20; --surface-2: #282a2c; --fg: #e3e3e3; --fg-2: #c4c7c5; --fg-3: #9aa0a6;
+  --line: #3c4043; --line-strong: #5f6368; --accent: #8ab4f8; --accent-soft: #2a3445;
+  --ok: #81c995; --fair: #fdd663; --warn: #fcad70; --bad: #f28b82;
+  --ok-bg: #1f3326; --fair-bg: #3a3417; --warn-bg: #3d2a1b; --bad-bg: #3e2523;
+  --shadow: 0 1px 3px rgb(0 0 0 / .5);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0f1115; --surface: #171a20; --surface-2: #1d2128; --fg: #e8eaed; --fg-2: #b4bac3; --fg-3: #8b929c;
-    --line: #2a2f37; --line-strong: #3a404a; --accent: #7cb3ff; --accent-soft: #1b2a3f;
-    --ok: #5cc98f; --fair: #a9d46b; --warn: #f39a5b; --bad: #f2776c;
-    --ok-bg: #16281f; --fair-bg: #1e2913; --warn-bg: #2e1d10; --bad-bg: #2f1513;
-    --shadow: 0 1px 2px rgb(0 0 0 / .4);
+    --bg: #131314; --surface: #1e1f20; --surface-2: #282a2c; --fg: #e3e3e3; --fg-2: #c4c7c5; --fg-3: #9aa0a6;
+  --line: #3c4043; --line-strong: #5f6368; --accent: #8ab4f8; --accent-soft: #2a3445;
+  --ok: #81c995; --fair: #fdd663; --warn: #fcad70; --bad: #f28b82;
+  --ok-bg: #1f3326; --fair-bg: #3a3417; --warn-bg: #3d2a1b; --bad-bg: #3e2523;
+  --shadow: 0 1px 3px rgb(0 0 0 / .5);
   }
 }
 
@@ -243,3 +244,33 @@ figcaption { padding-right: 32px; }
 .viewer-body > .fig.in-viewer { width: min(100%, 900px); height: auto; border: 0; background: transparent; }
 .viewer-body > .fig.in-viewer .fig-zoom { display: none; }
 .update-bar { position: fixed; left: 16px; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 200; padding: 12px 16px; border-radius: var(--r-card); background: var(--accent); color: #fff; font-weight: 650; box-shadow: 0 6px 20px rgb(0 0 0 / .25); }
+
+/* 지도·하늘 위에 얹는 도구(크게 보기에도 같이 간다) */
+.mapwrap, .mapbox, .skywrap { position: relative; }
+.skywrap { margin-top: 12px; }
+.skywrap .sky3d { margin-top: 0; }
+.map-ui { position: absolute; left: 10px; right: 10px; z-index: 3; display: flex; justify-content: space-between; align-items: center; gap: 8px; pointer-events: none; }
+.map-ui > * { pointer-events: auto; }
+.map-ui.top { top: 10px; justify-content: flex-start; right: 56px; overflow-x: auto; scrollbar-width: none; }
+.map-ui.bottom { bottom: 26px; }
+.map-ui.bottom.right { justify-content: flex-end; bottom: 10px; }
+.map-ui .seg { box-shadow: var(--shadow); white-space: nowrap; }
+.map-ui .seg button { display: inline-flex; align-items: center; gap: 4px; }
+.map-ui .seg .ph { font-size: 15px; }
+.btns { display: flex; gap: 8px; }
+.fab { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); color: var(--fg-2); border: 1px solid var(--line-strong); box-shadow: var(--shadow); }
+.fab .ph { font-size: 18px; }
+.fab.on { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+.chips-row { display: flex; gap: 6px; }
+.chipbtn { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-sm); padding: 6px 10px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line-strong); color: var(--fg); box-shadow: var(--shadow); white-space: nowrap; }
+.chipbtn i { width: 14px; height: 4px; border-radius: 2px; display: inline-block; }
+.map-legend { position: absolute; left: 10px; right: 10px; bottom: 74px; z-index: 3; font-size: var(--fs-sm); line-height: 1.5; color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-ctl); padding: 8px 10px; box-shadow: var(--shadow); }
+.map-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin: 0 3px 0 8px; vertical-align: -1px; }
+.mapwrap .map { height: 58dvh; }
+.sky-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: none; }
+.sky3d canvas { position: relative; z-index: 1; }
+.sky-hud { z-index: 2; bottom: 58px; }
+.maplibregl-popup-content { font: 13px/1.5 var(--font); color: #202124; border-radius: 8px; padding: 8px 10px; }
+.viewer-body > .skywrap.in-viewer, .viewer-body > .mapbox.in-viewer, .viewer-body > .mapwrap.in-viewer { width: 100%; height: 100%; margin: 0; border: 0; }
+.viewer-body > .skywrap.in-viewer .sky3d { height: 100%; }
+.viewer-body > .mapwrap.in-viewer .map { height: 100%; }
