@@ -210,3 +210,35 @@ figcaption em { font-style: normal; font-size: var(--fs-xs); color: var(--fg-3);
 .foot { padding: 20px 16px calc(20px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); color: var(--fg-3); font-size: var(--fs-xs); line-height: 1.6; }
 .foot p { margin: 0 0 4px; }
 .foot a { text-decoration: underline; text-underline-offset: 2px; }
+
+/* 도구 줄(지도·하늘 아래) */
+.tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 16px 0; }
+main.wide > .tools { padding: 0; }
+.tools > button { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-sm); padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--fg-2); }
+.tools > button .ph { font-size: 16px; }
+.tools > button:hover { background: var(--surface-2); }
+.tools > button.on { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); font-weight: 650; }
+.tools .seg { box-shadow: none; }
+.panel > .legend-line { padding: 0 16px 14px; }
+.panel > .note { padding: 0 16px 14px; }
+.mapbox { margin-top: 12px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.map.small { height: 280px; min-height: 0; }
+.sky3d { position: relative; height: 360px; margin-top: 12px; background: #05070b; overflow: hidden; }
+.sky3d canvas { display: block; cursor: grab; }
+.sky-hud { position: absolute; left: 10px; bottom: 8px; font-size: var(--fs-xs); color: #cbd5e1; background: rgb(5 7 11 / .6); padding: 3px 8px; border-radius: 6px; pointer-events: none; }
+.fig { position: relative; }
+.fig-zoom { position: absolute; top: 6px; right: 6px; width: 32px; height: 32px; }
+.fig-zoom .ph { font-size: 16px; }
+figcaption { padding-right: 32px; }
+
+/* 크게 보기 */
+.viewer { position: fixed; inset: 0; z-index: 100; background: var(--bg); display: flex; flex-direction: column; }
+.viewer-bar { display: flex; align-items: center; justify-content: space-between; padding: calc(6px + env(safe-area-inset-top)) 8px 6px 16px; border-bottom: 1px solid var(--line); }
+.viewer-bar b { font-size: var(--fs-lg); font-weight: 650; }
+.viewer-body { flex: 1; position: relative; overflow: hidden; display: grid; place-items: center; }
+.viewer-body > .in-viewer { width: 100%; height: 100%; margin: 0; transform-origin: center; }
+.viewer-body > .mapbox.in-viewer, .viewer-body > .mapwrap.in-viewer { border: 0; margin: 0; }
+.viewer-body .in-viewer .map { height: 100%; }
+.viewer-body > .sky3d.in-viewer { height: 100%; margin: 0; }
+.viewer-body > .fig.in-viewer { width: min(100%, 900px); height: auto; border: 0; background: transparent; }
+.viewer-body > .fig.in-viewer .fig-zoom { display: none; }

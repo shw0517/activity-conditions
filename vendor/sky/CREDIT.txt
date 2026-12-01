@@ -1,0 +1,2 @@
+NASA/Goddard Space Flight Center Scientific Visualization Studio, Deep Star Maps 2020 (https://svs.gsfc.nasa.gov/4851). Gaia DR2: ESA/Gaia/DPAC.
+Converted from starmap_2020_4k.exr (brightness/gamma adjusted).

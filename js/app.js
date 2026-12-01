@@ -6,6 +6,8 @@ import { fetchConditions, SOURCE_CREDIT } from './sources/openmeteo.js';
 import { derive, buildDays, nextSummary, bestWindow, summarize, LEVELS, local, hhmm } from './engine/engine.js';
 import { lineChart, compass, tideChart, skyChart, nightFacts } from './ui/graphics.js';
 import { mountMap } from './ui/map.js';
+import { openViewer } from './ui/viewer.js';
+import { moonPos, gcPos } from './engine/astro.js';
 
 const APP_NAME = '액티비티 조건';   // 가칭
 const $app = document.getElementById('app');
@@ -102,7 +104,8 @@ async function places() {
         <button data-layer="" class="on">지도</button><button data-layer="sat">위성</button><button data-layer="lights">야간 불빛</button>
       </div>
     </div>
-    <p class="hint">지도에서 지점을 누르면 그 지점의 조건을 계산합니다.</p>
+    <div class="tools"><button data-terrain aria-pressed="false">${icon('mountains')}3D 지형</button><button data-big>${icon('arrows-out')}크게 보기</button></div>
+    <p class="hint">지도에서 지점을 누르면 그 지점의 조건을 계산합니다. 축소하면 지구 전체가 3D로 보입니다.</p>
     <section id="pick" class="panel" hidden></section>
     <h2 class="sec-title">등록된 장소</h2>
     <ul class="list panel">${PLACES.map(p => placeRow(p, `#/place/${p.id}`)).join('')}</ul>`, { back: '#/choose', wide: true });
@@ -125,6 +128,8 @@ async function places() {
       document.querySelectorAll('[data-layer]').forEach(x => x.classList.toggle('on', x === b));
       m.setLayer(b.dataset.layer);
     });
+    document.querySelector('[data-terrain]').onclick = e => { const on = m.toggleTerrain(); e.currentTarget.classList.toggle('on', on); e.currentTarget.setAttribute('aria-pressed', on); };
+    document.querySelector('[data-big]').onclick = () => openViewer({ title: '장소 지도', node: document.querySelector('.mapwrap'), onResize: () => m.resize() });
   } catch (e) { document.getElementById('map').innerHTML = `<p class="err">${esc(e.message)}</p>`; }
 }
 
@@ -256,9 +261,12 @@ async function detail(pid, aid) {
         }).join('')}
       </section>
 
+      <div id="slot-sky"></div>
+      <div id="slot-map"></div>
+
       <h2 class="sec-title">시간별 값</h2>
       <section class="figs">
-        ${a.id === 'astrophoto' ? skyChart(h.ms, pl, data.offset) : ''}
+        ${a.id === 'astrophoto' && skyFailed ? skyChart(h.ms, pl, data.offset) : ''}
         ${a.id === 'astrophoto' ? nightFacts(day, data, pl, hhmm) : ''}
         ${a.charts.map(c => lineChart(c, day.hours, data, hi)).join('')}
         ${a.id === 'diving' && data.sea ? compass(data, h.i) : ''}
@@ -268,7 +276,84 @@ async function detail(pid, aid) {
       <p class="criteria">${criteria(a)}</p>`;
     host.querySelectorAll('[data-day]').forEach(b => b.onclick = () => { di = +b.dataset.day; hi = null; render(); });
     host.querySelectorAll('[data-hr]').forEach(b => b.onclick = () => { hi = +b.dataset.hr; render(); });
+    // 그림마다 크게 보기
+    host.querySelectorAll('.figs .fig').forEach(f => {
+      const b = document.createElement('button'); b.className = 'icon-btn fig-zoom'; b.setAttribute('aria-label', '크게 보기'); b.innerHTML = icon('arrows-out');
+      b.onclick = () => openViewer({ title: f.querySelector('figcaption span')?.textContent || '그림', node: f, zoomable: true });
+      f.appendChild(b);
+    });
+    // 3D 하늘과 현장 지도는 한 번 만들어 두고 시간만 바꾼다(다시 그리면 상태가 날아간다)
+    if (a.id === 'astrophoto' && !skyFailed) host.querySelector('#slot-sky').replaceWith(skyBox());
+    host.querySelector('#slot-map').replaceWith(mapBox());
+    updateOverlays(h);
   };
+
+  // ----- 3D 하늘 -----
+  let skyEl, skyCtl, skyFailed = false;
+  function skyBox() {
+    if (skyEl) return skyEl;
+    skyEl = document.createElement('section');
+    skyEl.className = 'panel';
+    skyEl.innerHTML = `<div class="panel-h"><h2>하늘 보기</h2><small>끌어서 둘러보기, 두 손가락으로 확대</small></div>
+      <div class="sky3d"><div class="skel" style="padding:16px"><span></span></div></div>
+      <div class="tools"><button data-look="gc">${icon('star-four')}은하수 중심 쪽</button><button data-look="moon">${icon('moon')}달 쪽</button><button data-big>${icon('arrows-out')}크게 보기</button></div>
+      <p class="note">선택한 시간의 하늘입니다. 별 배경: NASA/GSFC Scientific Visualization Studio, Gaia DR2: ESA/Gaia/DPAC. 지형은 반영하지 않습니다.</p>`;
+    const box = skyEl.querySelector('.sky3d');
+    import('./ui/sky3d.js').then(m => m.mountSky(box, { lat: p.lat, lon: p.lon, ms: curMs }))
+      .then(c => { box.querySelector('.skel')?.remove(); skyCtl = c; c.setTime(curMs); })
+      .catch(() => { skyFailed = true; skyEl.remove(); skyEl = null; render(); });
+    skyEl.querySelector('[data-look="gc"]').onclick = () => { const g = gcPos(curMs, p.lat, p.lon); skyCtl?.lookAt(g.altitude, g.azimuth); };
+    skyEl.querySelector('[data-look="moon"]').onclick = () => { const m = moonPos(curMs, p.lat, p.lon); skyCtl?.lookAt(m.altitude, m.azimuth); };
+    skyEl.querySelector('[data-big]').onclick = () => openViewer({ title: '하늘 보기', node: box, onResize: () => skyCtl?.resize() });
+    return skyEl;
+  }
+
+  // ----- 현장 지도: 방향선, 위성, 야간 불빛, 3D 지형, 지구 3D -----
+  let mapEl, mapCtl;
+  function mapBox() {
+    if (mapEl) return mapEl;
+    mapEl = document.createElement('section');
+    mapEl.className = 'panel';
+    const legend = a.id === 'astrophoto'
+      ? '<span><i style="background:#f59e0b"></i>은하수 중심 방향</span><span><i style="background:#94a3b8"></i>달 방향</span>'
+      : '<span><i style="background:var(--fg)"></i>바람이 오는 쪽</span><span><i style="background:#2563eb"></i>파도가 오는 쪽</span><span><i style="background:#16a34a"></i>해류가 가는 쪽</span>';
+    mapEl.innerHTML = `<div class="panel-h"><h2>현장 지도</h2><small>선택한 시간 기준 방향</small></div>
+      <div class="mapbox"><div class="map small"></div></div>
+      <div class="tools">
+        <span class="seg" role="group" aria-label="지도 종류"><button data-layer="" class="on">지도</button><button data-layer="sat">위성</button><button data-layer="lights">야간 불빛</button></span>
+        <button data-terrain aria-pressed="false">${icon('mountains')}3D 지형</button><button data-big>${icon('arrows-out')}크게 보기</button>
+      </div>
+      <div class="legend-line">${legend}</div>`;
+    const mapDiv = mapEl.querySelector('.map');
+    mountMap(mapDiv, { center: { lat: p.lat, lon: p.lon }, zoom: 10, dark: isDark(), pickable: false, places: [{ ...p, name: p.name }] }).then(c => {
+      mapCtl = c; updateOverlays(curHour);
+      mapEl.querySelectorAll('[data-layer]').forEach(b => b.onclick = () => { mapEl.querySelectorAll('[data-layer]').forEach(x => x.classList.toggle('on', x === b)); c.setLayer(b.dataset.layer); });
+      mapEl.querySelector('[data-terrain]').onclick = e => { const on = c.toggleTerrain(); e.currentTarget.setAttribute('aria-pressed', on); e.currentTarget.classList.toggle('on', on); };
+    }).catch(err => { mapDiv.innerHTML = `<p class="err" style="padding:16px">${esc(err.message)}</p>`; });
+    mapEl.querySelector('[data-big]').onclick = () => openViewer({ title: `${p.name} 지도`, node: mapEl.querySelector('.mapbox'), onResize: () => mapCtl?.resize() });
+    return mapEl;
+  }
+
+  let curMs = days[0].hours[0].ms, curHour = null;
+  function updateOverlays(h) {
+    curHour = h; curMs = h.ms;
+    skyCtl?.setTime(h.ms);
+    if (!mapCtl) return;
+    const v = data.v, i = h.i, dark = isDark();
+    if (a.id === 'astrophoto') {
+      const g = gcPos(h.ms, p.lat, p.lon), m = moonPos(h.ms, p.lat, p.lon);
+      mapCtl.setDirections(p, [
+        { az: g.azimuth, label: `은하수 중심 ${g.altitude > 0 ? Math.round(g.altitude) + '°' : '(지평선 아래)'}`, color: '#f59e0b', km: 30, width: 4, dash: g.altitude <= 0 },
+        { az: m.azimuth, label: `달 ${m.altitude > 0 ? Math.round(m.altitude) + '°' : '(지평선 아래)'}`, color: dark ? '#e2e8f0' : '#64748b', km: 22, dash: m.altitude <= 0 },
+      ]);
+    } else {
+      mapCtl.setDirections(p, [
+        { az: v.windDir[i], label: `바람 ${v.wind[i]?.toFixed(1)}m/s`, color: dark ? '#e5e7eb' : '#111827', km: 14, inbound: true, width: 4 },
+        { az: v.waveDir?.[i], label: `파도 ${v.wave?.[i]?.toFixed(1)}m`, color: '#2563eb', km: 10, inbound: true, width: 4 },
+        { az: v.currentDir?.[i], label: `해류 ${v.current?.[i]?.toFixed(2)}m/s`, color: '#16a34a', km: 7, dash: true },
+      ]);
+    }
+  }
   render();
 }
 
