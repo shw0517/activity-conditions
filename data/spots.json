@@ -11,7 +11,22 @@
   ],
   "sea": true,
   "note": "서귀포 앞바다 무인도, 보트 입수",
-  "src": "https://www.openstreetmap.org/way/301241684"
+  "src": "https://www.openstreetmap.org/way/301241684",
+  "acts_src": {
+   "diving": "https://www.padi.com/ko/dive-site/daehanmingug/-31/"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "문섬·범섬은 천연기념물 제421호 공개제한지역(국가유산청 허가 필요). 2012년 기사: 낚시·스쿠버는 해경 신고 후 입도 가능, 화기·입산 금지. 현행 허가 조건은 확인 못 함",
+    "src": "https://m.go.seoul.co.kr/news/2012/01/26/20120126016003"
+   },
+   {
+    "kind": "fishing",
+    "text": "문섬·범섬·섶섬은 낚시 목적 입도가 허용돼 레저낚시 훼손이 지적됨(2026 기사). 현재 금지·허가 여부는 확인 못 함",
+    "src": "https://m.seoul.co.kr/news/2026/07/13/20260713500027"
+   }
+  ]
  },
  {
   "id": "beomseom",
@@ -25,7 +40,22 @@
   ],
   "sea": true,
   "note": "서귀포 앞바다 무인도, 보트 입수",
-  "src": "https://www.openstreetmap.org/way/103409077"
+  "src": "https://www.openstreetmap.org/way/103409077",
+  "acts_src": {
+   "diving": "https://www.myrealtrip.com/guides/16785"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "문섬·범섬은 천연기념물 제421호 공개제한지역(국가유산청 허가 필요). 2012년 기사: 낚시·스쿠버는 해경 신고 후 입도 가능, 화기·입산 금지. 현행 허가 조건은 확인 못 함",
+    "src": "https://m.go.seoul.co.kr/news/2012/01/26/20120126016003"
+   },
+   {
+    "kind": "fishing",
+    "text": "문섬·범섬·섶섬은 낚시 목적 입도가 허용돼 레저낚시 훼손이 지적됨(2026 기사). 현재 금지·허가 여부는 확인 못 함",
+    "src": "https://m.seoul.co.kr/news/2026/07/13/20260713500027"
+   }
+  ]
  },
  {
   "id": "seopseom",
@@ -39,7 +69,22 @@
   ],
   "sea": true,
   "note": "서귀포 앞바다 섬, 보트 입수",
-  "src": "https://ko.wikipedia.org/wiki/섶섬"
+  "src": "https://ko.wikipedia.org/wiki/섶섬",
+  "acts_src": {
+   "diving": "https://www.padi.com/ko/dive-site/daehanmingug/-31/"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "섶섬 일대는 2012년 기사 기준 10년 출입 제한(신고 후 낚시·스쿠버 입도 예외). 현행 여부 확인 못 함",
+    "src": "https://m.go.seoul.co.kr/news/2012/01/26/20120126016003"
+   },
+   {
+    "kind": "fishing",
+    "text": "문섬·범섬·섶섬은 낚시 목적 입도가 허용돼 레저낚시 훼손이 지적됨(2026 기사). 현재 금지·허가 여부는 확인 못 함",
+    "src": "https://m.seoul.co.kr/news/2026/07/13/20260713500027"
+   }
+  ]
  },
  {
   "id": "chagwido",
@@ -49,12 +94,21 @@
   "lat": 33.3153,
   "lon": 126.1614,
   "acts": [
-   "diving",
    "fishing"
   ],
   "sea": true,
   "note": "제주 서쪽 무인도, 보트 접근",
-  "src": "https://ko.wikipedia.org/wiki/차귀도"
+  "src": "https://ko.wikipedia.org/wiki/차귀도",
+  "acts_src": {
+   "fishing": "https://www.trazy.com/ko/experience/detail/boat-fishing-tour-jeju-island-chagwido"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "차귀도는 국가유산청 천연보호구역 5곳 중 하나. 구체적 출입·행위 규정은 확인 못 함",
+    "src": "https://mobile.newsis.com/view/NISX20241017_0002923940"
+   }
+  ]
  },
  {
   "id": "seogeondo",
@@ -63,12 +117,13 @@
   "area": "제주 서귀포",
   "lat": 33.2299,
   "lon": 126.4986,
-  "acts": [
-   "diving"
-  ],
+  "acts": [],
   "sea": true,
   "note": "서귀포 대천동 앞 섬",
-  "src": "https://www.openstreetmap.org/way/22787242"
+  "src": "https://www.openstreetmap.org/way/22787242",
+  "acts_src": {},
+  "rules": [],
+  "hidden": true
  },
  {
   "id": "marado",
@@ -77,14 +132,19 @@
   "area": "제주 서귀포",
   "lat": 33.1173,
   "lon": 126.2681,
-  "acts": [
-   "diving",
-   "fishing",
-   "astrophoto"
-  ],
+  "acts": [],
   "sea": true,
   "note": "국토 최남단 섬, 보트 접근",
-  "src": "https://ko.wikipedia.org/wiki/마라도"
+  "src": "https://ko.wikipedia.org/wiki/마라도",
+  "acts_src": {},
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "마라도는 문화재청 천연보호구역(천연기념물 제423호). 출입·행위 규정은 확인 못 함",
+    "src": "https://ko.wikipedia.org/wiki/마라도"
+   }
+  ],
+  "hidden": true
  },
  {
   "id": "ulleungdo",
@@ -99,7 +159,23 @@
   ],
   "sea": true,
   "note": "동해 화산섬, 좌표는 섬 중심 기준",
-  "src": "https://www.openstreetmap.org/relation/12907714"
+  "src": "https://www.openstreetmap.org/relation/12907714",
+  "acts_src": {
+   "diving": "https://www.ktriptips.com/kor/leisure/1200671",
+   "fishing": "https://m.cafe.daum.net/happydinak/5pwT/65"
+  },
+  "rules": [
+   {
+    "kind": "fishing",
+    "text": "일부 무인도는 절대보전 무인도서로 레저·낚시 전면 금지. 울릉도 본섬 규정은 확인 못 함",
+    "src": "https://kbmaeil.com/article/20260826500273"
+   },
+   {
+    "kind": "drone",
+    "text": "항만시설 안 드론 비행·촬영 금지, 위반 시 과태료 최대 300만원",
+    "src": "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156788552"
+   }
+  ]
  },
  {
   "id": "moalboal",
@@ -113,7 +189,28 @@
   ],
   "sea": true,
   "note": "세부 남서 해안 마을, 해안 입수 다이빙, 좌표는 인근 마을 기준",
-  "src": "https://en.wikipedia.org/wiki/Moalboal"
+  "src": "https://en.wikipedia.org/wiki/Moalboal",
+  "acts_src": {
+   "diving": "https://travel.padi.com/dive-trip/cebu/spectacular-sardine-run-dive-1-tank-boat-dive-13800/"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "모알보알 환경 요금 PHP25(도착 시 체크포인트 납부, Cathay 안내). 현행 금액은 확인 못 함",
+    "src": "https://www.cathaypacific.com/cx/en_CA/inspiration/wellness/moalboal-sardine-run.html"
+   },
+   {
+    "kind": "fishing",
+    "text": "파나가사마 일대 보호구역에서 낚시·해양자원 채취 금지로 안내됨(블로그성 출처, 공식 확인 못 함)",
+    "src": "https://suroy.ph/shore-entry-snorkeling-cebu-bohol/"
+   },
+   {
+    "kind": "drone",
+    "text": "필리핀 드론은 CAAP 규정 적용(등록·조종 자격 요건은 문서마다 달라 현행 기준 확인 못 함). 지자체별 추가 제한 가능",
+    "src": "https://www.caap.gov.ph/rpas-regulations/"
+   }
+  ],
+  "coord_note": "마을 중심 좌표(노트 명시). 실제 입수지 파나가사마 해안과 다르고 PLACES.js 값(9.948,123.366)과 약 3.7km 차이"
  },
  {
   "id": "malapascua",
@@ -127,7 +224,28 @@
   ],
   "sea": true,
   "note": "세부 북단 섬, 보트 입수, 좌표는 섬 내 마을 기준",
-  "src": "https://www.openstreetmap.org/way/638080879"
+  "src": "https://www.openstreetmap.org/way/638080879",
+  "acts_src": {
+   "diving": "https://www.padi.com/diving-in/philippines/malapascua-island/"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "섬 방문 시 해양공원 요금 1인 1일 150페소(2015 팩트시트). 현행 금액 확인 못 함",
+    "src": "https://sharks.cms.int/sites/default/files/publication/Elasmobranch%20Tourism_Factsheets_Threshers%20%26%20Monad%20Shoal.pdf"
+   },
+   {
+    "kind": "other",
+    "text": "모나드 숄은 깊어(어드밴스드 오픈워터 권장) 상어·가오리 보호구역. 가토섬과 함께 2015 주 단위 보호구역 지정",
+    "src": "https://sharks.cms.int/sites/default/files/publication/Elasmobranch%20Tourism_Factsheets_Threshers%20%26%20Monad%20Shoal.pdf"
+   },
+   {
+    "kind": "drone",
+    "text": "필리핀 드론은 CAAP 규정 적용(등록·조종 자격 요건은 문서마다 달라 현행 기준 확인 못 함). 지자체별 추가 제한 가능",
+    "src": "https://www.caap.gov.ph/rpas-regulations/"
+   }
+  ],
+  "coord_note": "섬 내 마을 기준(노트 명시). 모나드 숄 등 포인트는 섬 밖"
  },
  {
   "id": "balicasag",
@@ -141,7 +259,22 @@
   ],
   "sea": true,
   "note": "팡라오 앞 섬, 보트 입수",
-  "src": "https://www.openstreetmap.org/way/28916900"
+  "src": "https://www.openstreetmap.org/way/28916900",
+  "acts_src": {
+   "diving": "https://padi.com/dive-site/philippines/balicasag-island"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "보호구역 입장 환경비 1인 1일 약 250페소, 하루 다이버 수 제한으로 사전 예약 필요(포럼 글, 공식 요금 확인 못 함)",
+    "src": "https://scubaboard.com/community/threads/new-rules-for-diving-at-balicasag-island-panglao-bohol.504714/"
+   },
+   {
+    "kind": "drone",
+    "text": "필리핀 드론은 CAAP 규정 적용(등록·조종 자격 요건은 문서마다 달라 현행 기준 확인 못 함). 지자체별 추가 제한 가능",
+    "src": "https://www.caap.gov.ph/rpas-regulations/"
+   }
+  ]
  },
  {
   "id": "anilao",
@@ -155,7 +288,18 @@
   ],
   "sea": true,
   "note": "마비니 해안 마을, 좌표는 인근 마을 기준",
-  "src": "https://www.openstreetmap.org/node/260748914"
+  "src": "https://www.openstreetmap.org/node/260748914",
+  "acts_src": {
+   "diving": "https://www.padi.com/diving-in/philippines/mabini-batangas/"
+  },
+  "rules": [
+   {
+    "kind": "drone",
+    "text": "필리핀 드론은 CAAP 규정 적용(등록·조종 자격 요건은 문서마다 달라 현행 기준 확인 못 함). 지자체별 추가 제한 가능",
+    "src": "https://www.caap.gov.ph/rpas-regulations/"
+   }
+  ],
+  "coord_note": "인근 마을 기준(노트 명시). 포인트는 해안·산호초 쪽 보트 입수"
  },
  {
   "id": "tubbataha",
@@ -169,7 +313,32 @@
   ],
   "sea": true,
   "note": "술루해 산호초 국립공원, 리브어보드 보트 접근",
-  "src": "https://en.wikipedia.org/wiki/Tubbataha_Reef"
+  "src": "https://en.wikipedia.org/wiki/Tubbataha_Reef",
+  "acts_src": {
+   "diving": "https://en.wikipedia.org/wiki/Tubbataha_Reef"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "입장 허가(Entry permit)와 보존 요금 선납 필요. 요금 출처별로 상이(USD 100~150대, 공식 표 확인 못 함)",
+    "src": "https://tubbatahareefs.org/permits-and-fees"
+   },
+   {
+    "kind": "entry",
+    "text": "다이빙 시즌 3월 중순~6월 중순, 리브어보드로만 접근, 숙박시설 없음",
+    "src": "https://en.wikipedia.org/wiki/Tubbataha_Reef"
+   },
+   {
+    "kind": "fishing",
+    "text": "불법 어로·해양생물 채취 순찰 단속. 모래톱 상륙 금지(레인저 스테이션만 가능)",
+    "src": "https://en.wikipedia.org/wiki/Tubbataha_Reef"
+   },
+   {
+    "kind": "camping",
+    "text": "섬 상륙·숙박 불가(모래톱 출입 금지, 보트 상주)",
+    "src": "https://en.wikipedia.org/wiki/Tubbataha_Reef"
+   }
+  ]
  },
  {
   "id": "tulamben",
@@ -183,7 +352,11 @@
   ],
   "sea": true,
   "note": "USAT Liberty 난파선, 해안 입수",
-  "src": "https://www.openstreetmap.org/node/2480654035"
+  "src": "https://www.openstreetmap.org/node/2480654035",
+  "acts_src": {
+   "diving": "https://padi.com/dive-site/indonesia/indonesia-bali-tulamben-uss-liberty-wreck"
+  },
+  "rules": []
  },
  {
   "id": "manta-point-penida",
@@ -197,7 +370,17 @@
   ],
   "sea": true,
   "note": "누사페니다 남동 해안 포인트, 보트 입수",
-  "src": "https://www.openstreetmap.org/node/2484537149"
+  "src": "https://www.openstreetmap.org/node/2484537149",
+  "acts_src": {
+   "diving": "https://padi.com/dive-site/indonesia/manta-point-3"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "누사페니다 만타 포인트 다이빙 보존 요금 1인 100,000루피아(예약 사이트 표기, 현행 확인 못 함)",
+    "src": "https://www.booking.com/attractions/id/pryzxldnimcf-scuba-diving-in-nusa-penida-manta-point.html"
+   }
+  ]
  },
  {
   "id": "gili-trawangan",
@@ -211,7 +394,12 @@
   ],
   "sea": true,
   "note": "롬복 북서 섬, 좌표는 섬 기준",
-  "src": "https://www.openstreetmap.org/way/34890127"
+  "src": "https://www.openstreetmap.org/way/34890127",
+  "acts_src": {
+   "diving": "https://blog.padi.com/top-8-dive-sites-in-gili-islands-indonesia/"
+  },
+  "rules": [],
+  "coord_note": "섬 기준(노트 명시)"
  },
  {
   "id": "cape-kri",
@@ -225,7 +413,17 @@
   ],
   "sea": true,
   "note": "라자암팟 지역 곶, 보트 입수",
-  "src": "https://www.openstreetmap.org/way/565524431"
+  "src": "https://www.openstreetmap.org/way/565524431",
+  "acts_src": {
+   "diving": "https://www.eskimo.travel/en/blog/raja-ampat-diving-trip-cost-budget-and-travel-guide-2026"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "라자암팟 해양공원 입장 카드(Marine Park Entry Card) 필수, 레인저가 케이프 크리 등에서 확인. 금액은 출처별로 상이해 확인 못 함",
+    "src": "https://kkprajaampat.com/en/entry-card/"
+   }
+  ]
  },
  {
   "id": "ko-tao",
@@ -239,7 +437,17 @@
   ],
   "sea": true,
   "note": "타이만 섬, 좌표는 섬 기준",
-  "src": "https://www.openstreetmap.org/way/23897168"
+  "src": "https://www.openstreetmap.org/way/23897168",
+  "acts_src": {
+   "diving": "https://www.padi.com/dive-center/thailand/koh-tao-diving-academy/"
+  },
+  "rules": [
+   {
+    "kind": "drone",
+    "text": "태국 드론은 NBTC와 CAAT 둘 다 등록해야 비행 가능. 야간·90m 초과·제한구역은 사전 서면 승인",
+    "src": "https://thailand.go.th/issue-focus-detail/updated-guide-for-tourists-regarding-flying-a-drone-in-thailand"
+   }
+  ]
  },
  {
   "id": "similan",
@@ -253,7 +461,28 @@
   ],
   "sea": true,
   "note": "안다만해 국립공원, 보트 접근, 좌표는 공원 중심 기준",
-  "src": "https://www.openstreetmap.org/relation/3263607"
+  "src": "https://www.openstreetmap.org/relation/3263607",
+  "acts_src": {
+   "diving": "https://divernet.com/world-dives/asia/thailand-liveaboard-similan-surin/"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "시밀란·수린 국립공원은 매년 약 5개월 휴장(2025: 5/16~10/14). 이후 시즌 10/15~5/15 안내",
+    "src": "https://thailand.prd.go.th/en/content/category/detail/id/2078/iid/389350"
+   },
+   {
+    "kind": "entry",
+    "text": "e-티켓 필수. 외국인 성인 500바트(2023 자료, 현행 확인 못 함)",
+    "src": "https://www.nationthailand.com/news/tourism/40050202"
+   },
+   {
+    "kind": "drone",
+    "text": "태국 드론은 NBTC와 CAAT 둘 다 등록해야 비행 가능. 야간·90m 초과·제한구역은 사전 서면 승인",
+    "src": "https://thailand.go.th/issue-focus-detail/updated-guide-for-tourists-regarding-flying-a-drone-in-thailand"
+   }
+  ],
+  "coord_note": "공원 중심 기준(노트 명시)"
  },
  {
   "id": "richelieu-rock",
@@ -267,7 +496,17 @@
   ],
   "sea": true,
   "note": "안다만해 단독 암초, 보트 입수",
-  "src": "https://www.openstreetmap.org/node/270804074"
+  "src": "https://www.openstreetmap.org/node/270804074",
+  "acts_src": {
+   "diving": "https://liveaboard.com/diving/thailand/richelieu-rock"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "수린 국립공원 안 암초, 리브어보드·일일 투어로 접근, 조류 강해 숙련자용. 시밀란·수린 휴장 기간(5/16~10/14, 2025) 적용 여부는 확인 못 함",
+    "src": "https://thailand.prd.go.th/en/content/category/detail/id/2078/iid/389350"
+   }
+  ]
  },
  {
   "id": "sipadan",
@@ -281,7 +520,22 @@
   ],
   "sea": true,
   "note": "셈포르나 앞 해양섬, 직벽",
-  "src": "https://www.openstreetmap.org/way/96698692"
+  "src": "https://www.openstreetmap.org/way/96698692",
+  "acts_src": {
+   "diving": "https://www.bluewaterdivetravel.com/destination/sipadan-diving"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "시파단은 하루 입장 허가 수 제한(120명 안내와 178·250대 보도 혼재), 운영사가 허가 취득, 현장 구매 불가. 현행 쿼터 확인 못 함",
+    "src": "https://en.wikivoyage.org/wiki/Sipadan"
+   },
+   {
+    "kind": "entry",
+    "text": "2022 보도: 하루 2회 다이빙, 허가 요금 RM250(말레이시아인)/RM350(외국인)",
+    "src": "https://www.malaymail.com/news/malaysia/2022/09/29/sabah-park-director-tighter-restrictions-for-sipadan-diving-permits-to-preserve-marine-life/30839"
+   }
+  ]
  },
  {
   "id": "kapalai",
@@ -295,7 +549,12 @@
   ],
   "sea": true,
   "note": "셈포르나 앞 사주섬",
-  "src": "https://www.openstreetmap.org/relation/17265194"
+  "src": "https://www.openstreetmap.org/relation/17265194",
+  "acts_src": {
+   "diving": "https://www.padi.com/ko/diving-in/sipadan-kapalai-and-mabul/"
+  },
+  "rules": [],
+  "coord_note": "사주섬 기준(노트 명시)"
  },
  {
   "id": "apo-island",
@@ -309,7 +568,22 @@
   ],
   "sea": true,
   "note": "두마게티 인근 섬, 보트 입수",
-  "src": "https://www.openstreetmap.org/way/4243816"
+  "src": "https://www.openstreetmap.org/way/4243816",
+  "acts_src": {
+   "diving": "https://travel.padi.com/dive-trip/negros/apo-island-day-trip-58127"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "섬 입장·보호구역 다이빙에 요금 부과(금액은 출처마다 달라 확인 못 함)",
+    "src": "https://en.wikipedia.org/wiki/Apo_Island"
+   },
+   {
+    "kind": "drone",
+    "text": "필리핀 드론은 CAAP 규정 적용(등록·조종 자격 요건은 문서마다 달라 현행 기준 확인 못 함). 지자체별 추가 제한 가능",
+    "src": "https://www.caap.gov.ph/rpas-regulations/"
+   }
+  ]
  },
  {
   "id": "menjangan",
@@ -323,7 +597,17 @@
   ],
   "sea": true,
   "note": "발리 서북단 섬, 보트 입수",
-  "src": "https://www.openstreetmap.org/way/24056423"
+  "src": "https://www.openstreetmap.org/way/24056423",
+  "acts_src": {
+   "diving": "https://westbali.net/diving-snorkelling-menjangan"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "서발리 국립공원 입장료: 외국인 평일 Rp200,000, 주말·공휴일 Rp300,000(2020년 기준 안내, 현행 확인 못 함). 다이빙·스노클 요금 별도",
+    "src": "https://westbali.net/diving-snorkelling-menjangan"
+   }
+  ]
  },
  {
   "id": "bunaken",
@@ -337,7 +621,18 @@
   ],
   "sea": true,
   "note": "부나켄 해양공원 섬, 직벽, 좌표는 섬 기준",
-  "src": "https://www.openstreetmap.org/relation/18125094"
+  "src": "https://www.openstreetmap.org/relation/18125094",
+  "acts_src": {
+   "diving": "https://www.dive-the-world.com/reefs-and-parks-indonesia-bunaken-national-park.php"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "부나켄 국립공원 입장 태그 필수(일일권/연간 태그). 금액은 2009년 자료만 확인, 현행 확인 못 함",
+    "src": "https://bunakenmanado.blogspot.com/2009/08/bunaken-national-park-entrance-fee.html"
+   }
+  ],
+  "coord_note": "섬 기준(노트 명시)"
  },
  {
   "id": "gato-island",
@@ -351,7 +646,22 @@
   ],
   "sea": true,
   "note": "세부 북부 소도, 보트 입수",
-  "src": "https://www.openstreetmap.org/way/247482207"
+  "src": "https://www.openstreetmap.org/way/247482207",
+  "acts_src": {
+   "diving": "https://liveaboard.com/diving/philippines/gato-island"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "가토섬은 바다뱀 보호구역. 말라파스쿠아 보호구역 다이빙 요금 1인 1일 150페소(2010·2021 자료, 현행 확인 못 함)",
+    "src": "https://philstar.com/cebu-news/2010/06/29/588429/diving-malapascua-reserves-now-costs-p150-gregg-m-rubiojmo"
+   },
+   {
+    "kind": "drone",
+    "text": "필리핀 드론은 CAAP 규정 적용(등록·조종 자격 요건은 문서마다 달라 현행 기준 확인 못 함). 지자체별 추가 제한 가능",
+    "src": "https://www.caap.gov.ph/rpas-regulations/"
+   }
+  ]
  },
  {
   "id": "pulau-weh",
@@ -365,7 +675,12 @@
   ],
   "sea": true,
   "note": "수마트라 북단 섬, 좌표는 섬 기준",
-  "src": "https://www.openstreetmap.org/relation/8930368"
+  "src": "https://www.openstreetmap.org/relation/8930368",
+  "acts_src": {
+   "diving": "https://travel.padi.com/dive-center/indonesia/iboih-dive-center"
+  },
+  "rules": [],
+  "coord_note": "섬 기준(노트 명시)"
  },
  {
   "id": "yeongyang-firefly",
@@ -379,7 +694,17 @@
   ],
   "sea": false,
   "note": "영양 반딧불이 생태공원 일대는 국제밤하늘보호공원 지정, 천문대 소재",
-  "src": "https://www.openstreetmap.org/way/1293830240"
+  "src": "https://www.openstreetmap.org/way/1293830240",
+  "acts_src": {
+   "astrophoto": "https://www.ktriptips.com/kor/tourspot/2704122"
+  },
+  "rules": [
+   {
+    "kind": "night",
+    "text": "천문대 야간 관측은 하루 3회 시간표(계절별 변경), 시작 5분 전 발권 마감. 문의 054-680-5332",
+    "src": "https://www.imaeil.com/page/view/2026100615052802583"
+   }
+  ]
  },
  {
   "id": "yeongyang-county",
@@ -393,7 +718,13 @@
   ],
   "sea": false,
   "note": "국제밤하늘보호공원 지정 지역(영양 반딧불이 생태공원), 좌표는 군 중심 기준",
-  "src": "https://en.wikipedia.org/wiki/Yeongyang_County"
+  "src": "https://en.wikipedia.org/wiki/Yeongyang_County",
+  "acts_src": {
+   "astrophoto": "https://www.ktriptips.com/kor/tourspot/2704122"
+  },
+  "rules": [],
+  "coord_note": "군 중심 좌표(노트 명시). 별 관측 장소(수비면 반딧불이 생태공원)와 달라 yeongyang-firefly와 중복, 합치기 권장",
+  "hidden": true
  },
  {
   "id": "ilwolsan",
@@ -402,13 +733,13 @@
   "area": "경북 영양",
   "lat": 36.8033,
   "lon": 129.1029,
-  "acts": [
-   "astrophoto",
-   "hike"
-  ],
+  "acts": [],
   "sea": false,
   "note": "영양군 소재 산",
-  "src": "https://www.openstreetmap.org/node/7972724238"
+  "src": "https://www.openstreetmap.org/node/7972724238",
+  "acts_src": {},
+  "rules": [],
+  "hidden": true
  },
  {
   "id": "jo-gyeongcheol",
@@ -422,7 +753,17 @@
   ],
   "sea": false,
   "note": "광덕산 인근 천문대",
-  "src": "https://www.openstreetmap.org/way/792421172"
+  "src": "https://www.openstreetmap.org/way/792421172",
+  "acts_src": {
+   "astrophoto": "https://mom-mom.net/travel/places/637345d15a24c706c9168dd0"
+  },
+  "rules": [
+   {
+    "kind": "night",
+    "text": "운영 14:00~22:00, 월요일·1/1·설추석 휴관, 폭우·강풍·구름·안개 시 출입 제한. 문의 033-818-1929",
+    "src": "https://mom-mom.net/travel/places/637345d15a24c706c9168dd0"
+   }
+  ]
  },
  {
   "id": "bohyeonsan",
@@ -431,12 +772,19 @@
   "area": "경북 영천",
   "lat": 36.1641,
   "lon": 128.9767,
-  "acts": [
-   "astrophoto"
-  ],
+  "acts": [],
   "sea": false,
   "note": "천문대",
-  "src": "https://www.openstreetmap.org/way/655989013"
+  "src": "https://www.openstreetmap.org/way/655989013",
+  "acts_src": {},
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "보현산천문대 연구시설은 비공개, 방문자센터만 개방(하절기 09:30~17:00, 월요일 휴관). 야간 개장은 연 5일 안팎(2012 기사)",
+    "src": "https://www.yugacrew.com/yugawiki/%EB%B3%B4%ED%98%84%EC%82%B0_%EC%B2%9C%EB%AC%B8%EB%8C%80"
+   }
+  ],
+  "hidden": true
  },
  {
   "id": "byeolmaro",
@@ -445,12 +793,19 @@
   "area": "강원 영월",
   "lat": 37.1934,
   "lon": 128.4955,
-  "acts": [
-   "astrophoto"
-  ],
+  "acts": [],
   "sea": false,
   "note": "봉래산 천문대",
-  "src": "https://www.openstreetmap.org/node/368928003"
+  "src": "https://www.openstreetmap.org/node/368928003",
+  "acts_src": {},
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "100% 사전예약제. 하절기 15~23시, 동절기 14~22시, 월요일 휴무, 봉래산 차량 진입 제한(셔틀)",
+    "src": "https://www.telltrip.com/domestic-travel/yeongwol-byeolmaro-astronomical-observatory/"
+   }
+  ],
+  "hidden": true
  },
  {
   "id": "sobaeksan-obs",
@@ -459,12 +814,19 @@
   "area": "충북 단양",
   "lat": 36.9344,
   "lon": 128.457,
-  "acts": [
-   "astrophoto"
-  ],
+  "acts": [],
   "sea": false,
   "note": "천문대",
-  "src": "https://www.openstreetmap.org/way/1300182568"
+  "src": "https://www.openstreetmap.org/way/1300182568",
+  "acts_src": {},
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "일반인 견학은 낮 13~16시 30분 간격, 야간 관측 프로그램 정보 없음. 연화봉 인근까지 도보(희방사 4.4km, 죽령 약 2시간)",
+    "src": "https://www.ktriptips.com/kor/tourspot/2607143"
+   }
+  ],
+  "hidden": true
  },
  {
   "id": "cosmopia",
@@ -473,12 +835,13 @@
   "area": "경기 가평",
   "lat": 37.8326,
   "lon": 127.3421,
-  "acts": [
-   "astrophoto"
-  ],
+  "acts": [],
   "sea": false,
   "note": "천문대",
-  "src": "https://www.openstreetmap.org/node/368927981"
+  "src": "https://www.openstreetmap.org/node/368927981",
+  "acts_src": {},
+  "rules": [],
+  "hidden": true
  },
  {
   "id": "cheongoksan",
@@ -488,12 +851,26 @@
   "lat": 37.4103,
   "lon": 128.5084,
   "acts": [
-   "astrophoto",
-   "camping"
+   "astrophoto"
   ],
   "sea": false,
   "note": "육백마지기는 청옥산 일대, 좌표는 청옥산 정상 기준",
-  "src": "https://www.openstreetmap.org/node/8120381622"
+  "src": "https://www.openstreetmap.org/node/8120381622",
+  "acts_src": {
+   "astrophoto": "https://teslacharger.co.kr/community/view/42879"
+  },
+  "rules": [
+   {
+    "kind": "camping",
+    "text": "육백마지기는 취사·텐트·야영 금지 차박 전용이라는 민간 글. 평창군 공식 확인 못 함",
+    "src": "https://teslacharger.co.kr/community/view/42879"
+   },
+   {
+    "kind": "entry",
+    "text": "산불예방 입산통제 봄 2/1~5/15, 가을 11/1~12/15(관광정보 사이트), 동절기 시설 폐쇄",
+    "src": "https://xn--ok0b236bp0a.com/place/10611"
+   }
+  ]
  },
  {
   "id": "seonjaryeong",
@@ -502,13 +879,13 @@
   "area": "강원 평창",
   "lat": 37.7224,
   "lon": 128.7452,
-  "acts": [
-   "astrophoto",
-   "hike"
-  ],
+  "acts": [],
   "sea": false,
   "note": "대관령 능선 고개",
-  "src": "https://www.openstreetmap.org/node/1878890652"
+  "src": "https://www.openstreetmap.org/node/1878890652",
+  "acts_src": {},
+  "rules": [],
+  "hidden": true
  },
  {
   "id": "hwangmaesan",
@@ -518,12 +895,15 @@
   "lat": 35.4942,
   "lon": 127.9746,
   "acts": [
-   "astrophoto",
-   "hike"
+   "astrophoto"
   ],
   "sea": false,
   "note": "합천 황매산 정상",
-  "src": "https://www.openstreetmap.org/node/3426219616"
+  "src": "https://www.openstreetmap.org/node/3426219616",
+  "acts_src": {
+   "astrophoto": "https://travelmapjourney.com/hapcheon-hwangmaesan-milkyway-guide/"
+  },
+  "rules": []
  },
  {
   "id": "gureopdo",
@@ -533,13 +913,21 @@
   "lat": 37.1932,
   "lon": 125.9786,
   "acts": [
-   "astrophoto",
-   "camping",
-   "fishing"
+   "camping"
   ],
   "sea": true,
   "note": "서해 섬, 좌표는 섬 중심 기준",
-  "src": "https://www.openstreetmap.org/way/15474098"
+  "src": "https://www.openstreetmap.org/way/15474098",
+  "acts_src": {
+   "camping": "https://www.wikitree.co.kr/articles/1134030"
+  },
+  "rules": [
+   {
+    "kind": "camping",
+    "text": "백패킹 성지로 알려짐. 굴업도 자체 야영 규정은 확인 못 함, 출발 전 옹진군 확인 필요",
+    "src": "https://www.wikitree.co.kr/articles/1134030"
+   }
+  ]
  },
  {
   "id": "gombaeryeong",
@@ -549,12 +937,21 @@
   "lat": 38.028,
   "lon": 128.4323,
   "acts": [
-   "astrophoto",
    "hike"
   ],
   "sea": false,
   "note": "점봉산 고개",
-  "src": "https://www.openstreetmap.org/node/1881933262"
+  "src": "https://www.openstreetmap.org/node/1881933262",
+  "acts_src": {
+   "hike": "https://www.telltrip.com/domestic-travel/jeombongsan-gombaeryeong-wildflower-trekking-reservation/"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "탐방예약제(숲나들e, 수요일 9시 오픈). 입산 마감 오전 11시, 동행인 신분증, 호우·태풍·대설 특보 시 전면 통제. 정원은 출처별 450/900명으로 상이",
+    "src": "https://goodinfo.leedolife.com/gombae-ryeong-reservation-weather-hiking/"
+   }
+  ]
  },
  {
   "id": "deogyusan-hyangjeok",
@@ -564,12 +961,21 @@
   "lat": 35.86,
   "lon": 127.7465,
   "acts": [
-   "astrophoto",
    "hike"
   ],
   "sea": false,
   "note": "덕유산 정상부",
-  "src": "https://www.openstreetmap.org/node/444235774"
+  "src": "https://www.openstreetmap.org/node/444235774",
+  "acts_src": {
+   "hike": "https://bravo.etoday.co.kr/view/atc_view/11079"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "설천봉~향적봉 구간은 시기에 따라 탐방예약제(기사 기준 6월 말까지). 곤돌라는 리조트에서 별도 예약",
+    "src": "https://bravo.etoday.co.kr/view/atc_view/11079"
+   }
+  ]
  },
  {
   "id": "taebaeksan",
@@ -579,12 +985,21 @@
   "lat": 37.0964,
   "lon": 128.9165,
   "acts": [
-   "astrophoto",
    "hike"
   ],
   "sea": false,
   "note": "태백산 정상 천제단",
-  "src": "https://www.openstreetmap.org/node/1871881116"
+  "src": "https://www.openstreetmap.org/node/1871881116",
+  "acts_src": {
+   "hike": "https://m.seoul.co.kr/news/2008/12/25/20081225020003"
+  },
+  "rules": [
+   {
+    "kind": "night",
+    "text": "야간 입산·별 촬영 규정은 확인 못 함. 새벽 일출 산행 사례는 있음(2008 기사)",
+    "src": "https://m.seoul.co.kr/news/2008/12/25/20081225020003"
+   }
+  ]
  },
  {
   "id": "sobaeksan-birobong",
@@ -594,12 +1009,21 @@
   "lat": 36.9575,
   "lon": 128.4849,
   "acts": [
-   "astrophoto",
    "hike"
   ],
   "sea": false,
   "note": "소백산 주봉",
-  "src": "https://www.openstreetmap.org/node/444326662"
+  "src": "https://www.openstreetmap.org/node/444326662",
+  "acts_src": {
+   "hike": "https://ko.wikipedia.org/wiki/소백산"
+  },
+  "rules": [
+   {
+    "kind": "camping",
+    "text": "국립공원은 지정 야영장 밖 야영·취사 금지, 적발 시 1차 20만원 과태료(2026 보도)",
+    "src": "https://www.fnnews.com/news/202607011451412051"
+   }
+  ]
  },
  {
   "id": "bromo",
@@ -609,12 +1033,31 @@
   "lat": -7.9417,
   "lon": 112.95,
   "acts": [
-   "astrophoto",
    "hike"
   ],
   "sea": false,
   "note": "브로모 테게르 산 국립공원 내 활화산",
-  "src": "https://en.wikipedia.org/wiki/Mount_Bromo"
+  "src": "https://en.wikipedia.org/wiki/Mount_Bromo",
+  "acts_src": {
+   "hike": "https://en.wikivoyage.org/wiki/Mount_Bromo"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "온라인 티켓 필수(현장 구매 불가 보도). 2026-08 산불 휴장 후 재개, 일일 2,752명 상한",
+    "src": "https://www.travelerstoday.com/articles/60884/20260820/mount-bromo-reopens-today-all-five-gates-open-after-13-day-wildfire-shutdown.htm"
+   },
+   {
+    "kind": "drone",
+    "text": "브로모 드론 요금 1일 Rp2,000,000(2024), 지정 구역에서만 비행",
+    "src": "https://jatimtimes.com/amp/baca/324232/20241102/175000/privacy"
+   },
+   {
+    "kind": "entry",
+    "text": "2015년 화구 등반 금지·출입 제한 구역 확대 이력, 화산 경보 시 방문 금지",
+    "src": "https://en.wikipedia.org/wiki/Mount_Bromo"
+   }
+  ]
  },
  {
   "id": "mauna-kea",
@@ -628,7 +1071,22 @@
   ],
   "sea": false,
   "note": "천문대 밀집 산정",
-  "src": "https://en.wikipedia.org/wiki/Mauna_Kea"
+  "src": "https://en.wikipedia.org/wiki/Mauna_Kea",
+  "acts_src": {
+   "astrophoto": "https://hilo.hawaii.edu/maunakea/visitor-information/important-things-to-know"
+  },
+  "rules": [
+   {
+    "kind": "night",
+    "text": "정상부는 일몰 30분 후~일출 30분 전 방문 불가. 별 구경은 Park 2 아래/방문자센터(2,800m)에서",
+    "src": "https://hilo.hawaii.edu/maunakea/visitor-information/important-things-to-know"
+   },
+   {
+    "kind": "drone",
+    "text": "UH 관리 마우나케아 부지에서 허가 없는 드론 금지(2020 행정규칙, 2차 출처)",
+    "src": "https://darkerview.com/wordpress/?p=24116"
+   }
+  ]
  },
  {
   "id": "jukdo-yangyang",
@@ -642,7 +1100,17 @@
   ],
   "sea": true,
   "note": "동해 해변",
-  "src": "https://www.openstreetmap.org/way/937003451"
+  "src": "https://www.openstreetmap.org/way/937003451",
+  "acts_src": {
+   "surf": "https://www.elle.co.kr/article/70826"
+  },
+  "rules": [
+   {
+    "kind": "other",
+    "text": "강릉해경 고시(2025-06-26) 수상레저활동 금지구역 목록에 죽도해수욕장(양양 현남면) 포함. 범위·기간·서핑 적용 여부는 확인 못 함",
+    "src": "https://www.law.go.kr/LSW/flDownload.do?flSeq=153593633"
+   }
+  ]
  },
  {
   "id": "gisamun",
@@ -651,12 +1119,14 @@
   "area": "강원 양양",
   "lat": 38.0084,
   "lon": 128.726,
-  "acts": [
-   "surf"
-  ],
+  "acts": [],
   "sea": true,
   "note": "양양 현북면 마을, 좌표는 인근 마을 기준",
-  "src": "https://www.openstreetmap.org/node/415151947"
+  "src": "https://www.openstreetmap.org/node/415151947",
+  "acts_src": {},
+  "rules": [],
+  "coord_note": "마을 기준(노트 명시)",
+  "hidden": true
  },
  {
   "id": "songjeong-busan",
@@ -670,7 +1140,11 @@
   ],
   "sea": true,
   "note": "해운대구 해수욕장",
-  "src": "https://www.openstreetmap.org/relation/21218076"
+  "src": "https://www.openstreetmap.org/relation/21218076",
+  "acts_src": {
+   "surf": "https://mobile.newsis.com/view/NISX20200117_0000891903"
+  },
+  "rules": []
  },
  {
   "id": "jungmun-saekdal",
@@ -684,7 +1158,11 @@
   ],
   "sea": true,
   "note": "남쪽 해변",
-  "src": "https://www.openstreetmap.org/way/242454273"
+  "src": "https://www.openstreetmap.org/way/242454273",
+  "acts_src": {
+   "surf": "https://world.nol.com/en/content/pois/7e96dce8-7042-48fa-80dc-0f3a764c624d"
+  },
+  "rules": []
  },
  {
   "id": "kuta-bali",
@@ -698,7 +1176,11 @@
   ],
   "sea": true,
   "note": "발리 남부 해변",
-  "src": "https://www.openstreetmap.org/way/260605192"
+  "src": "https://www.openstreetmap.org/way/260605192",
+  "acts_src": {
+   "surf": "https://thesurfatlas.com/bali-surf/kuta-surf/"
+  },
+  "rules": []
  },
  {
   "id": "padang-padang",
@@ -712,7 +1194,17 @@
   ],
   "sea": true,
   "note": "울루와뚜 인근 해변, 서핑 포인트는 울루와뚜 일대",
-  "src": "https://www.openstreetmap.org/way/156791354"
+  "src": "https://www.openstreetmap.org/way/156791354",
+  "acts_src": {
+   "surf": "https://www.rapturecamps.com/surfcamp/bali/padang-padang/surf"
+  },
+  "rules": [
+   {
+    "kind": "other",
+    "text": "암초 위 얕은 파도로 숙련자용. 초보 강습은 인접한 Baby Padang에서 진행",
+    "src": "https://www.rapturecamps.com/surfcamp/bali/padang-padang"
+   }
+  ]
  },
  {
   "id": "canggu",
@@ -726,7 +1218,17 @@
   ],
   "sea": true,
   "note": "발리 서남 해변",
-  "src": "https://www.openstreetmap.org/relation/9799758"
+  "src": "https://www.openstreetmap.org/relation/9799758",
+  "acts_src": {
+   "surf": "https://www.hotels.com/go/indonesia/best-bali-beginners-surf-beaches"
+  },
+  "rules": [
+   {
+    "kind": "other",
+    "text": "인명구조대(라이프가드) 순찰이 없다는 안내",
+    "src": "https://www.hotels.com/go/indonesia/best-bali-beginners-surf-beaches"
+   }
+  ]
  },
  {
   "id": "siargao",
@@ -740,7 +1242,18 @@
   ],
   "sea": true,
   "note": "클라우드나인 소재 섬, 좌표는 섬 기준",
-  "src": "https://en.wikipedia.org/wiki/Siargao"
+  "src": "https://en.wikipedia.org/wiki/Siargao",
+  "acts_src": {
+   "surf": "https://en.wikipedia.org/wiki/Siargao"
+  },
+  "rules": [
+   {
+    "kind": "other",
+    "text": "섬 전체가 2018 법(RA 11038)에 따라 국립공원 지정. 구체 규정은 확인 못 함",
+    "src": "https://en.wikipedia.org/wiki/Siargao"
+   }
+  ],
+  "coord_note": "섬 기준(노트 명시)"
  },
  {
   "id": "baler-sabang",
@@ -754,7 +1267,11 @@
   ],
   "sea": true,
   "note": "루손 동해안 해변",
-  "src": "https://www.openstreetmap.org/way/200248088"
+  "src": "https://www.openstreetmap.org/way/200248088",
+  "acts_src": {
+   "surf": "https://www.puertoparrot.com/articles/surfing-at-sabang-beach-in-baler-aurora"
+  },
+  "rules": []
  },
  {
   "id": "hossegor",
@@ -768,7 +1285,12 @@
   ],
   "sea": true,
   "note": "대서양 해안 마을, 좌표는 마을 기준",
-  "src": "https://www.openstreetmap.org/relation/75973"
+  "src": "https://www.openstreetmap.org/relation/75973",
+  "acts_src": {
+   "surf": "https://en.wikipedia.org/wiki/Hossegor"
+  },
+  "rules": [],
+  "coord_note": "마을 기준(노트 명시)"
  },
  {
   "id": "arugam-bay",
@@ -782,7 +1304,11 @@
   ],
   "sea": true,
   "note": "스리랑카 동해안",
-  "src": "https://www.openstreetmap.org/way/176935534"
+  "src": "https://www.openstreetmap.org/way/176935534",
+  "acts_src": {
+   "surf": "https://en.wikipedia.org/wiki/Arugam_Bay"
+  },
+  "rules": []
  },
  {
   "id": "yangbangsan",
@@ -792,12 +1318,21 @@
   "lat": 36.9674,
   "lon": 128.3839,
   "acts": [
-   "paraglide",
-   "hike"
+   "paraglide"
   ],
   "sea": false,
   "note": "단양 활공장이 있는 산",
-  "src": "https://www.openstreetmap.org/node/9334058557"
+  "src": "https://www.openstreetmap.org/node/9334058557",
+  "acts_src": {
+   "paraglide": "https://www.waug.com/ko/activities/102343"
+  },
+  "rules": [
+   {
+    "kind": "other",
+    "text": "패러글라이딩은 업체별 이륙장 확인 필요(양방산 전망대 이륙장 업체와 두산 활공장 업체 혼재). 기상 악화 시 취소·환불",
+    "src": "https://www.ktriptips.com/kor/leisure/3089064"
+   }
+  ]
  },
  {
   "id": "daecheongbong",
@@ -811,7 +1346,22 @@
   ],
   "sea": false,
   "note": "설악산 최고봉",
-  "src": "https://ko.wikipedia.org/wiki/대청봉"
+  "src": "https://ko.wikipedia.org/wiki/대청봉",
+  "acts_src": {
+   "hike": "https://m.go.seoul.co.kr/news/2018/11/13/20181113016008"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "봄(3~5/15)·가을 산불조심기간에 대청봉 구간 입산통제 사례 다수. 현행 일정은 공단 공지 확인 필요",
+    "src": "https://www.khan.co.kr/article/202102041438001"
+   },
+   {
+    "kind": "camping",
+    "text": "국립공원은 지정 야영장 밖 야영·취사 금지, 적발 시 1차 20만원 과태료(2026 보도)",
+    "src": "https://www.fnnews.com/news/202607011451412051"
+   }
+  ]
  },
  {
   "id": "cheonwangbong",
@@ -825,7 +1375,22 @@
   ],
   "sea": false,
   "note": "지리산 주봉",
-  "src": "https://ko.wikipedia.org/wiki/지리산"
+  "src": "https://ko.wikipedia.org/wiki/지리산",
+  "acts_src": {
+   "hike": "https://m.go.seoul.co.kr/news/2016/11/03/20161103500175"
+  },
+  "rules": [
+   {
+    "kind": "night",
+    "text": "경남사무소가 천왕봉 불법 야영(비박)·야간산행 단속 강화 방침(2022 보도)",
+    "src": "https://kpinews.kr/newsView/179548094999420&dt=m"
+   },
+   {
+    "kind": "camping",
+    "text": "국립공원은 지정 야영장 밖 야영·취사 금지, 적발 시 1차 20만원 과태료(2026 보도)",
+    "src": "https://www.fnnews.com/news/202607011451412051"
+   }
+  ]
  },
  {
   "id": "hallasan",
@@ -835,12 +1400,26 @@
   "lat": 33.3617,
   "lon": 126.5292,
   "acts": [
-   "hike",
-   "astrophoto"
+   "hike"
   ],
   "sea": false,
   "note": "한라산 정상 화구호",
-  "src": "https://ko.wikipedia.org/wiki/한라산"
+  "src": "https://ko.wikipedia.org/wiki/한라산",
+  "acts_src": {
+   "hike": "https://www.wikitree.co.kr/articles/1162513"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "성판악·관음사 코스만 백록담까지 가능, 탐방예약제 운영. 2026-10부터 입산 마감 11:30(시작 05:00), 백록담 동릉 13:30 하산",
+    "src": "https://www.wikitree.co.kr/articles/1162513"
+   },
+   {
+    "kind": "entry",
+    "text": "탐방예약제 개선 논의(2025). 현행 예약 인원 확인 못 함",
+    "src": "https://www.seoul.co.kr/news/society/2025/03/21/20250321500030"
+   }
+  ]
  },
  {
   "id": "baegundae",
@@ -854,7 +1433,17 @@
   ],
   "sea": false,
   "note": "북한산 정상",
-  "src": "https://www.openstreetmap.org/node/5515194671"
+  "src": "https://www.openstreetmap.org/node/5515194671",
+  "acts_src": {
+   "hike": "https://mediahub.seoul.go.kr/archives/2017818"
+  },
+  "rules": [
+   {
+    "kind": "camping",
+    "text": "국립공원은 지정 야영장 밖 야영·취사 금지, 적발 시 1차 20만원 과태료(2026 보도)",
+    "src": "https://www.fnnews.com/news/202607011451412051"
+   }
+  ]
  },
  {
   "id": "woraksan",
@@ -868,7 +1457,17 @@
   ],
   "sea": false,
   "note": "월악산 정상",
-  "src": "https://www.openstreetmap.org/node/7972716276"
+  "src": "https://www.openstreetmap.org/node/7972716276",
+  "acts_src": {
+   "hike": "https://www.alltrails.com/parks/south-korea/chungcheongbuk-do/woraksan-national-park"
+  },
+  "rules": [
+   {
+    "kind": "camping",
+    "text": "국립공원은 지정 야영장 밖 야영·취사 금지, 적발 시 1차 20만원 과태료(2026 보도)",
+    "src": "https://www.fnnews.com/news/202607011451412051"
+   }
+  ]
  },
  {
   "id": "gayasan",
@@ -882,7 +1481,22 @@
   ],
   "sea": false,
   "note": "가야산 정상",
-  "src": "https://www.openstreetmap.org/node/5750034440"
+  "src": "https://www.openstreetmap.org/node/5750034440",
+  "acts_src": {
+   "hike": "https://www.twig24.com/news/local_gs/kynam_gs/2020/04/21/20200421500168"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "가야산 만물상 구간은 2020년 사전예약제 시행 이력(평일 100·주말 500명). 현행 확인 못 함",
+    "src": "https://www.twig24.com/news/local_gs/kynam_gs/2020/04/21/20200421500168"
+   },
+   {
+    "kind": "camping",
+    "text": "국립공원은 지정 야영장 밖 야영·취사 금지, 적발 시 1차 20만원 과태료(2026 보도)",
+    "src": "https://www.fnnews.com/news/202607011451412051"
+   }
+  ]
  },
  {
   "id": "mudeungsan",
@@ -896,7 +1510,17 @@
   ],
   "sea": false,
   "note": "무등산 정상부",
-  "src": "https://www.openstreetmap.org/node/5204274494"
+  "src": "https://www.openstreetmap.org/node/5204274494",
+  "acts_src": {
+   "hike": "https://ko.wikipedia.org/wiki/무등산"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "천왕봉은 군사시설 보호구역이라 상시 출입 불가, 일반 최고 지점은 서석대. 연 1~2회 특별 개방(2025-10-09 하루), 신분증 지참",
+    "src": "https://ko.wikipedia.org/wiki/무등산"
+   }
+  ]
  },
  {
   "id": "wolchulsan",
@@ -910,7 +1534,17 @@
   ],
   "sea": false,
   "note": "월출산 정상",
-  "src": "https://www.openstreetmap.org/node/7972724224"
+  "src": "https://www.openstreetmap.org/node/7972724224",
+  "acts_src": {
+   "hike": "https://ko.wikipedia.org/wiki/월출산"
+  },
+  "rules": [
+   {
+    "kind": "camping",
+    "text": "국립공원은 지정 야영장 밖 야영·취사 금지, 적발 시 1차 20만원 과태료(2026 보도)",
+    "src": "https://www.fnnews.com/news/202607011451412051"
+   }
+  ]
  },
  {
   "id": "naejangsan",
@@ -919,12 +1553,13 @@
   "area": "전북 순창",
   "lat": 35.4783,
   "lon": 126.889,
-  "acts": [
-   "hike"
-  ],
+  "acts": [],
   "sea": false,
   "note": "내장산 봉우리",
-  "src": "https://www.openstreetmap.org/node/5750036192"
+  "src": "https://www.openstreetmap.org/node/5750036192",
+  "acts_src": {},
+  "rules": [],
+  "hidden": true
  },
  {
   "id": "hongdo",
@@ -938,7 +1573,18 @@
   ],
   "sea": true,
   "note": "서해 도서 지역, 좌표는 섬 중심 기준",
-  "src": "https://www.openstreetmap.org/relation/9157486"
+  "src": "https://www.openstreetmap.org/relation/9157486",
+  "acts_src": {
+   "fishing": "https://www.badatime.com/92/spots"
+  },
+  "rules": [
+   {
+    "kind": "camping",
+    "text": "국립공원 갯바위에서 텐트 야영·불 피운 취사 금지. 갯바위 생태휴식제로 일부 구간 출입통제",
+    "src": "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156556700"
+   }
+  ],
+  "coord_note": "섬 중심 기준(노트 명시)"
  },
  {
   "id": "gageodo",
@@ -952,7 +1598,18 @@
   ],
   "sea": true,
   "note": "국토 서남단 섬, 좌표는 섬 중심 기준",
-  "src": "https://www.openstreetmap.org/relation/9157487"
+  "src": "https://www.openstreetmap.org/relation/9157487",
+  "acts_src": {
+   "fishing": "https://www.badatime.com/90/spots"
+  },
+  "rules": [
+   {
+    "kind": "camping",
+    "text": "국립공원 갯바위에서 텐트 야영·불 피운 취사 금지. 갯바위 생태휴식제로 일부 구간 출입통제",
+    "src": "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156556700"
+   }
+  ],
+  "coord_note": "섬 중심 기준(노트 명시)"
  },
  {
   "id": "heuksando",
@@ -966,7 +1623,18 @@
   ],
   "sea": true,
   "note": "서남해 섬, 좌표는 섬 중심 기준",
-  "src": "https://www.openstreetmap.org/relation/9157488"
+  "src": "https://www.openstreetmap.org/relation/9157488",
+  "acts_src": {
+   "fishing": "https://www.badatime.com/91/spots"
+  },
+  "rules": [
+   {
+    "kind": "camping",
+    "text": "국립공원 갯바위에서 텐트 야영·불 피운 취사 금지. 갯바위 생태휴식제로 일부 구간 출입통제",
+    "src": "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156556700"
+   }
+  ],
+  "coord_note": "섬 중심 기준(노트 명시)"
  },
  {
   "id": "geomundo",
@@ -980,7 +1648,23 @@
   ],
   "sea": true,
   "note": "남해 군도, 좌표는 군도 중심 기준",
-  "src": "https://www.openstreetmap.org/relation/21391309"
+  "src": "https://www.openstreetmap.org/relation/21391309",
+  "acts_src": {
+   "fishing": "https://www.badatime.com/51/spots"
+  },
+  "rules": [
+   {
+    "kind": "fishing",
+    "text": "낚시 쓰레기로 주민들이 거문도 전 지역 낚시 금지를 청원한 이력(2022). 현행 규제 확인 못 함",
+    "src": "https://www.ytn.co.kr/_ln/0103_202206212013008569"
+   },
+   {
+    "kind": "camping",
+    "text": "국립공원 갯바위에서 텐트 야영·불 피운 취사 금지. 갯바위 생태휴식제로 일부 구간 출입통제",
+    "src": "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156556700"
+   }
+  ],
+  "coord_note": "군도 중심 기준(노트 명시)"
  },
  {
   "id": "yokjido",
@@ -994,7 +1678,12 @@
   ],
   "sea": true,
   "note": "남해 섬, 좌표는 섬 중심 기준",
-  "src": "https://www.openstreetmap.org/relation/11591061"
+  "src": "https://www.openstreetmap.org/relation/11591061",
+  "acts_src": {
+   "fishing": "https://view.nate.com/travel/view/338503/"
+  },
+  "rules": [],
+  "coord_note": "섬 중심 기준(노트 명시)"
  },
  {
   "id": "nanji-camp",
@@ -1008,7 +1697,22 @@
   ],
   "sea": false,
   "note": "한강공원 내 캠핑장",
-  "src": "https://www.openstreetmap.org/way/474325902"
+  "src": "https://www.openstreetmap.org/way/474325902",
+  "acts_src": {
+   "camping": "https://www.seoul.go.kr/storyw/campingjang/nanji.do"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "서울시 공공서비스예약 사이트로 예약, 신청 후 2시간 내 결제(미결제 자동 취소). 자체 주차장 없음",
+    "src": "https://mediahub.seoul.go.kr/archives/2018196"
+   },
+   {
+    "kind": "drone",
+    "text": "한강공원은 승인 없는 드론 비행 금지(드론원스톱 승인)",
+    "src": "https://hangang.seoul.go.kr/www/bbsPost/7/530/detail.do?mid=590"
+   }
+  ]
  },
  {
   "id": "jaraseom",
@@ -1017,12 +1721,14 @@
   "area": "경기 가평",
   "lat": 37.814,
   "lon": 127.528,
-  "acts": [
-   "camping"
-  ],
+  "acts": [],
   "sea": false,
   "note": "북한강 섬, 좌표는 섬 기준",
-  "src": "https://www.openstreetmap.org/way/500817236"
+  "src": "https://www.openstreetmap.org/way/500817236",
+  "acts_src": {},
+  "rules": [],
+  "coord_note": "섬 기준(노트 명시)",
+  "hidden": true
  },
  {
   "id": "apt-rktl",
@@ -1036,7 +1742,17 @@
   ],
   "sea": false,
   "note": "ICAO RKTL, OurAirports 분류 소형 공항",
-  "src": "https://ourairports.com/airports/RKTL/"
+  "src": "https://ourairports.com/airports/RKTL/",
+  "acts_src": {
+   "aviation": "https://www.molit.go.kr/USR/policyTarget/dtl.jsp?idx=199"
+  },
+  "rules": [
+   {
+    "kind": "drone",
+    "text": "공항 관제권 반경 비행 금지(제주공항 기준 9.3km 안내 사례). 150m 이상 비행 금지, 위반 시 과태료 최대 300만원",
+    "src": "https://www.asiae.co.kr/en/article/2023041916365544339"
+   }
+  ]
  },
  {
   "id": "apt-rkjb",
@@ -1045,12 +1761,19 @@
   "area": "전남 무안",
   "lat": 34.9914,
   "lon": 126.3828,
-  "acts": [
-   "aviation"
-  ],
+  "acts": [],
   "sea": false,
   "note": "ICAO RKJB, OurAirports 분류 대형 공항",
-  "src": "https://ourairports.com/airports/RKJB/"
+  "src": "https://ourairports.com/airports/RKJB/",
+  "acts_src": {},
+  "rules": [
+   {
+    "kind": "drone",
+    "text": "공항 관제권 반경 비행 금지(제주공항 기준 9.3km 안내 사례). 150m 이상 비행 금지, 위반 시 과태료 최대 300만원",
+    "src": "https://www.asiae.co.kr/en/article/2023041916365544339"
+   }
+  ],
+  "hidden": true
  },
  {
   "id": "apt-rkny",
@@ -1059,12 +1782,19 @@
   "area": "강원 양양",
   "lat": 38.0605,
   "lon": 128.6698,
-  "acts": [
-   "aviation"
-  ],
+  "acts": [],
   "sea": false,
   "note": "ICAO RKNY, OurAirports 분류 대형 공항",
-  "src": "https://ourairports.com/airports/RKNY/"
+  "src": "https://ourairports.com/airports/RKNY/",
+  "acts_src": {},
+  "rules": [
+   {
+    "kind": "drone",
+    "text": "공항 관제권 반경 비행 금지(제주공항 기준 9.3km 안내 사례). 150m 이상 비행 금지, 위반 시 과태료 최대 300만원",
+    "src": "https://www.asiae.co.kr/en/article/2023041916365544339"
+   }
+  ],
+  "hidden": true
  },
  {
   "id": "apt-rkpd",
@@ -1073,12 +1803,19 @@
   "area": "제주",
   "lat": 33.3996,
   "lon": 126.712,
-  "acts": [
-   "aviation"
-  ],
+  "acts": [],
   "sea": false,
   "note": "ICAO RKPD, OurAirports 분류 중형 공항",
-  "src": "https://ourairports.com/airports/RKPD/"
+  "src": "https://ourairports.com/airports/RKPD/",
+  "acts_src": {},
+  "rules": [
+   {
+    "kind": "drone",
+    "text": "공항 관제권 반경 비행 금지(제주공항 기준 9.3km 안내 사례). 150m 이상 비행 금지, 위반 시 과태료 최대 300만원",
+    "src": "https://www.asiae.co.kr/en/article/2023041916365544339"
+   }
+  ],
+  "hidden": true
  },
  {
   "id": "apt-rknn",
@@ -1087,12 +1824,19 @@
   "area": "강원 강릉",
   "lat": 37.7536,
   "lon": 128.9439,
-  "acts": [
-   "aviation"
-  ],
+  "acts": [],
   "sea": false,
   "note": "ICAO RKNN, OurAirports 분류 중형 공항",
-  "src": "https://ourairports.com/airports/RKNN/"
+  "src": "https://ourairports.com/airports/RKNN/",
+  "acts_src": {},
+  "rules": [
+   {
+    "kind": "drone",
+    "text": "공항 관제권 반경 비행 금지(제주공항 기준 9.3km 안내 사례). 150m 이상 비행 금지, 위반 시 과태료 최대 300만원",
+    "src": "https://www.asiae.co.kr/en/article/2023041916365544339"
+   }
+  ],
+  "hidden": true
  },
  {
   "id": "apt-rkta",
@@ -1101,12 +1845,19 @@
   "area": "충남 태안",
   "lat": 36.5938,
   "lon": 126.2966,
-  "acts": [
-   "aviation"
-  ],
+  "acts": [],
   "sea": false,
   "note": "ICAO RKTA, OurAirports 분류 소형 공항",
-  "src": "https://ourairports.com/airports/RKTA/"
+  "src": "https://ourairports.com/airports/RKTA/",
+  "acts_src": {},
+  "rules": [
+   {
+    "kind": "drone",
+    "text": "공항 관제권 반경 비행 금지(제주공항 기준 9.3km 안내 사례). 150m 이상 비행 금지, 위반 시 과태료 최대 300만원",
+    "src": "https://www.asiae.co.kr/en/article/2023041916365544339"
+   }
+  ],
+  "hidden": true
  },
  {
   "id": "apt-rkte",
@@ -1115,12 +1866,19 @@
   "area": "충북 청주",
   "lat": 36.5682,
   "lon": 127.5,
-  "acts": [
-   "aviation"
-  ],
+  "acts": [],
   "sea": false,
   "note": "ICAO RKTE, OurAirports 분류 소형 공항",
-  "src": "https://ourairports.com/airports/RKTE/"
+  "src": "https://ourairports.com/airports/RKTE/",
+  "acts_src": {},
+  "rules": [
+   {
+    "kind": "drone",
+    "text": "공항 관제권 반경 비행 금지(제주공항 기준 9.3km 안내 사례). 150m 이상 비행 금지, 위반 시 과태료 최대 300만원",
+    "src": "https://www.asiae.co.kr/en/article/2023041916365544339"
+   }
+  ],
+  "hidden": true
  },
  {
   "id": "apt-rkpu",
@@ -1129,11 +1887,18 @@
   "area": "울산",
   "lat": 35.5935,
   "lon": 129.352,
-  "acts": [
-   "aviation"
-  ],
+  "acts": [],
   "sea": false,
   "note": "ICAO RKPU, OurAirports 분류 중형 공항",
-  "src": "https://ourairports.com/airports/RKPU/"
+  "src": "https://ourairports.com/airports/RKPU/",
+  "acts_src": {},
+  "rules": [
+   {
+    "kind": "drone",
+    "text": "공항 관제권 반경 비행 금지(제주공항 기준 9.3km 안내 사례). 150m 이상 비행 금지, 위반 시 과태료 최대 300만원",
+    "src": "https://www.asiae.co.kr/en/article/2023041916365544339"
+   }
+  ],
+  "hidden": true
  }
 ]

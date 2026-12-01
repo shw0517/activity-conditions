@@ -1,0 +1,122 @@
+{
+ "jeju-munseom": {
+  "acts": [
+   "diving",
+   "fishing"
+  ],
+  "acts_src": {
+   "diving": "https://www.padi.com/ko/dive-site/daehanmingug/-31/",
+   "fishing": "https://m.seoul.co.kr/news/2026/07/13/20260713500027"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "문섬·범섬은 천연기념물 제421호 공개제한지역(국가유산청 허가 필요). 2012년 기사: 낚시·스쿠버는 해경 신고 후 입도 가능, 화기·입산 금지. 현행 허가 조건은 확인 못 함",
+    "src": "https://m.go.seoul.co.kr/news/2012/01/26/20120126016003"
+   },
+   {
+    "kind": "fishing",
+    "text": "문섬·범섬·섶섬은 낚시 목적 입도가 허용돼 레저낚시 훼손이 지적됨(2026 기사). 현재 금지·허가 여부는 확인 못 함",
+    "src": "https://m.seoul.co.kr/news/2026/07/13/20260713500027"
+   }
+  ],
+  "hidden": false
+ },
+ "jeju-hwasun": {
+  "acts": [],
+  "acts_src": {},
+  "rules": [],
+  "hidden": true
+ },
+ "anbandegi": {
+  "acts": [
+   "astrophoto",
+   "camping"
+  ],
+  "acts_src": {
+   "astrophoto": "https://r1.community.samsung.com/t5/%EA%B0%A4%EB%9F%AC%EB%A6%AC/%EC%95%88%EB%B0%98%EB%8D%B0%EA%B8%B0%EC%9D%98-%EC%9D%80%ED%95%98%EC%88%98-23%EB%B0%A4-%EC%B4%AC%EC%98%81/td-p/34331218",
+   "camping": "https://www.marieclairekorea.com/culture/lifestyle/2021/10/car-camping/"
+  },
+  "rules": [
+   {
+    "kind": "drone",
+    "text": "안반데기 전용 드론 규정은 확인 못 함. 일반 규정(비행승인·촬영허가) 적용",
+    "src": "https://www.molit.go.kr/USR/policyTarget/dtl.jsp?idx=584"
+   }
+  ],
+  "hidden": false
+ },
+ "moalboal": {
+  "acts": [
+   "diving"
+  ],
+  "acts_src": {
+   "diving": "https://travel.padi.com/dive-trip/cebu/spectacular-sardine-run-dive-1-tank-boat-dive-13800/"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "모알보알 환경 요금 PHP25(도착 시 체크포인트 납부, Cathay 안내). 현행 금액은 확인 못 함",
+    "src": "https://www.cathaypacific.com/cx/en_CA/inspiration/wellness/moalboal-sardine-run.html"
+   },
+   {
+    "kind": "fishing",
+    "text": "파나가사마 일대 보호구역에서 낚시·해양자원 채취 금지로 안내됨(블로그성 출처, 공식 확인 못 함)",
+    "src": "https://suroy.ph/shore-entry-snorkeling-cebu-bohol/"
+   },
+   {
+    "kind": "drone",
+    "text": "필리핀 드론은 CAAP 규정 적용(등록·조종 자격 요건은 문서마다 달라 현행 기준 확인 못 함). 지자체별 추가 제한 가능",
+    "src": "https://www.caap.gov.ph/rpas-regulations/"
+   }
+  ],
+  "hidden": false
+ },
+ "balicasag": {
+  "acts": [
+   "diving"
+  ],
+  "acts_src": {
+   "diving": "https://padi.com/dive-site/philippines/balicasag-island"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "보호구역 입장 환경비 1인 1일 약 250페소, 하루 다이버 수 제한으로 사전 예약 필요(포럼 글, 공식 요금 확인 못 함)",
+    "src": "https://scubaboard.com/community/threads/new-rules-for-diving-at-balicasag-island-panglao-bohol.504714/"
+   },
+   {
+    "kind": "drone",
+    "text": "필리핀 드론은 CAAP 규정 적용(등록·조종 자격 요건은 문서마다 달라 현행 기준 확인 못 함). 지자체별 추가 제한 가능",
+    "src": "https://www.caap.gov.ph/rpas-regulations/"
+   }
+  ],
+  "hidden": false
+ },
+ "tulamben": {
+  "acts": [
+   "diving"
+  ],
+  "acts_src": {
+   "diving": "https://padi.com/dive-site/indonesia/indonesia-bali-tulamben-uss-liberty-wreck"
+  },
+  "rules": [],
+  "hidden": false
+ },
+ "kohtao": {
+  "acts": [
+   "diving"
+  ],
+  "acts_src": {
+   "diving": "https://www.padi.com/dive-center/thailand/koh-tao-diving-academy/"
+  },
+  "rules": [
+   {
+    "kind": "drone",
+    "text": "태국 드론은 NBTC와 CAAT 둘 다 등록해야 비행 가능. 야간·90m 초과·제한구역은 사전 서면 승인",
+    "src": "https://thailand.go.th/issue-focus-detail/updated-guide-for-tourists-regarding-flying-a-drone-in-thailand"
+   }
+  ],
+  "hidden": false
+ }
+}
