@@ -1,0 +1,167 @@
+{
+ "intro": "스쿠버 장비는 호흡, 부력, 보온, 정보 확인으로 나뉩니다. 대부분 교육 과정에서 대여할 수 있어 처음에는 마스크와 핀부터 갖추는 경우가 많습니다.",
+ "groups": [
+  {
+   "name": "필수 장비",
+   "items": [
+    {
+     "name": "BCD(부력 조절기)",
+     "what": "탱크를 몸에 고정하고 공기를 넣고 빼서 부력을 조절하는 조끼입니다.",
+     "why": "수면에서 뜨고, 수중에서 일정한 깊이를 유지하고, 천천히 내려가는 데 쓰입니다.",
+     "how": "재킷형과 윙형이 가장 흔합니다. 체형에 맞는 사이즈가 중요하니 교육 센터나 매장에서 입어 보고 상담받으시기 바랍니다.",
+     "img": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Buoyancy_Control_Device.jpg/960px-Buoyancy_Control_Device.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Buoyancy_Control_Device.jpg",
+      "author": "Thomei08",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "alt": "조끼형 부력 조절기(BCD)"
+     },
+     "sources": [
+      {
+       "name": "PADI 초보자용 스쿠버 장비 안내",
+       "url": "https://blog.padi.com/a-basic-guide-to-scuba-diving-equipment-for-beginners/",
+       "type": "공식"
+      }
+     ]
+    },
+    {
+     "name": "호흡기",
+     "what": "탱크의 고압 공기를 숨 쉴 수 있는 압력으로 낮춰 주는 장비입니다.",
+     "why": "1단계는 탱크에, 2단계는 입에 물며 공기를 공급합니다.",
+     "how": "정기 점검이 필요한 생명 유지 장비입니다. 구입보다 대여와 점검 이력이 확실한 곳을 쓰는 편이 안전하며, 연결 방식은 매장에서 확인하십시오.",
+     "img": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Diving_regulator_demand_valve_and_bcd_inflate.JPG/960px-Diving_regulator_demand_valve_and_bcd_inflate.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Diving_regulator_demand_valve_and_bcd_inflate.JPG",
+      "author": "Mark.murphy at English Wikipedia",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "alt": "호흡기 2단계와 마우스피스"
+     },
+     "sources": [
+      {
+       "name": "PADI 초보자용 스쿠버 장비 안내",
+       "url": "https://blog.padi.com/a-basic-guide-to-scuba-diving-equipment-for-beginners/",
+       "type": "공식"
+      }
+     ]
+    },
+    {
+     "name": "탱크",
+     "what": "압축 공기를 담는 실린더입니다.",
+     "why": "수중에서 숨 쉴 공기를 공급합니다.",
+     "how": "대부분 다이브 센터에서 충전해 빌려줍니다. 개인 소유는 법정 검사와 취급 규정을 지켜야 하므로 센터 안내에 따르시기 바랍니다.",
+     "img": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Perhentian_Islands%2C_Scuba_diving_tank%2C_Diving_cylinder%2C_Malaysia.jpg/960px-Perhentian_Islands%2C_Scuba_diving_tank%2C_Diving_cylinder%2C_Malaysia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Perhentian_Islands,_Scuba_diving_tank,_Diving_cylinder,_Malaysia.jpg",
+      "author": "Vyacheslav Argenberg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "alt": "밸브가 달린 스쿠버 탱크 윗부분"
+     },
+     "sources": [
+      {
+       "name": "PADI 초보자용 스쿠버 장비 안내",
+       "url": "https://blog.padi.com/a-basic-guide-to-scuba-diving-equipment-for-beginners/",
+       "type": "공식"
+      }
+     ]
+    },
+    {
+     "name": "다이브 컴퓨터",
+     "what": "수심과 시간 등 잠수 정보를 계산해 보여 주는 손목 장비입니다.",
+     "why": "잠수 중 현재 상태를 확인하고 기록하는 데 쓰입니다.",
+     "how": "화면이 읽기 쉬운지, 배터리 경고가 있는지, 나이트록스 지원 여부를 확인하십시오. 사용법은 교육에서 익히고 제조사 설명서를 따르시기 바랍니다.",
+     "img": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Dive_computer_%28Tauchcomputer%29_Suunto_Vyper_Air_%28cropped%29.JPG/960px-Dive_computer_%28Tauchcomputer%29_Suunto_Vyper_Air_%28cropped%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Dive_computer_(Tauchcomputer)_Suunto_Vyper_Air_(cropped).JPG",
+      "author": "Thomei08 at German Wikipedia",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "alt": "손목에 찬 다이브 컴퓨터 화면"
+     },
+     "sources": [
+      {
+       "name": "PADI 다이브 컴퓨터 고르기",
+       "url": "https://www.padi.com/blog/choose-best-dive-computer/",
+       "type": "공식"
+      }
+     ]
+    },
+    {
+     "name": "웻슈트·드라이슈트",
+     "what": "물속에서 체온을 지켜 주는 보온 슈트입니다.",
+     "why": "수온에 따라 두께와 종류를 달리해 입습니다.",
+     "how": "웻슈트는 물이 들어와 체온으로 데워지고, 드라이슈트는 물이 들어오지 않아 별도 교육이 필요합니다. 수온과 체형에 맞게 매장에서 상담받으십시오.",
+     "img": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Dry_suit_front-entry.jpg/960px-Dry_suit_front-entry.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Dry_suit_front-entry.jpg",
+      "author": "RexxS",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "alt": "앞쪽 지퍼형 드라이슈트"
+     },
+     "sources": [
+      {
+       "name": "PADI 초보자용 스쿠버 장비 안내",
+       "url": "https://blog.padi.com/a-basic-guide-to-scuba-diving-equipment-for-beginners/",
+       "type": "공식"
+      }
+     ]
+    },
+    {
+     "name": "마스크·핀",
+     "what": "시야를 확보하는 마스크와 추진력을 내는 핀입니다.",
+     "why": "가장 먼저 개인 장비로 갖추는 경우가 많은 품목입니다.",
+     "how": "마스크는 얼굴에 밀착되는지 직접 써 보고 고르십시오. 핀은 풋포켓 크기와 부츠 착용 여부에 맞춰 상담받으시기 바랍니다.",
+     "img": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Snorkeling_gear.jpg/960px-Snorkeling_gear.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Snorkeling_gear.jpg",
+      "author": "Petey21",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "alt": "마스크, 스노클, 핀 한 벌"
+     },
+     "sources": [
+      {
+       "name": "PADI 초보자용 스쿠버 장비 안내",
+       "url": "https://blog.padi.com/a-basic-guide-to-scuba-diving-equipment-for-beginners/",
+       "type": "공식"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "선택 장비",
+   "items": [
+    {
+     "name": "SMB(수면 부이)",
+     "what": "수면으로 띄워 올려 다이버의 위치를 알리는 주황색 부이입니다.",
+     "why": "보트와 주변 이용자가 수면의 다이버 위치를 찾는 데 도움이 됩니다.",
+     "how": "밸브 유무 등 구조에 따라 부풀리는 방법이 다르다고 DAN은 설명합니다. 사용법은 반드시 교육에서 연습하고 제품 설명서를 확인하시기 바랍니다.",
+     "img": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/DSC6538_%2825548361837%29.jpg/960px-DSC6538_%2825548361837%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:DSC6538_(25548361837).jpg",
+      "author": "Jon Rasmussen",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "alt": "주황색 수면 부이(DSMB)를 띄워 올리는 다이버"
+     },
+     "sources": [
+      {
+       "name": "DAN 수면 부이(DSMB) 설명",
+       "url": "https://dan.org/alert-diver/article/popping-the-question-what-is-a-dsmb/",
+       "type": "공식"
+      },
+      {
+       "name": "SSI 수면 부이 안내",
+       "url": "https://www.divessi.com/en/blog/surface-marker-buoy-7416.html",
+       "type": "공식"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

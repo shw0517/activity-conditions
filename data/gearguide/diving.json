@@ -1,0 +1,190 @@
+{
+ "intro": "프리다이빙은 장비가 단순한 대신 하나하나가 안전과 편안함에 직접 이어집니다. 구입 전에 교육 과정에서 빌려 써 보시는 것을 권합니다.",
+ "groups": [
+  {
+   "name": "필수 장비",
+   "items": [
+    {
+     "name": "마스크(저용적)",
+     "what": "눈과 코를 덮어 물속에서 시야를 확보하는 장비입니다.",
+     "why": "내부 공간이 작은 저용적 마스크는 코로 공기를 불어 이퀄라이징하기 쉽습니다.",
+     "how": "얼굴에 맞아야 물이 새지 않으니 착용해 보고 고르시는 편이 좋습니다. 렌즈가 두 장인 형태가 많이 쓰입니다. 처음에는 교육 과정이나 매장 상담에서 직접 착용해 보고 정하시기를 권합니다.",
+     "img": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Still_Life_with_Diving_Mask.jpg/960px-Still_Life_with_Diving_Mask.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Still_Life_with_Diving_Mask.jpg",
+      "author": "Niccolo' Tognarini from Florence, Italy",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "alt": "스노클이 달린 다이빙 마스크"
+     },
+     "sources": [
+      {
+       "name": "SSI 프리다이빙 장비 가이드",
+       "url": "https://www.divessi.com/en/blog/freediving-gear-1352",
+       "type": "공식"
+      }
+     ]
+    },
+    {
+     "name": "스노클",
+     "what": "수면에서 숨을 쉬게 해 주는 관입니다.",
+     "why": "잠수 전 수면에서 호흡을 준비할 때 쓰고, 잠수해 내려갈 때는 입에서 뺍니다.",
+     "how": "단순한 구조면 충분하고, 물에 뜨는 형태는 잃어버리기 어렵습니다. 마우스피스가 입에 맞는지 확인하십시오.",
+     "img": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Snorkel_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "page": "https://commons.wikimedia.org/wiki/File:Snorkel_1.jpg",
+      "author": "Laura Stoinski",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "alt": "분홍색 스노클 한 개"
+     },
+     "sources": [
+      {
+       "name": "SSI 프리다이빙 장비 가이드",
+       "url": "https://www.divessi.com/en/blog/freediving-gear-1352",
+       "type": "공식"
+      }
+     ]
+    },
+    {
+     "name": "롱핀",
+     "what": "발 아래로 길게 뻗은 블레이드가 달린 핀입니다.",
+     "why": "긴 핀은 한 번 차는 힘이 커서 숨을 참은 상태에서도 움직이기 쉽습니다.",
+     "how": "입문에는 튼튼하고 휴대하기 쉬운 플라스틱 소재가 많이 쓰이고, 카본이나 유리섬유는 가볍지만 파손에 약합니다. 발에 맞는 풋포켓과 길이는 매장에서 상담받으시기 바랍니다.",
+     "img": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/SpecialFins.jpg/960px-SpecialFins.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:SpecialFins.jpg",
+      "author": "Emma & Michael's Excellent Adventures",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "alt": "카본 롱핀 두 켤레와 모노핀이 자갈 위에 놓인 모습"
+     },
+     "sources": [
+      {
+       "name": "SSI 프리다이빙 장비 가이드",
+       "url": "https://www.divessi.com/en/blog/freediving-gear-1352",
+       "type": "공식"
+      }
+     ]
+    },
+    {
+     "name": "웻슈트",
+     "what": "체온을 지켜 주고 해파리 등으로부터 피부를 보호하는 슈트입니다.",
+     "why": "따뜻한 바다에서는 선택이지만 오래 입수할 때는 보온과 보호에 도움이 됩니다.",
+     "how": "프리다이빙용은 스쿠버나 서핑용보다 몸에 더 밀착되고 매끈한 편입니다. 슈트는 부력을 더하므로 웨이트와 함께 교육에서 조정하시기 바랍니다.",
+     "img": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Equipo_de_apnea_con_flechas_y_numeraci%C3%B3n.jpg/960px-Equipo_de_apnea_con_flechas_y_numeraci%C3%B3n.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Equipo_de_apnea_con_flechas_y_numeración.jpg",
+      "author": "Equipo_de_apnea.jpg: Emma & Michael's Excellent Adventures derivative work: OSH FPaD (talk)",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "alt": "웻슈트, 후드, 장갑, 핀 등 프리다이빙 장비 한 벌을 번호로 표시한 사진"
+     },
+     "sources": [
+      {
+       "name": "SSI 프리다이빙 장비 가이드",
+       "url": "https://www.divessi.com/en/blog/freediving-gear-1352",
+       "type": "공식"
+      }
+     ]
+    },
+    {
+     "name": "웨이트 벨트(교육 후 조정)",
+     "what": "슈트와 몸의 부력을 상쇄해 내려갈 수 있게 해 주는 벨트입니다.",
+     "why": "너무 무겁게 차면 올라오기 힘들어지므로 적정량을 찾는 일이 중요합니다.",
+     "how": "신축성 있는 고무 벨트와 빠르게 풀리는 버클이 많이 쓰입니다. 적정 무게는 교육 중 부력 점검으로 정하시고, 임의로 늘리지 않으시기 바랍니다.",
+     "img": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Ceinture_marseillaise.jpg/960px-Ceinture_marseillaise.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Ceinture_marseillaise.jpg",
+      "author": "Monsieur Fou",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "alt": "프리다이빙용 고무 웨이트 벨트와 버클"
+     },
+     "sources": [
+      {
+       "name": "SSI 프리다이빙 장비 가이드",
+       "url": "https://www.divessi.com/en/blog/freediving-gear-1352",
+       "type": "공식"
+      }
+     ]
+    },
+    {
+     "name": "부이·다운라인",
+     "what": "수면에 떠서 위치를 알리는 부이와, 깊이를 표시한 줄입니다.",
+     "why": "부이는 보트와 다른 이용자에게 보이게 하고 쉴 때 붙잡는 용도로 쓰입니다. 줄은 깊이 훈련의 기준이 됩니다.",
+     "how": "교육 센터에서 갖춰 둔 경우가 많아 처음부터 살 필요는 없습니다. 눈에 잘 띄는 색인지, 줄에 깊이 표시와 바닥 추로 줄이 곧게 유지되는지 확인하십시오.",
+     "img": null,
+     "sources": [
+      {
+       "name": "SSI 프리다이빙 장비 가이드",
+       "url": "https://www.divessi.com/en/blog/freediving-gear-1352",
+       "type": "공식"
+      }
+     ]
+    },
+    {
+     "name": "랜야드",
+     "what": "손목과 다운라인을 잇는 안전 줄입니다.",
+     "why": "문제가 생겼을 때 버디가 줄을 따라 끌어올릴 수 있게 해 줍니다.",
+     "how": "한쪽은 손목, 반대쪽은 줄에 거는 구조입니다. 사용 시점과 방법은 반드시 교육 과정에서 익히시기 바랍니다.",
+     "img": null,
+     "sources": [
+      {
+       "name": "SSI 프리다이빙 장비 가이드",
+       "url": "https://www.divessi.com/en/blog/freediving-gear-1352",
+       "type": "공식"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "선택 장비",
+   "items": [
+    {
+     "name": "다이브 컴퓨터(프리 모드)",
+     "what": "깊이, 시간, 수면 휴식 시간을 보여 주고 기록하는 손목 장비입니다.",
+     "why": "설정한 깊이에서 알림을 주고 다이브 기록을 남겨 줍니다.",
+     "how": "프리다이빙 전용 모드가 있는 제품인지 확인하십시오. 깊이 훈련을 할 계획이라면 SSI 안내는 갖추기를 강하게 권합니다.",
+     "img": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Dive_computer_%28Tauchcomputer%29_Suunto_Vyper_Air_%28cropped%29.JPG/960px-Dive_computer_%28Tauchcomputer%29_Suunto_Vyper_Air_%28cropped%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Dive_computer_(Tauchcomputer)_Suunto_Vyper_Air_(cropped).JPG",
+      "author": "Thomei08 at German Wikipedia",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "alt": "손목에 찬 다이브 컴퓨터 화면"
+     },
+     "sources": [
+      {
+       "name": "SSI 프리다이빙 장비 가이드",
+       "url": "https://www.divessi.com/en/blog/freediving-gear-1352",
+       "type": "공식"
+      }
+     ]
+    },
+    {
+     "name": "라인 커터",
+     "what": "낚싯줄이나 그물에 걸렸을 때 줄을 빠르게 자르는 도구입니다.",
+     "why": "줄이 많은 바다에서 몸이나 장비가 걸리는 일에 대비합니다.",
+     "how": "손목이나 다리에 차서 한 손으로 꺼낼 수 있는지 확인하십시오. 날 보관과 휴대 규정은 현지 안내를 따르시기 바랍니다.",
+     "img": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Coup-ligne_apnee.png/960px-Coup-ligne_apnee.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Coup-ligne_apnee.png",
+      "author": "Monsieur Fou and Dall-e (IA utilisée uniquement pour retoucher une photo personnelle)",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "alt": "형광 노란색 라인 커터"
+     },
+     "sources": [
+      {
+       "name": "프리다이빙 장비 소개(Wikimedia Commons 카테고리)",
+       "url": "https://commons.wikimedia.org/wiki/Category:Freediving_equipment",
+       "type": "2차"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,111 @@
+{
+ "intro": "드론은 기체만 있으면 날 수 있지만, 예비 배터리와 착륙 장소 같은 작은 준비가 사고를 줄입니다. 비행 전 해당 지역의 규정과 비행 제한 구역을 꼭 확인하시기 바랍니다.",
+ "groups": [
+  {
+   "name": "필수 장비",
+   "items": [
+    {
+     "name": "기체",
+     "what": "카메라가 달린 멀티콥터 본체입니다.",
+     "why": "공중에서 촬영하는 기본 장비입니다.",
+     "how": "무게와 크기에 따라 신고나 자격 요건이 달라질 수 있으니 구입 전에 국토교통부 드론 원스톱 민원서비스 등 공식 안내를 확인하시기 바랍니다.",
+     "img": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/2024-10-_DJI_Mavic_3_Pro_-_05.jpg/960px-2024-10-_DJI_Mavic_3_Pro_-_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:2024-10-_DJI_Mavic_3_Pro_-_05.jpg",
+      "author": "A.BourgeoisP",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "alt": "접이식 카메라 드론 기체"
+     },
+     "sources": [
+      {
+       "name": "Flying 매거진 드론 안전 가이드",
+       "url": "https://www.flyingmag.com/guides/drone-safety-tips/",
+       "type": "2차"
+      }
+     ]
+    },
+    {
+     "name": "예비 배터리",
+     "what": "여분으로 갖춰 두는 비행용 배터리입니다.",
+     "why": "비행 가능 시간이 짧아 연속 촬영에 필요합니다.",
+     "how": "비행 전에 모두 충전하고 어느 배터리를 썼는지 기록해 두십시오. 리튬 배터리는 서늘하고 마른 곳에 보관하고 부풀거나 손상되면 사용하지 마시기 바랍니다.",
+     "img": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Faradic_Battery_For_FPV_Drones.jpg/960px-Faradic_Battery_For_FPV_Drones.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Faradic_Battery_For_FPV_Drones.jpg",
+      "author": "Eaplco",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "alt": "드론용 리튬 폴리머 배터리"
+     },
+     "sources": [
+      {
+       "name": "B&H 드론 안전 비행 안내",
+       "url": "https://www.bhphotovideo.com/explora/node/122676",
+       "type": "2차"
+      },
+      {
+       "name": "Flying 매거진 드론 안전 가이드",
+       "url": "https://www.flyingmag.com/guides/drone-safety-tips/",
+       "type": "2차"
+      }
+     ]
+    },
+    {
+     "name": "프로펠러 가드",
+     "what": "프로펠러를 둘러싸는 보호 틀입니다.",
+     "why": "충돌 시 프로펠러와 주변 사람의 피해를 줄이는 데 쓰입니다.",
+     "how": "기체 모델 전용인지 확인하십시오. 가드를 달면 무게와 바람 저항이 늘어 비행 특성이 달라질 수 있습니다.",
+     "img": null,
+     "sources": [
+      {
+       "name": "ArduPilot 멀티콥터 안전 문서",
+       "url": "https://ardupilot.org/copter/docs/safety-multicopter.html",
+       "type": "2차"
+      }
+     ]
+    },
+    {
+     "name": "착륙 패드",
+     "what": "이착륙 지점에 까는 평평한 매트입니다.",
+     "why": "흙이나 모래가 프로펠러에 튀는 일과 기체가 기울어 착륙하는 일을 줄여 줍니다.",
+     "how": "접어서 가방에 넣기 쉬운 것이 좋습니다. 사람과 장애물에서 떨어진 평평한 곳에 까십시오.",
+     "img": null,
+     "sources": [
+      {
+       "name": "B&H 드론 안전 비행 안내",
+       "url": "https://www.bhphotovideo.com/explora/node/122676",
+       "type": "2차"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "선택 장비",
+   "items": [
+    {
+     "name": "ND 필터",
+     "what": "빛의 양을 줄여 주는 렌즈용 필터입니다.",
+     "why": "밝은 낮에도 셔터 속도를 느리게 맞춰 영상이 부드럽게 보이도록 도와줍니다.",
+     "how": "농도 단계가 여러 가지이고 기체 카메라에 맞는 크기여야 합니다. 필터를 달면 기체 균형이 달라질 수 있으니 제조사 안내를 확인하시기 바랍니다.",
+     "img": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/The_variable_ND_filter_%287140565081%29.jpg/960px-The_variable_ND_filter_%287140565081%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:The_variable_ND_filter_(7140565081).jpg",
+      "author": "pulaw from Knoxville, TN",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "alt": "가변 ND 필터와 포장 케이스"
+     },
+     "sources": [
+      {
+       "name": "Neutral-density filter 설명",
+       "url": "https://en.wikipedia.org/wiki/Neutral-density_filter",
+       "type": "2차"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

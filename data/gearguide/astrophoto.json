@@ -1,0 +1,155 @@
+{
+ "intro": "별 사진은 어두운 곳에서 노출을 길게 주는 사진이라 수동 조작이 되는 카메라, 밝은 렌즈, 흔들리지 않는 받침이 기본입니다. 대부분 지금 가진 장비로 시작할 수 있습니다.",
+ "groups": [
+  {
+   "name": "필수 장비",
+   "items": [
+    {
+     "name": "카메라(수동 노출)",
+     "what": "셔터 속도, 조리개, ISO를 직접 정할 수 있는 카메라입니다.",
+     "why": "밤하늘은 자동 모드로 맞추기 어려워 수동 설정이 기본입니다.",
+     "how": "미국 국립공원관리청도 삼각대와 수동 설정을 권합니다. RAW 저장이 되는지 확인하시고, 자세한 설정은 매장이나 사진 강좌에서 상담받으시기 바랍니다.",
+     "img": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Canon_EOS_R5_Mark_II_%28front%2C_no_body_cap%29.jpg/960px-Canon_EOS_R5_Mark_II_%28front%2C_no_body_cap%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Canon_EOS_R5_Mark_II_(front,_no_body_cap).jpg",
+      "author": "D. Benjamin Miller",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "alt": "렌즈를 분리한 미러리스 카메라 본체"
+     },
+     "sources": [
+      {
+       "name": "미국 국립공원관리청 밤하늘 사진 안내",
+       "url": "https://home.nps.gov/articles/000/night-skies-photography-acadia.htm",
+       "type": "공식"
+      }
+     ]
+    },
+    {
+     "name": "밝은 광각 렌즈",
+     "what": "조리개 값이 작고 화각이 넓은 렌즈입니다.",
+     "why": "넓은 조리개는 센서에 빛을 더 많이 모아 주고, 광각은 은하수를 넓게 담습니다.",
+     "how": "국립공원 등의 안내는 넓은 조리개의 광각 렌즈를 권합니다. 수동 초점 렌즈도 많으니 초점 맞추는 방법을 미리 익히십시오.",
+     "img": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Samyang_14mm_F2.8.jpg/960px-Samyang_14mm_F2.8.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Samyang_14mm_F2.8.jpg",
+      "author": "Justin Hee",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "alt": "밝은 초광각 단렌즈와 렌즈 캡"
+     },
+     "sources": [
+      {
+       "name": "미국 국립공원관리청 밤하늘 사진 안내",
+       "url": "https://home.nps.gov/articles/000/night-skies-photography-acadia.htm",
+       "type": "공식"
+      }
+     ]
+    },
+    {
+     "name": "삼각대",
+     "what": "카메라를 고정해 주는 받침입니다.",
+     "why": "수십 초 노출 동안 흔들리면 별이 번지므로 튼튼한 삼각대가 필요합니다.",
+     "how": "바람에 흔들리지 않을 만큼 견고한지, 카메라 무게를 버티는지 매장에서 확인하십시오.",
+     "img": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Camera_tripod_on_a_beach_%28Unsplash%29.jpg/960px-Camera_tripod_on_a_beach_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Camera_tripod_on_a_beach_(Unsplash).jpg",
+      "author": "Nikola Jovanovic danteov_seen",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "alt": "해변에 세워 둔 카메라 삼각대"
+     },
+     "sources": [
+      {
+       "name": "미국 국립공원관리청 밤하늘 사진 안내",
+       "url": "https://home.nps.gov/articles/000/night-skies-photography-acadia.htm",
+       "type": "공식"
+      }
+     ]
+    },
+    {
+     "name": "릴리즈",
+     "what": "셔터를 손대지 않고 누르는 리모컨이나 케이블입니다.",
+     "why": "셔터를 누를 때 생기는 미세한 흔들림을 줄입니다.",
+     "how": "카메라 모델에 맞는 유선 또는 무선 방식을 고르십시오. 카메라의 셀프타이머로 대신할 수도 있습니다.",
+     "img": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Nikon_Remote_Release_ML-L3.jpg/960px-Nikon_Remote_Release_ML-L3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Nikon_Remote_Release_ML-L3.jpg",
+      "author": "Fletcher6",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "alt": "카메라용 무선 리모컨 릴리즈"
+     },
+     "sources": [
+      {
+       "name": "미국 국립공원관리청 밤하늘 사진 안내",
+       "url": "https://home.nps.gov/articles/000/night-skies-photography-acadia.htm",
+       "type": "공식"
+      }
+     ]
+    },
+    {
+     "name": "적색 헤드램프",
+     "what": "붉은 빛 모드가 있는 이마 조명입니다.",
+     "why": "붉은 빛은 어둠에 적응한 눈을 덜 방해해 주변 확인과 설정 조작에 쓰입니다.",
+     "how": "국립공원관리청은 흰 빛을 피하고 어두운 적색을 권하며 적응에는 20분 안팎이 걸린다고 설명합니다. 밝기 조절이 되는 제품이 편합니다.",
+     "img": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Petzl_LED_outdoor_headlamp%2C_off_position_in_Prague.jpg/960px-Petzl_LED_outdoor_headlamp%2C_off_position_in_Prague.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Petzl_LED_outdoor_headlamp,_off_position_in_Prague.jpg",
+      "author": "Frettie",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "alt": "헤드램프 본체(적색 모드는 모델마다 다름)"
+     },
+     "sources": [
+      {
+       "name": "미국 국립공원관리청 암적응과 적색 손전등",
+       "url": "https://nps.gov/articles/dark-adaptation-of-the-human-eye-and-the-value-of-red-flashlights.htm",
+       "type": "공식"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "선택 장비",
+   "items": [
+    {
+     "name": "렌즈 열선",
+     "what": "렌즈 둘레에 감아 이슬 맺힘을 막는 가열 띠입니다.",
+     "why": "습한 밤에 렌즈 표면에 이슬이 생기면 사진이 뿌옇게 됩니다.",
+     "how": "렌즈 앞쪽 아래에 감고 전원은 보조 배터리로 공급하는 방식이 많습니다. 렌즈 후드를 함께 쓰면 필요한 열이 줄어듭니다.",
+     "img": null,
+     "sources": [
+      {
+       "name": "Sky & Telescope 이슬 대처법",
+       "url": "https://skyandtelescope.org/astronomy-equipment/equipment-diy/dealing-with-dew/",
+       "type": "2차"
+      }
+     ]
+    },
+    {
+     "name": "추적 장치",
+     "what": "지구 자전에 맞춰 카메라를 천천히 돌려 주는 장치입니다.",
+     "why": "노출 시간을 길게 해도 별이 선으로 번지지 않게 합니다.",
+     "how": "극축을 맞춰야 해서 처음에는 어렵습니다. 사진 동호회나 매장에서 설치법을 배워 보시기 바랍니다.",
+     "img": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Amateur_Astrophotography_Tracker.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "page": "https://commons.wikimedia.org/wiki/File:Amateur_Astrophotography_Tracker.jpg",
+      "author": "s58y",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "alt": "삼각대 위에 올린 직접 만든 추적 장치"
+     },
+     "sources": [
+      {
+       "name": "Barn door tracker 설명",
+       "url": "https://en.wikipedia.org/wiki/Barn_door_tracker",
+       "type": "2차"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

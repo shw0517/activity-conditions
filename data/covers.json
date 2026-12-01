@@ -1,0 +1,101 @@
+{
+ "diving": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Karimunjawa_Freedive.jpg/960px-Karimunjawa_Freedive.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Karimunjawa_Freedive.jpg",
+  "author": "Sabda Priyanto",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "alt": "푸른 바다 속을 미끄러지듯 나아가는 프리다이버",
+  "focus": "center"
+ },
+ "scuba": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/GRNMS_-_Diver_On_Reef_%2832490355423%29.jpg/960px-GRNMS_-_Diver_On_Reef_%2832490355423%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:GRNMS_-_Diver_On_Reef_(32490355423).jpg",
+  "author": "National Marine Sanctuaries",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "alt": "주황색 해면과 산호 사이를 헤엄치는 스쿠버 다이버",
+  "focus": "center"
+ },
+ "astrophoto": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Milky_way_Lough_Tay.jpg/960px-Milky_way_Lough_Tay.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Milky_way_Lough_Tay.jpg",
+  "author": "AstroAnthony",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "alt": "호수와 초록 계곡 위로 펼쳐진 은하수",
+  "focus": "top"
+ },
+ "drone": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Drone_view_of_the_coastline_%28Unsplash%29.jpg/960px-Drone_view_of_the_coastline_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Drone_view_of_the_coastline_(Unsplash).jpg",
+  "author": "Lance Asper lance_asper",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "alt": "드론으로 내려다본 해안선과 파란 바다",
+  "focus": "center"
+ },
+ "skydive": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Skydive_Tandem_jump.jpg/960px-Skydive_Tandem_jump.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Skydive_Tandem_jump.jpg",
+  "author": "SkydivePhoto",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "alt": "구름 위 푸른 하늘을 나는 탠덤 스카이다이버",
+  "focus": "top"
+ },
+ "aviation": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/2026-05-17_Reims_Cessna_F150L_F-BUMA_over_Praia_da_Foz_do_Sizandro.jpg/960px-2026-05-17_Reims_Cessna_F150L_F-BUMA_over_Praia_da_Foz_do_Sizandro.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:2026-05-17_Reims_Cessna_F150L_F-BUMA_over_Praia_da_Foz_do_Sizandro.jpg",
+  "author": "Alexkom000",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "alt": "푸른 하늘을 나는 경비행기",
+  "focus": "center"
+ },
+ "surf": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Orange_sunset_surfer_%28Unsplash%29.jpg/960px-Orange_sunset_surfer_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Orange_sunset_surfer_(Unsplash).jpg",
+  "author": "Mark Harpur luckybeanz",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "alt": "노을빛 파도 위의 서퍼",
+  "focus": "bottom"
+ },
+ "paraglide": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Paraglider_over_the_Hope_Valley.jpg/960px-Paraglider_over_the_Hope_Valley.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Paraglider_over_the_Hope_Valley.jpg",
+  "author": "Simon Harrod from Uk",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "alt": "초록 계곡 위를 나는 패러글라이더",
+  "focus": "top"
+ },
+ "hike": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Sourdough_Ridge_-_43223992250.jpg/960px-Sourdough_Ridge_-_43223992250.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Sourdough_Ridge_-_43223992250.jpg",
+  "author": "Mount Rainier NPS",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "alt": "푸른 산맥이 보이는 능선 길을 걷는 두 등산객",
+  "focus": "bottom"
+ },
+ "fishing": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Anglers_at_Dawn_%2829918210274%29.jpg/960px-Anglers_at_Dawn_%2829918210274%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Anglers_at_Dawn_(29918210274).jpg",
+  "author": "Ed Dunens",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "alt": "새벽 호숫가의 낚시꾼 실루엣",
+  "focus": "center"
+ },
+ "camping": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Milkyway_with_green_tents_from_Himalayas_%2848314646561%29.jpg/960px-Milkyway_with_green_tents_from_Himalayas_%2848314646561%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Milkyway_with_green_tents_from_Himalayas_(48314646561).jpg",
+  "author": "Rajarshi MITRA from Mumbai, India",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "alt": "은하수 아래 초록 텐트",
+  "focus": "bottom"
+ }
+}

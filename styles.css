@@ -539,3 +539,19 @@ input[type=number] { -moz-appearance: textfield; appearance: textfield; }
 .book form, .book label, .gear-part, .gear-part > *, .tool-in label { min-width: 0; }
 .book input, .book select, .book textarea { width: 100%; min-width: 0; box-sizing: border-box; }
 .book .inp input { width: auto; }
+/* 장비 안내 */
+.gg-lead { margin: 4px 0 8px; color: var(--fg-2); font-size: var(--fs-md); line-height: 1.6; }
+.gg { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); margin-bottom: 8px; }
+.gg-item { margin: 0; overflow: hidden; display: flex; flex-direction: column; }
+.gg-item .photo { margin: 0; }
+.gg-item .photo img { aspect-ratio: 4 / 3; max-height: none; border-radius: 0; }
+.gg-item .photo figcaption { padding: 4px 12px 0; }
+.gg-noimg { aspect-ratio: 4 / 3; display: grid; place-items: center; background: var(--surface-2); color: var(--fg-3); font-size: 40px; }
+.gg-body { padding: 12px 14px 14px; display: grid; gap: 6px; }
+.gg-body h3 { margin: 0 0 2px; font-size: var(--fs-lg); }
+.gg-body p { margin: 0; font-size: var(--fs-sm); line-height: 1.55; color: var(--fg-2); }
+.gg-body p b { display: inline-block; min-width: 64px; color: var(--fg); font-weight: 650; }
+.gg-src { font-size: 11px; color: var(--fg-3); }
+.gg-src a { text-decoration: underline; }
+.chips-row:empty { display: none; }
+@media (max-width: 600px) { .gg-item .photo img, .gg-noimg { aspect-ratio: 16 / 9; } }
