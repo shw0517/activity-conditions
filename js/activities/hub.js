@@ -46,7 +46,7 @@ export const HUB = {
   drone: {
     conditions: { items: ['고도별 바람·돌풍, 비, 시정', '기체가 견디는 풍속과 비교한 판정'] },
     spots: { name: '비행 장소', items: ['비행 가능한 곳과 경치 좋은 곳', '내 비행 장소'] },
-    gear: { name: '기체', items: ['모델별 무게·최대 풍속 저항·비행 시간', '내 기체 등록(판정에 반영)', '배터리 관리'] },
+    gear: { items: ['모델별 무게·최대 풍속 저항·비행 시간', '내 기체 등록(판정에 반영)', '배터리 관리'] },
     sim: { items: ['그날 바람 속 3D 비행 시뮬레이션', '바람에 따른 배터리 소모 추정'] },
     log: { name: '비행 기록', items: ['날짜·장소·비행 시간·고도', '그날 바람 자동 첨부'] },
     reports: { items: REPORTS },
@@ -66,7 +66,7 @@ export const HUB = {
   aviation: {
     conditions: { name: '항공 기상', items: ['METAR·TAF 읽기 쉽게', '측풍·구름 높이·시정 판정'] },
     spots: { name: '비행장', items: ['비행장·활주로 방향과 길이'] },
-    gear: { name: '항공기', items: ['기종별 성능(측풍 한계 등)', '내 기종 등록'] },
+    gear: { items: ['기종별 성능(측풍 한계 등)', '내 기종 등록'] },
     sim: { items: ['측풍 성분 계산', '이착륙 거리 추정'] },
     log: { name: '비행 기록', items: ['비행 시간·구간', '그날 기상 자동 첨부'] },
     reports: { items: REPORTS },
@@ -86,7 +86,7 @@ export const HUB = {
   paraglide: {
     conditions: { items: ['바람 방향·세기, 열기류 지수', '구름 높이'] },
     spots: { name: '이륙장', items: ['이륙장 방향과 고도', '착륙장'] },
-    gear: { name: '글라이더', items: ['등급별 글라이더', '내 장비'] },
+    gear: { items: ['등급별 글라이더', '내 장비'] },
     sim: { items: ['활공 거리 계산', '열기류 시간대'] },
     log: { name: '비행 기록', items: ['비행 시간·거리·최고 고도'] },
     reports: { items: REPORTS },
@@ -106,7 +106,7 @@ export const HUB = {
   fishing: {
     conditions: { items: ['물때·조석, 바람·파도, 수온'] },
     spots: { name: '낚시 포인트', items: ['갯바위·방파제·선상 포인트', '내 포인트'] },
-    gear: { name: '채비', items: ['어종별 채비', '내 장비'] },
+    gear: { items: ['어종별 채비', '내 장비'] },
     sim: { items: ['물때 계산', '수온 변화 추세'] },
     log: { name: '조과 기록', items: ['날짜·포인트·어종·크기', '그날 조건 자동 첨부'] },
     reports: { items: REPORTS },
