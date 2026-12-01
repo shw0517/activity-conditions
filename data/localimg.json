@@ -1,1 +1,45 @@
-{"covers":{},"gear":{}}
+{
+ "covers": {
+  "astrophoto": "img/covers/astrophoto.jpg",
+  "aviation": "img/covers/aviation.jpg",
+  "camping": "img/covers/camping.jpg",
+  "diving": "img/covers/diving.jpg",
+  "drone": "img/covers/drone.jpg",
+  "fishing": "img/covers/fishing.jpg",
+  "hike": "img/covers/hike.jpg",
+  "paraglide": "img/covers/paraglide.jpg",
+  "scuba": "img/covers/scuba.jpg",
+  "skydive": "img/covers/skydive.jpg",
+  "surf": "img/covers/surf.jpg"
+ },
+ "gear": {
+  "astrophoto/camera": "img/gear/astrophoto/camera.jpg",
+  "astrophoto/dewheater": "img/gear/astrophoto/dewheater.jpg",
+  "astrophoto/headlamp": "img/gear/astrophoto/headlamp.jpg",
+  "astrophoto/lens": "img/gear/astrophoto/lens.jpg",
+  "astrophoto/remote": "img/gear/astrophoto/remote.jpg",
+  "astrophoto/tracker": "img/gear/astrophoto/tracker.jpg",
+  "astrophoto/tripod": "img/gear/astrophoto/tripod.jpg",
+  "diving/buoy": "img/gear/diving/buoy.jpg",
+  "diving/computer": "img/gear/diving/computer.jpg",
+  "diving/cutter": "img/gear/diving/cutter.jpg",
+  "diving/lanyard": "img/gear/diving/lanyard.jpg",
+  "diving/longfins": "img/gear/diving/longfins.jpg",
+  "diving/mask": "img/gear/diving/mask.jpg",
+  "diving/snorkel": "img/gear/diving/snorkel.jpg",
+  "diving/weightbelt": "img/gear/diving/weightbelt.jpg",
+  "diving/wetsuit": "img/gear/diving/wetsuit.jpg",
+  "drone/battery": "img/gear/drone/battery.jpg",
+  "drone/drone": "img/gear/drone/drone.jpg",
+  "drone/landingpad": "img/gear/drone/landingpad.jpg",
+  "drone/ndfilter": "img/gear/drone/ndfilter.jpg",
+  "drone/propguard": "img/gear/drone/propguard.jpg",
+  "scuba/bcd": "img/gear/scuba/bcd.jpg",
+  "scuba/computer": "img/gear/scuba/computer.jpg",
+  "scuba/maskfins": "img/gear/scuba/maskfins.jpg",
+  "scuba/regulator": "img/gear/scuba/regulator.jpg",
+  "scuba/smb": "img/gear/scuba/smb.jpg",
+  "scuba/suit": "img/gear/scuba/suit.jpg",
+  "scuba/tank": "img/gear/scuba/tank.jpg"
+ }
+}
