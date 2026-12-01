@@ -18,3 +18,6 @@
 [data-look="night"] .why li i[data-lv="3"], [data-look="night"] .day i[data-lv="3"] { background: transparent; border: 1px solid var(--fg); }
 [data-look="night"] .act, [data-look="night"] .big { background: var(--surface); border-color: var(--line); }
 [data-look="night"] .metrics b, [data-look="night"] .nightbox dd { color: var(--fg); }
+/* 지도도 붉게: 밤 화면에서 밝은 지도가 눈을 깨우지 않도록 */
+[data-look="night"] .map canvas { filter: grayscale(1) brightness(.55) sepia(1) hue-rotate(-50deg) saturate(4); }
+[data-look="night"] .gate { border-color: var(--line); border-left-color: var(--c); }

@@ -1,0 +1,150 @@
+// 직접 계산해서 그리는 그림들(저작권 걱정 없음): 값 곡선, 방향 나침반, 조석 곡선, 밤하늘.
+// 색은 CSS 변수(--fg, --muted, --line, --c, --accent)를 따른다.
+import { local } from '../engine/engine.js';
+import { moonPos, moonIllum, gcPos, galacticToHorizon, nightSummary } from '../engine/astro.js';
+import { dirName } from '../activities/diving.js';
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+// ---------- 값 곡선: 실제 값 + 기준선 + 날씨 관문에 막힌 시간 빗금 ----------
+export function lineChart(spec, hours, data, hi) {
+  const n = hours.length, W = 320, H = 96, P = { l: 30, r: 6, t: 8, b: 16 };
+  const cw = (W - P.l - P.r) / n;
+  const vals = hours.map(h => data.v[spec.key]?.[h.i]);
+  if (vals.every(x => x == null)) return '';
+  const max = Math.max(spec.max, ...vals.filter(x => x != null));
+  const y = val => P.t + (H - P.t - P.b) * (1 - Math.min(val, max) / max);
+  const x = k => P.l + cw * k + cw / 2;
+  const blocked = hours.map((h, k) => h.blockedAt === 0 ? `<rect x="${P.l + cw * k}" y="${P.t}" width="${cw}" height="${H - P.t - P.b}" fill="url(#hatch)"/>` : '').join('');
+  const sel = `<rect x="${P.l + cw * hi}" y="${P.t}" width="${cw}" height="${H - P.t - P.b}" class="g-sel"/>`;
+  const lines = spec.lines.map(t => t <= max ? `<line x1="${P.l}" x2="${W - P.r}" y1="${y(t)}" y2="${y(t)}" class="g-th"/><text x="${P.l - 4}" y="${y(t) + 3}" class="g-tick" text-anchor="end">${t}</text>` : '').join('');
+  let marks;
+  if (spec.bars) {
+    marks = vals.map((v, k) => v ? `<rect x="${P.l + cw * k + cw * 0.2}" y="${y(v)}" width="${cw * 0.6}" height="${y(0) - y(v)}" class="g-bar"/>` : '').join('');
+  } else {
+    const pts = vals.map((v, k) => (v == null ? null : `${x(k)},${y(v)}`)).filter(Boolean).join(' ');
+    marks = `<polyline points="${pts}" class="g-line"/>` + vals.map((v, k) => v == null ? '' : `<circle cx="${x(k)}" cy="${y(v)}" r="${k === hi ? 3.5 : 2}" class="g-dot"/>`).join('');
+  }
+  const ticks = hours.map((h, k) => k % 2 === 0 ? `<text x="${x(k)}" y="${H - 3}" class="g-tick" text-anchor="middle">${local(h.ms, data.offset).h}</text>` : '').join('');
+  const cur = vals[hi];
+  return `<figure class="chart">
+    <figcaption><span>${esc(spec.label)}</span><b>${cur == null ? '-' : (Math.round(cur * 10) / 10)}<em>${spec.unit}</em></b></figcaption>
+    <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(spec.label)} 시간별 값">
+      <defs><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" class="g-hatch"/></pattern></defs>
+      ${blocked}${sel}${lines}${marks}${ticks}
+    </svg></figure>`;
+}
+
+// ---------- 방향 나침반: 바람·파도·너울이 오는 쪽, 해류가 가는 쪽 ----------
+export function compass(data, i) {
+  const v = data.v, R = 70, C = 90;
+  const pt = (deg, r) => [C + r * Math.sin(deg * Math.PI / 180), C - r * Math.cos(deg * Math.PI / 180)];
+  const arrowIn = (deg, cls, label) => {
+    if (deg == null) return '';
+    const [x1, y1] = pt(deg, R + 4), [x2, y2] = pt(deg, 22);
+    return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${cls}" marker-end="url(#ah)"><title>${label}</title></line>`;
+  };
+  const arrowOut = (deg, cls, label) => {
+    if (deg == null) return '';
+    const [x1, y1] = pt(deg, 18), [x2, y2] = pt(deg, R - 6);
+    return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${cls}" marker-end="url(#ah)"><title>${label}</title></line>`;
+  };
+  const card = ['북', '동', '남', '서'].map((t, k) => { const [x, y] = pt(k * 90, R - 8); return `<text x="${x}" y="${y + 4}" class="g-card" text-anchor="middle">${t}</text>`; }).join('');
+  const f1 = x => (x == null ? '-' : x.toFixed(1));
+  return `<figure class="compass">
+    <svg viewBox="0 0 180 180" role="img" aria-label="바람, 파도, 너울, 해류 방향">
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="g-ah"/></marker></defs>
+      <circle cx="${C}" cy="${C}" r="${R}" class="g-ring"/><circle cx="${C}" cy="${C}" r="3" class="g-dotc"/>
+      ${card}
+      ${arrowIn(v.windDir[i], 'g-wind', '바람')}
+      ${arrowIn(v.waveDir?.[i], 'g-wave', '파도')}
+      ${arrowIn(v.swellDir?.[i], 'g-swell', '너울')}
+      ${arrowOut(v.currentDir?.[i], 'g-cur', '해류')}
+    </svg>
+    <ul class="legend">
+      <li><i class="k-wind"></i>바람 ${dirName(v.windDir[i])}풍 ${f1(v.wind[i])}m/s</li>
+      ${v.waveDir?.[i] != null ? `<li><i class="k-wave"></i>파도 ${dirName(v.waveDir[i])}쪽에서 ${f1(v.wave[i])}m</li>` : ''}
+      ${v.swellDir?.[i] != null ? `<li><i class="k-swell"></i>너울 ${dirName(v.swellDir[i])}쪽에서 ${f1(v.swell[i])}m</li>` : ''}
+      ${v.currentDir?.[i] != null ? `<li><i class="k-cur"></i>해류 ${dirName(v.currentDir[i])}쪽으로 ${v.current[i].toFixed(2)}m/s</li>` : ''}
+    </ul>
+    <p class="note">화살표 끝이 가운데(포인트)를 향하면 그쪽에서 들어오는 것입니다. 포인트가 열린 방향과 겹치면 영향이 커집니다.</p>
+  </figure>`;
+}
+
+// ---------- 조석: 해수면 높이 곡선, 만조·간조 시각, 사리·조금 ----------
+export function tideChart(hours, data, hi, place) {
+  const t = data.v.tide;
+  if (!t || hours.every(h => t[h.i] == null)) return '';
+  // 이 날 앞뒤로 조금 넓혀서 그린다(만조·간조가 창 밖에 걸릴 수 있다)
+  const i0 = Math.max(0, hours[0].i - 3), i1 = Math.min(t.length - 1, hours[hours.length - 1].i + 3);
+  const idx = []; for (let k = i0; k <= i1; k++) if (t[k] != null) idx.push(k);
+  const vals = idx.map(k => t[k]);
+  const mn = Math.min(...vals), mx = Math.max(...vals), W = 320, H = 110, P = { l: 30, r: 6, t: 14, b: 16 };
+  const x = k => P.l + (W - P.l - P.r) * (k - i0) / (i1 - i0);
+  const y = val => P.t + (H - P.t - P.b) * (1 - (val - mn) / ((mx - mn) || 1));
+  const pts = idx.map(k => `${x(k)},${y(t[k])}`).join(' ');
+  const ext = [];
+  for (let k = i0 + 1; k < i1; k++) {
+    if (t[k] == null || t[k - 1] == null || t[k + 1] == null) continue;
+    if (t[k] >= t[k - 1] && t[k] > t[k + 1]) ext.push({ k, hi: true });
+    if (t[k] <= t[k - 1] && t[k] < t[k + 1]) ext.push({ k, hi: false });
+  }
+  const hh = k => { const L = local(data.times[k], data.offset); return `${String(L.h).padStart(2, '0')}:00`; };
+  const marks = ext.map(e => `<circle cx="${x(e.k)}" cy="${y(t[e.k])}" r="3" class="g-dot"/><text x="${x(e.k)}" y="${y(t[e.k]) + (e.hi ? -5 : 12)}" class="g-tick" text-anchor="middle">${e.hi ? '만조' : '간조'} ${hh(e.k)}</text>`).join('');
+  const cur = hours[hi] ? `<line x1="${x(hours[hi].i)}" x2="${x(hours[hi].i)}" y1="${P.t}" y2="${H - P.b}" class="g-now"/>` : '';
+  const ph = (window.Astronomy.MoonPhase(new Date(hours[0].ms)) + 360) % 360;
+  const nearSyzygy = Math.min(ph, Math.abs(ph - 180), 360 - ph) < 30;
+  const nearQuarter = Math.min(Math.abs(ph - 90), Math.abs(ph - 270)) < 30;
+  const range = mx - mn;
+  return `<figure class="chart tide">
+    <figcaption><span>조석 (해수면 높이)</span><b>${range.toFixed(1)}<em>m 조차</em></b></figcaption>
+    <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="조석 곡선">
+      <polyline points="${pts}" class="g-line"/>${cur}${marks}
+    </svg>
+    <p class="note">${nearSyzygy ? '사리 무렵(그믐·보름 전후)이라 조차와 조류가 큰 시기입니다.' : nearQuarter ? '조금 무렵(상현·하현 전후)이라 조차와 조류가 작은 시기입니다.' : '사리와 조금 사이입니다.'} 만조·간조 직후 물 흐름이 잠시 멈추는 시간(정조)이 입수에 유리한 경우가 많습니다. 모델 값이라 항구 조석표와 수십 분 차이가 날 수 있습니다.</p>
+  </figure>`;
+}
+
+// ---------- 밤하늘: 가운데가 머리 위, 바깥 원이 지평선. 은하수 띠, 은하수 중심, 달 ----------
+export function skyChart(ms, place, offset) {
+  const C = 120, R = 108;
+  // 하늘을 올려다본 모양이라 동쪽이 왼쪽이다(성도와 같은 방향)
+  const P = (alt, az) => { const r = R * (90 - alt) / 90; return [C - r * Math.sin(az * Math.PI / 180), C - r * Math.cos(az * Math.PI / 180)]; };
+  const band = (b, cls) => {
+    let path = '', pen = false;
+    for (let l = 0; l <= 360; l += 3) {
+      const h = galacticToHorizon(l, b, ms, place.lat, place.lon);
+      if (h.altitude < 0) { pen = false; continue; }
+      const [x, y] = P(h.altitude, h.azimuth);
+      path += `${pen ? 'L' : 'M'}${x.toFixed(1)},${y.toFixed(1)} `; pen = true;
+    }
+    return path ? `<path d="${path}" class="${cls}"/>` : '';
+  };
+  const gc = gcPos(ms, place.lat, place.lon), m = moonPos(ms, place.lat, place.lon), il = moonIllum(ms);
+  const gcM = gc.altitude > 0 ? (() => { const [x, y] = P(gc.altitude, gc.azimuth); return `<circle cx="${x}" cy="${y}" r="5" class="s-gc"/><text x="${x + 8}" y="${y + 4}" class="g-lab">은하수 중심</text>`; })() : '';
+  const moonM = m.altitude > 0 ? (() => { const [x, y] = P(m.altitude, m.azimuth); return `<circle cx="${x}" cy="${y}" r="${6 + il * 6}" class="s-moon"/><text x="${x + 12}" y="${y + 4}" class="g-lab">달 ${Math.round(il * 100)}%</text>`; })() : '';
+  const rings = [30, 60].map(a => `<circle cx="${C}" cy="${C}" r="${R * (90 - a) / 90}" class="s-ring"/>`).join('');
+  const card = [['북', 0], ['동', 90], ['남', 180], ['서', 270]].map(([t, az]) => { const [x, y] = P(-6, az); return `<text x="${x}" y="${y + 4}" class="g-card" text-anchor="middle">${t}</text>`; }).join('');
+  const L = local(ms, offset);
+  return `<figure class="sky">
+    <figcaption><span>${L.m}/${L.d} ${L.h}시 하늘</span></figcaption>
+    <svg viewBox="-12 -12 264 264" role="img" aria-label="밤하늘 지도">
+      <circle cx="${C}" cy="${C}" r="${R}" class="s-horizon"/>${rings}
+      ${band(10, 's-band-edge')}${band(-10, 's-band-edge')}${band(0, 's-band')}
+      ${gcM}${moonM}${card}
+    </svg>
+    <p class="note">가운데가 머리 위, 바깥 원이 지평선입니다. 하늘을 올려다본 방향이라 동쪽이 왼쪽입니다. 띠는 은하수가 지나는 자리이며 계산값입니다.</p>
+  </figure>`;
+}
+
+export function nightFacts(day, data, place, hhmm) {
+  const n = nightSummary(day.hours[0].ms - 6 * 3600e3, place.lat, place.lon);
+  const t = ms => hhmm(ms, data.offset);
+  return `<dl class="facts">
+    <div><dt>일몰</dt><dd>${t(n.sunset)}</dd></div>
+    <div><dt>천문 박명 끝</dt><dd>${t(n.dusk)}</dd></div>
+    <div><dt>천문 박명 시작</dt><dd>${t(n.dawn)}</dd></div>
+    <div><dt>월출 / 월몰</dt><dd>${t(n.moonrise)} / ${t(n.moonset)}</dd></div>
+    <div><dt>달 밝기</dt><dd>${Math.round(n.illum * 100)}%</dd></div>
+  </dl>`;
+}

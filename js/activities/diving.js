@@ -1,17 +1,24 @@
-// 프리다이빙·스쿠버. 기준은 처음 잡은 값이고, 나중에 사용자가 고칠 수 있게 한곳에 둔다.
+// 프리다이빙·스쿠버. 관문 순서: 1 날씨 → 2 바다 → 3 물속.
+// 앞 관문에서 막히면 결론은 그 관문에서 나온다. 근거마다 값, 영향, 다른 요인과의 연관을 적는다.
+// 기준값은 사용자(프리다이버) 기준이 기본이다: 비가 오면 입수하지 않는다.
 import { sunAlt } from '../engine/astro.js';
 
 export const LIMITS = {
-  wave: [0.5, 1.0, 1.5],      // m: 이하면 좋음 / 보통 / 주의, 넘으면 나쁨
-  wind: [5, 8, 11],           // m/s
-  gust: 13,                   // m/s 이상이면 주의
-  current: [0.25, 0.5],       // m/s: 보통 / 주의
-  rain48: [10, 30],           // mm: 보통 / 주의
+  rain: { block: 0.3, warn: 0.1 },   // mm/h
+  pop: { block: 60, warn: 30 },      // %
+  windStorm: 11, gustStorm: 15,      // m/s, 이 이상이면 날씨 관문에서 막힘
+  wave: [0.5, 1.0, 1.5],             // m
+  wind: [5, 8],                      // m/s: 보통 / 주의
+  current: [0.25, 0.5],              // m/s
+  rain48: [10, 30],                  // mm
   swellLong: { h: 0.8, p: 10 },
 };
 
-const step = (x, [a, b, c]) => (x <= a ? 0 : x <= b ? 1 : x <= c ? 2 : 3);
 const f1 = x => (x == null ? '-' : x.toFixed(1));
+const f0 = x => (x == null ? '-' : Math.round(x));
+const DIRS = ['북', '북동', '동', '남동', '남', '남서', '서', '북서'];
+export const dirName = d => (d == null ? '-' : DIRS[Math.round(d / 45) % 8]);
+const angleDiff = (a, b) => { const d = Math.abs(a - b) % 360; return d > 180 ? 360 - d : d; };
 
 export default {
   id: 'diving',
@@ -20,47 +27,104 @@ export default {
   icon: 'person-simple-swim',
   ready: true,
   needsSea: true,
-  window: { from: 6, to: 18 },  // 현지 시각
+  window: { from: 6, to: 18 },
+  verdicts: ['입수 적합', '입수 가능', '입수 주의', '입수 비권장'],
+  gates: [
+    {
+      id: 'weather', name: '날씨',
+      eval({ v, i }) {
+        const out = [];
+        const r = v.rain[i] ?? 0, p = v.pop[i] ?? 0;
+        const rl = r >= LIMITS.rain.block || p >= LIMITS.pop.block ? 3 : r >= LIMITS.rain.warn || p >= LIMITS.pop.warn ? 2 : p >= 15 ? 1 : 0;
+        out.push({
+          level: rl, label: '강수', value: `시간당 ${f1(r)}mm, 확률 ${f0(p)}%`,
+          effect: rl >= 3 ? '비가 예보된 시간입니다. 입수 기준 미충족.'
+            : rl === 2 ? '비가 올 가능성이 있습니다. 출발 전 다시 확인이 필요합니다.'
+            : '강수 영향 없음.',
+        });
+        if ([95, 96, 99].includes(v.wcode[i]))
+          out.push({ level: 3, label: '뇌우', value: '예보됨', effect: '낙뢰 위험. 수면과 해안 모두 위험합니다.' });
+        if (v.wind[i] >= LIMITS.windStorm || v.gust[i] >= LIMITS.gustStorm)
+          out.push({ level: 3, label: '강풍', value: `평균 ${f1(v.wind[i])}m/s, 돌풍 ${f1(v.gust[i])}m/s`, effect: '해상 상태가 급격히 나빠지는 바람입니다.' });
+        return out;
+      },
+    },
+    {
+      id: 'sea', name: '바다',
+      eval({ v, i }) {
+        if (v.wave?.[i] == null) return [{ level: 1, label: '바다 자료', value: '없음', effect: '이 지점은 바다 격자 자료가 없습니다. 파도와 수온을 확인하지 못했습니다.' }];
+        const out = [];
+        const w = v.wave[i], wd = v.waveDir[i], wp = v.wavePeriod[i];
+        const wl = w <= LIMITS.wave[0] ? 0 : w <= LIMITS.wave[1] ? 1 : w <= LIMITS.wave[2] ? 2 : 3;
+        out.push({
+          level: wl, label: '파도', value: `${f1(w)}m, ${dirName(wd)}쪽에서, 주기 ${f0(wp)}초`,
+          effect: wl === 0 ? '수면이 잔잔합니다. 입수와 수면 휴식이 수월합니다.'
+            : wl === 1 ? '수면 출렁임이 있습니다. 부이를 잡고 호흡을 고르기가 다소 어렵습니다.'
+            : wl === 2 ? '수면이 거칩니다. 입출수와 수면 휴식이 어렵고 얕은 곳은 쓸림이 있습니다.'
+            : '파도가 높습니다. 입출수 중 부상 위험이 있습니다.',
+        });
+        const sw = v.swell[i], sp = v.swellPeriod[i];
+        if (sw != null) {
+          const long = sw >= LIMITS.swellLong.h && sp >= LIMITS.swellLong.p;
+          out.push({
+            level: long ? 2 : 0, label: '너울', value: `${f1(sw)}m, 주기 ${f0(sp)}초`,
+            effect: long ? '주기가 긴 너울입니다. 물속 깊은 곳까지 앞뒤로 쓸리는 힘(서지)이 전달됩니다.'
+              : sp < 6 ? '주기가 짧은 너울입니다. 수면 출렁임에 더해지며 물속 영향은 작습니다.'
+              : '너울 영향이 작습니다.',
+          });
+        }
+        const wi = v.wind[i], wdir = v.windDir[i];
+        const wil = wi < LIMITS.wind[0] ? 0 : wi < LIMITS.wind[1] ? 1 : 2;
+        const same = wi >= 4 && wd != null && angleDiff(wdir, wd) < 45;
+        out.push({
+          level: wil, label: '바람', value: `${f1(wi)}m/s, ${dirName(wdir)}풍, 돌풍 ${f1(v.gust[i])}m/s`,
+          effect: (wil === 0 ? '수면 잔물결이 적습니다.' : '수면에 잔물결과 물보라가 생겨 수면 호흡이 불편합니다.')
+            + (same ? ' 바람과 파도 방향이 같아 파도가 커지는 중입니다.' : ''),
+        });
+        return out;
+      },
+    },
+    {
+      id: 'under', name: '물속',
+      eval({ v, i, ms, place }) {
+        if (v.wave?.[i] == null) return [];
+        const out = [];
+        const c = v.current[i];
+        if (c != null) {
+          const cl = c < LIMITS.current[0] ? 0 : c < LIMITS.current[1] ? 1 : 2;
+          out.push({ level: cl, label: '해류', value: `${c.toFixed(2)}m/s, ${dirName(v.currentDir[i])}쪽으로`,
+            effect: (cl === 0 ? '흐름이 약합니다.' : cl === 1 ? '수면 휴식 중 부이 줄이 끌리는 정도입니다.' : '수평 이동이 생깁니다. 부이 고정과 보트 지원이 필요합니다.')
+              + ' 8km 격자 모델 값이며 포인트 조류와 다를 수 있습니다.' });
+        }
+        const r48 = v.rain48[i];
+        if (r48 != null) {
+          const rl = r48 < LIMITS.rain48[0] ? 0 : r48 < LIMITS.rain48[1] ? 1 : 2;
+          out.push({ level: rl, label: '시야 요인', value: `지난 48시간 비 ${f0(r48)}mm`,
+            effect: rl === 0 ? '민물 유입이 적어 탁도 요인이 작습니다. 시야는 파도와 바닥 재질의 영향이 큽니다.'
+              : '하천과 빗물이 흘러들어 연안 시야가 떨어질 수 있습니다. 파도가 높으면 더 나빠집니다.' });
+        }
+        if (v.sst[i] != null)
+          out.push({ level: 0, label: '수온', value: `${f1(v.sst[i])}°C (수면)`,
+            effect: '낮을수록 체온 손실이 빨라 잠수 가능 시간이 줄어듭니다. 수심이 깊어지면 더 낮아질 수 있습니다.' });
+        if (v.sst[i] != null && v.dew[i] != null && v.dew[i] >= v.sst[i] - 0.5)
+          out.push({ level: 1, label: '해무', value: `이슬점 ${f1(v.dew[i])}°C ≥ 수온 근처`, effect: '따뜻하고 습한 공기가 찬 바다 위에서 식어 안개가 생길 수 있습니다. 보트 이동과 위치 확인에 영향.' });
+        if (sunAlt(ms, place.lat, place.lon) < -6)
+          out.push({ level: 1, label: '일광', value: '해가 진 뒤', effect: '야간 다이빙 장비와 준비가 필요합니다.' });
+        return out;
+      },
+    },
+  ],
+  charts: [
+    { key: 'wave', label: '파도', unit: 'm', max: 2, lines: [0.5, 1.0, 1.5] },
+    { key: 'wind', label: '바람', unit: 'm/s', max: 14, lines: [5, 8, 11] },
+    { key: 'rain', label: '강수', unit: 'mm/h', max: 3, lines: [0.3], bars: true },
+  ],
   metrics: [
     { key: 'wave', label: '파도', unit: 'm', fmt: f1 },
-    { key: 'swell', label: '너울', unit: 'm', fmt: f1, sub: (v, i) => v.swellPeriod?.[i] != null ? `${Math.round(v.swellPeriod[i])}초 주기` : '' },
-    { key: 'wind', label: '바람', unit: 'm/s', fmt: f1, sub: (v, i) => `돌풍 ${f1(v.gust[i])}` },
+    { key: 'swell', label: '너울', unit: 'm', fmt: f1 },
+    { key: 'wind', label: '바람', unit: 'm/s', fmt: f1 },
     { key: 'sst', label: '수온', unit: '°C', fmt: f1 },
     { key: 'current', label: '해류', unit: 'm/s', fmt: x => (x == null ? '-' : x.toFixed(2)) },
-    { key: 'rain48', label: '지난 48시간 비', unit: 'mm', fmt: x => (x == null ? '-' : Math.round(x)) },
+    { key: 'pop', label: '강수 확률', unit: '%', fmt: f0 },
   ],
-  evaluate({ data, i, place }) {
-    const v = data.v, out = [];
-    const add = (level, text) => out.push({ level, text });
-
-    if (v.wave?.[i] == null) {
-      add(1, '바다 자료가 없는 격자야, 파도·수온은 못 봤어');
-    } else {
-      const w = v.wave[i];
-      add(step(w, LIMITS.wave), `파도 ${f1(w)}m`);
-      const sw = v.swell[i], sp = v.swellPeriod[i];
-      if (sw >= LIMITS.swellLong.h && sp >= LIMITS.swellLong.p)
-        add(2, `긴 주기 너울 ${f1(sw)}m·${Math.round(sp)}초, 물속에서 쓸림(서지)이 클 수 있어`);
-      const c = v.current[i];
-      if (c != null) {
-        const lv = c < LIMITS.current[0] ? 0 : c < LIMITS.current[1] ? 1 : 2;
-        add(lv, `해류 ${c.toFixed(2)}m/s (8km 격자 모델 값, 포인트 조류는 다를 수 있어)`);
-      }
-      if (v.sst[i] != null && v.dew[i] != null && v.dew[i] >= v.sst[i] - 0.5)
-        add(1, `이슬점 ${f1(v.dew[i])}° ≥ 수온 ${f1(v.sst[i])}° 근처, 바다 안개 가능`);
-    }
-
-    add(step(v.wind[i], LIMITS.wind), `바람 ${f1(v.wind[i])}m/s`);
-    if (v.gust[i] >= LIMITS.gust) add(2, `돌풍 ${f1(v.gust[i])}m/s`);
-    if ([95, 96, 99].includes(v.wcode[i])) add(3, '뇌우 예보');
-
-    const r48 = v.rain48[i];
-    if (r48 != null) {
-      const lv = r48 < LIMITS.rain48[0] ? 0 : r48 < LIMITS.rain48[1] ? 1 : 2;
-      if (lv > 0) add(lv, `지난 48시간 비 ${Math.round(r48)}mm, 민물이 흘러들어 시야가 탁해질 수 있어`);
-    }
-
-    if (sunAlt(data.times[i], place.lat, place.lon) < -6) add(1, '해가 진 뒤, 야간 다이빙 준비가 필요해');
-    return out;
-  },
 };

@@ -11,6 +11,7 @@ const WEATHER = [
 const MARINE = [
   'wave_height', 'wave_direction', 'wave_period', 'swell_wave_height', 'swell_wave_direction',
   'swell_wave_period', 'sea_surface_temperature', 'ocean_current_velocity', 'ocean_current_direction',
+  'sea_level_height_msl',
 ];
 
 // 앱 안에서 쓰는 이름
@@ -22,6 +23,7 @@ const RENAME = {
   wave_height: 'wave', wave_direction: 'waveDir', wave_period: 'wavePeriod',
   swell_wave_height: 'swell', swell_wave_direction: 'swellDir', swell_wave_period: 'swellPeriod',
   sea_surface_temperature: 'sst', ocean_current_velocity: 'current', ocean_current_direction: 'currentDir',
+  sea_level_height_msl: 'tide',
 };
 
 export const SOURCE_CREDIT = { text: 'Weather data by Open-Meteo.com', url: 'https://open-meteo.com/' };
@@ -50,7 +52,7 @@ export async function fetchConditions(place) {
 
   const [w, m] = await Promise.all([
     getJSON(wUrl),
-    place.sea ? getJSON(mUrl).catch(() => null) : Promise.resolve(null),
+    place.sea === false ? Promise.resolve(null) : getJSON(mUrl).catch(() => null),
   ]);
 
   const offset = w.utc_offset_seconds;
@@ -71,8 +73,10 @@ export async function fetchConditions(place) {
     }
   }
 
+  // 바다 값이 하나도 없으면 육지다(지도에서 찍은 지점은 이걸로 가린다)
+  const sea = !!(v.wave && v.wave.some(x => x != null));
   return {
-    times, offset, timezone: w.timezone, fetchedAt: Date.now(), source: 'Open-Meteo',
+    sea, times, offset, timezone: w.timezone, fetchedAt: Date.now(), source: 'Open-Meteo',
     grid: { lat: w.latitude, lon: w.longitude, seaLat: m?.latitude, seaLon: m?.longitude },
     v,
   };

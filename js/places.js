@@ -10,6 +10,16 @@ export const PLACES = [
   { id: 'kohtao', name: '꼬따오', region: '태국', lat: 10.095, lon: 99.825, sea: true },
 ];
 
+// 지도에서 찍은 지점은 "pt:위도,경도" 로 주소에 담는다. 바다인지는 자료를 받아 봐야 안다(sea: undefined).
+export const pointId = (lat, lon) => `pt:${lat.toFixed(4)},${lon.toFixed(4)}`;
+
 export function placeById(id) {
+  if (id?.startsWith('pt:')) {
+    const [lat, lon] = id.slice(3).split(',').map(Number);
+    if (!isFinite(lat) || !isFinite(lon)) return null;
+    const ns = lat >= 0 ? `북위 ${lat.toFixed(3)}` : `남위 ${(-lat).toFixed(3)}`;
+    const ew = lon >= 0 ? `동경 ${lon.toFixed(3)}` : `서경 ${(-lon).toFixed(3)}`;
+    return { id, name: '지도에서 고른 지점', region: `${ns}, ${ew}`, lat, lon, sea: undefined, custom: true };
+  }
   return PLACES.find(p => p.id === id) || null;
 }

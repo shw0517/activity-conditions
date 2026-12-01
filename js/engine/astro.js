@@ -17,6 +17,18 @@ export const sunAlt = (ms, lat, lon) => altOf('Sun', ms, lat, lon).altitude;
 export const moonPos = (ms, lat, lon) => altOf('Moon', ms, lat, lon);
 export const moonIllum = ms => A().Illumination('Moon', new Date(ms)).phase_fraction; // 0~1
 
+// 은하 좌표(l, b) → 지평 좌표. 은하수 띠를 그릴 때 쓴다(J2000 은하 북극 기준).
+const D = Math.PI / 180;
+export function galacticToHorizon(l, b, ms, lat, lon) {
+  const aG = 192.85948 * D, dG = 27.12825 * D, lN = 122.93192 * D;
+  const L = l * D, B = b * D;
+  const sinDec = Math.sin(dG) * Math.sin(B) + Math.cos(dG) * Math.cos(B) * Math.cos(lN - L);
+  const dec = Math.asin(sinDec);
+  const ra = aG + Math.atan2(Math.cos(B) * Math.sin(lN - L), Math.cos(dG) * Math.sin(B) - Math.sin(dG) * Math.cos(B) * Math.cos(lN - L));
+  const raH = (((ra / D) % 360) + 360) % 360 / 15;
+  return A().Horizon(new Date(ms), obs(lat, lon), raH, dec / D, 'normal');
+}
+
 export function gcPos(ms, lat, lon) {
   return A().Horizon(new Date(ms), obs(lat, lon), GC_RA, GC_DEC, 'normal');
 }

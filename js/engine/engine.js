@@ -36,10 +36,45 @@ export const hhmm = (ms, offset) => {
   return `${String(d.getUTCHours()).padStart(2, '0')}:${String(d.getUTCMinutes()).padStart(2, '0')}`;
 };
 
+// 관문을 순서대로 따진다. 처음으로 "부적합(3)"이 나온 관문이 blockedAt 이다.
 export function evaluateHour(activity, data, i, place) {
-  const checks = activity.evaluate({ data, i, place });
-  const level = checks.reduce((m, c) => Math.max(m, c.level), 0);
-  return { i, ms: data.times[i], level, checks };
+  const ctx = { v: data.v, i, ms: data.times[i], place: { ...place, sea: data.sea ?? place.sea }, data };
+  const gates = activity.gates.map(g => {
+    const items = g.eval(ctx);
+    return { id: g.id, name: g.name, items, level: items.reduce((m, c) => Math.max(m, c.level), 0) };
+  });
+  const level = gates.reduce((m, g) => Math.max(m, g.level), 0);
+  const blockedAt = gates.findIndex(g => g.level >= 3);
+  return { i, ms: data.times[i], level, gates, blockedAt };
+}
+
+// 결론 문장. 막힌 관문이 있으면 그것부터, 없으면 주의할 것을 관문 순서대로.
+export function summarize(activity, h, hours, offset) {
+  const verdict = activity.verdicts[h.level];
+  const hh = ms => `${local(ms, offset).h}시`;
+  if (h.blockedAt >= 0) {
+    const g = h.gates[h.blockedAt];
+    const it = g.items.find(x => x.level >= 3);
+    let text = `${g.name} 조건 미충족: ${it.label} ${it.value}. ${it.effect}`;
+    const later = hours.filter(x => x.ms > h.ms);
+    const next = later.find(x => x.gates[h.blockedAt].level < 3);
+    if (next) text += ` ${hh(next.ms)}부터 ${g.name} 조건이 풀릴 것으로 예상되며, 그때 판정은 ${activity.verdicts[next.level]}입니다.`;
+    else if (later.length) text += ` 이 날 남은 시간에는 ${g.name} 조건이 풀리지 않을 것으로 예상됩니다.`;
+    return { verdict, text };
+  }
+  const lead = h.level >= 2 ? '모든 관문을 넘었으나 주의가 필요한 조건이 있습니다.'
+    : h.level === 1 ? '모든 관문을 넘었습니다. 다만 아래 조건을 감안해야 합니다.'
+    : '모든 관문을 넘었습니다. 걸리는 조건이 없습니다.';
+  return { verdict, text: lead, lines: gateLines(h) };
+}
+
+// 관문마다 한 줄: 통과면 대표 값, 아니면 가장 나쁜 항목의 값과 영향
+function gateLines(h) {
+  return h.gates.filter(g => g.items.length).map(g => {
+    const worst = g.items.reduce((a, b) => (b.level > a.level ? b : a));
+    if (g.level === 0) return { gate: g.name, level: 0, text: `통과. ${g.items.map(x => `${x.label} ${x.value}`).slice(0, 2).join(', ')}.` };
+    return { gate: g.name, level: g.level, text: `${worst.label} ${worst.value}. ${worst.effect}` };
+  });
 }
 
 // 활동의 시간 창(낮 6~18시, 밤 18~다음 6시)으로 날짜를 나눈다. 오늘부터.
