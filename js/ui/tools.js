@@ -1,5 +1,8 @@
 // 종목별 계산기. 입력값을 바꾸면 바로 다시 계산한다. 처방이 아니라 참고 계산이다.
+import { spec } from '../gear.js?v=20261201172144';
 const r1 = x => Math.round(x * 10) / 10;
+// 내 장비가 있으면 계산기 칸을 그 값으로 채운다: [종목, 계산기 번호, 칸] → [장비 종류, 사양]
+const FROM_GEAR = { astrophoto: { 0: { f: ['lens', 'focal'], n: ['lens', 'aperture'], p: ['camera', 'pitch_um'], crop: ['camera', 'crop'] } }, drone: { 0: { bat: ['drone', 'flight_min'], v: ['drone', 'speed_ms'] } }, scuba: { 0: { size: ['tank', 'size_L'] } } };
 const DIR = d => ['북', '북동', '동', '남동', '남', '남서', '서', '북서'][Math.round((((d % 360) + 360) % 360) / 45) % 8];
 
 export const TOOLS = {
@@ -71,7 +74,8 @@ export function renderTools(actId, only) {
   const list = TOOLS[actId] || [];
   return list.map((t, k) => (only != null && k !== only) ? '' : `<section class="panel tool" data-tool="${k}">
     <div class="panel-h"><h2>${t.title}</h2></div>
-    <div class="tool-in">${t.inputs.map(([id, label, unit, val]) => `<label><span>${label}</span><span class="inp"><input type="number" inputmode="decimal" step="any" data-id="${id}" value="${val}">${unit ? `<em>${unit}</em>` : ''}</span></label>`).join('')}</div>
+    <div class="tool-in">${t.inputs.map(([id, label, unit, val]) => { const m = FROM_GEAR[actId]?.[k]?.[id], g = m && spec(actId, m[0], m[1]);
+      return `<label><span>${label}${g ? ` <i class="from-gear">내 ${g.name}</i>` : ''}</span><span class="inp"><input type="number" inputmode="decimal" step="any" data-id="${id}" value="${g ? g.value : val}">${unit ? `<em>${unit}</em>` : ''}</span></label>`; }).join('')}</div>
     <dl class="tool-out"></dl>
     ${t.note ? `<p class="note">${t.note}</p>` : ''}
   </section>`).join('');

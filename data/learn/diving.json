@@ -1,0 +1,1475 @@
+{
+ "tabs": [
+  {
+   "id": "certs",
+   "name": "자격증",
+   "intro": "단체마다 같은 이름의 단계라도 수심과 시간 기준, 교육 방식이 조금씩 다릅니다. 아래는 각 단체 공식 페이지에서 확인된 내용만 담았습니다. 확인하지 못한 항목은 확인 필요로 표시했습니다.",
+   "compare": [
+    {
+     "org": "AIDA",
+     "focus": "풀과 수심을 따로 밟는 단계형 교육",
+     "levels": "AIDA 1(10 m), 2(20 m), 3(30 m), 4(38 m)",
+     "note": "AIDA 4는 18세 이상, CPR 인증 필요. 풀 전용 과정 있음"
+    },
+    {
+     "org": "PADI",
+     "focus": "스쿠버 단체의 입문 문턱 낮은 과정",
+     "levels": "Skin Diver, Basic Freediver, Freediver, Advanced Freediver",
+     "note": "Freediver는 12세 이상, 수심 기준은 확인 필요"
+    },
+    {
+     "org": "SSI",
+     "focus": "단계별 최대 수심이 공개된 체계",
+     "levels": "Basic(5 m), Freediver(20 m), Advanced(30 m), Performance(최대 40 m)",
+     "note": "Basic은 10세부터, Freediver는 12세부터"
+    },
+    {
+     "org": "Molchanovs",
+     "focus": "Lap(풀)과 Wave(수심) 요건 수치 공개",
+     "levels": "Lap/Wave 1~4",
+     "note": "Wave 1은 12~20 m, 2는 24~30 m, 3은 34~40 m 수심 다이브"
+    },
+    {
+     "org": "CMAS",
+     "focus": "별 개수로 나눈 국제 연맹 체계",
+     "levels": "Discovery, 1 Star, 2 Star, 3 Star",
+     "note": "수치 요건은 확인 필요"
+    }
+   ],
+   "items": [
+    {
+     "id": "aida",
+     "title": "AIDA",
+     "summary": "국제 프리다이빙 협회로, 풀과 수심 코스를 따로 나눠 밟는 단계형 교육입니다.",
+     "sections": [
+      {
+       "h": "어떤 단체인가",
+       "p": [
+        "AIDA는 1992년에 세워진 국제 프리다이빙 단체로, 공식 사이트가 자신을 프리다이빙의 상징으로 소개합니다. 경기 규칙과 교육 체계를 함께 운영합니다.",
+        "모든 코스는 AIDA 인증 강사가 가르칩니다."
+       ]
+      },
+      {
+       "h": "레벨",
+       "p": [
+        "AIDA 1 (최대 10 m): 입문 코스로 기간 1일, 사전 요건은 누구나입니다.",
+        "AIDA 2 (최대 20 m): 이론, 풀, 수심을 모두 다루는 기초 코스로 기간 3일입니다.",
+        "AIDA 3 (최대 30 m): 사전 요건 AIDA 2. 프렌젤 이퀄라이징, 프리폴, 고급 구조를 배웁니다.",
+        "AIDA 4 (최대 38 m): 사전 요건 AIDA 3. 마우스필, FRC 다이빙 등 레크리에이션 수심 너머를 다룹니다.",
+        "AIDA 2 Pool, AIDA 3 Pool 처럼 풀 전용 코스도 있습니다."
+       ]
+      },
+      {
+       "h": "자격 요건",
+       "p": [
+        "AIDA 4: 만 18세 이상, AIDA 3 또는 크로스오버 평가, 최근 2년 이내 응급처치(CPR) 인증 [공식].",
+        "AIDA 2 Pool: 만 18세 이상(보호자 동의 시 16세 이상), 100 m 쉬지 않고 수영 [공식].",
+        "AIDA 2 본 코스의 연령과 수영 요건은 개설 코스 안내에 만 18세 이상(보호자 동의 시 16세), 200 m 연속 수영으로 적혀 있으나 강사가 쓴 문구이므로 개설 전 확인 필요입니다."
+       ]
+      },
+      {
+       "h": "장점",
+       "p": [
+        "1일 입문(AIDA 1)부터 강사 과정까지 사다리가 한 단체 안에서 이어집니다.",
+        "풀 전용 과정이 있어 수심 접근이 어려운 지역에서도 단계를 밟을 수 있습니다.",
+        "다른 단체에서 배운 사람은 크로스오버 평가로 단계를 맞춰 들어올 수 있습니다."
+       ]
+      },
+      {
+       "h": "단점·유의",
+       "p": [
+        "정확한 성능 요건(정지 호흡 시간, 거리 등)은 강사용 가이드라인에 있어 공개 페이지에서 확인되는 범위가 제한적입니다. 확인 필요.",
+        "교육은 인증 강사에게 직접 받아야 합니다. 앱은 보조 설명일 뿐입니다."
+       ]
+      }
+     ],
+     "sources": [
+      {
+       "name": "AIDA Education (코스 개요)",
+       "url": "https://education.aidainternational.org/",
+       "type": "공식"
+      },
+      {
+       "name": "AIDA Freediving Courses (사전 요건)",
+       "url": "https://www.aidainternational.org/Education/AIDAFreedivingCourses",
+       "type": "공식"
+      },
+      {
+       "name": "AIDA 개설 코스 상세 예시 (강사 작성 문구)",
+       "url": "https://www.aidainternational.org/CourseDetails/242959",
+       "type": "공식"
+      }
+     ]
+    },
+    {
+     "id": "padi",
+     "title": "PADI Freediver",
+     "summary": "스쿠버로 잘 알려진 PADI의 프리다이빙 과정으로 입문 문턱이 낮습니다.",
+     "sections": [
+      {
+       "h": "어떤 단체인가",
+       "p": [
+        "PADI는 스쿠버 교육으로 알려진 단체이고, 프리다이빙 과정은 Freediver부터 시작합니다. 이전 프리다이빙 과정이 필요 없다고 공식 페이지에 적혀 있습니다."
+       ]
+      },
+      {
+       "h": "레벨",
+       "p": [
+        "Skin Diver: 8세부터 신청 가능한 하위 과정입니다.",
+        "Basic Freediver: Freediver 과정의 일부로, 풀 또는 제한 수역에서 숨 참기 기술을 연습합니다.",
+        "Freediver: 입문 과정입니다. 최대 수심은 확인 필요.",
+        "Advanced Freediver: 숨 참기 시간과 수심 기록을 개선하는 과정입니다. 수심 기준은 확인 필요.",
+        "Master Freediver 등 그 위 단계는 이번에 열어본 페이지에서 확인하지 못했습니다. 확인 필요."
+       ]
+      },
+      {
+       "h": "자격 요건",
+       "p": [
+        "Basic Freediver, Freediver: 만 12세 이상, 적절한 수영 능력, 양호한 건강 상태. 스노클링이나 프리다이빙 경험은 필요 없음.",
+        "Advanced Freediver: 만 15세 이상, PADI Freediver 또는 타 단체의 동급 자격 필요. 최근 24개월 이내 응급처치(CPR) 교육을 권장합니다."
+       ]
+      },
+      {
+       "h": "장점",
+       "p": [
+        "입문 연령이 12세로 낮고 사전 경험이 필요 없습니다.",
+        "스쿠버 다이버라면 같은 단체 체계 안에서 이어가기 쉽습니다."
+       ]
+      },
+      {
+       "h": "단점·유의",
+       "p": [
+        "공개 페이지에서 단계별 수심, 시간 요건을 확인하지 못했습니다. 확인 필요.",
+        "교육 방식과 세부 기준은 강사와 센터에 따라 다를 수 있으니 직접 확인해야 합니다."
+       ]
+      }
+     ],
+     "sources": [
+      {
+       "name": "PADI Freediver",
+       "url": "https://www.padi.com/courses/freediver",
+       "type": "공식"
+      },
+      {
+       "name": "PADI Basic Freediver",
+       "url": "https://www.padi.com/courses/basic-freediver",
+       "type": "공식"
+      },
+      {
+       "name": "PADI Advanced Freediver",
+       "url": "https://www.padi.com/courses/advanced-freediver",
+       "type": "공식"
+      }
+     ]
+    },
+    {
+     "id": "ssi",
+     "title": "SSI Freediving",
+     "summary": "수심이 단계별로 명확하게 공개된 단체로, 2일 안팎으로 입문할 수 있습니다.",
+     "sections": [
+      {
+       "h": "어떤 단체인가",
+       "p": [
+        "SSI는 스쿠버 교육 단체이며 프리다이빙은 Basic, Freediver, Advanced 등 단계로 운영합니다. 온라인 학습과 실습을 합쳐 진행합니다."
+       ]
+      },
+      {
+       "h": "레벨",
+       "p": [
+        "Basic Freediver: 풀 또는 제한 수역, 최대 5 m. 권장 6~8시간.",
+        "Freediver: 버디와 함께 오픈워터 최대 20 m. 권장 16~20시간.",
+        "Advanced Freediver: 오픈워터 30 m까지 다룹니다. 권장 24~30시간.",
+        "Performance Freediver: 최대 40 m를 다루는 최상위 과정으로 소개됩니다. 연령과 요건은 확인 필요.",
+        "Specialty 과정(모노핀, 트레이닝 테크닉, 노핀 등)을 채우면 Specialty, Progressive, Master Freediver 인정 등급을 받습니다."
+       ]
+      },
+      {
+       "h": "자격 요건",
+       "p": [
+        "Basic Freediver: 최소 연령 10세, 수영 가능 상태, 사전 자격 없음.",
+        "Freediver: 최소 연령 12세, 수영 가능 상태, 사전 자격 없음. 이론 6회, 풀 2회, 오픈워터 2회 구성.",
+        "Advanced Freediver: 최소 연령 15세. 입문 과정 전에 수영 평가와 생존 부유 평가를 받습니다."
+       ]
+      },
+      {
+       "h": "장점",
+       "p": [
+        "Basic 과정이 10세부터로 가장 어린 편이며, 이후 Freediver로 업그레이드할 수 있습니다.",
+        "과정별 최대 훈련 수심이 공개되어 비교가 쉽습니다."
+       ]
+      },
+      {
+       "h": "단점·유의",
+       "p": [
+        "수심은 최대 훈련 수심이지 혼자 도달해도 되는 목표가 아닙니다.",
+        "정지 호흡, 거리 같은 세부 성능 요건은 SSI 표준 문서 안에 있어 열어보지 못했습니다. 확인 필요."
+       ]
+      }
+     ],
+     "sources": [
+      {
+       "name": "SSI Freediving 개요",
+       "url": "https://www.divessi.com/en/get-certified/freediving",
+       "type": "공식"
+      },
+      {
+       "name": "SSI Basic Freediver",
+       "url": "https://www.divessi.com/en/get-certified/freediving/basic-freediver",
+       "type": "공식"
+      },
+      {
+       "name": "SSI Freediver",
+       "url": "https://www.divessi.com/en/get-certified/freediving/freediver",
+       "type": "공식"
+      },
+      {
+       "name": "SSI Advanced Training Freediving",
+       "url": "https://www.divessi.com/en/advanced-training/freediving",
+       "type": "공식"
+      }
+     ]
+    },
+    {
+     "id": "molchanovs",
+     "title": "Molchanovs",
+     "summary": "Lap(풀)과 Wave(수심)로 나뉜 4단계, 요건 수치가 가장 자세히 공개되어 있습니다.",
+     "sections": [
+      {
+       "h": "어떤 단체인가",
+       "p": [
+        "Molchanovs는 프리다이빙 교육, 훈련, 장비를 함께 다루는 단체입니다. 각 레벨을 이론, Lap(이론+풀), Wave(이론+풀+수심) 순으로 나눠 따로 업그레이드할 수 있습니다."
+       ]
+      },
+      {
+       "h": "레벨",
+       "p": [
+        "Lap/Wave 1 (입문): 정지 호흡 1분 30초, 핀 다이나믹 30 m. Wave는 12~20 m 수심 다이브.",
+        "Lap/Wave 2 (고급): 정지 호흡 2분 30초, 핀 다이나믹 50 m, 노핀 35 m. Wave는 24~30 m 수심.",
+        "Lap/Wave 3 (마스터): 정지 호흡 3분 30초, 핀 다이나믹 75 m, 노핀 50 m. Wave는 34~40 m 수심.",
+        "Lap/Wave 4 (경쟁): 이번에 요건 페이지를 열어보지 못했습니다. 확인 필요."
+       ]
+      },
+      {
+       "h": "자격 요건",
+       "p": [
+        "Wave 1: 풀에서 200 m 쉬지 않고 도움 없이 수영.",
+        "Wave 2: Wave 1 인증과 크로스오버 평가.",
+        "Wave 3: Wave 2 인증, 크로스오버 평가, 2년 이내의 CPR/응급처치 인증.",
+        "연령 기준은 확인 필요. 4~15세 주니어 과정이 별도로 있다고 안내됩니다."
+       ]
+      },
+      {
+       "h": "장점",
+       "p": [
+        "수치가 공개되어 자기 수준과 비교하기 쉽습니다.",
+        "Wave 1 수료자는 다른 단체 훈련 세션에도 참여할 수 있다고 안내됩니다."
+       ]
+      },
+      {
+       "h": "단점·유의",
+       "p": [
+        "표의 시간, 거리, 수심은 코스 수료 기준이지 개인 훈련 목표가 아닙니다.",
+        "수료 기준이 높은 편이라 초보자에게 부담이 될 수 있습니다. 강사와 상의해야 합니다."
+       ]
+      }
+     ],
+     "sources": [
+      {
+       "name": "Molchanovs 홈 (코스 목록)",
+       "url": "https://molchanovs.com/",
+       "type": "공식"
+      },
+      {
+       "name": "Molchanovs Wave/Lap 1",
+       "url": "https://molchanovs.com/pages/molchanovs-wave-lap-1-beginner-freediving",
+       "type": "공식"
+      },
+      {
+       "name": "Molchanovs Wave/Lap 2",
+       "url": "https://molchanovs.com/pages/wave-2-lap-2-requirements",
+       "type": "공식"
+      },
+      {
+       "name": "Molchanovs Wave/Lap 3",
+       "url": "https://molchanovs.com/pages/wave-3-lap-3-requirements",
+       "type": "공식"
+      }
+     ]
+    },
+    {
+     "id": "cmas",
+     "title": "CMAS",
+     "summary": "수중 활동 국제 연맹으로, 프리다이빙은 별 개수(1~3 Star)로 단계를 나눕니다.",
+     "sections": [
+      {
+       "h": "어떤 단체인가",
+       "p": [
+        "CMAS는 스쿠버와 프리다이빙을 모두 다루는 국제 연맹입니다. 프리다이빙 프로그램은 Discovery Freediver부터 강사까지 구성됩니다."
+       ]
+      },
+      {
+       "h": "레벨",
+       "p": [
+        "Discovery Freediver: 입문 체험 과정입니다.",
+        "CMAS 1 Star, 2 Star, 3 Star Freediver: 이퀄라이징, 핀킥, 안전 절차와 수심 확장을 단계별로 배웁니다.",
+        "2 Star 강사, 3 Star 강사(강사 트레이너), 국제 심판 과정도 있습니다."
+       ]
+      },
+      {
+       "h": "자격 요건",
+       "p": [
+        "연령, 수심, 시간 요건은 열어본 공식 페이지에 적혀 있지 않았습니다. 확인 필요.",
+        "각 나라 CMAS 가맹 단체마다 운영 방식이 다를 수 있습니다. 확인 필요."
+       ]
+      },
+      {
+       "h": "장점",
+       "p": [
+        "오랜 역사를 가진 국제 연맹이며, 강사와 심판까지 이어지는 체계가 공식 페이지에 소개됩니다."
+       ]
+      },
+      {
+       "h": "단점·유의",
+       "p": [
+        "공식 페이지만으로는 수치 비교가 어렵습니다. 한국 내 개설 여부도 확인 필요."
+       ]
+      }
+     ],
+     "sources": [
+      {
+       "name": "CMAS Freediving",
+       "url": "https://www.cmas.org/freediving-programs/freediving.html",
+       "type": "공식"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "terms",
+   "name": "용어",
+   "intro": "배우는 순서대로 정리했습니다. 모든 내용은 개념 설명이며 훈련은 인증 강사에게 배워야 합니다.",
+   "items": [
+    {
+     "id": "breathe-up",
+     "title": "호흡 준비, 브리드업 (breathe-up)",
+     "summary": "다이브 직전의 호흡 준비로, 특별한 과호흡이 아니라 편안한 호흡이 핵심입니다.",
+     "sections": [
+      {
+       "h": "무엇인가",
+       "p": [
+        "숨을 참기 전에 몸과 호흡을 가라앉히는 단계입니다. AIDA 교재는 숨 참기 한 번을 이완, 한 번의 충분한 호흡, 숨 참기, 회복 호흡의 네 단계 순환으로 설명합니다."
+       ]
+      },
+      {
+       "h": "왜 중요한가",
+       "p": [
+        "AIDA 교재는 안정 상태의 건강한 몸은 이미 산소가 거의 가득 차 있어서 산소를 채우기 위한 특별한 호흡이 생리학적으로 필요 없다고 설명합니다.",
+        "DAN은 과호흡이 이산화탄소를 낮춰 숨 쉬고 싶은 신호를 늦추고, 의식 소실 위험을 높인다고 경고합니다."
+       ]
+      },
+      {
+       "h": "어떻게 하나",
+       "list": [
+        "DAN은 마지막 한 번의 들숨 전까지 평소 수준의 일정한 호흡량을 유지하라고 설명합니다.",
+        "긴 날숨, 날숨 양 늘리기, 빠른 호흡은 모두 과호흡에 해당한다고 DAN이 설명합니다. 하지 마십시오.",
+        "과호흡을 했다면 다이브 전에 바로잡아야 한다고 DAN이 설명합니다.",
+        "반드시 인증 강사에게 배워야 합니다. 이 내용은 개념 설명이며 훈련 지침이 아닙니다."
+       ]
+      }
+     ],
+     "diagram": "breath-cycle",
+     "sources": [
+      {
+       "name": "AIDA2 Freediver Course 교재 v2.2 (AIDA 교재, 외부 서버 호스팅)",
+       "url": "https://img1.wsimg.com/blobby/go/3317b3ab-c286-4ce0-ab1d-fd539c7b1a93/downloads/5bffa901-6fec-4d13-92b4-8129cc50a0ca/AIDA2%20-%20Manual%20v2.2%202026.pdf?ver=1790165473346",
+       "type": "공식"
+      },
+      {
+       "name": "DAN Freediving Safety Awareness",
+       "url": "https://dan.org/alert-diver/article/freediving-safety-awareness",
+       "type": "공식"
+      }
+     ]
+    },
+    {
+     "id": "recovery-breath",
+     "title": "회복 호흡 (recovery breath)",
+     "summary": "숨을 참은 뒤 빠르게 신선한 공기를 받아들이는 마무리 호흡입니다.",
+     "sections": [
+      {
+       "h": "무엇인가",
+       "p": [
+        "AIDA 교재에서 회복 호흡은 숨 참기를 마친 뒤 신선한 공기와 산소를 빨리 들이는 호흡입니다. 힘을 빼고 날숨을 흘려보낸 뒤 짧고 충분한 들숨을 반복합니다."
+       ]
+      },
+      {
+       "h": "왜 중요한가",
+       "p": [
+        "수면에서 의식 소실(블랙아웃)이나 삼바가 일어나기 쉬워서 마무리 호흡이 안전의 일부입니다.",
+        "AIDA 교재는 다이브가 끝난 것은 최소 세 번의 제대로 된 회복 호흡과 버디에게 보내는 OK 신호까지 마친 때라고 적습니다."
+       ]
+      },
+      {
+       "h": "어떻게 하나",
+       "list": [
+        "부이나 풀 가장자리를 잡고 몸의 힘을 뺀 채 호흡합니다. AIDA 교재의 설명입니다.",
+        "날숨은 공기를 억지로 비우지 않고 기도를 열어 흘려보내는 수동 날숨입니다.",
+        "빠른 들숨과 수동 날숨을 최소 세 번 이상 반복한 뒤 OK 신호를 보냅니다.",
+        "반드시 인증 강사에게 배워야 합니다. 이 내용은 개념 설명이며 훈련 지침이 아닙니다."
+       ]
+      }
+     ],
+     "diagram": "recovery-breath",
+     "sources": [
+      {
+       "name": "AIDA2 Freediver Course 교재 v2.2 (AIDA 교재, 외부 서버 호스팅)",
+       "url": "https://img1.wsimg.com/blobby/go/3317b3ab-c286-4ce0-ab1d-fd539c7b1a93/downloads/5bffa901-6fec-4d13-92b4-8129cc50a0ca/AIDA2%20-%20Manual%20v2.2%202026.pdf?ver=1790165473346",
+       "type": "공식"
+      }
+     ]
+    },
+    {
+     "id": "equalization",
+     "title": "이퀄라이징 (equalization)",
+     "summary": "내려갈수록 귀와 부비동 속 공기가 눌리는 것을 공기를 넣어 맞춰 주는 일입니다.",
+     "sections": [
+      {
+       "h": "무엇인가",
+       "p": [
+        "수압이 올라가면 몸속 공기 공간이 줄어듭니다. 이 관계를 보일 법칙이라고 하며, AIDA 교재는 일정 온도에서 기체 부피가 절대 압력에 반비례한다고 설명합니다.",
+        "이퀄라이징은 귀, 부비동, 마스크 속으로 공기를 보내 바깥 압력과 균형을 맞추는 일입니다."
+       ]
+      },
+      {
+       "h": "왜 중요한가",
+       "p": [
+        "DAN은 압력 차이가 작아도 고막 점막에 출혈이 생길 수 있고, 차이가 크면 고막이 파열될 수 있다고 설명합니다.",
+        "DAN은 너무 세게 불면 내이 손상 위험이 있다고 경고합니다."
+       ]
+      },
+      {
+       "h": "어떻게 하나",
+       "list": [
+        "DAN은 이퀄라이징을 생각보다 더 자주, 일찍 하라고 안내합니다.",
+        "통증이 느껴지면 억지로 내려가지 말아야 합니다. 이는 일반 원칙이며 구체적인 중단 기준은 강사에게 배워야 합니다.",
+        "AIDA 교재는 건강한 상태, 천천히 내려가기, 부드럽고 자주 하기를 이퀄라이징을 돕는 요소로 꼽습니다.",
+        "반드시 인증 강사에게 배워야 합니다. 이 내용은 개념 설명이며 훈련 지침이 아닙니다."
+       ]
+      }
+     ],
+     "diagram": "equalize-ear",
+     "sources": [
+      {
+       "name": "AIDA2 Freediver Course 교재 v2.2 (AIDA 교재, 외부 서버 호스팅)",
+       "url": "https://img1.wsimg.com/blobby/go/3317b3ab-c286-4ce0-ab1d-fd539c7b1a93/downloads/5bffa901-6fec-4d13-92b4-8129cc50a0ca/AIDA2%20-%20Manual%20v2.2%202026.pdf?ver=1790165473346",
+       "type": "공식"
+      },
+      {
+       "name": "DAN Middle-Ear Equalization",
+       "url": "https://dan.org/health-medicine/health-resources/diseases-conditions/middle-ear-equalization",
+       "type": "공식"
+      },
+      {
+       "name": "DAN 6 Methods to Equalize Your Ears",
+       "url": "https://dan.org/health-medicine/health-resource/smart-guides/beat-the-squeeze-equalize-like-a-pro/6-methods-to-equalize-your-ears",
+       "type": "공식"
+      }
+     ]
+    },
+    {
+     "id": "equalize-methods",
+     "title": "발살바, 프렌젤, 마우스필의 차이",
+     "summary": "귀에 공기를 보내는 힘의 출처가 다릅니다: 호흡 근육, 혀, 입안 공기.",
+     "sections": [
+      {
+       "h": "무엇인가",
+       "p": [
+        "발살바는 코를 막고 코로 부드럽게 내쉬는 방법으로, 가슴과 배가 긴장합니다(AIDA 교재).",
+        "프렌젤은 호흡 근육이 아니라 혀로 압력을 만듭니다. 배가 완전히 풀린 채로 귀가 뚫리면 프렌젤입니다(AIDA 교재).",
+        "마우스필은 AIDA 4 등 상위 과정에서 다루는 기술이며 세부 방법은 확인 필요입니다."
+       ]
+      },
+      {
+       "h": "왜 중요한가",
+       "p": [
+        "AIDA 교재는 발살바가 스쿠버나 AIDA 1에서는 충분할 수 있어도 AIDA 2 이상에서는 보통 충분하지 않다고 설명합니다.",
+        "같은 교재는 프렌젤이 발살바의 한계가 없는 효율적인 방법이며 프리다이빙 이퀄라이징의 만능 도구라고 부릅니다."
+       ]
+      },
+      {
+       "h": "어떻게 하나",
+       "list": [
+        "DAN은 발살바를 5초 넘게 유지하지 말고 너무 세게 불지 말라고 안내합니다.",
+        "발살바와 프렌젤 중 무엇을 하고 있는지 구분하는 법은 강사 앞에서 연습해야 정확합니다.",
+        "마우스필은 상위 과정에서 직접 배워야 합니다.",
+        "반드시 인증 강사에게 배워야 합니다. 이 내용은 개념 설명이며 훈련 지침이 아닙니다."
+       ]
+      }
+     ],
+     "diagram": "valsalva-frenzel",
+     "sources": [
+      {
+       "name": "AIDA2 Freediver Course 교재 v2.2 (AIDA 교재, 외부 서버 호스팅)",
+       "url": "https://img1.wsimg.com/blobby/go/3317b3ab-c286-4ce0-ab1d-fd539c7b1a93/downloads/5bffa901-6fec-4d13-92b4-8129cc50a0ca/AIDA2%20-%20Manual%20v2.2%202026.pdf?ver=1790165473346",
+       "type": "공식"
+      },
+      {
+       "name": "DAN 6 Methods to Equalize Your Ears",
+       "url": "https://dan.org/health-medicine/health-resource/smart-guides/beat-the-squeeze-equalize-like-a-pro/6-methods-to-equalize-your-ears",
+       "type": "공식"
+      },
+      {
+       "name": "AIDA Freediving Courses (사전 요건)",
+       "url": "https://www.aidainternational.org/Education/AIDAFreedivingCourses",
+       "type": "공식"
+      }
+     ]
+    },
+    {
+     "id": "duck-dive",
+     "title": "덕다이브 (duck dive)",
+     "summary": "수면에서 머리를 아래로 뒤집어 물속으로 들어가는 첫 동작입니다.",
+     "sections": [
+      {
+       "h": "무엇인가",
+       "p": [
+        "AIDA 교재는 한 번의 충분한 호흡 뒤 이어지는 다음 기술로 덕다이브를 설명합니다."
+       ]
+      },
+      {
+       "h": "왜 중요한가",
+       "p": [
+        "AIDA 교재에 따르면 힘 있는 덕다이브는 핀을 차기 전에 머리를 약 5 m까지 내려보낼 수 있어서, 시작 전에 미리 이퀄라이징해야 합니다."
+       ]
+      },
+      {
+       "h": "어떻게 하나",
+       "list": [
+        "AIDA 교재의 순서: 수면에서 몸을 쭉 펴기, 허리 굽히기, 팔 당기기, 이퀄라이징, 킥.",
+        "스노클은 입에서 빼고 하강합니다(AIDA 교재).",
+        "반드시 인증 강사에게 배워야 합니다. 이 내용은 개념 설명이며 훈련 지침이 아닙니다."
+       ]
+      }
+     ],
+     "diagram": "duck-dive",
+     "sources": [
+      {
+       "name": "AIDA2 Freediver Course 교재 v2.2 (AIDA 교재, 외부 서버 호스팅)",
+       "url": "https://img1.wsimg.com/blobby/go/3317b3ab-c286-4ce0-ab1d-fd539c7b1a93/downloads/5bffa901-6fec-4d13-92b4-8129cc50a0ca/AIDA2%20-%20Manual%20v2.2%202026.pdf?ver=1790165473346",
+       "type": "공식"
+      }
+     ]
+    },
+    {
+     "id": "freefall",
+     "title": "프리폴 (freefall)",
+     "summary": "내려가는 중 힘을 쓰지 않고 몸이 스스로 가라앉는 구간을 뜻합니다.",
+     "sections": [
+      {
+       "h": "무엇인가",
+       "p": [
+        "AIDA 3와 Molchanovs 웨이브 2에서 다루는 주제입니다. 정확한 정의와 시작 수심은 열어본 공식 페이지에 없어 확인 필요입니다."
+       ]
+      },
+      {
+       "h": "왜 중요한가",
+       "p": [
+        "프리폴은 AIDA 3 이상 과정에서 배우는 내용이며, 깊이가 늘어나는 단계에서 다루므로 반드시 강사의 지도가 필요합니다. 효과에 대한 공식 설명은 확인 필요입니다."
+       ]
+      },
+      {
+       "h": "어떻게 하나",
+       "list": [
+        "AIDA 3 과정에 포함됩니다.",
+        "혼자 시도하지 말고 강사 지도 아래에서만 익히십시오.",
+        "반드시 인증 강사에게 배워야 합니다. 이 내용은 개념 설명이며 훈련 지침이 아닙니다."
+       ]
+      }
+     ],
+     "diagram": "freefall",
+     "sources": [
+      {
+       "name": "AIDA Education (코스 개요)",
+       "url": "https://education.aidainternational.org/",
+       "type": "공식"
+      },
+      {
+       "name": "Molchanovs Wave/Lap 2",
+       "url": "https://molchanovs.com/pages/wave-2-lap-2-requirements",
+       "type": "공식"
+      }
+     ]
+    },
+    {
+     "id": "surface-interval",
+     "title": "수면 휴식 (surface interval)",
+     "summary": "한 다이브와 다음 다이브 사이에 수면에서 쉬는 시간입니다.",
+     "sections": [
+      {
+       "h": "무엇인가",
+       "p": [
+        "AIDA 교재는 AIDA 2 맥락의 얕은 다이브(대략 30 m보다 얕은)에서 쉬는 시간을 직전 다이브 시간의 최소 세 배로 하라고 적습니다. 예: 1분 다이브 뒤 최소 3분.",
+        "이 기준은 교재 수준의 일반 규칙이며 개인에게 맞는 시간은 강사에게 배워야 합니다."
+       ]
+      },
+      {
+       "h": "왜 중요한가",
+       "p": [
+        "DAN은 충분한 수면 휴식이 올바른 호흡 기술을 위해 중요하다고 설명합니다.",
+        "DAN은 삼바나 블랙아웃을 겪으면 최소 24시간 물에 들어가지 말라고 안내합니다."
+       ]
+      },
+      {
+       "h": "어떻게 하나",
+       "list": [
+        "휴식 중에는 호흡을 정리하고 버디와 상태를 확인합니다.",
+        "얕은 다음 다이브라도 버디 지원을 위한 것이면 같은 휴식을 지킵니다(AIDA 교재).",
+        "표나 시간 계획은 앱이 대신하지 않습니다. 강사의 계획을 따르십시오.",
+        "반드시 인증 강사에게 배워야 합니다. 이 내용은 개념 설명이며 훈련 지침이 아닙니다."
+       ]
+      }
+     ],
+     "diagram": null,
+     "sources": [
+      {
+       "name": "AIDA2 Freediver Course 교재 v2.2 (AIDA 교재, 외부 서버 호스팅)",
+       "url": "https://img1.wsimg.com/blobby/go/3317b3ab-c286-4ce0-ab1d-fd539c7b1a93/downloads/5bffa901-6fec-4d13-92b4-8129cc50a0ca/AIDA2%20-%20Manual%20v2.2%202026.pdf?ver=1790165473346",
+       "type": "공식"
+      },
+      {
+       "name": "DAN Shallow-Water Blackout",
+       "url": "https://dan.org/alert-diver/article/shallow-water-blackout",
+       "type": "공식"
+      },
+      {
+       "name": "DAN Freediving Safety Awareness",
+       "url": "https://dan.org/alert-diver/article/freediving-safety-awareness",
+       "type": "공식"
+      }
+     ]
+    },
+    {
+     "id": "lmc",
+     "title": "삼바 (LMC, 운동 조절 상실)",
+     "summary": "산소 부족으로 몸의 움직임을 제어하지 못하는 상태로, 흔히 삼바라고 부릅니다.",
+     "sections": [
+      {
+       "h": "무엇인가",
+       "p": [
+        "AIDA 교재는 LMC를 눈, 팔다리, 머리가 갑자기 떨리고 어긋나는 움직임으로 설명하고, 춤처럼 보여서 삼바라고 부른다고 적습니다.",
+        "몇 초 안에 풀릴 수도 있고, 더 심한 저산소(블랙아웃)로 이어질 수도 있습니다."
+       ]
+      },
+      {
+       "h": "왜 중요한가",
+       "p": [
+        "가벼운 LMC도 심한 경우 기도를 수면 위로 유지하지 못하게 합니다(AIDA 교재).",
+        "DAN은 삼바나 블랙아웃 뒤에는 최소 24시간 물 밖에서 회복하라고 안내합니다."
+       ]
+      },
+      {
+       "h": "어떻게 하나",
+       "list": [
+        "스스로 해결하려 하지 말고 훈련된 버디가 곁에서 감시하고 도와야 합니다.",
+        "대응 절차는 강사에게 직접 배워야 합니다.",
+        "반드시 인증 강사에게 배워야 합니다. 이 내용은 개념 설명이며 훈련 지침이 아닙니다."
+       ]
+      }
+     ],
+     "diagram": "lmc-signs",
+     "sources": [
+      {
+       "name": "AIDA2 Freediver Course 교재 v2.2 (AIDA 교재, 외부 서버 호스팅)",
+       "url": "https://img1.wsimg.com/blobby/go/3317b3ab-c286-4ce0-ab1d-fd539c7b1a93/downloads/5bffa901-6fec-4d13-92b4-8129cc50a0ca/AIDA2%20-%20Manual%20v2.2%202026.pdf?ver=1790165473346",
+       "type": "공식"
+      },
+      {
+       "name": "DAN Shallow-Water Blackout",
+       "url": "https://dan.org/alert-diver/article/shallow-water-blackout",
+       "type": "공식"
+      }
+     ]
+    },
+    {
+     "id": "blackout",
+     "title": "블랙아웃 (BO)",
+     "summary": "산소 부족으로 숨 참기 끝 무렵이나 직후에 의식을 잃는 상태입니다.",
+     "sections": [
+      {
+       "h": "무엇인가",
+       "p": [
+        "AIDA 교재는 블랙아웃을 숨 참기 막바지나 직후에 산소가 모자라 생기는 의식 소실이라고 설명합니다."
+       ]
+      },
+      {
+       "h": "왜 중요한가",
+       "p": [
+        "DAN은 블랙아웃의 99%가 수면이나 대략 5 m 이내(16피트)에서 일어난다고 설명합니다.",
+        "DAN은 블랙아웃이 대부분 상승 마지막과 수면 직후에 생긴다고 적습니다.",
+        "큰 거품이 입에서 나오는 것을 블랙아웃의 신호로 봅니다. 숨을 일부러 내쉬지 않아야 버디가 위험 신호를 구분합니다(DAN, AIDA 교재)."
+       ]
+      },
+      {
+       "h": "어떻게 하나",
+       "list": [
+        "DAN의 4R: 인지, 회수, 소생, 회복.",
+        "소생에는 '탭, 블로우, 토크'가 많은 단체에서 가장 효과적인 방법으로 꼽힌다고 DAN이 설명합니다.",
+        "대응은 반드시 인증 과정에서 배우고 연습해야 합니다.",
+        "반드시 인증 강사에게 배워야 합니다. 이 내용은 개념 설명이며 훈련 지침이 아닙니다."
+       ]
+      }
+     ],
+     "diagram": "blackout-rescue",
+     "sources": [
+      {
+       "name": "AIDA2 Freediver Course 교재 v2.2 (AIDA 교재, 외부 서버 호스팅)",
+       "url": "https://img1.wsimg.com/blobby/go/3317b3ab-c286-4ce0-ab1d-fd539c7b1a93/downloads/5bffa901-6fec-4d13-92b4-8129cc50a0ca/AIDA2%20-%20Manual%20v2.2%202026.pdf?ver=1790165473346",
+       "type": "공식"
+      },
+      {
+       "name": "DAN Freediving Safety",
+       "url": "https://dan.org/alert-diver/article/freediving-safety",
+       "type": "공식"
+      },
+      {
+       "name": "DAN Shallow-Water Blackout",
+       "url": "https://dan.org/alert-diver/article/shallow-water-blackout",
+       "type": "공식"
+      },
+      {
+       "name": "DAN The New Pointy End of Diving",
+       "url": "https://dan.org/alert-diver/article/the-new-pointy-end-of-diving",
+       "type": "공식"
+      }
+     ]
+    },
+    {
+     "id": "buddy",
+     "title": "버디 (buddy)",
+     "summary": "물속 숨 참기를 지켜보고 구조할 수 있는 훈련된 동료입니다.",
+     "sections": [
+      {
+       "h": "무엇인가",
+       "p": [
+        "AIDA 교재는 프리다이빙이 항상 최소 두 사람의 버디 팀으로 이루어진다고 말합니다.",
+        "DAN은 훈련된 버디가 직접 지켜보는 것이 가장 중요한 안전 규칙이라고 설명합니다."
+       ]
+      },
+      {
+       "h": "왜 중요한가",
+       "p": [
+        "버디는 기도를 지키고 의식 소실 때 구조하는 사람입니다(DAN).",
+        "DAN은 얼굴을 수면 위로 유지해 주면 블랙아웃이 비극이 아니라 배움이 된다고 표현합니다."
+       ]
+      },
+      {
+       "h": "어떻게 하나",
+       "list": [
+        "서로의 한계와 평소 모습을 알아 두고 변화를 알아챕니다(DAN).",
+        "수면 위 감시는 다이버가 올라온 뒤에도 최소 30초 이어져야 한다고 DAN이 설명합니다.",
+        "버디 역할을 하려면 구조 교육을 받아야 합니다.",
+        "반드시 인증 강사에게 배워야 합니다. 이 내용은 개념 설명이며 훈련 지침이 아닙니다."
+       ]
+      }
+     ],
+     "diagram": "buddy-watch",
+     "sources": [
+      {
+       "name": "AIDA2 Freediver Course 교재 v2.2 (AIDA 교재, 외부 서버 호스팅)",
+       "url": "https://img1.wsimg.com/blobby/go/3317b3ab-c286-4ce0-ab1d-fd539c7b1a93/downloads/5bffa901-6fec-4d13-92b4-8129cc50a0ca/AIDA2%20-%20Manual%20v2.2%202026.pdf?ver=1790165473346",
+       "type": "공식"
+      },
+      {
+       "name": "DAN Freediving Safety",
+       "url": "https://dan.org/alert-diver/article/freediving-safety",
+       "type": "공식"
+      },
+      {
+       "name": "DAN Shallow-Water Blackout",
+       "url": "https://dan.org/alert-diver/article/shallow-water-blackout",
+       "type": "공식"
+      },
+      {
+       "name": "DAN Hypoxia in Breath-Hold Diving",
+       "url": "https://dan.org/alert-diver/article/hypoxia-in-breath-hold-diving",
+       "type": "공식"
+      }
+     ]
+    },
+    {
+     "id": "one-up-one-down",
+     "title": "원업원다운 (one up, one down)",
+     "summary": "한 사람이 내려가면 다른 한 사람은 수면에서 안전을 맡는 규칙입니다.",
+     "sections": [
+      {
+       "h": "무엇인가",
+       "p": [
+        "AIDA 교재의 규칙: 한 번에 한 명씩 다이브하고, 내려간 사람이 있는 동안 다른 사람은 안전에 집중합니다."
+       ]
+      },
+      {
+       "h": "왜 중요한가",
+       "p": [
+        "DAN은 이 규칙이 없거나 버디 시스템을 생략한 다이브에서 심각한 결과가 나왔다고 설명합니다.",
+        "DAN은 복잡해질수록 이 방식이 쉽게 무너진다고 경고합니다."
+       ]
+      },
+      {
+       "h": "어떻게 하나",
+       "list": [
+        "내려가는 사람과 올라오는 사람 모두 서로 시선을 유지합니다.",
+        "역할 교대와 신호는 강사 브리핑에서 정합니다.",
+        "반드시 인증 강사에게 배워야 합니다. 이 내용은 개념 설명이며 훈련 지침이 아닙니다."
+       ]
+      }
+     ],
+     "diagram": "one-up-one-down",
+     "sources": [
+      {
+       "name": "AIDA2 Freediver Course 교재 v2.2 (AIDA 교재, 외부 서버 호스팅)",
+       "url": "https://img1.wsimg.com/blobby/go/3317b3ab-c286-4ce0-ab1d-fd539c7b1a93/downloads/5bffa901-6fec-4d13-92b4-8129cc50a0ca/AIDA2%20-%20Manual%20v2.2%202026.pdf?ver=1790165473346",
+       "type": "공식"
+      },
+      {
+       "name": "DAN Hypoxia in Breath-Hold Diving",
+       "url": "https://dan.org/alert-diver/article/hypoxia-in-breath-hold-diving",
+       "type": "공식"
+      },
+      {
+       "name": "DAN Freediving Risk Assessments",
+       "url": "https://dan.org/alert-diver/article/freediving-risk-assessments",
+       "type": "공식"
+      },
+      {
+       "name": "DAN The New Pointy End of Diving",
+       "url": "https://dan.org/alert-diver/article/the-new-pointy-end-of-diving",
+       "type": "공식"
+      }
+     ]
+    },
+    {
+     "id": "dive-reflex",
+     "title": "다이브 리플렉스 (포유류 잠수 반사)",
+     "summary": "물에 들어가 숨을 참으면 몸이 산소를 아끼는 방향으로 바뀌는 반응입니다.",
+     "sections": [
+      {
+       "h": "무엇인가",
+       "p": [
+        "연구 논문은 이 반응을 얼굴 신경 자극과 높은 폐 용적 상태의 숨 참기로 유발되며 찬 자극에 강화된다고 설명합니다.",
+        "혈액이 산소에 민감한 장기로 재분배된다고 합니다(2차)."
+       ]
+      },
+      {
+       "h": "왜 중요한가",
+       "p": [
+        "DAN은 인간이 수생 포유류와 비슷한 적응을 가지며 그중 다이빙 반응을 포함한다고 소개합니다.",
+        "AIDA 교재는 과호흡을 하면 몸이 산소를 덜 아끼게 되어 블랙아웃이 더 빨리 올 수 있다고 설명합니다."
+       ]
+      },
+      {
+       "h": "어떻게 하나",
+       "list": [
+        "의도적으로 유도하는 방법은 이 앱에서 다루지 않습니다.",
+        "관련 훈련은 강사의 지도 아래에서만 배워야 합니다.",
+        "반드시 인증 강사에게 배워야 합니다. 이 내용은 개념 설명이며 훈련 지침이 아닙니다."
+       ]
+      }
+     ],
+     "diagram": "dive-reflex",
+     "sources": [
+      {
+       "name": "German Journal of Sports Medicine, Physiological Challenges in Competitive Freediving (2024)",
+       "url": "https://www.germanjournalsportsmedicine.com/archive/archive-2024/issue-6/physiological-challenges-and-adaptations-in-competitive-freediving",
+       "type": "2차"
+      },
+      {
+       "name": "DAN The New Pointy End of Diving",
+       "url": "https://dan.org/alert-diver/article/the-new-pointy-end-of-diving",
+       "type": "공식"
+      },
+      {
+       "name": "AIDA2 Freediver Course 교재 v2.2 (AIDA 교재, 외부 서버 호스팅)",
+       "url": "https://img1.wsimg.com/blobby/go/3317b3ab-c286-4ce0-ab1d-fd539c7b1a93/downloads/5bffa901-6fec-4d13-92b4-8129cc50a0ca/AIDA2%20-%20Manual%20v2.2%202026.pdf?ver=1790165473346",
+       "type": "공식"
+      }
+     ]
+    },
+    {
+     "id": "disciplines",
+     "title": "STA, DYN, CWT 종목 약어",
+     "summary": "정지(시간), 수평(거리), 수직(수심)으로 나뉘는 종목들의 약어입니다.",
+     "sections": [
+      {
+       "h": "무엇인가",
+       "p": [
+        "STA(Static Apnea): 수면에서 얼굴을 담그고 움직이지 않고 숨을 참는 종목으로 시간을 잽니다.",
+        "DYN(Dynamic Apnea): 수평으로 헤엄치는 종목. DYNB는 바이핀, DNF는 노핀.",
+        "FIM(Free Immersion): 줄을 당겨 오르내립니다.",
+        "CWT(Constant Weight): 핀을 차며 줄을 잡지 않고 무게 변화 없이 오르내립니다. CWTB 바이핀, CNF 노핀.",
+        "VWT(Variable Weight), NLT(No Limits)도 있습니다."
+       ]
+      },
+      {
+       "h": "왜 중요한가",
+       "p": [
+        "강좌의 요건 표기에 이 약어가 그대로 쓰입니다. 예를 들어 Molchanovs 요건에 STA, DYNB가 나옵니다."
+       ]
+      },
+      {
+       "h": "어떻게 하나",
+       "list": [
+        "약어와 의미를 익히는 것은 이 앱에서의 첫 단계입니다.",
+        "실제 훈련은 인증 강사 아래에서만 하십시오.",
+        "반드시 인증 강사에게 배워야 합니다. 이 내용은 개념 설명이며 훈련 지침이 아닙니다."
+       ]
+      }
+     ],
+     "diagram": null,
+     "sources": [
+      {
+       "name": "AIDA2 Freediver Course 교재 v2.2 (AIDA 교재, 외부 서버 호스팅)",
+       "url": "https://img1.wsimg.com/blobby/go/3317b3ab-c286-4ce0-ab1d-fd539c7b1a93/downloads/5bffa901-6fec-4d13-92b4-8129cc50a0ca/AIDA2%20-%20Manual%20v2.2%202026.pdf?ver=1790165473346",
+       "type": "공식"
+      },
+      {
+       "name": "Molchanovs Wave/Lap 1",
+       "url": "https://molchanovs.com/pages/molchanovs-wave-lap-1-beginner-freediving",
+       "type": "공식"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "system",
+   "name": "안전 시스템",
+   "intro": "프리다이빙의 안전은 기술이 아니라 시스템에서 나옵니다. 혼자 하지 않고, 교육받고, 한계를 넘지 않는 것이 기본입니다.",
+   "items": [
+    {
+     "id": "buddy-system",
+     "title": "버디 시스템",
+     "summary": "혼자 하지 않고 훈련된 버디와 한 팀으로 움직입니다.",
+     "sections": [
+      {
+       "h": "무엇인가",
+       "p": [
+        "모든 훈련에서 최소 두 사람이 한 팀이 됩니다(AIDA 교재). DAN은 직접 감독하는 버디를 가장 중요한 규칙으로 꼽습니다."
+       ]
+      },
+      {
+       "h": "왜 중요한가",
+       "p": [
+        "DAN은 상당수 사망 사고가 정식 교육 없이 다이빙한 사람에게서 나온다고 설명합니다.",
+        "버디와 한계를 맞춰야 합니다. 그룹에서는 가장 못하는 사람이 기준입니다(DAN)."
+       ]
+      },
+      {
+       "h": "어떻게 하나",
+       "list": [
+        "다이브 전 브리핑: 위험, 역할, 구조 절차를 확인합니다(DAN).",
+        "물속 브리핑에서 계획 수심, 시간, 종목을 안전 버디에게 알립니다(DAN).",
+        "가장 가까운 의료 시설을 미리 확인해 둡니다(DAN).",
+        "반드시 인증 강사에게 배워야 합니다. 이 내용은 개념 설명이며 훈련 지침이 아닙니다."
+       ]
+      }
+     ],
+     "diagram": "buddy-watch",
+     "sources": [
+      {
+       "name": "DAN Freediving Safety",
+       "url": "https://dan.org/alert-diver/article/freediving-safety",
+       "type": "공식"
+      },
+      {
+       "name": "DAN Freediving Safety Awareness",
+       "url": "https://dan.org/alert-diver/article/freediving-safety-awareness",
+       "type": "공식"
+      },
+      {
+       "name": "DAN Freediving Risk Assessments",
+       "url": "https://dan.org/alert-diver/article/freediving-risk-assessments",
+       "type": "공식"
+      },
+      {
+       "name": "AIDA2 Freediver Course 교재 v2.2 (AIDA 교재, 외부 서버 호스팅)",
+       "url": "https://img1.wsimg.com/blobby/go/3317b3ab-c286-4ce0-ab1d-fd539c7b1a93/downloads/5bffa901-6fec-4d13-92b4-8129cc50a0ca/AIDA2%20-%20Manual%20v2.2%202026.pdf?ver=1790165473346",
+       "type": "공식"
+      }
+     ]
+    },
+    {
+     "id": "buoy-lanyard",
+     "title": "부이와 랜야드",
+     "summary": "수면 쉼터와 마지막 구조 수단입니다.",
+     "sections": [
+      {
+       "h": "무엇인가",
+       "p": [
+        "부이는 줄을 지지하고 수면에서 쉬는 곳이며 다른 배에게 다이버 존재를 알립니다(AIDA 교재).",
+        "랜야드는 다이버를 다이브 라인에 연결해 비상시 줄을 끌어 올려 구조할 수 있게 하는 장치입니다(AIDA 교재)."
+       ]
+      },
+      {
+       "h": "왜 중요한가",
+       "p": [
+        "AIDA 교재는 랜야드를 최후의 구조 수단으로 설명하며, 특히 깊은 다이브나 시야가 나쁠 때 쓰도록 권장합니다.",
+        "DAN은 시야가 나쁠 때 모든 참가자가 랜야드를 쓰는 것이 안전한 방법이라고 설명합니다."
+       ]
+      },
+      {
+       "h": "어떻게 하나",
+       "list": [
+        "부이는 수면에 올라오자마자 잡고 회복 호흡을 합니다(AIDA 교재).",
+        "랜야드 연결과 분리 방법은 현장 브리핑에서 모든 사람이 이해해야 합니다(DAN).",
+        "장비 사용법은 강사에게 배워야 합니다.",
+        "반드시 인증 강사에게 배워야 합니다. 이 내용은 개념 설명이며 훈련 지침이 아닙니다."
+       ]
+      }
+     ],
+     "diagram": "lanyard-buoy",
+     "sources": [
+      {
+       "name": "AIDA2 Freediver Course 교재 v2.2 (AIDA 교재, 외부 서버 호스팅)",
+       "url": "https://img1.wsimg.com/blobby/go/3317b3ab-c286-4ce0-ab1d-fd539c7b1a93/downloads/5bffa901-6fec-4d13-92b4-8129cc50a0ca/AIDA2%20-%20Manual%20v2.2%202026.pdf?ver=1790165473346",
+       "type": "공식"
+      },
+      {
+       "name": "DAN Freediving Risk Assessments",
+       "url": "https://dan.org/alert-diver/article/freediving-risk-assessments",
+       "type": "공식"
+      }
+     ]
+    },
+    {
+     "id": "surface-protocol",
+     "title": "수면 프로토콜",
+     "summary": "수면에 올라온 뒤 회복 호흡과 OK 신호로 마무리하는 절차입니다.",
+     "sections": [
+      {
+       "h": "무엇인가",
+       "p": [
+        "AIDA 교재는 다이브가 최소 세 번의 제대로 된 회복 호흡과 OK 신호까지 마쳐야 끝난다고 설명합니다.",
+        "OK 신호는 엄지와 검지로 원을 만들고 나머지 세 손가락을 펴는 것입니다. 엄지 척은 수면으로 올라가자는 다른 뜻입니다(AIDA 교재)."
+       ]
+      },
+      {
+       "h": "왜 중요한가",
+       "p": [
+        "수면은 블랙아웃이 가장 많이 일어나는 구간입니다(DAN).",
+        "DAN은 올라온 뒤 최소 30초 이상 지켜보라고 설명합니다."
+       ]
+      },
+      {
+       "h": "어떻게 하나",
+       "list": [
+        "부이를 잡고 마스크 등 얼굴 장비를 치우고 회복 호흡을 합니다.",
+        "호흡이 끝나기 전에는 말하지 않습니다(AIDA 교재).",
+        "절차는 강사와 함께 몸에 익혀야 합니다.",
+        "반드시 인증 강사에게 배워야 합니다. 이 내용은 개념 설명이며 훈련 지침이 아닙니다."
+       ]
+      }
+     ],
+     "diagram": "recovery-breath",
+     "sources": [
+      {
+       "name": "AIDA2 Freediver Course 교재 v2.2 (AIDA 교재, 외부 서버 호스팅)",
+       "url": "https://img1.wsimg.com/blobby/go/3317b3ab-c286-4ce0-ab1d-fd539c7b1a93/downloads/5bffa901-6fec-4d13-92b4-8129cc50a0ca/AIDA2%20-%20Manual%20v2.2%202026.pdf?ver=1790165473346",
+       "type": "공식"
+      },
+      {
+       "name": "DAN Freediving Safety",
+       "url": "https://dan.org/alert-diver/article/freediving-safety",
+       "type": "공식"
+      },
+      {
+       "name": "DAN Hypoxia in Breath-Hold Diving",
+       "url": "https://dan.org/alert-diver/article/hypoxia-in-breath-hold-diving",
+       "type": "공식"
+      }
+     ]
+    },
+    {
+     "id": "blackout-response",
+     "title": "블랙아웃, 삼바 대응",
+     "summary": "대응 절차는 교육 없이는 따라 할 수 없습니다.",
+     "sections": [
+      {
+       "h": "무엇인가",
+       "p": [
+        "이 항목은 개념 소개만 합니다. 실제 절차는 구조 교육과 반복 연습이 필요합니다."
+       ]
+      },
+      {
+       "h": "왜 중요한가",
+       "p": [
+        "DAN은 훈련된 사람이라면 블랙아웃 대응을 할 수 있다고 설명합니다.",
+        "기도를 지키는 것이 구조에서 가장 중요합니다(DAN)."
+       ]
+      },
+      {
+       "h": "어떻게 하나",
+       "list": [
+        "DAN의 4R: Recognize(인지), Retrieve(회수), Revive(소생), Recover(회복).",
+        "소생은 '탭, 블로우, 토크'로 알려져 있으며 대부분의 단체가 가장 효과적이라 봅니다(DAN).",
+        "삼바나 블랙아웃을 겪은 사람은 최소 24시간 물에 들어가지 않습니다(DAN).",
+        "수면 이후 구체적 조치는 열어본 출처 문장 외에는 적지 않습니다. 확인 필요.",
+        "AIDA는 FEMR 같은 응급 대응 과정도 운영합니다. 강사에게 문의하십시오.",
+        "반드시 인증 강사에게 배워야 합니다. 이 내용은 개념 설명이며 훈련 지침이 아닙니다."
+       ]
+      }
+     ],
+     "diagram": "blackout-rescue",
+     "sources": [
+      {
+       "name": "DAN Shallow-Water Blackout",
+       "url": "https://dan.org/alert-diver/article/shallow-water-blackout",
+       "type": "공식"
+      },
+      {
+       "name": "AIDA2 Freediver Course 교재 v2.2 (AIDA 교재, 외부 서버 호스팅)",
+       "url": "https://img1.wsimg.com/blobby/go/3317b3ab-c286-4ce0-ab1d-fd539c7b1a93/downloads/5bffa901-6fec-4d13-92b4-8129cc50a0ca/AIDA2%20-%20Manual%20v2.2%202026.pdf?ver=1790165473346",
+       "type": "공식"
+      },
+      {
+       "name": "AIDA Education (코스 개요)",
+       "url": "https://education.aidainternational.org/",
+       "type": "공식"
+      }
+     ]
+    },
+    {
+     "id": "never-alone",
+     "title": "혼자 하지 않기",
+     "summary": "물속 숨 참기는 훈련이든 놀이든 혼자 하지 않습니다.",
+     "sections": [
+      {
+       "h": "무엇인가",
+       "p": [
+        "DAN은 숨 참기 다이빙을 혼자 하지 않는 것을 가장 중요한 원칙으로 꼽습니다. 수영장 안에서도 마찬가지입니다."
+       ]
+      },
+      {
+       "h": "왜 중요한가",
+       "p": [
+        "DAN은 수영장에서도 블랙아웃이 일어날 수 있고, 라이프가드가 있는 것만으로는 충분하지 않다고 설명합니다.",
+        "프리다이빙에는 출입을 막는 장치가 없어서 교육 없는 사람이 들어오기 쉽습니다(DAN)."
+       ]
+      },
+      {
+       "h": "어떻게 하나",
+       "list": [
+        "훈련된 버디와 함께, 교육을 받은 뒤에, 한계를 넘지 않고 합니다.",
+        "과호흡을 하지 않습니다(DAN).",
+        "장비를 가져가거나 사냥을 할 때는 더 보수적으로 합니다(DAN).",
+        "반드시 인증 강사에게 배워야 합니다. 이 내용은 개념 설명이며 훈련 지침이 아닙니다."
+       ]
+      }
+     ],
+     "diagram": "buddy-watch",
+     "sources": [
+      {
+       "name": "DAN Freediving Safety",
+       "url": "https://dan.org/alert-diver/article/freediving-safety",
+       "type": "공식"
+      },
+      {
+       "name": "DAN Freediving Safety Awareness",
+       "url": "https://dan.org/alert-diver/article/freediving-safety-awareness",
+       "type": "공식"
+      },
+      {
+       "name": "DAN Hypoxia in Breath-Hold Diving",
+       "url": "https://dan.org/alert-diver/article/hypoxia-in-breath-hold-diving",
+       "type": "공식"
+      },
+      {
+       "name": "DAN The Culture of Freediving Safety",
+       "url": "https://dan.org/alert-diver/article/the-culture-of-freediving-safety/",
+       "type": "공식"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "skills",
+   "name": "기술",
+   "intro": "기술은 책과 앱으로 알 수 있어도 몸에 익히는 일은 인증 강사 앞에서 해야 합니다. 수심 목표나 숨 참기 표는 싣지 않았습니다.",
+   "items": [
+    {
+     "id": "skill-equalize",
+     "title": "이퀄라이징 기초",
+     "summary": "귀를 아프지 않게 열어 주는 기술이며 프렌젤을 익히는 것이 핵심입니다.",
+     "sections": [
+      {
+       "h": "무엇인가",
+       "p": [
+        "프렌젤은 혀로 압력을 만드는 방법으로 프리다이빙 이퀄라이징의 기본입니다(AIDA 교재)."
+       ]
+      },
+      {
+       "h": "왜 중요한가",
+       "p": [
+        "이퀄라이징 실패는 고막과 내이 손상으로 이어질 수 있습니다(DAN)."
+       ]
+      },
+      {
+       "h": "어떻게 하나",
+       "list": [
+        "AIDA 교재의 도움 요소: 깨끗한 기술, 바깥귀에 물 채우기, 부드럽고 자주 하기, 천천히 내려가기, 건강한 상태, 충혈제거제 피하기, 스트레칭.",
+        "DAN은 코 막힘이나 알레르기가 이퀄라이징을 방해한다고 설명합니다.",
+        "통증이 있으면 멈춥니다.",
+        "반드시 인증 강사에게 배워야 합니다. 이 내용은 개념 설명이며 훈련 지침이 아닙니다."
+       ]
+      }
+     ],
+     "diagram": "equalize-ear",
+     "sources": [
+      {
+       "name": "AIDA2 Freediver Course 교재 v2.2 (AIDA 교재, 외부 서버 호스팅)",
+       "url": "https://img1.wsimg.com/blobby/go/3317b3ab-c286-4ce0-ab1d-fd539c7b1a93/downloads/5bffa901-6fec-4d13-92b4-8129cc50a0ca/AIDA2%20-%20Manual%20v2.2%202026.pdf?ver=1790165473346",
+       "type": "공식"
+      },
+      {
+       "name": "DAN Middle-Ear Equalization",
+       "url": "https://dan.org/health-medicine/health-resources/diseases-conditions/middle-ear-equalization",
+       "type": "공식"
+      },
+      {
+       "name": "DAN 6 Methods to Equalize Your Ears",
+       "url": "https://dan.org/health-medicine/health-resource/smart-guides/beat-the-squeeze-equalize-like-a-pro/6-methods-to-equalize-your-ears",
+       "type": "공식"
+      }
+     ]
+    },
+    {
+     "id": "skill-duckdive",
+     "title": "덕다이브",
+     "summary": "수면에서 물속으로 부드럽게 들어가는 첫 번째 동작입니다.",
+     "sections": [
+      {
+       "h": "무엇인가",
+       "p": [
+        "순서가 정해진 동작이며 이완, 한 번의 충분한 호흡, 스노클 빼기, 미리 이퀄라이징 뒤에 합니다(AIDA 교재)."
+       ]
+      },
+      {
+       "h": "왜 중요한가",
+       "p": [
+        "처음 몇 미터에서 압력이 빠르게 올라옵니다(AIDA 교재)."
+       ]
+      },
+      {
+       "h": "어떻게 하나",
+       "list": [
+        "몸 쭉 펴기, 허리 굽히기, 팔 당기기, 이퀄라이징, 킥(AIDA 교재).",
+        "동작은 영상이나 설명으로 배우기 어려우니 강사에게 직접 교정받아야 합니다.",
+        "반드시 인증 강사에게 배워야 합니다. 이 내용은 개념 설명이며 훈련 지침이 아닙니다."
+       ]
+      }
+     ],
+     "diagram": "duck-dive",
+     "sources": [
+      {
+       "name": "AIDA2 Freediver Course 교재 v2.2 (AIDA 교재, 외부 서버 호스팅)",
+       "url": "https://img1.wsimg.com/blobby/go/3317b3ab-c286-4ce0-ab1d-fd539c7b1a93/downloads/5bffa901-6fec-4d13-92b4-8129cc50a0ca/AIDA2%20-%20Manual%20v2.2%202026.pdf?ver=1790165473346",
+       "type": "공식"
+      }
+     ]
+    },
+    {
+     "id": "skill-fin",
+     "title": "핀킥",
+     "summary": "핀으로 움직이는 효율적인 킥입니다.",
+     "sections": [
+      {
+       "h": "무엇인가",
+       "p": [
+        "AIDA 교재에 핀킥 기술 단원이 있습니다. 구체적 동작은 열어본 범위에 없어 확인 필요입니다."
+       ]
+      },
+      {
+       "h": "왜 중요한가",
+       "p": [
+        "킥 방식에 따라 이동 효율이 달라진다는 일반적 설명이며, 공식 출처 문장은 확인 필요입니다."
+       ]
+      },
+      {
+       "h": "어떻게 하나",
+       "list": [
+        "핀 종류(바이핀, 모노핀)에 따라 기술이 다릅니다. Molchanovs와 SSI는 모노핀 과정을 따로 둡니다.",
+        "강사에게 영상 촬영과 교정을 받는 것을 권장합니다.",
+        "반드시 인증 강사에게 배워야 합니다. 이 내용은 개념 설명이며 훈련 지침이 아닙니다."
+       ]
+      }
+     ],
+     "diagram": "fin-kick",
+     "sources": [
+      {
+       "name": "AIDA2 Freediver Course 교재 v2.2 (AIDA 교재, 외부 서버 호스팅)",
+       "url": "https://img1.wsimg.com/blobby/go/3317b3ab-c286-4ce0-ab1d-fd539c7b1a93/downloads/5bffa901-6fec-4d13-92b4-8129cc50a0ca/AIDA2%20-%20Manual%20v2.2%202026.pdf?ver=1790165473346",
+       "type": "공식"
+      },
+      {
+       "name": "SSI Advanced Training Freediving",
+       "url": "https://www.divessi.com/en/advanced-training/freediving",
+       "type": "공식"
+      },
+      {
+       "name": "Molchanovs 홈 (코스 목록)",
+       "url": "https://molchanovs.com/",
+       "type": "공식"
+      }
+     ]
+    },
+    {
+     "id": "skill-freefall",
+     "title": "프리폴과 몸 자세",
+     "summary": "내려가는 구간에서 몸을 곧게 유지하고 힘을 아끼는 기술입니다.",
+     "sections": [
+      {
+       "h": "무엇인가",
+       "p": [
+        "AIDA 3과 Molchanovs 웨이브 2의 학습 주제입니다. 세부 정의는 확인 필요입니다.",
+        "팔을 위로 뻗은 화살 자세는 유선형에 도움이 된다고 AIDA 교재에서 언급됩니다."
+       ]
+      },
+      {
+       "h": "왜 중요한가",
+       "p": [
+        "AIDA 교재는 중간 깊이에서도 이퀄라이징 실패에 대비한 구조 장치(랜야드)를 권장합니다. 자세와 프리폴의 직접 설명은 확인 필요입니다."
+       ]
+      },
+      {
+       "h": "어떻게 하나",
+       "list": [
+        "유선형 자세와 프리폴은 AIDA 3 수준의 코스에서 배웁니다.",
+        "혼자 시도하지 마십시오.",
+        "반드시 인증 강사에게 배워야 합니다. 이 내용은 개념 설명이며 훈련 지침이 아닙니다."
+       ]
+      }
+     ],
+     "diagram": "freefall",
+     "sources": [
+      {
+       "name": "AIDA Education (코스 개요)",
+       "url": "https://education.aidainternational.org/",
+       "type": "공식"
+      },
+      {
+       "name": "Molchanovs Wave/Lap 2",
+       "url": "https://molchanovs.com/pages/wave-2-lap-2-requirements",
+       "type": "공식"
+      },
+      {
+       "name": "AIDA2 Freediver Course 교재 v2.2 (AIDA 교재, 외부 서버 호스팅)",
+       "url": "https://img1.wsimg.com/blobby/go/3317b3ab-c286-4ce0-ab1d-fd539c7b1a93/downloads/5bffa901-6fec-4d13-92b4-8129cc50a0ca/AIDA2%20-%20Manual%20v2.2%202026.pdf?ver=1790165473346",
+       "type": "공식"
+      }
+     ]
+    },
+    {
+     "id": "skill-relax",
+     "title": "이완과 호흡",
+     "summary": "몸과 마음을 가라앉히고 안전하게 호흡하는 법입니다.",
+     "sections": [
+      {
+       "h": "무엇인가",
+       "p": [
+        "AIDA 교재는 숨 참기 순환을 이완, 한 번의 충분한 호흡, 숨 참기, 회복 호흡으로 설명합니다."
+       ]
+      },
+      {
+       "h": "왜 중요한가",
+       "p": [
+        "DAN은 과호흡이 이산화탄소를 낮추고 블랙아웃 위험을 높인다고 경고합니다. 과호흡은 하지 마십시오.",
+        "이산화탄소는 숨 쉬고 싶다는 신호를 주는 안전망입니다(DAN)."
+       ]
+      },
+      {
+       "h": "어떻게 하나",
+       "list": [
+        "평소 호흡량을 유지하다가 마지막에 한 번 충분히 들이쉽니다(DAN).",
+        "회복 호흡을 매번 습관으로 합니다(AIDA 교재).",
+        "호흡 훈련은 인증 강사 지도 아래에서만 하고, 혼자 숨 참기를 하지 않습니다.",
+        "반드시 인증 강사에게 배워야 합니다. 이 내용은 개념 설명이며 훈련 지침이 아닙니다."
+       ]
+      }
+     ],
+     "diagram": "breath-cycle",
+     "sources": [
+      {
+       "name": "AIDA2 Freediver Course 교재 v2.2 (AIDA 교재, 외부 서버 호스팅)",
+       "url": "https://img1.wsimg.com/blobby/go/3317b3ab-c286-4ce0-ab1d-fd539c7b1a93/downloads/5bffa901-6fec-4d13-92b4-8129cc50a0ca/AIDA2%20-%20Manual%20v2.2%202026.pdf?ver=1790165473346",
+       "type": "공식"
+      },
+      {
+       "name": "DAN Freediving Safety Awareness",
+       "url": "https://dan.org/alert-diver/article/freediving-safety-awareness",
+       "type": "공식"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "diagrams_needed": [
+  {
+   "id": "equalize-ear",
+   "what": "외이도-고막-중이-유스타키오관-비강 연결 단면, 내려갈 때 고막이 안쪽으로 눌리는 압력 화살표"
+  },
+  {
+   "id": "boyle-lungs",
+   "what": "수심 0, 10, 20 m에서 폐 부피가 압력에 반비례해 줄어드는 도식 (보일 법칙)"
+  },
+  {
+   "id": "valsalva-frenzel",
+   "what": "발살바(가슴, 배 근육으로 압력)와 프렌젤(혀로 압력)을 나란히 비교하는 두 단면도"
+  },
+  {
+   "id": "duck-dive",
+   "what": "수면에서 몸 펴기, 허리 굽히기, 팔 당기기, 킥으로 이어지는 4~5컷 측면 순서도"
+  },
+  {
+   "id": "freefall",
+   "what": "킥 구간과 프리폴 구간을 색으로 나눈 수직 하강 궤적 도식"
+  },
+  {
+   "id": "recovery-breath",
+   "what": "수면에서 부이를 잡고 수동 날숨, 빠른 들숨, OK 신호까지 이어지는 3컷 도식"
+  },
+  {
+   "id": "one-up-one-down",
+   "what": "한 명은 수면, 한 명은 하강하는 두 사람의 위치와 시선 방향 도식"
+  },
+  {
+   "id": "buddy-watch",
+   "what": "수면 버디가 다이버의 얼굴, 부이, 시계를 살피는 위치 도식과 올라온 뒤 30초 감시 표시"
+  },
+  {
+   "id": "breath-cycle",
+   "what": "이완, 한 번의 충분한 호흡, 숨 참기, 회복 호흡의 4단계 순환 도식"
+  },
+  {
+   "id": "lmc-signs",
+   "what": "삼바(LMC) 신호: 머리, 눈, 팔다리 흔들림을 표시한 간단한 인체 도식"
+  },
+  {
+   "id": "blackout-rescue",
+   "what": "인지, 회수, 소생, 회복 4R 흐름도 (절차 세부 없이 단계 이름만)"
+  },
+  {
+   "id": "dive-reflex",
+   "what": "얼굴 자극과 숨 참기로 혈류가 몸 중심 장기로 모이는 개념도"
+  },
+  {
+   "id": "lanyard-buoy",
+   "what": "부이, 줄, 랜야드, 스토퍼, 하단 추의 연결 구조도"
+  },
+  {
+   "id": "fin-kick",
+   "what": "핀킥 측면 움직임을 보여 주는 단순 도식 (바이핀과 모노핀 구분)"
+  }
+ ]
+}

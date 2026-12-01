@@ -415,3 +415,6 @@ figcaption { padding-right: 32px; }
 .g-top { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; flex-wrap: wrap; }
 .g-top .good { font-size: var(--fs-sm); color: var(--ok); font-weight: 600; text-align: right; }
 .guide li p { margin: 4px 0 0; font-size: var(--fs-sm); color: var(--fg-2); line-height: 1.55; }
+.chipbtn.file { cursor: pointer; }
+.from-gear { font-style: normal; font-size: 11px; color: var(--accent); margin-left: 4px; }
+.stats .tool-out dd { color: var(--fg); }

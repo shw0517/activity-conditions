@@ -38,7 +38,7 @@ export const hhmm = (ms, offset) => {
 
 // 관문을 순서대로 따진다. 처음으로 "부적합(3)"이 나온 관문이 blockedAt 이다.
 export function evaluateHour(activity, data, i, place) {
-  const ctx = { v: data.v, i, ms: data.times[i], place: { ...place, sea: data.sea ?? place.sea }, data };
+  const ctx = { v: data.v, i, ms: data.times[i], place: { ...place, sea: data.sea ?? place.sea }, data, act: activity.id };
   const gates = activity.gates.map(g => {
     const items = g.eval(ctx);
     return { id: g.id, name: g.name, items, level: items.reduce((m, c) => Math.max(m, c.level), 0) };

@@ -1,7 +1,8 @@
 // 준비 중이던 8종목의 관문식 판정. 기준값은 처음 잡은 값(초기값)이고, 종목 경험자 기준으로 고친다.
 // 법·규정 판단은 하지 않는다. 규정이 걸리는 부분은 "확인 필요"로만 알린다.
-import { sunAlt } from '../engine/astro.js?v=20261201171455';
-import { dirName } from './diving.js?v=20261201171455';
+import { sunAlt } from '../engine/astro.js?v=20261201172144';
+import { dirName } from './diving.js?v=20261201172144';
+import { spec } from '../gear.js?v=20261201172144';
 
 const f0 = x => (x == null ? '-' : Math.round(x));
 const f1 = x => (x == null ? '-' : x.toFixed(1));
@@ -30,7 +31,9 @@ export const drone = mk({
       return o; } },
     { id: 'wind', name: '바람', eval: ({ v, i }) => {
       const w = v.wind120?.[i] ?? v.wind[i], g = v.gust[i];
-      const o = [{ level: lvBy(w, [5, 8, 10]), label: '120m 바람', value: `${f1(w)}m/s, ${dirName(v.windDir120?.[i])}풍`, effect: '비행 고도의 바람입니다. 기체의 최대 풍속 저항과 비교하십시오. 맞바람 귀환 시 배터리가 빨리 닳습니다.' }];
+      const mine = spec('drone', 'drone', 'wind_ms'), L = mine?.value || 10;
+      const o = [{ level: lvBy(w, [L * 0.5, L * 0.75, L]), label: '120m 바람', value: `${f1(w)}m/s, ${dirName(v.windDir120?.[i])}풍`,
+        effect: (mine ? `내 기체(${mine.name}) 최대 풍속 저항 ${f1(L)}m/s 기준입니다. ` : '기체를 등록하면 그 기체의 최대 풍속 저항으로 판정합니다(지금은 10m/s 기준). ') + '맞바람 귀환 시 배터리가 빨리 닳습니다.' }];
       if (g >= 12) o.push({ level: g >= 15 ? 3 : 2, label: '돌풍', value: `${f1(g)}m/s(지상)`, effect: '이착륙 때 기체가 밀릴 수 있습니다.' });
       return o; } },
     { id: 'ops', name: '비행 여건', eval: c => {

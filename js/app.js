@@ -1,20 +1,21 @@
 // 화면 흐름: 앱 이름 → 장소(지도)로 볼까/활동으로 볼까 → 상세(판정 → 시간 프로필 → 관문별 근거 → 그림)
 // 앱 화면 글은 정보 전달용이다: 결론은 "~입니다"체, 근거는 개조식.
-import { PLACES, placeById, pointId, loadSpots } from './places.js?v=20261201171455';
-import { ACTIVITIES, activityById } from './activities/index.js?v=20261201171455';
-import { fetchConditions, SOURCE_CREDIT } from './sources/openmeteo.js?v=20261201171455';
-import { derive, buildDays, nextSummary, bestWindow, summarize, LEVELS, local, hhmm } from './engine/engine.js?v=20261201171455';
-import { lineChart, lineChartFull, compass, tideChart, skyChart, nightFacts } from './ui/graphics.js?v=20261201171455';
-import { mountMap, latestCloudTime, baseSwitch } from './ui/map.js?v=20261201171455';
-import { buildField, waveWord, MIN_ZOOM } from './ui/quickmaps.js?v=20261201171455';
-import { openViewer } from './ui/viewer.js?v=20261201171455';
-import { sectionsOf } from './activities/hub.js?v=20261201171455';
-import { GUIDES } from './activities/guides.js?v=20261201171455';
-import { renderTools, wireTools, TOOLS } from './ui/tools.js?v=20261201171455';
-import { moonPos, gcPos } from './engine/astro.js?v=20261201171455';
+import { PLACES, placeById, pointId, loadSpots } from './places.js?v=20261201172144';
+import { ACTIVITIES, activityById } from './activities/index.js?v=20261201172144';
+import { fetchConditions, SOURCE_CREDIT } from './sources/openmeteo.js?v=20261201172144';
+import { derive, buildDays, nextSummary, bestWindow, summarize, LEVELS, local, hhmm } from './engine/engine.js?v=20261201172144';
+import { lineChart, lineChartFull, compass, tideChart, skyChart, nightFacts } from './ui/graphics.js?v=20261201172144';
+import { mountMap, latestCloudTime, baseSwitch } from './ui/map.js?v=20261201172144';
+import { buildField, waveWord, MIN_ZOOM } from './ui/quickmaps.js?v=20261201172144';
+import { openViewer } from './ui/viewer.js?v=20261201172144';
+import { sectionsOf } from './activities/hub.js?v=20261201172144';
+import { GUIDES } from './activities/guides.js?v=20261201172144';
+import { typesOf, myGear, saveGear, overdue } from './gear.js?v=20261201172144';
+import { renderTools, wireTools, TOOLS } from './ui/tools.js?v=20261201172144';
+import { moonPos, gcPos } from './engine/astro.js?v=20261201172144';
 
 const APP_NAME = '액티비티 조건';   // 가칭
-const BUILD = '20261201171455';   // tools/stamp.py 가 올릴 때마다 바꾼다
+const BUILD = '20261201172144';   // tools/stamp.py 가 올릴 때마다 바꾼다
 
 // 새 버전 확인: 폰이 옛 파일을 들고 있으면 알리고, 누르면 새 주소로 다시 연다(주소가 바뀌면 새로 받는다)
 if (BUILD !== 'dev') fetch(`version.json?t=${Date.now()}`, { cache: 'no-store' }).then(r => r.json()).then(({ v }) => {
@@ -432,7 +433,65 @@ function activitySection(a, secId, item) {
     }).catch(() => { document.getElementById('content').innerHTML = '<p class="muted">글을 준비 중입니다.</p>'; });
     return;
   }
-  if (s.id === 'log' || s.id === 'gear' || s.id === 'reports') return localBook(a, s, opts);
+  if (s.id === 'gear') return gearPage(a, s, opts);
+  if (s.id === 'log' || s.id === 'reports') return localBook(a, s, opts);
+}
+
+
+// 내 장비: 종류를 고르고 이름을 치면 공개 사양 목록(data/gear.json)에서 찾아 채운다. 판정·계산·기록에서 불러 쓴다.
+const USES = { camera: '노출 계산기(화소 크기·크롭)', lens: '노출 계산기(초점 거리·조리개)', drone: '드론 판정의 바람 기준, 귀환 계산기', suit: '다이빙 판정의 수온 옆에 표시', tank: '공기 소모량 계산기', computer: '로그 파일 가져오기(다음 단계)', other: '기록에 쓴 장비로 붙이기' };
+let gearDbP;
+const gearDb = () => (gearDbP ||= fetch(`data/gear.json?v=${BUILD}`).then(r => (r.ok ? r.json() : {})).catch(() => ({})));
+const DB_KEY = { camera: 'cameras', lens: 'lenses', drone: 'drones', computer: 'divecomputers' };
+const DB_MAP = { camera: { pitch_um: 'pitch_um', crop: 'crop' }, lens: { focal: 'focal', aperture: 'aperture' }, drone: { wind_ms: 'wind_ms', flight_min: 'flight_min', mass_g: 'mass_g' } };
+async function gearPage(a, s, opts) {
+  const types = typesOf(a.id);
+  frame(s.name, `
+    <section class="panel book">
+      <div class="panel-h"><h2>장비 추가</h2><small>이 기기에만 저장됩니다</small></div>
+      <form id="gf">
+        <label><span>종류</span><select name="type">${types.map(t => `<option value="${t.id}">${t.name}</option>`).join('')}</select></label>
+        <label><span>이름(모델)</span><input name="name" list="gearlist" required autocomplete="off" placeholder="모델 이름을 치면 목록에서 찾습니다"></label>
+        <datalist id="gearlist"></datalist>
+        <div id="specs" class="tool-in" style="padding:0"></div>
+        <label><span>마지막 점검일</span><input name="checked" type="date"></label>
+        <p class="hint" id="uses"></p>
+        <button class="chipbtn big" type="submit">${icon('plus')}장비 추가</button>
+      </form>
+    </section>
+    <h2 class="sec-title">내 장비 <small id="cnt"></small></h2>
+    <ul class="list panel" id="gl"></ul>`, opts);
+  const f = document.getElementById('gf'), db = await gearDb();
+  const drawSpecs = () => {
+    const t = types.find(x => x.id === f.type.value);
+    document.getElementById('specs').innerHTML = t.specs.map(([k, n, u]) => `<label><span>${n}</span><span class="inp"><input name="s_${k}" type="number" step="any" inputmode="decimal">${u ? `<em>${u}</em>` : ''}</span></label>`).join('');
+    document.getElementById('uses').textContent = `쓰이는 곳: ${USES[t.id] || USES.other}`;
+    const list = db[DB_KEY[t.id]] || [];
+    document.getElementById('gearlist').innerHTML = list.map(x => `<option value="${esc(x.name)}">`).join('');
+  };
+  f.type.onchange = drawSpecs; drawSpecs();
+  f.name.oninput = () => {
+    const t = f.type.value, hit = (db[DB_KEY[t]] || []).find(x => x.name === f.name.value);
+    if (hit && DB_MAP[t]) for (const [k, dk] of Object.entries(DB_MAP[t])) if (hit[dk] != null && f[`s_${k}`]) f[`s_${k}`].value = hit[dk];
+  };
+  const draw = () => {
+    const l = myGear(a.id);
+    document.getElementById('cnt').textContent = l.length;
+    document.getElementById('gl').innerHTML = l.length ? l.map((g, k) => {
+      const t = types.find(x => x.id === g.type) || { name: '장비', specs: [] };
+      const sp = t.specs.filter(([key]) => g.specs?.[key]).map(([key, n, u]) => `${n} ${g.specs[key]}${u}`).join(' · ');
+      return `<li><div class="row"><span class="txt"><b>${esc(g.name)}</b><small>${esc(t.name)}${sp ? ' · ' + esc(sp) : ''}</small><small class="cond">쓰이는 곳: ${esc(USES[g.type] || USES.other)}</small>${overdue(g) ? '<small style="color:var(--warn)">점검한 지 1년이 넘었습니다</small>' : ''}</span><button class="icon-btn" data-del="${k}" aria-label="지우기">${icon('trash')}</button></div></li>`;
+    }).join('') : '<li><div class="row muted">아직 없습니다.</div></li>';
+    document.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { const x = myGear(a.id); x.splice(+b.dataset.del, 1); saveGear(a.id, x); draw(); });
+  };
+  draw();
+  f.onsubmit = e => {
+    e.preventDefault();
+    const t = types.find(x => x.id === f.type.value), specs = {};
+    t.specs.forEach(([k]) => { const v = f[`s_${k}`].value; if (v !== '') specs[k] = +v; });
+    const l = myGear(a.id); l.push({ type: t.id, name: f.name.value.trim(), specs, checked: f.checked.value || null }); saveGear(a.id, l);
+    f.reset(); drawSpecs(); draw();
+  };
 }
 
 // 내 기록 · 내 장비 · 현장 제보: 지금은 이 기기에만 저장한다(나누려면 서버가 필요하다).
@@ -451,50 +510,102 @@ const BOOK = {
     _: [['상태', ['좋음', '보통', '나쁨']], ['바람', ['약함', '보통', '강함']]] } },
 };
 function localBook(a, s, opts) {
-  const cfg = BOOK[s.id], key = `${cfg.key}:${a.id}`;
+  const cfg = BOOK[s.id], key = `${cfg.key}:${a.id}`, isLog = s.id === 'log';
   const fields = cfg.fields ? (cfg.fields[a.id] || cfg.fields._) : [];
   const quick = cfg.quick ? (cfg.quick[a.id] || cfg.quick._) : [];
   const placeOpts = [...PLACES.filter(p => fits(a, p)), ...favs().filter(f => !PLACES.find(p => p.id === f.id))];
+  const gear = isLog ? myGear(a.id) : [];
   const list = () => store.get(key) || [];
+  const importBtn = isLog && ['diving', 'scuba'].includes(a.id) ? `<label class="chipbtn file">${icon('upload-simple')}다이브 컴퓨터 파일(UDDF) 가져오기<input type="file" accept=".uddf,.xml" id="imp" hidden></label>`
+    : isLog && a.id === 'astrophoto' ? `<label class="chipbtn file">${icon('image')}사진에서 촬영 정보 읽기<input type="file" accept="image/*" id="imp" multiple hidden></label>` : '';
   frame(s.name, `
+    ${isLog ? '<section class="panel stats" id="stats"></section>' : ''}
+    ${isLog ? `<div class="tools" style="padding:0">${importBtn}<button class="chipbtn" id="exp">${icon('download-simple')}내보내기(CSV)</button></div>` : ''}
     <section class="panel book">
       <div class="panel-h"><h2>${cfg.add}</h2><small>이 기기에만 저장됩니다</small></div>
       <form id="bf">
-        ${s.id === 'gear' ? '<label><span>이름</span><input name="name" required></label>' : `<label><span>장소</span><select name="place">${placeOpts.map(p => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('')}<option value="">직접 적기(메모)</option></select></label>`}
+        <label><span>장소</span><select name="place">${placeOpts.map(p => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('')}<option value="">직접 적기(메모)</option></select></label>
         ${quick.map(([k, opts2]) => `<fieldset><legend>${k}</legend>${opts2.map((o, j) => `<label class="pick"><input type="radio" name="q_${k}" value="${o}" ${j === 1 ? 'checked' : ''}><span>${o}</span></label>`).join('')}</fieldset>`).join('')}
-        ${fields.map(([id, label, unit]) => `<label><span>${label}${unit ? ` (${unit})` : ''}</span><input name="f_${id}" ${unit && unit !== '' ? 'inputmode="decimal"' : ''}></label>`).join('')}
+        ${fields.map(([id, label, unit]) => `<label><span>${label}${unit ? ` (${unit})` : ''}</span><input name="f_${id}" inputmode="decimal"></label>`).join('')}
+        ${gear.length ? `<fieldset><legend>쓴 장비</legend>${gear.map((g, k) => `<label class="pick"><input type="checkbox" name="g" value="${esc(g.name)}"><span>${esc(g.name)}</span></label>`).join('')}</fieldset>` : ''}
         <label><span>메모</span><textarea name="memo" rows="2"></textarea></label>
         <button class="chipbtn big" type="submit">${icon('plus')}${cfg.add}</button>
       </form>
     </section>
     <h2 class="sec-title">${s.id === 'reports' ? '내가 남긴 제보' : '목록'} <small id="cnt"></small></h2>
     <ul class="list panel" id="bl"></ul>
+    ${isLog ? '<p class="hint">기록은 이렇게 쓰입니다: 같은 장소를 다시 볼 때 근거 탭에 지난 기록이 함께 나오고, 쌓이면 내 기준 판정의 바탕이 됩니다. 내보내기로 강사·버디에게 줄 수 있습니다.</p>' : ''}
     ${s.id === 'reports' ? '<p class="hint">다른 사람과 제보를 나누려면 서버가 필요합니다. 지금은 화면과 흐름을 먼저 만든 상태입니다.</p>' : ''}`, opts);
+  const stats = () => {
+    if (!isLog) return;
+    const l = list(), num = id => l.map(e => parseFloat(e.f?.[id])).filter(x => !isNaN(x));
+    const depth = num('depth'), places = new Set(l.map(e => e.place).filter(Boolean));
+    document.getElementById('stats').innerHTML = `<dl class="tool-out" style="margin:12px 16px">
+      <div><dt>기록</dt><dd>${l.length}회</dd></div><div><dt>다녀온 장소</dt><dd>${places.size}곳</dd></div>
+      ${depth.length ? `<div><dt>최대 수심</dt><dd>${Math.max(...depth)}m</dd></div>` : ''}
+      <div><dt>최근</dt><dd style="font-size:var(--fs-md)">${l.length ? esc(l[l.length - 1].title.split(' · ')[0]) : '-'}</dd></div></dl>`;
+  };
   const draw = () => {
-    const l = list(); document.getElementById('cnt').textContent = l.length;
+    const l = list(); document.getElementById('cnt').textContent = l.length; stats();
     document.getElementById('bl').innerHTML = l.length ? l.slice().reverse().map((e, k) => `<li><div class="row"><span class="txt"><b>${esc(e.title)}</b><small>${esc(e.detail)}</small>${e.cond ? `<small class="cond">${esc(e.cond)}</small>` : ''}</span><button class="icon-btn" data-del="${l.length - 1 - k}" aria-label="지우기">${icon('trash')}</button></div></li>`).join('') : '<li><div class="row muted">아직 없습니다.</div></li>';
     document.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { const x = list(); x.splice(+b.dataset.del, 1); store.set(key, x); draw(); });
   };
   draw();
+  const add = entry => { const l = list(); l.push(entry); store.set(key, l); draw(); };
   document.getElementById('bf').onsubmit = async e => {
     e.preventDefault();
     const fd = new FormData(e.target), when = new Date();
-    const parts = [...quick.map(([k]) => `${k} ${fd.get('q_' + k)}`), ...fields.map(([id, label, unit]) => fd.get('f_' + id) ? `${label} ${fd.get('f_' + id)}${unit && unit.length < 3 ? unit : ''}` : '').filter(Boolean)];
+    const f = {}; fields.forEach(([id]) => { if (fd.get('f_' + id)) f[id] = fd.get('f_' + id); });
+    const used = fd.getAll('g');
+    const parts = [...quick.map(([k]) => `${k} ${fd.get('q_' + k)}`), ...fields.filter(([id]) => f[id]).map(([id, label, unit]) => `${label} ${f[id]}${unit && unit.length < 3 ? unit : ''}`), ...(used.length ? [`장비 ${used.join(', ')}`] : [])];
     const memo = fd.get('memo') || '';
-    let title, cond = '';
-    if (s.id === 'gear') title = fd.get('name');
-    else {
-      const p = placeById(fd.get('place')) || favs().find(f => f.id === fd.get('place'));
-      title = `${when.getMonth() + 1}/${when.getDate()} ${String(when.getHours()).padStart(2, '0')}:${String(when.getMinutes()).padStart(2, '0')} · ${p ? p.name : '장소 미지정'}`;
-      // 그날 조건 자동 첨부: 지금 시각의 판정과 근거 요약
-      if (p) try {
-        const data = await loadPlace(placeById(p.id) || p);
-        const { now } = nowAndBest(a, placeById(p.id) || p, data);
-        if (now) cond = `그때 조건: ${a.verdicts[now.level]} · ` + now.gates.map(g => { const w = g.items.reduce((x, y) => (y.level > x.level ? y : x), g.items[0]); return w ? `${w.label} ${w.value}` : ''; }).filter(Boolean).slice(0, 3).join(' · ');
-      } catch { /* 신호가 없으면 조건 없이 저장 */ }
+    const pid = fd.get('place'), p = placeById(pid) || favs().find(x => x.id === pid);
+    const title = `${when.getMonth() + 1}/${when.getDate()} ${String(when.getHours()).padStart(2, '0')}:${String(when.getMinutes()).padStart(2, '0')} · ${p ? p.name : '장소 미지정'}`;
+    let cond = '';
+    if (p) try {
+      const data = await loadPlace(placeById(p.id) || p);
+      const { now } = nowAndBest(a, placeById(p.id) || p, data);
+      if (now) cond = `그때 조건: ${a.verdicts[now.level]} · ` + now.gates.map(g => { const w = g.items.reduce((x, y) => (y.level > x.level ? y : x), g.items[0]); return w ? `${w.label} ${w.value}` : ''; }).filter(Boolean).slice(0, 3).join(' · ');
+    } catch { /* 신호가 없으면 조건 없이 저장 */ }
+    add({ t: when.getTime(), place: p?.id || '', title, f, gear: used, detail: [...parts, memo].filter(Boolean).join(' · '), cond, verdict: cond ? cond.split(' · ')[0] : '' });
+    e.target.reset();
+  };
+  if (!isLog) return;
+  document.getElementById('exp').onclick = () => {
+    const l = list(), cols = ['날짜', '장소', ...fields.map(x => x[1]), '장비', '메모·내용', '그때 조건'];
+    const rows = l.map(e => [new Date(e.t).toISOString().slice(0, 16).replace('T', ' '), placeById(e.place)?.name || '', ...fields.map(x => e.f?.[x[0]] || ''), (e.gear || []).join(' / '), e.detail, e.cond]);
+    const csv = '﻿' + [cols, ...rows].map(r => r.map(c => `"${String(c ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+    const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+    Object.assign(document.createElement('a'), { href: url, download: `${a.short}-기록.csv` }).click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+  const imp = document.getElementById('imp'); if (!imp) return;
+  imp.onchange = async () => {
+    const files = [...imp.files]; if (!files.length) return;
+    if (a.id === 'astrophoto') {
+      // 사진 정보(EXIF): 카메라, 렌즈, 초점 거리, 조리개, ISO, 셔터, 찍은 시각(exifr, MIT)
+      if (!window.exifr) await new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = 'https://cdn.jsdelivr.net/npm/exifr@7.1.3/dist/lite.umd.js'; sc.onload = ok; sc.onerror = no; document.head.appendChild(sc); });
+      for (const file of files) {
+        const x = await window.exifr.parse(file).catch(() => null); if (!x) continue;
+        const t = x.DateTimeOriginal ? new Date(x.DateTimeOriginal) : new Date(file.lastModified);
+        const f = { lens: x.FocalLength, f: x.FNumber, iso: x.ISO, sec: x.ExposureTime };
+        add({ t: t.getTime(), place: '', title: `${t.getMonth() + 1}/${t.getDate()} ${String(t.getHours()).padStart(2, '0')}:${String(t.getMinutes()).padStart(2, '0')} · 사진에서 가져옴`, f,
+          detail: [x.Model, x.LensModel, x.FocalLength && `${x.FocalLength}mm`, x.FNumber && `F${x.FNumber}`, x.ISO && `ISO ${x.ISO}`, x.ExposureTime && `${x.ExposureTime >= 1 ? x.ExposureTime : '1/' + Math.round(1 / x.ExposureTime)}초`].filter(Boolean).join(' · '), cond: '' });
+      }
+    } else {
+      // UDDF(공개 다이브 로그 형식): 다이브마다 날짜, 최대 수심, 잠수 시간
+      for (const file of files) {
+        const xml = new DOMParser().parseFromString(await file.text(), 'application/xml');
+        for (const d of xml.querySelectorAll('dive')) {
+          const dt = d.querySelector('datetime')?.textContent, depth = d.querySelector('greatestdepth')?.textContent, dur = d.querySelector('diveduration')?.textContent;
+          const t = dt ? new Date(dt) : new Date();
+          const f = a.id === 'scuba' ? { depth: depth && (+depth).toFixed(1), time: dur && Math.round(dur / 60) } : { depth: depth && (+depth).toFixed(1), time: dur && Math.round(+dur) };
+          add({ t: t.getTime(), place: '', title: `${t.getMonth() + 1}/${t.getDate()} ${String(t.getHours()).padStart(2, '0')}:${String(t.getMinutes()).padStart(2, '0')} · 다이브 컴퓨터에서 가져옴`, f,
+            detail: [depth && `최대 수심 ${(+depth).toFixed(1)}m`, dur && `잠수 ${a.id === 'scuba' ? Math.round(dur / 60) + '분' : Math.round(+dur) + '초'}`].filter(Boolean).join(' · '), cond: '' });
+        }
+      }
     }
-    const l = list(); l.push({ t: when.getTime(), title, detail: [...parts, memo].filter(Boolean).join(' · '), cond }); store.set(key, l);
-    e.target.reset(); draw();
+    imp.value = '';
   };
 }
 
@@ -577,6 +688,9 @@ async function detail(pid, aid) {
         }).join('')}
       </section>
 
+      ${(() => { const past = (store.get(`log:${a.id}`) || []).filter(e => e.place === p.id).slice(-3).reverse();
+        return past.length ? `<section class="panel" data-pane="why"><div class="panel-h"><h2>이 장소 내 기록</h2><small>지난번 조건과 비교</small></div>
+          <ul class="list">${past.map(e => `<li><div class="row"><span class="txt"><b>${esc(e.title)}</b><small>${esc(e.detail)}</small>${e.cond ? `<small class="cond">${esc(e.cond)}</small>` : ''}</span></div></li>`).join('')}</ul></section>` : ''; })()}
       <div data-pane="sky"><div id="slot-sky"></div></div>
       <div data-pane="map"><div id="slot-map"></div></div>
 
@@ -633,7 +747,7 @@ async function detail(pid, aid) {
       </div>
       <p class="note">선택한 시간의 하늘입니다. 지평선 아래 흙빛 부분은 땅에 가려 보이지 않는 하늘입니다. 카메라 보기는 휴대폰에서 방향 센서와 카메라 허락이 필요하며, 나침반 오차로 몇 도 어긋날 수 있습니다. 별 배경: NASA/GSFC Scientific Visualization Studio, Gaia DR2: ESA/Gaia/DPAC.</p>`;
     const wrap = skyEl.querySelector('.skywrap'), box = skyEl.querySelector('.sky3d');
-    import('./ui/sky3d.js?v=20261201171455').then(m => m.mountSky(box, { lat: p.lat, lon: p.lon, ms: curMs }))
+    import('./ui/sky3d.js?v=20261201172144').then(m => m.mountSky(box, { lat: p.lat, lon: p.lon, ms: curMs }))
       .then(c => { box.querySelector('.skel')?.remove(); skyCtl = c; c.setTime(curMs); })
       .catch(() => { skyFailed = true; skyEl.remove(); skyEl = null; render(); });
     const modeBtns = skyEl.querySelectorAll('[data-mode]');

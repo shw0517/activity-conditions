@@ -1,7 +1,8 @@
 // 프리다이빙(스쿠버는 scuba.js가 같은 관문을 기준만 바꿔 쓴다). 관문 순서: 1 날씨 → 2 바다 → 3 물속.
 // 앞 관문에서 막히면 결론은 그 관문에서 나온다. 근거마다 값, 영향, 다른 요인과의 연관을 적는다.
 // 기준값은 사용자(프리다이버) 기준이 기본이다: 비가 오면 입수하지 않는다.
-import { sunAlt } from '../engine/astro.js?v=20261201171455';
+import { sunAlt } from '../engine/astro.js?v=20261201172144';
+import { spec } from '../gear.js?v=20261201172144';
 
 export const LIMITS = {
   rain: { block: 0.3, warn: 0.1 },   // mm/h
@@ -86,7 +87,7 @@ export default {
     },
     {
       id: 'under', name: '물속',
-      eval({ v, i, ms, place }) {
+      eval({ v, i, ms, place, act }) {
         if (v.wave?.[i] == null) return [];
         const out = [];
         const c = v.current[i];
@@ -103,9 +104,11 @@ export default {
             effect: rl === 0 ? '민물 유입이 적어 탁도 요인이 작습니다. 시야는 파도와 바닥 재질의 영향이 큽니다.'
               : '하천과 빗물이 흘러들어 연안 시야가 떨어질 수 있습니다. 파도가 높으면 더 나빠집니다.' });
         }
-        if (v.sst[i] != null)
-          out.push({ level: 0, label: '수온', value: `${f1(v.sst[i])}°C (수면)`,
-            effect: '낮을수록 체온 손실이 빨라 잠수 가능 시간이 줄어듭니다. 수심이 깊어지면 더 낮아질 수 있습니다.' });
+        if (v.sst[i] != null) {
+          const suit = spec(act || 'diving', 'suit', 'thick_mm');
+          out.push({ level: 0, label: '수온', value: `${f1(v.sst[i])}°C (수면)${suit ? ` · 내 슈트 ${suit.value}mm` : ''}`,
+            effect: '낮을수록 체온 손실이 빨라 잠수 가능 시간이 줄어듭니다. 수심이 깊어지면 더 낮아질 수 있습니다.' + (suit ? ' 슈트 두께가 충분한지는 내 기록의 비슷한 수온 때와 비교해 보십시오.' : ' 장비 칸에 슈트를 등록하면 여기 함께 표시됩니다.') });
+        }
         if (v.sst[i] != null && v.dew[i] != null && v.dew[i] >= v.sst[i] - 0.5)
           out.push({ level: 1, label: '해무', value: `이슬점 ${f1(v.dew[i])}°C ≥ 수온 근처`, effect: '따뜻하고 습한 공기가 찬 바다 위에서 식어 안개가 생길 수 있습니다. 보트 이동과 위치 확인에 영향.' });
         if (sunAlt(ms, place.lat, place.lon) < -6)
