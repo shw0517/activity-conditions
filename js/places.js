@@ -27,6 +27,8 @@ export async function loadSpots(ver) {
     const near = x => PLACES.some(p => Math.abs(p.lat - x.lat) < 0.01 && Math.abs(p.lon - x.lon) < 0.012);
     // 장소 추가 규칙: 실제로 하는 활동(출처)이 없는 곳(hidden)은 넣지 않는다
     for (const x of list) if (!x.hidden && !have.has(x.id) && !near(x)) PLACES.push({ id: x.id, name: x.name, region: x.region, area: x.area, lat: x.lat, lon: x.lon, sea: !!x.sea, acts: x.acts, note: x.note, src: x.src, rules: x.rules, actsSrc: x.acts_src, aliases: x.aliases });
+    // 해안에서 바다 쪽 방향(tools/seaward.py): 바람이 바다에서 부는지 육지에서 부는지 가르는 데 쓴다
+    try { const sw = await (await fetch(`data/seaward.json?v=${ver}`)).json(); for (const p of PLACES) if (sw[p.id] != null) p.seaward = sw[p.id]; } catch { /* 없으면 방향 보정 없이 */ }
   } catch { /* 없으면 기본 장소만 */ }
 }
 

@@ -1,6 +1,6 @@
 // 별·은하수 사진. 관문 순서: 1 하늘(밝기·구름·비) → 2 달 → 3 대기·장비 → 4 대상(은하수).
-import { sunAlt, skyPhase, moonPos, moonIllum, gcPos } from '../engine/astro.js?v=20261201233532';
-import { dirName } from './diving.js?v=20261201233532';
+import { sunAlt, skyPhase, moonPos, moonIllum, gcPos } from '../engine/astro.js?v=20261202024451';
+import { dirName } from './diving.js?v=20261202024451';
 
 export const LIMITS = {
   cloud: [15, 35, 60],   // %
@@ -67,6 +67,15 @@ export default {
           const l = vis < LIMITS.vis[0] ? 2 : vis < LIMITS.vis[1] ? 1 : 0;
           out.push({ level: l, label: '시정', value: `${f1(vis / 1000)}km`, effect: l === 0 ? '대기가 맑습니다.' : '연무나 먼지로 별빛이 약해지고 도시 불빛이 퍼집니다.' });
         }
+        // 미세먼지·연무: 구름이 없어도 별빛이 흐려진다. 에어로졸 광학 두께(AOD)가 대기 투명도에 가장 가깝다
+        const aod = v.aod?.[i], pm = v.pm25?.[i];
+        if (aod != null || pm != null) {
+          const al = aod != null ? (aod < 0.1 ? 0 : aod < 0.2 ? 1 : aod < 0.4 ? 2 : 3) : (pm < 15 ? 0 : pm < 35 ? 1 : pm < 75 ? 2 : 3);
+          out.push({ level: al, label: '미세먼지·연무', value: `${aod != null ? `AOD ${aod.toFixed(2)}` : ''}${aod != null && pm != null ? ', ' : ''}${pm != null ? `초미세먼지 ${f0(pm)}㎍/㎥` : ''}`,
+            effect: al === 0 ? '대기가 투명합니다. 구름만 없으면 은하수가 선명합니다.'
+              : al === 1 ? '약간 뿌옇습니다. 지평선 근처 별이 흐려집니다.'
+              : '구름이 없어도 하늘이 뿌옇게 막힙니다. 은하수 대비가 크게 떨어지고 도시 불빛이 퍼집니다.' });
+        }
         const w = v.wind[i];
         const l = w >= LIMITS.wind[1] ? 2 : w >= LIMITS.wind[0] ? 1 : 0;
         out.push({ level: l, label: '바람', value: `${f1(w)}m/s`, effect: l === 0 ? '삼각대 흔들림 걱정이 적습니다.' : '긴 노출에서 삼각대가 흔들릴 수 있습니다.' });
@@ -83,8 +92,18 @@ export default {
       },
     },
   ],
+  criteria: [
+    { label: '구름', unit: '%', steps: LIMITS.cloud },
+    { label: '미세먼지·연무(AOD)', text: '0.1 미만 좋음, 0.2 미만 보통, 0.4 미만 주의, 그 이상 나쁨(AOD가 없으면 초미세먼지 15/35/75㎍/㎥)' },
+    { label: '달', text: '떠 있으면서 밝기 20% 이상 보통, 50% 이상 주의' },
+    { label: '이슬(기온-이슬점)', text: '3°C 이하 보통, 1.5°C 이하 주의(렌즈 열선 필요)' },
+    { label: '시정', text: '10km 미만 보통, 5km 미만 주의' },
+    { label: '바람', text: '8m/s부터 보통, 12m/s부터 주의(삼각대 흔들림)' },
+    { label: '하늘 밝기', text: '해가 -12° 위(항해 박명까지)면 부적합, 천문 박명이면 보통', note: '실력과 상관없이 같음' },
+  ],
   charts: [
     { key: 'cloud', label: '구름', unit: '%', max: 100, lines: [15, 35, 60] },
+    { key: 'aod', label: '연무(AOD)', unit: '', max: 0.8, lines: [0.1, 0.2, 0.4] },
     { key: 'dewSpread', label: '기온-이슬점', unit: '°C', max: 10, lines: [1.5, 3], invert: true },
     { key: 'wind', label: '바람', unit: 'm/s', max: 14, lines: [8, 12] },
     { key: 'cloudHigh', label: '높은 구름(엷은 막)', unit: '%', max: 100, lines: [15, 35] },
@@ -95,6 +114,7 @@ export default {
     { key: 'rh', label: '습도', unit: '%', fmt: f0 },
     { key: 'dewSpread', label: '기온-이슬점', unit: '°C', fmt: f1 },
     { key: 'vis', label: '시정', unit: 'km', fmt: x => (x == null ? '-' : (x / 1000).toFixed(0)) },
+    { key: 'pm25', label: '초미세먼지', unit: '㎍/㎥', fmt: f0 },
     { key: 'wind', label: '바람', unit: 'm/s', fmt: f1 },
   ],
 };

@@ -31,6 +31,10 @@ const RENAME = {
 };
 
 export const SOURCE_CREDIT = { text: 'Weather data by Open-Meteo.com', url: 'https://open-meteo.com/' };
+// 대기질(미세먼지·연무)은 CAMS 자료다. Open-Meteo 이용 조건: CAMS와 Open-Meteo를 함께 밝힌다.
+export const AIR_CREDIT = { text: 'Air quality: Copernicus Atmosphere Monitoring Service (CAMS) via Open-Meteo', url: 'https://open-meteo.com/en/docs/air-quality-api' };
+// 예보 모델끼리 맞는지 비교(같은 시각에 모델마다 값이 얼마나 다른지)
+const MODELS = [['ecmwf_ifs025', 'ECMWF'], ['gfs_seamless', 'GFS'], ['icon_seamless', 'ICON']];
 
 const PAST_DAYS = 2;   // 지난 48시간 비(시야 추정)에 쓴다
 const DAYS = 7;
@@ -54,9 +58,13 @@ export async function fetchConditions(place) {
   const wUrl = `https://api.open-meteo.com/v1/forecast?${base}&wind_speed_unit=ms&hourly=${WEATHER.join(',')}`;
   const mUrl = `https://marine-api.open-meteo.com/v1/marine?${base}&cell_selection=sea&hourly=${MARINE.join(',')}`;
 
-  const [w, m] = await Promise.all([
+  const aUrl = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${place.lat}&longitude=${place.lon}&timezone=auto&forecast_days=5&hourly=pm10,pm2_5,aerosol_optical_depth`;
+  const eUrl = `https://api.open-meteo.com/v1/forecast?${base}&wind_speed_unit=ms&hourly=wind_speed_10m,precipitation,cloud_cover&models=${MODELS.map(x => x[0]).join(',')}`;
+  const [w, m, aq, ens] = await Promise.all([
     getJSON(wUrl),
     place.sea === false ? Promise.resolve(null) : getJSON(mUrl).catch(() => null),
+    getJSON(aUrl).catch(() => null),
+    getJSON(eUrl).catch(() => null),
   ]);
 
   const offset = w.utc_offset_seconds;
@@ -77,11 +85,21 @@ export async function fetchConditions(place) {
     }
   }
 
+  // 다른 시간축 자료를 날씨 시간축에 맞춘다
+  const align = (src, keyMap) => { if (!src?.hourly) return; const idx = new Map(src.hourly.time.map((t, i) => [parseLocal(t, src.utc_offset_seconds), i]));
+    for (const [k, name] of keyMap) { const a = src.hourly[k]; if (!a) continue; v[name] = times.map(ms => { const i = idx.get(ms); return i === undefined ? null : a[i]; }); } };
+  align(aq, [['pm10', 'pm10'], ['pm2_5', 'pm25'], ['aerosol_optical_depth', 'aod']]);
+  const models = [];
+  for (const [id, name] of MODELS) {
+    if (!ens?.hourly?.[`wind_speed_10m_${id}`]) continue;
+    align(ens, [[`wind_speed_10m_${id}`, `m_wind_${id}`], [`precipitation_${id}`, `m_rain_${id}`], [`cloud_cover_${id}`, `m_cloud_${id}`]]);
+    if (v[`m_wind_${id}`]?.some(x => x != null)) models.push({ id, name });
+  }
   // 바다 값이 하나도 없으면 육지다(지도에서 찍은 지점은 이걸로 가린다)
   const sea = !!(v.wave && v.wave.some(x => x != null));
   return {
     sea, times, offset, timezone: w.timezone, fetchedAt: Date.now(), source: 'Open-Meteo',
     grid: { lat: w.latitude, lon: w.longitude, seaLat: m?.latitude, seaLon: m?.longitude },
-    v,
+    v, models, air: !!aq?.hourly,
   };
 }

@@ -126,3 +126,20 @@ export function nextSummary(activity, data, place) {
   }
   return null;
 }
+
+// 예보 모델끼리 맞는지: 같은 시각에 ECMWF·GFS·ICON 값이 얼마나 다른가. 엇갈리면 예보가 바뀔 가능성이 크다.
+export function agreement(data, i, useCloud = false) {
+  const ms = data.models || []; if (ms.length < 2) return null;
+  const v = data.v, col = k => ms.map(m => v[`m_${k}_${m.id}`]?.[i]).filter(x => x != null);
+  const w = col('wind'), r = col('rain'), c = col('cloud'); if (w.length < 2) return null;
+  const spread = a => (a.length ? Math.max(...a) - Math.min(...a) : 0);
+  const wet = r.filter(x => x >= 0.3).length, ws = spread(w), cs = spread(c);
+  const rainSplit = wet > 0 && wet < r.length;
+  const cc = useCloud ? cs : 0;
+  const level = (rainSplit || ws >= 4 || cc >= 50) ? 2 : (ws >= 2.5 || cc >= 30) ? 1 : 0;
+  const parts = [`바람 차이 ${ws.toFixed(1)}m/s`, ...(useCloud ? [`구름 차이 ${Math.round(cs)}%p`] : []), wet === 0 ? '비: 모두 없음' : wet === r.length ? '비: 모두 있음' : `비: ${r.length}개 중 ${wet}개만 있음`];
+  return { level, names: ms.map(m => m.name).join('·'), text: parts.join(' · '),
+    word: ['모델끼리 일치', '모델끼리 조금 다름', '모델끼리 엇갈림'][level] };
+}
+// 며칠 뒤 예보인지(0=오늘). 3일이 넘으면 바뀔 가능성이 크다.
+export const farLabel = k => (k >= 5 ? '예보 신뢰 낮음' : k >= 3 ? '바뀔 수 있음' : '');
