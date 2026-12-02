@@ -540,5 +540,4740 @@
     "focus": "50% 50%"
    }
   ]
+ },
+ "sipadan": {
+  "highlights": [
+   {
+    "t": "사멸한 해저 화산 위로 600m 솟은 해양섬, 섬 가장자리가 바로 깊은 벽",
+    "src": "https://en.wikipedia.org/wiki/Sipadan"
+   },
+   {
+    "t": "어류 400종 이상과 산호 수백 종이 사는 바다",
+    "src": "https://en.wikipedia.org/wiki/Sipadan"
+   },
+   {
+    "t": "하루 다이빙 허가 인원을 나눠 주는 제한제 운영",
+    "src": "https://en.wikipedia.org/wiki/Sipadan"
+   },
+   {
+    "t": "매년 11월 한 달은 섬 전체 폐쇄(다이빙·상륙 불가)",
+    "src": "https://www.sipadan.com/Sipadan-Climate-Weather.php"
+   }
+  ],
+  "season": {
+   "t": "건기 3~10월 시야 가장 좋음(3~6월 최고) · 우기 12~2월 비가 잦고 시야 떨어질 때 있음 · 11월 섬 폐쇄",
+   "src": "https://www.sipadan.com/Sipadan-Climate-Weather.php"
+  },
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Jack_fish_and_reef_sharks.jpg/960px-Jack_fish_and_reef_sharks.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Jack_fish_and_reef_sharks.jpg",
+    "author": "Avoini",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "caption": "시파단, 잭피시 떼를 노리는 리프샤크",
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Beneath_Sipadan_Island.jpeg/960px-Beneath_Sipadan_Island.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Beneath_Sipadan_Island.jpeg",
+    "author": "Johnny Chen",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "caption": "시파단 섬 아래 바닷속 물고기 떼",
+    "focus": "50% 45%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Plectorhinchus_chaetodonoides.JPG/960px-Plectorhinchus_chaetodonoides.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Plectorhinchus_chaetodonoides.JPG",
+    "author": "Jens Petersen",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "caption": "시파단의 할리퀸 스위트립스",
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/90/Pomacanthus_xanthometopon_283705592.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "page": "https://commons.wikimedia.org/wiki/File:Pomacanthus_xanthometopon_283705592.jpg",
+    "author": "portioid",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "시파단의 블루페이스 엔젤피시",
+    "km": 0.2,
+    "focus": "50% 50%"
+   }
+  ]
+ },
+ "palau-blue-corner": {
+  "highlights": [
+   {
+    "t": "팔라우 보초(산호 장벽)가 꺾이는 모서리 구간, 수심 7.6~30m",
+    "src": "https://en.wikipedia.org/wiki/Blue_Corner_(Palau)"
+   },
+   {
+    "t": "'팔라우에서 가장 많이 찾는 다이빙'으로 불리는 곳",
+    "src": "https://en.wikipedia.org/wiki/Blue_Corner_(Palau)"
+   },
+   {
+    "t": "들물 때 시야 약 27m, 날물 때 14~18m",
+    "src": "https://en.wikipedia.org/wiki/Blue_Corner_(Palau)"
+   },
+   {
+    "t": "북쪽에 큰 수중 동굴 '블루 홀스'",
+    "src": "https://en.wikipedia.org/wiki/Blue_Corner_(Palau)"
+   }
+  ],
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Napoleon_fish%2C_Blue_Corner%2C_Palau.jpg/960px-Napoleon_fish%2C_Blue_Corner%2C_Palau.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Napoleon_fish,_Blue_Corner,_Palau.jpg",
+    "author": "LuxTonnerre",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "caption": "블루코너, 다이버 곁의 나폴레옹피시",
+    "focus": "50% 45%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Grey_Reef_Shark.jpg/960px-Grey_Reef_Shark.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Grey_Reef_Shark.jpg",
+    "author": "Shinji",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "caption": "블루코너의 회색암초상어",
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Reef_Shark_at_Blue_Corner%2C_Palau_%289971847313%29.jpg/960px-Reef_Shark_at_Blue_Corner%2C_Palau_%289971847313%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Reef_Shark_at_Blue_Corner,_Palau_(9971847313).jpg",
+    "author": "Matt Kieffer from London, United Kingdom",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "caption": "블루코너 산호초 위 리프샤크",
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Nephtheidae_2.jpg/960px-Nephtheidae_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Nephtheidae_2.jpg",
+    "author": "Jenny (JennyHuang) from Taipei",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "caption": "블루코너의 붉은 연산호",
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Blue-Corner-2016-aerial-view-Luka-Peternel.jpg/960px-Blue-Corner-2016-aerial-view-Luka-Peternel.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Blue-Corner-2016-aerial-view-Luka-Peternel.jpg",
+    "author": "Luka Peternel",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "하늘에서 본 블루코너 산호 장벽",
+    "focus": "50% 50%"
+   }
+  ]
+ },
+ "dahab-blue-hole": {
+  "highlights": [
+   {
+    "t": "해변에서 걸어 들어가면 바로 수심 100m가 넘는 구멍",
+    "src": "https://en.wikipedia.org/wiki/Blue_Hole_(Red_Sea)"
+   },
+   {
+    "t": "물살이 거의 없고 해변에서 곧장 깊어져 프리다이빙 성지",
+    "src": "https://en.wikipedia.org/wiki/Blue_Hole_(Red_Sea)"
+   },
+   {
+    "t": "바다 쪽 얕은 입구 '새들'은 수심 약 6m, 터널 '아치' 천장은 약 55m",
+    "src": "https://en.wikipedia.org/wiki/Blue_Hole_(Red_Sea)"
+   },
+   {
+    "t": "아치 통과는 테크니컬 자격이 필요한 극한 다이빙, 사망 사고가 많았던 곳",
+    "src": "https://en.wikipedia.org/wiki/Blue_Hole_(Red_Sea)"
+   },
+   {
+    "t": "일반 다이버는 벨스에서 들어가 벽을 따라 블루홀로 오는 코스(최대 약 30m)",
+    "src": "https://en.wikipedia.org/wiki/Blue_Hole_(Red_Sea)"
+   }
+  ],
+  "season": {
+   "t": "연중 다이빙, 비가 거의 없는 사막 기후 · 바닷물 1~4월 약 21~23℃, 7~9월 약 28℃",
+   "src": "https://en.wikipedia.org/wiki/Dahab"
+  },
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Blue_Whole%2C_Dahab.jpg/960px-Blue_Whole%2C_Dahab.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Blue_Whole,_Dahab.jpg",
+    "author": "Petar Milošević",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "하늘에서 본 다합 블루홀",
+    "km": 0.1,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/The_wall_by_The_Bells.jpg/960px-The_wall_by_The_Bells.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:The_wall_by_The_Bells.jpg",
+    "author": "Tim Sheerman-Chase",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "caption": "벨스 옆 수중 절벽",
+    "km": 0.0,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Cornetfish_Eyeballing_Me_%283974695126%29.jpg/960px-Cornetfish_Eyeballing_Me_%283974695126%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Cornetfish_Eyeballing_Me_(3974695126).jpg",
+    "author": "Tim Sheerman-Chase",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "caption": "블루홀 앞바다의 코넷피시",
+    "km": 0.1,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Peppered_Moray_%283974697278%29.jpg/960px-Peppered_Moray_%283974697278%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Peppered_Moray_(3974697278).jpg",
+    "author": "Tim Sheerman-Chase",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "caption": "블루홀 앞바다의 곰치",
+    "km": 0.1,
+    "focus": "50% 50%"
+   }
+  ]
+ },
+ "tulamben": {
+  "highlights": [
+   {
+    "t": "해변에서 약 40m만 헤엄치면 닿는 USAT 리버티 난파선",
+    "src": "https://en.wikipedia.org/wiki/USAT_Liberty"
+   },
+   {
+    "t": "선미는 수심 약 5m로 얕고, 가장 깊은 곳은 약 30m",
+    "src": "https://en.wikipedia.org/wiki/USAT_Liberty"
+   },
+   {
+    "t": "1963년 화산 분화 때 해변에서 밀려나 지금 자리에 가라앉은 배",
+    "src": "https://en.wikipedia.org/wiki/USAT_Liberty"
+   },
+   {
+    "t": "난파선 옆에 수심 4~25m의 '코랄 가든'",
+    "src": "https://en.wikipedia.org/wiki/USAT_Liberty"
+   },
+   {
+    "t": "철 따라 개복치·고래상어·블랙팁 리프샤크가 찾아옴",
+    "src": "https://en.wikipedia.org/wiki/Tulamben"
+   }
+  ],
+  "season": {
+   "t": "건기 4~11월 가장 좋음(10~11월 바다 잔잔) · 우기 12~3월 비가 잦지만 다이빙은 계속됨",
+   "src": "https://neptunescubadiving.com/blog/diving-in-indonesia"
+  },
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/USAT_Liberty_Wreck_Dive.jpg/960px-USAT_Liberty_Wreck_Dive.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:USAT_Liberty_Wreck_Dive.jpg",
+    "author": "G patkar",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "caption": "리버티 난파선을 따라 헤엄치는 다이버",
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Growing_Habitat_%28220482421%29.jpeg/960px-Growing_Habitat_%28220482421%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Growing_Habitat_(220482421).jpeg",
+    "author": "Tilonaut",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "caption": "산호에 덮인 리버티 난파선 철골",
+    "km": 4.5,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Bumbhead_Hideout_%28219429807%29.jpeg/960px-Bumbhead_Hideout_%28219429807%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Bumbhead_Hideout_(219429807).jpeg",
+    "author": "Tilonaut",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "caption": "밤 다이빙, 난파선 속 범프헤드 패럿피시",
+    "km": 4.5,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Natural_Underwater_Frame_%28219417519%29.jpeg/960px-Natural_Underwater_Frame_%28219417519%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Natural_Underwater_Frame_(219417519).jpeg",
+    "author": "Tilonaut",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "caption": "난파선 틀 사이의 물고기",
+    "km": 4.5,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Magnificent_Sea_Anemone%2C_USAT_Liberty_Wreck%2C_Tulamben%2C_Bali%2C_Indonesia_imported_from_iNaturalist_photo_428500231.jpg/960px-Magnificent_Sea_Anemone%2C_USAT_Liberty_Wreck%2C_Tulamben%2C_Bali%2C_Indonesia_imported_from_iNaturalist_photo_428500231.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Magnificent_Sea_Anemone,_USAT_Liberty_Wreck,_Tulamben,_Bali,_Indonesia_imported_from_iNaturalist_photo_428500231.jpg",
+    "author": "(c) Bernard DUPONT, some rights reserved (CC BY-SA)",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "리버티 난파선의 말미잘",
+    "km": 0.1,
+    "focus": "50% 50%"
+   }
+  ]
+ },
+ "gili-trawangan": {
+  "highlights": [
+   {
+    "t": "자동차·오토바이가 없는 섬, 자전거와 마차(치도모)로 다님",
+    "src": "https://en.wikipedia.org/wiki/Gili_Islands"
+   },
+   {
+    "t": "길리 세 섬 중 가장 큰 섬(길이 3km, 폭 2km)",
+    "src": "https://en.wikipedia.org/wiki/Gili_Islands"
+   },
+   {
+    "t": "대표 포인트는 샤크 포인트·만타 포인트·사이먼스 리프",
+    "src": "https://en.wikipedia.org/wiki/Gili_Islands"
+   },
+   {
+    "t": "푸른바다거북·매부리바다거북이 많은 얕은 산호초, 입문 강습 숍이 많음",
+    "src": "https://neptunescubadiving.com/blog/diving-in-indonesia"
+   }
+  ],
+  "season": {
+   "t": "건기 5~10월 · 우기(몬순) 11~4월",
+   "src": "https://en.wikipedia.org/wiki/Gili_Islands"
+  },
+  "photos": [
+   {
+    "url": "https://images.unsplash.com/photo-1581773683195-b36cada8b4d2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMDk2NTUwfDB8MXxzZWFyY2h8M3x8R2lsaSUyMFRyYXdhbmdhbiUyMHR1cnRsZXxlbnwwfHx8fDE3OTYxODg4OTl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+    "page": "https://unsplash.com/photos/brown-sea-turtle-under-water-wluJ91gagpc",
+    "author": "Uber Scuba Gili",
+    "authorUrl": "https://unsplash.com/@uberscubagili",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "caption": "길리 트라왕안 모래 바닥에서 쉬는 푸른바다거북",
+    "focus": "50% 55%",
+    "src": "unsplash"
+   },
+   {
+    "url": "https://images.unsplash.com/photo-1709166796897-d5da6e01ca4f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMDk2NTUwfDB8MXxzZWFyY2h8MXx8R2lsaSUyMFRyYXdhbmdhbiUyMHR1cnRsZXxlbnwwfHx8fDE3OTYxODg4OTl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+    "page": "https://unsplash.com/photos/a-sea-turtle-swimming-over-a-coral-reef-l0r0tX8E4yY",
+    "author": "Aria Bima",
+    "authorUrl": "https://unsplash.com/@ariabima",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "caption": "길리 트라왕안 산호초 위 바다거북",
+    "focus": "50% 45%",
+    "src": "unsplash"
+   },
+   {
+    "url": "https://images.unsplash.com/photo-1530711338425-2d21c46b32a5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMDk2NTUwfDB8MXxzZWFyY2h8NXx8R2lsaSUyMFRyYXdhbmdhbiUyMHR1cnRsZXxlbnwwfHx8fDE3OTYxODg4OTl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+    "page": "https://unsplash.com/photos/birds-eye-view-of-boats-on-seashore-near-houses-rQ7wsGiLoHE",
+    "author": "Zainal Azrin Mohamad Saari",
+    "authorUrl": "https://unsplash.com/@zainalazrin",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "caption": "하늘에서 본 길리 트라왕안 해변과 보트",
+    "focus": "50% 40%",
+    "src": "unsplash"
+   }
+  ]
+ },
+ "ko-tao": {
+  "highlights": [
+   {
+    "t": "샤크 아일랜드: 최대 28m, 바다거북과 그레이트 바라쿠다가 상주",
+    "src": "https://en.wikipedia.org/wiki/Ko_Tao"
+   },
+   {
+    "t": "춤폰 피너클: 말미잘로 덮인 화강암 봉우리 넷, 철 따라 고래상어",
+    "src": "https://en.wikipedia.org/wiki/Ko_Tao"
+   },
+   {
+    "t": "세일 록: 수심 18m에서 8m로 올라가는 굴뚝 모양 수직 통로",
+    "src": "https://en.wikipedia.org/wiki/Ko_Tao"
+   },
+   {
+    "t": "재패니스 가든: 최대 14m의 얕은 산호 정원, 입문자용",
+    "src": "https://en.wikipedia.org/wiki/Ko_Tao"
+   }
+  ],
+  "season": {
+   "t": "가장 좋은 때 2~9월(타이만 쪽 다이빙 철)",
+   "src": "https://mybestplacestovisit.com/asia/top-10-best-dive-sites-in-south-east-asia/"
+  },
+  "photos": [
+   {
+    "url": "https://images.unsplash.com/photo-1569671618687-9de58bd0a9cb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMDk2NTUwfDB8MXxzZWFyY2h8N3x8S29oJTIwVGFvJTIwZGl2aW5nfGVufDB8fHx8MTc5NjE4ODkwM3ww&ixlib=rb-4.1.0&q=80&w=1080",
+    "page": "https://unsplash.com/photos/black-boat-IgqhD_MZTWk",
+    "author": "Wouter Naert",
+    "authorUrl": "https://unsplash.com/@wnphotography",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "caption": "꼬따오의 HTMS 삿타꿋 난파선",
+    "focus": "50% 50%",
+    "src": "unsplash"
+   },
+   {
+    "url": "img/places/ko-tao-1.jpg",
+    "page": "https://pixabay.com/photos/thailand-sea-beach-water-vacation-1884193/",
+    "author": "egmuri",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "꼬따오 전망대에서 본 바다",
+    "focus": "50% 50%",
+    "src": "pixabay"
+   },
+   {
+    "url": "https://images.unsplash.com/photo-1569671705280-726ace3d8a98?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMDk2NTUwfDB8MXxzZWFyY2h8OXx8S29oJTIwVGFvJTIwZGl2aW5nfGVufDB8fHx8MTc5NjE4ODkwM3ww&ixlib=rb-4.1.0&q=80&w=1080",
+    "page": "https://unsplash.com/photos/yellow-and-white-sea-creature-cDD9zcXdRks",
+    "author": "Wouter Naert",
+    "authorUrl": "https://unsplash.com/@wnphotography",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "caption": "꼬따오 사우스웨스트 포인트의 푸른점가오리",
+    "focus": "50% 50%",
+    "src": "unsplash"
+   },
+   {
+    "url": "img/places/ko-tao-2.jpg",
+    "page": "https://pixabay.com/photos/koh-tao-sunset-thailand-sea-beach-1991885/",
+    "author": "kevskoot",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "꼬따오 해 질 녘 바다",
+    "focus": "50% 50%",
+    "src": "pixabay"
+   }
+  ]
+ },
+ "similan": {
+  "highlights": [
+   {
+    "t": "1982년 무꼬 시밀란 국립공원으로 지정된 안다만해 섬들",
+    "src": "https://en.wikipedia.org/wiki/Similan_Islands"
+   },
+   {
+    "t": "물속은 사슴·잎·뇌·버섯을 닮은 바위와 산호초",
+    "src": "https://en.wikipedia.org/wiki/Similan_Islands"
+   },
+   {
+    "t": "푸껫·란농 등에서 여러 날 머무는 리브어보드 다이빙 보트가 들어옴",
+    "src": "https://en.wikipedia.org/wiki/Similan_Islands"
+   },
+   {
+    "t": "하루 방문 인원 3,850명 제한",
+    "src": "https://en.wikipedia.org/wiki/Similan_Islands"
+   }
+  ],
+  "season": {
+   "t": "건기 10월 16일~5월 15일만 개방 · 우기 5월 16일~10월 15일 국립공원 폐쇄",
+   "src": "https://en.wikipedia.org/wiki/Similan_Islands"
+  },
+  "photos": [
+   {
+    "url": "img/places/similan-1.jpg",
+    "page": "https://pixabay.com/photos/thailand-similan-island-sea-1389251/",
+    "author": "hym330",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "시밀란 제도 만과 보트들",
+    "focus": "50% 55%",
+    "src": "pixabay"
+   },
+   {
+    "url": "https://images.unsplash.com/photo-1656939214522-c7428f5e69bc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMDk2NTUwfDB8MXxzZWFyY2h8Nnx8U2ltaWxhbiUyMElzbGFuZHN8ZW58MHx8fHwxNzk2MTg4OTEwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+    "page": "https://unsplash.com/photos/a-group-of-rocks-in-the-water-with-similan-islands-in-the-background-oASC_dGme2I",
+    "author": "Stella Weis",
+    "authorUrl": "https://unsplash.com/@stellaweis_destinationart",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "caption": "시밀란 제도의 바위 해안",
+    "focus": "50% 55%",
+    "src": "unsplash"
+   },
+   {
+    "url": "img/places/similan-2.jpg",
+    "page": "https://pixabay.com/photos/similan-similan-islands-beach-216368/",
+    "author": "Lekies",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "시밀란 제도 해변",
+    "focus": "50% 60%",
+    "src": "pixabay"
+   },
+   {
+    "url": "img/places/similan-3.jpg",
+    "page": "https://pixabay.com/photos/whale-shark-kobia-diver-underwater-207401/",
+    "author": "Lekies",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "시밀란 바다의 고래상어와 다이버",
+    "focus": "50% 50%",
+    "src": "pixabay"
+   },
+   {
+    "url": "img/places/similan-4.jpg",
+    "page": "https://pixabay.com/photos/white-saddle-shrimp-similan-island-2578762/",
+    "author": "Piaky",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "시밀란의 흰안장새우",
+    "focus": "50% 50%",
+    "src": "pixabay"
+   }
+  ]
+ },
+ "gbr-cod-hole": {
+  "highlights": [
+   {
+    "t": "그레이트배리어리프 북쪽 리본 리프 10번의 세계적 다이빙 포인트",
+    "src": "https://en.wikipedia.org/wiki/Cod_Hole"
+   },
+   {
+    "t": "이름처럼 포테이토 코드(대형 바리) 10여 마리가 사는 곳, 한 마리 6~30kg",
+    "src": "https://en.wikipedia.org/wiki/Cod_Hole"
+   },
+   {
+    "t": "다이버 먹이 주기로 유명해졌고, 방문이 늘며 산호초 관리 논쟁의 중심이 됨",
+    "src": "https://en.wikipedia.org/wiki/Cod_Hole"
+   }
+  ],
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/14/Epinephelus_tukula_178139393.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "page": "https://commons.wikimedia.org/wiki/File:Epinephelus_tukula_178139393.jpg",
+    "author": "Pauline Walsh Jacobson",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "caption": "코드홀의 포테이토 코드와 다이버들",
+    "km": 0.1,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Potato_Grouper_Barrier_Reef.jpg/960px-Potato_Grouper_Barrier_Reef.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Potato_Grouper_Barrier_Reef.jpg",
+    "author": "Tim Sheerman-Chase",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "caption": "코드홀의 포테이토 코드",
+    "km": 0.1,
+    "focus": "40% 50%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Amphiprion_perideraion_2.jpg/960px-Amphiprion_perideraion_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Amphiprion_perideraion_2.jpg",
+    "author": "Richard Ling",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "caption": "코드홀의 핑크 아네모네피시",
+    "focus": "50% 40%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Stenopus_hispidus_1.jpg/960px-Stenopus_hispidus_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Stenopus_hispidus_1.jpg",
+    "author": "Richard Ling",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "caption": "코드홀의 밴디드 코랄 쉬림프",
+    "focus": "50% 50%"
+   }
+  ]
+ },
+ "kerama-zamami": {
+  "highlights": [
+   {
+    "t": "후루자마미·아마 해변 같은 산호 모래 해변",
+    "src": "https://en.wikipedia.org/wiki/Zamami,_Okinawa"
+   },
+   {
+    "t": "스쿠버·스노클링·카약·SUP이 섬의 주된 즐길 거리",
+    "src": "https://en.wikipedia.org/wiki/Zamami,_Okinawa"
+   },
+   {
+    "t": "게라마 제도 산호초는 람사르 습지(2005), 산호 248종",
+    "src": "https://en.wikipedia.org/wiki/Kerama_Islands"
+   },
+   {
+    "t": "2014년 게라마쇼토 국립공원 지정",
+    "src": "https://en.wikipedia.org/wiki/Kerama_Islands"
+   }
+  ],
+  "photos": [
+   {
+    "url": "https://images.unsplash.com/photo-1558497346-2668653247c7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMDk2NTUwfDB8MXxzZWFyY2h8M3x8WmFtYW1pJTIwSXNsYW5kfGVufDB8fHx8MTc5NjE4ODk3NXww&ixlib=rb-4.1.0&q=80&w=1080",
+    "page": "https://unsplash.com/photos/people-walking-in-seashore-near-mountain-3kGrFT8eQRU",
+    "author": "Roméo A.",
+    "authorUrl": "https://unsplash.com/@gronemo",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "caption": "자마미섬 후루자마미 해변",
+    "focus": "50% 50%",
+    "src": "unsplash"
+   },
+   {
+    "url": "https://images.unsplash.com/photo-1558498264-f37ef4869a0d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMDk2NTUwfDB8MXxzZWFyY2h8Mnx8WmFtYW1pJTIwSXNsYW5kfGVufDB8fHx8MTc5NjE4ODk3NXww&ixlib=rb-4.1.0&q=80&w=1080",
+    "page": "https://unsplash.com/photos/aerial-photography-of-island-VAtK8vTHb4Q",
+    "author": "Roméo A.",
+    "authorUrl": "https://unsplash.com/@gronemo",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "caption": "자마미섬 바위 해안과 바다",
+    "focus": "50% 60%",
+    "src": "unsplash"
+   }
+  ]
+ },
+ "malapascua": {
+  "highlights": [
+   {
+    "t": "모나드 쇼얼: 해 뜰 무렵 환도상어를 꾸준히 볼 수 있는 세계 유일의 곳",
+    "src": "https://en.wikipedia.org/wiki/Malapascua_Island"
+   },
+   {
+    "t": "모나드 쇼얼은 섬에서 7.8km(보트 30~35분), 꼭대기 수심 20~24m",
+    "src": "https://en.wikipedia.org/wiki/Malapascua_Island"
+   },
+   {
+    "t": "쥐가오리·매가오리가 찾아오고, 만타·귀상어는 철 따라 나타남",
+    "src": "https://en.wikipedia.org/wiki/Malapascua_Island"
+   },
+   {
+    "t": "가토섬·키무드 쇼얼, 섬 둘레 산호 정원과 벽 포인트",
+    "src": "https://en.wikipedia.org/wiki/Malapascua_Island"
+   }
+  ],
+  "season": {
+   "t": "건기 12~5월 가장 좋음 · 7~10월 바다 거칠어 배 건너기 힘든 날 많음 · 환도상어는 연중",
+   "src": "https://www.philippinestourism.org/philippines-diving-seasons"
+  },
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Threshershark.jpg/960px-Threshershark.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Threshershark.jpg",
+    "author": "Petter Lindgren",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "caption": "모나드 쇼얼의 환도상어",
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://images.unsplash.com/photo-1696855179897-70a70a19c4ef?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMDk2NTUwfDB8MXxzZWFyY2h8MXx8TWFsYXBhc2N1YSUyMHRocmVzaGVyJTIwc2hhcmt8ZW58MHx8fHwxNzk2MTg4OTc4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+    "page": "https://unsplash.com/photos/a-large-white-shark-swimming-in-the-ocean-mGd8cLglgb8",
+    "author": "Claus Giering",
+    "authorUrl": "https://unsplash.com/@claus_g",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "caption": "키무드 쇼얼의 환도상어",
+    "focus": "50% 45%",
+    "src": "unsplash"
+   },
+   {
+    "url": "img/places/malapascua-1.jpg",
+    "page": "https://pixabay.com/photos/frogfish-anglerfish-scuba-diving-1179250/",
+    "author": "arhnue",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "말라파스쿠아의 씬벵이(프로그피시)",
+    "focus": "50% 50%",
+    "src": "pixabay"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Malapascua_%28island%29%2C_Tropical_beach%2C_Philippines.jpg/960px-Malapascua_%28island%29%2C_Tropical_beach%2C_Philippines.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Malapascua_(island),_Tropical_beach,_Philippines.jpg",
+    "author": "Vyacheslav Argenberg",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "caption": "말라파스쿠아 앞바다와 섬",
+    "focus": "50% 55%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Malapascua_Island%2C_Sunset_on_the_beach_2%2C_Philippines.jpg/960px-Malapascua_Island%2C_Sunset_on_the_beach_2%2C_Philippines.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Malapascua_Island,_Sunset_on_the_beach_2,_Philippines.jpg",
+    "author": "Vyacheslav Argenberg",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "caption": "해 질 녘 바운티 비치",
+    "focus": "50% 55%"
+   }
+  ]
+ },
+ "raja-ampat-arborek": {
+  "highlights": [
+   {
+    "t": "라자암팟은 산호 600종 이상(세계에 알려진 종의 약 75%), 산호초 어류 1,700종 이상",
+    "src": "https://en.wikipedia.org/wiki/Raja_Ampat_Islands"
+   },
+   {
+    "t": "피그미 해마부터 고래상어·고래까지 사는 바다",
+    "src": "https://en.wikipedia.org/wiki/Raja_Ampat_Islands"
+   },
+   {
+    "t": "아보렉 가까운 만타 샌디는 리프 만타가 모이는 청소 스테이션",
+    "src": "https://www.scubalo.com/blogs/best-time-to-dive-indonesia"
+   }
+  ],
+  "season": {
+   "t": "건기·성수기 10~4월 바다 잔잔(만타 샌디 리프 만타 철) · 5~9월 남동 몬순에 바람·너울",
+   "src": "https://www.scubalo.com/blogs/best-time-to-dive-indonesia"
+  },
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Coral_in_Raja_Ampat.jpg/960px-Coral_in_Raja_Ampat.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Coral_in_Raja_Ampat.jpg",
+    "author": "Akbar raf",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "아보렉 섬 부두 아래 산호초",
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Kampung_Arborek.jpg/960px-Kampung_Arborek.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Kampung_Arborek.jpg",
+    "author": "Anazlombu",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "아보렉 마을 바닷가 쉼터와 부두",
+    "focus": "50% 55%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Lutjanus_bohar_-_Ben_Costamagna_-_595786462.jpeg/960px-Lutjanus_bohar_-_Ben_Costamagna_-_595786462.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Lutjanus_bohar_-_Ben_Costamagna_-_595786462.jpeg",
+    "author": "Ben Costamagna",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "caption": "아보렉 만타 포인트의 붉은퉁돔",
+    "km": 3.2,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Platax_boersii_330177151.jpg/960px-Platax_boersii_330177151.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Platax_boersii_330177151.jpg",
+    "author": "libby hepburn",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "caption": "아보렉 앞바다의 배트피시",
+    "km": 0.1,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Arborek_island.jpg/960px-Arborek_island.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Arborek_island.jpg",
+    "author": "Anazlombu",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "아보렉 마을 입구",
+    "focus": "50% 50%"
+   }
+  ]
+ },
+ "tubbataha": {
+  "highlights": [
+   {
+    "t": "술루해 한가운데 환초 두 개와 제시 비즐리 리프",
+    "src": "https://en.wikipedia.org/wiki/Tubbataha_Reef"
+   },
+   {
+    "t": "1993년 유네스코 세계유산",
+    "src": "https://en.wikipedia.org/wiki/Tubbataha_Reef"
+   },
+   {
+    "t": "해양 생물 1,000종 이상, 만타·바다거북·상어",
+    "src": "https://en.wikipedia.org/wiki/Tubbataha_Reef"
+   },
+   {
+    "t": "얕은 산호초가 갑자기 끊기며 깊어지는 수직 벽",
+    "src": "https://en.wikipedia.org/wiki/Tubbataha_Reef"
+   },
+   {
+    "t": "숙박 시설이 없어 리브어보드로만 방문, 푸에르토프린세사에서 배로 약 10시간",
+    "src": "https://en.wikipedia.org/wiki/Tubbataha_Reef"
+   }
+  ],
+  "season": {
+   "t": "3월 중순~6월 중순만 운항(파도 가장 잔잔, 시야 30~45m) · 그 밖의 기간은 바다가 거칠어 닫힘",
+   "src": "https://en.wikipedia.org/wiki/Tubbataha_Reef"
+  },
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Tubbataha_Reefs_Natural_Park-112047.jpg/960px-Tubbataha_Reefs_Natural_Park-112047.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Tubbataha_Reefs_Natural_Park-112047.jpg",
+    "author": "Ron Van Oers",
+    "license": "CC BY-SA 3.0 igo",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/igo/deed.en",
+    "caption": "투바타하 모래섬 위를 나는 바닷새 떼",
+    "km": 0.0,
+    "focus": "50% 55%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Tubbataha_Reefs_Natural_Park-112057.jpg/960px-Tubbataha_Reefs_Natural_Park-112057.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Tubbataha_Reefs_Natural_Park-112057.jpg",
+    "author": "Ron Van Oers",
+    "license": "CC BY-SA 3.0 igo",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/igo/deed.en",
+    "caption": "투바타하 모래톱의 제비갈매기들",
+    "km": 0.0,
+    "focus": "50% 55%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Tubbataha_Park_Ranger_Station.jpg/960px-Tubbataha_Park_Ranger_Station.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Tubbataha_Park_Ranger_Station.jpg",
+    "author": "Dianathegreat2018",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "투바타하 산호초 위 레인저 초소",
+    "focus": "50% 55%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Anous_minutus_by_Gregg_Yan_01.jpg/960px-Anous_minutus_by_Gregg_Yan_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Anous_minutus_by_Gregg_Yan_01.jpg",
+    "author": "Gregg Yan",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "caption": "투바타하 환초에 둥지 튼 검은노디",
+    "km": 9.1,
+    "focus": "50% 45%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Sula_sula_by_Gregg_Yan_01.jpg/960px-Sula_sula_by_Gregg_Yan_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Sula_sula_by_Gregg_Yan_01.jpg",
+    "author": "Gregg Yan",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "caption": "투바타하의 붉은발얼가니새",
+    "km": 8.8,
+    "focus": "50% 40%"
+   }
+  ]
+ },
+ "siargao": {
+  "highlights": [
+   {
+    "t": "'필리핀 서핑의 수도'로 불리는 섬",
+    "src": "https://en.wikipedia.org/wiki/Siargao"
+   },
+   {
+    "t": "클라우드 나인: 두껍고 속이 빈 튜브 파도로 유명한 오른쪽 리프 브레이크",
+    "src": "https://en.wikipedia.org/wiki/Siargao"
+   },
+   {
+    "t": "긴 보드워크를 걸어 배 없이 포인트까지 감, 끝에 파도 구경용 3층 전망대",
+    "src": "https://en.wikipedia.org/wiki/Siargao"
+   },
+   {
+    "t": "매년 국내외 서핑 대회 '시아르가오 컵' 개최",
+    "src": "https://en.wikipedia.org/wiki/Siargao"
+   },
+   {
+    "t": "워낙 붐벼서 '크라우드 나인'이라는 별명까지 붙음",
+    "src": "https://en.wikipedia.org/wiki/Siargao"
+   }
+  ],
+  "season": {
+   "t": "서핑 최적 8~12월(남서 몬순 '하바갓' 때 바람이 육지에서 바다로 붊)",
+   "src": "https://en.wikipedia.org/wiki/Siargao"
+  },
+  "photos": [
+   {
+    "url": "https://images.unsplash.com/photo-1721301084193-3ceb0ec20a8d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMDk2NTUwfDB8MXxzZWFyY2h8M3x8Q2xvdWQlMjA5JTIwU2lhcmdhb3xlbnwwfHx8fDE3OTYxODkzOTh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+    "page": "https://unsplash.com/photos/a-view-of-the-ocean-from-the-shore-of-a-beach-vx7ps4WNkxY",
+    "author": "Darwin Trinidad",
+    "authorUrl": "https://unsplash.com/@darwintrinidad",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "caption": "클라우드 나인 보드워크 전망대와 파도",
+    "focus": "60% 50%",
+    "src": "unsplash"
+   },
+   {
+    "url": "https://images.unsplash.com/photo-1519855079734-7f171f9c2af8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMDk2NTUwfDB8MXxzZWFyY2h8NXx8Q2xvdWQlMjA5JTIwU2lhcmdhb3xlbnwwfHx8fDE3OTYxODkzOTh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+    "page": "https://unsplash.com/photos/birds-eye-view-of-dock-on-body-of-water-u6JASMpSHZU",
+    "author": "Joel Vodell",
+    "authorUrl": "https://unsplash.com/@joelvodell",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "caption": "하늘에서 본 클라우드 나인 보드워크",
+    "focus": "50% 50%",
+    "src": "unsplash"
+   },
+   {
+    "url": "https://images.unsplash.com/photo-1725357347354-12478ffe10ee?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMDk2NTUwfDB8MXxzZWFyY2h8OXx8Q2xvdWQlMjA5JTIwU2lhcmdhb3xlbnwwfHx8fDE3OTYxODkzOTh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+    "page": "https://unsplash.com/photos/a-person-walking-on-a-beach-with-palm-trees-Z3U2trGyhkQ",
+    "author": "Mario Man",
+    "authorUrl": "https://unsplash.com/@marioman93",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "caption": "투아손 포인트 해변",
+    "focus": "50% 50%",
+    "src": "unsplash"
+   }
+  ]
+ },
+ "padang-padang": {
+  "highlights": [
+   {
+    "t": "'발리의 파이프라인'이라 불리는 왼쪽 파도 '파당파당 레프트'",
+    "src": "https://en.wikipedia.org/wiki/Padang_Padang_Beach"
+   },
+   {
+    "t": "조건이 맞으면 세계 5대 서핑 포인트로 꼽힘",
+    "src": "https://en.wikipedia.org/wiki/Padang_Padang_Beach"
+   },
+   {
+    "t": "매년 튜브 라이딩 대회 '립컬 컵 파당파당' 개최",
+    "src": "https://en.wikipedia.org/wiki/Padang_Padang_Beach"
+   },
+   {
+    "t": "울루와뚜·빙인·임파서블스 등 상급자용 리프 레프트가 한 해안에 줄지어 있음",
+    "src": "https://wewave.surf/guides/bali-surf-guide"
+   }
+  ],
+  "season": {
+   "t": "건기 4~10월 남동 무역풍이 바다 쪽으로 불어 최적(파당파당은 큰 너울이 오는 6~8월이 절정) · 우기 11~3월 서풍에 서해안 파도 흐트러짐",
+   "src": "https://www.balisurfingcamp.com/blog/bali-surf-seasons-guide"
+  },
+  "photos": [
+   {
+    "url": "img/places/padang-padang-1.jpg",
+    "page": "https://pixabay.com/photos/beach-sunny-sky-bali-2632765/",
+    "author": "rohitink",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "파당파당 해변",
+    "focus": "50% 60%",
+    "src": "pixabay"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Uluwatu_bingin_balangan_bali_travel_photos_wokshots-8813.jpg/960px-Uluwatu_bingin_balangan_bali_travel_photos_wokshots-8813.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Uluwatu_bingin_balangan_bali_travel_photos_wokshots-8813.jpg",
+    "author": "Wokshots",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "울루와뚜 절벽 아래 밀려드는 파도",
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Uluwatu_surf_break_landscape_photo_bali_travel_photos_wokshots.jpg/960px-Uluwatu_surf_break_landscape_photo_bali_travel_photos_wokshots.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Uluwatu_surf_break_landscape_photo_bali_travel_photos_wokshots.jpg",
+    "author": "Wokshots",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "울루와뚜 서핑 브레이크",
+    "focus": "50% 60%"
+   }
+  ]
+ },
+ "canggu": {
+  "highlights": [
+   {
+    "t": "발리에서 드물게 롱보드 타기 좋은 서핑 포인트",
+    "src": "https://en.wikipedia.org/wiki/Canggu"
+   },
+   {
+    "t": "에코 비치·바투 볼롱·베라와 등 해변 9곳이 이어짐",
+    "src": "https://en.wikipedia.org/wiki/Canggu"
+   },
+   {
+    "t": "1990년 마을과 서핑 공동체가 국제 서핑 대회를 열며 관광이 시작됨",
+    "src": "https://en.wikipedia.org/wiki/Canggu"
+   },
+   {
+    "t": "매년 싱글핀 롱보드 대회가 열림(데우스 엑스 마키나)",
+    "src": "https://en.wikipedia.org/wiki/Canggu"
+   }
+  ],
+  "season": {
+   "t": "건기 4~10월(6~8월 파도 가장 큼) · 우기 11~3월 서풍이 육지 쪽으로 불어 파도 작고 들쭉날쭉",
+   "src": "https://mojosurf.com/blog/best-time-to-surf-bali"
+  },
+  "photos": [
+   {
+    "url": "img/places/canggu-1.jpg",
+    "page": "https://pixabay.com/photos/beach-dusk-people-vacation-leisure-5548446/",
+    "author": "Peggy_Marco",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "해 질 녘 짱구 해변",
+    "focus": "50% 60%",
+    "src": "pixabay"
+   },
+   {
+    "url": "https://images.unsplash.com/photo-1564221549673-b43c122d1c29?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMDk2NTUwfDB8MXxzZWFyY2h8MXx8Q2FuZ2d1JTIwYmVhY2h8ZW58MHx8fHwxNzk2MTg5NDM2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+    "page": "https://unsplash.com/photos/person-surfing-on-body-of-water-during-golden-hour--TA-2O1XIQo",
+    "author": "Kaspars Upmanis",
+    "authorUrl": "https://unsplash.com/@upmanis",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "caption": "짱구의 서퍼",
+    "focus": "50% 55%",
+    "src": "unsplash"
+   },
+   {
+    "url": "https://images.unsplash.com/photo-1670241677236-88a4d6da71b4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMDk2NTUwfDB8MXxzZWFyY2h8NXx8Q2FuZ2d1JTIwYmVhY2h8ZW58MHx8fHwxNzk2MTg5NDM2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+    "page": "https://unsplash.com/photos/a-sunset-over-the-ocean-a0tK9eKaA9E",
+    "author": "Lesya Soboleva",
+    "authorUrl": "https://unsplash.com/@lesyasoboleva",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "caption": "짱구 바다의 노을",
+    "focus": "50% 50%",
+    "src": "unsplash"
+   },
+   {
+    "url": "https://images.unsplash.com/photo-1578726707335-a01c2679b263?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMDk2NTUwfDB8MXxzZWFyY2h8MTR8fENhbmdndSUyMGJlYWNofGVufDB8fHx8MTc5NjE4OTQzNnww&ixlib=rb-4.1.0&q=80&w=1080",
+    "page": "https://unsplash.com/photos/assorted-color-surfboards-MdKJ0JNiy-k",
+    "author": "Sergey Chuprin",
+    "authorUrl": "https://unsplash.com/@creati8e",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "caption": "짱구 베라와 해변의 서핑보드 대여점",
+    "focus": "50% 55%",
+    "src": "unsplash"
+   }
+  ]
+ },
+ "kuta-bali": {
+  "highlights": [
+   {
+    "t": "1960년대부터 좋은 파도로 서퍼가 모여든 해변",
+    "src": "https://en.wikipedia.org/wiki/Kuta,_Bali"
+   },
+   {
+    "t": "파도가 꾸준해 서핑 인기, 공항과 가까움",
+    "src": "https://en.wikipedia.org/wiki/Kuta,_Bali"
+   },
+   {
+    "t": "우기에는 쓰레기·플라스틱이 해변으로 밀려옴",
+    "src": "https://en.wikipedia.org/wiki/Kuta,_Bali"
+   }
+  ],
+  "season": {
+   "t": "건기 4~10월 남동 무역풍이 바다 쪽으로 불어 서해안 파도 정돈 · 우기 11~3월 서풍에 서해안 파도 흐트러짐",
+   "src": "https://wewave.surf/guides/bali-surf-guide"
+  },
+  "photos": [
+   {
+    "url": "https://images.unsplash.com/photo-1567520595865-0da8e017f2c3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMDk2NTUwfDB8MXxzZWFyY2h8M3x8S3V0YSUyMEJlYWNoJTIwQmFsaXxlbnwwfHx8fDE3OTYxODk0NDJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+    "page": "https://unsplash.com/photos/man-riding-surfboard-BZit_RzWwxk",
+    "author": "George Bakos",
+    "authorUrl": "https://unsplash.com/@georgebakos",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "caption": "꾸따 해변의 서퍼",
+    "focus": "50% 55%",
+    "src": "unsplash"
+   },
+   {
+    "url": "img/places/kuta-bali-1.jpg",
+    "page": "https://pixabay.com/photos/pantai-kuta-bali-indonesia-beach-210867/",
+    "author": "astama81",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "꾸따 해변 파라솔과 모래사장",
+    "focus": "50% 60%",
+    "src": "pixabay"
+   },
+   {
+    "url": "img/places/kuta-bali-2.jpg",
+    "page": "https://pixabay.com/photos/beach-sunset-kuta-beach-bali-island-5111606/",
+    "author": "NguyenDo",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "해 질 녘 꾸따 해변",
+    "focus": "50% 60%",
+    "src": "pixabay"
+   },
+   {
+    "url": "img/places/kuta-bali-3.jpg",
+    "page": "https://pixabay.com/photos/sunset-kuta-beach-kuta-indonesia-6944554/",
+    "author": "ignartonosbg",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "꾸따 해변 노을 속 사람들",
+    "focus": "50% 60%",
+    "src": "pixabay"
+   }
+  ]
+ },
+ "hikkaduwa": {
+  "highlights": [
+   {
+    "t": "스리랑카 남서 해안의 서핑 마을, 서핑 스팟이 여럿",
+    "src": "https://en.wikipedia.org/wiki/Hikkaduwa"
+   },
+   {
+    "t": "얕은 모래 바닥 파도·A자 파도·항구 옆 파도·빠른 왼쪽 파도까지 다양",
+    "src": "https://en.wikipedia.org/wiki/Hikkaduwa"
+   },
+   {
+    "t": "남쪽 나리가마 해변은 3km 넓은 모래사장, 서핑 스팟 여럿",
+    "src": "https://en.wikipedia.org/wiki/Hikkaduwa"
+   },
+   {
+    "t": "초보용 비치 브레이크와 상급자용 리프가 함께 있음",
+    "src": "https://lankanstays.com/blog/sri-lanka-surf-season-guide"
+   }
+  ],
+  "season": {
+   "t": "서핑 철 11~4월(1~2월 가장 꾸준, 서퍼 수천 명) · 5~9월 남서 몬순에 남서 해안 파도 흐트러짐",
+   "src": "https://lankanstays.com/blog/sri-lanka-surf-season-guide"
+  },
+  "photos": [
+   {
+    "url": "img/places/hikkaduwa-1.jpg",
+    "page": "https://pixabay.com/photos/hikkaduwa-sri-lanka-sunset-beach-2362239/",
+    "author": "lapping",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "해 질 녘 히카두와 해변",
+    "focus": "50% 50%",
+    "src": "pixabay"
+   }
+  ]
+ },
+ "weligama": {
+  "highlights": [
+   {
+    "t": "'모래 마을'이라는 이름처럼 넓은 모래 만",
+    "src": "https://en.wikipedia.org/wiki/Weligama"
+   },
+   {
+    "t": "모래 바닥 비치 브레이크라 스리랑카에서 초보가 배우기 가장 쉬운 곳",
+    "src": "https://lankanstays.com/blog/sri-lanka-surf-season-guide"
+   },
+   {
+    "t": "서핑 스쿨과 보드 대여점이 만 전체에 많음",
+    "src": "https://www.surfolio.com/surfing-in-sri-lanka-a-locals-guide"
+   },
+   {
+    "t": "장대 위에 앉아 낚시하는 '스틸트 피셔맨'으로 유명",
+    "src": "https://en.wikipedia.org/wiki/Weligama"
+   }
+  ],
+  "season": {
+   "t": "서핑 철 11~4월(1~2월 가장 꾸준) · 5~9월 남서 몬순에 바람이 육지 쪽으로 불어 파도 흐트러짐 · 10월은 어중간",
+   "src": "https://lankanstays.com/blog/sri-lanka-surf-season-guide"
+  },
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Weligama_beach_%283%29.jpg/960px-Weligama_beach_%283%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Weligama_beach_(3).jpg",
+    "author": "PIERRE ANDRE LECLERCQ",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "웰리가마 만의 바다",
+    "km": 0.8,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://images.unsplash.com/photo-1776337109750-c128280d19f3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMDk2NTUwfDB8MXxzZWFyY2h8MTF8fFdlbGlnYW1hJTIwc3VyZnxlbnwwfHx8fDE3OTYxODk0NzJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+    "page": "https://unsplash.com/photos/surfboards-neatly-arranged-at-suddas-surf-school-jqAQY-Kf3hQ",
+    "author": "Zoshua Colah",
+    "authorUrl": "https://unsplash.com/@zoshuacolah",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "caption": "웰리가마 해변의 서핑 스쿨",
+    "focus": "50% 55%",
+    "src": "unsplash"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/26526281.wlg.jpg/960px-26526281.wlg.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:26526281.wlg.jpg",
+    "author": "Annelicious i",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "웰리가마 해변의 어선들",
+    "focus": "50% 55%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Weligama_beach_%286%29.jpg/960px-Weligama_beach_%286%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Weligama_beach_(6).jpg",
+    "author": "PIERRE ANDRE LECLERCQ",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "웰리가마 해변의 아웃리거 카누",
+    "km": 0.8,
+    "focus": "50% 55%"
+   },
+   {
+    "url": "https://images.unsplash.com/photo-1793795593385-c36a13fcd479?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMDk2NTUwfDB8MXxzZWFyY2h8MTV8fFdlbGlnYW1hJTIwc3VyZnxlbnwwfHx8fDE3OTYxODk0NzJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+    "page": "https://unsplash.com/photos/stormy-beach-with-palm-trees-VvOD2yNJm6w",
+    "author": "Zoshua Colah",
+    "authorUrl": "https://unsplash.com/@zoshuacolah",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "caption": "저녁의 웰리가마 해변",
+    "focus": "50% 60%",
+    "src": "unsplash"
+   }
+  ]
+ },
+ "arugam-bay": {
+  "highlights": [
+   {
+    "t": "스리랑카에서 유일한 국제 서핑 대회 개최지",
+    "src": "https://en.wikipedia.org/wiki/Arugam_Bay"
+   },
+   {
+    "t": "2004년 이후 스리랑카 국제 서핑 대회 대부분이 열림(2019 So Sri Lanka Pro 등)",
+    "src": "https://en.wikipedia.org/wiki/Arugam_Bay"
+   },
+   {
+    "t": "곶을 돌아 길게 이어지는 오른쪽 포인트 파도 '메인 포인트'",
+    "src": "https://lankanstays.com/blog/sri-lanka-surf-season-guide"
+   },
+   {
+    "t": "위스키 포인트·피넛 팜·엘리펀트 록 등 주변 포인트가 덜 붐빔",
+    "src": "https://ninefootstudio.com/en-us/blogs/journal/surfing-sri-lanka-some-of-the-best-surf-spots-on-the-island"
+   }
+  ],
+  "season": {
+   "t": "서핑 철 5~9월(7~8월 절정, 아침마다 바다 쪽 바람) · 10~4월은 거의 파도가 없음",
+   "src": "https://ninefootstudio.com/en-us/blogs/journal/surfing-sri-lanka-some-of-the-best-surf-spots-on-the-island"
+  },
+  "photos": [
+   {
+    "url": "https://images.unsplash.com/photo-1507296993015-167a20c29988?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMDk2NTUwfDB8MXxzZWFyY2h8NXx8QXJ1Z2FtJTIwQmF5fGVufDB8fHx8MTc5NjE4OTQ5N3ww&ixlib=rb-4.1.0&q=80&w=1080",
+    "page": "https://unsplash.com/photos/aerial-view-of-people-on-shoreline-J7LiHL7jAgU",
+    "author": "Etienne Boulanger",
+    "authorUrl": "https://unsplash.com/@etienneblg",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "caption": "하늘에서 본 아루감 베이 해변과 어선들",
+    "focus": "50% 50%",
+    "src": "unsplash"
+   },
+   {
+    "url": "https://images.unsplash.com/photo-1657946857561-f42916b66712?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMDk2NTUwfDB8MXxzZWFyY2h8MTB8fEFydWdhbSUyMEJheXxlbnwwfHx8fDE3OTYxODk0OTd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+    "page": "https://unsplash.com/photos/a-beach-with-a-sunset-aksPgTprHlo",
+    "author": "Isuru Ranasinha",
+    "authorUrl": "https://unsplash.com/@isuru18",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "caption": "해 질 녘 아루감 베이",
+    "focus": "50% 55%",
+    "src": "unsplash"
+   },
+   {
+    "url": "https://images.unsplash.com/photo-1620370053209-be66e35a1ea6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMDk2NTUwfDB8MXxzZWFyY2h8MTR8fEFydWdhbSUyMEJheXxlbnwwfHx8fDE3OTYxODk0OTd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+    "page": "https://unsplash.com/photos/aerial-view-of-beach-during-daytime-ARriDbkl_eU",
+    "author": "Udara Karunarathna",
+    "authorUrl": "https://unsplash.com/@itsmepodda",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "caption": "하늘에서 본 아루감 베이 파도",
+    "focus": "50% 50%",
+    "src": "unsplash"
+   }
+  ]
+ },
+ "mauna-kea": {
+  "highlights": [
+   {
+    "t": "해발 4,207m, 대기 속 수증기 대부분보다 높은 곳",
+    "src": "https://en.wikipedia.org/wiki/Mauna_Kea_Observatories"
+   },
+   {
+    "t": "빛 공해가 적고 대기 흔들림이 적어 관측 조건이 거의 이상적",
+    "src": "https://en.wikipedia.org/wiki/Mauna_Kea_Observatories"
+   },
+   {
+    "t": "스바루·켁·제미니 북쪽 등 13대 망원경이 모인 '천문 구역'",
+    "src": "https://en.wikipedia.org/wiki/Mauna_Kea_Observatories"
+   },
+   {
+    "t": "하와이 원주민 문화에서 중요한 땅이라 새 망원경 건설은 논쟁 중",
+    "src": "https://en.wikipedia.org/wiki/Mauna_Kea_Observatories"
+   }
+  ],
+  "photos": [
+   {
+    "url": "img/places/mauna-kea-1.jpg",
+    "page": "https://pixabay.com/photos/telescope-observatory-astronomy-sky-3280034/",
+    "author": "Justinite",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "구름 위 마우나케아 천문대 돔",
+    "focus": "50% 55%",
+    "src": "pixabay"
+   },
+   {
+    "url": "img/places/mauna-kea-2.jpg",
+    "page": "https://pixabay.com/photos/telescope-sky-outdoors-observatory-3282994/",
+    "author": "Justinite",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "해 질 녘 마우나케아 정상 천문대",
+    "focus": "50% 55%",
+    "src": "pixabay"
+   },
+   {
+    "url": "https://images.unsplash.com/photo-1586075522486-aafc28bc4e75?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMDk2NTUwfDB8MXxzZWFyY2h8N3x8TWF1bmElMjBLZWElMjBPYnNlcnZhdG9yaWVzfGVufDB8fHx8MTc5NjE4OTUwOHww&ixlib=rb-4.1.0&q=80&w=1080",
+    "page": "https://unsplash.com/photos/white-dome-building-under-blue-sky-during-daytime-eLjFKlrv3iU",
+    "author": "Alex Eckermann",
+    "authorUrl": "https://unsplash.com/@alexeckermann",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "caption": "마우나케아 정상의 천문대들",
+    "focus": "50% 50%",
+    "src": "unsplash"
+   },
+   {
+    "url": "img/places/mauna-kea-3.jpg",
+    "page": "https://pixabay.com/photos/mauna-kea-hawaii-summit-telescope-2262288/",
+    "author": "doctor-a",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "마우나케아 켁 천문대",
+    "focus": "50% 50%",
+    "src": "pixabay"
+   },
+   {
+    "url": "img/places/mauna-kea-4.jpg",
+    "page": "https://pixabay.com/photos/mauna-kea-hawaii-panorama-landscape-4937201/",
+    "author": "C1ri",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "마우나케아 정상에서 본 구름바다 해돋이",
+    "focus": "50% 60%",
+    "src": "pixabay"
+   }
+  ]
+ },
+ "tekapo": {
+  "highlights": [
+   {
+    "t": "2012년 지정된 아오라키 매켄지 국제 밤하늘 보호구역(4,367㎢)의 중심",
+    "src": "https://en.wikipedia.org/wiki/Aoraki_Mackenzie_International_Dark_Sky_Reserve"
+   },
+   {
+    "t": "보틀 등급 2의 아주 어두운 하늘",
+    "src": "https://en.wikipedia.org/wiki/Aoraki_Mackenzie_International_Dark_Sky_Reserve"
+   },
+   {
+    "t": "1981년부터 조명 규제를 지켜 온 지역",
+    "src": "https://en.wikipedia.org/wiki/Aoraki_Mackenzie_International_Dark_Sky_Reserve"
+   },
+   {
+    "t": "뉴질랜드 대표 연구 천문대인 마운트 존 천문대가 있음",
+    "src": "https://en.wikipedia.org/wiki/Aoraki_Mackenzie_International_Dark_Sky_Reserve"
+   },
+   {
+    "t": "호수 해발 710m",
+    "src": "https://en.wikipedia.org/wiki/Lake_Tekapo"
+   }
+  ],
+  "photos": [
+   {
+    "url": "img/places/tekapo-1.jpg",
+    "page": "https://pixabay.com/photos/new-zealand-lake-tekapo-3897604/",
+    "author": "igorelick",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "선한 목자의 교회 위 은하수",
+    "focus": "50% 45%",
+    "src": "pixabay"
+   },
+   {
+    "url": "https://images.unsplash.com/photo-1677932394762-64ff2b2250be?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMDk2NTUwfDB8MXxzZWFyY2h8M3x8TGFrZSUyMFRla2FwbyUyMG5pZ2h0fGVufDB8fHx8MTc5NjE4OTUxOXww&ixlib=rb-4.1.0&q=80&w=1080",
+    "page": "https://unsplash.com/photos/a-house-with-a-pink-and-green-aurora-light-in-the-background-zVzu0F9z44I",
+    "author": "Sebastian Knoll",
+    "authorUrl": "https://unsplash.com/@skenb",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "caption": "선한 목자의 교회 위 남극광",
+    "focus": "50% 55%",
+    "src": "unsplash"
+   },
+   {
+    "url": "https://images.unsplash.com/photo-1787384765977-00e671a78f6c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMDk2NTUwfDB8MXxzZWFyY2h8NHx8TGFrZSUyMFRla2FwbyUyMG5pZ2h0fGVufDB8fHx8MTc5NjE4OTUxOXww&ixlib=rb-4.1.0&q=80&w=1080",
+    "page": "https://unsplash.com/photos/milky-way-over-dark-lake-2_eemSClWhk",
+    "author": "Samuel Harrington",
+    "authorUrl": "https://unsplash.com/@sam648",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "caption": "테카포 수로 위 은하수",
+    "focus": "50% 45%",
+    "src": "unsplash"
+   },
+   {
+    "url": "img/places/tekapo-2.jpg",
+    "page": "https://pixabay.com/photos/church-lake-building-architecture-2464899/",
+    "author": "TheDigitalArtist",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "해 질 녘 테카포 호숫가 교회",
+    "focus": "50% 60%",
+    "src": "pixabay"
+   },
+   {
+    "url": "img/places/tekapo-3.jpg",
+    "page": "https://pixabay.com/photos/new-zealand-lake-tekapo-reflections-1738275/",
+    "author": "12019",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "가을 테카포 호수",
+    "focus": "50% 55%",
+    "src": "pixabay"
+   }
+  ]
+ },
+ "ishigaki-kabira-bay": {
+  "highlights": [
+   {
+    "t": "국가 명승 '가비라만과 오모토다케'로 지정된 만",
+    "src": "https://kunishitei.bunka.go.jp/heritage/detail/401/3071"
+   }
+  ],
+  "photos": [
+   {
+    "url": "https://images.unsplash.com/photo-1645610115316-dc38e31a1e9b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMDk2NTUwfDB8MXxzZWFyY2h8MXx8S2FiaXJhJTIwQmF5fGVufDB8fHx8MTc5NjE4OTM4NHww&ixlib=rb-4.1.0&q=80&w=1080",
+    "page": "https://unsplash.com/photos/a-group-of-boats-that-are-sitting-in-the-water-uvNQOFjqjns",
+    "author": "Roméo A.",
+    "authorUrl": "https://unsplash.com/@gronemo",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "caption": "카비라만의 유리바닥 보트들",
+    "focus": "50% 60%",
+    "src": "unsplash"
+   }
+  ]
+ },
+ "coron-wrecks": {
+  "highlights": [
+   {
+    "t": "코론만에 2차대전 일본 함선 등 난파선 다이빙 포인트 10곳",
+    "src": "https://en.wikipedia.org/wiki/Coron_Island"
+   },
+   {
+    "t": "난파선 수심은 6m부터 46m까지 다양",
+    "src": "https://en.wikipedia.org/wiki/Coron_Island"
+   },
+   {
+    "t": "대표 난파선: 아키쓰시마·이라코·오키카와마루·코교마루 등",
+    "src": "https://en.wikipedia.org/wiki/Coron_Island"
+   },
+   {
+    "t": "배러쿠다 호수: 내려갈수록 38℃ 넘게 따뜻해지는 수온약층",
+    "src": "https://en.wikipedia.org/wiki/Coron_Island"
+   }
+  ],
+  "season": {
+   "t": "건기 11~5월 물 맑고 바다 잔잔(12~2월 성수기) · 우기 6~10월 너울로 섬 사이 이동 힘들 때 많음",
+   "src": "https://www.philippinesdiveandtravel.com/post/philippines-diving-season-when-to-go-and-where"
+  },
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Ship_Wreck_Coron_Palawan%2C_Philippines_09.jpg/960px-Ship_Wreck_Coron_Palawan%2C_Philippines_09.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Ship_Wreck_Coron_Palawan,_Philippines_09.jpg",
+    "author": "Ryan Sia",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "코론 아키쓰시마 난파선 포인트의 물고기 떼",
+    "km": 13.8,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Jap_1TL_Standardschiff_Okikawa_Maru.jpg/960px-Jap_1TL_Standardschiff_Okikawa_Maru.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Jap_1TL_Standardschiff_Okikawa_Maru.jpg",
+    "author": "Unknown (probably Imperial Japanese Army)",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "caption": "가라앉기 전의 오키카와마루(2차대전 당시)",
+    "focus": "50% 55%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Coral_%26_Limestone%2C_Coron_Island%2C_Palawan%2C_Philippines.jpg/960px-Coral_%26_Limestone%2C_Coron_Island%2C_Palawan%2C_Philippines.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Coral_%26_Limestone,_Coron_Island,_Palawan,_Philippines.jpg",
+    "author": "Ray in Manila",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "caption": "코론섬 석회암 절벽과 산호",
+    "km": 10.6,
+    "focus": "50% 55%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/A_Beach_in_Limestone._Coron%2C_Palawan%2C_Philippines.jpg/960px-A_Beach_in_Limestone._Coron%2C_Palawan%2C_Philippines.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:A_Beach_in_Limestone._Coron,_Palawan,_Philippines.jpg",
+    "author": "Ray in Manila",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "caption": "코론섬 석회암 사이 해변",
+    "focus": "50% 55%"
+   }
+  ]
+ },
+ "komodo-manta-point": {
+  "highlights": [
+   {
+    "t": "코모도 국립공원은 해양 생물 다양성이 높아 다이빙 인기",
+    "src": "https://en.wikipedia.org/wiki/Komodo_National_Park"
+   },
+   {
+    "t": "중부 코모도는 연중 다이빙 가능",
+    "src": "https://www.oceanearthtravels.com/scuba-diving/diving-indonesia-rainy-season"
+   }
+  ],
+  "season": {
+   "t": "건기 4~11월 바다 잔잔·시야 좋음 · 우기 12~3월 비가 잦지만 다이빙은 계속되고 남쪽은 만타 철",
+   "src": "https://www.scubalo.com/blogs/best-time-to-dive-indonesia"
+  },
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/A_Flying_Manta_ray.jpg/960px-A_Flying_Manta_ray.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:A_Flying_Manta_ray.jpg",
+    "author": "Siharaditia",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "코모도 만타 포인트에서 조류를 거슬러 먹이 걸러 먹는 만타",
+    "focus": "50% 55%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Taka_Makasar%2C_Flores%2C_NTT_%281%29.jpg/960px-Taka_Makasar%2C_Flores%2C_NTT_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Taka_Makasar,_Flores,_NTT_(1).jpg",
+    "author": "Stepgun",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "만타 포인트 옆 타카 마카사르 앞바다의 배들",
+    "km": 4.7,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Beautiful_Taka_Makassar_Island.jpg/960px-Beautiful_Taka_Makassar_Island.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Beautiful_Taka_Makassar_Island.jpg",
+    "author": "Nickoasmara",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "하늘에서 본 타카 마카사르 모래섬",
+    "km": 4.6,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Taka_Makasar%2C_Flores%2C_NTT.jpg/960px-Taka_Makasar%2C_Flores%2C_NTT.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Taka_Makasar,_Flores,_NTT.jpg",
+    "author": "Stepgun",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "타카 마카사르 주변 바다",
+    "km": 4.9,
+    "focus": "50% 50%"
+   }
+  ]
+ },
+ "uluru": {
+  "highlights": [
+   {
+    "t": "평원 위로 348m 솟은 사암 덩어리(해발 863m), 둘레 9.4km",
+    "src": "https://en.wikipedia.org/wiki/Uluru"
+   },
+   {
+    "t": "해 뜰 때와 질 때 붉게 빛나며 색이 바뀌어 보임",
+    "src": "https://en.wikipedia.org/wiki/Uluru"
+   },
+   {
+    "t": "아낭우족의 성지이자 유네스코 세계유산",
+    "src": "https://en.wikipedia.org/wiki/Uluru"
+   },
+   {
+    "t": "겨울(6~7월) 평균 최저 4.7℃, 여름(12~1월) 평균 최고 37.8℃",
+    "src": "https://en.wikipedia.org/wiki/Uluru"
+   }
+  ],
+  "photos": [
+   {
+    "url": "https://images.unsplash.com/photo-1526454762460-4176c93137a7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMDk2NTUwfDB8MXxzZWFyY2h8M3x8VWx1cnUlMjBuaWdodHxlbnwwfHx8fDE3OTYxODk1NDB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+    "page": "https://unsplash.com/photos/uluru-australia-p9AutezahoE",
+    "author": "Eugenie Lai",
+    "authorUrl": "https://unsplash.com/@eugenielwy",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "caption": "해 진 뒤 별이 뜬 울루루",
+    "focus": "50% 70%",
+    "src": "unsplash"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/The_Rising_Milky_Way_over_Uluru.jpg/960px-The_Rising_Milky_Way_over_Uluru.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:The_Rising_Milky_Way_over_Uluru.jpg",
+    "author": "Eddie Yip",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "caption": "울루루 위로 떠오르는 은하수",
+    "km": 3.3,
+    "focus": "50% 55%"
+   },
+   {
+    "url": "img/places/uluru-1.jpg",
+    "page": "https://pixabay.com/photos/uluru-australia-monolith-2058380/",
+    "author": "Walkerssk",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "붉게 빛나는 울루루",
+    "focus": "50% 55%",
+    "src": "pixabay"
+   },
+   {
+    "url": "https://images.unsplash.com/photo-1791294090647-7a9b18b92cb6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMDk2NTUwfDB8MXxzZWFyY2h8MTJ8fFVsdXJ1JTIwbmlnaHR8ZW58MHx8fHwxNzk2MTg5NTQwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+    "page": "https://unsplash.com/photos/uluru-rock-formation-under-full-moon-IA_zxjTqZIM",
+    "author": "Welmoed Wigarda",
+    "authorUrl": "https://unsplash.com/@_welmoed_",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "caption": "보름달과 울루루",
+    "focus": "50% 55%",
+    "src": "unsplash"
+   },
+   {
+    "url": "img/places/uluru-2.jpg",
+    "page": "https://pixabay.com/photos/uluru-ayers-rock-australia-outback-1076323/",
+    "author": "walesjacqueline",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "하늘에서 본 울루루",
+    "focus": "50% 50%",
+    "src": "pixabay"
+   }
+  ]
+ },
+ "bryce-canyon": {
+  "highlights": [
+   {
+    "t": "이름과 달리 협곡이 아니라 고원 동쪽의 거대한 원형극장 지형들",
+    "src": "https://en.wikipedia.org/wiki/Bryce_Canyon_National_Park"
+   },
+   {
+    "t": "서리와 침식으로 생긴 최고 60m의 돌기둥 '후두'",
+    "src": "https://en.wikipedia.org/wiki/Bryce_Canyon_National_Park"
+   },
+   {
+    "t": "가장자리 해발 2,400~2,700m, 최고점 레인보 포인트 2,775m",
+    "src": "https://en.wikipedia.org/wiki/Bryce_Canyon_National_Park"
+   },
+   {
+    "t": "2019년 국제 다크스카이 파크 지정",
+    "src": "https://en.wikipedia.org/wiki/Bryce_Canyon_National_Park"
+   }
+  ],
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Bryce_Canyon_National_Park_under_that_stars.jpg/960px-Bryce_Canyon_National_Park_under_that_stars.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Bryce_Canyon_National_Park_under_that_stars.jpg",
+    "author": "AnthonyTPope",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "나바호 트레일 후두 위 은하수",
+    "focus": "50% 50%"
+   },
+   {
+    "url": "img/places/bryce-canyon-1.jpg",
+    "page": "https://pixabay.com/photos/fairyland-canyon-utah-park-1632749/",
+    "author": "derwiki",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "페어리랜드 캐니언 위 은하수",
+    "focus": "50% 50%",
+    "src": "pixabay"
+   },
+   {
+    "url": "https://images.unsplash.com/photo-1787071662910-794e05564091?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMDk2NTUwfDB8MXxzZWFyY2h8Mnx8QnJ5Y2UlMjBDYW55b24lMjBuaWdodCUyMHNreXxlbnwwfHx8fDE3OTYxODk1NzB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+    "page": "https://unsplash.com/photos/milky-way-over-dark-rocky-ridge-MQOjwLUHOus",
+    "author": "Abhinav Choudhary",
+    "authorUrl": "https://unsplash.com/@choudhary_abhinav",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "caption": "선셋 포인트 능선 위 은하수",
+    "focus": "50% 60%",
+    "src": "unsplash"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Bryce_Point%2C_Bryce_Canyon_National_Park_%282519290513%29.jpg/960px-Bryce_Point%2C_Bryce_Canyon_National_Park_%282519290513%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Bryce_Point,_Bryce_Canyon_National_Park_(2519290513).jpg",
+    "author": "Ken Lund from Reno, Nevada, USA",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "caption": "브라이스 포인트에서 본 후두 숲",
+    "km": 3.9,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/BryceCanyon-Amphiteatre1.jpg/960px-BryceCanyon-Amphiteatre1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:BryceCanyon-Amphiteatre1.jpg",
+    "author": "Jean-Christophe BENOIST",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "caption": "브라이스 원형극장",
+    "focus": "50% 50%"
+   }
+  ]
+ },
+ "death-valley-badwater": {
+  "highlights": [
+   {
+    "t": "연 강수 약 48mm인데 증발은 약 3,800mm, 미국에서 증발이 가장 센 곳",
+    "src": "https://en.wikipedia.org/wiki/Badwater_Basin"
+   },
+   {
+    "t": "큰비가 오면 소금 평원에 얕은 임시 호수(맨리 호)가 생김",
+    "src": "https://en.wikipedia.org/wiki/Badwater_Basin"
+   },
+   {
+    "t": "얇은 소금 껍질 아래가 진흙인 곳이 많아 평원 안쪽은 걷기 위험",
+    "src": "https://en.wikipedia.org/wiki/Badwater_Basin"
+   }
+  ],
+  "photos": [
+   {
+    "url": "https://images.unsplash.com/photo-1702353143826-6ee2a1547910?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMDk2NTUwfDB8MXxzZWFyY2h8NXx8QmFkd2F0ZXIlMjBCYXNpbiUyMG5pZ2h0fGVufDB8fHx8MTc5NjE4OTYwM3ww&ixlib=rb-4.1.0&q=80&w=1080",
+    "page": "https://unsplash.com/photos/a-large-body-of-water-surrounded-by-mountains-yz_blCQ-OiQ",
+    "author": "Steve Gribble",
+    "authorUrl": "https://unsplash.com/@steve_g_",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "caption": "물이 고인 배드워터 분지의 노을 반영",
+    "focus": "50% 55%",
+    "src": "unsplash"
+   },
+   {
+    "url": "https://images.unsplash.com/photo-1704955623073-994f624c02e6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMDk2NTUwfDB8MXxzZWFyY2h8NHx8QmFkd2F0ZXIlMjBCYXNpbiUyMG5pZ2h0fGVufDB8fHx8MTc5NjE4OTYwM3ww&ixlib=rb-4.1.0&q=80&w=1080",
+    "page": "https://unsplash.com/photos/a-body-of-water-with-mountains-in-the-background-EezcVgPe_BA",
+    "author": "Oscar Aguilar",
+    "authorUrl": "https://unsplash.com/@creptdesigns",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "caption": "해 뜰 무렵 배드워터 분지",
+    "focus": "50% 55%",
+    "src": "unsplash"
+   },
+   {
+    "url": "img/places/death-valley-badwater-1.jpg",
+    "page": "https://pixabay.com/photos/salt-lake-usa-valley-of-death-518/",
+    "author": "Simon",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "배드워터 분지 소금 평원",
+    "focus": "50% 55%",
+    "src": "pixabay"
+   },
+   {
+    "url": "img/places/death-valley-badwater-2.jpg",
+    "page": "https://pixabay.com/photos/badwater-badwater-basin-salt-pan-4545/",
+    "author": "LoggaWiggler",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "해수면 아래 85.5m 표지판",
+    "focus": "50% 45%",
+    "src": "pixabay"
+   }
+  ]
+ },
+ "valle-de-la-luna": {
+  "highlights": [
+   {
+    "t": "바람과 물이 깎은 돌·모래 지형이 달 표면을 닮음",
+    "src": "https://en.wikipedia.org/wiki/Valle_de_la_Luna_(Chile)"
+   },
+   {
+    "t": "마른 호수 바닥에 소금이 하얗게 덮인 곳",
+    "src": "https://en.wikipedia.org/wiki/Valle_de_la_Luna_(Chile)"
+   },
+   {
+    "t": "해 질 녘 하늘이 분홍에서 보라, 검정으로 바뀌는 풍경",
+    "src": "https://en.wikipedia.org/wiki/Valle_de_la_Luna_(Chile)"
+   },
+   {
+    "t": "건조하고 거친 지형이라 화성 탐사 로봇 시험장으로 쓰임",
+    "src": "https://en.wikipedia.org/wiki/Valle_de_la_Luna_(Chile)"
+   }
+  ],
+  "photos": [
+   {
+    "url": "https://images.unsplash.com/photo-1580413193140-8af6ffa819e1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMDk2NTUwfDB8MXxzZWFyY2h8NXx8dmFsbGUlMjBkZSUyMGxhJTIwbHVuYSUyMGF0YWNhbWF8ZW58MHx8fHwxNzk2MTg5NjE1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+    "page": "https://unsplash.com/photos/brown-rocky-mountain-beside-blue-sea-during-daytime-3MAqgUoStxw",
+    "author": "Alain Bonnardeaux",
+    "authorUrl": "https://unsplash.com/@bonnarda",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "caption": "해 질 녘 달의 계곡",
+    "focus": "50% 55%",
+    "src": "unsplash"
+   },
+   {
+    "url": "https://images.unsplash.com/photo-1508556276387-6aad93b32863?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMDk2NTUwfDB8MXxzZWFyY2h8OHx8dmFsbGUlMjBkZSUyMGxhJTIwbHVuYSUyMGF0YWNhbWF8ZW58MHx8fHwxNzk2MTg5NjE1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+    "page": "https://unsplash.com/photos/aerial-shot-of-desert-TrWxMFWvk4Y",
+    "author": "Jared Verdi",
+    "authorUrl": "https://unsplash.com/@jverdi",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "caption": "달의 계곡 큰 모래 언덕",
+    "focus": "50% 55%",
+    "src": "unsplash"
+   },
+   {
+    "url": "img/places/valle-de-la-luna-1.jpg",
+    "page": "https://pixabay.com/photos/valle-de-la-luna-desert-sunset-5948365/",
+    "author": "rumpelstilzken",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "달의 계곡 바위 지형",
+    "focus": "50% 55%",
+    "src": "pixabay"
+   },
+   {
+    "url": "img/places/valle-de-la-luna-2.jpg",
+    "page": "https://pixabay.com/photos/chile-south-america-desert-673305/",
+    "author": "falco",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "달의 계곡과 뒤편 화산",
+    "focus": "50% 50%",
+    "src": "pixabay"
+   }
+  ]
+ },
+ "sossusvlei": {
+  "highlights": [
+   {
+    "t": "철분이 산화된 주황·붉은 모래 언덕, 오래될수록 더 붉음",
+    "src": "https://en.wikipedia.org/wiki/Sossusvlei"
+   },
+   {
+    "t": "200m 넘는 사구가 많고 가장 높은 '빅 대디'는 약 325m",
+    "src": "https://en.wikipedia.org/wiki/Sossusvlei"
+   },
+   {
+    "t": "듄 45: 세스림에서 45km 지점, 높이 80m",
+    "src": "https://en.wikipedia.org/wiki/Sossusvlei"
+   },
+   {
+    "t": "강물이 몇 년에 한 번 들어올 만큼 비가 드문 사막",
+    "src": "https://en.wikipedia.org/wiki/Sossusvlei"
+   }
+  ],
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/006_Dune_45_in_Sossusvlei_at_sunrise_Photo_by_Giles_Laurent.jpg/960px-006_Dune_45_in_Sossusvlei_at_sunrise_Photo_by_Giles_Laurent.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:006_Dune_45_in_Sossusvlei_at_sunrise_Photo_by_Giles_Laurent.jpg",
+    "author": "Giles Laurent",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "해 뜰 무렵 듄 45",
+    "focus": "40% 55%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/054c_Dead_camel_thorn_trees_in_Deadvlei_Photo_by_Giles_Laurent.jpg/960px-054c_Dead_camel_thorn_trees_in_Deadvlei_Photo_by_Giles_Laurent.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:054c_Dead_camel_thorn_trees_in_Deadvlei_Photo_by_Giles_Laurent.jpg",
+    "author": "Giles Laurent",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "데드블레이의 말라 죽은 낙타가시나무",
+    "focus": "50% 55%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Thorn_Tree_Sossusvlei_Namib_Desert_Namibia_Luca_Galuzzi_2004.JPG/960px-Thorn_Tree_Sossusvlei_Namib_Desert_Namibia_Luca_Galuzzi_2004.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Thorn_Tree_Sossusvlei_Namib_Desert_Namibia_Luca_Galuzzi_2004.JPG",
+    "author": "Luca Galuzzi (Lucag)",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "caption": "소수스블레이의 낙타가시나무",
+    "focus": "50% 55%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Sossusvlei%2C_Namibia%2C_2018-08-06%2C_DD_017.jpg/960px-Sossusvlei%2C_Namibia%2C_2018-08-06%2C_DD_017.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Sossusvlei,_Namibia,_2018-08-06,_DD_017.jpg",
+    "author": "Diego Delso",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "소수스블레이 사구의 그림자",
+    "km": 2.2,
+    "focus": "50% 50%"
+   }
+  ]
+ },
+ "teide": {
+  "highlights": [
+   {
+    "t": "테이데 동쪽 능선에 테이데 천문대 망원경들",
+    "src": "https://en.wikipedia.org/wiki/Teide_National_Park"
+   },
+   {
+    "t": "맑고 건조한 기후, 해발 2,371m 이사냐 관측소 연 일조 약 3,500시간",
+    "src": "https://en.wikipedia.org/wiki/Teide_National_Park"
+   },
+   {
+    "t": "여름날은 대부분 구름 한 점 없는 하늘",
+    "src": "https://en.wikipedia.org/wiki/Teide_National_Park"
+   },
+   {
+    "t": "2007년 '스페인 12대 보물'에 선정",
+    "src": "https://en.wikipedia.org/wiki/Teide_National_Park"
+   }
+  ],
+  "photos": [
+   {
+    "url": "img/places/teide-1.jpg",
+    "page": "https://pixabay.com/photos/park-mountains-tenerife-teide-7670716/",
+    "author": "OleksandrPidvalnyi",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "구름 위 테이데 국립공원 화산 지대",
+    "focus": "50% 55%",
+    "src": "pixabay"
+   },
+   {
+    "url": "img/places/teide-2.jpg",
+    "page": "https://pixabay.com/photos/tajinaste-rojo-blossom-bloom-flower-375700/",
+    "author": "Hans",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "테이데 국립공원의 붉은 타히나스테",
+    "focus": "50% 40%",
+    "src": "pixabay"
+   }
+  ]
+ },
+ "la-palma-roque": {
+  "highlights": [
+   {
+    "t": "10.4m 그란 텔레스코피오 카나리아스 등 북반구 최대급 망원경 단지",
+    "src": "https://en.wikipedia.org/wiki/Roque_de_los_Muchachos_Observatory"
+   },
+   {
+    "t": "해발 2,223m, 1985년 개관",
+    "src": "https://en.wikipedia.org/wiki/Roque_de_los_Muchachos_Observatory"
+   },
+   {
+    "t": "12~4월은 서리가 잦음",
+    "src": "https://en.wikipedia.org/wiki/Roque_de_los_Muchachos_Observatory"
+   }
+  ],
+  "photos": [
+   {
+    "url": "img/places/la-palma-roque-1.jpg",
+    "page": "https://pixabay.com/photos/mountains-building-tree-observatory-6020638/",
+    "author": "FincaLaLunaBaila",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "구름 위 로케 데 로스 무차초스 천문대",
+    "focus": "55% 45%",
+    "src": "pixabay"
+   }
+  ]
+ },
+ "ulleungdo": {
+  "highlights": [
+   {
+    "t": "바다 밑에서 솟은 성층화산의 꼭대기, 최고봉 성인봉 984m",
+    "src": "https://en.wikipedia.org/wiki/Ulleungdo"
+   },
+   {
+    "t": "북쪽 나리분지는 칼데라의 일부로 섬의 유일한 평지",
+    "src": "https://en.wikipedia.org/wiki/Ulleungdo"
+   },
+   {
+    "t": "도동항 근처 바다에서 솟은 30m 현무암 기둥 '촛대바위'",
+    "src": "https://en.wikipedia.org/wiki/Ulleungdo"
+   },
+   {
+    "t": "해안 절벽에서 멀리 독도가 보임",
+    "src": "https://en.wikipedia.org/wiki/Ulleungdo"
+   }
+  ],
+  "photos": [
+   {
+    "url": "img/places/ulleungdo-1.jpg",
+    "page": "https://pixabay.com/photos/sea-nature-travel-exploration-6820192/",
+    "author": "michael-cho",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "태하 전망대에서 본 울릉도 바다",
+    "focus": "50% 55%",
+    "src": "pixabay"
+   },
+   {
+    "url": "img/places/ulleungdo-2.jpg",
+    "page": "https://pixabay.com/photos/coast-ocean-harbor-landscape-3982579/",
+    "author": "phk4412",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "울릉도 항구",
+    "focus": "50% 55%",
+    "src": "pixabay"
+   },
+   {
+    "url": "img/places/ulleungdo-3.jpg",
+    "page": "https://pixabay.com/photos/ulleung-do-island-south-korea-sea-4279043/",
+    "author": "husen_mansurov",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "울릉도 해안 도로와 바다",
+    "focus": "50% 50%",
+    "src": "pixabay"
+   },
+   {
+    "url": "img/places/ulleungdo-4.jpg",
+    "page": "https://pixabay.com/photos/nature-travel-exploration-tourism-6820193/",
+    "author": "michael-cho",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "울릉도 태하 등대",
+    "focus": "50% 55%",
+    "src": "pixabay"
+   }
+  ]
+ },
+ "hallasan": {
+  "highlights": [
+   {
+    "t": "남한 최고봉(1,947m), 제주도 대부분을 이루는 순상화산",
+    "src": "https://en.wikipedia.org/wiki/Hallasan"
+   },
+   {
+    "t": "정상 화구호 백록담: 둘레 최대 약 2km, 깊이 최대 약 100m(계절 따라 다름)",
+    "src": "https://en.wikipedia.org/wiki/Hallasan"
+   },
+   {
+    "t": "백록담은 '흰 사슴 호수'라는 뜻",
+    "src": "https://en.wikipedia.org/wiki/Hallasan"
+   },
+   {
+    "t": "정상 화구 지름 400m 이상",
+    "src": "https://en.wikipedia.org/wiki/Hallasan"
+   }
+  ],
+  "photos": [
+   {
+    "url": "img/places/hallasan-1.jpg",
+    "page": "https://pixabay.com/photos/republic-of-korea-winter-mt-hanlla-801624/",
+    "author": "cubism",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "눈 덮인 백록담 화구",
+    "focus": "50% 55%",
+    "src": "pixabay"
+   },
+   {
+    "url": "img/places/hallasan-2.jpg",
+    "page": "https://pixabay.com/photos/mt-hanlla-jeju-island-snow-winter-1790397/",
+    "author": "kangbch",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "겨울 한라산 정상부를 걷는 등산객",
+    "focus": "50% 60%",
+    "src": "pixabay"
+   }
+  ]
+ },
+ "daecheongbong": {
+  "highlights": [
+   {
+    "t": "설악산 최고봉 1,708m, 남한에서 세 번째로 높은 봉우리",
+    "src": "https://ko.wikipedia.org/wiki/대청봉"
+   },
+   {
+    "t": "일출·일몰로 유명, 날씨 변화가 심하고 몸이 휘청일 만큼 바람이 셈",
+    "src": "https://ko.wikipedia.org/wiki/대청봉"
+   },
+   {
+    "t": "늦가을부터 늦봄까지 눈에 덮임",
+    "src": "https://ko.wikipedia.org/wiki/대청봉"
+   },
+   {
+    "t": "최단 코스는 오색(남설악탐방지원센터)에서 5.0km, 약 4시간",
+    "src": "https://ko.wikipedia.org/wiki/대청봉"
+   },
+   {
+    "t": "공룡능선·화채능선·서북능선이 갈라지는 내설악·외설악 분기점",
+    "src": "https://ko.wikipedia.org/wiki/대청봉"
+   }
+  ],
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Daecheongbong.jpg/960px-Daecheongbong.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Daecheongbong.jpg",
+    "author": "Christophe95",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "대청봉 정상의 등산객들",
+    "km": 0.1,
+    "focus": "50% 45%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Daecheongbong_from_Huiungak.jpg/960px-Daecheongbong_from_Huiungak.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Daecheongbong_from_Huiungak.jpg",
+    "author": "Yoo Chung",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "caption": "희운각 쪽에서 본 대청봉",
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Seoraksan%2C_Daecheongbong%2C_landscape.jpg/960px-Seoraksan%2C_Daecheongbong%2C_landscape.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Seoraksan,_Daecheongbong,_landscape.jpg",
+    "author": "Olga Lipunova",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "caption": "대청봉에서 내려다본 설악산 능선",
+    "focus": "50% 50%"
+   },
+   {
+    "url": "img/places/daecheongbong-1.jpg",
+    "page": "https://pixabay.com/photos/mt-seolark-daecheongbong-peak-370217/",
+    "author": "AD-UP",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "대청봉 해돋이와 구름바다",
+    "focus": "50% 55%",
+    "src": "pixabay"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/%EC%84%A4%EC%95%85%EC%82%B0_%EB%8C%80%EC%B2%AD%EB%B4%89_%EC%A0%95%EC%83%81%EC%84%9D.jpg/960px-%EC%84%A4%EC%95%85%EC%82%B0_%EB%8C%80%EC%B2%AD%EB%B4%89_%EC%A0%95%EC%83%81%EC%84%9D.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:%EC%84%A4%EC%95%85%EC%82%B0_%EB%8C%80%EC%B2%AD%EB%B4%89_%EC%A0%95%EC%83%81%EC%84%9D.jpg",
+    "author": "Wikifairy2",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "caption": "대청봉 정상석",
+    "km": 0.0,
+    "focus": "50% 40%"
+   }
+  ]
+ },
+ "songjeong-busan": {
+  "highlights": [
+   {
+    "t": "남해와 동해가 만나는 곳, 봄~여름 남쪽 너울과 겨울 북동 너울로 사계절 서핑",
+    "src": "https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=9ce94b6a-cce3-456a-b4d0-eeb93130568c"
+   },
+   {
+    "t": "무릎 높이 파도가 잦고 허리 깊이에서 강습해 초중급자에게 맞음",
+    "src": "https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=9ce94b6a-cce3-456a-b4d0-eeb93130568c"
+   },
+   {
+    "t": "1990년대 후반부터 로컬 서퍼가 생겼고 2009년부터 국제 서핑 대회 개최",
+    "src": "https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=9ce94b6a-cce3-456a-b4d0-eeb93130568c"
+   },
+   {
+    "t": "모래 바닥 비치 브레이크, 돌 포인트(피어) 쪽은 중상급용",
+    "src": "https://www.wsbfarm.com/magazine/SpotGuideView?magazineIndex=190"
+   },
+   {
+    "t": "7~8월 해수욕 기간엔 서핑 구역이 돌 포인트부터 약 250m로 제한",
+    "src": "https://m.blog.naver.com/cooolbusan/223490886531"
+   }
+  ],
+  "season": {
+   "t": "가을(9~10월, 태풍 전후) 파도 가장 잦음 · 여름 태풍·저기압 때 좋은 파도 · 봄은 남서풍에 파도 흐트러짐 · 겨울은 북서풍에 빠르고 거친 파도(중상급)",
+   "src": "https://www.wsbfarm.com/magazine/SpotGuideView?magazineIndex=190"
+  },
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Songjeong_at_the_beach_04.jpg/960px-Songjeong_at_the_beach_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Songjeong_at_the_beach_04.jpg",
+    "author": "Sgroey",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "위에서 본 송정해수욕장",
+    "km": 0.2,
+    "focus": "50% 55%"
+   },
+   {
+    "url": "img/places/songjeong-busan-1.jpg",
+    "page": "https://pixabay.com/photos/sunset-beach-songjeong-beach-busan-5843694/",
+    "author": "YHBae",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "해 질 녘 송정해수욕장과 죽도",
+    "focus": "50% 60%",
+    "src": "pixabay"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Songjeong_at_the_beach_08.jpg/960px-Songjeong_at_the_beach_08.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Songjeong_at_the_beach_08.jpg",
+    "author": "Sgroey",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "흐린 날 송정해수욕장 파도",
+    "km": 0.2,
+    "focus": "50% 55%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Songjeong_at_the_beach_03.jpg/960px-Songjeong_at_the_beach_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Songjeong_at_the_beach_03.jpg",
+    "author": "Sgroey",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "송정해수욕장 해변",
+    "km": 0.2,
+    "focus": "50% 55%"
+   }
+  ]
+ },
+ "jungmun-saekdal": {
+  "highlights": [
+   {
+    "t": "다른 해수욕장보다 파도가 잦고 높아 서퍼에게 인기",
+    "src": "https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500604"
+   },
+   {
+    "t": "국내 최대 규모 국제 서핑 대회가 매년 6~7월에 열림",
+    "src": "https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500604"
+   },
+   {
+    "t": "우리나라 서핑 역사가 가장 오래된 곳, 파도 높이에 따라 구역을 나눠 운영",
+    "src": "https://blog.hyosung.com/4852"
+   },
+   {
+    "t": "길이 약 560m, 흑·백·적·회색 네 가지 색 모래 '진모살'",
+    "src": "https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500604"
+   },
+   {
+    "t": "물살이 거친 편이라 아이들은 주의",
+    "src": "https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500604"
+   }
+  ],
+  "season": {
+   "t": "여름에 가장 힘 있는 파도가 들어옴 · 해수욕장 개장 기간(7~8월)엔 해변 절반만 서핑 구역",
+   "src": "https://www.doopedia.co.kr/travel/viewContent.do?idx=220821000153608"
+  },
+  "photos": [
+   {
+    "url": "img/places/jungmun-saekdal-1.jpg",
+    "page": "https://pixabay.com/photos/jungmun-jeju-isle-south-korea-782899/",
+    "author": "tampigns",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "중문색달해변에 밀려드는 파도",
+    "focus": "50% 55%",
+    "src": "pixabay"
+   },
+   {
+    "url": "img/places/jungmun-saekdal-2.jpg",
+    "page": "https://pixabay.com/photos/jungmun-jeju-isle-south-korea-782895/",
+    "author": "tampigns",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "비 오는 날 중문색달해변",
+    "focus": "50% 55%",
+    "src": "pixabay"
+   }
+  ]
+ },
+ "udo-jeju": {
+  "highlights": [
+   {
+    "t": "제주 본섬에서 2.8km 떨어진, 제주에서 두 번째로 큰 섬",
+    "src": "https://en.wikipedia.org/wiki/Udo_(island)"
+   },
+   {
+    "t": "옆에서 보면 누운 소를 닮아 '소섬'이라고도 부름",
+    "src": "https://en.wikipedia.org/wiki/Udo_(island)"
+   },
+   {
+    "t": "해안 대부분이 바위, 깎아지른 절벽과 해식동굴",
+    "src": "https://en.wikipedia.org/wiki/Udo_(island)"
+   },
+   {
+    "t": "배로 건너가고 섬 안에서는 자전거·대중교통 이용",
+    "src": "https://en.wikipedia.org/wiki/Udo_(island)"
+   }
+  ],
+  "photos": [
+   {
+    "url": "img/places/udo-jeju-1.jpg",
+    "page": "https://pixabay.com/photos/sunset-the-body-of-water-dawn-sea-3271462/",
+    "author": "Worney",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "우도 해변의 해 질 녘, 건너편 성산일출봉",
+    "focus": "50% 55%",
+    "src": "pixabay"
+   },
+   {
+    "url": "img/places/udo-jeju-2.jpg",
+    "page": "https://pixabay.com/photos/udo-island-ocean-harbor-2718068/",
+    "author": "yunseungbeom",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "우도 항구 방파제",
+    "focus": "50% 55%",
+    "src": "pixabay"
+   },
+   {
+    "url": "img/places/udo-jeju-3.jpg",
+    "page": "https://pixabay.com/photos/jeju-island-udo-island-3657803/",
+    "author": "wowbee",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "우도봉 언덕과 등대",
+    "focus": "50% 45%",
+    "src": "pixabay"
+   }
+  ]
+ },
+ "palau-german-channel": {
+  "highlights": [
+   {
+    "t": "1908년 무렵 독일 식민 시절 산호 장벽을 파서 만든 인공 수로, 석호와 태평양을 이음",
+    "src": "https://en.wikipedia.org/wiki/German_Channel"
+   },
+   {
+    "t": "수심 3~40m, 평균 시야 약 18m, 보트로 입수",
+    "src": "https://en.wikipedia.org/wiki/German_Channel"
+   },
+   {
+    "t": "바닥은 모래와 산호, 블루코너와 가까움",
+    "src": "https://en.wikipedia.org/wiki/German_Channel"
+   }
+  ],
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Manta_Ray_in_German_Channel%2C_Palau_%2810059147714%29.jpg/960px-Manta_Ray_in_German_Channel%2C_Palau_%2810059147714%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Manta_Ray_in_German_Channel,_Palau_(10059147714).jpg",
+    "author": "Matt Kieffer from London, United Kingdom",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "caption": "저먼 채널 산호초 위의 만타",
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Manta_diving_up_German_Channel_Palau_%2812672672343%29.jpg/960px-Manta_diving_up_German_Channel_Palau_%2812672672343%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Manta_diving_up_German_Channel_Palau_(12672672343).jpg",
+    "author": "amanderson2",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "caption": "저먼 채널에서 솟아오르는 만타",
+    "focus": "50% 45%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Manta_in_German_Channel_Palau_%2812672994784%29.jpg/960px-Manta_in_German_Channel_Palau_%2812672994784%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Manta_in_German_Channel_Palau_(12672994784).jpg",
+    "author": "amanderson2",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "caption": "저먼 채널의 만타",
+    "focus": "50% 45%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/German-Channel-2016-aerial-view-Luka-Peternel.jpg/960px-German-Channel-2016-aerial-view-Luka-Peternel.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:German-Channel-2016-aerial-view-Luka-Peternel.jpg",
+    "author": "Luka Peternel",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "하늘에서 본 저먼 채널",
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Fish_shoaling_over_the_reef%2C_German_Channel%2C_Palau_%2810059293645%29.jpg/960px-Fish_shoaling_over_the_reef%2C_German_Channel%2C_Palau_%2810059293645%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Fish_shoaling_over_the_reef,_German_Channel,_Palau_(10059293645).jpg",
+    "author": "Matt Kieffer from London, United Kingdom",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "caption": "저먼 채널 산호초 위 물고기 떼",
+    "focus": "50% 50%"
+   }
+  ]
+ },
+ "namibrand": {
+  "highlights": [
+   {
+    "t": "2012년 국제 다크스카이 협회가 국제 밤하늘 보호구역으로 지정",
+    "src": "https://en.wikipedia.org/wiki/NamibRand_Nature_Reserve"
+   }
+  ],
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/NamimRand_Nature_Reserve_-_panoramio.jpg/960px-NamimRand_Nature_Reserve_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:NamimRand_Nature_Reserve_-_panoramio.jpg",
+    "author": "Martin Cígler",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "caption": "나미브랜드 자연보호구역의 산",
+    "focus": "50% 55%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/NamibRand-3540_-_Flickr_-_Ragnhild_%26_Neil_Crawford.jpg/960px-NamibRand-3540_-_Flickr_-_Ragnhild_%26_Neil_Crawford.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:NamibRand-3540_-_Flickr_-_Ragnhild_%26_Neil_Crawford.jpg",
+    "author": "Ragnhild&amp;Neil Crawford from Sweden",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "caption": "나미브랜드의 아카시아와 산줄기",
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/NamibRand-3544_-_Flickr_-_Ragnhild_%26_Neil_Crawford.jpg/960px-NamibRand-3544_-_Flickr_-_Ragnhild_%26_Neil_Crawford.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:NamibRand-3544_-_Flickr_-_Ragnhild_%26_Neil_Crawford.jpg",
+    "author": "Ragnhild&amp;Neil Crawford from Sweden",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "caption": "나미브랜드 초원과 나무",
+    "focus": "50% 55%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Namibrand_-3622_-_Flickr_-_Ragnhild_%26_Neil_Crawford.jpg/960px-Namibrand_-3622_-_Flickr_-_Ragnhild_%26_Neil_Crawford.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Namibrand_-3622_-_Flickr_-_Ragnhild_%26_Neil_Crawford.jpg",
+    "author": "Ragnhild&amp;Neil Crawford from Sweden",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "caption": "나미브랜드의 바위산과 구름",
+    "focus": "50% 55%"
+   }
+  ]
+ },
+ "pokhara-sarangkot": {
+  "highlights": [
+   {
+    "t": "포카라 서쪽 해발 약 1,600m 언덕",
+    "src": "https://en.wikipedia.org/wiki/Sarangkot"
+   },
+   {
+    "t": "다울라기리·안나푸르나·마나슬루가 한눈에 보이는 히말라야 전망",
+    "src": "https://en.wikipedia.org/wiki/Sarangkot"
+   },
+   {
+    "t": "페와 호수와 포카라 시내가 발아래 펼쳐짐",
+    "src": "https://en.wikipedia.org/wiki/Sarangkot"
+   },
+   {
+    "t": "세계 최고의 패러글라이딩 장소 중 하나로 꼽힘",
+    "src": "https://en.wikipedia.org/wiki/Sarangkot"
+   }
+  ],
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Paragliding_in_Pokhara_-_Nirmal_Dulal.jpg/960px-Paragliding_in_Pokhara_-_Nirmal_Dulal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Paragliding_in_Pokhara_-_Nirmal_Dulal.jpg",
+    "author": "Nirmal Dulal",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "포카라 하늘을 나는 탠덤 패러글라이딩",
+    "focus": "50% 45%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Sarangkot%2C_Nepal-WLV-1671.jpg/960px-Sarangkot%2C_Nepal-WLV-1671.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Sarangkot,_Nepal-WLV-1671.jpg",
+    "author": "Bijay Chaurasia",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "사랑곳에서 내려다본 페와 호수",
+    "km": 1.8,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Sarangkot%2C_Nepal-WLV-1689.jpg/960px-Sarangkot%2C_Nepal-WLV-1689.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Sarangkot,_Nepal-WLV-1689.jpg",
+    "author": "Bijay Chaurasia",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "사랑곳 언덕 마을과 비탈",
+    "km": 1.8,
+    "focus": "50% 55%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Paragliding_at_Nepal.jpg/960px-Paragliding_at_Nepal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Paragliding_at_Nepal.jpg",
+    "author": "Nirmal Dulal",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "사랑곳 하늘의 패러글라이더",
+    "focus": "50% 40%"
+   }
+  ]
+ },
+ "oludeniz-babadag": {
+  "highlights": [
+   {
+    "t": "블루 라군 위를 나는 패러글라이딩으로 유명, 안정된 날씨와 높은 바바다으 산 덕분",
+    "src": "https://en.wikipedia.org/wiki/%C3%96l%C3%BCdeniz"
+   },
+   {
+    "t": "물 위를 날 수 있어 SIV(안전 훈련)·곡예 비행 명소",
+    "src": "https://en.wikipedia.org/wiki/%C3%96l%C3%BCdeniz"
+   },
+   {
+    "t": "라군은 국가 자연보호구역이라 건물을 짓지 못함",
+    "src": "https://en.wikipedia.org/wiki/%C3%96l%C3%BCdeniz"
+   },
+   {
+    "t": "여름 기온이 35℃를 자주 넘는 지중해성 기후",
+    "src": "https://en.wikipedia.org/wiki/%C3%96l%C3%BCdeniz"
+   }
+  ],
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/%C3%96l%C3%BCdeniz_June_2013.jpg/960px-%C3%96l%C3%BCdeniz_June_2013.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:%C3%96l%C3%BCdeniz_June_2013.jpg",
+    "author": "Sakhalinio",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "욜루데니즈 블루 라군 위의 패러글라이더",
+    "focus": "50% 45%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Paragliding_over_%C3%96l%C3%BCdeniz_Beach_-_2014.10_-_panoramio.jpg/960px-Paragliding_over_%C3%96l%C3%BCdeniz_Beach_-_2014.10_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Paragliding_over_%C3%96l%C3%BCdeniz_Beach_-_2014.10_-_panoramio.jpg",
+    "author": "rheins",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "caption": "욜루데니즈 해변 위를 나는 패러글라이더",
+    "km": 2.3,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/BABADA%C4%9E%2C_FETH%C4%B0YE.jpg/960px-BABADA%C4%9E%2C_FETH%C4%B0YE.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:BABADA%C4%9E,_FETH%C4%B0YE.jpg",
+    "author": "BoraBora704",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "바바다으에서 이륙하는 패러글라이더",
+    "focus": "50% 45%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Paragliding_view_oludeniz_-_panoramio_%282%29.jpg/960px-Paragliding_view_oludeniz_-_panoramio_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Paragliding_view_oludeniz_-_panoramio_(2).jpg",
+    "author": "Andrzej Szkopiński",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "caption": "패러글라이딩 중 내려다본 욜루데니즈 라군",
+    "km": 3.7,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Paragliding_from_Babadag_Mountain_over_the_Blue_Lagoon_in_%C3%96l%C3%BCdeniz%2C_Turkey_%2849070938897%29.jpg/960px-Paragliding_from_Babadag_Mountain_over_the_Blue_Lagoon_in_%C3%96l%C3%BCdeniz%2C_Turkey_%2849070938897%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Paragliding_from_Babadag_Mountain_over_the_Blue_Lagoon_in_%C3%96l%C3%BCdeniz,_Turkey_(49070938897).jpg",
+    "author": "dronepicr",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "caption": "바바다으 산 위 하늘의 패러글라이더들",
+    "km": 3.4,
+    "focus": "50% 40%"
+   }
+  ]
+ },
+ "interlaken-beatenberg": {
+  "highlights": [
+   {
+    "t": "툰 호수 위 높은 단구, 니더호른 아래 자리한 마을",
+    "src": "https://en.wikipedia.org/wiki/Beatenberg"
+   },
+   {
+    "t": "툰 호숫가와는 푸니쿨라, 니더호른 정상과는 곤돌라로 이어짐",
+    "src": "https://en.wikipedia.org/wiki/Beatenberg"
+   }
+  ],
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Interlaken%2C_Switzerland_-_panoramio_%28105%29.jpg/960px-Interlaken%2C_Switzerland_-_panoramio_%28105%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Interlaken,_Switzerland_-_panoramio_(105).jpg",
+    "author": "Foto Fitti",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "caption": "인터라켄 위 산자락을 나는 패러글라이더",
+    "km": 4.6,
+    "focus": "50% 40%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Beatenberg_dorf.jpg/960px-Beatenberg_dorf.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Beatenberg_dorf.jpg",
+    "author": "de:user:Romanvogler",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "caption": "하늘에서 본 베아텐베르크 마을",
+    "focus": "50% 55%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Paraglider_Landing_In_Interlaken.jpg/960px-Paraglider_Landing_In_Interlaken.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Paraglider_Landing_In_Interlaken.jpg",
+    "author": "Tim Sheerman-Chase",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "caption": "눈 덮인 인터라켄 착륙장에 내리는 패러글라이더",
+    "km": 4.7,
+    "focus": "50% 45%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Paragliding_in_Interlaken.jpg/960px-Paragliding_in_Interlaken.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Paragliding_in_Interlaken.jpg",
+    "author": "Rudolf H. Boettcher",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "인터라켄 시내 위로 착륙 접근하는 패러글라이더",
+    "focus": "50% 35%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Interlaken%2C_Switzerland_-_panoramio_%2898%29.jpg/960px-Interlaken%2C_Switzerland_-_panoramio_%2898%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Interlaken,_Switzerland_-_panoramio_(98).jpg",
+    "author": "Foto Fitti",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "caption": "인터라켄 하늘의 패러글라이더",
+    "km": 4.6,
+    "focus": "50% 40%"
+   }
+  ]
+ },
+ "skydive-wanaka": {
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Wanaka_Skydive_2_%28261409294%29.jpg/960px-Wanaka_Skydive_2_%28261409294%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Wanaka_Skydive_2_(261409294).jpg",
+    "author": "Phil Whitehouse from London, United Kingdom",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "caption": "와나카 스카이다이빙 비행기에서 본 와나카 호수",
+    "focus": "50% 45%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Wanaka_Skydive_4_%28261409329%29.jpg/960px-Wanaka_Skydive_4_%28261409329%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Wanaka_Skydive_4_(261409329).jpg",
+    "author": "Phil Whitehouse from London, United Kingdom",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "caption": "와나카 스카이다이빙 탠덤 착지",
+    "focus": "50% 40%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Wanaka_Skydive_3_%28261409305%29.jpg/960px-Wanaka_Skydive_3_%28261409305%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Wanaka_Skydive_3_(261409305).jpg",
+    "author": "Phil Whitehouse from London, United Kingdom",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "caption": "와나카 하늘의 탠덤 낙하산",
+    "focus": "50% 40%"
+   }
+  ]
+ },
+ "skydive-hawaii-dillingham": {
+  "highlights": [
+   {
+    "t": "글라이더와 스카이다이빙이 주로 쓰는 비행장",
+    "src": "https://en.wikipedia.org/wiki/Dillingham_Airfield"
+   }
+  ],
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/%EB%85%B8%EC%8A%A4%EC%87%BC%EC%96%B4%2C_%EC%99%80%EC%9D%B4%EC%95%8C%EB%A3%A8%EC%95%84%2C_%EB%AF%B8%EA%B5%AD_%28Unsplash%29.jpg/960px-%EB%85%B8%EC%8A%A4%EC%87%BC%EC%96%B4%2C_%EC%99%80%EC%9D%B4%EC%95%8C%EB%A3%A8%EC%95%84%2C_%EB%AF%B8%EA%B5%AD_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:%EB%85%B8%EC%8A%A4%EC%87%BC%EC%96%B4,_%EC%99%80%EC%9D%B4%EC%95%8C%EB%A3%A8%EC%95%84,_%EB%AF%B8%EA%B5%AD_(Unsplash).jpg",
+    "author": "Eun-Kwang Bae planner",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "caption": "노스쇼어 와이알루아 하늘의 낙하산",
+    "km": 1.5,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/2023-04-19%2C_Mokul%C4%93%CA%BBia_Beach_Park%2C_Mokul%C4%93ia%2C_Hawaii%2C_02.jpg/960px-2023-04-19%2C_Mokul%C4%93%CA%BBia_Beach_Park%2C_Mokul%C4%93ia%2C_Hawaii%2C_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:2023-04-19,_Mokul%C4%93%CA%BBia_Beach_Park,_Mokul%C4%93ia,_Hawaii,_02.jpg",
+    "author": "Steven Pavlov",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "비행장 옆 모쿨레이아 해변",
+    "km": 0.6,
+    "focus": "50% 60%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Dillingham_Airfield.jpg/960px-Dillingham_Airfield.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Dillingham_Airfield.jpg",
+    "author": "Travis.Thurston",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "caption": "2차대전 무렵 딜링햄 비행장 항공사진",
+    "focus": "50% 50%"
+   }
+  ]
+ },
+ "deogyusan-hyangjeok": {
+  "highlights": [
+   {
+    "t": "덕유산 최고봉 향적봉 1,614m, 백두대간 위의 봉우리",
+    "src": "https://en.wikipedia.org/wiki/Deogyusan"
+   },
+   {
+    "t": "1975년 덕유산국립공원 지정",
+    "src": "https://en.wikipedia.org/wiki/Deogyusan"
+   },
+   {
+    "t": "무주리조트 스키장이 있는 산",
+    "src": "https://en.wikipedia.org/wiki/Deogyusan"
+   }
+  ],
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/%EB%8D%95%EC%9C%A0%EC%82%B0%EC%97%90%EC%84%9C.jpg/960px-%EB%8D%95%EC%9C%A0%EC%82%B0%EC%97%90%EC%84%9C.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:%EB%8D%95%EC%9C%A0%EC%82%B0%EC%97%90%EC%84%9C.jpg",
+    "author": "Mg shin",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "caption": "향적봉에서 바라본 겨울 덕유산 능선",
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/%EB%8D%95%EC%9C%A0%EC%82%B0_%EC%84%A4%EC%B2%9C%EB%B4%89.jpg/960px-%EB%8D%95%EC%9C%A0%EC%82%B0_%EC%84%A4%EC%B2%9C%EB%B4%89.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:%EB%8D%95%EC%9C%A0%EC%82%B0_%EC%84%A4%EC%B2%9C%EB%B4%89.jpg",
+    "author": "Mg shin",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "향적봉에서 바라본 설천봉",
+    "focus": "50% 55%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Deogyusan_-hard_rime_in_South_Korea.jpg/960px-Deogyusan_-hard_rime_in_South_Korea.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Deogyusan_-hard_rime_in_South_Korea.jpg",
+    "author": "Jung-Ho Um",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "caption": "덕유산 상고대",
+    "focus": "50% 45%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Deogyusan_from_Hyangjeok_Peak.jpg/960px-Deogyusan_from_Hyangjeok_Peak.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Deogyusan_from_Hyangjeok_Peak.jpg",
+    "author": "Yoo Chung",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "caption": "향적봉에서 본 덕유산 산줄기",
+    "focus": "50% 55%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/%EB%8D%95%EC%9C%A0%EC%82%B0%EC%9D%98_%EB%B0%A4.jpg/960px-%EB%8D%95%EC%9C%A0%EC%82%B0%EC%9D%98_%EB%B0%A4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:%EB%8D%95%EC%9C%A0%EC%82%B0%EC%9D%98_%EB%B0%A4.jpg",
+    "author": "Mg shin",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "caption": "덕유산의 겨울밤",
+    "focus": "50% 50%"
+   }
+  ]
+ },
+ "gombaeryeong": {
+  "highlights": [
+   {
+    "t": "인제 귀둔리에서 진동리로 넘어가는 해발 1,164m 고개",
+    "src": "https://ko.wikipedia.org/wiki/곰배령"
+   },
+   {
+    "t": "고갯마루 수천 평 초원에 철 따라 들꽃이 피는 '천상의 화원'",
+    "src": "https://ko.wikipedia.org/wiki/곰배령"
+   },
+   {
+    "t": "식물 850여 종, 1987년 산림유전자원보호구역 지정",
+    "src": "https://ko.wikipedia.org/wiki/곰배령"
+   }
+  ],
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Gangwon-do_gombaeryeong.jpg/960px-Gangwon-do_gombaeryeong.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Gangwon-do_gombaeryeong.jpg",
+    "author": "Nvnlee",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "caption": "눈 덮인 곰배령 초원",
+    "focus": "50% 55%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/%EA%B3%B0%EB%B0%B0%EB%A0%B9.jpg/960px-%EA%B3%B0%EB%B0%B0%EB%A0%B9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:%EA%B3%B0%EB%B0%B0%EB%A0%B9.jpg",
+    "author": "Nvnlee",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "caption": "겨울 곰배령 숲길",
+    "focus": "50% 55%"
+   }
+  ]
+ },
+ "byeolmaro": {
+  "highlights": [
+   {
+    "t": "영월 봉래산 정상 해발 799.8m의 시민천문대, 2001년 개관",
+    "src": "https://ko.wikipedia.org/wiki/별마로천문대"
+   },
+   {
+    "t": "주관측실에 지름 800mm 주망원경, 보조관측실에 망원경 여러 대",
+    "src": "https://ko.wikipedia.org/wiki/별마로천문대"
+   },
+   {
+    "t": "'별을 보는 고요한 정상'이라는 뜻의 이름",
+    "src": "https://ko.wikipedia.org/wiki/별마로천문대"
+   }
+  ]
+ },
+ "cheonwangbong": {
+  "highlights": [
+   {
+    "t": "지리산 주봉 1,915m, 남한 내륙 최고봉",
+    "src": "https://en.wikipedia.org/wiki/Jirisan"
+   },
+   {
+    "t": "'천왕봉 일출'이 지리산 10경 중 하나",
+    "src": "https://en.wikipedia.org/wiki/Jirisan"
+   },
+   {
+    "t": "식물 약 1,500종이 자라는 산",
+    "src": "https://en.wikipedia.org/wiki/Jirisan"
+   }
+  ]
+ },
+ "surfyy-beach": {
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Hajodae_Beach%2C_Yangyang_%28%EC%96%91%EC%96%91_%ED%95%98%EC%A1%B0%EB%8C%80_%ED%95%B4%EC%88%98%EC%9A%95%EC%9E%A5%29_-_panoramio.jpg/960px-Hajodae_Beach%2C_Yangyang_%28%EC%96%91%EC%96%91_%ED%95%98%EC%A1%B0%EB%8C%80_%ED%95%B4%EC%88%98%EC%9A%95%EC%9E%A5%29_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Hajodae_Beach,_Yangyang_(%EC%96%91%EC%96%91_%ED%95%98%EC%A1%B0%EB%8C%80_%ED%95%B4%EC%88%98%EC%9A%95%EC%9E%A5)_-_panoramio.jpg",
+    "author": "골뱅이",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "caption": "양양 하조대 해변",
+    "km": 0.2,
+    "focus": "50% 55%"
+   },
+   {
+    "url": "img/places/surfyy-beach-1.jpg",
+    "page": "https://pixabay.com/photos/seagull-break-hajodae-beach-beach-3472240/",
+    "author": "JONGKIM",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "하조대 해변의 갈매기들",
+    "focus": "50% 60%",
+    "src": "pixabay"
+   }
+  ]
+ },
+ "anilao": {
+  "highlights": [
+   {
+    "t": "갯민숭달팽이 600종 이상이 기록된 '누디브랜치의 수도'",
+    "src": "https://divesingapore.sg/anilao-diving-from-singapore"
+   },
+   {
+    "t": "시크릿 베이 머크 다이빙에서 블루링 문어·흉내문어·털개구리고기 발견",
+    "src": "https://www.philippinestourism.org/anilao-diving"
+   },
+   {
+    "t": "밤에 어둠 속 떠다니며 유생을 보는 블랙워터 다이빙으로 유명",
+    "src": "https://divesingapore.sg/anilao-diving-from-singapore"
+   },
+   {
+    "t": "트윈 록스 산호 정원에서 전갱이 떼와 어린 바다거북",
+    "src": "https://divearoo.com/destinations/philippines/anilao"
+   }
+  ],
+  "season": {
+   "t": "11~5월 건기에 바다가 잔잔하고 시야 15~22m · 11~12월과 4~5월이 정점, 4~5월이 가장 붐빔",
+   "src": "https://divesingapore.sg/anilao-diving-from-singapore"
+  },
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Reticulate_Stargazer_Uranoscopus_Chinensis_%28224477589%29.jpeg/960px-Reticulate_Stargazer_Uranoscopus_Chinensis_%28224477589%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Reticulate_Stargazer_Uranoscopus_Chinensis_(224477589).jpeg",
+    "author": "Kris Mikael Krister",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "caption": "아닐라오 피어 야간 다이빙에서 만난 스타게이저",
+    "km": 1.5,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Longhorn_Cowfish_Lactoria_Cornuta_%28224475389%29.jpeg/960px-Longhorn_Cowfish_Lactoria_Cornuta_%28224475389%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Longhorn_Cowfish_Lactoria_Cornuta_(224475389).jpeg",
+    "author": "Kris Mikael Krister",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "caption": "아닐라오에서 촬영된 롱혼 카우피시",
+    "km": 1.0,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Eunice_aphroditois_33864655.jpg/960px-Eunice_aphroditois_33864655.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Eunice_aphroditois_33864655.jpg",
+    "author": "Georgina Jones",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "아닐라오 해저의 보빗웜",
+    "km": 0.2,
+    "focus": "50% 50%"
+   }
+  ]
+ },
+ "manta-point-penida": {
+  "highlights": [
+   {
+    "t": "청소 스테이션에서 리프 만타가오리를 거의 매일 만남(성공률 약 95%)",
+    "src": "https://nusapenida.org/bali-nusa-penida-diving-guide/20-best-dive-sites-bali-nusa-penida/diving-manta-point-nusa-penida"
+   },
+   {
+    "t": "청소 스테이션이 수심 약 10m로 얕아 초보 다이버도 접근 가능",
+    "src": "https://nusapenida.org/bali-nusa-penida-diving-guide/20-best-dive-sites-bali-nusa-penida/diving-manta-point-nusa-penida"
+   },
+   {
+    "t": "수온이 내려가는 7~10월에는 개복치(몰라몰라)도 노려볼 수 있음",
+    "src": "https://nusapenida.org/bali-nusa-penida-diving-guide/20-best-dive-sites-bali-nusa-penida/diving-manta-point-nusa-penida"
+   },
+   {
+    "t": "바닥 쪽에서 대나무상어가 가끔 보임",
+    "src": "https://nusapenida.org/bali-nusa-penida-diving-guide/20-best-dive-sites-bali-nusa-penida"
+   }
+  ],
+  "season": {
+   "t": "만타는 연중 관찰 · 개복치는 7~10월(7~9월 정점) · 11~3월 우기는 시야 변동이 크고 다이버가 적음",
+   "src": "https://nusapenida.org/bali-nusa-penida-diving-guide"
+  },
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Gentle_Approach_%28219520557%29.jpeg/960px-Gentle_Approach_%28219520557%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Gentle_Approach_(219520557).jpeg",
+    "author": "Tilonaut",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "caption": "누사페니다 만타 포인트로 다가오는 만타가오리",
+    "km": 0.6,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Eye_To_Eye_%28219520559%29.jpeg/960px-Eye_To_Eye_%28219520559%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Eye_To_Eye_(219520559).jpeg",
+    "author": "Tilonaut",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "caption": "다이버 무리를 살피는 만타가오리(발리 누사페니다)",
+    "km": 0.6,
+    "focus": "50% 50%"
+   }
+  ]
+ },
+ "richelieu-rock": {
+  "highlights": [
+   {
+    "t": "고래상어·만타가오리를 만날 수 있는 태국 대표 포인트(2~4월이 가장 확률 높음)",
+    "src": "https://www.thesmilingseahorse.com/diving-richelieu-rock"
+   },
+   {
+    "t": "보라·분홍 연산호로 뒤덮인 말굽 모양 해산",
+    "src": "https://divehappy.com/thailand/the-best-dive-sites-in-thailand/"
+   },
+   {
+    "t": "타이거테일 해마·유령실고기·할리퀸 새우 등 마크로 생물이 풍부",
+    "src": "https://www.thesmilingseahorse.com/diving-richelieu-rock"
+   },
+   {
+    "t": "잭·바라쿠다 떼가 기둥처럼 소용돌이침",
+    "src": "https://divehappy.com/thailand/the-best-dive-sites-in-thailand/"
+   }
+  ],
+  "season": {
+   "t": "수린 국립공원 개방기인 10월 15일~5월 15일에만 다이빙 가능 · 2~4월이 고래상어·만타 만날 확률 최고 · 5~10월은 파도가 거칠어 폐쇄",
+   "src": "https://www.thesmilingseahorse.com/diving-richelieu-rock"
+  },
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Sea_Horse%2C_Richelieu_Rock%2C_Thailand.jpg/960px-Sea_Horse%2C_Richelieu_Rock%2C_Thailand.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Sea_Horse,_Richelieu_Rock,_Thailand.jpg",
+    "author": "TimSC",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "caption": "리슐리외 락에서 만난 해마",
+    "km": 0.0,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Sea_Horse_Richelieu_Rock.jpg/960px-Sea_Horse_Richelieu_Rock.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Sea_Horse_Richelieu_Rock.jpg",
+    "author": "Tim Sheerman-Chase",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "caption": "리슐리외 락의 해마(Hippocampus kuda로 추정)",
+    "km": 0.0,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Platax_teira_353434753.jpg/960px-Platax_teira_353434753.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Platax_teira_353434753.jpg",
+    "author": "nbasargin",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "caption": "리슐리외 락 해역의 롱핀 배트피시",
+    "km": 0.2,
+    "focus": "50% 50%"
+   }
+  ]
+ },
+ "gato-island": {
+  "highlights": [
+   {
+    "t": "바다뱀 보호구역이라 줄무늬바다뱀을 어느 포인트에서나 볼 수 있음",
+    "src": "https://malapascua-diving.com/malapascua-dive-sites/"
+   },
+   {
+    "t": "섬 아래를 관통하는 10~15m 터널에서 휴식 중인 흰점상어를 만남",
+    "src": "https://malapascua-diving.com/malapascua-dive-sites/"
+   },
+   {
+    "t": "화이트팁 앨리·가드하우스 등 다이브 사이트가 한 섬에 5곳 이상",
+    "src": "https://malapascua-diving.com/malapascua-dive-sites/"
+   },
+   {
+    "t": "가드하우스 수심 24m 부채산호에서 핑크·옐로 피그미해마",
+    "src": "https://oceanvibration.com/the-ultimate-guide-to-scuba-diving-in-malapascua"
+   }
+  ],
+  "season": {
+   "t": "11~4월 건기에 바다가 잔잔하고 시야는 2월 말~5월이 가장 좋음 · 6~9월은 해파리철, 5~10월은 태풍 가능",
+   "src": "https://world.dan.org/alert-diver/article/malapascua"
+  },
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Diversidoris_crocea_724940941.jpg/960px-Diversidoris_crocea_724940941.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Diversidoris_crocea_724940941.jpg",
+    "author": "Pierre Pericard",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "caption": "가토섬 해역의 누디브랜치",
+    "km": 0.1,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Plectorhinchus_polytaenia_724940799.jpg/960px-Plectorhinchus_polytaenia_724940799.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Plectorhinchus_polytaenia_724940799.jpg",
+    "author": "Pierre Pericard",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "caption": "가토섬 해역의 리본 스위트립스",
+    "km": 0.1,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Amphiprion_clarkii_513880732.jpg/960px-Amphiprion_clarkii_513880732.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Amphiprion_clarkii_513880732.jpg",
+    "author": "Pierre Pericard",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "caption": "가토섬 해역의 클라크 흰동가리",
+    "km": 0.4,
+    "focus": "50% 50%"
+   }
+  ]
+ },
+ "apo-island": {
+  "highlights": [
+   {
+    "t": "바다거북이 많아 거의 매 다이빙마다 만남(방카로 약 30분)",
+    "src": "https://www.zubludiving.com/destination/philippines/negros/dumaguete"
+   },
+   {
+    "t": "산호 절벽과 활기찬 리프가 보호 해역을 이룸",
+    "src": "https://www.zubludiving.com/destination/philippines/negros/dumaguete"
+   },
+   {
+    "t": "잭 떼와 가끔 지나가는 대형 어종",
+    "src": "https://www.zubludiving.com/destination/philippines/negros/dumaguete"
+   },
+   {
+    "t": "모래 바닥에서 올라오는 화산 가스 기포를 볼 수 있음",
+    "src": "https://www.zubludiving.com/destination/philippines/negros/dumaguete"
+   }
+  ],
+  "season": {
+   "t": "다이빙 시즌 10월~6월 초(시야 10~20m, 수온 25~30°C) · 10~11월에 갑오징어·문어 행동 관찰 최적",
+   "src": "https://www.zubludiving.com/destination/philippines/negros/dumaguete"
+  },
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Visitors_in_a_Marine_Sanctuary.jpg/960px-Visitors_in_a_Marine_Sanctuary.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Visitors_in_a_Marine_Sanctuary.jpg",
+    "author": "Anna Varona",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "caption": "아포섬 해양보호구 산호 정원 위의 다이버",
+    "km": 0.2,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Sleepy_Turtle_in_Apo_Island.jpg/960px-Sleepy_Turtle_in_Apo_Island.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Sleepy_Turtle_in_Apo_Island.jpg",
+    "author": "Anna Varona",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "caption": "아포섬의 바다거북",
+    "km": 0.2,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Coral_Community.jpg/960px-Coral_Community.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Coral_Community.jpg",
+    "author": "Anna Varona",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "caption": "아포섬의 다양한 산호 군락",
+    "km": 0.2,
+    "focus": "50% 50%"
+   }
+  ]
+ },
+ "menjangan": {
+  "highlights": [
+   {
+    "t": "발리에서 가장 아름다운 월(벽) 다이빙으로 꼽힘",
+    "src": "https://www.scubago.com/en/explore/destination/menjangan-9752474"
+   },
+   {
+    "t": "수심 12m부터 이어지는 벽에 대형 부채산호와 고르고니안",
+    "src": "https://balifundiving.com/bali-dive-sites/menjangan-island/"
+   },
+   {
+    "t": "얕은 리프 플랫에 산호와 소형 어류, 바다거북",
+    "src": "https://www.scubago.com/en/explore/destination/menjangan-9752474"
+   },
+   {
+    "t": "찬물이 올라오는 날엔 거북·만타·리프상어, 드물게 개복치",
+    "src": "https://balifundiving.com/bali-dive-sites/menjangan-island/"
+   }
+  ],
+  "season": {
+   "t": "4~11월 시야와 날씨가 가장 좋음(연중 다이빙 가능) · 우기에는 시야가 떨어지니 피하기",
+   "src": "https://balifundiving.com/bali-dive-sites/menjangan-island/"
+  },
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Pulau_Menjangan_2.jpg/960px-Pulau_Menjangan_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Pulau_Menjangan_2.jpg",
+    "author": "Chafidwahyu",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "메장안섬(Pulau Menjangan) 전경",
+    "km": 0.7,
+    "focus": "50% 55%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Pulau_Menjangan_3.jpg/960px-Pulau_Menjangan_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Pulau_Menjangan_3.jpg",
+    "author": "Chafidwahyu",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "메장안섬 해안",
+    "km": 0.7,
+    "focus": "50% 55%"
+   }
+  ]
+ },
+ "kerama-tokashiki": {
+  "highlights": [
+   {
+    "t": "도카시키 해변 산호초에서 바다거북을 만나기 좋음",
+    "src": "https://visitokinawajapan.com/destinations/kerama-islands/tokashiki-island"
+   },
+   {
+    "t": "'케라마 블루'로 불리는 투명한 코발트빛 바다",
+    "src": "https://visitokinawajapan.com/destinations/kerama-islands/tokashiki-island"
+   },
+   {
+    "t": "1월부터 4월까지 혹등고래가 번식·육아하러 와서 목격 확률이 높음",
+    "src": "https://visitokinawajapan.com/destinations/kerama-islands/tokashiki-island"
+   },
+   {
+    "t": "아하렌 해변에서 하나리섬까지 약 800m 시카약 투어",
+    "src": "https://visitokinawajapan.com/destinations/kerama-islands/tokashiki-island"
+   }
+  ],
+  "season": {
+   "t": "혹등고래는 1~4월 · 바다거북은 연중 해변 산호초에서 관찰 가능",
+   "src": "https://visitokinawajapan.com/destinations/kerama-islands/tokashiki-island"
+  },
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Tokashiku_Beach_On_Tokashiki_Island_2009_%287372%29.JPG/960px-Tokashiku_Beach_On_Tokashiki_Island_2009_%287372%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Tokashiku_Beach_On_Tokashiki_Island_2009_(7372).JPG",
+    "author": "TomazVajngerl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "caption": "도카시키섬 도카시쿠 해변",
+    "km": 2.1,
+    "focus": "50% 55%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Aharen_Beach_On_Tokashiki_Island_2009_%287373%29.JPG/960px-Aharen_Beach_On_Tokashiki_Island_2009_%287373%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Aharen_Beach_On_Tokashiki_Island_2009_(7373).JPG",
+    "author": "Tomaž Vajngerl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "caption": "도카시키섬 아하렌 해변",
+    "km": 3.5,
+    "focus": "50% 55%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Tokashiki_harbour.jpg/960px-Tokashiki_harbour.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Tokashiki_harbour.jpg",
+    "author": "Kitayama",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "도카시키섬 항구",
+    "km": 0.3,
+    "focus": "50% 55%"
+   }
+  ]
+ },
+ "ishigaki-manta-scramble": {
+  "highlights": [
+   {
+    "t": "가비라만에 여름~초가을 몰려드는 쥐가오리 떼 '만타 스크램블'",
+    "src": "https://www.japan.travel/en/spot/572/"
+   },
+   {
+    "t": "체험 다이빙·스노클링으로도 만타를 볼 수 있음",
+    "src": "https://ishigaki-tours.com/en/column/manta"
+   },
+   {
+    "t": "4~10월에는 섬 북서부 가비라·이시자키가 중심 포인트",
+    "src": "https://ishigaki-tours.com/en/column/manta"
+   },
+   {
+    "t": "산호 사이를 오가는 무지개빛 열대어는 연중 관찰",
+    "src": "https://www.japan.travel/en/spot/572/"
+   }
+  ],
+  "season": {
+   "t": "4~10월 북서부 가비라·이시자키에서 만타(여름~가을 최적, 9~10월 예약 집중) · 11~3월은 섬 남부 구로시마 쪽에서 수면 근처 만타",
+   "src": "https://ishigaki-tours.com/en/column/manta"
+  },
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Kabiraishi-zaki.jpg/960px-Kabiraishi-zaki.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Kabiraishi-zaki.jpg",
+    "author": "Syced",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "caption": "가비라이시자키 곶 일대",
+    "km": 0.1,
+    "focus": "50% 55%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Nature_near_Kabiraishi-zaki.jpg/960px-Nature_near_Kabiraishi-zaki.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Nature_near_Kabiraishi-zaki.jpg",
+    "author": "Syced",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "caption": "가비라이시자키 곶 근처 해안",
+    "km": 0.1,
+    "focus": "50% 55%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Path_to_beach_near_Kabira_Ishizaki.jpg/960px-Path_to_beach_near_Kabira_Ishizaki.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Path_to_beach_near_Kabira_Ishizaki.jpg",
+    "author": "Syced",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "caption": "가비라 이시자키 근처 해변으로 가는 길",
+    "km": 0.1,
+    "focus": "50% 55%"
+   }
+  ]
+ },
+ "yonaguni-iseki": {
+  "highlights": [
+   {
+    "t": "수심 최대 17m에 가라앉은 거대한 해저 지형(해저유적)",
+    "src": "https://en.marinediving.com/area/okinawa/yonaguni/"
+   },
+   {
+    "t": "위에서 보면 거북이를 닮은 구조물 '거북이' 등 계단식 석조 지형",
+    "src": "https://en.marinediving.com/area/okinawa/yonaguni/"
+   },
+   {
+    "t": "섬 서쪽 이리자키에서는 해머헤드 100마리 넘는 무리도 가능",
+    "src": "https://en.marinediving.com/area/okinawa/yonaguni/"
+   },
+   {
+    "t": "조류가 센 날이 있어 중급 이상 권장",
+    "src": "https://en.marinediving.com/area/okinawa/yonaguni/"
+   }
+  ],
+  "season": {
+   "t": "12~5월 요나구니 방문 추천(해머헤드·유적 모두)",
+   "src": "https://en.marinediving.com/area/okinawa/yonaguni/"
+  },
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Yonaguni_Monument_Twin_Megaliths.jpg/960px-Yonaguni_Monument_Twin_Megaliths.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Yonaguni_Monument_Twin_Megaliths.jpg",
+    "author": "Melkov",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "caption": "요나구니 해저유적의 쌍둥이 거석",
+    "km": 0.1,
+    "focus": "50% 55%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Yonaguni_Monument_Arch.jpg/960px-Yonaguni_Monument_Arch.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Yonaguni_Monument_Arch.jpg",
+    "author": "Melkov",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "caption": "요나구니 해저유적의 아치 지형",
+    "km": 0.1,
+    "focus": "50% 55%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Yonaguni_Monument_Twin_Megaliths_with_Divers.jpg/960px-Yonaguni_Monument_Twin_Megaliths_with_Divers.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Yonaguni_Monument_Twin_Megaliths_with_Divers.jpg",
+    "author": "Melkov",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "caption": "거석을 살피는 다이버(요나구니 해저유적)",
+    "km": 0.1,
+    "focus": "50% 55%"
+   }
+  ]
+ },
+ "phi-phi": {
+  "highlights": [
+   {
+    "t": "비다 녹 절벽 벽면이 보라·노랑·초록 연산호와 해면으로 알록달록",
+    "src": "https://www.dive-the-world.com/diving-sites-thailand-phi-phi-islands.php"
+   },
+   {
+    "t": "레오파드상어·회색 리프상어가 자주 보임",
+    "src": "https://www.dive-the-world.com/diving-sites-thailand-phi-phi-islands.php"
+   },
+   {
+    "t": "해마·파이프피시·바다거북 등 작은 생물이 풍부",
+    "src": "https://www.dive-the-world.com/diving-sites-thailand-phi-phi-islands.php"
+   },
+   {
+    "t": "시야는 1~4월에 최대 30m까지",
+    "src": "https://www.dive-the-world.com/diving-sites-thailand-phi-phi-islands.php"
+   }
+  ],
+  "season": {
+   "t": "연중 다이빙 가능, 2~5월이 최적 · 시야는 1~4월 최대 30m, 나쁠 땐 10m",
+   "src": "https://www.dive-the-world.com/diving-sites-thailand-phi-phi-islands.php"
+  },
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Thailand_koh_phi_phi_isthmus.jpg/960px-Thailand_koh_phi_phi_isthmus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Thailand_koh_phi_phi_isthmus.jpg",
+    "author": "Neitram",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "caption": "피피돈의 지협(양쪽 만 사이)",
+    "km": 0.5,
+    "focus": "50% 55%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/From_a_Beach_in_Phi_Phi_Don.jpg/960px-From_a_Beach_in_Phi_Phi_Don.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:From_a_Beach_in_Phi_Phi_Don.jpg",
+    "author": "Puripant",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "피피돈 해변에서 본 풍경",
+    "km": 0.2,
+    "focus": "50% 55%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Tonsai_Bay.jpg/960px-Tonsai_Bay.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Tonsai_Bay.jpg",
+    "author": "Christophe95",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "피피돈 톤사이 만",
+    "km": 0.5,
+    "focus": "50% 55%"
+   }
+  ]
+ },
+ "molokini-crater": {
+  "highlights": [
+   {
+    "t": "초승달 모양 분화구가 파도와 센 해류를 막아 줌",
+    "src": "https://en.wikipedia.org/wiki/Molokini"
+   },
+   {
+    "t": "수심 6~15m 얕은 곳이 대부분이고 시야 최대 약 46m",
+    "src": "https://en.wikipedia.org/wiki/Molokini"
+   },
+   {
+    "t": "약 250종 물고기가 살고 고유종도 많음",
+    "src": "https://en.wikipedia.org/wiki/Molokini"
+   },
+   {
+    "t": "바깥쪽 약 90m 수직 절벽에서 드리프트 다이빙",
+    "src": "https://en.wikipedia.org/wiki/Molokini"
+   },
+   {
+    "t": "겨울에는 배를 타고 가는 길에 혹등고래를 볼 수 있음",
+    "src": "https://blog.sailtrilogy.com/featured/a-guide-to-molokini-crater"
+   }
+  ],
+  "season": {
+   "t": "이른 아침이 가장 맑고 잔잔 · 겨울에는 혹등고래도 볼 수 있음",
+   "src": "https://en.wikipedia.org/wiki/Molokini"
+  },
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Molokini%2C_Maui%2C_Hawaii_%2825266602460%29.jpg/960px-Molokini%2C_Maui%2C_Hawaii_%2825266602460%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Molokini,_Maui,_Hawaii_(25266602460).jpg",
+    "author": "Tony Webster",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "caption": "몰로키니 분화구",
+    "km": 0.2,
+    "focus": "50% 55%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Snorkeling_in_Molokini_%28Unsplash%29.jpg/960px-Snorkeling_in_Molokini_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Snorkeling_in_Molokini_(Unsplash).jpg",
+    "author": "Farid Askerov whereisfarid",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "caption": "몰로키니에서 스노클링",
+    "km": 0.1,
+    "focus": "50% 55%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Heniochus_diphreutes_257652481.jpg/960px-Heniochus_diphreutes_257652481.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Heniochus_diphreutes_257652481.jpg",
+    "author": "Trix Niernberger",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "caption": "몰로키니의 스쿨링 배너피시",
+    "km": 0.1,
+    "focus": "50% 50%"
+   }
+  ]
+ },
+ "cozumel-palancar": {
+  "highlights": [
+   {
+    "t": "해류를 타고 흘러가는 멕시코 최고의 드리프트 다이빙",
+    "src": "https://www.divein.com/diving/diving-in-cozumel/"
+   },
+   {
+    "t": "팔란카르 호스슈·케이브·가든 등 구간마다 다른 지형(스윔스루·아치)",
+    "src": "https://www.divein.com/diving/diving-in-cozumel/"
+   },
+   {
+    "t": "20분 사이에 바다거북 3마리·수염상어·가오리를 본 기록",
+    "src": "https://www.divein.com/diving/diving-in-cozumel/"
+   },
+   {
+    "t": "겨울~초봄에는 독수리가오리가 늘어남",
+    "src": "https://www.divein.com/diving/diving-in-cozumel/"
+   }
+  ],
+  "season": {
+   "t": "11~5월이 날씨와 해양생물 면에서 최적(수온 약 28°C, 시야 30m 이상) · 연중 다이빙 가능",
+   "src": "https://www.divein.com/diving/diving-in-cozumel/"
+  },
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Deep_blue_cozumel_2018.jpg/960px-Deep_blue_cozumel_2018.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Deep_blue_cozumel_2018.jpg",
+    "author": "Matthewselig2019",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "caption": "팔란카르 가든스 다이브 사이트의 다이버",
+    "km": 1.0,
+    "focus": "50% 50%"
+   }
+  ]
+ },
+ "ras-mohammed": {
+  "highlights": [
+   {
+    "t": "샤크 리프에서 욜란다 리프로 이어지는 드리프트 다이빙",
+    "src": "https://dive-the-world.com/diving-sites-egypt-ras-mohammed.php"
+   },
+   {
+    "t": "회색 리프상어가 드롭오프를 자주 돌고 해머헤드도 가끔 나타남",
+    "src": "https://www.liveaboard.com/diving/egypt/ras-mohammed"
+   },
+   {
+    "t": "바라쿠다·스내퍼 떼와 나폴레옹 래스",
+    "src": "https://dive-the-world.com/diving-sites-egypt-ras-mohammed.php"
+   },
+   {
+    "t": "시야 최대 40m, 산호 200종 이상",
+    "src": "https://www.liveaboard.com/diving/egypt/ras-mohammed"
+   }
+  ],
+  "season": {
+   "t": "해머헤드는 서늘한 계절 이른 아침에 가장 확실 · 겨울 수온은 약 20°C까지 내려감",
+   "src": "https://www.liveaboard.com/diving/egypt/ras-mohammed"
+  },
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Shark_Observatory_Bay_2024-08-31.jpg/960px-Shark_Observatory_Bay_2024-08-31.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Shark_Observatory_Bay_2024-08-31.jpg",
+    "author": "The Cosmonaut",
+    "license": "CC BY-SA 2.5 ca",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/ca/deed.en",
+    "caption": "라스 무함마드 샤크 옵저버토리 만",
+    "km": 0.3,
+    "focus": "50% 55%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Magrove_view.jpg/960px-Magrove_view.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Magrove_view.jpg",
+    "author": "Hala barakat",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "라스 무함마드 맹그로브 뿌리",
+    "km": 0.6,
+    "focus": "50% 55%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Pygoplites_diacanthus_334729753.jpg/960px-Pygoplites_diacanthus_334729753.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Pygoplites_diacanthus_334729753.jpg",
+    "author": "Edmundas Greimas",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "caption": "라스 무함마드 해역의 리갈 엔젤피시",
+    "km": 0.2,
+    "focus": "50% 50%"
+   }
+  ]
+ },
+ "lembeh-strait": {
+  "highlights": [
+   {
+    "t": "털개구리고기·플램보이언트 갑오징어·원더퍼스 등 머크 다이빙의 대표 생물",
+    "src": "https://zubludiving.com/destination/indonesia/north-sulawesi/lembeh-strait"
+   },
+   {
+    "t": "개구리고기 8종, 피그미해마, 유령실고기까지 마크로 천국",
+    "src": "https://zubludiving.com/destination/indonesia/north-sulawesi/lembeh-strait"
+   },
+   {
+    "t": "야간 다이빙에서는 완전히 다른 세계가 열림",
+    "src": "https://zubludiving.com/destination/indonesia/north-sulawesi/lembeh-strait"
+   },
+   {
+    "t": "블루링 문어는 8~12월에 가장 자주 보임",
+    "src": "https://zubludiving.com/destination/indonesia/north-sulawesi/lembeh-strait"
+   }
+  ],
+  "season": {
+   "t": "연중 가능, 8~12월이 최적 · 8~9월은 수온이 25~26°C로 낮아 시야는 떨어지지만 생물은 풍부 · 우기 12~3월",
+   "src": "https://zubludiving.com/destination/indonesia/north-sulawesi/lembeh-strait"
+  },
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Flamboyant_Cuttlefish_%28Ascarosepion_pfefferi%29_%286059304763%29.jpg/960px-Flamboyant_Cuttlefish_%28Ascarosepion_pfefferi%29_%286059304763%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Flamboyant_Cuttlefish_(Ascarosepion_pfefferi)_(6059304763).jpg",
+    "author": "Bernard DUPONT from FRANCE",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "caption": "렘베 해협의 플램보이언트 갑오징어",
+    "km": 0.3,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Two-lined_Monocled_Bream_%28Scolopsis_bilineatus%29_over_Mushroom_Corals_%28Fungia_sp.%29_%288455465599%29.jpg/960px-Two-lined_Monocled_Bream_%28Scolopsis_bilineatus%29_over_Mushroom_Corals_%28Fungia_sp.%29_%288455465599%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Two-lined_Monocled_Bream_(Scolopsis_bilineatus)_over_Mushroom_Corals_(Fungia_sp.)_(8455465599).jpg",
+    "author": "Bernard DUPONT from FRANCE",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "caption": "렘베 해협 탄중쿠부르의 버섯산호와 물고기",
+    "km": 0.1,
+    "focus": "50% 50%"
+   }
+  ]
+ },
+ "gozo-blue-hole": {
+  "highlights": [
+   {
+    "t": "수심 약 16m·폭 10m 싱크홀에 햇빛 기둥이 쏟아짐",
+    "src": "https://www.guidememalta.com/en/discovering-dwejra-why-it-s-the-best-diving-in-the-mediterranean"
+   },
+   {
+    "t": "블루홀 벽을 따라 내려가 수중 아치를 통과해 먼바다로 나가는 코스",
+    "src": "https://www.guidememalta.com/en/discovering-dwejra-why-it-s-the-best-diving-in-the-mediterranean"
+   },
+   {
+    "t": "무너진 아주르 윈도의 큰 바위들이 만든 수중 '아주르 리프'",
+    "src": "https://www.bigworldsmallpockets.com/blue-hole-gozo"
+   },
+   {
+    "t": "바람이 세져 다른 포인트가 막혀도 블루홀은 다이빙 가능한 편",
+    "src": "https://www.bigworldsmallpockets.com/blue-hole-gozo"
+   }
+  ],
+  "season": {
+   "t": "5~10월이 날씨와 바다 상태 최적(연중 다이빙 가능) · 5·6·9월은 날씨 좋고 비교적 한산",
+   "src": "https://www.bigworldsmallpockets.com/blue-hole-gozo"
+  },
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Dwejra_Bay_and_Fungus_Rock-1.jpg/960px-Dwejra_Bay_and_Fungus_Rock-1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Dwejra_Bay_and_Fungus_Rock-1.jpg",
+    "author": "Marika Caruana",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "드웨이라 만과 펑거스 록",
+    "km": 0.1,
+    "focus": "50% 55%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Sunset_through_Fungus_Rock.jpg/960px-Sunset_through_Fungus_Rock.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Sunset_through_Fungus_Rock.jpg",
+    "author": "MarkRabinovich",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "펑거스 록 너머로 지는 해(드웨이라)",
+    "km": 0.4,
+    "focus": "50% 55%"
+   }
+  ]
+ },
+ "perhentian-islands": {
+  "highlights": [
+   {
+    "t": "샤크 포인트에서 블랙팁 리프상어, 터틀 포인트에서 바다거북",
+    "src": "https://divernet.com/world-dives/asia/diving-the-perhentian-islands-malaysia/"
+   },
+   {
+    "t": "산호·스윔스루·난파선·머크 등 다양한 다이빙",
+    "src": "https://divernet.com/world-dives/asia/diving-the-perhentian-islands-malaysia/"
+   },
+   {
+    "t": "시야 25m를 넘는 날도 있음",
+    "src": "https://divernet.com/world-dives/asia/diving-the-perhentian-islands-malaysia/"
+   },
+   {
+    "t": "야간 다이빙에서 블루링 문어·개구리고기·갑오징어",
+    "src": "https://divernet.com/world-dives/asia/diving-the-perhentian-islands-malaysia/"
+   }
+  ],
+  "season": {
+   "t": "다이빙 시즌 3~10월(5~8월 성수기) · 11~2월은 몬순으로 비와 파도가 심해 피하기",
+   "src": "https://divernet.com/world-dives/asia/diving-the-perhentian-islands-malaysia/"
+  },
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/October_2025_on_Perhentian_Kecil_13.jpg/960px-October_2025_on_Perhentian_Kecil_13.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:October_2025_on_Perhentian_Kecil_13.jpg",
+    "author": "Renek78",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "caption": "페르헨티안 케실 섬 해변",
+    "km": 0.9,
+    "focus": "50% 55%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Pulau_Perhentian.jpg/960px-Pulau_Perhentian.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Pulau_Perhentian.jpg",
+    "author": "MUHAMMAD AMIRUL BIN ABD KADIR",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "페르헨티안 섬 풍경",
+    "km": 1.3,
+    "focus": "50% 55%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/October_2025_on_Perhentian_Kecil_15.jpg/960px-October_2025_on_Perhentian_Kecil_15.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:October_2025_on_Perhentian_Kecil_15.jpg",
+    "author": "Renek78",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "caption": "페르헨티안 케실 섬의 바다",
+    "km": 1.3,
+    "focus": "50% 55%"
+   }
+  ]
+ },
+ "cape-kri": {
+  "highlights": [
+   {
+    "t": "케이프 크리에서 퓨질리어 떼 사이를 통과하는 다이빙",
+    "src": "https://zubludiving.com/destination/indonesia/papua/raja-ampat"
+   },
+   {
+    "t": "조류가 닿는 산호 모퉁이에 대형 물고기 떼가 모임",
+    "src": "https://zubludiving.com/destination/indonesia/papua/raja-ampat"
+   },
+   {
+    "t": "연중 다이빙 가능, 주 시즌 10~4월",
+    "src": "https://zubludiving.com/destination/indonesia/papua/raja-ampat"
+   }
+  ],
+  "season": {
+   "t": "라자암팟은 연중 가능하지만 주 다이빙 시즌은 10~4월(만타 보기 좋은 시기)",
+   "src": "https://zubludiving.com/destination/indonesia/papua/raja-ampat"
+  },
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/20170909_kri_island_view_point.jpg/960px-20170909_kri_island_view_point.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:20170909_kri_island_view_point.jpg",
+    "author": "Lasthib",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "크리섬 전망대에서 본 라자암팟",
+    "km": 2.3,
+    "focus": "50% 55%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/20170909_Kri_island_beach.jpg/960px-20170909_Kri_island_beach.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:20170909_Kri_island_beach.jpg",
+    "author": "Lasthib",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "크리섬 해변",
+    "km": 2.8,
+    "focus": "50% 55%"
+   }
+  ]
+ },
+ "panglao-alona": {
+  "highlights": [
+   {
+    "t": "알로나 비치의 다이브센터에서 발리카삭 해양보호구로 출항",
+    "src": "https://www.diveplanit.com/destination/bohol"
+   },
+   {
+    "t": "발리카삭 섬이 보홀 다이빙의 대표 명소",
+    "src": "https://www.diveplanit.com/destination/bohol"
+   }
+  ],
+  "season": {
+   "t": "11~5월 건기가 다이빙에 더 좋음",
+   "src": "https://www.diveplanit.com/destination/bohol"
+  },
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Alona_Beach.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "page": "https://commons.wikimedia.org/wiki/File:Alona_Beach.jpg",
+    "author": "John Racho",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "caption": "알로나 비치",
+    "km": 0.5,
+    "focus": "50% 55%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Cheers_Bohol_%28Unsplash%29.jpg/960px-Cheers_Bohol_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Cheers_Bohol_(Unsplash).jpg",
+    "author": "Toa Heftiba heftiba",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "caption": "알로나 비치에서 본 바다",
+    "km": 0.6,
+    "focus": "50% 55%"
+   }
+  ]
+ },
+ "beomseom": {
+  "highlights": [
+   {
+    "t": "해식 절벽과 해저 동굴(콧구멍)을 따라 즐기는 지형 다이빙",
+    "src": "https://divetokorea.com/sites/site-jeju-beomseom"
+   },
+   {
+    "t": "기차바위 포인트에 최대 약 2m 높이의 대형 연산호 군락",
+    "src": "https://divetokorea.com/sites/site-jeju-beomseom"
+   },
+   {
+    "t": "수심 7~27m 보트 다이빙, 난이도 중급",
+    "src": "https://divetokorea.com/sites/site-jeju-beomseom"
+   }
+  ],
+  "season": {
+   "t": "가을(9~11월)이 베스트 — 시야가 비교적 양호",
+   "src": "https://divetokorea.com/sites/site-jeju-beomseom"
+  },
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Beomseom_Island.jpg/960px-Beomseom_Island.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Beomseom_Island.jpg",
+    "author": "Alex Brown from Cambridge, United Kingdom",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "caption": "유람선에서 다가가며 본 범섬",
+    "km": 5.0,
+    "focus": "50% 55%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Goniistius_zonatus_710859203.jpg/960px-Goniistius_zonatus_710859203.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Goniistius_zonatus_710859203.jpg",
+    "author": "Andra Waagmeester",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "caption": "범섬 해역에서 관찰된 얼룩쥐치류 어류(Goniistius zonatus)",
+    "km": 0.4,
+    "focus": "50% 50%"
+   }
+  ]
+ },
+ "ningaloo-coral-bay": {
+  "highlights": [
+   {
+    "t": "고래상어는 3~8월 닝갈루 리프에 모이고 4~7월이 가장 좋음",
+    "src": "https://www.intrepidtravel.com/eu/australia/ningaloo-reef/best-time-to-visit-ningaloo-reef"
+   },
+   {
+    "t": "만타가오리는 연중 있고 5~11월에 개체 수가 더 많음",
+    "src": "https://www.intrepidtravel.com/eu/australia/ningaloo-reef/best-time-to-visit-ningaloo-reef"
+   },
+   {
+    "t": "혹등고래는 10월까지 보트·스윔 투어로 관찰",
+    "src": "https://www.intrepidtravel.com/eu/australia/ningaloo-reef/best-time-to-visit-ningaloo-reef"
+   },
+   {
+    "t": "11~3월 바다거북 산란기(2~3월 부화 최다)",
+    "src": "https://www.intrepidtravel.com/eu/australia/ningaloo-reef/best-time-to-visit-ningaloo-reef"
+   }
+  ],
+  "season": {
+   "t": "고래상어 3~8월(4~7월 최적) · 만타 연중(5~11월 더 많음) · 혹등고래 ~10월 · 거북 산란 11~3월",
+   "src": "https://www.intrepidtravel.com/eu/australia/ningaloo-reef/best-time-to-visit-ningaloo-reef"
+  },
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/00_1840_Coral_Bay_-_Western_Australia.jpg/960px-00_1840_Coral_Bay_-_Western_Australia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:00_1840_Coral_Bay_-_Western_Australia.jpg",
+    "author": "W. Bulach",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "코랄베이 해안",
+    "km": 0.6,
+    "focus": "50% 55%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/00_4569_Coral_Bay_%28Western_Australia%29.jpg/960px-00_4569_Coral_Bay_%28Western_Australia%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:00_4569_Coral_Bay_(Western_Australia).jpg",
+    "author": "W. Bulach",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "코랄베이 바다",
+    "km": 0.6,
+    "focus": "50% 55%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Sunset_Coral_Bay_-_panoramio.jpg/960px-Sunset_Coral_Bay_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Sunset_Coral_Bay_-_panoramio.jpg",
+    "author": "Korkut Tas",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "caption": "코랄베이의 해 질 녘",
+    "km": 0.5,
+    "focus": "50% 55%"
+   }
+  ]
+ },
+ "mt-john": {
+  "highlights": [
+   {
+    "t": "아오라키 맥켄지 국제 다크스카이 리저브 안에 있는 천문대",
+    "src": "https://www.darkskyproject.co.nz/our-story/blog/best-time-of-year-for-stargazing-in-lake-tekapo-your-complete-guide"
+   },
+   {
+    "t": "빛 공해가 거의 없는 맑은 하늘로 유명한 테카포",
+    "src": "https://www.darkskyproject.co.nz/our-story/blog/best-time-of-year-for-stargazing-in-lake-tekapo-your-complete-guide"
+   },
+   {
+    "t": "가이드 별 관측 투어와 실내 천문 전시 체험 가능",
+    "src": "https://www.darkskyproject.co.nz/our-story/blog/best-time-of-year-for-stargazing-in-lake-tekapo-your-complete-guide"
+   }
+  ],
+  "season": {
+   "t": "가을·겨울이 밤이 길고 하늘이 가장 맑음 · 봄·여름은 날씨가 온화(남반구 기준)",
+   "src": "https://www.darkskyproject.co.nz/our-story/blog/best-time-of-year-for-stargazing-in-lake-tekapo-your-complete-guide"
+  },
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Milky_way_%288322292662%29.jpg/960px-Milky_way_%288322292662%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Milky_way_(8322292662).jpg",
+    "author": "paul (dex) bica from toronto, canada",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "caption": "마운트존 천문대 부근의 은하수",
+    "km": 0.2,
+    "focus": "50% 45%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Mount_john_nz_trig_point.jpg/960px-Mount_john_nz_trig_point.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Mount_john_nz_trig_point.jpg",
+    "author": "Jeffrey from Christchurch, New Zealand",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "caption": "마운트존 정상의 삼각점",
+    "km": 0.1,
+    "focus": "50% 55%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Marko_Several_Lakes_In_McKenzie_Basin.jpg/960px-Marko_Several_Lakes_In_McKenzie_Basin.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Marko_Several_Lakes_In_McKenzie_Basin.jpg",
+    "author": "Mark Oliver Dittrich. Released into public domain on his behalf.",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Licensing",
+    "caption": "마운트존에서 본 테카포 호수와 알렉산드리나 호수",
+    "km": 0.1,
+    "focus": "50% 55%"
+   }
+  ]
+ },
+ "drone-jokulsarlon": {
+  "highlights": [
+   {
+    "t": "빙하가 후퇴하며 생긴 길이 약 8km, 면적 약 25㎢의 빙하호",
+    "src": "https://en.wikipedia.org/wiki/J%C3%B6kuls%C3%A1rl%C3%B3n"
+   },
+   {
+    "t": "'유령 같은 행렬'로 묘사되는 푸른 빙산들이 떠다님",
+    "src": "https://en.wikipedia.org/wiki/J%C3%B6kuls%C3%A1rl%C3%B3n"
+   },
+   {
+    "t": "브레이다메르쿠르외퀴들 빙하 끝이 호수로 무너지는 장면을 볼 수 있음",
+    "src": "https://en.wikipedia.org/wiki/J%C3%B6kuls%C3%A1rl%C3%B3n"
+   },
+   {
+    "t": "평균 수심 약 284m의 깊은 호수",
+    "src": "https://en.wikipedia.org/wiki/J%C3%B6kuls%C3%A1rl%C3%B3n"
+   }
+  ],
+  "photos": [
+   {
+    "url": "img/places/drone-jokulsarlon-1.jpg",
+    "page": "https://pixabay.com/photos/iceland-glacier-iceberg-landscape-1214063/",
+    "author": "1955500",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "src": "pixabay",
+    "caption": "요쿨살론 빙하호의 빙산",
+    "focus": "50% 55%"
+   },
+   {
+    "url": "img/places/drone-jokulsarlon-2.jpg",
+    "page": "https://pixabay.com/photos/lagoon-ice-glacier-sea-waves-5104385/",
+    "author": "nicos_fotowelt",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "src": "pixabay",
+    "caption": "요쿨살론 빙하호와 빙산",
+    "focus": "50% 55%"
+   },
+   {
+    "url": "img/places/drone-jokulsarlon-3.jpg",
+    "page": "https://pixabay.com/photos/winter-season-glacier-iceberg-6627210/",
+    "author": "makabera",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "src": "pixabay",
+    "caption": "요쿨살론의 겨울 빙산",
+    "focus": "50% 55%"
+   }
+  ]
+ },
+ "drone-dettifoss-west": {
+  "highlights": [
+   {
+    "t": "낙차 44m, 폭 100m로 유럽에서 두 번째로 강력한 폭포로 불림",
+    "src": "https://en.wikipedia.org/wiki/Dettifoss"
+   },
+   {
+    "t": "빙하 퇴적물이 섞여 물빛이 회백색",
+    "src": "https://en.wikipedia.org/wiki/Dettifoss"
+   },
+   {
+    "t": "서안은 포장된 862번 도로로 연중 대부분 접근 가능",
+    "src": "https://en.wikipedia.org/wiki/Dettifoss"
+   },
+   {
+    "t": "서안에 탐방로와 전망대가 있음",
+    "src": "https://en.wikipedia.org/wiki/Dettifoss"
+   }
+  ],
+  "season": {
+   "t": "서안 862번 도로는 연중 대부분 접근 가능 · 동안 864번 자갈길은 보통 여름에만 통행",
+   "src": "https://en.wikipedia.org/wiki/Dettifoss"
+  },
+  "photos": [
+   {
+    "url": "img/places/drone-dettifoss-west-1.jpg",
+    "page": "https://pixabay.com/photos/waterfall-dettifoss-iceland-6641294/",
+    "author": "makabera",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "src": "pixabay",
+    "caption": "데티포스 폭포",
+    "focus": "50% 55%"
+   },
+   {
+    "url": "img/places/drone-dettifoss-west-2.jpg",
+    "page": "https://pixabay.com/photos/waterfall-dettifoss-nature-rainbow-6930860/",
+    "author": "huwu",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "src": "pixabay",
+    "caption": "데티포스 폭포와 무지개",
+    "focus": "50% 55%"
+   },
+   {
+    "url": "img/places/drone-dettifoss-west-3.jpg",
+    "page": "https://pixabay.com/photos/dettifoss-waterfall-cliff-canyon-2814676/",
+    "author": "bhart9070",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "src": "pixabay",
+    "caption": "데티포스와 협곡",
+    "focus": "50% 55%"
+   }
+  ]
+ },
+ "drone-thingvellir": {
+  "highlights": [
+   {
+    "t": "북미판과 유라시아판 경계에 있는 열곡(리프트 밸리)",
+    "src": "https://en.wikipedia.org/wiki/%C3%9Eingvellir_National_Park"
+   },
+   {
+    "t": "가장 큰 단층 알만나갸가 협곡을 걸어서 볼 수 있음",
+    "src": "https://en.wikipedia.org/wiki/%C3%9Eingvellir_National_Park"
+   },
+   {
+    "t": "실프라 균열은 시야가 뛰어난 다이빙·스노클링 명소",
+    "src": "https://en.wikipedia.org/wiki/%C3%9Eingvellir_National_Park"
+   },
+   {
+    "t": "2004년 유네스코 세계유산으로 지정",
+    "src": "https://en.wikipedia.org/wiki/%C3%9Eingvellir_National_Park"
+   }
+  ],
+  "photos": [
+   {
+    "url": "img/places/drone-thingvellir-1.jpg",
+    "page": "https://pixabay.com/photos/iceland-thingvellir-landscape-1601387/",
+    "author": "falco",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "src": "pixabay",
+    "caption": "싱벨리르의 암벽과 열곡",
+    "focus": "50% 55%"
+   },
+   {
+    "url": "img/places/drone-thingvellir-2.jpg",
+    "page": "https://pixabay.com/photos/lake-mountain-1112509/",
+    "author": "sharonang",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "src": "pixabay",
+    "caption": "싱벨리르 국립공원과 호수",
+    "focus": "50% 55%"
+   },
+   {
+    "url": "img/places/drone-thingvellir-3.jpg",
+    "page": "https://pixabay.com/photos/lake-mountain-1112522/",
+    "author": "sharonang",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "src": "pixabay",
+    "caption": "싱벨리르 국립공원의 아침",
+    "focus": "50% 55%"
+   }
+  ]
+ },
+ "natural-bridges": {
+  "highlights": [
+   {
+    "t": "2007년 세계 최초로 국제 밤하늘 보호공원(International Dark Sky Park)에 지정",
+    "src": "https://www.doi.gov/node/26828"
+   },
+   {
+    "t": "다리 아치 너머로 은하수를 찍을 수 있는 천문 촬영지",
+    "src": "https://www.nps.gov/nabr/learn/nature/darkskypark.htm"
+   },
+   {
+    "t": "국립공원 안에서는 밤새 최대 약 1만5천 개의 별이 보일 수 있음",
+    "src": "https://www.nps.gov/nabr/learn/nature/darkskypark.htm"
+   }
+  ],
+  "season": {
+   "t": "은하수 중심부는 3~10월에 보임(북반구 기준)",
+   "src": "https://www.doi.gov/node/26828"
+  },
+  "photos": [
+   {
+    "url": "img/places/natural-bridges-1.jpg",
+    "page": "https://pixabay.com/photos/sipapu-bridge-natural-landmark-1719783/",
+    "author": "12019",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "src": "pixabay",
+    "caption": "내추럴 브리지스 국가기념물의 시파푸 다리",
+    "focus": "50% 55%"
+   }
+  ]
+ },
+ "canyonlands": {
+  "highlights": [
+   {
+    "t": "2015년 국제 밤하늘 보호공원 최상급(골드 티어)으로 지정",
+    "src": "https://www.nps.gov/cany/learn/news/news083115.htm"
+   },
+   {
+    "t": "공원 관리소장이 '잊지 못할 은하수'를 꼽은 매우 어두운 밤하늘",
+    "src": "https://www.nps.gov/cany/learn/news/news083115.htm"
+   },
+   {
+    "t": "공원 조명을 야간 하늘 친화형으로 교체해 어둠을 지킴",
+    "src": "https://www.nps.gov/cany/learn/news/news083115.htm"
+   }
+  ],
+  "season": {
+   "t": "은하수 중심부는 3~10월에 보임(북반구 기준)",
+   "src": "https://www.doi.gov/node/26828"
+  },
+  "photos": [
+   {
+    "url": "img/places/canyonlands-1.jpg",
+    "page": "https://pixabay.com/photos/island-in-the-sky-5534415/",
+    "author": "ByunSJ",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "src": "pixabay",
+    "caption": "캐니언랜즈 아일랜드 인 더 스카이",
+    "focus": "50% 55%"
+   },
+   {
+    "url": "img/places/canyonlands-2.jpg",
+    "page": "https://pixabay.com/photos/butte-candlestick-tower-canyonlands-9778525/",
+    "author": "terski",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "src": "pixabay",
+    "caption": "아일랜드 인 더 스카이의 캔들스틱 타워",
+    "focus": "50% 55%"
+   }
+  ]
+ },
+ "deadvlei": {
+  "highlights": [
+   {
+    "t": "아프리카 유일의 국제 다크스카이 리저브(나미브랜드)와 인접",
+    "src": "https://yellowzebrasafaris.com/us/namibia/things-to-do/stargazing-in-namibia/"
+   },
+   {
+    "t": "가장 가까운 마을이 140km 넘게 떨어져 세계에서 가장 어두운 하늘로 꼽힘",
+    "src": "https://www.andbeyond.com/experiences/africa/namibia/sossusvlei-desert/stargazing/"
+   },
+   {
+    "t": "맑은 밤에는 은하수가 손에 닿을 듯 가깝게 보임",
+    "src": "https://yellowzebrasafaris.com/us/namibia/things-to-do/stargazing-in-namibia/"
+   }
+  ],
+  "photos": [
+   {
+    "url": "img/places/deadvlei-1.jpg",
+    "page": "https://pixabay.com/photos/deadvlei-namibia-africa-desert-2011373/",
+    "author": "nike159",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "src": "pixabay",
+    "caption": "데드블레이의 마른 나무와 사구",
+    "focus": "50% 55%"
+   },
+   {
+    "url": "img/places/deadvlei-2.jpg",
+    "page": "https://pixabay.com/photos/namibia-deadvlei-panorama-acacia-4820682/",
+    "author": "jpdvg",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "src": "pixabay",
+    "caption": "데드블레이 전경",
+    "focus": "50% 55%"
+   }
+  ]
+ },
+ "astrophoto-haleakala-summit": {
+  "highlights": [
+   {
+    "t": "정상에서 깨끗하고 어두운 밤하늘을 볼 수 있음",
+    "src": "https://home.nps.gov/hale/planyourvisit/stargazing.htm"
+   },
+   {
+    "t": "고도가 높아 대기가 맑고 빛 공해가 거의 없음",
+    "src": "https://home.nps.gov/hale/planyourvisit/stargazing.htm"
+   }
+  ],
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Before_sunrise_from_Haleakal%C4%81_national_park.jpg/960px-Before_sunrise_from_Haleakal%C4%81_national_park.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Before_sunrise_from_Haleakal%C4%81_national_park.jpg",
+    "author": "Legoktm",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "할레아칼라 국립공원의 해뜨기 전 하늘",
+    "km": 0.1,
+    "focus": "50% 45%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Haleakala_Crater_%281%29.jpg/960px-Haleakala_Crater_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Haleakala_Crater_(1).jpg",
+    "author": "Abhinaba Basu from Redmond, United States",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "caption": "할레아칼라 분화구",
+    "km": 0.1,
+    "focus": "50% 55%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Haleakal%C4%81_2017%289%29.jpg/960px-Haleakal%C4%81_2017%289%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Haleakal%C4%81_2017(9).jpg",
+    "author": "Ekrem Canli",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "할레아칼라 국립공원의 분화구 지형",
+    "km": 0.1,
+    "focus": "50% 55%"
+   }
+  ]
+ },
+ "astrophoto-jasper-pyramid-island": {
+  "highlights": [
+   {
+    "t": "연중 365일 어두운 밤하늘을 볼 수 있는 국립공원",
+    "src": "https://parks.canada.ca/pn-np/ab/jasper/gestion-management/designation/cieletoile-darksky"
+   },
+   {
+    "t": "면적 11,000㎢ 이상, 세계에서 두 번째로 큰 다크스카이 프리저브",
+    "src": "https://parks.canada.ca/pn-np/ab/jasper/gestion-management/designation/cieletoile-darksky"
+   },
+   {
+    "t": "매년 10월 다크스카이 페스티벌에서 스타 파티 개최",
+    "src": "https://parks.canada.ca/pn-np/ab/jasper/gestion-management/designation/cieletoile-darksky"
+   }
+  ],
+  "season": {
+   "t": "연중 관측 가능 · 10월은 다크스카이 월(페스티벌)",
+   "src": "https://parks.canada.ca/pn-np/ab/jasper/gestion-management/designation/cieletoile-darksky"
+  },
+  "photos": [
+   {
+    "url": "img/places/astrophoto-jasper-pyramid-island-1.jpg",
+    "page": "https://pixabay.com/photos/canada-pyramid-lake-lake-mountain-4727797/",
+    "author": "caswi",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "src": "pixabay",
+    "caption": "재스퍼의 피라미드 호수와 산",
+    "focus": "50% 55%"
+   }
+  ]
+ },
+ "hehuanshan": {
+  "highlights": [
+   {
+    "t": "6~8월이 타이완에서 은하수가 가장 장관인 계절",
+    "src": "https://www.mirrormedia.mg/story/20250707tour002"
+   },
+   {
+    "t": "옌펑 방문센터에 별 관측 데크와 360도 돔 '별하늘 극장'",
+    "src": "https://www.mirrormedia.mg/story/20250707tour002"
+   },
+   {
+    "t": "쿤양 주차장에서 남동쪽에서 떠오르는 은하수와 산 능선·팔자 커브길을 함께 촬영",
+    "src": "https://www.mirrormedia.mg/story/20250707tour002"
+   },
+   {
+    "t": "해발 2,000m 이상이라 한여름에도 시원함",
+    "src": "https://www.mirrormedia.mg/story/20250707tour002"
+   }
+  ],
+  "season": {
+   "t": "6~8월 은하수가 가장 장관(고산이라 여름에도 서늘)",
+   "src": "https://www.mirrormedia.mg/story/20250707tour002"
+  },
+  "photos": [
+   {
+    "url": "img/places/hehuanshan-1.jpg",
+    "page": "https://pixabay.com/photos/taiwan-hehuan-mountain-galaxy-2551481/",
+    "author": "tingyaoh",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "src": "pixabay",
+    "caption": "허환산에서 본 은하수",
+    "focus": "50% 45%"
+   },
+   {
+    "url": "img/places/hehuanshan-2.jpg",
+    "page": "https://pixabay.com/photos/taiwan-hehuan-mountain-galaxy-2551438/",
+    "author": "tingyaoh",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "src": "pixabay",
+    "caption": "허환산의 은하수와 밤 풍경",
+    "focus": "50% 45%"
+   },
+   {
+    "url": "img/places/hehuanshan-3.jpg",
+    "page": "https://pixabay.com/photos/hehuan-mountain-sunrise-astral-2724156/",
+    "author": "oscarjeng",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "src": "pixabay",
+    "caption": "허환산의 일출과 하늘",
+    "focus": "50% 50%"
+   }
+  ]
+ },
+ "dauin-dumaguete": {
+  "highlights": [
+   {
+    "t": "검은 화산 모래 해변과 탈리니스산 풍경이 어우러진 다이빙 지역",
+    "src": "https://www.zubludiving.com/destination/philippines/negros/dumaguete"
+   },
+   {
+    "t": "렘베·아닐라오에 견줄 머크 다이빙 생물",
+    "src": "https://www.zubludiving.com/destination/philippines/negros/dumaguete"
+   },
+   {
+    "t": "10~11월에는 갑오징어·문어의 행동 관찰이 최고",
+    "src": "https://www.zubludiving.com/destination/philippines/negros/dumaguete"
+   },
+   {
+    "t": "아포섬까지 방카로 약 30분이라 당일 투어 가능",
+    "src": "https://www.zubludiving.com/destination/philippines/negros/dumaguete"
+   }
+  ],
+  "season": {
+   "t": "다이빙 시즌 10월~6월 초(시야 10~20m, 수온 25~30°C) · 10~11월 갑오징어·문어 최적",
+   "src": "https://www.zubludiving.com/destination/philippines/negros/dumaguete"
+  },
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Antennarius_commerson_43488262.jpg/960px-Antennarius_commerson_43488262.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Antennarius_commerson_43488262.jpg",
+    "author": "Dan Schofield",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "caption": "다우인 해역의 자이언트 프로그피시",
+    "km": 0.6,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Antennarius_commerson_43488280.jpg/960px-Antennarius_commerson_43488280.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Antennarius_commerson_43488280.jpg",
+    "author": "Dan Schofield",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "caption": "다우인 해역의 자이언트 프로그피시(다른 개체)",
+    "km": 0.6,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Semicircle_angelfish_%28Pomacanthus_semicirculatus%29.jpg/960px-Semicircle_angelfish_%28Pomacanthus_semicirculatus%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Semicircle_angelfish_(Pomacanthus_semicirculatus).jpg",
+    "author": "Elias Levy",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "caption": "다우인에서 촬영된 세미서클 엔젤피시",
+    "km": 1.1,
+    "focus": "50% 50%"
+   }
+  ]
+ },
+ "hwangmaesan": {
+  "highlights": [
+   {
+    "t": "가을 억새 군락지로 장관을 이룸",
+    "src": "https://ko.wikipedia.org/wiki/%ED%99%A9%EB%A7%A4%EC%82%B0"
+   },
+   {
+    "t": "해발 900m 고지까지 차량 진입이 가능해 가족 방문객이 많음",
+    "src": "https://ko.wikipedia.org/wiki/%ED%99%A9%EB%A7%A4%EC%82%B0"
+   },
+   {
+    "t": "2012년 CNN 선정 '한국에서 가봐야 할 명소 50선'",
+    "src": "https://ko.wikipedia.org/wiki/%ED%99%A9%EB%A7%A4%EC%82%B0"
+   },
+   {
+    "t": "산림청 발표 한국 야생화 군락지 100대 명소(2015)",
+    "src": "https://ko.wikipedia.org/wiki/%ED%99%A9%EB%A7%A4%EC%82%B0"
+   }
+  ],
+  "season": {
+   "t": "가을(억새)에 특히 장관",
+   "src": "https://ko.wikipedia.org/wiki/%ED%99%A9%EB%A7%A4%EC%82%B0"
+  },
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/%ED%99%A9%EB%A7%A4%EC%82%B0.jpg/960px-%ED%99%A9%EB%A7%A4%EC%82%B0.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:%ED%99%A9%EB%A7%A4%EC%82%B0.jpg",
+    "author": "마우진",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "caption": "황매산 풍경",
+    "km": 1.0,
+    "focus": "50% 55%"
+   }
+  ]
+ },
+ "sobaeksan-birobong": {
+  "highlights": [
+   {
+    "t": "최고봉 비로봉(1,440m)에서 연화봉으로 이어지는 능선을 조망",
+    "src": "https://ko.wikipedia.org/wiki/%EC%86%8C%EB%B0%B1%EC%82%B0%EA%B5%AD%EB%A6%BD%EA%B3%B5%EC%9B%90"
+   },
+   {
+    "t": "백두대간 소백산맥의 능선 위에 위치",
+    "src": "https://ko.wikipedia.org/wiki/%EC%86%8C%EB%B0%B1%EC%82%B0%EA%B5%AD%EB%A6%BD%EA%B3%B5%EC%9B%90"
+   },
+   {
+    "t": "여우와 모데미풀이 깃대종",
+    "src": "https://ko.wikipedia.org/wiki/%EC%86%8C%EB%B0%B1%EC%82%B0%EA%B5%AD%EB%A6%BD%EA%B3%B5%EC%9B%90"
+   }
+  ],
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Sobaeksan_2.jpg/960px-Sobaeksan_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Sobaeksan_2.jpg",
+    "author": "Seonghyeon5836",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "비로봉에서 바라본 연화봉 풍경",
+    "km": 0.1,
+    "focus": "50% 55%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Sobaeksan.jpg/960px-Sobaeksan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Sobaeksan.jpg",
+    "author": "Seonghyeon5836",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "소백산 비로봉에서 본 연화봉·제1·제2연화봉",
+    "km": 0.5,
+    "focus": "50% 55%"
+   }
+  ]
+ },
+ "woljeong-jeju": {
+  "highlights": [
+   {
+    "t": "파도 높이가 비교적 일정해 서퍼에게 인기 있는 해변",
+    "src": "https://en.wikipedia.org/wiki/Woljeong-ri_Beach"
+   },
+   {
+    "t": "패들보드와 스노클링도 많이 즐김",
+    "src": "https://en.wikipedia.org/wiki/Woljeong-ri_Beach"
+   },
+   {
+    "t": "제주 올레길 코스가 지나가는 해변",
+    "src": "https://en.wikipedia.org/wiki/Woljeong-ri_Beach"
+   },
+   {
+    "t": "해변 주변에 상점과 식당이 많음",
+    "src": "https://en.wikipedia.org/wiki/Woljeong-ri_Beach"
+   }
+  ],
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Jeju_woljeongri_beach_1.jpg/960px-Jeju_woljeongri_beach_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Jeju_woljeongri_beach_1.jpg",
+    "author": "Sgroey",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "월정리해변",
+    "km": 0.2,
+    "focus": "50% 60%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Jeju_woljeongri_beach_2.jpg/960px-Jeju_woljeongri_beach_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Jeju_woljeongri_beach_2.jpg",
+    "author": "Sgroey",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "월정리해변의 바다",
+    "km": 0.2,
+    "focus": "50% 60%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Jeju_woljeongri_sea_wall.jpg/960px-Jeju_woljeongri_sea_wall.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Jeju_woljeongri_sea_wall.jpg",
+    "author": "Sgroey",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "월정리의 방파제",
+    "km": 0.4,
+    "focus": "50% 60%"
+   }
+  ]
+ },
+ "tunku-abdul-rahman-park": {
+  "highlights": [
+   {
+    "t": "코타키나발루 앞바다 3~8km에 떠 있는 5개 섬으로 이루어진 해양공원",
+    "src": "https://en.wikipedia.org/wiki/Tunku_Abdul_Rahman_National_Park"
+   },
+   {
+    "t": "마누칸섬 앞바다 산호초가 스노클링·다이빙·수영에 적합",
+    "src": "https://en.wikipedia.org/wiki/Tunku_Abdul_Rahman_National_Park"
+   },
+   {
+    "t": "사피섬은 공원에서 가장 좋은 해변 중 하나로 스노클링·스쿠버가 인기",
+    "src": "https://en.wikipedia.org/wiki/Tunku_Abdul_Rahman_National_Park"
+   },
+   {
+    "t": "가장 외진 술룩섬 남쪽에 좋은 산호 지대",
+    "src": "https://en.wikipedia.org/wiki/Tunku_Abdul_Rahman_National_Park"
+   }
+  ],
+  "season": {
+   "t": "연중 기온 23.8~29.4°C로 큰 변화 없음",
+   "src": "https://en.wikipedia.org/wiki/Tunku_Abdul_Rahman_National_Park"
+  },
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Manukan_Island_Beach.jpg/960px-Manukan_Island_Beach.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Manukan_Island_Beach.jpg",
+    "author": "Dcubillas",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "caption": "마누칸섬 해변",
+    "km": 1.1,
+    "focus": "50% 55%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/View_From_Manukan_Jetty.jpg/960px-View_From_Manukan_Jetty.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:View_From_Manukan_Jetty.jpg",
+    "author": "Dcubillas",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "caption": "마누칸섬 선착장에서 본 풍경",
+    "km": 1.0,
+    "focus": "50% 55%"
+   }
+  ]
+ },
+ "taketomi-stars": {
+  "highlights": [
+   {
+    "t": "저위도라 88개 별자리 중 84개가 보이고 날씨가 좋으면 남십자성도 보임",
+    "src": "https://en.wikipedia.org/wiki/Taketomi,_Okinawa"
+   },
+   {
+    "t": "이리오모테·이시가키 국립공원 육지부가 2018년 일본 최초 다크스카이 보호지구로 지정",
+    "src": "https://en.wikipedia.org/wiki/Taketomi,_Okinawa"
+   },
+   {
+    "t": "섬과 주변 바다 전체가 이리오모테 이시가키 국립공원에 속함",
+    "src": "https://en.wikipedia.org/wiki/Taketomi,_Okinawa"
+   }
+  ],
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Taketomijima_landscapes_20.jpg/960px-Taketomijima_landscapes_20.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Taketomijima_landscapes_20.jpg",
+    "author": "Syced",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "caption": "다케토미섬 풍경",
+    "km": 0.2,
+    "focus": "50% 55%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Taketomoijima_8.jpg/960px-Taketomoijima_8.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Taketomoijima_8.jpg",
+    "author": "Syced",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "caption": "다케토미섬 마을 길",
+    "km": 0.2,
+    "focus": "50% 55%"
+   }
+  ]
+ },
+ "waikiki-canoes": {
+  "highlights": [
+   {
+    "t": "길게 굴러오는 롱 롤링 브레이크라 롱보드·탠덤 서핑·초보에 적합",
+    "src": "https://en.wikipedia.org/wiki/Waikiki"
+   },
+   {
+    "t": "해변 절반이 서퍼 구역으로 구분됨",
+    "src": "https://en.wikipedia.org/wiki/Waikiki"
+   },
+   {
+    "t": "듀크 카하나모쿠가 세계적인 서핑 명소로 만든 해변",
+    "src": "https://en.wikipedia.org/wiki/Waikiki"
+   },
+   {
+    "t": "수심이 얕고 바닥에 바위가 많아 주의 필요",
+    "src": "https://en.wikipedia.org/wiki/Waikiki"
+   }
+  ],
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Waikiki_canoe.jpg/960px-Waikiki_canoe.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Waikiki_canoe.jpg",
+    "author": "Ossewa",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "와이키키 해변의 카누",
+    "km": 0.0,
+    "focus": "50% 55%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Waikiki_Beach_Honolulu._%2813980768719%29.jpg/960px-Waikiki_Beach_Honolulu._%2813980768719%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Waikiki_Beach_Honolulu._(13980768719).jpg",
+    "author": "Bernard Spragg. NZ from Christchurch, New Zealand",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "caption": "와이키키 해변",
+    "km": 0.0,
+    "focus": "50% 55%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Waikiki_in_the_afternoon_%284504310973%29.jpg/960px-Waikiki_in_the_afternoon_%284504310973%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Waikiki_in_the_afternoon_(4504310973).jpg",
+    "author": "Daniel Ramirez from Honolulu, USA",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "caption": "오후의 와이키키",
+    "km": 0.0,
+    "focus": "50% 55%"
+   }
+  ]
+ },
+ "hossegor": {
+  "highlights": [
+   {
+    "t": "모래톱(샌드바) 브레이크로 비교적 꾸준한 파도(라 그라비에르)",
+    "src": "https://www.surf-forecast.com/breaks/La-Graviere"
+   },
+   {
+    "t": "서쪽 스웰과 동쪽 오프쇼어 바람이 겹칠 때 최상",
+    "src": "https://www.surf-forecast.com/breaks/La-Graviere"
+   },
+   {
+    "t": "10월에는 깨끗한 파도가 약 48%, 바람에 무너지는 날이 약 46%",
+    "src": "https://www.surf-forecast.com/breaks/La-Graviere"
+   }
+  ],
+  "season": {
+   "t": "가을이 최적, 특히 10월 · 서쪽 스웰 + 동쪽 오프쇼어 조합",
+   "src": "https://www.surf-forecast.com/breaks/La-Graviere"
+  },
+  "photos": [
+   {
+    "url": "img/places/hossegor-1.jpg",
+    "page": "https://pixabay.com/photos/beach-hossegor-france-sea-dunes-118625/",
+    "author": "makunin",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "src": "pixabay",
+    "caption": "오스고르 해변과 모래언덕",
+    "focus": "50% 60%"
+   },
+   {
+    "url": "img/places/hossegor-2.jpg",
+    "page": "https://pixabay.com/photos/seaside-hossegor-beach-2371915/",
+    "author": "ALEXSBH",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "src": "pixabay",
+    "caption": "오스고르 해안",
+    "focus": "50% 60%"
+   }
+  ]
+ },
+ "hateruma-tower": {
+  "highlights": [
+   {
+    "t": "타케토미초 최남단 하테루마섬",
+    "src": "https://en.wikipedia.org/wiki/Taketomi,_Okinawa"
+   },
+   {
+    "t": "저위도라 88개 별자리 중 84개가 보이고 날씨가 좋으면 남십자성도 보임",
+    "src": "https://en.wikipedia.org/wiki/Taketomi,_Okinawa"
+   },
+   {
+    "t": "이리오모테·이시가키 국립공원이 2018년 일본 최초 다크스카이 보호지구로 지정",
+    "src": "https://en.wikipedia.org/wiki/Taketomi,_Okinawa"
+   }
+  ],
+  "photos": [
+   {
+    "url": "img/places/hateruma-tower-1.jpg",
+    "page": "https://pixabay.com/photos/hateruma-island-rainbow-ocean-7375081/",
+    "author": "Kanenori",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "src": "pixabay",
+    "caption": "하테루마섬의 바다와 무지개",
+    "focus": "50% 55%"
+   },
+   {
+    "url": "img/places/hateruma-tower-2.jpg",
+    "page": "https://pixabay.com/photos/okinawa-japan-blue-sea-69647/",
+    "author": "terakoyant",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "src": "pixabay",
+    "caption": "하테루마섬 해변",
+    "focus": "50% 55%"
+   }
+  ]
+ },
+ "hamdeok-jeju": {
+  "highlights": [
+   {
+    "t": "900m에 이르는 백사장과 에메랄드빛 바다",
+    "src": "https://www.telltrip.com/domestic-travel/jeju-hamdeok-beach/"
+   },
+   {
+    "t": "얕은 수심과 완만한 경사, 잔잔한 파도",
+    "src": "https://www.telltrip.com/domestic-travel/jeju-hamdeok-beach/"
+   },
+   {
+    "t": "옆 서우봉 정상에서 해변이 한눈에 보이고 맑은 날 한라산과 동쪽 오름까지 조망",
+    "src": "https://www.telltrip.com/domestic-travel/jeju-hamdeok-beach/"
+   },
+   {
+    "t": "제주올레 19코스 구간",
+    "src": "https://www.telltrip.com/domestic-travel/jeju-hamdeok-beach/"
+   }
+  ],
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Hamdeok_Beach.jpg/960px-Hamdeok_Beach.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Hamdeok_Beach.jpg",
+    "author": "Hong Da Hyeon",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "caption": "함덕해수욕장",
+    "km": 0.1,
+    "focus": "50% 60%"
+   }
+  ]
+ },
+ "gwakji-jeju": {
+  "highlights": [
+   {
+    "t": "곽지과물해변과 한담해변에서 서핑 가능(제주 북서부 최초 서핑숍 위치)",
+    "src": "https://www.ktriptips.com/kor/leisure/2752816"
+   },
+   {
+    "t": "에메랄드빛 바다로 알려진 해변",
+    "src": "https://www.ktriptips.com/kor/leisure/2752816"
+   },
+   {
+    "t": "서핑은 물때 영향을 많이 받아 방문 전 시간표 확인 필요",
+    "src": "https://www.ktriptips.com/kor/leisure/2752816"
+   }
+  ],
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Gwakji_Beach_in_Jeju_Island%2C_2022.jpg/960px-Gwakji_Beach_in_Jeju_Island%2C_2022.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Gwakji_Beach_in_Jeju_Island,_2022.jpg",
+    "author": "Jeong seolah",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "caption": "곽지해수욕장",
+    "km": 0.4,
+    "focus": "50% 60%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Aewol_in_Jeju.jpg/960px-Aewol_in_Jeju.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Aewol_in_Jeju.jpg",
+    "author": "Jeong seolah",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "caption": "애월 해안",
+    "km": 1.4,
+    "focus": "50% 60%"
+   }
+  ]
  }
 }
