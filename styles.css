@@ -1406,10 +1406,9 @@ button, a, [role="tab"], [role="radio"], .day, .hr { touch-action: manipulation;
 @keyframes act-title-in { from { opacity: 0; transform: translateY(10px); } }
 @keyframes act-title-out { to { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { ::view-transition-new(act-title), ::view-transition-old(act-title) { animation: none; } }
-/* 광해 지도 단추: 지구본(처음 크기로) 단추 바로 왼쪽, 같은 줄. 지구본 단추가 숨어 있으면 그 자리로 붙는다 */
+/* 광해 지도 단추: 지구본(처음 크기로) 단추 바로 왼쪽, 같은 줄(지구본 단추는 늘 보인다) */
 .h2-night { top: calc(108px + env(safe-area-inset-top)); right: 64px; transition: right .3s var(--ease), opacity .4s; }
-.h2-reset[hidden] ~ .h2-night { right: 12px; }
-@media (min-width: 760px) { .h2-night { top: 66px; right: 68px; } .h2-reset[hidden] ~ .h2-night { right: 16px; } }
+@media (min-width: 760px) { .h2-night { top: 66px; right: 68px; } }
 /* 종목별 장소 수: PC는 단추 옆에 작게, 폰은 단추 줄이 길어지지 않게 숨기고 아래 안내 줄에 합계만 */
 .h2-acts button .cnt { font: 600 11px/1 var(--font); font-variant-numeric: tabular-nums; color: var(--fg-3); padding: 2px 5px; border-radius: 999px; background: color-mix(in srgb, var(--fg) 8%, transparent); }
 .h2-acts button.on .cnt { color: var(--fg-2); }
