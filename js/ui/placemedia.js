@@ -8,9 +8,10 @@ const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '
 const credit = ph => `${esc(ph.author || '')}${ph.license ? ` · ${esc(ph.license)}` : ''}`;
 
 // 가로 사진 줄(구글 지도처럼). 누르면 크게.
+const fpos = x => (x?.focus ? ` style="object-position:${esc(x.focus)}"` : '');
 export function photoStrip(m, { big = false } = {}) {
   const ph = m?.photos || []; if (!ph.length) return '';
-  return `<div class="pm-strip ${big ? 'big' : ''}" data-pm>${ph.map((x, i) => `<button class="pm-th" data-pi="${i}" aria-label="${esc(x.caption || '사진')} 크게 보기"><img src="${esc(x.url)}" alt="${esc(x.caption || '')}" loading="lazy"></button>`).join('')}</div>`;
+  return `<div class="pm-strip ${big ? 'big' : ''}" data-pm>${ph.map((x, i) => `<button class="pm-th" data-pi="${i}" aria-label="${esc(x.caption || '사진')} 크게 보기"><img src="${esc(x.url)}" alt="${esc(x.caption || '')}" loading="lazy"${fpos(x)}></button>`).join('')}</div>`;
 }
 // 상세 머리: 큰 사진 + 사진 설명·출처, 그 아래 볼거리·시기(작은 글씨 나열)
 export function heroHtml(m) {
@@ -18,7 +19,7 @@ export function heroHtml(m) {
   const hl = m?.highlights || [], se = m?.season;
   if (!ph.length && !hl.length && !se) return '';
   return `<section class="pm-hero">
-    ${ph.length ? `<figure class="pm-main" data-pm><button class="pm-th" data-pi="0" aria-label="사진 크게 보기"><img src="${esc(ph[0].url)}" alt="${esc(ph[0].caption || '')}"></button>
+    ${ph.length ? `<figure class="pm-main" data-pm><button class="pm-th" data-pi="0" aria-label="사진 크게 보기"><img src="${esc(ph[0].url)}" alt="${esc(ph[0].caption || '')}"${fpos(ph[0])}></button>
       <figcaption><span>${esc(ph[0].caption || '')}</span><a href="${esc(ph[0].page)}" target="_blank" rel="noopener">${credit(ph[0])}</a></figcaption>
       ${ph.length > 1 ? `<div class="pm-more">${ph.slice(1, 5).map((x, i) => `<button class="pm-th" data-pi="${i + 1}"><img src="${esc(x.url)}" alt="${esc(x.caption || '')}"></button>`).join('')}</div>` : ''}</figure>` : ''}
     ${highlights(m)}
@@ -27,8 +28,11 @@ export function heroHtml(m) {
 export function highlights(m) {
   const hl = m?.highlights || [], se = m?.season;
   if (!hl.length && !se) return '';
-  return `<div class="pm-hl">${hl.length ? `<p class="pm-h">이곳에서 볼 수 있는 것</p><ul>${hl.map(h => `<li>${esc(h.t)}${h.src ? ` <a href="${esc(h.src)}" target="_blank" rel="noopener">출처</a>` : ''}</li>`).join('')}</ul>` : ''}
-    ${se ? `<p class="pm-season"><b>시기</b> ${esc(se.t)}${se.src ? ` <a href="${esc(se.src)}" target="_blank" rel="noopener">출처</a>` : ''}</p>` : ''}</div>`;
+  const lines = se ? se.t.split(/\s*·\s*/).filter(Boolean) : [];
+  return `<div class="pm-hl">
+    ${hl.length ? `<details class="pm-sec" open><summary>특징<i class="ph ph-caret-down"></i></summary><ul>${hl.map(h => `<li>${esc(h.t)}${h.src ? ` <a href="${esc(h.src)}" target="_blank" rel="noopener">출처</a>` : ''}</li>`).join('')}</ul></details>` : ''}
+    ${lines.length ? `<details class="pm-sec" open><summary>시기<i class="ph ph-caret-down"></i></summary><ul class="pm-season">${lines.map(l => `<li>${esc(l)}</li>`).join('')}${se.src ? `<li class="src"><a href="${esc(se.src)}" target="_blank" rel="noopener">출처</a></li>` : ''}</ul></details>` : ''}
+  </div>`;
 }
 // 사진 누르면 크게(좌우 넘기기·ESC 닫기)
 export function wirePhotos(root, m) {

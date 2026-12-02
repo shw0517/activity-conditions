@@ -1,10 +1,10 @@
 // 첫 화면: 지구본에서 장소를 고르고(찍기·지명·주소·좌표) → 확대 전환 → 판정 카드 → 자세히 보기.
 // 지도 스타일은 하나(positron)를 쓰고 다크는 색만 바꾼다(라이트·다크에서 글씨 배치가 같다).
-import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261202114813';
-import { skillInfo } from '../engine/skill.js?v=20261202114813';
-import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261202114813';
-import { mediaOf, photoStrip, wirePhotos } from './placemedia.js?v=20261202114813';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261202114813';
+import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261202122910';
+import { skillInfo } from '../engine/skill.js?v=20261202122910';
+import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261202122910';
+import { mediaOf, photoStrip, wirePhotos } from './placemedia.js?v=20261202122910';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261202122910';
 
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
@@ -97,6 +97,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
         <form class="h2-search" role="search" autocomplete="off"><label>${ico('magnifying-glass')}<input id="h2q" type="search" enterkeyhint="search" placeholder="지명·주소·좌표 (예: 울진, 우도, 33.25 126.56)"></label><ul class="h2-res" id="h2res" hidden></ul></form>
         <nav class="h2-acts" aria-label="종목"></nav>
       </div>
+      <button class="h2-reset" hidden>${ico('globe-hemisphere-east')}<span>지구본으로</span></button>
       <a class="h2-layers" href="#/map/layers" title="광해·바다·구름 지도">${ico('stack')}<span>레이어 지도</span></a>
       <button class="h2-night" aria-pressed="false" title="밤 위성 불빛(광해) 켜고 끄기">${ico('lightbulb')}<span>밤 불빛</span></button>
       <p class="h2-legend" aria-hidden="true"><i></i>밤 위성 불빛 · 밝을수록 광해, 어두운 곳의 보라 점이 별 사진 장소</p>
@@ -150,6 +151,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
   loadLib().then(() => {
     if (destroyed) return;
     map = new maplibregl.Map({ container: $('#h2map'), style: STYLE, center: [initial?.place?.lon ?? 127.5, initial?.place ? initial.place.lat : 24], zoom: initial?.place ? 9 : HOME_Z, minZoom: HOME_Z - 0.05, attributionControl: { compact: true }, maxPitch: 70 });
+    $('#h2map').__map = map;   // 점검용
     map.getContainer().addEventListener('click', e => { const b = e.target.closest('.maplibregl-ctrl-attrib-button'); if (b) b.closest('.maplibregl-ctrl-attrib')?.classList.toggle('user-open'); });
     map.on('style.load', () => {
       try { map.setProjection({ type: 'globe' }); } catch { /* 평면 */ }
@@ -167,11 +169,17 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     map.setPadding(homePad());
     let first = true;
     map.on('style.load', () => { if (!first) return; first = false; if (initial?.place) show(initial.place, 'quick'); });
+    // 지구본 상태에서 확대하면: 제목을 접고, "지구본으로" 단추를 보인다
+    const zoomUi = () => { const z = state === 'globe' && map.getZoom() > HOME_Z + 0.9; app.classList.toggle('zoomed', z); $('.h2-reset').hidden = !z; };
+    map.on('zoomend', zoomUi); map.on('moveend', zoomUi);
+    $('.h2-reset').onclick = () => { popup?.remove(); map.flyTo({ zoom: HOME_Z, pitch: 0, bearing: 0, padding: homePad(), duration: reduce() ? 0 : 1400, easing: easeIO }); map.once('moveend', () => { zoomUi(); pauseSpin(); }); };
     map.on('load', () => { $('#h2map').classList.add('ready'); if (!initial?.place) spin(); });
     setTimeout(() => $('#h2map')?.classList.add('ready'), 6000);   // 느린 연결에서도 언젠가는 보이게
-    map.on('moveend', spin);
     map.on('moveend', () => { const c = map.getCenter(); if (map.isStyleLoaded() && inKR(c.lng, c.lat) !== map.__kr) { paint(map, dark()); delete app.dataset.nightLabels; applyAct(); } });
-    ['mousedown', 'touchstart', 'wheel'].forEach(ev => map.getCanvas().addEventListener(ev, pauseSpin, { passive: true }));
+    // 손가락·마우스가 닿는 순간(지도보다 먼저, 잡는 단계에서) 회전을 멈춘다. 떼고 6초 뒤 다시.
+    const box = map.getCanvasContainer();
+    ['pointerdown', 'touchstart', 'wheel', 'mousedown'].forEach(ev => box.addEventListener(ev, () => { userBusy = true; pauseSpin(); }, { passive: true, capture: true }));
+    ['pointerup', 'touchend', 'touchcancel', 'mouseup'].forEach(ev => addEventListener(ev, () => { userBusy = false; }, { passive: true }));
     // 점 누르기: 손가락 둘레(폰 22px, PC 14px) 안에 점이 있으면 빈 땅보다 점을 먼저 잡는다(가장 가까운 점)
     const nearSpot = pt => { if (!map.getLayer('spots')) return null; const r = matchMedia('(pointer: coarse)').matches ? 22 : 14;
       const fs = map.queryRenderedFeatures([[pt.x - r, pt.y - r], [pt.x + r, pt.y + r]], { layers: ['spots'] }); if (!fs.length) return null;
@@ -181,8 +189,19 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     map.on('mouseenter', 'spots', () => (map.getCanvas().style.cursor = 'pointer'));
     map.on('mouseleave', 'spots', () => (map.getCanvas().style.cursor = ''));
   }).catch(e => { $('#h2map').innerHTML = `<p class="err" style="padding:24px">${esc(e.message)}</p>`; });
-  function spin() { if (!spinning || !map || map.isMoving() || state !== 'globe' || destroyed) return; const c = map.getCenter(); c.lng -= 5; map.easeTo({ center: c, duration: 1000, easing: t => t }); }
-  function pauseSpin() { spinning = false; clearTimeout(idleT); idleT = setTimeout(() => { if (state === 'globe' && !reduce() && !popup?.isOpen()) { spinning = true; spin(); } }, 6000); }
+  // 저절로 도는 지구본: 이어 붙인 easeTo 대신 프레임마다 조금씩 돌린다(사용자 조작과 부딪치지 않게, 조작 중·움직이는 중엔 쉼)
+  let spinRaf = 0, spinLast = 0, userBusy = false;
+  function spin() {
+    if (spinRaf || destroyed) return;
+    const step = now => {
+      spinRaf = 0; if (destroyed || !map) return;
+      const dt = Math.min(0.05, (now - (spinLast || now)) / 1000); spinLast = now;
+      if (spinning && state === 'globe' && !userBusy && !map.isMoving() && !popup?.isOpen()) { const c = map.getCenter(); map.setCenter([c.lng - 5 * dt, c.lat]); }
+      if (spinning && state === 'globe') spinRaf = requestAnimationFrame(step); else spinLast = 0;
+    };
+    spinRaf = requestAnimationFrame(step);
+  }
+  function pauseSpin() { spinning = false; clearTimeout(idleT); idleT = setTimeout(() => { if (state === 'globe' && !reduce() && !popup?.isOpen() && !userBusy) { spinning = true; spin(); } else if (state === 'globe') pauseSpin(); }, 6000); }
   addEventListener('resize', onResize);
   function onResize() { if (!map) return; map.setPadding(state === 'globe' ? homePad() : sheetPad()); }
 
@@ -357,8 +376,12 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
   let tq;
   const coordOf = s => { const m = s.match(/^\s*(-?\d{1,2}(?:\.\d+)?)\s*[,\s]\s*(-?\d{1,3}(?:\.\d+)?)\s*$/); return m && Math.abs(+m[1]) <= 90 && Math.abs(+m[2]) <= 180 ? { lat: +m[1], lon: +m[2] } : null; };
   const hay = x => [x.name, x.area, x.region, ...(x.aliases || [])].join(' ').toLowerCase();
+  // 결과 목록은 검색칸 위 남은 화면 안에서만(폰 키보드가 올라와도 위가 잘리지 않게), 넘치면 안에서 스크롤
+  const fitRes = () => { if (res.hidden) return; const vv = window.visualViewport, top = vv ? vv.offsetTop : 0, r = q.getBoundingClientRect();
+    const room = innerWidth >= 760 ? innerHeight - r.bottom - 24 : r.top - top - 16; res.style.maxHeight = `${Math.max(140, room)}px`; };
+  window.visualViewport?.addEventListener('resize', fitRes); window.visualViewport?.addEventListener('scroll', fitRes);
   const list = (items, note = '') => {
-    res.hidden = false;
+    res.hidden = false; requestAnimationFrame(fitRes);
     res.innerHTML = (items.length ? items.map((it, k) => `<li><button type="button" data-k="${k}">${ico(it.kind === 'spot' ? 'star-four' : it.kind === 'coord' ? 'crosshair' : it.kind === 'addr' ? 'house-line' : 'map-pin')}<span><b>${esc(it.name)}</b><small>${esc(it.sub)}</small></span><em>${{ spot: '등록 장소', addr: '주소', coord: '좌표', name: '지명' }[it.kind]}</em></button></li>`).join('') : '<li class="none">찾지 못했습니다. 엔터를 누르면 주소로도 찾아봅니다.</li>') + (note ? `<li class="note">${note}</li>` : '');
     res.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { const it = items[+b.dataset.k]; res.hidden = true; q.value = ''; q.blur(); go(it.place || { lat: it.lat, lon: it.lon, name: it.name, area: it.sub }); });
   };
@@ -368,13 +391,14 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     const PLACE = /^(county|city|town|village|hamlet|suburb|island|islet|archipelago|beach|bay|cape|peak|mountain|volcano|reef|strait|state|region|province|district|locality|neighbourhood|nature_reserve|national_park|coastline|water|lake|aerodrome)$/;
     const seen = new Set();
     return (r.features || []).map(f => ({ f, P: f.properties })).filter(({ P }) => P.name && !seen.has(P.name + P.state) && seen.add(P.name + P.state))
-      .sort((a, b) => PLACE.test(b.P.osm_value) - PLACE.test(a.P.osm_value)).slice(0, 6)
+      .sort((a, b) => PLACE.test(b.P.osm_value) - PLACE.test(a.P.osm_value)).slice(0, 4)
       .map(({ f, P }) => ({ kind: 'name', name: P.name, sub: [P.county, P.state, P.country].filter(Boolean).join(' · '), lat: f.geometry.coordinates[1], lon: f.geometry.coordinates[0] }));
   }
   q.oninput = () => {
     clearTimeout(tq); const s = q.value.trim(); if (!s) { res.hidden = true; return; }
     const c = coordOf(s); if (c) return list([{ kind: 'coord', name: `${c.lat}, ${c.lon}`, sub: '이 좌표로 이동', ...c }]);
-    const loc = places.filter(p => fitsAct(p) && hay(p).includes(s.toLowerCase())).slice(0, 4).map(p => ({ kind: 'spot', name: p.name, sub: [p.area, p.region].filter(Boolean).join(' · '), place: p }));
+    // 등록 장소는 지금 켠 종목과 상관없이 전부 찾는다(종목은 작게 표시)
+    const loc = places.filter(p => hay(p).includes(s.toLowerCase())).sort((a, b) => fitsAny(b) - fitsAny(a)).slice(0, 4).map(p => ({ kind: 'spot', name: p.name, sub: [[p.area, p.region].filter(Boolean).join(' · '), (p.acts || []).map(id => activityById(id)?.short).filter(Boolean).join('·')].filter(Boolean).join(' · '), place: p }));
     list(loc, '지명 찾는 중…');
     tq = setTimeout(async () => { const n = await names(s); if (q.value.trim() === s) list([...loc, ...n], '지명 © OpenStreetMap (Photon)'); }, 280);
   };
@@ -397,7 +421,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
       if (place) { if (!chosen || chosen.id !== place.id) show(place, 'hop'); }
       else if (state !== 'globe') toGlobe();
     },
-    destroy() { destroyed = true; removeEventListener('resize', onResize); removeEventListener('keydown', onKey); removeEventListener('pointerup', endDrag); removeEventListener('pointercancel', endDrag); try { map?.remove(); } catch { /* */ } },
+    destroy() { destroyed = true; cancelAnimationFrame(spinRaf); removeEventListener('resize', onResize); removeEventListener('keydown', onKey); removeEventListener('pointerup', endDrag); removeEventListener('pointercancel', endDrag); try { map?.remove(); } catch { /* */ } },
     get el() { return root; },
   };
 }
