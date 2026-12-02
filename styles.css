@@ -1182,3 +1182,39 @@ main > * { animation: none; }
 .h2:not([data-state="globe"]) .h2-night { opacity: 0; pointer-events: none; }
 @media (min-width: 760px) { .h2-night { top: 62px; right: 300px; } }
 @media (max-width: 759px) { .h2-hero .lede { max-width: calc(100% - 112px); } }
+
+/* 장소 사진·볼거리 */
+.pm-strip { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 10px -2px 4px; padding: 0 2px; scroll-snap-type: x mandatory; }
+.pm-strip::-webkit-scrollbar { display: none; }
+.pm-th { flex: 0 0 auto; padding: 0; border: 0; border-radius: 12px; overflow: hidden; background: var(--surface-2); scroll-snap-align: start; cursor: zoom-in; }
+.pm-strip .pm-th { width: 132px; height: 92px; }
+.pm-strip .pm-th:first-child { width: 168px; }
+.pm-th img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s var(--ease); }
+@media (hover: hover) { .pm-th:hover img { transform: scale(1.05); } }
+.pm-hero { margin: 0 0 14px; display: grid; gap: 10px; }
+.pm-main { position: relative; margin: 0; border-radius: var(--r-card); overflow: hidden; background: #0b1118; }
+.pm-main > .pm-th { width: 100%; height: clamp(200px, 38vw, 380px); border-radius: 0; display: block; }
+.pm-main figcaption { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; padding: 26px 14px 10px; background: linear-gradient(180deg, transparent, rgba(5, 9, 13, .78)); color: #fff; font-size: var(--fs-sm); pointer-events: none; }
+.pm-main figcaption a { pointer-events: auto; color: rgba(255, 255, 255, .72); font-size: 10.5px; text-decoration: underline; white-space: nowrap; }
+.pm-more { position: absolute; right: 10px; top: 10px; display: flex; gap: 6px; }
+.pm-more .pm-th { width: 54px; height: 54px; border-radius: 10px; box-shadow: 0 0 0 2px rgba(255, 255, 255, .75); }
+.pm-hl { padding: 0 4px; }
+.pm-h { margin: 0 0 4px; font-size: var(--fs-xs); color: var(--fg-3); letter-spacing: .04em; }
+.pm-hl ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: var(--fs-sm); color: var(--fg-2); }
+.pm-hl li::before { content: '·'; margin-right: 6px; color: var(--accent); font-weight: 700; }
+.pm-hl a, .pm-season a { font-size: 10.5px; color: var(--fg-3); text-decoration: underline; }
+.pm-season { margin: 6px 0 0; font-size: var(--fs-sm); color: var(--fg-2); }
+.pm-season b { color: var(--fg); margin-right: 6px; font-weight: 650; }
+.hs-ph:empty { display: none; }
+.h2-pop .near.has-ph { display: grid; grid-template-columns: 52px 1fr; grid-template-rows: auto auto; align-items: center; column-gap: 10px; text-align: left; padding: 6px; }
+.h2-pop .near.has-ph img { grid-row: 1 / 3; width: 52px; height: 52px; border-radius: 10px; object-fit: cover; }
+.pm-box { position: fixed; inset: 0; z-index: 200; background: rgba(4, 7, 10, .94); display: grid; place-items: center; animation: fadein .2s; }
+.pm-box.out { opacity: 0; transition: opacity .2s; }
+@keyframes fadein { from { opacity: 0; } }
+.pm-box figure { margin: 0; max-width: min(1100px, 96vw); display: grid; gap: 8px; }
+.pm-box img { max-width: 100%; max-height: 78vh; object-fit: contain; border-radius: 10px; display: block; margin: 0 auto; }
+.pm-box figcaption { display: flex; flex-wrap: wrap; gap: 4px 12px; color: #dfe7ea; font-size: 13px; justify-content: center; text-align: center; }
+.pm-box figcaption a { color: #9fb2bb; text-decoration: underline; }
+.pm-box figcaption span { color: #7d8f97; }
+.pm-x, .pm-nav { position: absolute; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, .12); color: #fff; border: 0; font-size: 20px; }
+.pm-x { top: 16px; right: 16px; } .pm-nav.prev { left: 12px; top: 50%; } .pm-nav.next { right: 12px; top: 50%; }

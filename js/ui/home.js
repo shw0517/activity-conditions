@@ -1,9 +1,10 @@
 // 첫 화면: 지구본에서 장소를 고르고(찍기·지명·주소·좌표) → 확대 전환 → 판정 카드 → 자세히 보기.
 // 지도 스타일은 하나(positron)를 쓰고 다크는 색만 바꾼다(라이트·다크에서 글씨 배치가 같다).
-import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261202104815';
-import { skillInfo } from '../engine/skill.js?v=20261202104815';
-import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261202104815';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261202104815';
+import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261202114813';
+import { skillInfo } from '../engine/skill.js?v=20261202114813';
+import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261202114813';
+import { mediaOf, photoStrip, wirePhotos } from './placemedia.js?v=20261202114813';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261202114813';
 
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
@@ -171,8 +172,12 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     map.on('moveend', spin);
     map.on('moveend', () => { const c = map.getCenter(); if (map.isStyleLoaded() && inKR(c.lng, c.lat) !== map.__kr) { paint(map, dark()); delete app.dataset.nightLabels; applyAct(); } });
     ['mousedown', 'touchstart', 'wheel'].forEach(ev => map.getCanvas().addEventListener(ev, pauseSpin, { passive: true }));
-    map.on('click', 'spots', e => { e.preventDefault(); const p = places.find(x => x.id === e.features[0].properties.id); if (p) pick(p, true); });
-    map.on('click', e => { if (e.defaultPrevented) return; pick({ lat: e.lngLat.lat, lon: e.lngLat.lng }, false); });
+    // 점 누르기: 손가락 둘레(폰 22px, PC 14px) 안에 점이 있으면 빈 땅보다 점을 먼저 잡는다(가장 가까운 점)
+    const nearSpot = pt => { if (!map.getLayer('spots')) return null; const r = matchMedia('(pointer: coarse)').matches ? 22 : 14;
+      const fs = map.queryRenderedFeatures([[pt.x - r, pt.y - r], [pt.x + r, pt.y + r]], { layers: ['spots'] }); if (!fs.length) return null;
+      let best = null, bd = Infinity; for (const f of fs) { const q = map.project(f.geometry.coordinates), d = Math.hypot(q.x - pt.x, q.y - pt.y); if (d < bd) { bd = d; best = f; } } return best; };
+    map.on('click', e => { const f = nearSpot(e.point); if (f) { const p = places.find(x => x.id === f.properties.id); if (p) return pick(p, true); } pick({ lat: e.lngLat.lat, lon: e.lngLat.lng }, false); });
+    map.on('mousemove', e => { map.getCanvas().style.cursor = nearSpot(e.point) ? 'pointer' : ''; });
     map.on('mouseenter', 'spots', () => (map.getCanvas().style.cursor = 'pointer'));
     map.on('mouseleave', 'spots', () => (map.getCanvas().style.cursor = ''));
   }).catch(e => { $('#h2map').innerHTML = `<p class="err" style="padding:24px">${esc(e.message)}</p>`; });
@@ -194,6 +199,8 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     popup = new maplibregl.Popup({ closeButton: true, maxWidth: '260px', className: 'h2-popup', offset: 10 }).setLngLat([p0.lon, p0.lat]).setDOMContent(el).addTo(map);
     el.querySelector('[data-go]').onclick = () => { popup.remove(); go(p0); };
     el.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { popup.remove(); go(near[+b.dataset.k].x); });
+    // 근처 등록 장소에 사진이 있으면 썸네일을 붙인다(찍은 지점 자체 사진은 띄우지 않는다)
+    near.forEach((o, k) => mediaOf(o.x.id).then(m => { const ph = m?.photos?.[0], b = el.querySelector(`[data-k="${k}"]`); if (!ph || !b) return; b.classList.add('has-ph'); b.insertAdjacentHTML('afterbegin', `<img src="${esc(ph.url)}" alt="">`); popup?.setMaxWidth?.('320px'); }));
     popup.on('close', () => pauseSpin());
     // 지명: 한국어 → 영어 → 현지 이름 순. 한글·로마자가 아닌 글자(한자·태국어 등)면 영어 이름을 쓴다. 나라는 한국어로.
     const readable = t => !!t && /^[\p{Script=Hangul}\p{Script=Latin}\d\s.,'’()·&/-]+$/u.test(t);
@@ -252,7 +259,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
   }
 
   // ---------- 판정 카드 ----------
-  const head = p => `<header class="hs-head"><button class="hs-back" aria-label="뒤로" data-back>${ico('arrow-left')}</button><div class="hs-t"><p class="eyebrow">${acts.length > 1 ? `${acts.map(a => esc(a.short)).join(' · ')}` : esc(act.name)} · ${p.lat.toFixed(3)}°, ${p.lon.toFixed(3)}°</p><h2>${esc(p.name)}</h2><p class="sub">${esc([p.area, p.region].filter(Boolean).join(' · '))}</p></div></header>`;
+  const head = p => `<header class="hs-head"><button class="hs-back" aria-label="뒤로" data-back>${ico('arrow-left')}</button><div class="hs-t"><p class="eyebrow">${acts.length > 1 ? `${acts.map(a => esc(a.short)).join(' · ')}` : esc(act.name)} · ${p.lat.toFixed(3)}°, ${p.lon.toFixed(3)}°</p><h2>${esc(p.name)}</h2><p class="sub">${esc([p.area, p.region].filter(Boolean).join(' · '))}</p></div></header><div class="hs-ph" data-ph></div>`;
   const skeleton = p => `${head(p)}<div class="hs-sk"><span></span><span></span><span></span></div>`;
   function render(p, r, single = false) {
     const box = $('#h2sheet');
@@ -295,6 +302,8 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     }
     box.querySelector('[data-back]').onclick = single && acts.length > 1 && lastData ? () => render(p, { multi: acts.map(a => ({ a, r: judgeFrom(lastData, a, p) })), data: lastData }) : back;
     box.querySelector('[data-retry]')?.addEventListener('click', () => show(p, 'hop'));
+    // 장소 사진 줄(등록 장소만)
+    mediaOf(p.id).then(m => { const el = box.querySelector('[data-ph]'); if (!el || !m?.photos?.length) return; el.innerHTML = photoStrip(m); wirePhotos(el, m); });
     requestAnimationFrame(() => requestAnimationFrame(() => $('.h2-body').classList.add('in')));
   }
   // 자세히 보기: 카드가 화면을 덮으며 커지는 동안 지도는 더 기울어 다가가고, 그 뒤 상세로 넘어간다

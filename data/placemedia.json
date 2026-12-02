@@ -1,0 +1,420 @@
+{
+ "jeju-munseom": {
+  "highlights": [
+   {
+    "t": "연산호(수지맨드라미) 대규모 군락 · 천연기념물 지정 해역",
+    "src": "https://www.yna.co.kr/view/AKR20190821126500056"
+   },
+   {
+    "t": "화산암 수직 직벽을 따라 내려가는 다이빙",
+    "src": "https://divetokorea.com/sites/site-jeju-munseom"
+   },
+   {
+    "t": "자리돔·전갱이 떼의 군무",
+    "src": "https://www.yna.co.kr/view/AKR20190821126500056"
+   },
+   {
+    "t": "흰동가리(니모)와 큰산호말미잘 공생",
+    "src": "https://brunch.co.kr/@greendodari/23"
+   },
+   {
+    "t": "새끼섬 쪽 수중 안내 로프가 있어 따라 내려가기 쉬움",
+    "src": "https://brunch.co.kr/@greendodari/23"
+   }
+  ],
+  "season": {
+   "t": "가을(9~10월) 시야 가장 좋음 · 수온 여름 약 25°C, 겨울 약 15°C",
+   "src": "https://divetokorea.com/sites/site-jeju-munseom"
+  },
+  "photos": []
+ },
+ "munseom": {
+  "highlights": [
+   {
+    "t": "연산호(수지맨드라미) 대규모 군락 · 천연기념물 지정 해역",
+    "src": "https://www.yna.co.kr/view/AKR20190821126500056"
+   },
+   {
+    "t": "화산암 수직 직벽을 따라 내려가는 다이빙",
+    "src": "https://divetokorea.com/sites/site-jeju-munseom"
+   },
+   {
+    "t": "자리돔·전갱이 떼의 군무",
+    "src": "https://www.yna.co.kr/view/AKR20190821126500056"
+   },
+   {
+    "t": "흰동가리(니모)와 큰산호말미잘 공생",
+    "src": "https://brunch.co.kr/@greendodari/23"
+   },
+   {
+    "t": "새끼섬 쪽 수중 안내 로프가 있어 따라 내려가기 쉬움",
+    "src": "https://brunch.co.kr/@greendodari/23"
+   }
+  ],
+  "season": {
+   "t": "가을(9~10월) 시야 가장 좋음 · 수온 여름 약 25°C, 겨울 약 15°C",
+   "src": "https://divetokorea.com/sites/site-jeju-munseom"
+  },
+  "photos": []
+ },
+ "bunaken": {
+  "highlights": [
+   {
+    "t": "푸른바다거북 자주 출몰 (레쿠안 월에선 한 번에 여러 마리)",
+    "src": "https://divearoo.com/destinations/indonesia/bunaken"
+   },
+   {
+    "t": "수심 40m 넘게 떨어지는 수직 산호 절벽(월 다이빙)",
+    "src": "https://www.zubludiving.com/articles/zublu-insights/best-dive-sites-in-bunaken-national-park"
+   },
+   {
+    "t": "초록빛 흑산호 숲과 대형 부채산호",
+    "src": "https://www.zubludiving.com/articles/zublu-insights/best-dive-sites-in-bunaken-national-park"
+   },
+   {
+    "t": "범프헤드 패럿피시·나폴레옹피시 무리",
+    "src": "https://underwaterasia.info/indonesia/bunaken-national-park-diving"
+   },
+   {
+    "t": "건기 시야 25~35m",
+    "src": "https://divearoo.com/destinations/indonesia/bunaken"
+   }
+  ],
+  "season": {
+   "t": "건기 4~10월 추천(시야 30m 이상 흔함) · 우기 11~3월 비·너울로 시야 낮아짐, 1~2월 서풍에 바다 거침",
+   "src": "https://www.zubludiving.com/destination/indonesia/sulawesi/bunaken-manado"
+  },
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Chelonia_mydas_%288491998714%29.jpg/960px-Chelonia_mydas_%288491998714%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Chelonia_mydas_(8491998714).jpg",
+    "author": "Christian Gloor",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "caption": "부나켄의 푸른바다거북",
+    "km": 4.7
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/The_Wall_-_Bunaken%2C_Indonesia_%288086328768%29.jpg/960px-The_Wall_-_Bunaken%2C_Indonesia_%288086328768%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:The_Wall_-_Bunaken,_Indonesia_(8086328768).jpg",
+    "author": "Christian Gloor",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "caption": "부나켄 마이크스 포인트 월",
+    "km": 4.6
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Corals_%2831104498462%29.jpg/960px-Corals_%2831104498462%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Corals_(31104498462).jpg",
+    "author": "Christian Gloor",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "caption": "부나켄 산호초와 다이버",
+    "km": null
+   }
+  ]
+ },
+ "moalboal": {
+  "highlights": [
+   {
+    "t": "정어리 떼(사딘 런) 연중 · 해변에서 바로 들어가 관찰",
+    "src": "https://cebu.travel/destinations/moalboal"
+   },
+   {
+    "t": "푸른바다거북 얕은 해초밭에 거의 매일 출몰",
+    "src": "https://cebu.travel/destinations/moalboal"
+   },
+   {
+    "t": "페스카도르섬 수직 월과 ‘캐서드럴’ 침니 동굴",
+    "src": "https://www.philippinestourism.org/moalboal-diving"
+   },
+   {
+    "t": "스노클만으로도 정어리 떼·거북 관찰 가능",
+    "src": "https://cebu.travel/destinations/moalboal"
+   }
+  ],
+  "season": {
+   "t": "건기(아미한) 11~5월 추천 · 우기(하바갓) 6~10월 오후 폭풍, 페스카도르 배 결항 잦음 · 정어리 떼는 연중",
+   "src": "https://www.philippinestourism.org/moalboal-diving"
+  },
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/2014_11_Moalboal_21_sardine_run_%2816024303526%29.jpg/960px-2014_11_Moalboal_21_sardine_run_%2816024303526%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:2014_11_Moalboal_21_sardine_run_(16024303526).jpg",
+    "author": "Lakshmi Sawitri",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "caption": "모알보알 정어리 떼(사딘 런)",
+    "km": null
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Moalboal_sardine_run_%26_sea_turtle_17.jpg/960px-Moalboal_sardine_run_%26_sea_turtle_17.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Moalboal_sardine_run_%26_sea_turtle_17.jpg",
+    "author": "Jhe098",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "모알보알 거북과 스노클러",
+    "km": null
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Moalboal_sardine_run_%26_sea_turtle_05.jpg/960px-Moalboal_sardine_run_%26_sea_turtle_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Moalboal_sardine_run_%26_sea_turtle_05.jpg",
+    "author": "Jhe098",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "파낙사마 월을 따라 흐르는 정어리 떼",
+    "km": null
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Pescador_Island_%28Unsplash%29.jpg/960px-Pescador_Island_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Pescador_Island_(Unsplash).jpg",
+    "author": "Ken Suarez",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "caption": "페스카도르섬(위에서 본 모습)",
+    "km": null
+   }
+  ]
+ },
+ "balicasag": {
+  "highlights": [
+   {
+    "t": "푸른바다거북·매부리바다거북 자주 출몰",
+    "src": "https://french-touch-diving.com/en/plongee-philippines/plongee-a-balicasag"
+   },
+   {
+    "t": "빅아이 잭피시 토네이도(거대한 회오리 무리)",
+    "src": "https://www.alonaboholdiversclub.com/scuba-diving-areas-in-bohol/dive-sites-in-balicasag"
+   },
+   {
+    "t": "블랙 포레스트·캐서드럴 수직 드롭오프 월",
+    "src": "https://visitcentralvisayas.ph/destinations/balicasag-island"
+   },
+   {
+    "t": "1985년부터 해양보호구역 · 하루 다이버 150명 제한",
+    "src": "https://visitcentralvisayas.ph/destinations/balicasag-island"
+   }
+  ],
+  "season": {
+   "t": "12~6월 추천(맑고 잔잔) · 그 밖에도 다이빙 가능, 남서 계절풍·태풍철엔 예보 확인",
+   "src": "https://divebooker.com/balicasag-baz13198"
+  },
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Balicasag_Marine_Sanctuary%2C_Bohol%2C_Philippines_02.jpg/960px-Balicasag_Marine_Sanctuary%2C_Bohol%2C_Philippines_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Balicasag_Marine_Sanctuary,_Bohol,_Philippines_02.jpg",
+    "author": "Marie Antoinette Calvez",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "발리카삭 해양보호구역 얕은 바다",
+    "km": null
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Balicasag_Island%2C_Panglao%2C_Bohol.jpg/960px-Balicasag_Island%2C_Panglao%2C_Bohol.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Balicasag_Island,_Panglao,_Bohol.jpg",
+    "author": "Ric V Obedencio",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "발리카삭섬 백사장",
+    "km": null
+   }
+  ]
+ },
+ "anbandegi": {
+  "highlights": [
+   {
+    "t": "해발 약 1,100m 고원 · 빛공해가 적은 은하수 명소",
+    "src": "https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=72ab38bd-1e4d-414a-b843-3873c4203f82"
+   },
+   {
+    "t": "끝없는 고랭지 배추밭과 능선 위 풍력발전기",
+    "src": "https://bf.gn.go.kr/home/kor/M118973891/tourist/place/edit.do?act=detail&idx=cb00d1a0008a85e71a41b8741facbffe874b200743aaa1c3b892b919b8ce9504"
+   },
+   {
+    "t": "멍에전망대·일출전망대에서 별 보기",
+    "src": "https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=780b1047-0232-415e-89d2-d7707f87325c"
+   },
+   {
+    "t": "8월 초록 배추밭 · 8월 초중순 운해",
+    "src": "https://www.artsnculture.com/news/articleView.html?idxno=5004"
+   }
+  ],
+  "season": {
+   "t": "은하수 4~8월 (4월 새벽 2~3시 → 7~8월 해 진 뒤) · 보름 전후는 피하기",
+   "src": "https://www.joongang.co.kr/article/22810683"
+  },
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/20200711_162940_items_places_in_south_korea_IMG_3402.jpg/960px-20200711_162940_items_places_in_south_korea_IMG_3402.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:20200711_162940_items_places_in_south_korea_IMG_3402.jpg",
+    "author": "Choi Kwang-mo",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "caption": "안반데기 고랭지 배추밭과 풍력발전기(7월, 흐린 날)",
+    "km": 0.4
+   }
+  ]
+ },
+ "misiryeong-old-road": {
+  "highlights": [
+   {
+    "t": "울산바위(해발 873m, 둘레 4km) 위로 흐르는 은하수",
+    "src": "https://www.kmib.co.kr/article/20210623500853"
+   },
+   {
+    "t": "차로 닿는 촬영 포인트(고성 자전거휴게소·울산바위 촬영휴게소)",
+    "src": "https://blog.naver.com/PostView.naver?blogId=canonkoreacamera&directAccess=false&logNo=223944206899&noTrackingCode=true&redirect=Dlog&widgetTypeCall=true"
+   },
+   {
+    "t": "바람이 강해 튼튼한 삼각대 필요",
+    "src": "https://blog.naver.com/PostView.naver?blogId=canonkoreacamera&directAccess=false&logNo=223944206899&noTrackingCode=true&redirect=Dlog&widgetTypeCall=true"
+   }
+  ],
+  "season": {
+   "t": "은하수 5~8월 울산바위 위를 지남 (6월엔 새벽 2~3시에 바위 위로 수직)",
+   "src": "https://www.kmib.co.kr/article/20210623500853"
+  },
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/20160714_Ulsanbawi_Rock_as_seen_from_the_Misiryeong_Ridge.jpg/960px-20160714_Ulsanbawi_Rock_as_seen_from_the_Misiryeong_Ridge.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:20160714_Ulsanbawi_Rock_as_seen_from_the_Misiryeong_Ridge.jpg",
+    "author": "Misiryeong",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "미시령 옛길에서 본 울산바위(낮)",
+    "km": null
+   }
+  ]
+ },
+ "jukdo-yangyang": {
+  "highlights": [
+   {
+    "t": "수심 얕고 모래 바닥 · 초보 서핑 강습이 많은 해변",
+    "src": "https://tour.yangyang.go.kr/pub/funsurfing.do"
+   },
+   {
+    "t": "서핑숍·카페·펍이 모인 ‘양리단길’",
+    "src": "https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=8573ab2d-3252-4438-b4b5-bcece9320e4b"
+   },
+   {
+    "t": "사계절 파도 · 겨울 서핑으로도 유명",
+    "src": "https://tour.yangyang.go.kr/pub/funsurfing.do"
+   },
+   {
+    "t": "죽도정·죽도전망대에서 해변 한눈에",
+    "src": "https://tour.yangyang.go.kr/pub/yy10view.do"
+   }
+  ],
+  "season": {
+   "t": "여름은 파도 작아 입문에 좋음 · 가을(9~10월)부터 북동 너울로 파도 높고 자주 들어옴",
+   "src": "https://www.elle.co.kr/article/70826"
+  },
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Gangwon_coast.JPG/960px-Gangwon_coast.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Gangwon_coast.JPG",
+    "author": "EasyKL",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "caption": "인구·죽도 해변 일대(죽도 옆)",
+    "km": 0.6
+   }
+  ]
+ },
+ "yangbangsan": {
+  "highlights": [
+   {
+    "t": "해발 664m 활공장 · 굽이치는 남한강과 단양 시내 조망",
+    "src": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=62380"
+   },
+   {
+    "t": "전문 파일럿과 2인승 체험 비행(약 10분)",
+    "src": "https://korean.visitkorea.or.kr/detail/rem_detail.do?con_type=10300&cotid=824dded9-7707-432d-bc40-b005801bd3ca"
+   },
+   {
+    "t": "연중 약 300일 비행 가능 · 바람 따라 양쪽 이륙",
+    "src": "https://korean.visitkorea.or.kr/detail/rem_detail.do?con_type=10300&cotid=824dded9-7707-432d-bc40-b005801bd3ca"
+   },
+   {
+    "t": "남한강 변에 착륙",
+    "src": "https://korean.visitkorea.or.kr/detail/rem_detail.do?con_type=10300&cotid=824dded9-7707-432d-bc40-b005801bd3ca"
+   }
+  ],
+  "season": {
+   "t": "봄·가을이 가장 좋고 오전 바람이 안정적 · 바람 강한 날은 체험 취소될 수 있음",
+   "src": "https://www.civicnews.com/news/articleView.html?idxno=40095"
+  },
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Paragliders_in_Danyang.jpg/960px-Paragliders_in_Danyang.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Paragliders_in_Danyang.jpg",
+    "author": "Douglas Perkins",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "caption": "단양 남한강 위 패러글라이더",
+    "km": null
+   }
+  ]
+ },
+ "skydive-chungju": {
+  "highlights": [
+   {
+    "t": "국내 유일 스카이다이빙 체험 강하장(미국낙하산협회 USPA 인증)",
+    "src": "https://www.koreatriptips.com/leisure-sports/2560460.html"
+   },
+   {
+    "t": "약 13,000ft(약 4,000m) 이탈 · 약 1분 자유낙하",
+    "src": "https://blog.naver.com/PostView.naver?blogId=sky_adventure&directAccess=false&logNo=223051436897&noTrackingCode=true&redirect=Dlog&widgetTypeCall=true"
+   },
+   {
+    "t": "낙하산 펴고 3~4분 동안 충주 들판 내려다보기",
+    "src": "https://blog.naver.com/PostView.naver?blogId=sky_adventure&directAccess=false&logNo=223051436897&noTrackingCode=true&redirect=Dlog&widgetTypeCall=true"
+   }
+  ],
+  "season": {
+   "t": "3~11월 운영 · 구름·바람·공군 훈련으로 대기·취소될 수 있음",
+   "src": "https://www.tripinfo.co.kr/info.html?content_id=2560460&content_type_id=28"
+  },
+  "photos": []
+ },
+ "seorakdong-camp": {
+  "highlights": [
+   {
+    "t": "설악산국립공원 안 대형 자동차야영장(140면 + 카라반)",
+    "src": "https://gocamping.or.kr/bsite/camp/info/read.do?c_no=1668&viewType=read01"
+   },
+   {
+    "t": "2026년 개보수 · 전 사이트 전기, 사이트 옆 주차",
+    "src": "https://reservation.knps.or.kr/contents/C/serviceGuide.do?parkId=B03"
+   },
+   {
+    "t": "설악산 소공원·비룡폭포·울산바위 탐방로 가까움",
+    "src": "https://www.koreatriptips.com/leisure-sports/131176.html"
+   }
+  ],
+  "season": {
+   "t": "사계절 운영 · 성수기 7~8월, 10월~11월 15일(단풍철)",
+   "src": "https://reservation.knps.or.kr/contents/C/serviceGuide.do?parkId=B03"
+  },
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Seoraksan_National_Park_-_panoramio.jpg/960px-Seoraksan_National_Park_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Seoraksan_National_Park_-_panoramio.jpg",
+    "author": "Raki_Man",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "caption": "설악동 일대 설악산 계곡과 봉우리(야영장에서 약 1km)",
+    "km": 1.2
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/%EC%84%A4%EC%95%85%EC%82%B0.jpg/960px-%EC%84%A4%EC%95%85%EC%82%B0.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:%EC%84%A4%EC%95%85%EC%82%B0.jpg",
+    "author": "Li Monika",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "설악산 소나무와 암봉(야영장에서 약 0.4km)",
+    "km": 0.4
+   }
+  ]
+ }
+}
