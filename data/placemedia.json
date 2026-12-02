@@ -5275,5 +5275,2005 @@
     "focus": "50% 60%"
    }
   ]
+ },
+ "wolchulsan": {
+  "highlights": [
+   {
+    "t": "지상 약 120m 높이에 걸린 구름다리 (길이 약 52m)",
+    "src": "https://encykorea.aks.ac.kr/Article/E0041087"
+   },
+   {
+    "t": "구정봉 바위 위 아홉 개 물웅덩이",
+    "src": "https://encykorea.aks.ac.kr/Article/E0041087"
+   },
+   {
+    "t": "가을 미왕재 억새밭",
+    "src": "https://encykorea.aks.ac.kr/Article/E0041087"
+   },
+   {
+    "t": "서해로 지는 일몰과 정상의 일출 전망",
+    "src": "https://encykorea.aks.ac.kr/Article/E0041087"
+   }
+  ],
+  "season": {
+   "t": "가을 미왕재 억새 · 봄 철쭉 · 겨울 설경 등 사계절 산행 (급경사·낙석 주의)",
+   "src": "https://access.visitkorea.or.kr/ms/detail.do?cotId=3f48edaf-3f7d-4549-a01d-95e15878b2d6"
+  },
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Wolchulsan_mountain_peak.jpg/960px-Wolchulsan_mountain_peak.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Wolchulsan_mountain_peak.jpg",
+    "author": "No machine-readable author provided. Fbjon assumed (based on copyright claims).",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "caption": "월출산 최고봉 천황봉 일대 전경",
+    "focus": "50% 50%"
+   },
+   {
+    "url": "img/places/wolchulsan-1.jpg",
+    "page": "https://pixabay.com/photos/mountains-cliff-nature-travel-6814165/",
+    "author": "klop0",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "월출산의 가을 암봉과 절벽",
+    "focus": "50% 50%",
+    "src": "pixabay"
+   },
+   {
+    "url": "img/places/wolchulsan-2.jpg",
+    "page": "https://pixabay.com/photos/mountain-nature-wolchulsan-4644223/",
+    "author": "YHBae",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "노을 속 월출산",
+    "focus": "50% 55%",
+    "src": "pixabay"
+   }
+  ]
+ },
+ "baegundae": {
+  "highlights": [
+   {
+    "t": "서울 최고봉 백운대 836.5m · 인수봉 · 만경대 세 봉우리",
+    "src": "https://mediahub.seoul.go.kr/archives/2012455"
+   },
+   {
+    "t": "숨은벽 능선 코스로 오르는 백운대 (상급 코스)",
+    "src": "https://mediahub.seoul.go.kr/archives/2012455"
+   },
+   {
+    "t": "정상 3.1운동 암각문과 태극기",
+    "src": "https://mediahub.seoul.go.kr/archives/2012455"
+   },
+   {
+    "t": "백운대·인수봉·오봉·북한산성이 국립공원 100경에 선정",
+    "src": "https://mediahub.seoul.go.kr/archives/2012455"
+   }
+  ],
+  "season": {
+   "t": "10월 단풍철이 산행 최적기 · 가을은 일교차가 커서 방한 준비",
+   "src": "https://mediahub.seoul.go.kr/archives/2012455"
+  },
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/View_From_Baegundae_Peak.jpg/960px-View_From_Baegundae_Peak.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:View_From_Baegundae_Peak.jpg",
+    "author": "Lcarrion88",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "km": 0.0,
+    "caption": "백운대 정상에서 본 북한산",
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Baegundae_Peak.jpg/960px-Baegundae_Peak.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Baegundae_Peak.jpg",
+    "author": "Lcarrion88",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "km": 0.0,
+    "caption": "백운대 정상 부근",
+    "focus": "50% 50%"
+   },
+   {
+    "url": "img/places/baegundae-1.jpg",
+    "page": "https://pixabay.com/photos/light-bukhansan-baekundae-tor-7540587/",
+    "author": "KIMDAEJEUNG",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "북한산 백운대 위로 비치는 빛",
+    "focus": "50% 50%",
+    "src": "pixabay"
+   }
+  ]
+ },
+ "mudeungsan": {
+  "highlights": [
+   {
+    "t": "서석대·입석대 주상절리 돌기둥 (산 정상부 천연기념물)",
+    "src": "https://encykorea.aks.ac.kr/Article/E0018993"
+   },
+   {
+    "t": "가을 백마능선 억새밭 · 규봉암 일대 단풍",
+    "src": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=351&vcontsId=111555"
+   },
+   {
+    "t": "유네스코 세계지질공원 · 국가지질공원 지정",
+    "src": "https://tour.gwangju.go.kr/home/tour/info/nature.cs?act=view&infoId=360"
+   },
+   {
+    "t": "정상 천왕봉은 군부대 때문에 일반 출입 불가 (서석대까지 탐방)",
+    "src": "https://encykorea.aks.ac.kr/Article/E0018993"
+   }
+  ],
+  "season": {
+   "t": "봄 진달래 · 여름 참나리 · 가을 단풍과 억새 · 겨울 설경",
+   "src": "https://mudeung.knps.or.kr/front/portal/visit/visitCourseMain.do?menuNo=7020090&parkId=122000"
+  },
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/%EB%AC%B4%EB%93%B1%EC%82%B0_%EC%A3%BC%EC%83%81%EC%A0%88%EB%A6%AC%EB%8C%80.jpg/960px-%EB%AC%B4%EB%93%B1%EC%82%B0_%EC%A3%BC%EC%83%81%EC%A0%88%EB%A6%AC%EB%8C%80.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:%EB%AC%B4%EB%93%B1%EC%82%B0_%EC%A3%BC%EC%83%81%EC%A0%88%EB%A6%AC%EB%8C%80.jpg",
+    "author": "Seong Ilhan",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "무등산 주상절리대(눈꽃이 핀 겨울 풍경)",
+    "focus": "50% 50%"
+   },
+   {
+    "url": "img/places/mudeungsan-1.jpg",
+    "page": "https://pixabay.com/photos/sunrise-mountain-nature-6862232/",
+    "author": "klop0",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "무등산 능선의 일출과 암릉",
+    "focus": "50% 50%",
+    "src": "pixabay"
+   },
+   {
+    "url": "img/places/mudeungsan-2.jpg",
+    "page": "https://pixabay.com/photos/rocks-mountain-fog-landscape-7293554/",
+    "author": "JJChoi",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "안개 낀 무등산 바위 능선",
+    "focus": "50% 50%",
+    "src": "pixabay"
+   }
+  ]
+ },
+ "pipeline-oahu": {
+  "highlights": [
+   {
+    "t": "얕은 용암 암초 위로 속이 빈 두꺼운 튜브 파도",
+    "src": "https://en.wikipedia.org/wiki/Banzai_Pipeline"
+   },
+   {
+    "t": "스웰 크기에 따라 암초 세 줄이 차례로 작동",
+    "src": "https://en.wikipedia.org/wiki/Banzai_Pipeline"
+   },
+   {
+    "t": "서쪽 스웰이 모래를 쓸어낸 뒤 북쪽 스웰이 오면 최상의 파도",
+    "src": "https://en.wikipedia.org/wiki/Banzai_Pipeline"
+   },
+   {
+    "t": "물속 용암 암초 끝이 뾰족해 넘어지면 다칠 위험",
+    "src": "https://en.wikipedia.org/wiki/Banzai_Pipeline"
+   }
+  ],
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/North_Shore_Walk_-_Banzai_Pipeline_%2813922734292%29.jpg/960px-North_Shore_Walk_-_Banzai_Pipeline_%2813922734292%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:North_Shore_Walk_-_Banzai_Pipeline_(13922734292).jpg",
+    "author": "Daniel Ramirez from Honolulu, USA",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "km": 0.3,
+    "caption": "큰 파도를 기다리는 반자이 파이프라인 해변",
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Surfing_in_the_blue_%28Unsplash%29.jpg/960px-Surfing_in_the_blue_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Surfing_in_the_blue_(Unsplash).jpg",
+    "author": "Johannes Andersson thejoltjoker",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "km": 0.3,
+    "caption": "반자이 파이프라인의 서퍼",
+    "focus": "50% 50%"
+   }
+  ]
+ },
+ "snapper-rocks": {
+  "highlights": [
+   {
+    "t": "포인트 데인저 북쪽 바위에서 시작하는 포인트 브레이크",
+    "src": "https://en.wikipedia.org/wiki/Snapper_Rocks"
+   },
+   {
+    "t": "골드코스트 슈퍼뱅크 파도의 첫 구간",
+    "src": "https://en.wikipedia.org/wiki/Snapper_Rocks"
+   },
+   {
+    "t": "트위드강 모래 이송 사업(1995~)으로 형성된 긴 모래톱",
+    "src": "https://en.wikipedia.org/wiki/Snapper_Rocks"
+   }
+  ],
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Snapper_Rocks%2C_Coolangatta%2C_Gold_Coast%2C_Queensland_03.jpg/960px-Snapper_Rocks%2C_Coolangatta%2C_Gold_Coast%2C_Queensland_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Snapper_Rocks,_Coolangatta,_Gold_Coast,_Queensland_03.jpg",
+    "author": "Kgbo",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "km": 0.0,
+    "caption": "스내퍼 록스",
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Snapper_Rocks%2C_Coolangatta%2C_Gold_Coast%2C_Queensland_01.jpg/960px-Snapper_Rocks%2C_Coolangatta%2C_Gold_Coast%2C_Queensland_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Snapper_Rocks,_Coolangatta,_Gold_Coast,_Queensland_01.jpg",
+    "author": "Kgbo",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "km": 0.1,
+    "caption": "스내퍼 록스 바위 곶",
+    "focus": "50% 50%"
+   }
+  ]
+ },
+ "fuji-yoshida-5th": {
+  "highlights": [
+   {
+    "t": "일본 최고봉 후지산(3,776m) 정상으로 향하는 출발점",
+    "src": "https://en.wikipedia.org/wiki/Mount_Fuji"
+   },
+   {
+    "t": "1년 중 약 5개월은 눈에 덮이는 대칭 원뿔형 화산",
+    "src": "https://en.wikipedia.org/wiki/Mount_Fuji"
+   },
+   {
+    "t": "마지막 분화는 1707~1708년인 활화산",
+    "src": "https://en.wikipedia.org/wiki/Mount_Fuji"
+   }
+  ],
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Mt._Fuji_-_5%C2%BA_post_%28%E5%AF%8C%E5%A3%AB%E5%B1%B1_%EF%BC%95%E5%90%88%E7%9B%AE%29_-_panoramio.jpg/960px-Mt._Fuji_-_5%C2%BA_post_%28%E5%AF%8C%E5%A3%AB%E5%B1%B1_%EF%BC%95%E5%90%88%E7%9B%AE%29_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Mt._Fuji_-_5%C2%BA_post_(%E5%AF%8C%E5%A3%AB%E5%B1%B1_%EF%BC%95%E5%90%88%E7%9B%AE)_-_panoramio.jpg",
+    "author": "Omiya",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "km": 0.0,
+    "caption": "후지산 5합목",
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Mt._Fuji%2C_Kawaguchiko_5th_Station_-_panoramio.jpg/960px-Mt._Fuji%2C_Kawaguchiko_5th_Station_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Mt._Fuji,_Kawaguchiko_5th_Station_-_panoramio.jpg",
+    "author": "Tomi Mäkitalo",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "km": 0.0,
+    "caption": "후지산 5합목에서 본 풍경",
+    "focus": "50% 50%"
+   }
+  ]
+ },
+ "kinabalu-timpohon": {
+  "highlights": [
+   {
+    "t": "말레이시아·해양 동남아 최고봉 4,095m (로우스 피크)",
+    "src": "https://en.wikipedia.org/wiki/Mount_Kinabalu"
+   },
+   {
+    "t": "유네스코 세계유산 키나발루 공원 안의 산",
+    "src": "https://en.wikipedia.org/wiki/Mount_Kinabalu"
+   },
+   {
+    "t": "보르네오섬 사바주 라나우 지역에 위치",
+    "src": "https://en.wikipedia.org/wiki/Mount_Kinabalu"
+   }
+  ],
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Mount_Kinabalu_20.jpg/960px-Mount_Kinabalu_20.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Mount_Kinabalu_20.jpg",
+    "author": "Nelynnnnn",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "km": 0.0,
+    "caption": "팀포혼 게이트",
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Climbing_Mount_Kinabalu.jpg/960px-Climbing_Mount_Kinabalu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Climbing_Mount_Kinabalu.jpg",
+    "author": "GeoWiki85",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "km": 0.3,
+    "caption": "키나발루산 정상 가는 길",
+    "focus": "50% 50%"
+   },
+   {
+    "url": "img/places/kinabalu-timpohon-1.jpg",
+    "page": "https://pixabay.com/photos/dawn-mountain-clouds-kinabalu-2726059/",
+    "author": "KBaucherel",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "새벽 구름 위로 솟은 키나발루산",
+    "focus": "50% 50%",
+    "src": "pixabay"
+   }
+  ]
+ },
+ "yushan-tataka": {
+  "highlights": [
+   {
+    "t": "타이완 최고봉 옥산(위산)이 있는 옥산 국가공원",
+    "src": "https://en.wikipedia.org/wiki/Yushan_National_Park"
+   },
+   {
+    "t": "3,000m 넘는 봉우리 30여 개, 공원 면적의 3분의 2가 해발 2,000m 이상",
+    "src": "https://en.wikipedia.org/wiki/Yushan_National_Park"
+   },
+   {
+    "t": "협곡·절벽·계곡이 많은 고도차 3,600m의 지형",
+    "src": "https://en.wikipedia.org/wiki/Yushan_National_Park"
+   }
+  ],
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Trekkers_in_front_of_Yushan_Police_Branch_Tataka_Squad.jpg/960px-Trekkers_in_front_of_Yushan_Police_Branch_Tataka_Squad.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Trekkers_in_front_of_Yushan_Police_Branch_Tataka_Squad.jpg",
+    "author": "Wei-Te Wong",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "km": 0.6,
+    "caption": "타타카 옥산 경찰대 앞의 트레커들",
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/%E5%8D%97%E6%8A%95%E7%B8%A3%E4%BF%A1%E7%BE%A9%E9%84%89_%E7%8E%89%E5%B1%B1%E6%99%AF%E8%A7%80%E5%85%AC%E8%B7%AF%28%E7%9C%81%E9%81%9318%E8%99%9F%E7%B5%82%E9%BB%9E%29_%E5%A1%94%E5%A1%94%E5%8A%A0_-_panoramio.jpg/960px-%E5%8D%97%E6%8A%95%E7%B8%A3%E4%BF%A1%E7%BE%A9%E9%84%89_%E7%8E%89%E5%B1%B1%E6%99%AF%E8%A7%80%E5%85%AC%E8%B7%AF%28%E7%9C%81%E9%81%9318%E8%99%9F%E7%B5%82%E9%BB%9E%29_%E5%A1%94%E5%A1%94%E5%8A%A0_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:%E5%8D%97%E6%8A%95%E7%B8%A3%E4%BF%A1%E7%BE%A9%E9%84%89_%E7%8E%89%E5%B1%B1%E6%99%AF%E8%A7%80%E5%85%AC%E8%B7%AF(%E7%9C%81%E9%81%9318%E8%99%9F%E7%B5%82%E9%BB%9E)_%E5%A1%94%E5%A1%94%E5%8A%A0_-_panoramio.jpg",
+    "author": "Chi-Hung Lin",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "km": 0.5,
+    "caption": "타타카 옥산 경관도로 종점 일대",
+    "focus": "50% 50%"
+   }
+  ]
+ },
+ "torres-base-las-torres": {
+  "highlights": [
+   {
+    "t": "파이네 산군이 중심인 칠레 파타고니아의 국립공원",
+    "src": "https://en.wikipedia.org/wiki/Torres_del_Paine_National_Park"
+   },
+   {
+    "t": "산·빙하·호수·강이 한곳에 있는 곳",
+    "src": "https://en.wikipedia.org/wiki/Torres_del_Paine_National_Park"
+   },
+   {
+    "t": "1959년 국립공원으로 지정, 'Paine'은 원주민어로 '푸른'",
+    "src": "https://en.wikipedia.org/wiki/Torres_del_Paine_National_Park"
+   }
+  ],
+  "photos": [
+   {
+    "url": "img/places/torres-base-las-torres-1.jpg",
+    "page": "https://pixabay.com/photos/torres-del-paine-travel-tourism-303400/",
+    "author": "Backpackerin",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "토레스 델 파이네의 화강암 봉우리",
+    "focus": "50% 50%",
+    "src": "pixabay"
+   },
+   {
+    "url": "img/places/torres-base-las-torres-2.jpg",
+    "page": "https://pixabay.com/photos/torres-del-paine-south-america-692960/",
+    "author": "jstarj",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "토레스 델 파이네 산군",
+    "focus": "50% 50%",
+    "src": "pixabay"
+   }
+  ]
+ },
+ "bromo": {
+  "highlights": [
+   {
+    "t": "해발 2,329m 활화산, 모래바다(Sea of Sand) 한가운데 솟은 화구",
+    "src": "https://en.wikipedia.org/wiki/Mount_Bromo"
+   },
+   {
+    "t": "힌두교 순례지 — 화구 입구에 가네샤상",
+    "src": "https://en.wikipedia.org/wiki/Mount_Bromo"
+   },
+   {
+    "t": "브로모 텡거르 세메루 국립공원 안, 동자바 대표 관광지",
+    "src": "https://en.wikipedia.org/wiki/Mount_Bromo"
+   }
+  ],
+  "photos": [
+   {
+    "url": "img/places/bromo-1.jpg",
+    "page": "https://pixabay.com/photos/mountain-volcano-cloud-sunset-10444397/",
+    "author": "Ri_Lens",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "일출 무렵의 브로모와 세메루",
+    "focus": "50% 50%",
+    "src": "pixabay"
+   },
+   {
+    "url": "img/places/bromo-2.jpg",
+    "page": "https://pixabay.com/photos/mountains-volcano-landscape-4522251/",
+    "author": "sapto7",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "브로모·텡거르 화산지대",
+    "focus": "50% 50%",
+    "src": "pixabay"
+   }
+  ]
+ },
+ "eiger-trail-eigergletscher": {
+  "highlights": [
+   {
+    "t": "높이 3,967m 아이거, 약 1,800m 높이의 북벽",
+    "src": "https://en.wikipedia.org/wiki/Mount_Eiger"
+   },
+   {
+    "t": "그린델발트·라우터브루넨 계곡 위로 솟은 알프스 대표 풍경",
+    "src": "https://en.wikipedia.org/wiki/Mount_Eiger"
+   },
+   {
+    "t": "남쪽으로는 융프라우-알레치 빙하 지대를 마주함",
+    "src": "https://en.wikipedia.org/wiki/Mount_Eiger"
+   }
+  ],
+  "photos": [
+   {
+    "url": "img/places/eiger-trail-eigergletscher-1.jpg",
+    "page": "https://pixabay.com/photos/mountain-panorama-nature-landscape-3042555/",
+    "author": "Lohrelei",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "아이거 북벽",
+    "focus": "50% 50%",
+    "src": "pixabay"
+   },
+   {
+    "url": "img/places/eiger-trail-eigergletscher-2.jpg",
+    "page": "https://pixabay.com/photos/eiger-monk-virgin-switzerland-528738/",
+    "author": "Estellina",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "아이거·묀히·융프라우",
+    "focus": "50% 50%",
+    "src": "pixabay"
+   }
+  ]
+ },
+ "kleine-scheidegg-lauberhorn": {
+  "highlights": [
+   {
+    "t": "아이거와 라우버호른 사이 해발 2,061m 고개",
+    "src": "https://en.wikipedia.org/wiki/Kleine_Scheidegg"
+   },
+   {
+    "t": "그린델발트와 라우터브루넨을 잇는 도보길과 벵엔알프 철도가 지남",
+    "src": "https://en.wikipedia.org/wiki/Kleine_Scheidegg"
+   },
+   {
+    "t": "겨울에는 그린델발트-벵엔 스키장의 중심",
+    "src": "https://en.wikipedia.org/wiki/Kleine_Scheidegg"
+   }
+  ],
+  "photos": [
+   {
+    "url": "img/places/kleine-scheidegg-lauberhorn-1.jpg",
+    "page": "https://pixabay.com/photos/eiger-eiger-north-face-north-face-74848/",
+    "author": "Bajarita",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "클라이네 샤이덱에서 본 아이거 북벽",
+    "focus": "50% 50%",
+    "src": "pixabay"
+   },
+   {
+    "url": "img/places/kleine-scheidegg-lauberhorn-2.jpg",
+    "page": "https://pixabay.com/photos/abroad-kleine-scheidegg-switzerland-7603009/",
+    "author": "philwild",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "클라이네 샤이덱역과 벵엔알프 철도",
+    "focus": "50% 50%",
+    "src": "pixabay"
+   }
+  ]
+ },
+ "odaesan": {
+  "highlights": [
+   {
+    "t": "비로봉(1,563m) 일대 국립공원, 백두대간 중간에 위치",
+    "src": "https://ko.wikipedia.org/wiki/%EC%98%A4%EB%8C%80%EC%82%B0"
+   },
+   {
+    "t": "강릉 소금강 — 금강산을 닮은 기암과 계곡",
+    "src": "https://ko.wikipedia.org/wiki/%EC%98%A4%EB%8C%80%EC%82%B0"
+   },
+   {
+    "t": "조선왕조실록을 보관하던 오대산사고 (현재 건물은 1992년 복원)",
+    "src": "https://ko.wikipedia.org/wiki/%EC%98%A4%EB%8C%80%EC%82%B0"
+   }
+  ],
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Birobong_Peak.jpg/960px-Birobong_Peak.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Birobong_Peak.jpg",
+    "author": "Lcarrion88",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "km": 0.4,
+    "caption": "오대산 비로봉에서 본 풍경",
+    "focus": "50% 50%"
+   }
+  ]
+ },
+ "chiaksan": {
+  "highlights": [
+   {
+    "t": "주봉 비로봉 1,288m, 남대봉·매화산 등 1천 미터 고봉이 이어짐",
+    "src": "https://ko.wikipedia.org/wiki/%EC%B9%98%EC%95%85%EC%82%B0"
+   },
+   {
+    "t": "구룡사에서 비로봉으로 오르는 북쪽 능선·계곡이 가파르기로 유명",
+    "src": "https://ko.wikipedia.org/wiki/%EC%B9%98%EC%95%85%EC%82%B0"
+   },
+   {
+    "t": "금대산성·영원산성 등 산성과 구룡사·상원사 같은 사찰이 산재",
+    "src": "https://ko.wikipedia.org/wiki/%EC%B9%98%EC%95%85%EC%82%B0"
+   }
+  ],
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Chiaksan_as_seen_from_Birobong_Peak.jpg/960px-Chiaksan_as_seen_from_Birobong_Peak.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Chiaksan_as_seen_from_Birobong_Peak.jpg",
+    "author": "Ashy Minivet",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "caption": "치악산 비로봉에서 본 풍경",
+    "focus": "50% 50%"
+   }
+  ]
+ },
+ "songnisan": {
+  "highlights": [
+   {
+    "t": "천왕봉 1,058m, 화강암 봉우리가 날카롭게 솟아 소금강산으로도 불림",
+    "src": "https://ko.wikipedia.org/wiki/%EC%86%8D%EB%A6%AC%EC%82%B0"
+   },
+   {
+    "t": "1970년 6번째로 지정된 국립공원",
+    "src": "https://ko.wikipedia.org/wiki/%EC%86%8D%EB%A6%AC%EC%82%B0"
+   },
+   {
+    "t": "법주사가 있는 산, 빼어난 봉우리 문장대(1,029m)",
+    "src": "https://en.wikipedia.org/wiki/Songnisan"
+   }
+  ],
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Gwaneum_Peak_at_Songnisan.jpg/960px-Gwaneum_Peak_at_Songnisan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Gwaneum_Peak_at_Songnisan.jpg",
+    "author": "Yoo Chung",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "caption": "문장대에서 본 속리산 관음봉",
+    "focus": "50% 50%"
+   },
+   {
+    "url": "img/places/songnisan-1.jpg",
+    "page": "https://pixabay.com/photos/beopjusa-south-korea-8037428/",
+    "author": "36129643",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "속리산 법주사",
+    "focus": "50% 50%",
+    "src": "pixabay"
+   }
+  ]
+ },
+ "juwangsan": {
+  "highlights": [
+   {
+    "t": "주봉 약 722m, 죽순처럼 솟은 암봉과 기암괴석이 바위병풍을 이룸",
+    "src": "https://ko.wikipedia.org/wiki/%EC%A3%BC%EC%99%95%EC%82%B0"
+   },
+   {
+    "t": "1976년 12번째 국립공원 · 청송 유네스코 세계지질공원 지질명소",
+    "src": "https://ko.wikipedia.org/wiki/%EC%A3%BC%EC%99%95%EC%82%B0"
+   },
+   {
+    "t": "대전사에서 계류를 끼고 오르는 코스",
+    "src": "https://ko.wikipedia.org/wiki/%EC%A3%BC%EC%99%95%EC%82%B0"
+   }
+  ],
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/%EC%A3%BC%EC%82%B0%EC%A7%80-1.jpg/960px-%EC%A3%BC%EC%82%B0%EC%A7%80-1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:%EC%A3%BC%EC%82%B0%EC%A7%80-1.jpg",
+    "author": "Contax3",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "caption": "주왕산 주산지",
+    "focus": "50% 50%"
+   },
+   {
+    "url": "img/places/juwangsan-1.jpg",
+    "page": "https://pixabay.com/photos/juwangsan-son-rock-autumn-4322509/",
+    "author": "le2960",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "가을 주왕산 암릉",
+    "focus": "50% 50%",
+    "src": "pixabay"
+   },
+   {
+    "url": "img/places/juwangsan-2.jpg",
+    "page": "https://pixabay.com/photos/river-mountain-autumn-fog-fall-7597133/",
+    "author": "samwha33",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "주왕산 일대 백석탄 계곡",
+    "focus": "50% 50%",
+    "src": "pixabay"
+   }
+  ]
+ },
+ "palgongsan": {
+  "highlights": [
+   {
+    "t": "최고봉 비로봉 1,192m · 동봉·서봉이 봉황의 날개처럼 솟음",
+    "src": "https://ko.wikipedia.org/wiki/%ED%8C%94%EA%B3%B5%EC%82%B0"
+   },
+   {
+    "t": "2023년 12월 31일 제23호 국립공원으로 지정",
+    "src": "https://ko.wikipedia.org/wiki/%ED%8C%94%EA%B3%B5%EC%82%B0"
+   },
+   {
+    "t": "삼국시대부터 신성시한 산, 동화사 등 사찰이 많음",
+    "src": "https://ko.wikipedia.org/wiki/%ED%8C%94%EA%B3%B5%EC%82%B0"
+   }
+  ],
+  "photos": [
+   {
+    "url": "img/places/palgongsan-1.jpg",
+    "page": "https://pixabay.com/photos/daegu-palgongsan-gatbawi-rock-buddha-394599/",
+    "author": "richard48",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "팔공산 갓바위",
+    "focus": "50% 50%",
+    "src": "pixabay"
+   }
+  ]
+ },
+ "dobongsan": {
+  "highlights": [
+   {
+    "t": "최고봉 자운봉 739.5m, 만장봉·선인봉·오봉 등 화강암 암봉",
+    "src": "https://ko.wikipedia.org/wiki/%EB%8F%84%EB%B4%89%EC%82%B0"
+   },
+   {
+    "t": "북한산국립공원에 속하는 서울 도심 접근 산",
+    "src": "https://en.wikipedia.org/wiki/Dobongsan"
+   },
+   {
+    "t": "박쥐 코스 등 선인봉 정상으로 가는 등산 코스 37개",
+    "src": "https://en.wikipedia.org/wiki/Dobongsan"
+   },
+   {
+    "t": "일대에서 가장 오래된 사찰 천축사",
+    "src": "https://en.wikipedia.org/wiki/Dobongsan"
+   }
+  ],
+  "photos": [
+   {
+    "url": "img/places/dobongsan-1.jpg",
+    "page": "https://pixabay.com/photos/dobongsan-seoul-city-mountain-view-2628638/",
+    "author": "HeungSoon",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "도봉산 암릉",
+    "focus": "50% 50%",
+    "src": "pixabay"
+   },
+   {
+    "url": "img/places/dobongsan-2.jpg",
+    "page": "https://pixabay.com/photos/dobongsan-south-korea-mountains-6974868/",
+    "author": "JJChoi",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "도봉산 화강암 능선",
+    "focus": "50% 50%",
+    "src": "pixabay"
+   }
+  ]
+ },
+ "gwanaksan": {
+  "highlights": [
+   {
+    "t": "높이 632m, 삿갓(冠) 모양이라 붙은 이름",
+    "src": "https://ko.wikipedia.org/wiki/%EA%B4%80%EC%95%85%EC%82%B0"
+   },
+   {
+    "t": "최고봉 연주대 불꽃바위 옆에 기상관측소, 정상 부근에 연주암",
+    "src": "https://ko.wikipedia.org/wiki/%EA%B4%80%EC%95%85%EC%82%B0"
+   },
+   {
+    "t": "바위봉우리가 많고 계곡이 깊어 연 500만 명 가까이 찾는 서울 근교 산",
+    "src": "https://en.wikipedia.org/wiki/Gwanaksan"
+   }
+  ],
+  "photos": [
+   {
+    "url": "img/places/gwanaksan-1.jpg",
+    "page": "https://pixabay.com/photos/gwanaksan-cloud-sky-mountain-5452279/",
+    "author": "kimjeakuk",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "관악산",
+    "focus": "50% 50%",
+    "src": "pixabay"
+   },
+   {
+    "url": "img/places/gwanaksan-2.jpg",
+    "page": "https://pixabay.com/photos/gwanaksan-mountain-nature-fog-114378/",
+    "author": "bigco",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "안개 낀 관악산",
+    "focus": "50% 50%",
+    "src": "pixabay"
+   }
+  ]
+ },
+ "geumjeongsan": {
+  "highlights": [
+   {
+    "t": "최고봉 고당봉 801.5m, 정상에서 부산 조망",
+    "src": "https://en.wikipedia.org/wiki/Geumjeongsan"
+   },
+   {
+    "t": "금강공원에서 케이블카로 산성 남문 부근까지 오를 수 있음",
+    "src": "https://ko.wikipedia.org/wiki/%EA%B8%88%EC%A0%95%EC%82%B0"
+   },
+   {
+    "t": "금정산성과 범어사가 산 안에 있음",
+    "src": "https://ko.wikipedia.org/wiki/%EA%B8%88%EC%A0%95%EC%82%B0"
+   }
+  ],
+  "photos": [
+   {
+    "url": "img/places/geumjeongsan-1.jpg",
+    "page": "https://pixabay.com/photos/busan-city-mt-geumjeong-south-korea-7271234/",
+    "author": "ah64dka52",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "금정산과 부산 도심",
+    "focus": "50% 50%",
+    "src": "pixabay"
+   }
+  ]
+ },
+ "maisan": {
+  "highlights": [
+   {
+    "t": "두 봉우리가 말의 귀를 닮았다 해서 마이산",
+    "src": "https://ko.wikipedia.org/wiki/%EB%A7%88%EC%9D%B4%EC%82%B0"
+   },
+   {
+    "t": "2003년 명승 제12호 지정",
+    "src": "https://ko.wikipedia.org/wiki/%EB%A7%88%EC%9D%B4%EC%82%B0"
+   },
+   {
+    "t": "중생대 백악기 역암으로 이루어진 산",
+    "src": "https://ko.wikipedia.org/wiki/%EB%A7%88%EC%9D%B4%EC%82%B0"
+   }
+  ],
+  "photos": [
+   {
+    "url": "img/places/maisan-1.jpg",
+    "page": "https://pixabay.com/photos/maisan-korea-mountain-landscape-5930005/",
+    "author": "YHBae",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "마이산 암봉",
+    "focus": "50% 50%",
+    "src": "pixabay"
+   },
+   {
+    "url": "img/places/maisan-2.jpg",
+    "page": "https://pixabay.com/photos/maisan-pagoda-stone-tower-temple-5875453/",
+    "author": "YHBae",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "마이산 탑사의 돌탑",
+    "focus": "50% 50%",
+    "src": "pixabay"
+   }
+  ]
+ },
+ "sinbulsan": {
+  "highlights": [
+   {
+    "t": "영남 알프스에서 가지산 다음으로 높은 1,209m 산",
+    "src": "https://ko.wikipedia.org/wiki/%EC%8B%A0%EB%B6%88%EC%82%B0"
+   },
+   {
+    "t": "암봉 대신 능선이 완만한 토산, 동쪽은 절벽 서쪽은 완만한 구릉",
+    "src": "https://ko.wikipedia.org/wiki/%EC%8B%A0%EB%B6%88%EC%82%B0"
+   },
+   {
+    "t": "낙동정맥 줄기, 간월산과 함께 군립공원",
+    "src": "https://ko.wikipedia.org/wiki/%EC%8B%A0%EB%B6%88%EC%82%B0"
+   }
+  ],
+  "photos": [
+   {
+    "url": "img/places/sinbulsan-1.jpg",
+    "page": "https://pixabay.com/photos/mountains-clouds-landscape-nature-8509513/",
+    "author": "choisungom",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "구름 위로 해가 뜨는 신불산",
+    "focus": "50% 50%",
+    "src": "pixabay"
+   },
+   {
+    "url": "img/places/sinbulsan-2.jpg",
+    "page": "https://pixabay.com/photos/yeongnam-alps-sinbulsan-mountain-1733398/",
+    "author": "DonggyunKim",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "겨울 영남알프스 신불산",
+    "focus": "50% 50%",
+    "src": "pixabay"
+   }
+  ]
+ },
+ "palyeongsan": {
+  "highlights": [
+   {
+    "t": "소백산맥 맨 끝, 다도해해상국립공원 팔영산 구역(2011년 편입)",
+    "src": "https://ko.wikipedia.org/wiki/%ED%8C%94%EC%98%81%EC%82%B0"
+   },
+   {
+    "t": "산 이름은 팔전산을 '그림자 영(影)'자로 바꿨다는 유래",
+    "src": "https://ko.wikipedia.org/wiki/%ED%8C%94%EC%98%81%EC%82%B0"
+   }
+  ],
+  "photos": [
+   {
+    "url": "img/places/palyeongsan-1.jpg",
+    "page": "https://pixabay.com/photos/eight-video-production-goheung-4604621/",
+    "author": "jikimhammer",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "해창만 위로 해가 뜨는 팔영산",
+    "focus": "50% 50%",
+    "src": "pixabay"
+   },
+   {
+    "url": "img/places/palyeongsan-2.jpg",
+    "page": "https://pixabay.com/photos/eight-video-production-snow-scene-4604631/",
+    "author": "jikimhammer",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "눈 덮인 팔영산",
+    "focus": "50% 50%",
+    "src": "pixabay"
+   }
+  ]
+ },
+ "gayasan": {
+  "highlights": [
+   {
+    "t": "예로부터 화재·수재·풍재 삼재가 들지 않는 산",
+    "src": "https://ko.wikipedia.org/wiki/%EA%B0%80%EC%95%BC%EC%82%B0"
+   },
+   {
+    "t": "1972년 9번째 국립공원, 해인사를 품은 산",
+    "src": "https://ko.wikipedia.org/wiki/%EA%B0%80%EC%95%BC%EC%82%B0"
+   },
+   {
+    "t": "성주 쪽 가야산은 산세가 가파른 편",
+    "src": "https://ko.wikipedia.org/wiki/%EA%B0%80%EC%95%BC%EC%82%B0"
+   }
+  ],
+  "photos": [
+   {
+    "url": "img/places/gayasan-1.jpg",
+    "page": "https://pixabay.com/photos/gayasan-gaya-mountain-south-korea-1416176/",
+    "author": "chrismbacon",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "가야산 등산객과 능선",
+    "focus": "50% 50%",
+    "src": "pixabay"
+   }
+  ]
+ },
+ "woraksan": {
+  "highlights": [
+   {
+    "t": "영봉 약 1,097m 화강암 산, 1984년 국립공원 지정",
+    "src": "https://ko.wikipedia.org/wiki/%EC%9B%94%EC%95%85%EC%82%B0"
+   },
+   {
+    "t": "제천·충주·문경에 걸친 월악산국립공원, 식물 1,200여 종 서식",
+    "src": "https://en.wikipedia.org/wiki/Woraksan_National_Park"
+   }
+  ],
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Mount_Worak_Korea_242.jpg/960px-Mount_Worak_Korea_242.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Mount_Worak_Korea_242.jpg",
+    "author": "Rhythm",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "caption": "월악산",
+    "focus": "50% 50%"
+   }
+  ]
+ },
+ "poon-hill-ghorepani": {
+  "highlights": [
+   {
+    "t": "안나푸르나·다울라기리 산군을 한눈에 보는 전망대",
+    "src": "https://en.wikipedia.org/wiki/Poon_Hill"
+   },
+   {
+    "t": "고레파니–푼힐 트레킹의 핵심 뷰포인트",
+    "src": "https://en.wikipedia.org/wiki/Poon_Hill"
+   },
+   {
+    "t": "포카라에서 2~3일 걸리는 하이킹, 퍼밋(ACAP) 필요",
+    "src": "https://en.wikipedia.org/wiki/Poon_Hill"
+   }
+  ],
+  "photos": [
+   {
+    "url": "img/places/poon-hill-ghorepani-1.jpg",
+    "page": "https://pixabay.com/photos/poon-hill-sunrise-nepal-mountains-7001478/",
+    "author": "wezone2600",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "푼힐의 일출",
+    "focus": "50% 50%",
+    "src": "pixabay"
+   },
+   {
+    "url": "img/places/poon-hill-ghorepani-2.jpg",
+    "page": "https://pixabay.com/photos/sunrise-dawn-mountains-hills-2627448/",
+    "author": "StockSnap",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "푼힐에서 본 안나푸르나 일출",
+    "focus": "50% 50%",
+    "src": "pixabay"
+   }
+  ]
+ },
+ "yakushima-arakawa": {
+  "highlights": [
+   {
+    "t": "야쿠시마에서 가장 크고 오래된 삼나무 조몬스기 (추정 수령 2,170~7,200년)",
+    "src": "https://en.wikipedia.org/wiki/J%C5%8Dmonsugi"
+   },
+   {
+    "t": "조몬스기는 미야노우라다케 북면 해발 1,300m에 있음",
+    "src": "https://en.wikipedia.org/wiki/J%C5%8Dmonsugi"
+   },
+   {
+    "t": "아라카와 트레일과 쿠스가와 도보길로 접근",
+    "src": "https://en.wikipedia.org/wiki/J%C5%8Dmonsugi"
+   },
+   {
+    "t": "야쿠시마 면적의 42%가 국립공원",
+    "src": "https://en.wikipedia.org/wiki/Yakushima_National_Park"
+   }
+  ],
+  "photos": [
+   {
+    "url": "img/places/yakushima-arakawa-1.jpg",
+    "page": "https://pixabay.com/photos/forest-yakusugi-virgin-forest-8031585/",
+    "author": "Kanenori",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "야쿠시마 서부의 야쿠스기 원시림",
+    "focus": "50% 50%",
+    "src": "pixabay"
+   }
+  ]
+ },
+ "skydive-empuriabrava": {
+  "highlights": [
+   {
+    "t": "공중 스포츠 전용 비행장(LEAP)에서 모든 수준의 스카이다이빙 서비스",
+    "src": "https://en.wikipedia.org/wiki/Empuriabrava"
+   },
+   {
+    "t": "유럽 최대 주거용 마리나 도시 위로 떨어짐 — 수로 약 24km",
+    "src": "https://en.wikipedia.org/wiki/Empuriabrava"
+   },
+   {
+    "t": "아이과모스 데 엠포르다 자연공원에 둘러싸인 지역",
+    "src": "https://en.wikipedia.org/wiki/Empuriabrava"
+   }
+  ],
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Sky_diving.jpg/960px-Sky_diving.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Sky_diving.jpg",
+    "author": "Japleenpasricha",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "엠푸리아브라바의 스카이다이빙",
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Babylon_Freefly_Serie_42.jpg/960px-Babylon_Freefly_Serie_42.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Babylon_Freefly_Serie_42.jpg",
+    "author": "Kurirolf",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "스카이다이브 엠푸리아브라바의 프리플라이",
+    "focus": "50% 50%"
+   }
+  ]
+ },
+ "skydive-dubai-palm": {
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Skydiving_over_Palm_Jumeirah.jpg/960px-Skydiving_over_Palm_Jumeirah.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Skydiving_over_Palm_Jumeirah.jpg",
+    "author": "Dubai Tourism",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "caption": "팜 주메이라 위의 스카이다이빙",
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Omar_Alhegelan_over_skydive_dubai_swoop_pond.jpg/960px-Omar_Alhegelan_over_skydive_dubai_swoop_pond.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Omar_Alhegelan_over_skydive_dubai_swoop_pond.jpg",
+    "author": "Abudunia",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "caption": "스카이다이브 두바이 스우프 연못 위 착지 비행",
+    "focus": "50% 50%"
+   }
+  ]
+ },
+ "skydive-queenstown": {
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Tandem_skydive_%2826143134441%29.jpg/960px-Tandem_skydive_%2826143134441%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Tandem_skydive_(26143134441).jpg",
+    "author": "Paul Balfe",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "caption": "퀸스타운 탠덤 스카이다이빙",
+    "focus": "50% 50%"
+   }
+  ]
+ },
+ "paraglide-bir-billing": {
+  "highlights": [
+   {
+    "t": "'인도 패러글라이딩의 수도'로 불리는 비르 빌링",
+    "src": "https://en.wikipedia.org/wiki/Bir,_Himachal_Pradesh"
+   },
+   {
+    "t": "1960년대 초 티베트 난민 정착촌이 생긴 마을, 티베트 불교 사원이 여럿",
+    "src": "https://en.wikipedia.org/wiki/Bir,_Himachal_Pradesh"
+   }
+  ],
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Paragliding_in_Bir-Billing_%2841721%29.jpg/960px-Paragliding_in_Bir-Billing_%2841721%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Paragliding_in_Bir-Billing_(41721).jpg",
+    "author": "Gannu03",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "km": 3.8,
+    "caption": "비르 빌링 패러글라이딩",
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Bir_Billing-_Paragliding_Capital_of_India.jpg/960px-Bir_Billing-_Paragliding_Capital_of_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Bir_Billing-_Paragliding_Capital_of_India.jpg",
+    "author": "Tanvi.sharmaaa",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "caption": "비르 착륙장",
+    "focus": "50% 50%"
+   }
+  ]
+ },
+ "paraglide-chamonix-planpraz": {
+  "highlights": [
+   {
+    "t": "플랑프라즈 정류장에서 몽블랑이 보이는 브레방 사면",
+    "src": "https://commons.wikimedia.org/wiki/File:Mont-Blanc_from_Planpraz_station.jpg"
+   },
+   {
+    "t": "샤모니는 몽블랑 바로 북쪽, 에귀 뒤 미디와 에귀 루주 사이에 위치",
+    "src": "https://en.wikipedia.org/wiki/Chamonix"
+   }
+  ],
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Mont-Blanc_from_Planpraz_station.jpg/960px-Mont-Blanc_from_Planpraz_station.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Mont-Blanc_from_Planpraz_station.jpg",
+    "author": "Tangopaso",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Licensing",
+    "km": 0.7,
+    "caption": "플랑프라즈 정류장에서 본 몽블랑",
+    "focus": "50% 50%"
+   },
+   {
+    "url": "img/places/paraglide-chamonix-planpraz-1.jpg",
+    "page": "https://pixabay.com/photos/mountains-paragliding-paraglider-6721995/",
+    "author": "Roses_Street",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "샤모니 하늘의 패러글라이더",
+    "focus": "50% 50%",
+    "src": "pixabay"
+   }
+  ]
+ },
+ "puncak-gunung-mas": {
+  "highlights": [
+   {
+    "t": "2018 아시안게임 패러글라이딩 경기가 열린 군중 마스 차밭 활공장",
+    "src": "https://commons.wikimedia.org/wiki/File:Paragliding_at_Gunung_Mas_Puncak_AG2018_(1).jpg"
+   }
+  ],
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Paragliding_at_Gunung_Mas_Puncak_AG2018_%281%29.jpg/960px-Paragliding_at_Gunung_Mas_Puncak_AG2018_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Paragliding_at_Gunung_Mas_Puncak_AG2018_(1).jpg",
+    "author": "Emille Ilmansyah from Jakarta, Indonesia",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "caption": "군중 마스 활공장의 패러글라이딩(2018 아시안게임)",
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Gunung_Salak_Dilihat_Dari_Belakang_Bukit_Paralayang%2C_Puncak%2C_Bogor.jpg/960px-Gunung_Salak_Dilihat_Dari_Belakang_Bukit_Paralayang%2C_Puncak%2C_Bogor.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Gunung_Salak_Dilihat_Dari_Belakang_Bukit_Paralayang,_Puncak,_Bogor.jpg",
+    "author": "Hiroshi sanjuro",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "파라라양 언덕 뒤로 보이는 살라크산",
+    "focus": "50% 50%"
+   }
+  ]
+ },
+ "carmona-cavite": {
+  "highlights": [
+   {
+    "t": "카르모나의 패러글라이딩 활공 언덕",
+    "src": "https://commons.wikimedia.org/wiki/File:Carmona_Flysite.JPG"
+   }
+  ],
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Carmona_Flysite.JPG/960px-Carmona_Flysite.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Carmona_Flysite.JPG",
+    "author": "T3n60",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "km": 3.1,
+    "caption": "카르모나 활공장",
+    "focus": "50% 50%"
+   }
+  ]
+ },
+ "mallipo-taean": {
+  "highlights": [
+   {
+    "t": "백사장 길이 약 3km, 폭 250m 이상의 긴 모래사장",
+    "src": "https://ko.wikipedia.org/wiki/%EB%A7%8C%EB%A6%AC%ED%8F%AC_%ED%95%B4%EC%88%98%EC%9A%95%EC%9E%A5"
+   },
+   {
+    "t": "경사가 완만하고 수심이 얕음 — 서해안 3대 해수욕장 중 하나(대천·변산·만리포)",
+    "src": "https://ko.wikipedia.org/wiki/%EB%A7%8C%EB%A6%AC%ED%8F%AC_%ED%95%B4%EC%88%98%EC%9A%95%EC%9E%A5"
+   },
+   {
+    "t": "조선 초 '수중만리 무사항해'를 빌던 데서 유래한 이름",
+    "src": "https://ko.wikipedia.org/wiki/%EB%A7%8C%EB%A6%AC%ED%8F%AC_%ED%95%B4%EC%88%98%EC%9A%95%EC%9E%A5"
+   }
+  ],
+  "photos": [
+   {
+    "url": "img/places/mallipo-taean-1.jpg",
+    "page": "https://pixabay.com/photos/sunset-beach-people-korea-7049322/",
+    "author": "leegenhyung",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "만리포해수욕장의 노을과 모래사장",
+    "focus": "50% 55%",
+    "src": "pixabay"
+   },
+   {
+    "url": "img/places/mallipo-taean-2.jpg",
+    "page": "https://pixabay.com/photos/sunset-ocean-dusk-taean-mallipo-7966908/",
+    "author": "mdc0815",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "만리포 바다의 일몰",
+    "focus": "50% 55%",
+    "src": "pixabay"
+   }
+  ]
+ },
+ "dadaepo-busan": {
+  "highlights": [
+   {
+    "t": "낙동강 하구에서 운반된 토사로 생긴 850m 백사장, 폭 65~330m",
+    "src": "https://ko.wikipedia.org/wiki/%EB%8B%A4%EB%8C%80%ED%8F%AC_%ED%95%B4%EC%88%98%EC%9A%95%EC%9E%A5"
+   },
+   {
+    "t": "완만한 경사와 얕은 수심(평균 1.5m), 평균 수온 21.6°C",
+    "src": "https://ko.wikipedia.org/wiki/%EB%8B%A4%EB%8C%80%ED%8F%AC_%ED%95%B4%EC%88%98%EC%9A%95%EC%9E%A5"
+   },
+   {
+    "t": "낙동강과 바닷물이 만나는 곳에 위치",
+    "src": "https://ko.wikipedia.org/wiki/%EB%8B%A4%EB%8C%80%ED%8F%AC_%ED%95%B4%EC%88%98%EC%9A%95%EC%9E%A5"
+   }
+  ],
+  "photos": [
+   {
+    "url": "img/places/dadaepo-busan-1.jpg",
+    "page": "https://pixabay.com/photos/dadaepo-beach-busan-sea-ocean-beach-2826171/",
+    "author": "dc20462",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "다대포해수욕장의 노을",
+    "focus": "50% 55%",
+    "src": "pixabay"
+   },
+   {
+    "url": "img/places/dadaepo-busan-2.jpg",
+    "page": "https://pixabay.com/photos/dadaepo-beach-monochrome-2826158/",
+    "author": "dc20462",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "다대포 해변의 일몰",
+    "focus": "50% 55%",
+    "src": "pixabay"
+   }
+  ]
+ },
+ "songjiho-goseong": {
+  "highlights": [
+   {
+    "t": "둘레 6.5km 석호 송지호 옆 해변",
+    "src": "https://ko.wikipedia.org/wiki/%EC%86%A1%EC%A7%80%ED%98%B8"
+   },
+   {
+    "t": "겨울 철새 고니(천연기념물 제201호) 도래지",
+    "src": "https://ko.wikipedia.org/wiki/%EC%86%A1%EC%A7%80%ED%98%B8"
+   },
+   {
+    "t": "송호정 정자와 낚시터가 있는 관광지",
+    "src": "https://ko.wikipedia.org/wiki/%EC%86%A1%EC%A7%80%ED%98%B8"
+   }
+  ],
+  "photos": []
+ },
+ "marado": {
+  "highlights": [
+   {
+    "t": "대한민국 최남단 섬, 면적 0.3km²",
+    "src": "https://ko.wikipedia.org/wiki/%EB%A7%88%EB%9D%BC%EB%8F%84"
+   },
+   {
+    "t": "마라도 천연보호구역(천연기념물 제423호)으로 보호",
+    "src": "https://ko.wikipedia.org/wiki/%EB%A7%88%EB%9D%BC%EB%8F%84"
+   },
+   {
+    "t": "모슬포항에서 남쪽으로 11km",
+    "src": "https://ko.wikipedia.org/wiki/%EB%A7%88%EB%9D%BC%EB%8F%84"
+   }
+  ],
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Marado_Island_View.jpg/960px-Marado_Island_View.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Marado_Island_View.jpg",
+    "author": "Rémi Cormier",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "km": 1.9,
+    "caption": "마라도 전경",
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/%EB%A7%88%EB%9D%BC%EB%8F%84_%ED%8F%AC%ED%8A%B8_Marado_Port_-_panoramio.jpg/960px-%EB%A7%88%EB%9D%BC%EB%8F%84_%ED%8F%AC%ED%8A%B8_Marado_Port_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:%EB%A7%88%EB%9D%BC%EB%8F%84_%ED%8F%AC%ED%8A%B8_Marado_Port_-_panoramio.jpg",
+    "author": "Bohao Zhao",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "km": 0.2,
+    "caption": "마라도 항",
+    "focus": "50% 50%"
+   }
+  ]
+ },
+ "gageodo": {
+  "highlights": [
+   {
+    "t": "대한민국 최서남단 섬, 소흑산도라고도 부름",
+    "src": "https://ko.wikipedia.org/wiki/%EA%B0%80%EA%B1%B0%EB%8F%84"
+   },
+   {
+    "t": "면적 약 9.09km², 해안선 약 22km, 수산업이 발달",
+    "src": "https://ko.wikipedia.org/wiki/%EA%B0%80%EA%B1%B0%EB%8F%84"
+   },
+   {
+    "t": "주변 해역이 해양보호구역으로 관리됨",
+    "src": "https://ko.wikipedia.org/wiki/%EA%B0%80%EA%B1%B0%EB%8F%84"
+   }
+  ],
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Gageodo_Fishing_Port_OCT2022.jpg/960px-Gageodo_Fishing_Port_OCT2022.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Gageodo_Fishing_Port_OCT2022.jpg",
+    "author": "Gupdaal",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "km": 2.4,
+    "caption": "가거도항(국가어항)",
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Gageo_Hangni_Coastal_Port_OCT2022.jpg/960px-Gageo_Hangni_Coastal_Port_OCT2022.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Gageo_Hangni_Coastal_Port_OCT2022.jpg",
+    "author": "Gupdaal",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "km": 1.2,
+    "caption": "가거항리항",
+    "focus": "50% 50%"
+   }
+  ]
+ },
+ "heuksando": {
+  "highlights": [
+   {
+    "t": "섬 전체가 산지, 멀리서 보면 푸르다 못해 검게 보여 흑산도",
+    "src": "https://ko.wikipedia.org/wiki/%ED%9D%91%EC%82%B0%EB%8F%84"
+   },
+   {
+    "t": "흑산도 홍어로 유명한 섬",
+    "src": "https://ko.wikipedia.org/wiki/%ED%9D%91%EC%82%B0%EB%8F%84"
+   },
+   {
+    "t": "홍도·가거도 등과 함께 흑산군도를 이룸",
+    "src": "https://ko.wikipedia.org/wiki/%ED%9D%91%EC%82%B0%EB%8F%84"
+   }
+  ],
+  "photos": []
+ },
+ "hongdo": {
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Korea-Hongdo-port_11-02556%267.JPG/960px-Korea-Hongdo-port_11-02556%267.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Korea-Hongdo-port_11-02556%267.JPG",
+    "author": "Steve46814",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "km": 0.3,
+    "caption": "홍도 항구",
+    "focus": "50% 50%"
+   },
+   {
+    "url": "img/places/hongdo-1.jpg",
+    "page": "https://pixabay.com/photos/cliff-rocks-ocean-island-sea-5929983/",
+    "author": "YHBae",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "홍도의 촛대바위와 해안 절벽",
+    "focus": "50% 50%",
+    "src": "pixabay"
+   },
+   {
+    "url": "img/places/hongdo-2.jpg",
+    "page": "https://pixabay.com/photos/island-rocks-sea-korea-hongdo-5478226/",
+    "author": "YHBae",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "홍도의 바위섬",
+    "focus": "50% 50%",
+    "src": "pixabay"
+   }
+  ]
+ },
+ "geomundo": {
+  "highlights": [
+   {
+    "t": "고도·서도·동도 세 섬으로 이뤄져 삼도(삼산도)로도 불림",
+    "src": "https://ko.wikipedia.org/wiki/%EA%B1%B0%EB%AC%B8%EB%8F%84"
+   },
+   {
+    "t": "제주도와 여수의 중간, 고흥반도 정남쪽 바다 한가운데에 위치",
+    "src": "https://ko.wikipedia.org/wiki/%EA%B1%B0%EB%AC%B8%EB%8F%84"
+   },
+   {
+    "t": "1885~1887년 영국이 점령한 거문도 사건의 무대",
+    "src": "https://ko.wikipedia.org/wiki/%EA%B1%B0%EB%AC%B8%EB%8F%84"
+   }
+  ],
+  "photos": [
+   {
+    "url": "img/places/geomundo-1.jpg",
+    "page": "https://pixabay.com/photos/fishing-boats-fishing-port-8016811/",
+    "author": "wal_172619",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "거문도의 어선과 항구",
+    "focus": "50% 50%",
+    "src": "pixabay"
+   },
+   {
+    "url": "img/places/geomundo-2.jpg",
+    "page": "https://pixabay.com/photos/geomundo-marine-park-mermaid-statue-450339/",
+    "author": "yds7004",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "거문도 해양공원의 인어상",
+    "focus": "50% 50%",
+    "src": "pixabay"
+   }
+  ]
+ },
+ "yokjido": {
+  "highlights": [
+   {
+    "t": "감성돔을 비롯한 어종이 풍부한 남해안 섬",
+    "src": "https://ko.wikipedia.org/wiki/%EC%9A%95%EC%A7%80%EB%8F%84"
+   },
+   {
+    "t": "덕동해수욕장 까만 몽돌밭 — 여름엔 해수욕 겸 낚시 인파",
+    "src": "https://ko.wikipedia.org/wiki/%EC%9A%95%EC%A7%80%EB%8F%84"
+   },
+   {
+    "t": "고구마가 특산물, 면적 약 12.5km²",
+    "src": "https://ko.wikipedia.org/wiki/%EC%9A%95%EC%A7%80%EB%8F%84"
+   }
+  ],
+  "photos": []
+ },
+ "baengnyeongdo": {
+  "highlights": [
+   {
+    "t": "대한민국에서 15번째로 넓은 섬(51.12km²)",
+    "src": "https://ko.wikipedia.org/wiki/%EB%B0%B1%EB%A0%B9%EB%8F%84"
+   },
+   {
+    "t": "해식애가 장관을 이루는 대지(臺地)형 섬",
+    "src": "https://ko.wikipedia.org/wiki/%EB%B0%B1%EB%A0%B9%EB%8F%84"
+   },
+   {
+    "t": "주요 어업은 조기잡이",
+    "src": "https://ko.wikipedia.org/wiki/%EB%B0%B1%EB%A0%B9%EB%8F%84"
+   }
+  ],
+  "photos": [
+   {
+    "url": "img/places/baengnyeongdo-1.jpg",
+    "page": "https://pixabay.com/photos/south-korea-rock-formations-ocean-6612388/",
+    "author": "Kevin_aloys",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "백령도의 암석 해안",
+    "focus": "50% 50%",
+    "src": "pixabay"
+   },
+   {
+    "url": "img/places/baengnyeongdo-2.jpg",
+    "page": "https://pixabay.com/photos/travel-baengnyeongdo-dumujin-694284/",
+    "author": "unicoms",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "백령도 두무진",
+    "focus": "50% 50%",
+    "src": "pixabay"
+   }
+  ]
+ },
+ "oeyeondo": {
+  "highlights": [
+   {
+    "t": "가까운 바다에서 새우·조기가 많이 잡힘",
+    "src": "https://ko.wikipedia.org/wiki/%EC%99%B8%EC%97%B0%EC%97%B4%EB%8F%84"
+   },
+   {
+    "t": "외연도 상록수림은 천연기념물",
+    "src": "https://ko.wikipedia.org/wiki/%EC%99%B8%EC%97%B0%EC%97%B4%EB%8F%84"
+   }
+  ],
+  "photos": []
+ },
+ "apt-rkjb": {
+  "highlights": [
+   {
+    "t": "2007년 11월 8일 개항, 기존 광주공항·목포공항을 대체",
+    "src": "https://ko.wikipedia.org/wiki/%EB%AC%B4%EC%95%88%EA%B5%AD%EC%A0%9C%EA%B3%B5%ED%95%AD"
+   }
+  ],
+  "photos": []
+ },
+ "apt-rkny": {
+  "highlights": [
+   {
+    "t": "국내 공항 중 유일하게 수복지구에 위치",
+    "src": "https://ko.wikipedia.org/wiki/%EC%96%91%EC%96%91%EA%B5%AD%EC%A0%9C%EA%B3%B5%ED%95%AD"
+   },
+   {
+    "t": "2002년 개항 — 강릉·속초공항 기능을 통합",
+    "src": "https://ko.wikipedia.org/wiki/%EC%96%91%EC%96%91%EA%B5%AD%EC%A0%9C%EA%B3%B5%ED%95%AD"
+   }
+  ],
+  "photos": []
+ },
+ "apt-rknn": {
+  "highlights": [
+   {
+    "t": "민간 공항이 아닌 공군 기지 (제18전투비행단 주둔)",
+    "src": "https://ko.wikipedia.org/wiki/%EA%B0%95%EB%A6%89%EA%B3%B5%ED%95%AD"
+   }
+  ],
+  "photos": []
+ },
+ "apt-rkpu": {
+  "highlights": [
+   {
+    "t": "국내 민간 여객공항 중 가장 짧은 2km 활주로",
+    "src": "https://ko.wikipedia.org/wiki/%EC%9A%B8%EC%82%B0%EA%B3%B5%ED%95%AD"
+   },
+   {
+    "t": "1970년 서울행 대한항공 첫 취항",
+    "src": "https://ko.wikipedia.org/wiki/%EC%9A%B8%EC%82%B0%EA%B3%B5%ED%95%AD"
+   }
+  ],
+  "photos": []
+ },
+ "apt-rktl": {
+  "highlights": [
+   {
+    "t": "원래 일반 공항으로 지었지만 수요 부족으로 2010년 비행교육 훈련 시설로 개장",
+    "src": "https://ko.wikipedia.org/wiki/%EC%9A%B8%EC%A7%84%EB%B9%84%ED%96%89%ED%9B%88%EB%A0%A8%EC%9B%90"
+   },
+   {
+    "t": "정식 명칭은 울진비행훈련원",
+    "src": "https://ko.wikipedia.org/wiki/%EC%9A%B8%EC%A7%84%EB%B9%84%ED%96%89%ED%9B%88%EB%A0%A8%EC%9B%90"
+   }
+  ],
+  "photos": []
+ },
+ "manhangjae": {
+  "highlights": [
+   {
+    "t": "해발 1,330m, 차량으로 갈 수 있는 국내에서 가장 높은 고개",
+    "src": "https://ko.wikipedia.org/wiki/%EB%A7%8C%ED%95%AD%EC%9E%AC"
+   },
+   {
+    "t": "백두대간의 고개, 정선과 태백 사이 지방도 414호선",
+    "src": "https://ko.wikipedia.org/wiki/%EB%A7%8C%ED%95%AD%EC%9E%AC"
+   }
+  ],
+  "photos": []
+ },
+ "hambaeksan-bonghwadae": {
+  "highlights": [
+   {
+    "t": "높이 1,573m, 태백산맥 줄기의 산",
+    "src": "https://ko.wikipedia.org/wiki/%ED%95%A8%EB%B0%B1%EC%82%B0"
+   },
+   {
+    "t": "1993년 환경부가 자연생태계 보호지역으로 지정",
+    "src": "https://ko.wikipedia.org/wiki/%ED%95%A8%EB%B0%B1%EC%82%B0"
+   }
+  ],
+  "photos": [
+   {
+    "url": "img/places/hambaeksan-bonghwadae-1.jpg",
+    "page": "https://pixabay.com/photos/hambaeksan-snow-scene-cold-2094136/",
+    "author": "Superstarman",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "눈 덮인 함백산",
+    "focus": "50% 50%",
+    "src": "pixabay"
+   }
+  ]
+ },
+ "cheongoksan": {
+  "photos": [
+   {
+    "url": "img/places/cheongoksan-1.jpg",
+    "page": "https://pixabay.com/photos/milky-way-cheongoksan-night-view-9671791/",
+    "author": "ronniesong",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "청옥산 하늘의 은하수",
+    "focus": "50% 50%",
+    "src": "pixabay"
+   },
+   {
+    "url": "img/places/cheongoksan-2.jpg",
+    "page": "https://pixabay.com/photos/shas-daisy-cheongoksan-flower-7264937/",
+    "author": "jubilee62",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "청옥산 풍력발전기와 들꽃",
+    "focus": "50% 55%",
+    "src": "pixabay"
+   }
+  ]
+ },
+ "baengma-goji": {
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Hill_whitehorse_diurnal_trail_long_Orangefloyd.jpg/960px-Hill_whitehorse_diurnal_trail_long_Orangefloyd.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Hill_whitehorse_diurnal_trail_long_Orangefloyd.jpg",
+    "author": "Orange Floyd",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "km": 1.0,
+    "caption": "백마고지 일대에서 촬영한 별의 일주운동",
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Orion_und_Sirius_Orangefloyd.jpg/960px-Orion_und_Sirius_Orangefloyd.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Orion_und_Sirius_Orangefloyd.jpg",
+    "author": "Orange Floyd",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "km": 1.0,
+    "caption": "백마고지 일대에서 본 오리온과 시리우스",
+    "focus": "50% 50%"
+   }
+  ]
+ },
+ "hakdong-camp": {
+  "photos": [
+   {
+    "url": "img/places/hakdong-camp-1.jpg",
+    "page": "https://pixabay.com/photos/south-korea-hakdong-mongdol-beach-7056888/",
+    "author": "leegenhyung",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "거제 학동 몽돌해변",
+    "focus": "50% 55%",
+    "src": "pixabay"
+   }
+  ]
+ },
+ "jogyesan": {
+  "highlights": [
+   {
+    "t": "높이 884m, 송광사와 선암사를 품은 호남정맥의 산",
+    "src": "https://en.wikipedia.org/wiki/Jogyesan"
+   },
+   {
+    "t": "원래 이름은 송광산 — 고려 희종이 조계산으로 바꿈",
+    "src": "https://ko.wikipedia.org/wiki/%EC%A1%B0%EA%B3%84%EC%82%B0"
+   }
+  ],
+  "season": {
+   "t": "봄 벚꽃 · 가을 단풍",
+   "src": "https://ko.wikipedia.org/wiki/%EC%A1%B0%EA%B3%84%EC%82%B0"
+  },
+  "photos": []
+ },
+ "duryunsan": {
+  "highlights": [
+   {
+    "t": "가련봉(703m)·두륜봉·노승봉 등 8개 봉우리가 능선을 이룸",
+    "src": "https://ko.wikipedia.org/wiki/%EB%91%90%EB%A5%9C%EC%82%B0"
+   },
+   {
+    "t": "난대성 상록활엽수와 온대성 낙엽활엽수가 함께 자라는 숲",
+    "src": "https://ko.wikipedia.org/wiki/%EB%91%90%EB%A5%9C%EC%82%B0"
+   }
+  ],
+  "photos": []
+ },
+ "gariwangsan": {
+  "highlights": [
+   {
+    "t": "높이 1,560.6m, 주목·잣나무·단풍나무가 울창한 육산",
+    "src": "https://ko.wikipedia.org/wiki/%EA%B0%80%EB%A6%AC%EC%99%95%EC%82%B0"
+   },
+   {
+    "t": "2018 평창 동계올림픽 스키 경기가 열린 곳",
+    "src": "https://en.wikipedia.org/wiki/Gariwangsan"
+   }
+  ],
+  "photos": []
+ },
+ "bangtaesan": {
+  "highlights": [
+   {
+    "t": "주걱봉 1,444m, 구룡덕봉 1,388m 등 1,300m 넘는 봉우리 8개",
+    "src": "https://ko.wikipedia.org/wiki/%EB%B0%A9%ED%83%9C%EC%82%B0"
+   },
+   {
+    "t": "북쪽으로 설악산·점봉산과 이어지는 산세",
+    "src": "https://ko.wikipedia.org/wiki/%EB%B0%A9%ED%83%9C%EC%82%B0"
+   }
+  ],
+  "photos": [
+   {
+    "url": "img/places/bangtaesan-1.jpg",
+    "page": "https://pixabay.com/photos/bangtaesan-gangwon-do-1718101/",
+    "author": "cleo7540",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "가을 방태산 이단폭포",
+    "focus": "50% 50%",
+    "src": "pixabay"
+   }
+  ]
+ },
+ "jaeyaksan": {
+  "highlights": [
+   {
+    "t": "높이 1,119.1m, 영남 알프스의 한 봉우리",
+    "src": "https://ko.wikipedia.org/wiki/%EC%9E%AC%EC%95%BD%EC%82%B0"
+   },
+   {
+    "t": "2002년 산림청 100대 명산 선정",
+    "src": "https://ko.wikipedia.org/wiki/%EC%9E%AC%EC%95%BD%EC%82%B0"
+   },
+   {
+    "t": "천연기념물 제224호 얼음골과 표충사",
+    "src": "https://ko.wikipedia.org/wiki/%EC%9E%AC%EC%95%BD%EC%82%B0"
+   }
+  ],
+  "photos": []
+ },
+ "hwawangsan": {
+  "highlights": [
+   {
+    "t": "높이 756m, 정상에 분화구 흔적 세 개의 못(용지)",
+    "src": "https://ko.wikipedia.org/wiki/%ED%99%94%EC%99%95%EC%82%B0"
+   },
+   {
+    "t": "정상 둘레에 사적 64호 화왕산성",
+    "src": "https://ko.wikipedia.org/wiki/%ED%99%94%EC%99%95%EC%82%B0"
+   },
+   {
+    "t": "임진왜란 곽재우 의병의 승전을 기리는 비",
+    "src": "https://ko.wikipedia.org/wiki/%ED%99%94%EC%99%95%EC%82%B0"
+   }
+  ],
+  "photos": []
+ },
+ "unaksan": {
+  "highlights": [
+   {
+    "t": "높이 936m, 기암 괴봉이 아름다워 '경기의 소금강'",
+    "src": "https://ko.wikipedia.org/wiki/%EC%9A%B4%EC%95%85%EC%82%B0"
+   },
+   {
+    "t": "화악산·관악산·감악산·송악산과 함께 경기 5악",
+    "src": "https://ko.wikipedia.org/wiki/%EC%9A%B4%EC%95%85%EC%82%B0"
+   }
+  ],
+  "photos": []
+ },
+ "cheongwansan": {
+  "highlights": [
+   {
+    "t": "높이 723m, 내장산·월출산·변산·두륜산과 함께 호남 5대 명산",
+    "src": "https://ko.wikipedia.org/wiki/%EC%B2%9C%EA%B4%80%EC%82%B0"
+   },
+   {
+    "t": "옛 이름 천풍산·지제산, 신산(神山)으로도 불림",
+    "src": "https://ko.wikipedia.org/wiki/%EC%B2%9C%EA%B4%80%EC%82%B0"
+   }
+  ],
+  "photos": []
+ },
+ "seonunsan": {
+  "highlights": [
+   {
+    "t": "높이 336m의 낮은 산이지만 다양한 비경으로 산행객이 많음",
+    "src": "https://ko.wikipedia.org/wiki/%EC%84%A0%EC%9A%B4%EC%82%B0"
+   },
+   {
+    "t": "도솔산이라고도 부름 — 선운은 '구름 속에서 참선'한다는 뜻",
+    "src": "https://ko.wikipedia.org/wiki/%EC%84%A0%EC%9A%B4%EC%82%B0"
+   }
+  ],
+  "photos": []
+ },
+ "moaksan": {
+  "highlights": [
+   {
+    "t": "높이 793m, 599년 창건된 금산사가 입구에 있음",
+    "src": "https://ko.wikipedia.org/wiki/%EB%AA%A8%EC%95%85%EC%82%B0"
+   },
+   {
+    "t": "2002년 산림청 100대 명산 선정",
+    "src": "https://ko.wikipedia.org/wiki/%EB%AA%A8%EC%95%85%EC%82%B0"
+   }
+  ],
+  "photos": []
+ },
+ "minjujisan": {
+  "highlights": [
+   {
+    "t": "높이 1,242m, 충청·전라·경상 삼도가 만나는 삼도봉을 거느림",
+    "src": "https://ko.wikipedia.org/wiki/%EB%AF%BC%EC%A3%BC%EC%A7%80%EC%82%B0"
+   },
+   {
+    "t": "북쪽 충북 영동의 물한리 계곡이 절경",
+    "src": "https://ko.wikipedia.org/wiki/%EB%AF%BC%EC%A3%BC%EC%A7%80%EC%82%B0"
+   }
+  ],
+  "photos": []
+ },
+ "hwangaksan": {
+  "highlights": [
+   {
+    "t": "비로봉 1,111m, 동쪽 기슭에 직지사",
+    "src": "https://ko.wikipedia.org/wiki/%ED%99%A9%EC%95%85%EC%82%B0"
+   },
+   {
+    "t": "학이 많이 찾아와 황학산으로도 불림",
+    "src": "https://ko.wikipedia.org/wiki/%ED%99%A9%EC%95%85%EC%82%B0"
+   }
+  ],
+  "photos": []
+ },
+ "manisan": {
+  "highlights": [
+   {
+    "t": "강화도 해발 472.1m, 정상에 제단 참성단",
+    "src": "https://ko.wikipedia.org/wiki/%EB%A7%88%EB%8B%88%EC%82%B0"
+   },
+   {
+    "t": "전국체육대회 성화를 채화하는 곳",
+    "src": "https://ko.wikipedia.org/wiki/%EB%A7%88%EB%8B%88%EC%82%B0"
+   }
+  ],
+  "photos": []
+ },
+ "juheulsan": {
+  "highlights": [
+   {
+    "t": "문경의 진산이자 문경새재의 주산",
+    "src": "https://ko.wikipedia.org/wiki/%EC%A3%BC%ED%9D%98%EC%82%B0"
+   },
+   {
+    "t": "소백산맥 주축에 있는 산, 주봉은 돔형",
+    "src": "https://ko.wikipedia.org/wiki/%EC%A3%BC%ED%9D%98%EC%82%B0"
+   }
+  ],
+  "photos": []
+ },
+ "biseulsan": {
+  "highlights": [
+   {
+    "t": "높이 1,084m, 산 모양이 거문고(琵瑟) 같아 붙은 이름",
+    "src": "https://ko.wikipedia.org/wiki/%EB%B9%84%EC%8A%AC%EC%82%B0"
+   },
+   {
+    "t": "1986년 군립공원 지정, 암괴류(너덜) 지형",
+    "src": "https://ko.wikipedia.org/wiki/%EB%B9%84%EC%8A%AC%EC%82%B0"
+   }
+  ],
+  "photos": []
+ },
+ "gyeryongsan": {
+  "highlights": [
+   {
+    "t": "높이 845m, 전통적으로 기(氣)가 가장 센 신성한 산",
+    "src": "https://en.wikipedia.org/wiki/Gyeryongsan"
+   },
+   {
+    "t": "동학사·갑사·신원사 등 오래된 사찰",
+    "src": "https://en.wikipedia.org/wiki/Gyeryongsan"
+   },
+   {
+    "t": "천황봉 외에 500m 넘는 봉우리 7개",
+    "src": "https://en.wikipedia.org/wiki/Gyeryongsan"
+   }
+  ],
+  "photos": [
+   {
+    "url": "img/places/gyeryongsan-1.jpg",
+    "page": "https://pixabay.com/photos/mountain-gyeryongsan-janggunbong-6217756/",
+    "author": "Kim_Sung_Chan",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "계룡산 장군봉",
+    "focus": "50% 50%",
+    "src": "pixabay"
+   }
+  ]
+ },
+ "taebaeksan": {
+  "highlights": [
+   {
+    "t": "높이 1,566.7m, 백두대간이 서쪽으로 꺾이는 지점의 산",
+    "src": "https://en.wikipedia.org/wiki/Taebaeksan"
+   },
+   {
+    "t": "2016년 8월 22일 22번째 국립공원으로 지정",
+    "src": "https://en.wikipedia.org/wiki/Taebaeksan"
+   }
+  ],
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/P20170829_135357766_CF79A71D-FBBE-4D67-992A-9044CDEA4E61.jpg/960px-P20170829_135357766_CF79A71D-FBBE-4D67-992A-9044CDEA4E61.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:P20170829_135357766_CF79A71D-FBBE-4D67-992A-9044CDEA4E61.jpg",
+    "author": "윤호철",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "km": 0.0,
+    "caption": "태백산 천제단",
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Janggunbong_at_Taebaeksan.jpg/960px-Janggunbong_at_Taebaeksan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Janggunbong_at_Taebaeksan.jpg",
+    "author": "Christian Bolz",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "km": 0.3,
+    "caption": "태백산 장군봉",
+    "focus": "50% 50%"
+   }
+  ]
+ },
+ "daedunsan": {
+  "photos": [
+   {
+    "url": "img/places/daedunsan-1.jpg",
+    "page": "https://pixabay.com/photos/daedunsan-morning-sunrise-dawn-hike-5205213/",
+    "author": "kwtaek",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "대둔산의 안개 낀 아침",
+    "focus": "50% 50%",
+    "src": "pixabay"
+   },
+   {
+    "url": "img/places/daedunsan-2.jpg",
+    "page": "https://pixabay.com/photos/daedunsan-daedunsan-cable-car-korea-3493330/",
+    "author": "leegenhyung",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "대둔산 암봉",
+    "focus": "50% 50%",
+    "src": "pixabay"
+   }
+  ]
  }
 }
