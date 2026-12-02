@@ -1,30 +1,30 @@
 // 화면 흐름: 앱 이름 → 장소(지도)로 볼까/활동으로 볼까 → 상세(판정 → 시간 프로필 → 관문별 근거 → 그림)
 // 앱 화면 글은 정보 전달용이다: 결론은 "~입니다"체, 근거는 개조식.
-import { PLACES, placeById, pointId, loadSpots } from './places.js?v=20261202140415';
-import { ACTIVITIES, activityById } from './activities/index.js?v=20261202140415';
-import { fetchConditions, SOURCE_CREDIT, AIR_CREDIT } from './sources/openmeteo.js?v=20261202140415';
-import { derive, buildDays, nextSummary, bestWindow, summarize, LEVELS, local, hhmm, agreement, farLabel } from './engine/engine.js?v=20261202140415';
-import { SKILLS, skillOf, setSkill, skillInfo, criteriaRows } from './engine/skill.js?v=20261202140415';
-import { lineChart, lineChartFull, compass, tideChart, skyChart, nightFacts, nightFull } from './ui/graphics.js?v=20261202140415';
-import { mountMap, latestCloudTime, baseSwitch, ACT_COLOR } from './ui/map.js?v=20261202140415';
-import { buildField, waveWord, MIN_ZOOM } from './ui/quickmaps.js?v=20261202140415';
-import { openViewer } from './ui/viewer.js?v=20261202140415';
-import { sectionsOf } from './activities/hub.js?v=20261202140415';
-import { GUIDES } from './activities/guides.js?v=20261202140415';
-import { diagram } from './ui/diagrams.js?v=20261202140415';
-import { motionPanel, startMotion } from './ui/motion.js?v=20261202140415';
-import { mountHome, judgeFrom } from './ui/home.js?v=20261202140415';
-import { mediaOf, heroHtml, wirePhotos } from './ui/placemedia.js?v=20261202140415';
-import { EASY_ALL, EASY_PILOT, easyCard } from './ui/easy.js?v=20261202140415';
-import { droneGuideHtml, wireDroneGuide } from './ui/droneguide.js?v=20261202140415';
-import { pointCheck, SITE, forcedNote } from './engine/spotcheck.js?v=20261202140415';
-import { gearArt } from './ui/gearart.js?v=20261202140415';
-import { typesOf, myGear, saveGear, overdue, spec } from './gear.js?v=20261202140415';
-import { renderTools, wireTools, TOOLS } from './ui/tools.js?v=20261202140415';
-import { moonPos, gcPos, sunAlt, moonIllum, sunTimes } from './engine/astro.js?v=20261202140415';
+import { PLACES, placeById, pointId, loadSpots } from './places.js?v=20261202141054';
+import { ACTIVITIES, activityById } from './activities/index.js?v=20261202141054';
+import { fetchConditions, SOURCE_CREDIT, AIR_CREDIT } from './sources/openmeteo.js?v=20261202141054';
+import { derive, buildDays, nextSummary, bestWindow, summarize, LEVELS, local, hhmm, agreement, farLabel } from './engine/engine.js?v=20261202141054';
+import { SKILLS, skillOf, setSkill, skillInfo, criteriaRows } from './engine/skill.js?v=20261202141054';
+import { lineChart, lineChartFull, compass, tideChart, skyChart, nightFacts, nightFull } from './ui/graphics.js?v=20261202141054';
+import { mountMap, latestCloudTime, baseSwitch, ACT_COLOR } from './ui/map.js?v=20261202141054';
+import { buildField, waveWord, MIN_ZOOM } from './ui/quickmaps.js?v=20261202141054';
+import { openViewer } from './ui/viewer.js?v=20261202141054';
+import { sectionsOf } from './activities/hub.js?v=20261202141054';
+import { GUIDES } from './activities/guides.js?v=20261202141054';
+import { diagram } from './ui/diagrams.js?v=20261202141054';
+import { motionPanel, startMotion } from './ui/motion.js?v=20261202141054';
+import { mountHome, judgeFrom } from './ui/home.js?v=20261202141054';
+import { mediaOf, heroHtml, wirePhotos } from './ui/placemedia.js?v=20261202141054';
+import { EASY_ALL, EASY_PILOT, easyCard } from './ui/easy.js?v=20261202141054';
+import { droneGuideHtml, wireDroneGuide } from './ui/droneguide.js?v=20261202141054';
+import { pointCheck, SITE, forcedNote } from './engine/spotcheck.js?v=20261202141054';
+import { gearArt } from './ui/gearart.js?v=20261202141054';
+import { typesOf, myGear, saveGear, overdue, spec } from './gear.js?v=20261202141054';
+import { renderTools, wireTools, TOOLS } from './ui/tools.js?v=20261202141054';
+import { moonPos, gcPos, sunAlt, moonIllum, sunTimes } from './engine/astro.js?v=20261202141054';
 
 const APP_NAME = '액티비티 조건';   // 가칭
-const BUILD = '20261202140415';   // tools/stamp.py 가 올릴 때마다 바꾼다
+const BUILD = '20261202141054';   // tools/stamp.py 가 올릴 때마다 바꾼다
 
 const $app = document.getElementById('app');
 const FRESH_MIN = 60;
@@ -1261,7 +1261,10 @@ async function mountDetail(root, p, a) {
   // (위쪽 내용 길이가 날마다 달라도 누른 줄이 밀리지 않게). 날짜 줄 가로 위치도 그대로.
   const render = (anchor = null) => {
     const keepY = window.scrollY;
-    const ancEl = anchor ? host.querySelector(anchor) : null, ancTop = ancEl ? ancEl.getBoundingClientRect().top : null;
+    // 기준 위치는 애니메이션(이동 효과)에 흔들리지 않는 문서상 위치로 잰다
+    const docTop = el => { let y = 0; for (let e = el; e; e = e.offsetParent) y += e.offsetTop; return y; };
+    const ancEl = anchor ? host.querySelector(anchor) : null, ancTop = ancEl ? docTop(ancEl) - window.scrollY : null;
+    if (rendered) root.classList.add('settled');   // 다시 그릴 땐 그리기 전에 먼저 붙여서 첫 프레임부터 등장 효과가 없게
     const daysLeft = host.querySelector('.days')?.scrollLeft || 0;
     const day = days[di];
     const ahead = day.hours.filter(x => x.ms + 3600e3 > Date.now());
@@ -1358,7 +1361,7 @@ async function mountDetail(root, p, a) {
     // 다시 그린 뒤 스크롤 위치를 그대로(같은 틀에서 그 자리 유지)
     if (rendered2) {
       const dl = host.querySelector('.days'); if (dl) dl.scrollLeft = daysLeft;
-      const fix = () => { const el = anchor ? host.querySelector(anchor) : null; if (el && ancTop != null) window.scrollBy(0, el.getBoundingClientRect().top - ancTop); else window.scrollTo(0, keepY); };
+      const fix = () => { const el = anchor ? host.querySelector(anchor) : null; if (el && ancTop != null) window.scrollTo(0, docTop(el) - ancTop); else window.scrollTo(0, keepY); };
       fix(); requestAnimationFrame(fix);
     }
     rendered2 = true;
@@ -1454,7 +1457,7 @@ async function mountDetail(root, p, a) {
       </div>
       <p class="note">선택한 시간의 하늘입니다. 지평선 아래 흙빛 부분은 땅에 가려 보이지 않는 하늘입니다. 카메라 보기는 휴대폰에서 방향 센서와 카메라 허락이 필요하며, 나침반 오차로 몇 도 어긋날 수 있습니다. 별 배경: NASA/GSFC Scientific Visualization Studio, Gaia DR2: ESA/Gaia/DPAC.</p>`;
     const wrap = skyEl.querySelector('.skywrap'), box = skyEl.querySelector('.sky3d');
-    import('./ui/sky3d.js?v=20261202140415').then(m => m.mountSky(box, { lat: p.lat, lon: p.lon, ms: curMs }))
+    import('./ui/sky3d.js?v=20261202141054').then(m => m.mountSky(box, { lat: p.lat, lon: p.lon, ms: curMs }))
       .then(c => { box.querySelector('.skel')?.remove(); skyCtl = c; c.setTime(curMs); })
       .catch(() => { skyFailed = true; skyEl.remove(); skyEl = null; render(); });
     const modeBtns = skyEl.querySelectorAll('[data-mode]');

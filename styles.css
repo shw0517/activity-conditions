@@ -1367,3 +1367,6 @@ button, a, [role="tab"], [role="radio"], .day, .hr { touch-action: manipulation;
 .ez-feel em { font: 500 12px var(--font); font-variant-numeric: tabular-nums; }
 .day .far { font-size: 11px; }
 .pp-card b { font-family: var(--font); }
+/* 다시 그릴 때(날짜·시간·쉽게/자세히·기준): 어떤 등장 효과도 걸리지 않게(우선순위 강제). 탭 바꿈만 예외로 살짝 나타남. */
+.settled, .settled * { animation: none !important; }
+.settled.pane-anim [data-pane]:not([hidden]) { animation: fadein .25s ease-out both !important; }
