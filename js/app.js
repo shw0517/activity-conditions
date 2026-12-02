@@ -1,28 +1,28 @@
 // 화면 흐름: 앱 이름 → 장소(지도)로 볼까/활동으로 볼까 → 상세(판정 → 시간 프로필 → 관문별 근거 → 그림)
 // 앱 화면 글은 정보 전달용이다: 결론은 "~입니다"체, 근거는 개조식.
-import { PLACES, placeById, pointId, loadSpots } from './places.js?v=20261202102407';
-import { ACTIVITIES, activityById } from './activities/index.js?v=20261202102407';
-import { fetchConditions, SOURCE_CREDIT, AIR_CREDIT } from './sources/openmeteo.js?v=20261202102407';
-import { derive, buildDays, nextSummary, bestWindow, summarize, LEVELS, local, hhmm, agreement, farLabel } from './engine/engine.js?v=20261202102407';
-import { SKILLS, skillOf, setSkill, skillInfo, criteriaRows } from './engine/skill.js?v=20261202102407';
-import { lineChart, lineChartFull, compass, tideChart, skyChart, nightFacts, nightFull } from './ui/graphics.js?v=20261202102407';
-import { mountMap, latestCloudTime, baseSwitch, ACT_COLOR } from './ui/map.js?v=20261202102407';
-import { buildField, waveWord, MIN_ZOOM } from './ui/quickmaps.js?v=20261202102407';
-import { openViewer } from './ui/viewer.js?v=20261202102407';
-import { sectionsOf } from './activities/hub.js?v=20261202102407';
-import { GUIDES } from './activities/guides.js?v=20261202102407';
-import { diagram } from './ui/diagrams.js?v=20261202102407';
-import { motionPanel, startMotion } from './ui/motion.js?v=20261202102407';
-import { mountHome, judgeFrom } from './ui/home.js?v=20261202102407';
-import { droneGuideHtml, wireDroneGuide } from './ui/droneguide.js?v=20261202102407';
-import { pointCheck, SITE, forcedNote } from './engine/spotcheck.js?v=20261202102407';
-import { gearArt } from './ui/gearart.js?v=20261202102407';
-import { typesOf, myGear, saveGear, overdue, spec } from './gear.js?v=20261202102407';
-import { renderTools, wireTools, TOOLS } from './ui/tools.js?v=20261202102407';
-import { moonPos, gcPos, sunAlt, moonIllum, sunTimes } from './engine/astro.js?v=20261202102407';
+import { PLACES, placeById, pointId, loadSpots } from './places.js?v=20261202104815';
+import { ACTIVITIES, activityById } from './activities/index.js?v=20261202104815';
+import { fetchConditions, SOURCE_CREDIT, AIR_CREDIT } from './sources/openmeteo.js?v=20261202104815';
+import { derive, buildDays, nextSummary, bestWindow, summarize, LEVELS, local, hhmm, agreement, farLabel } from './engine/engine.js?v=20261202104815';
+import { SKILLS, skillOf, setSkill, skillInfo, criteriaRows } from './engine/skill.js?v=20261202104815';
+import { lineChart, lineChartFull, compass, tideChart, skyChart, nightFacts, nightFull } from './ui/graphics.js?v=20261202104815';
+import { mountMap, latestCloudTime, baseSwitch, ACT_COLOR } from './ui/map.js?v=20261202104815';
+import { buildField, waveWord, MIN_ZOOM } from './ui/quickmaps.js?v=20261202104815';
+import { openViewer } from './ui/viewer.js?v=20261202104815';
+import { sectionsOf } from './activities/hub.js?v=20261202104815';
+import { GUIDES } from './activities/guides.js?v=20261202104815';
+import { diagram } from './ui/diagrams.js?v=20261202104815';
+import { motionPanel, startMotion } from './ui/motion.js?v=20261202104815';
+import { mountHome, judgeFrom } from './ui/home.js?v=20261202104815';
+import { droneGuideHtml, wireDroneGuide } from './ui/droneguide.js?v=20261202104815';
+import { pointCheck, SITE, forcedNote } from './engine/spotcheck.js?v=20261202104815';
+import { gearArt } from './ui/gearart.js?v=20261202104815';
+import { typesOf, myGear, saveGear, overdue, spec } from './gear.js?v=20261202104815';
+import { renderTools, wireTools, TOOLS } from './ui/tools.js?v=20261202104815';
+import { moonPos, gcPos, sunAlt, moonIllum, sunTimes } from './engine/astro.js?v=20261202104815';
 
 const APP_NAME = '액티비티 조건';   // 가칭
-const BUILD = '20261202102407';   // tools/stamp.py 가 올릴 때마다 바꾼다
+const BUILD = '20261202104815';   // tools/stamp.py 가 올릴 때마다 바꾼다
 
 // 새 버전 확인: 폰이 옛 파일을 들고 있으면 알리고, 누르면 새 주소로 다시 연다(주소가 바뀌면 새로 받는다)
 if (BUILD !== 'dev') fetch(`version.json?t=${Date.now()}`, { cache: 'no-store' }).then(r => r.json()).then(({ v }) => {
@@ -630,9 +630,8 @@ function activitySection(a, secId, item) {
   if (!s) return (location.hash = `#/activity/${a.id}`);
   const back = `#/activity/${a.id}`;
   if (s.id === 'conditions') {
-    // 한 화면에 쭉: 조건 안내 → 이 활동 기준으로 칠한 지도 → (별 사진) 3D 하늘 → 장소별 판정
+    // 한 화면: 장소 칸(고르면 접힘) → (지도에서 고르기를 누르면) 종목 지도 → 고른 장소의 상세 전체(자세히 보기와 같은 렌더)
     const ps = PLACES.filter(p => fits(a, p));
-    const g = GUIDES[a.id] || [];
     const kind = ACT_MAP[a.id];
     const myFavs = favs().map(f => placeById(f.id)).filter(x => x && fits(a, x));
     frame('조건', `
@@ -651,131 +650,20 @@ function activitySection(a, secId, item) {
         <div class="chips-row wrap" id="cpnear"></div>
         </div></div>
       </section>
-      <div id="nowbox"><div class="cp-empty">${icon('hand-pointing')}<p>위에서 장소를 고르면 그곳의 지금 판정과 7일 예보가 여기에 나옵니다.</p></div></div>
+      <div id="cmapwrap" hidden>
       <h2 class="sec-title" id="cmaph">지도 <small>점을 누르면 그 장소로 바뀝니다</small></h2>
-      <section class="panel"><div class="mapbox"><div class="map small" id="cmap"></div>
+      <section class="panel" id="cmapsec"><div class="mapbox"><div class="map small" id="cmap"></div>
         <div class="map-ui top"><span class="seg" role="group" aria-label="지도에 칠할 것">${CMODES(a.id).map(([k, n, ic], i) => `<button data-cm="${k}" class="${i === 0 ? 'on' : ''}">${icon(ic)}${n}</button>`).join('')}</span></div>
         <div class="map-ui bottom"><span class="baseslot"></span><span class="btns"><button class="fab" data-world title="지구 전체">${icon('globe-hemisphere-east')}</button><button class="fab" data-terrain title="3D 지형">${icon('mountains')}<span>3D</span></button><button class="fab" data-big title="크게 보기">${icon('arrows-out')}</button></span></div></div>
         <div class="map-legend static" id="clg">${kind ? QUICK[kind].legend : '<span class="lg-note">점을 누르면 그 장소의 판정이 뜹니다</span>'}</div></section>
-      ${a.id === 'astrophoto' ? `<h2 class="sec-title">하늘 보기 <small id="skyname"></small></h2><section class="panel"><div class="skywrap"><div class="sky3d" id="csky"><div class="skel" style="padding:16px"><span></span></div></div>
-        <div class="map-ui top"><span class="seg"><button data-mode="look" class="on">올려다보기</button><button data-mode="dome">하늘 전체</button><button data-mode="ar">${icon('camera')}카메라</button></span></div>
-        <div class="map-ui bottom right"><span class="btns"><button class="fab" data-look="gc" title="은하수 중심 쪽 보기">${icon('star-four')}</button><button class="fab" data-look="moon" title="달 쪽 보기">${icon('moon')}</button><button class="fab" data-skybig title="크게 보기">${icon('arrows-out')}</button></span></div></div>
-        <p class="note">지도에서 장소를 누르면 그곳 하늘로 바뀝니다. 오늘 밤 22시 기준입니다. 카메라는 휴대폰에서 방향 센서와 카메라 허락이 필요합니다.</p></section>` : ''}
-      <details class="panel guidewrap"><summary><b>${esc(a.name)} 판정은 이렇게 합니다</b><small>관문을 순서대로 보고, 앞 관문에서 막히면 뒤는 참고만 합니다</small>${icon('caret-down').replace('ph ', 'ph caret ')}</summary>
-        ${g.map(([gate, rows], k) => `<section class="guide"><div class="panel-h"><h2><span class="n">${k + 1}</span>${esc(gate)}</h2></div>
-          <ul>${rows.map(([n, good, eff]) => `<li><div class="g-top"><b>${esc(n)}</b><span class="good">${esc(good)}</span></div><p>${esc(eff)}</p></li>`).join('')}</ul></section>`).join('')}
-      </details>`, { back, sub: a.name, tab: 'acts' });
-    // 지도 아래 장소 목록은 뺐다(사용자 요청: 길게 나열하지 않는다). 장소는 지도 점과 말풍선으로 들어간다.
-    // 3D 하늘(별 사진): 첫 장소의 오늘 밤 22시
-    let sky;
-    const tonight = () => { const d = new Date(); d.setHours(22, 0, 0, 0); return d.getTime(); };
-    let skyAt = null;
-    const showSky = p => {
-      if (a.id !== 'astrophoto') return;
-      skyAt = p;
-      document.getElementById('skyname').textContent = p.name;
-      const box = document.getElementById('csky');
-      sky?.dispose(); box.innerHTML = '';
-      import('./ui/sky3d.js?v=20261202102407').then(mm => mm.mountSky(box, { lat: p.lat, lon: p.lon, ms: tonight() })).then(c => { sky = c; }).catch(() => { box.innerHTML = '<p class="muted" style="padding:16px">3D 하늘을 열지 못했습니다.</p>'; });
-    };
-    if (a.id === 'astrophoto') document.getElementById('csky').innerHTML = `<div class="sky-wait">${icon('moon-stars')}<p>장소를 고르면 그곳의 오늘 밤 하늘이 3D로 나옵니다.</p></div>`;
-    const markMode = id => document.querySelectorAll('[data-mode]').forEach(x => x.classList.toggle('on', x.dataset.mode === id));
-    document.querySelectorAll('[data-mode]').forEach(b => b.onclick = async () => {
-      if (!sky) return;
-      const id = b.dataset.mode;
-      if (sky.mode === 'ar' && id !== 'ar') sky.stopAR();
-      if (id === 'ar') { try { await sky.startAR(); markMode('ar'); } catch (e) { alert(e.message); markMode(sky.mode); } }
-      else { sky.setMode(id); markMode(id); }
-    });
-    if (a.id === 'astrophoto') {
-      document.querySelector('[data-look="gc"]').onclick = () => { if (!skyAt) return; const g = gcPos(tonight(), skyAt.lat, skyAt.lon); sky?.lookAt(g.altitude, g.azimuth); };
-      document.querySelector('[data-look="moon"]').onclick = () => { if (!skyAt) return; const m = moonPos(tonight(), skyAt.lat, skyAt.lon); sky?.lookAt(m.altitude, m.azimuth); };
-      document.querySelector('[data-skybig]').onclick = () => openViewer({ title: '하늘 보기', node: document.querySelector('#csky').parentNode, onResize: () => sky?.resize() });
-    }
-    // 받침(을/를): 마지막 글자에 받침이 있으면 '을'
-    const josa = w => { const c = (w.replace(/\(.*\)$/, '').trim().slice(-1) || '가').charCodeAt(0) - 0xac00; return c >= 0 && c <= 11171 && c % 28 ? '을' : '를'; };
-    // 해 시간: 낮 활동은 일출·일몰과 박명(어스름)이 언제인지가 계획의 기준이다
-    const sunPanel = (day, data, pl) => {
-      const L = local(day.hours[0].ms, data.offset), start = Date.UTC(L.y, L.m - 1, L.d) - data.offset * 1000;
-      let t; try { t = sunTimes(start, pl.lat, pl.lon); } catch { return ''; }
-      const f = ms => (ms ? hhmm(ms, data.offset) : '-'), len = t.sunrise && t.sunset ? (t.sunset - t.sunrise) / 3600e3 : null;
-      return `<figure class="fig panel"><figcaption><span>해 시간</span><b style="font-size:var(--fs-sm)">${dayLabel(L)}</b></figcaption><dl class="facts">
-        <div><dt>밝아짐(시민 박명)</dt><dd>${f(t.civilDawn)}</dd></div><div><dt>일출</dt><dd>${f(t.sunrise)}</dd></div>
-        <div><dt>일몰</dt><dd>${f(t.sunset)}</dd></div><div><dt>어두워짐(시민 박명 끝)</dt><dd>${f(t.civilDusk)}</dd></div>
-        ${len ? `<div><dt>낮 길이</dt><dd>${Math.floor(len)}시간 ${Math.round((len % 1) * 60)}분</dd></div>` : ''}</dl></figure>`;
-    };
-    // 내 장비 기준: 등록한 장비 사양과 지금 값을 나란히. 없으면 넣는 곳을 알려 준다.
-    const gearPanel = (a, data, day, h) => {
-      const v = data.v, i = h.i, f1 = x => (x == null ? '-' : (Math.round(x * 10) / 10));
-      const maxOf = k => Math.max(...day.hours.map(x => v[k]?.[x.i]).filter(x => x != null));
-      const minOf = k => Math.min(...day.hours.map(x => v[k]?.[x.i]).filter(x => x != null));
-      const row = (k, val, note, lv) => `<li data-lv="${lv ?? 0}"><b>${k}</b><span>${val}</span>${note ? `<small>${note}</small>` : ''}</li>`;
-      let rows = [], need = '';
-      if (a.id === 'drone') { const g = spec('drone', 'drone', 'wind_ms'); const w = v.wind120?.[i], mx = maxOf('wind120');
-        if (g) { const m = g.value - mx; rows = [row(esc(g.name), `최대 풍속 저항 ${g.value}m/s`), row('지금 120m 바람', `${f1(w)}m/s`, `이날 최대 ${f1(mx)}m/s · 여유 ${f1(m)}m/s`, m < 0 ? 3 : m < 3 ? 2 : 0)]; } else need = '기체'; }
-      else if (a.id === 'aviation') { const g = spec('aviation', 'aircraft', 'xwind_kt'); const kt = x => x * 1.944, w = v.wind[i], gu = v.gust?.[i];
-        if (g) { rows = [row(esc(g.name), `최대 시연 측풍 ${g.value}kt`), row('지금 바람(전부 측풍일 때)', `${f1(kt(w))}kt`, `돌풍 ${f1(kt(gu))}kt · 활주로 방향과의 각도에 따라 측풍 성분은 이보다 작습니다`, kt(gu ?? w) > g.value ? 3 : kt(w) > g.value * 0.7 ? 2 : 0)]; } else need = '항공기'; }
-      else if (a.id === 'camping') { const g = spec('camping', 'bag', 'comfort_c'); const mn = minOf('temp');
-        if (g) { const m = mn - g.value; rows = [row(esc(g.name), `컴포트 ${g.value}°C`), row('이 밤 최저 기온', `${f1(mn)}°C`, m < 0 ? `컴포트보다 ${f1(-m)}°C 낮습니다. 보온을 더하십시오` : `컴포트보다 ${f1(m)}°C 여유`, m < -3 ? 3 : m < 0 ? 2 : 0)]; } else need = '침낭'; }
-      else if (a.id === 'skydive') { const sz = spec('skydive', 'canopy', 'size_sqft'), wt = spec('skydive', 'canopy', 'exit_lb');
-        if (sz && wt) { const wl = wt.value / sz.value; rows = [row(esc(sz.name), `${sz.value} sq ft · 이탈 무게 ${wt.value}lb`), row('날개 하중', `${wl.toFixed(2)}`, `지상 바람 ${f1(v.wind[i])}m/s · 하중이 높을수록 착지 속도가 빠릅니다`, wl > 1.3 ? 2 : 0)]; } else need = '캐노피(크기·이탈 무게)'; }
-      else if (['diving', 'scuba', 'surf'].includes(a.id)) { const g = spec(a.id, 'suit', 'thick_mm'); const t = v.sst?.[i];
-        if (t == null) return ''; const rec = t >= 27 ? '1.5~3mm' : t >= 23 ? '3mm' : t >= 19 ? '5mm' : t >= 15 ? '7mm' : '7mm 이상 또는 드라이';
-        rows = [row('수온', `${f1(t)}°C`, `흔히 쓰는 두께: ${rec} (사람마다 다릅니다)`), g ? row(esc(g.name), `${g.value}mm`) : ''];
-        if (!g) need = '슈트'; }
-      else if (a.id === 'astrophoto') { const p_ = spec('astrophoto', 'camera', 'pitch_um'), fl = spec('astrophoto', 'lens', 'focal'), N = spec('astrophoto', 'lens', 'aperture');
-        if (p_ && fl && N) { const npf = (35 * N.value + 30 * p_.value) / fl.value; rows = [row(`${esc(p_.name)} + ${esc(fl.name)}`, `최대 노출 ${f1(npf)}초`, `NPF 규칙 · F${N.value}, ${fl.value}mm. 장소 상세의 촬영 설정에서 은하수 위치와 화각까지 봅니다`)]; } else need = '카메라 바디와 렌즈'; }
-      else if (a.id === 'paraglide') { const g = spec('paraglide', 'wing', 'glide'); if (g) rows = [row(esc(g.name), `활공비 ${g.value}`, `상층 바람 ${f1(v.wind850?.[i])}m/s에서 맞바람이면 실제로 가는 거리가 줄어듭니다`)]; else need = '글라이더'; }
-      else return '';
-      return `<figure class="fig panel gearcmp"><figcaption><span>내 장비 기준</span></figcaption>
-        ${rows.length ? `<ul class="gc">${rows.join('')}</ul>` : ''}
-        ${need ? `<p class="muted" style="margin:6px 0 0"><a href="#/activity/${a.id}/gear">${need}${josa(need)} 내 장비에 넣으면</a> 지금 값과 비교해 드립니다.</p>` : ''}</figure>`;
-    };
-    // 현재 조건: 고른 장소의 지금(또는 오늘 최적) 판정, 관문, 7일, 값 그래프. 지도에서 장소를 누르면 바뀐다.
-    let nowReq = 0, cdi = null, chi = null;
-    // keep: 같은 장소에서 날짜·시간·기준만 바꿀 때(로딩 뼈대 없이 그 자리에서 다시 그린다)
-    const showNow = async (p, keep = false) => {
-      const my = ++nowReq, box = document.getElementById('nowbox'); if (!box) return;
+      </div>
+      <div id="nowbox"><div class="cp-empty">${icon('hand-pointing')}<p>위에서 장소를 고르면 그곳의 지금 판정과 7일 예보가 여기에 나옵니다.</p></div></div>`, { back, sub: a.name, tab: 'acts' });
+    // 고른 장소의 상세 전체를 이 화면 아래에 그대로 붙인다(자세히 보기로 한 번 더 들어가지 않는다)
+    const showNow = p => {
       document.getElementById('cpname').textContent = p.name;
       document.getElementById('cparea').textContent = [p.area, p.region].filter(Boolean).join(' · ');
-      if (!keep) { box.innerHTML = `<div class="skel-wait">${skeleton(2)}</div>`; cdi = null; chi = null; }
-      let data; try { data = await loadPlace(p); } catch (e) { if (my === nowReq) box.innerHTML = `<p class="err">${esc(e.message)}</p>`; return; }
-      if (my !== nowReq) return;
-      const pl = { ...p, sea: data.sea }, days = buildDays(a, data, pl);
-      if (!days.length) { box.innerHTML = '<p class="muted">계산할 시간이 없습니다.</p>'; return; }
-      // 오늘 시간이 다 지났으면(밤에 낮 활동을 볼 때) 다음 날을 보여 준다
-      if (cdi == null) cdi = Math.max(0, days.findIndex(d => d.hours.some(x => x.ms + 3600e3 > Date.now())));
-      cdi = Math.min(cdi, days.length - 1);
-      const top = topBlock(a, data, days, cdi, chi, { place: p });
-      chi = top.hi; const day = top.day, h = top.h, hi = top.hi;
-      const sea = ['diving', 'scuba', 'surf', 'fishing'].includes(a.id) && data.sea;
-      const link = `#/detail/${encodeURIComponent(p.id)}/${a.id}`;
-      const scrollY = window.scrollY;
-      box.innerHTML = `${top.html}${critPanel(a)}
-        <section class="figs">
-          ${a.id === 'astrophoto' ? nightFacts(day, data, pl, hhmm) : ''}
-          ${a.charts.map(c => lineChart(c, day.hours, data, Math.max(0, hi))).join('')}
-          ${compass(data, h.i)}${sea ? tideChart(day.hours, data, Math.max(0, hi), pl) : ''}
-          ${a.id !== 'astrophoto' ? sunPanel(day, data, pl) : ''}
-          ${gearPanel(a, data, day, h)}
-        </section>
-        <div class="nowcam"></div>
-        <div class="go-detail"><small>${esc(p.name)}</small><a class="chipbtn big" href="${link}" data-godetail>자세히 보기${icon('arrow-right')}</a><small>근거 · 현장 지도 · 시간표 · 시뮬</small></div>`;
-      if (keep) window.scrollTo(0, scrollY);
-      box.querySelectorAll('[data-day]').forEach(b => b.onclick = () => { cdi = +b.dataset.day; chi = null; showNow(p, true); });
-      box.querySelectorAll('[data-hr]').forEach(b => b.onclick = () => { chi = +b.dataset.hr; showNow(p, true); });
-      box.querySelectorAll('[data-skill]').forEach(b => b.onclick = () => { setSkill(a.id, b.dataset.skill); showNow(p, true); });
-      box.querySelector('[data-crit]')?.addEventListener('click', () => { const c = box.querySelector('#crit'); if (c) { c.open = true; c.scrollIntoView({ behavior: 'smooth', block: 'start' }); } });
-      box.querySelector('[data-godetail]').onclick = () => { try { sessionStorage.setItem(`ac:detailday:${p.id}:${a.id}`, JSON.stringify({ di: cdi, hi: chi })); } catch { /* */ } };
-      if (['diving', 'scuba', 'surf', 'fishing'].includes(a.id)) beachPanel(p).then(h => { if (my === nowReq && h) box.querySelector('.nowcam')?.insertAdjacentHTML('beforebegin', h); });
-      camsNear(p).then(cs => { if (my !== nowReq) return; const slot = box.querySelector('.nowcam'); if (!slot || !cs.length) return; slot.innerHTML = camPanel(cs); wireCam(slot, cs); });
-      box.querySelectorAll('.figs .fig').forEach(f => {
-        const b = document.createElement('button'); b.className = 'icon-btn fig-zoom'; b.setAttribute('aria-label', '크게 보기'); b.innerHTML = icon('arrows-out');
-        const title = f.querySelector('figcaption span')?.textContent || '그림', spec = a.charts.find(c => c.key === f.dataset.chart);
-        b.onclick = () => spec ? openViewer({ title: `${title} · 7일`, node: lineChartFull(spec, days, data, a) })
-          : f.dataset.night ? openViewer({ title: '이 밤 자세히', node: nightFull(day, data, pl, hhmm, h.ms) }) : openViewer({ title, node: f, zoomable: true });
-        f.appendChild(b);
-      });
+      const box = document.getElementById('nowbox'); box.innerHTML = `<div class="skel-wait">${skeleton(3)}</div>`;
+      mountDetail(box, p, a);
     };
     // 장소를 먼저 고른다. 말없이 예시 장소를 골라 판정을 보여 주지 않는다(어디 판정인지 헷갈린다).
     const CP = `ac:cplace:${a.id}`;
@@ -784,7 +672,7 @@ function activitySection(a, secId, item) {
       chosen = p; try { localStorage.setItem(CP, p.id); } catch { /* 저장 못 해도 화면은 바뀐다 */ }
       const cpk = document.getElementById('cpick'); cpk.classList.add('done'); cpk.classList.remove('open'); document.getElementById('cptog').setAttribute('aria-expanded', 'false');
       document.getElementById('cpres').hidden = true; document.getElementById('cpq').value = '';
-      showNow(p); showSky(p);
+      showNow(p);
       if (fly && window.cm?.goTo) window.cm.goTo(p.lat, p.lon, Math.max(7, window.cm.zoom?.() || 7), () => {});
       // 화면은 그대로 두고(스크롤 점프 없음), 판정은 그 자리에서 떠오른다
     };
@@ -796,7 +684,7 @@ function activitySection(a, secId, item) {
       cpres.hidden = false; cpres.innerHTML = hit.length ? hit.map(x => `<li><button data-cpid="${esc(x.id)}"><b>${esc(x.name)}</b><small>${esc([x.area, x.region].filter(Boolean).join(' · '))}</small></button></li>`).join('') : '<li class="muted">찾는 장소가 없습니다. 지도에서 고를 수 있습니다.</li>';
       cpres.querySelectorAll('[data-cpid]').forEach(b => b.onclick = () => choose(placeById(b.dataset.cpid))); };
     document.querySelectorAll('#cpick [data-cpid]').forEach(b => b.onclick = () => choose(placeById(b.dataset.cpid)));
-    document.querySelector('[data-cpmap]').onclick = () => document.getElementById('cmaph').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    document.querySelector('[data-cpmap]').onclick = () => { const w = document.getElementById('cmapwrap'); w.hidden = false; startMap(); setTimeout(() => { window.cm?.resize?.(); w.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60); };
     document.querySelector('[data-cpnear]').onclick = () => { const box = document.getElementById('cpnear'); box.innerHTML = '<span class="hint">위치를 확인하는 중…</span>';
       navigator.geolocation?.getCurrentPosition(pos => { const here = { lat: pos.coords.latitude, lon: pos.coords.longitude };
         const l = [...ps].sort((x, y) => kmBetween(here, x) - kmBetween(here, y)).slice(0, 6);
@@ -806,9 +694,13 @@ function activitySection(a, secId, item) {
     let saved = null; try { saved = placeById(localStorage.getItem(CP)); } catch { /* 없음 */ }
     const first = (saved && (saved.custom || fits(a, saved)) ? saved : null) || myFavs[0] || null;
     if (first) choose(first, false, false);
-    // 지도: 이 활동 장소만 점으로, 이 활동 기준으로 칠한다
-    const c0 = first || ps[0];
-    mountMap(document.getElementById('cmap'), { places: ps, dark: isDark(), zoom: first ? 7 : 5, cluster: true, center: c0 ? { lat: c0.lat, lon: c0.lon } : undefined,
+    // 지도: 이 활동 장소만 점으로, 이 활동 기준으로 칠한다("지도에서 고르기"를 눌렀을 때만 연다)
+    let mapStarted = false;
+    function startMap() {
+    if (mapStarted) return; mapStarted = true;
+    const msec = document.getElementById('cmapsec');
+    const c0 = chosen || first || ps[0];
+    mountMap(document.getElementById('cmap'), { places: ps, dark: isDark(), zoom: (chosen || first) ? 7 : 5, cluster: true, center: c0 ? { lat: c0.lat, lon: c0.lon } : undefined,
       // 크게 보기 중에는 누르면 말풍선에 "이곳으로"를 띄우고, 누르면 크게 보기를 닫으며 그 장소를 고른다
       onPlace: async ({ place: p }) => {
         const big = !!document.querySelector('.viewer');
@@ -816,7 +708,7 @@ function activitySection(a, secId, item) {
         const hd = `<div class="bb-h"><b>${esc(p.name)}</b><small>${esc([p.area, p.region].filter(Boolean).join(' · '))}</small></div>`;
         const b = cm.bubble([p.lon, p.lat], hd + `<div class="bb-body">${skeleton(1)}</div>`);
         try { const data = await loadPlace(p); const { now, best } = nowAndBest(a, p, data); const L = now || best;
-          b.setHTML(`${hd}<div class="bb-body"><a class="bb-row" href="#/detail/${p.id}/${a.id}">${icon(a.icon)}<span>${esc(a.short)} ${now ? '지금' : '오늘 최적'}</span>${L ? badge(L.level, a.verdicts[L.level].split(' ')[1]) : '-'}</a>${big ? `<button class="bb-here" data-here="${esc(p.id)}">${icon('check')}이곳으로</button>` : `<a class="bb-more" href="#/detail/${p.id}/${a.id}">상세 보기 ${icon('caret-right')}</a>`}</div>`); }
+          b.setHTML(`${hd}<div class="bb-body"><span class="bb-row">${icon(a.icon)}<span>${esc(a.short)} ${now ? '지금' : '오늘 최적'}</span>${L ? badge(L.level, a.verdicts[L.level].split(' ')[1]) : '-'}</span>${big ? `<button class="bb-here" data-here="${esc(p.id)}">${icon('check')}이곳으로</button>` : `<button class="bb-more" data-here="${esc(p.id)}">이곳 판정 보기 ${icon('arrow-up')}</button>`}</div>`); }
         catch { b.setHTML(`${hd}<p class="muted" style="margin:6px 0 0">판정을 받지 못했습니다. 연결을 확인하고 다시 눌러 주십시오.</p>`); }
       },
       onPick: async ({ lat, lon }) => {
@@ -825,16 +717,16 @@ function activitySection(a, secId, item) {
         const b = cm.bubble([lon, lat], `<div class="bb-h"><b>고른 지점</b><small>${lat.toFixed(3)}, ${lon.toFixed(3)}</small></div><div class="bb-body">${skeleton(1)}</div>`);
         try { const data = await loadPlace(p); if (!fits(a, p, data)) { b.setHTML(`<div class="bb-h"><b>${data.sea ? '바다' : '육지'} 지점</b></div><p class="muted" style="margin:6px 0 0">이 지점은 ${esc(a.short)} 판정 대상이 아닙니다.</p>`); return; }
           const { now, best } = nowAndBest(a, p, data), L = now || best; if (!big) choose(p, false, false);
-          b.setHTML(`<div class="bb-h"><b>${data.sea ? '바다' : '육지'} 지점</b><small>${lat.toFixed(3)}, ${lon.toFixed(3)}</small></div><div class="bb-body"><a class="bb-row" href="#/detail/${encodeURIComponent(p.id)}/${a.id}">${icon(a.icon)}<span>${esc(a.short)} ${now ? '지금' : '오늘 최적'}</span>${L ? badge(L.level, a.verdicts[L.level].split(' ')[1]) : '-'}</a>${big ? `<button class="bb-here" data-here="${esc(p.id)}">${icon('check')}이곳으로</button>` : `<a class="bb-more" href="#/detail/${encodeURIComponent(p.id)}/${a.id}">상세 보기 ${icon('caret-right')}</a>`}</div>`); }
+          b.setHTML(`<div class="bb-h"><b>${data.sea ? '바다' : '육지'} 지점</b><small>${lat.toFixed(3)}, ${lon.toFixed(3)}</small></div><div class="bb-body"><span class="bb-row">${icon(a.icon)}<span>${esc(a.short)} ${now ? '지금' : '오늘 최적'}</span>${L ? badge(L.level, a.verdicts[L.level].split(' ')[1]) : '-'}</span>${big ? `<button class="bb-here" data-here="${esc(p.id)}">${icon('check')}이곳으로</button>` : `<button class="bb-more" data-here="${esc(p.id)}">이곳 판정 보기 ${icon('arrow-up')}</button>`}</div>`); }
         catch { b.setHTML(`<div class="bb-h"><b>고른 지점</b></div><p class="muted" style="margin:6px 0 0">판정을 받지 못했습니다. 연결을 확인하고 다시 눌러 주십시오.</p>`); }
       } }).then(cm_ => {
       window.cm = cm_; // 위 콜백에서 쓴다
       cm_.ready.then(async () => {
-        document.querySelector('.baseslot').appendChild(baseSwitch(cm_));
-        document.querySelector('[data-world]').onclick = () => cm_.world();
-        document.querySelector('[data-terrain]').onclick = e => e.currentTarget.classList.toggle('on', cm_.toggleTerrain());
+        msec.querySelector('.baseslot').appendChild(baseSwitch(cm_));
+        msec.querySelector('[data-world]').onclick = () => cm_.world();
+        msec.querySelector('[data-terrain]').onclick = e => e.currentTarget.classList.toggle('on', cm_.toggleTerrain());
         let closeBig = null;
-        document.querySelector('[data-big]').onclick = () => { closeBig = openViewer({ title: `${a.name} 지도 · 눌러서 고르기`, node: document.querySelector('#cmap').parentNode, onResize: () => cm_.resize() }); };
+        msec.querySelector('[data-big]').onclick = () => { closeBig = openViewer({ title: `${a.name} 지도 · 눌러서 고르기`, node: document.querySelector('#cmap').parentNode, onResize: () => cm_.resize() }); };
         document.getElementById('cmap').addEventListener('click', e => { const b = e.target.closest('[data-here]'); if (!b) return; const p = placeById(b.dataset.here); closeBig?.(); closeBig = null; if (p) setTimeout(() => choose(p, true, true), 80); });
         const clg = document.getElementById('clg');
         let cmode = CMODES(a.id)[0][0], tmr2;
@@ -853,6 +745,7 @@ function activitySection(a, secId, item) {
         paint();
       });
     }).catch(() => {});
+    }
     var cm = { bubble: (...x) => window.cm.bubble(...x) };
     return;
   }
@@ -1323,25 +1216,32 @@ async function detail(pid, aid) {
   if (!p || !a) return (location.hash = '#/choose');
   const backTo = `#/place/${encodeURIComponent(p.id)}`;
   frame(p.name, `<div id="d"><div class="skel-wait">${skeleton(4)}</div></div>`, { back: backTo, sub: a.name });
+  return mountDetail(document.getElementById('d'), p, a);
+}
+// 상세 본문: 상세 화면(#/detail)과 조건 화면(장소 칸 아래)이 같은 것을 그린다. root 안에만 그린다.
+async function mountDetail(root, p, a) {
+  const tok = (root.__tok = {}), stale = () => root.__tok !== tok || !root.isConnected;
   let data;
-  try { data = await loadPlace(p); } catch (e) { document.getElementById('d').innerHTML = `<p class="err">${esc(e.message)}</p>`; return; }
+  try { data = await loadPlace(p); } catch (e) { if (!stale()) root.innerHTML = `<p class="err">${esc(e.message)}</p>`; return; }
+  if (stale()) return;
   const pl = { ...p, sea: data.sea };
   // 지도에서 아무 데나 찍은 지점: 바다 위 땅 종목·지정 장소 종목은 판정하지 않고, 나머지는 "날씨만" 표시
   let chk = pointCheck(a, p, data);
   const forced = (() => { try { return !!sessionStorage.getItem(`ac:force:${p.id}:${a.id}`); } catch { return false; } })();
   if (chk.block && !(chk.block === 'site' && forced)) {
     const near = PLACES.filter(x => fits(a, x)).map(x => ({ x, d: kmBetween(x, p) })).sort((m, n) => m.d - n.d).slice(0, 4);
-    document.getElementById('d').innerHTML = `<section class="panel pt-block"><p class="pt-msg">${icon(chk.block === 'sea' ? 'waves' : 'map-pin-line')}<span>${chk.note}</span></p>
+    root.innerHTML = `<section class="panel pt-block"><p class="pt-msg">${icon(chk.block === 'sea' ? 'waves' : 'map-pin-line')}<span>${chk.note}</span></p>
       ${near.length ? `<h3>가까운 ${esc(SITE[a.id] || a.short + ' 장소')}</h3><ul class="list">${near.map(o => `<li><a href="#/detail/${encodeURIComponent(o.x.id)}/${a.id}"><span class="txt"><b>${esc(o.x.name)}</b><small>${esc([o.x.area, o.x.region].filter(Boolean).join(' · '))} · ${Math.round(o.d)}km</small></span>${icon('caret-right').replace('ph ', 'ph chev ')}</a></li>`).join('')}</ul>` : ''}
       ${chk.block === 'site' ? '<button class="linkish" data-force>그래도 이 지점 날씨만 보기</button>' : ''}</section>`;
-    document.querySelector('[data-force]')?.addEventListener('click', () => { try { sessionStorage.setItem(`ac:force:${p.id}:${a.id}`, '1'); } catch { /* */ } detail(pid, aid); });
+    root.querySelector('[data-force]')?.addEventListener('click', () => { try { sessionStorage.setItem(`ac:force:${p.id}:${a.id}`, '1'); } catch { /* */ } mountDetail(root, p, a); });
     return;
   }
   const ptNote = chk.block ? forcedNote(a) : chk.note;
   let days = buildDays(a, data, pl);
-  if (!days.length) { document.getElementById('d').innerHTML = '<p class="muted">계산할 시간이 없습니다.</p>'; return; }
+  if (!days.length) { root.innerHTML = '<p class="muted">계산할 시간이 없습니다.</p>'; return; }
   const night = a.window.to <= a.window.from;
   const cams = await camsNear(p);
+  if (stale()) return;
   let di = 0, hi = null, pane = 'all', stopMo = null;
   try { const k = `ac:detailday:${p.id}:${a.id}`, j = JSON.parse(sessionStorage.getItem(k)); if (j) { di = Math.min(j.di || 0, days.length - 1); hi = j.hi ?? null; sessionStorage.removeItem(k); } } catch { /* */ }
   // 상세 아래쪽: "전체"는 전부를 순서대로 깐다(근거 → 현장 지도 → 하늘 → 촬영 설정 → 시간별 값). 나머지 탭은 하나씩.
@@ -1356,7 +1256,7 @@ async function detail(pid, aid) {
     { id: 'shoot', name: '촬영 설정', icon: 'camera', show: astro },
     { id: 'charts', name: '시간별 값', icon: 'chart-line', show: true },
   ];
-  const host = document.getElementById('d');
+  const host = root;
   host.style.display = 'contents';
 
   const render = () => {
@@ -1389,6 +1289,7 @@ async function detail(pid, aid) {
       ${(() => { const past = (store.get(`log:${a.id}`) || []).filter(e => e.place === p.id).slice(-3).reverse();
         return past.length ? `<section class="panel" data-pane="why"><div class="panel-h"><h2>이 장소 내 기록</h2><small>지난번 조건과 비교</small></div>
           <ul class="list">${past.map(e => `<li><div class="row"><span class="txt"><b>${esc(e.title)}</b><small>${esc(e.detail)}</small>${e.cond ? `<small class="cond">${esc(e.cond)}</small>` : ''}</span></div></li>`).join('')}</ul></section>` : ''; })()}
+      ${(() => { const sun = a.id !== 'astrophoto' ? sunPanel(day, data, pl) : '', gear = gearPanel(a, data, day, h); return sun || gear ? `<section class="figs two" data-pane="why">${gear}${sun}</section>` : ''; })()}
       <div data-pane="map"><div id="slot-map"></div></div>
       <div data-pane="cam"><div id="slot-cam"></div></div>
       <div data-pane="why"><div id="slot-beach"></div></div>
@@ -1401,7 +1302,7 @@ async function detail(pid, aid) {
         ${a.id === 'astrophoto' && skyFailed ? skyChart(h.ms, pl, data.offset) : ''}
         ${a.id === 'astrophoto' ? nightFacts(day, data, pl, hhmm) : ''}
         ${a.charts.map(c => lineChart(c, day.hours, data, hi)).join('')}
-        ${['diving', 'scuba', 'surf', 'fishing'].includes(a.id) && data.sea ? compass(data, h.i) : ''}
+        ${compass(data, h.i)}
         ${['diving', 'scuba', 'surf', 'fishing'].includes(a.id) && data.sea ? tideChart(day.hours, data, hi, pl) : ''}
       </section>
       <div data-pane="charts">${envPanel(data)}</div>
@@ -1531,7 +1432,7 @@ async function detail(pid, aid) {
       </div>
       <p class="note">선택한 시간의 하늘입니다. 지평선 아래 흙빛 부분은 땅에 가려 보이지 않는 하늘입니다. 카메라 보기는 휴대폰에서 방향 센서와 카메라 허락이 필요하며, 나침반 오차로 몇 도 어긋날 수 있습니다. 별 배경: NASA/GSFC Scientific Visualization Studio, Gaia DR2: ESA/Gaia/DPAC.</p>`;
     const wrap = skyEl.querySelector('.skywrap'), box = skyEl.querySelector('.sky3d');
-    import('./ui/sky3d.js?v=20261202102407').then(m => m.mountSky(box, { lat: p.lat, lon: p.lon, ms: curMs }))
+    import('./ui/sky3d.js?v=20261202104815').then(m => m.mountSky(box, { lat: p.lat, lon: p.lon, ms: curMs }))
       .then(c => { box.querySelector('.skel')?.remove(); skyCtl = c; c.setTime(curMs); })
       .catch(() => { skyFailed = true; skyEl.remove(); skyEl = null; render(); });
     const modeBtns = skyEl.querySelectorAll('[data-mode]');
@@ -1629,7 +1530,7 @@ async function detail(pid, aid) {
       const gTop = gp.reduce((x, y) => (y.alt > x.alt ? y : x));
       const HH = `${String(Lh).padStart(2, '0')}시`;
       mapCtl.setDirections(p, []);
-      const ss = document.getElementById('skysum');
+      const ss = root.querySelector('#skysum');
       if (ss) ss.innerHTML = `<span><i style="background:${C.gc}"></i><b>은하수 중심</b> ${span(gp) ? `${span(gp)} · 가장 높을 때 ${dn(gTop.az)}쪽 ${Math.round(gTop.alt)}°` : '오늘 밤 안 뜸'}</span><span><i style="background:${C.moon()}"></i><b>달</b> ${span(mp) ? `${span(mp)} 떠 있음` : '오늘 밤 안 뜸'} · 밝기 ${mi}%</span>`;
       skyMarks(g, m);
       mapCtl.setSkyPaths(p, [
@@ -1656,6 +1557,48 @@ async function detail(pid, aid) {
   }
   render();
 }
+
+// ---- 조건 화면에서 옮겨 온 패널(해 시간·내 장비 기준) ----
+// 받침(을/를): 마지막 글자에 받침이 있으면 '을'
+const josa = w => { const c = (w.replace(/\(.*\)$/, '').trim().slice(-1) || '가').charCodeAt(0) - 0xac00; return c >= 0 && c <= 11171 && c % 28 ? '을' : '를'; };
+// 해 시간: 낮 활동은 일출·일몰과 박명(어스름)이 언제인지가 계획의 기준이다
+const sunPanel = (day, data, pl) => {
+  const L = local(day.hours[0].ms, data.offset), start = Date.UTC(L.y, L.m - 1, L.d) - data.offset * 1000;
+  let t; try { t = sunTimes(start, pl.lat, pl.lon); } catch { return ''; }
+  const f = ms => (ms ? hhmm(ms, data.offset) : '-'), len = t.sunrise && t.sunset ? (t.sunset - t.sunrise) / 3600e3 : null;
+  return `<figure class="fig panel"><figcaption><span>해 시간</span><b style="font-size:var(--fs-sm)">${dayLabel(L)}</b></figcaption><dl class="facts">
+    <div><dt>밝아짐(시민 박명)</dt><dd>${f(t.civilDawn)}</dd></div><div><dt>일출</dt><dd>${f(t.sunrise)}</dd></div>
+    <div><dt>일몰</dt><dd>${f(t.sunset)}</dd></div><div><dt>어두워짐(시민 박명 끝)</dt><dd>${f(t.civilDusk)}</dd></div>
+    ${len ? `<div><dt>낮 길이</dt><dd>${Math.floor(len)}시간 ${Math.round((len % 1) * 60)}분</dd></div>` : ''}</dl></figure>`;
+};
+// 내 장비 기준: 등록한 장비 사양과 지금 값을 나란히. 없으면 넣는 곳을 알려 준다.
+const gearPanel = (a, data, day, h) => {
+  const v = data.v, i = h.i, f1 = x => (x == null ? '-' : (Math.round(x * 10) / 10));
+  const maxOf = k => Math.max(...day.hours.map(x => v[k]?.[x.i]).filter(x => x != null));
+  const minOf = k => Math.min(...day.hours.map(x => v[k]?.[x.i]).filter(x => x != null));
+  const row = (k, val, note, lv) => `<li data-lv="${lv ?? 0}"><b>${k}</b><span>${val}</span>${note ? `<small>${note}</small>` : ''}</li>`;
+  let rows = [], need = '';
+  if (a.id === 'drone') { const g = spec('drone', 'drone', 'wind_ms'); const w = v.wind120?.[i], mx = maxOf('wind120');
+    if (g) { const m = g.value - mx; rows = [row(esc(g.name), `최대 풍속 저항 ${g.value}m/s`), row('지금 120m 바람', `${f1(w)}m/s`, `이날 최대 ${f1(mx)}m/s · 여유 ${f1(m)}m/s`, m < 0 ? 3 : m < 3 ? 2 : 0)]; } else need = '기체'; }
+  else if (a.id === 'aviation') { const g = spec('aviation', 'aircraft', 'xwind_kt'); const kt = x => x * 1.944, w = v.wind[i], gu = v.gust?.[i];
+    if (g) { rows = [row(esc(g.name), `최대 시연 측풍 ${g.value}kt`), row('지금 바람(전부 측풍일 때)', `${f1(kt(w))}kt`, `돌풍 ${f1(kt(gu))}kt · 활주로 방향과의 각도에 따라 측풍 성분은 이보다 작습니다`, kt(gu ?? w) > g.value ? 3 : kt(w) > g.value * 0.7 ? 2 : 0)]; } else need = '항공기'; }
+  else if (a.id === 'camping') { const g = spec('camping', 'bag', 'comfort_c'); const mn = minOf('temp');
+    if (g) { const m = mn - g.value; rows = [row(esc(g.name), `컴포트 ${g.value}°C`), row('이 밤 최저 기온', `${f1(mn)}°C`, m < 0 ? `컴포트보다 ${f1(-m)}°C 낮습니다. 보온을 더하십시오` : `컴포트보다 ${f1(m)}°C 여유`, m < -3 ? 3 : m < 0 ? 2 : 0)]; } else need = '침낭'; }
+  else if (a.id === 'skydive') { const sz = spec('skydive', 'canopy', 'size_sqft'), wt = spec('skydive', 'canopy', 'exit_lb');
+    if (sz && wt) { const wl = wt.value / sz.value; rows = [row(esc(sz.name), `${sz.value} sq ft · 이탈 무게 ${wt.value}lb`), row('날개 하중', `${wl.toFixed(2)}`, `지상 바람 ${f1(v.wind[i])}m/s · 하중이 높을수록 착지 속도가 빠릅니다`, wl > 1.3 ? 2 : 0)]; } else need = '캐노피(크기·이탈 무게)'; }
+  else if (['diving', 'scuba', 'surf'].includes(a.id)) { const g = spec(a.id, 'suit', 'thick_mm'); const t = v.sst?.[i];
+    if (t == null) return ''; const rec = t >= 27 ? '1.5~3mm' : t >= 23 ? '3mm' : t >= 19 ? '5mm' : t >= 15 ? '7mm' : '7mm 이상 또는 드라이';
+    rows = [row('수온', `${f1(t)}°C`, `흔히 쓰는 두께: ${rec} (사람마다 다릅니다)`), g ? row(esc(g.name), `${g.value}mm`) : ''];
+    if (!g) need = '슈트'; }
+  else if (a.id === 'astrophoto') { const p_ = spec('astrophoto', 'camera', 'pitch_um'), fl = spec('astrophoto', 'lens', 'focal'), N = spec('astrophoto', 'lens', 'aperture');
+    if (p_ && fl && N) { const npf = (35 * N.value + 30 * p_.value) / fl.value; rows = [row(`${esc(p_.name)} + ${esc(fl.name)}`, `최대 노출 ${f1(npf)}초`, `NPF 규칙 · F${N.value}, ${fl.value}mm. 장소 상세의 촬영 설정에서 은하수 위치와 화각까지 봅니다`)]; } else need = '카메라 바디와 렌즈'; }
+  else if (a.id === 'paraglide') { const g = spec('paraglide', 'wing', 'glide'); if (g) rows = [row(esc(g.name), `활공비 ${g.value}`, `상층 바람 ${f1(v.wind850?.[i])}m/s에서 맞바람이면 실제로 가는 거리가 줄어듭니다`)]; else need = '글라이더'; }
+  else return '';
+  return `<figure class="fig panel gearcmp"><figcaption><span>내 장비 기준</span></figcaption>
+    ${rows.length ? `<ul class="gc">${rows.join('')}</ul>` : ''}
+    ${need ? `<p class="muted" style="margin:6px 0 0"><a href="#/activity/${a.id}/gear">${need}${josa(need)} 내 장비에 넣으면</a> 지금 값과 비교해 드립니다.</p>` : ''}</figure>`;
+};
+// 현재 조건: 고른 장소의 지금(또는 오늘 최적) 판정, 관문, 7일, 값 그래프. 지도에서 장소를 누르면 바뀐다.
 
 // 현장 지도 그림 표식: 달(오늘 위상), 은하수 중심(별 지도에서 오려 낸 조각)
 function moonIcon(phase) {
@@ -1722,7 +1665,7 @@ function heatTable(a, day, data, hi) {
 
 // 판정 기준 표: 지금 고른 실력 기준의 숫자. 배율을 쓰지 않는 안전 기준은 그대로 적는다.
 function critPanel(a) {
-  const rows = criteriaRows(a); if (!rows.length) return '';
+  const rows = criteriaRows(a); if (!rows.length && !(GUIDES[a.id] || []).length) return '';
   const sk = skillInfo(a.id), L = ['좋음', '보통', '주의', '나쁨'];
   const band = r => { const [x, y, z] = r.s, u = r.unit || '', out = [`<span data-lv="0">좋음 ~${x}${u}</span>`];
     if (y > x) out.push(`<span data-lv="1">보통 ~${y}${u}</span>`);
@@ -1730,7 +1673,9 @@ function critPanel(a) {
     return out.join(''); };
   return `<details class="panel crit" id="crit" data-pane="why"><summary><b>판정 기준 숫자</b><small>${sk.name} 기준 · 앱 초기값</small>${icon('caret-down').replace('ph ', 'ph caret ')}</summary>
     <p class="crit-note">${esc(sk.note)} 숫자는 앱이 처음 잡은 값이며 종목 경험자 검토 전입니다. 비·뇌우·해 진 뒤 같은 안전 기준은 실력과 상관없이 같습니다.</p>
-    <ul class="crit-list">${rows.map(r => `<li><b>${esc(r.label)}</b>${r.s ? `<div class="bands">${band(r)}</div>` : `<p>${esc(r.text)}</p>`}${r.note ? `<small>${esc(r.note)}</small>` : ''}</li>`).join('')}</ul></details>`;
+    <ul class="crit-list">${rows.map(r => `<li><b>${esc(r.label)}</b>${r.s ? `<div class="bands">${band(r)}</div>` : `<p>${esc(r.text)}</p>`}${r.note ? `<small>${esc(r.note)}</small>` : ''}</li>`).join('')}</ul>
+    ${(GUIDES[a.id] || []).length ? `<h3 class="crit-h">관문별로 보는 것 <small>앞 관문에서 막히면 뒤는 참고만 합니다</small></h3>
+      <ol class="crit-guide">${GUIDES[a.id].map(([gate, rs]) => `<li><b>${esc(gate)}</b><ul>${rs.map(([n, good, eff]) => `<li><span>${esc(n)}</span><em>${esc(good)}</em><p>${esc(eff)}</p></li>`).join('')}</ul></li>`).join('')}</ol>` : ''}</details>`;
 }
 
 function criteria(a) {
@@ -1771,7 +1716,15 @@ window.addEventListener('hashchange', () => {
   const inHome = HOME && /^#\/map(\/(p|a)\/|$)/.test(location.hash) && document.body.contains(HOME.el);
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // 새 화면이 다 그려질 때까지(최대 0.7초) 기다렸다가 넘긴다. 그래야 빈 화면·로딩이 번쩍 보였다가 바뀌지 않는다.
-  if (document.startViewTransition && !inHome && !calm) document.startViewTransition(() => Promise.race([Promise.resolve(route()), new Promise(r => setTimeout(r, 700))]));
-  else { document.documentElement.classList.toggle('no-vt', !calm && !inHome); route(); }
+  // 화면이 안 보일 때(백그라운드)는 전환 없이 바로. 전환이 끊기거나 시간 초과여도 새 화면은 반드시 그린다.
+  if (document.startViewTransition && !inHome && !calm && !document.hidden) {
+    let done = false;
+    const run = () => { if (done) return; done = true; return route(); };
+    try {
+      const vt = document.startViewTransition(() => Promise.race([Promise.resolve(run()), new Promise(r => setTimeout(r, 700))]));
+      for (const k of ['ready', 'finished', 'updateCallbackDone']) vt[k]?.catch(() => {});
+      vt.finished?.catch(() => {}).then(() => { if (!done) run(); });
+    } catch { run(); }
+  } else { document.documentElement.classList.toggle('no-vt', !calm && !inHome); route(); }
 });
 loadSpots(BUILD).then(route);

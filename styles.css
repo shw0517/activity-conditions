@@ -1162,3 +1162,23 @@ main > * { animation: none; }
 .sky-mark.gc { width: 40px; height: 40px; box-shadow: 0 0 0 2px #fbbc04, 0 0 18px rgba(251, 188, 4, .55); }
 .sky-mark.moon { box-shadow: 0 0 0 2px rgba(255, 255, 255, .9), 0 0 16px rgba(255, 255, 240, .45); }
 @media (min-width: 760px) { .h2.expanding .h2-sheet { left: 0 !important; right: 0 !important; bottom: 0 !important; top: 0 !important; max-height: 100dvh !important; width: auto !important; transform: none !important; border-radius: 0; } }
+/* 판정 기준 패널 안의 관문 안내(조건 화면의 "판정은 이렇게 합니다"를 합침) */
+.crit-h { margin: 14px 16px 6px; font-size: var(--fs-sm); display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; }
+.crit-h small { color: var(--fg-3); font-weight: 400; font-size: var(--fs-xs); }
+.crit-guide { margin: 0; padding: 0 16px 14px 34px; display: grid; gap: 10px; font-size: var(--fs-sm); }
+.crit-guide > li > b { display: block; margin-bottom: 4px; }
+.crit-guide ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.crit-guide ul li { display: grid; grid-template-columns: auto 1fr; gap: 2px 8px; }
+.crit-guide ul li span { font-weight: 600; }
+.crit-guide ul li em { font-style: normal; color: var(--ok); font-size: var(--fs-xs); align-self: center; }
+.crit-guide ul li p { grid-column: 1 / -1; margin: 0; color: var(--fg-3); font-size: var(--fs-xs); line-height: 1.55; }
+@media (min-width: 760px) { .figs.two { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+#nowbox .skel-wait { margin-top: 12px; }
+/* 지구본: 밤 불빛 켜고 끄기 */
+.h2-night { position: absolute; right: 12px; top: calc(58px + env(safe-area-inset-top)); z-index: 6; display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border-radius: 10px; background: var(--glass); border: 1px solid var(--line); backdrop-filter: blur(10px); font-size: var(--fs-xs); color: var(--fg-2); transition: opacity .4s, background .25s, color .25s; }
+.h2-night .ph { font-size: 16px; color: var(--fg-3); }
+.h2-night.on { background: #1d1638; color: #e4dcff; border-color: #6c5ad6; }
+.h2-night.on .ph { color: #c9b8ff; }
+.h2:not([data-state="globe"]) .h2-night { opacity: 0; pointer-events: none; }
+@media (min-width: 760px) { .h2-night { top: 62px; right: 300px; } }
+@media (max-width: 759px) { .h2-hero .lede { max-width: calc(100% - 112px); } }

@@ -1,9 +1,9 @@
 // 첫 화면: 지구본에서 장소를 고르고(찍기·지명·주소·좌표) → 확대 전환 → 판정 카드 → 자세히 보기.
 // 지도 스타일은 하나(positron)를 쓰고 다크는 색만 바꾼다(라이트·다크에서 글씨 배치가 같다).
-import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261202102407';
-import { skillInfo } from '../engine/skill.js?v=20261202102407';
-import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261202102407';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261202102407';
+import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261202104815';
+import { skillInfo } from '../engine/skill.js?v=20261202104815';
+import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261202104815';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261202104815';
 
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
@@ -97,6 +97,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
         <nav class="h2-acts" aria-label="종목"></nav>
       </div>
       <a class="h2-layers" href="#/map/layers" title="광해·바다·구름 지도">${ico('stack')}<span>레이어 지도</span></a>
+      <button class="h2-night" aria-pressed="false" title="밤 위성 불빛(광해) 켜고 끄기">${ico('lightbulb')}<span>밤 불빛</span></button>
       <p class="h2-legend" aria-hidden="true"><i></i>밤 위성 불빛 · 밝을수록 광해, 어두운 곳의 보라 점이 별 사진 장소</p>
       <aside class="h2-sheet" aria-live="polite" aria-label="고른 장소의 판정"><button class="h2-grip" aria-label="크게/작게"></button><div class="h2-body" id="h2sheet"></div></aside>
     </div>`;
@@ -119,20 +120,29 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
       if (on(a.id)) { if (acts.length === 1) return; acts = acts.filter(x => x.id !== a.id); if (act.id === a.id) act = acts[0]; }
       else acts = [...acts, a];
       store.set('ac:homeActs', acts.map(x => x.id)); store.set('ac:homeAct', act.id);
-      drawActs(); map?.getSource('spots')?.setData(spotsGeo()); applyAct();
+      nightPick = null; drawActs(); map?.getSource('spots')?.setData(spotsGeo()); applyAct();
       if (chosen) { if (state === 'place') history.replaceState({ home: 1 }, '', `#/map/p/${encodeURIComponent(chosen.id)}/${act.id}`); show(chosen, 'none'); }
     });
   };
   drawActs();
   // 종목에 따라 바뀌는 지도: 별 사진이면 밤의 지구
+  // 밤 지구본(밤 위성 불빛 + 보라 점): 별 사진 하나만 골랐을 때 저절로. 섞어 고르면 보통 지구본이고 "밤 불빛" 단추로 켠다.
+  let nightPick = null;   // null = 종목에 따라 저절로, true/false = 사용자가 고름
+  const autoNight = () => acts.length === 1 && acts[0].id === 'astrophoto';
   function applyAct() {
-    const night = acts.some(a => a.id === 'astrophoto');
+    const night = nightPick ?? autoNight();
     app.classList.toggle('night', night);
+    const nb = $('.h2-night'); nb.classList.toggle('on', night); nb.setAttribute('aria-pressed', night);
     if (!map?.getLayer('lights')) return;
+    const acc = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#35d0c4';
     map.setLayoutProperty('lights', 'visibility', night ? 'visible' : 'none');
-    map.setPaintProperty('spots', 'circle-color', night ? '#b9a3ff' : (getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#35d0c4'));
-    map.setPaintProperty('spots-glow', 'circle-color', night ? '#b9a3ff' : (getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#35d0c4'));
+    map.setPaintProperty('spots', 'circle-color', night ? '#b9a3ff' : acc);
+    map.setPaintProperty('spots-glow', 'circle-color', night ? '#b9a3ff' : acc);
+    // 라이트 화면에서 밤 지구본을 켜면 어두운 글자가 검은 땅에 묻힌다 → 글자를 밝게. 끄면 원래 색으로.
+    if (night && !dark()) { for (const l of map.getStyle().layers) if (l.type === 'symbol' && l.layout?.['text-field'] && !/shield/.test(l.id)) try { map.setPaintProperty(l.id, 'text-color', '#e6eef2'); map.setPaintProperty(l.id, 'text-halo-color', '#0a1118'); } catch { /* */ } app.dataset.nightLabels = '1'; }
+    else if (app.dataset.nightLabels) { delete app.dataset.nightLabels; paint(map, dark()); }
   }
+  $('.h2-night').onclick = () => { nightPick = !(nightPick ?? autoNight()); applyAct(); };
   if (initial?.place) { state = 'place'; app.dataset.state = 'place'; $('#h2sheet').innerHTML = `<div class="hs-sk"><span></span><span></span><span></span></div>`; }
 
   // ---------- 지도 ----------
@@ -159,7 +169,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     map.on('load', () => { $('#h2map').classList.add('ready'); if (!initial?.place) spin(); });
     setTimeout(() => $('#h2map')?.classList.add('ready'), 6000);   // 느린 연결에서도 언젠가는 보이게
     map.on('moveend', spin);
-    map.on('moveend', () => { const c = map.getCenter(); if (map.isStyleLoaded() && inKR(c.lng, c.lat) !== map.__kr) paint(map, dark()); });
+    map.on('moveend', () => { const c = map.getCenter(); if (map.isStyleLoaded() && inKR(c.lng, c.lat) !== map.__kr) { paint(map, dark()); delete app.dataset.nightLabels; applyAct(); } });
     ['mousedown', 'touchstart', 'wheel'].forEach(ev => map.getCanvas().addEventListener(ev, pauseSpin, { passive: true }));
     map.on('click', 'spots', e => { e.preventDefault(); const p = places.find(x => x.id === e.features[0].properties.id); if (p) pick(p, true); });
     map.on('click', e => { if (e.defaultPrevented) return; pick({ lat: e.lngLat.lat, lon: e.lngLat.lng }, false); });
