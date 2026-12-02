@@ -9738,5 +9738,1822 @@
   "coord_src": "https://www.nps.gov/jotr/planyourvisit/stargazing.htm (전망대 위치, 좌표는 대략값)",
   "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
   "src": "https://www.nps.gov/jotr/planyourvisit/stargazing.htm (전망대 위치, 좌표는 대략값)"
+ },
+ {
+  "id": "tunku-abdul-rahman-park",
+  "name": "툰쿠 압둘 라만 해양공원 (코타키나발루)",
+  "aliases": [
+   "Tunku Abdul Rahman Park",
+   "TARP",
+   "Manukan",
+   "Gaya Island"
+  ],
+  "region": "말레이시아",
+  "area": "사바 코타키나발루",
+  "lat": 5.96667,
+  "lon": 116,
+  "sea": true,
+  "acts": [
+   "scuba"
+  ],
+  "acts_src": {
+   "scuba": "https://sabahtourism.com/activity/diving"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "공원 입장료: 외국인 성인 RM25/일(사바 공원 공식 요금표). 스쿠버는 구역 지정(활동 금지 구역 있음)·공원 요금 별도 확인 필요",
+    "src": "https://www.sabahparks.org.my/tunku-abdul-rahman-park"
+   },
+   {
+    "kind": "diving",
+    "text": "섬 일부는 활동 금지 구역으로 지정되어 있어 활동 구역 지도 확인 필요",
+    "src": "https://www.sabahparks.org.my/tunku-abdul-rahman-park/activities-facilities"
+   }
+  ],
+  "note": "코타키나발루 시내에서 보트 15분, 5개 섬 해양공원 (입문·체험 다이빙)",
+  "coord_src": "https://www.wikidata.org/wiki/Q1097024",
+  "coord_note": null,
+  "src": "https://www.wikidata.org/wiki/Q1097024"
+ },
+ {
+  "id": "perhentian-islands",
+  "name": "페르헨티안 제도",
+  "aliases": [
+   "Perhentian Islands",
+   "Pulau Perhentian",
+   "Perhentian Kecil",
+   "Perhentian Besar"
+  ],
+  "region": "말레이시아",
+  "area": "트렝가누",
+  "lat": 5.91667,
+  "lon": 102.73333,
+  "sea": true,
+  "acts": [
+   "scuba"
+  ],
+  "acts_src": {
+   "scuba": "http://www.scubadiving.com/adventurers-guide-diving-malaysias-perhentian-islands"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "해양공원 보전요금(외국인 성인 RM30, 말레이시아 수산청 공식)",
+    "src": "https://www.dof.gov.my/en/services/marine-park-resource-management/conservation-charge-fee-rates"
+   },
+   {
+    "kind": "fishing",
+    "text": "해양공원 내 낚시·수중생물 채취·산호 소지 금지, 닻을 산호에 내리기 금지",
+    "src": "https://map.navigatormap.org/site-detail?site_id=25253"
+   }
+  ],
+  "note": "트렝가누 해양공원 안 두 섬, 거북·얕은 리프 (여름 위주 시즌, 우기 휴업 많음)",
+  "coord_src": "https://www.wikidata.org/wiki/Q2070782",
+  "coord_note": null,
+  "src": "https://www.wikidata.org/wiki/Q2070782"
+ },
+ {
+  "id": "guam-fish-eye",
+  "name": "괌 피시아이 마린파크 (피티 밤홀)",
+  "aliases": [
+   "Fish Eye Marine Park",
+   "Piti Bomb Holes",
+   "Fisheye Marine Observatory"
+  ],
+  "region": "괌",
+  "area": "피티",
+  "lat": 13.4702,
+  "lon": 144.7012,
+  "sea": true,
+  "acts": [
+   "scuba"
+  ],
+  "acts_src": {
+   "scuba": "https://scubaguam.com/dive-sites/fish-eye-marine-park"
+  },
+  "rules": [
+   {
+    "kind": "diving",
+    "text": "해양공원 산호초: 관찰대 아래 구조물 외 산호 위를 걷지 말 것(업체 안내)",
+    "src": "https://scubaguam.com/dive-sites/fish-eye-marine-park"
+   }
+  ],
+  "note": "괌 중부 피티 해변 입수, 수심 5~40ft, 초보·스노클 겸용",
+  "coord_src": "https://www.wikidata.org/wiki/Q106421587",
+  "coord_note": null,
+  "src": "https://www.wikidata.org/wiki/Q106421587"
+ },
+ {
+  "id": "molokini-crater",
+  "name": "몰로키니 크레이터 (마우이)",
+  "aliases": [
+   "Molokini",
+   "Molokini Shoal MLCD",
+   "Molokini Crater"
+  ],
+  "region": "미국(하와이)",
+  "area": "마우이",
+  "lat": 20.63287,
+  "lon": -156.49603,
+  "sea": true,
+  "acts": [
+   "scuba"
+  ],
+  "acts_src": {
+   "scuba": "https://molokinicraterinmaui.com/diving-molokini-back-wall-guide"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "상업 활동(다이빙·스노클 투어)은 DLNR 몰로키니 사용 허가 필요, 신규 허가 발급 종료",
+    "src": "https://dar.hawaii.gov/licenses-and-permits/molokini-shoal-mlcd-use-permit"
+   },
+   {
+    "kind": "fishing",
+    "text": "해양생물보전구역: 채취·먹이주기·닻 내리기 금지(트롤링만 바깥 구역 허용)",
+    "src": "https://dlnr.hawaii.gov/dar/files/2023/08/HAR_13-31dr2.pdf"
+   }
+  ],
+  "note": "초승달 모양 분화구 암초, 백월 다이빙은 조류 강해 상급",
+  "coord_src": "https://www.openstreetmap.org/way/202898497 (ODbL)",
+  "coord_note": null,
+  "src": "https://www.openstreetmap.org/way/202898497 (ODbL)"
+ },
+ {
+  "id": "cozumel-palancar",
+  "name": "코수멜 팔란카르 리프",
+  "aliases": [
+   "Palancar Reef",
+   "Cozumel Reefs National Park",
+   "Arrecifes de Cozumel"
+  ],
+  "region": "멕시코",
+  "area": "킨타나로 코수멜",
+  "lat": 20.34389,
+  "lon": -87.02611,
+  "sea": true,
+  "acts": [
+   "scuba"
+  ],
+  "acts_src": {
+   "scuba": "https://descubreanp.conanp.gob.mx/swb/conanp/ANP?suri=4"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "코수멜 산호초 국립공원 입장료 MXN 225/일(CONANP), 산호 휴지 달력 준수",
+    "src": "https://descubreanp.conanp.gob.mx/swb/conanp/ANP?suri=4"
+   }
+  ],
+  "note": "카리브해 대표 드리프트 다이빙, 국립공원 산호초",
+  "coord_src": "https://www.wikidata.org/wiki/Q7126677",
+  "coord_note": null,
+  "src": "https://www.wikidata.org/wiki/Q7126677"
+ },
+ {
+  "id": "ras-mohammed",
+  "name": "라스 무함마드 (샤름엘셰이크)",
+  "aliases": [
+   "Ras Mohammed",
+   "Shark and Yolanda Reef",
+   "Ras Muhammad National Park"
+  ],
+  "region": "이집트",
+  "area": "시나이 샤름엘셰이크",
+  "lat": 27.727,
+  "lon": 34.256,
+  "sea": true,
+  "acts": [
+   "scuba"
+  ],
+  "acts_src": {
+   "scuba": "https://www.cdws.travel/divesites/sharm"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "국립공원 입장료 필요(다이빙 센터에서 대납), 낚시·채집·닻 내리기 금지",
+    "src": "https://www.cdws.travel/divesites/sharm"
+   },
+   {
+    "kind": "diving",
+    "text": "장갑 사용은 권장하지 않음, 산호 접촉·채취 금지",
+    "src": "https://www.aquariusredsea.com/red-sea-blog/ras-mohammed-national-park-diving-guide.html"
+   }
+  ],
+  "note": "홍해 대표 국립공원, 샤크&욜란다 리프 대형 어군",
+  "coord_src": "https://en.wikipedia.org/wiki/Ras_Muhammad_National_Park (곶 남단 앞바다, 근사)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://en.wikipedia.org/wiki/Ras_Muhammad_National_Park (곶 남단 앞바다, 근사)"
+ },
+ {
+  "id": "lembeh-strait",
+  "name": "렘베 해협 (머크 다이빙)",
+  "aliases": [
+   "Lembeh Strait",
+   "Bitung",
+   "Muck diving"
+  ],
+  "region": "인도네시아",
+  "area": "북술라웨시 비퉁",
+  "lat": 1.4497,
+  "lon": 125.2218,
+  "sea": true,
+  "acts": [
+   "scuba"
+  ],
+  "acts_src": {
+   "scuba": "https://www.lembehresort.com/diving/diving-in-lembeh"
+  },
+  "rules": [
+   {
+    "kind": "diving",
+    "text": "2007년부터 한 다이브 사이트당 가이드 포함 최대 15명으로 제한(리조트 설명)",
+    "src": "https://www.lembehresort.com/blogs/north-sulawesi-diversity-and-discovery"
+   }
+  ],
+  "note": "블랙샌드 머크 다이빙 세계적 명소, 마크로·희귀 생물",
+  "coord_src": "https://en.wikipedia.org/wiki/Lembeh_Strait",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://en.wikipedia.org/wiki/Lembeh_Strait"
+ },
+ {
+  "id": "gozo-blue-hole",
+  "name": "고조 블루홀·드웨이라 (몰타)",
+  "aliases": [
+   "Gozo Blue Hole",
+   "Dwejra",
+   "Inland Sea"
+  ],
+  "region": "몰타",
+  "area": "고조",
+  "lat": 36.04944,
+  "lon": 14.19222,
+  "sea": true,
+  "acts": [
+   "scuba"
+  ],
+  "acts_src": {
+   "scuba": "https://visitgozo.com/experience/diving"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "드웨이라 해역은 EU 나투라2000(공동체 중요 지역) 해양 구역",
+    "src": "https://medpan.org/en/directory-mpas/950"
+   }
+  ],
+  "note": "수직 수중 기둥과 아치, 지중해 대표 샤워 다이빙 (바위 위 걸어서 입수)",
+  "coord_src": "https://www.wikidata.org/wiki/Q19401632",
+  "coord_note": null,
+  "src": "https://www.wikidata.org/wiki/Q19401632"
+ },
+ {
+  "id": "sokcho-diving",
+  "name": "속초 영랑동 앞바다",
+  "aliases": [
+   "Sokcho",
+   "Yeongkeumjeong",
+   "Jodo"
+  ],
+  "region": "한국",
+  "area": "강원 속초",
+  "lat": 38.20833,
+  "lon": 128.59111,
+  "sea": true,
+  "acts": [
+   "scuba"
+  ],
+  "acts_src": {
+   "scuba": "https://divetokorea.com/regions/region-east-sea"
+  },
+  "rules": [
+   {
+    "kind": "other",
+    "text": "확인된 규정 없음 · 현지 안내 확인 필요",
+    "src": "https://divetokorea.com/regions/region-east-sea"
+   }
+  ],
+  "note": "동해안 보트 다이빙, 암반·어초 포인트 (7~10월 시야 양호)",
+  "coord_src": "https://www.wikidata.org/wiki/Q42109",
+  "coord_note": null,
+  "src": "https://www.wikidata.org/wiki/Q42109"
+ },
+ {
+  "id": "gangneung-haejung",
+  "name": "강릉 해중공원 (사근진·사천)",
+  "aliases": [
+   "Gangneung Underwater Park",
+   "Sageunjin"
+  ],
+  "region": "한국",
+  "area": "강원 강릉",
+  "lat": 37.796,
+  "lon": 128.927,
+  "sea": true,
+  "acts": [
+   "scuba"
+  ],
+  "acts_src": {
+   "scuba": "https://divetokorea.com/regions/region-east-sea"
+  },
+  "rules": [
+   {
+    "kind": "other",
+    "text": "확인된 규정 없음 · 현지 안내 확인 필요",
+    "src": "https://divetokorea.com/regions/region-east-sea"
+   }
+  ],
+  "note": "인공 난파선(스텔라·앰버33 등) 다이빙 중심",
+  "coord_src": "https://divetokorea.com/regions/region-east-sea (사근진 앞바다, 근사)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://divetokorea.com/regions/region-east-sea (사근진 앞바다, 근사)"
+ },
+ {
+  "id": "busan-oryukdo",
+  "name": "부산 오륙도 연안",
+  "aliases": [
+   "Oryukdo",
+   "Busan"
+  ],
+  "region": "한국",
+  "area": "부산 남구",
+  "lat": 35.09308,
+  "lon": 129.12711,
+  "sea": true,
+  "acts": [
+   "scuba"
+  ],
+  "acts_src": {
+   "scuba": "https://www.busan.go.kr/news/specnews/view?dataNo=64462&gugun=Prev"
+  },
+  "rules": [
+   {
+    "kind": "other",
+    "text": "확인된 규정 없음 · 현지 안내 확인 필요",
+    "src": "https://www.busan.go.kr/news/specnews/view?dataNo=64462&gugun=Prev"
+   }
+  ],
+  "note": "부산시가 소개한 대표 다이빙 연안 (백운포~오륙도)",
+  "coord_src": "https://www.wikidata.org/wiki/Q11261050",
+  "coord_note": null,
+  "src": "https://www.wikidata.org/wiki/Q11261050"
+ },
+ {
+  "id": "waikiki-canoes",
+  "name": "와이키키 캐노스·퀸스",
+  "aliases": [
+   "Waikiki",
+   "Canoes",
+   "Queen's Surf"
+  ],
+  "region": "미국(하와이)",
+  "area": "오아후 호놀룰루",
+  "lat": 21.27667,
+  "lon": -157.82861,
+  "sea": true,
+  "acts": [
+   "surf"
+  ],
+  "acts_src": {
+   "surf": "https://www.moontravelguides.com/travel/outdoors/best-surf-spots-waikiki"
+  },
+  "rules": [
+   {
+    "kind": "other",
+    "text": "와이키키 비치는 안전요원 배치 해변(08:00~18:30)",
+    "src": "https://oceansafety.hawaii.gov/list-of-lifeguarded-beaches"
+   }
+  ],
+  "note": "초보 롱보드 파도 캐노스, 여름(6~9월) 스웰 많음",
+  "coord_src": "https://www.wikidata.org/wiki/Q254861",
+  "coord_note": null,
+  "src": "https://www.wikidata.org/wiki/Q254861"
+ },
+ {
+  "id": "pipeline-oahu",
+  "name": "오아후 노스쇼어 파이프라인 (에후카이)",
+  "aliases": [
+   "Banzai Pipeline",
+   "Ehukai Beach",
+   "Pipeline"
+  ],
+  "region": "미국(하와이)",
+  "area": "오아후 노스쇼어",
+  "lat": 21.664,
+  "lon": -158.054,
+  "sea": true,
+  "acts": [
+   "surf"
+  ],
+  "acts_src": {
+   "surf": "https://sanctuaries.noaa.gov/visit/surfing.html"
+  },
+  "rules": [
+   {
+    "kind": "other",
+    "text": "얕은 산호초 위 강력한 겨울 스웰 — 상급자 전용, 입수 전 안전요원 상담",
+    "src": "https://www.hawaiiactivities.com/travelguide/ehukai-beach-banzai-pipeline"
+   },
+   {
+    "kind": "entry",
+    "text": "서핑 대회는 호놀룰루시 공원국 3년 캘린더 허가 필요",
+    "src": "https://www.honolulu.gov/dpr/surf-amp-shore-water-events/"
+   }
+  ],
+  "note": "세계 최고 난도 배럴 웨이브 (겨울 스웰)",
+  "coord_src": "https://www.wikidata.org/wiki/Q2735557",
+  "coord_note": null,
+  "src": "https://www.wikidata.org/wiki/Q2735557"
+ },
+ {
+  "id": "snapper-rocks",
+  "name": "골드코스트 스내퍼 록스",
+  "aliases": [
+   "Snapper Rocks",
+   "Superbank",
+   "Coolangatta",
+   "Rainbow Bay"
+  ],
+  "region": "호주",
+  "area": "퀸즐랜드 골드코스트",
+  "lat": -28.1625,
+  "lon": 153.55,
+  "sea": true,
+  "acts": [
+   "surf"
+  ],
+  "acts_src": {
+   "surf": "https://www.surfspots.co/spot/snapper-rocks"
+  },
+  "rules": [
+   {
+    "kind": "other",
+    "text": "골드코스트 서핑 리저브 구역. 초급은 레인보우만 안쪽 권장, 파도 우선권 규칙·로컬리즘 주의",
+    "src": "https://www.surfingreserves.org/gold-coast"
+   }
+  ],
+  "note": "슈퍼뱅크 시작점 긴 라이트 파도 (12~4월 사이클론 시즌)",
+  "coord_src": "https://www.wikidata.org/wiki/Q7547336",
+  "coord_note": null,
+  "src": "https://www.wikidata.org/wiki/Q7547336"
+ },
+ {
+  "id": "guam-apra-fishing",
+  "name": "괌 아프라만 선상낚시",
+  "aliases": [
+   "Apra Harbor",
+   "Guam fishing charter"
+  ],
+  "region": "괌",
+  "area": "피티·아프라",
+  "lat": 13.43333,
+  "lon": 144.66667,
+  "sea": true,
+  "acts": [
+   "fishing"
+  ],
+  "acts_src": {
+   "fishing": "http://www.visitguam.jp/things-to-do/marine-activity/fishing"
+  },
+  "rules": [
+   {
+    "kind": "fishing",
+    "text": "방문객 낚시 면허 불필요이나 해양보호구역은 낚시 제한·금지, 크기·수량 제한 있음",
+    "src": "https://fishingbooker.com/blog/guam-fishing"
+   }
+  ],
+  "note": "마히마히·참치·카마스 사와라 선상 트롤링 연중",
+  "coord_src": "https://www.wikidata.org/wiki/Q621760",
+  "coord_note": null,
+  "src": "https://www.wikidata.org/wiki/Q621760"
+ },
+ {
+  "id": "kona-honokohau",
+  "name": "하와이섬 코나 호노코하우 항",
+  "aliases": [
+   "Kona",
+   "Honokohau Harbor",
+   "Kona big game fishing"
+  ],
+  "region": "미국(하와이)",
+  "area": "하와이섬 코나",
+  "lat": 19.6685,
+  "lon": -156.0265,
+  "sea": true,
+  "acts": [
+   "fishing"
+  ],
+  "acts_src": {
+   "fishing": "https://www.gohawaii.com/islands/hawaii-big-island/things-to-do/water-activities/Fishing"
+  },
+  "rules": [
+   {
+    "kind": "fishing",
+    "text": "코나 해안은 낚시 관리구역(수족관용 어획·먹이주기 금지 등)",
+    "src": "https://dlnr.hawaii.gov/dar/fishing/fishing-regulations/regulated-areas/regulated-fishing-areas-on-Hawaii"
+   }
+  ],
+  "note": "마를린·마히마히·아히 대물 선상낚시 출항지",
+  "coord_src": "https://en.wikipedia.org/wiki/Kailua-Kona,_Hawaii (호노코하우 항 부근, 근사)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://en.wikipedia.org/wiki/Kailua-Kona,_Hawaii (호노코하우 항 부근, 근사)"
+ },
+ {
+  "id": "okinawa-north-fishing",
+  "name": "오키나와 북부 선상·이카다 낚시",
+  "aliases": [
+   "Motobu",
+   "Bise",
+   "Okinawa fishing"
+  ],
+  "region": "일본",
+  "area": "오키나와 북부 모토부",
+  "lat": 26.69,
+  "lon": 127.87,
+  "sea": true,
+  "acts": [
+   "fishing"
+  ],
+  "acts_src": {
+   "fishing": "https://www.ytabi.jp/yambal/fishing"
+  },
+  "rules": [
+   {
+    "kind": "fishing",
+    "text": "일반인은 낚시·소살은 허용이나 어망·수중총·스쿠버로 어획 금지, 산호·바다거북 채취 금지(오키나와 어련)",
+    "src": "https://www.jf-okinawa.jp/?page_id=85"
+   }
+  ],
+  "note": "북부 어항 배낚시·이카다낚시, 모토부 이카다",
+  "coord_src": "https://en.wikipedia.org/wiki/Motobu,_Okinawa (본부반도 앞바다, 근사)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://en.wikipedia.org/wiki/Motobu,_Okinawa (본부반도 앞바다, 근사)"
+ },
+ {
+  "id": "kitadaito-fishing",
+  "name": "기타다이토섬 대물 낚시",
+  "aliases": [
+   "Kitadaito",
+   "Kita-Daito"
+  ],
+  "region": "일본",
+  "area": "오키나와 다이토 제도",
+  "lat": 25.94581,
+  "lon": 131.29903,
+  "sea": true,
+  "acts": [
+   "fishing"
+  ],
+  "acts_src": {
+   "fishing": "https://vill.kitadaito.okinawa.jp/kankou/kanko_guide/index.html"
+  },
+  "rules": [
+   {
+    "kind": "fishing",
+    "text": "오키나와현 어업조정규칙: 일반인은 낚시 가능, 어망·수중총·스쿠버 어획 금지",
+    "src": "https://www.jf-okinawa.jp/?page_id=85"
+   }
+  ],
+  "note": "황다랑어·가다랑어 오키쓰리·갯바위 낚시 (겨울 대물)",
+  "coord_src": "https://www.wikidata.org/wiki/Q1207554",
+  "coord_note": null,
+  "src": "https://www.wikidata.org/wiki/Q1207554"
+ },
+ {
+  "id": "skydive-empuriabrava",
+  "name": "스카이다이브 엠푸리아브라바",
+  "aliases": [
+   "Skydive Empuriabrava",
+   "Empuriabrava"
+  ],
+  "region": "스페인",
+  "area": "카탈루냐 지로나",
+  "lat": 42.25872,
+  "lon": 3.10922,
+  "sea": false,
+  "acts": [
+   "skydive"
+  ],
+  "acts_src": {
+   "skydive": "https://skydiveempuriabrava.com/en/?p=13627"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "탠덤 최대 체중 110kg(90kg 초과는 바람 조건 필요·예약 때 알려야 함), 최고 연령 74세. 18세 미만은 보호자 서명 동의서·신분증, 체중 35kg·키 120cm 이상",
+    "src": "https://skydiveempuriabrava.com/en/?p=13627"
+   },
+   {
+    "kind": "entry",
+    "text": "65세 이상(또는 60세 초과+90kg 초과)은 의사 서명·직인 의료 승인서 필요. 날씨로 취소될 수 있음",
+    "src": "https://skydiveempuriabrava.com/en/?p=13627"
+   }
+  ],
+  "note": "바르셀로나에서 약 150km, 유럽 대표 스카이다이빙 단지의 에어로클럽 비행장",
+  "coord_src": "https://www.openstreetmap.org/way/177516410 (ODbL)",
+  "coord_note": null,
+  "src": "https://www.openstreetmap.org/way/177516410 (ODbL)"
+ },
+ {
+  "id": "skydive-mission-beach",
+  "name": "스카이다이브 미션비치",
+  "aliases": [
+   "Skydive Mission Beach",
+   "Skydive Australia Mission Beach"
+  ],
+  "region": "호주",
+  "area": "퀸즐랜드 미션비치",
+  "lat": -17.86751,
+  "lon": 146.10733,
+  "sea": false,
+  "acts": [
+   "skydive"
+  ],
+  "acts_src": {
+   "skydive": "https://skydive.com.au/faq"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "최소 16세(법). 18세 미만은 보호자가 당일 현장에서 서명해야 함. 체중 상한은 낙하장별로 달라 문의 필요, 94kg 이상은 추가요금",
+    "src": "https://skydive.com.au/faq"
+   }
+  ],
+  "note": "케언즈 남쪽 해변 마을, 산호해 해변 착지 탠덤(좌표는 미션비치 마을 근사)",
+  "coord_src": "https://www.openstreetmap.org/node/9684235708 (ODbL)",
+  "coord_note": null,
+  "src": "https://www.openstreetmap.org/node/9684235708 (ODbL)"
+ },
+ {
+  "id": "skydive-wollongong",
+  "name": "스카이다이브 울런공 (시드니)",
+  "aliases": [
+   "Skydive Sydney Wollongong",
+   "Skydive the Beach Wollongong"
+  ],
+  "region": "호주",
+  "area": "뉴사우스웨일스 울런공",
+  "lat": -34.41053,
+  "lon": 150.89993,
+  "sea": false,
+  "acts": [
+   "skydive"
+  ],
+  "acts_src": {
+   "skydive": "https://skydive.com.au/faq"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "최소 16세(법). 18세 미만은 보호자가 당일 현장에서 서명해야 함. 체중 상한은 낙하장별로 달라 문의 필요, 94kg 이상은 추가요금",
+    "src": "https://skydive.com.au/faq"
+   }
+  ],
+  "note": "시드니 남쪽 해안 도시, 해변 착지 탠덤(좌표는 스튜어트 공원 해변 근사)",
+  "coord_src": "https://www.openstreetmap.org/node/9684318644 (ODbL)",
+  "coord_note": null,
+  "src": "https://www.openstreetmap.org/node/9684318644 (ODbL)"
+ },
+ {
+  "id": "paraglide-chamonix-planpraz",
+  "name": "샤모니 플랑프라즈 패러글라이딩",
+  "aliases": [
+   "Chamonix Planpraz",
+   "Planpraz paragliding"
+  ],
+  "region": "프랑스",
+  "area": "오트사부아 샤모니",
+  "lat": 45.92995,
+  "lon": 6.85789,
+  "sea": false,
+  "acts": [
+   "paraglide"
+  ],
+  "acts_src": {
+   "paraglide": "https://en.chamonix.com/sport-activities/paragliding-tandem-flights"
+  },
+  "rules": [
+   {
+    "kind": "other",
+    "text": "날씨·열상승풍에 따라 비행 시간이 달라짐. 연령·체중 기준은 샤모니 관광청 페이지에 없어 업체 확인 필요",
+    "src": "https://en.chamonix.com/sport-activities/paragliding-tandem-flights"
+   }
+  ],
+  "note": "몽블랑 정면 탠덤 코스, 브레방 케이블카로 약 2,000m 이륙",
+  "coord_src": "https://www.openstreetmap.org/way/187932942 (ODbL)",
+  "coord_note": null,
+  "src": "https://www.openstreetmap.org/way/187932942 (ODbL)"
+ },
+ {
+  "id": "paraglide-chamonix-plan-aiguille",
+  "name": "샤모니 플랑 드 레귀유 패러글라이딩",
+  "aliases": [
+   "Plan de l'Aiguille",
+   "Chamonix Aiguille du Midi paragliding"
+  ],
+  "region": "프랑스",
+  "area": "오트사부아 샤모니",
+  "lat": 45.90344,
+  "lon": 6.88758,
+  "sea": false,
+  "acts": [
+   "paraglide"
+  ],
+  "acts_src": {
+   "paraglide": "https://en.chamonix.com/sport-activities/paragliding-tandem-flights"
+  },
+  "rules": [
+   {
+    "kind": "other",
+    "text": "플랑 드 레귀유 이륙 비행은 7~8월에는 허가되지 않음(샤모니 관광청 안내)",
+    "src": "https://en.chamonix.com/sport-activities/paragliding-tandem-flights"
+   },
+   {
+    "kind": "other",
+    "text": "고산(그랑몽테·에귀디미디) 비행은 산악가이드 또는 패러글라이딩 강사 동반 필요",
+    "src": "https://en.chamonix.com/sport-activities/paragliding-tandem-flights"
+   }
+  ],
+  "note": "에귀디미디 케이블카 중간역(약 2,300m) 이륙, 여름 성수기 제한 있음",
+  "coord_src": "https://www.wikidata.org/wiki/Q19947633",
+  "coord_note": null,
+  "src": "https://www.wikidata.org/wiki/Q19947633"
+ },
+ {
+  "id": "paraglide-bir-billing",
+  "name": "비르 빌링 패러글라이딩",
+  "aliases": [
+   "Bir Billing",
+   "Billing take-off",
+   "Bir landing site"
+  ],
+  "region": "인도",
+  "area": "히마찰프라데시 캉그라",
+  "lat": 32.05843,
+  "lon": 76.74463,
+  "sea": false,
+  "acts": [
+   "paraglide"
+  ],
+  "acts_src": {
+   "paraglide": "https://www.incredibleindia.gov.in/en/himachal-pradesh/kangra/bir-billing"
+  },
+  "rules": [
+   {
+    "kind": "other",
+    "text": "확인된 규정 없음 · 현지 안내 확인 필요(관광부 페이지에 안전·연령·체중 규정 없음). 빌링 이륙, 14km 아래 비르 착륙, 10월 프리월드컵 개최, 3~6월·9~11월 권장",
+    "src": "https://www.incredibleindia.gov.in/en/himachal-pradesh/kangra/bir-billing"
+   }
+  ],
+  "note": "인도 대표 패러글라이딩 성지, 빌링 이륙장 하단 기준(착륙장은 비르 마을 32.0445,76.7255)",
+  "coord_src": "https://www.openstreetmap.org/node/699749090 (ODbL)",
+  "coord_note": null,
+  "src": "https://www.openstreetmap.org/node/699749090 (ODbL)"
+ },
+ {
+  "id": "aviation-queenstown-air-milford",
+  "name": "퀸스타운 에어밀퍼드 밀퍼드사운드 관광비행",
+  "aliases": [
+   "Air Milford",
+   "Queenstown Airport scenic flight",
+   "Milford Sound scenic flight"
+  ],
+  "region": "뉴질랜드",
+  "area": "퀸스타운",
+  "lat": -45.025,
+  "lon": 168.74078,
+  "sea": false,
+  "acts": [
+   "aviation"
+  ],
+  "acts_src": {
+   "aviation": "https://www.newzealand.com/us/plan/business/air-milford-1/"
+  },
+  "rules": [
+   {
+    "kind": "other",
+    "text": "48시간 전 취소는 무료, 24~48시간 전은 예약 수수료 10% 가능. 날씨에 따라 결항되니 예비 일정 필요",
+    "src": "https://www.newzealand.com/us/plan/business/air-milford-1/"
+   }
+  ],
+  "note": "퀸스타운 공항 출발 세스나 관광비행, 밀퍼드사운드 착륙 옵션 있음",
+  "coord_src": "https://www.openstreetmap.org/way/237661768 (ODbL)",
+  "coord_note": null,
+  "src": "https://www.openstreetmap.org/way/237661768 (ODbL)"
+ },
+ {
+  "id": "aviation-kalaeloa-barbers-point",
+  "name": "칼라엘로아 바버스포인트 비행학교 (오아후)",
+  "aliases": [
+   "Barbers Point Flight School",
+   "John Rodgers Airfield",
+   "Kalaeloa Airport"
+  ],
+  "region": "미국",
+  "area": "하와이 오아후 카폴레이",
+  "lat": 21.30904,
+  "lon": -158.07173,
+  "sea": false,
+  "acts": [
+   "aviation"
+  ],
+  "acts_src": {
+   "aviation": "https://barbers-point-aviation.squarespace.com/hawaii-flight-school/about"
+  },
+  "rules": [
+   {
+    "kind": "other",
+    "text": "확인된 규정 없음 · 현지 안내 확인 필요(체험비행 연령·체중·신분증 조건 미게재)",
+    "src": "https://barbers-point-aviation.squarespace.com/hawaii-flight-school/about"
+   }
+  ],
+  "note": "오아후 서쪽 칼라엘로아 공항(존 로저스 필드)에서 체험비행(디스커버리 플라이트) 제공",
+  "coord_src": "https://www.openstreetmap.org/way/154915282 (ODbL)",
+  "coord_note": null,
+  "src": "https://www.openstreetmap.org/way/154915282 (ODbL)"
+ },
+ {
+  "id": "drone-skaftafellsjokull",
+  "name": "스카프타펠 스카프타펠스외퀴들 드론",
+  "aliases": [
+   "Skaftafellsjökull",
+   "Vatnajökull National Park drone"
+  ],
+  "region": "아이슬란드",
+  "area": "바트나이외퀴들 국립공원",
+  "lat": 64.06239,
+  "lon": -16.87463,
+  "sea": false,
+  "acts": [
+   "drone"
+  ],
+  "acts_src": {
+   "drone": "https://www.vatnajokulsthjodgardur.is/en/drone-rules"
+  },
+  "rules": [
+   {
+    "kind": "drone",
+    "text": "스카프타펠은 대부분 드론 금지, 예외는 스카프타펠스외퀴들 앞뿐: 5/1~9/15 09시 이전·18시 이후, 9/15~10/31 10시 이전·17시 이후, 11/1~2월 11시 이전·15시 이후, 3/1~4/30 10시 이전·17시 이후",
+    "src": "https://www.vatnajokulsthjodgardur.is/en/drone-rules"
+   },
+   {
+    "kind": "drone",
+    "text": "레저용 별도 허가는 발급하지 않으며 아이슬란드 교통청 규정도 함께 적용. 사람 위 비행 금지, 야생동물 방해 즉시 중단",
+    "src": "https://www.vatnajokulsthjodgardur.is/en/drone-rules"
+   }
+  ],
+  "note": "국립공원 안에서 드론이 허용되는 좁은 구역(빙하 앞), 시간대 제한",
+  "coord_src": "https://www.openstreetmap.org/?mlat=64.06239&mlon=-16.87463#map=15/64.06239/-16.87463 (근사)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/?mlat=64.06239&mlon=-16.87463#map=15/64.06239/-16.87463 (근사)"
+ },
+ {
+  "id": "drone-jokulsarlon",
+  "name": "요쿨살론 빙하호 드론",
+  "aliases": [
+   "Jökulsárlón",
+   "Fellsfjara"
+  ],
+  "region": "아이슬란드",
+  "area": "바트나이외퀴들 국립공원",
+  "lat": 64.07832,
+  "lon": -16.22742,
+  "sea": false,
+  "acts": [
+   "drone"
+  ],
+  "acts_src": {
+   "drone": "https://www.vatnajokulsthjodgardur.is/en/drone-rules"
+  },
+  "rules": [
+   {
+    "kind": "drone",
+    "text": "요쿨살론·펠스피아라(Fellsfjara)는 4/15~7/15 드론 금지. 그 외 기간도 붉은 구역 밖에서 정해진 시간대만 허용(예: 7월 중순~9월 말 09시 이전·18시 이후)",
+    "src": "https://www.vatnajokulsthjodgardur.is/en/drone-rules"
+   },
+   {
+    "kind": "drone",
+    "text": "헬기 운항이 잦으니 드론이 양보. 별도 레저 허가는 없음",
+    "src": "https://www.vatnajokulsthjodgardur.is/en/drone-rules"
+   }
+  ],
+  "note": "빙하호·다이아몬드 비치, 번식기 금지 기간 있음",
+  "coord_src": "https://www.openstreetmap.org/?mlat=64.07832&mlon=-16.22742#map=15/64.07832/-16.22742 (근사)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/?mlat=64.07832&mlon=-16.22742#map=15/64.07832/-16.22742 (근사)"
+ },
+ {
+  "id": "drone-dettifoss-west",
+  "name": "데티포스 서쪽 폭포 드론",
+  "aliases": [
+   "Dettifoss",
+   "Jökulsárgljúfur"
+  ],
+  "region": "아이슬란드",
+  "area": "바트나이외퀴들 국립공원 북부",
+  "lat": 65.81435,
+  "lon": -16.38449,
+  "sea": false,
+  "acts": [
+   "drone"
+  ],
+  "acts_src": {
+   "drone": "https://www.vatnajokulsthjodgardur.is/en/drone-rules"
+  },
+  "rules": [
+   {
+    "kind": "drone",
+    "text": "데티포스 서쪽만 허용. 3/1~4/30 10시 이전·16시 이후, 5/1~8/31 08시 이전·18시 이후, 9/1~10/31 10시 이전·16시 이후, 11/1~2월 시간 제한 없음(일반 규정 적용). 협곡 위로만, 가장 북쪽 서쪽 전망대 너머 비행 금지",
+    "src": "https://www.vatnajokulsthjodgardur.is/en/drone-rules"
+   },
+   {
+    "kind": "drone",
+    "text": "요쿨사르글리우퓌르 국립공원 구간은 이 폭포 서쪽 외에는 드론 금지",
+    "src": "https://www.vatnajokulsthjodgardur.is/en/drone-rules"
+   }
+  ],
+  "note": "유럽 최대 유량 폭포, 서쪽 전망대 기준 예외 허용 구역",
+  "coord_src": "https://www.openstreetmap.org/node/571990614 (ODbL)",
+  "coord_note": null,
+  "src": "https://www.openstreetmap.org/node/571990614 (ODbL)"
+ },
+ {
+  "id": "drone-thingvellir",
+  "name": "싱벨리르 국립공원 드론",
+  "aliases": [
+   "Þingvellir",
+   "Thingvellir National Park"
+  ],
+  "region": "아이슬란드",
+  "area": "남부 싱벨리르",
+  "lat": 64.25806,
+  "lon": -21.125,
+  "sea": false,
+  "acts": [
+   "drone"
+  ],
+  "acts_src": {
+   "drone": "https://thingvellir.is/en/administration/licensing/droneflying-for-personal-use"
+  },
+  "rules": [
+   {
+    "kind": "drone",
+    "text": "레이라르 서비스센터~싱바트라바튼 중심 구역(알만나갸·뢰그베르그·외크사라르포스·실프라 등)은 09~18시 비행 금지, 그 외 시간은 가능. 구역 밖은 비교적 관대하나 방문객·동물 배려",
+    "src": "https://thingvellir.is/en/administration/licensing/droneflying-for-personal-use"
+   }
+  ],
+  "note": "유라시아·북미 판 경계 열곡, 중심 구역 시간대 제한",
+  "coord_src": "https://www.wikidata.org/wiki/Q107370",
+  "coord_note": null,
+  "src": "https://www.wikidata.org/wiki/Q107370"
+ },
+ {
+  "id": "astrophoto-jasper-pyramid-island",
+  "name": "재스퍼 피라미드 아일랜드 다크스카이",
+  "aliases": [
+   "Jasper Dark Sky Preserve",
+   "Pyramid Island"
+  ],
+  "region": "캐나다",
+  "area": "앨버타 재스퍼 국립공원",
+  "lat": 52.92508,
+  "lon": -118.09785,
+  "sea": false,
+  "acts": [
+   "astrophoto"
+  ],
+  "acts_src": {
+   "astrophoto": "https://parks.canada.ca/pn-np/ab/jasper/gestion-management/designation/cieletoile-darksky"
+  },
+  "rules": [
+   {
+    "kind": "night",
+    "text": "확인된 규정 없음 · 현지 안내 확인 필요(파크스캐나다 페이지에 방문객 조명·드론 규정 미게재). 야간 시력 보존용 적색 손전등 권장",
+    "src": "https://parks.canada.ca/pn-np/ab/jasper/gestion-management/designation/cieletoile-darksky"
+   }
+  ],
+  "note": "11,000km² 다크스카이 보호구역(RASC 2011 지정), 촬영 포인트로 피라미드 아일랜드·재스퍼 호수 등 소개",
+  "coord_src": "https://www.openstreetmap.org/?mlat=52.92508&mlon=-118.09785#map=15/52.92508/-118.09785 (근사)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/?mlat=52.92508&mlon=-118.09785#map=15/52.92508/-118.09785 (근사)"
+ },
+ {
+  "id": "astrophoto-haleakala-summit",
+  "name": "마우이 할레아칼라 정상 별 관측",
+  "aliases": [
+   "Haleakalā National Park",
+   "Haleakala summit stargazing"
+  ],
+  "region": "미국",
+  "area": "하와이 마우이",
+  "lat": 20.71511,
+  "lon": -156.24981,
+  "sea": false,
+  "acts": [
+   "astrophoto"
+  ],
+  "acts_src": {
+   "astrophoto": "https://home.nps.gov/hale/planyourvisit/stargazing.htm"
+  },
+  "rules": [
+   {
+    "kind": "night",
+    "text": "캠핑은 지정 캠핑장(호스머 그로브·키풀루)만 가능. 캠핑장 밖 차량 숙박·수면 금지",
+    "src": "https://home.nps.gov/hale/planyourvisit/stargazing.htm"
+   },
+   {
+    "kind": "drone",
+    "text": "국립공원 내 무인기 이착륙·운용은 관리소장 서면 승인 없이는 금지(2024 소장 규정집)",
+    "src": "https://home.nps.gov/hale/learn/management/upload/Superintendents-Compendium-FY-2024.pdf"
+   }
+  ],
+  "note": "NPS가 정상 별 관측 안내 제공, 좌표는 정상 방문자센터 근사",
+  "coord_src": "https://www.openstreetmap.org/?mlat=20.71511&mlon=-156.24981#map=15/20.71511/-156.24981 (근사)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/?mlat=20.71511&mlon=-156.24981#map=15/20.71511/-156.24981 (근사)"
+ },
+ {
+  "id": "fuji-yoshida-5th",
+  "name": "후지산 요시다 루트 5합목",
+  "aliases": [
+   "Mt. Fuji Yoshida Trail 5th Station",
+   "Fujisan Subaru Line 5th Station",
+   "富士山 吉田ルート 五合目"
+  ],
+  "region": "일본",
+  "area": "야마나시 후지요시다",
+  "lat": 35.3948,
+  "lon": 138.7326,
+  "sea": false,
+  "acts": [
+   "hike"
+  ],
+  "acts_src": {
+   "hike": "https://www.fujisan-climb.jp/en/season/"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "등산 시즌 7/1~9/10, 통행료 1인 4,000엔, 14:00~다음날 03:00 게이트 폐쇄(산장 숙박자 제외), 하루 4,000명 상한",
+    "src": "https://www.fujisan-climb.jp/en/info/28"
+   },
+   {
+    "kind": "entry",
+    "text": "5합목에서 방한복·상하 분리 우의·등산화 장비 확인, 미소지 시 통행 불가",
+    "src": "https://www.fujisan-climb.jp/en/info/28"
+   },
+   {
+    "kind": "other",
+    "text": "시즌 외에는 5합목 위 등산로가 전부 폐쇄",
+    "src": "https://www.fujisan-climb.jp/en/season/"
+   }
+  ],
+  "note": "일본 최고봉 3,776m, 정식 시즌이 두 달 남짓이라 날짜 선택이 핵심",
+  "coord_src": "https://www.fujisan-climb.jp/en/season/ (근사, 후지 스바루라인 5합목)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.fujisan-climb.jp/en/season/ (근사, 후지 스바루라인 5합목)"
+ },
+ {
+  "id": "kinabalu-timpohon",
+  "name": "키나발루산 팀포혼 게이트",
+  "aliases": [
+   "Mount Kinabalu Timpohon Gate",
+   "Kinabalu Park"
+  ],
+  "region": "말레이시아",
+  "area": "사바 란아우",
+  "lat": 6.0297,
+  "lon": 116.547,
+  "sea": false,
+  "acts": [
+   "hike"
+  ],
+  "acts_src": {
+   "hike": "https://www.sabahparks.org.my/kinabalu-park/mount-kinabalu"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "등반은 팀포혼 루트만 가능, 공인 가이드 동행 필수(성인 5명당 1명)",
+    "src": "https://www.sabahparks.org.my/kinabalu-park/mount-kinabalu"
+   },
+   {
+    "kind": "entry",
+    "text": "메실라우 루트는 폐쇄 상태, 대체 루트로 쓸 수 없음",
+    "src": "https://www.sabahparks.org.my/kinabalu-park/mount-kinabalu"
+   },
+   {
+    "kind": "other",
+    "text": "외국인 성인 입산료 RM400/인(가이드·숙박·보험 별도)",
+    "src": "https://www.sabahparks.org.my/kinabalu-park/mount-kinabalu"
+   }
+  ],
+  "note": "정상 로우스 피크 4,095m, 보통 2일 또는 3일 일정",
+  "coord_src": "https://nominatim.openstreetmap.org/search?format=json&q=Timpohon+Gate",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://nominatim.openstreetmap.org/search?format=json&q=Timpohon+Gate"
+ },
+ {
+  "id": "yushan-tataka",
+  "name": "옥산(위산) 타타카 등산구",
+  "aliases": [
+   "Yushan Tataka Trailhead",
+   "Jade Mountain",
+   "玉山 塔塔加登山口"
+  ],
+  "region": "대만",
+  "area": "난터우 신이",
+  "lat": 23.4861,
+  "lon": 120.883,
+  "sea": false,
+  "acts": [
+   "hike"
+  ],
+  "acts_src": {
+   "hike": "https://www.ysnp.gov.tw/En/RecreationArea/1fbfec62-e8ce-4916-a902-a6c28c9dd33e?ID=dbfb7385-e6a9-42d8-8255-44fb1d1712ce&Tab=3"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "옥산 주봉 코스는 입원(국립공원) 허가와 입산 허가 둘 다 필요, 온라인 신청(처리 약 5영업일)",
+    "src": "https://hike.taiwan.gov.tw/en/notice_a1.aspx"
+   },
+   {
+    "kind": "entry",
+    "text": "타타카 등산구로 들어가는 팀은 백운 산악센터에서 허가증·신분증 확인",
+    "src": "https://hike.taiwan.gov.tw/en/notice_a1.aspx"
+   }
+  ],
+  "note": "동북아 최고봉 3,952m 등반의 출발점",
+  "coord_src": "https://www.ysnp.gov.tw/En/Trail/7fa5c242-df1a-4a8e-bcab-32dc55b1f7b6?ID=33878d43-0d39-46c4-82c0-8b451814f34f&Tab=2 (근사, 해발 2,610m 안부)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.ysnp.gov.tw/En/Trail/7fa5c242-df1a-4a8e-bcab-32dc55b1f7b6?ID=33878d43-0d39-46c4-82c0-8b451814f34f&Tab=2 (근사, 해발 2,610m 안부)"
+ },
+ {
+  "id": "zermatt-five-lakes-blauherd",
+  "name": "체르마트 5호수 트레일 (블라우헤르트)",
+  "aliases": [
+   "Zermatt Five Lakes Walk",
+   "5-Seenweg",
+   "Blauherd"
+  ],
+  "region": "스위스",
+  "area": "발레 체르마트",
+  "lat": 46.0175,
+  "lon": 7.78667,
+  "sea": false,
+  "acts": [
+   "hike"
+  ],
+  "acts_src": {
+   "hike": "https://www.matterhornparadise.ch/en/experience/hiking/5-lakes-walk"
+  },
+  "rules": [
+   {
+    "kind": "other",
+    "text": "블라우헤르트에서 순나가까지 약 9.8km, 추천 시기 6~9월, 수영은 그륀제·라이제만 허용(안내판 없을 때)",
+    "src": "https://www.matterhornparadise.ch/en/experience/hiking/5-lakes-walk"
+   },
+   {
+    "kind": "entry",
+    "text": "케이블카·푸니쿨라 이용 콤비 티켓이 필요",
+    "src": "https://www.matterhornparadise.ch/en/experience/hiking/5-lakes-walk"
+   }
+  ],
+  "note": "호수 수면에 마터호른이 비치는 대표 하이킹",
+  "coord_src": "https://www.wikidata.org/wiki/Q382578",
+  "coord_note": null,
+  "src": "https://www.wikidata.org/wiki/Q382578"
+ },
+ {
+  "id": "eiger-trail-eigergletscher",
+  "name": "아이거 트레일 (아이거글레처역)",
+  "aliases": [
+   "Eiger Trail",
+   "Eigergletscher",
+   "Jungfrau Region"
+  ],
+  "region": "스위스",
+  "area": "베른 그린델발트",
+  "lat": 46.56861,
+  "lon": 7.98194,
+  "sea": false,
+  "acts": [
+   "hike"
+  ],
+  "acts_src": {
+   "hike": "https://www.jungfrau.ch/en-gb/kleine-scheidegg/eiger-trail"
+  },
+  "rules": [
+   {
+    "kind": "other",
+    "text": "에이거글레처~알피글렌 약 6.1km, 약 2시간, 난이도 중급, 통행은 본인 책임",
+    "src": "https://www.jungfrau.ch/en-gb/kleine-scheidegg/eiger-trail"
+   },
+   {
+    "kind": "entry",
+    "text": "열차 이용이 티켓에 포함, 별도 입산 허가 규정은 확인되지 않음",
+    "src": "https://www.jungfrau.ch/en-gb/kleine-scheidegg/eiger-trail"
+   }
+  ],
+  "note": "아이거 북벽 발치를 따라 내려가는 길",
+  "coord_src": "https://www.wikidata.org/wiki/Q582543",
+  "coord_note": null,
+  "src": "https://www.wikidata.org/wiki/Q582543"
+ },
+ {
+  "id": "kleine-scheidegg-lauberhorn",
+  "name": "클라이네샤이덱 라우버호른 트레일",
+  "aliases": [
+   "Lauberhorn Trail",
+   "Kleine Scheidegg"
+  ],
+  "region": "스위스",
+  "area": "베른 라우터브루넨",
+  "lat": 46.58472,
+  "lon": 7.96139,
+  "sea": false,
+  "acts": [
+   "hike"
+  ],
+  "acts_src": {
+   "hike": "https://www.jungfrau.ch/en-gb/kleine-scheidegg/lauberhorn-trail"
+  },
+  "rules": [
+   {
+    "kind": "other",
+    "text": "클라이네샤이덱~벵엔 약 3시간 25분, 통행은 본인 책임",
+    "src": "https://www.jungfrau.ch/en-gb/kleine-scheidegg/lauberhorn-trail"
+   },
+   {
+    "kind": "entry",
+    "text": "확인된 규정 없음 · 현지 안내 확인 필요 (열차 티켓은 별도)",
+    "src": "https://www.jungfrau.ch/en-gb/kleine-scheidegg/lauberhorn-trail"
+   }
+  ],
+  "note": "세계에서 가장 긴 알파인 스키 활강 코스를 걸어서 내려가는 길",
+  "coord_src": "https://www.wikidata.org/wiki/Q869540",
+  "coord_note": null,
+  "src": "https://www.wikidata.org/wiki/Q869540"
+ },
+ {
+  "id": "routeburn-shelter",
+  "name": "루트번 트랙 (루트번 셸터 출발)",
+  "aliases": [
+   "Routeburn Track",
+   "Routeburn Shelter"
+  ],
+  "region": "뉴질랜드",
+  "area": "퀸스타운·글레노키",
+  "lat": -44.7188,
+  "lon": 168.2787,
+  "sea": false,
+  "acts": [
+   "hike"
+  ],
+  "acts_src": {
+   "hike": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/fiordland/places/fiordland-national-park/things-to-do/tracks/routeburn-track"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "그레이트 워크 시즌(11/1~4/30)에는 산장·캠프장 예약 필수, 미예약 시 벌금 또는 입장 거절 가능",
+    "src": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/fiordland/places/fiordland-national-park/things-to-do/tracks/routeburn-track"
+   },
+   {
+    "kind": "entry",
+    "text": "시즌 외(5/1~10/31)는 예약 불필요, 선착순",
+    "src": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/fiordland/places/fiordland-national-park/things-to-do/tracks/routeburn-track"
+   },
+   {
+    "kind": "other",
+    "text": "눈사태 위험 지형, 하리스 새들 눈·빙판 위험",
+    "src": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/fiordland/places/fiordland-national-park/things-to-do/tracks/routeburn-track"
+   }
+  ],
+  "note": "퀸스타운에서 접근하는 알파인 그레이트 워크, 33.1km",
+  "coord_src": "https://nominatim.openstreetmap.org/search?format=json&q=Routeburn+Shelter",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://nominatim.openstreetmap.org/search?format=json&q=Routeburn+Shelter"
+ },
+ {
+  "id": "milford-glade-wharf",
+  "name": "밀포드 트랙 (글레이드 부두 출발)",
+  "aliases": [
+   "Milford Track",
+   "Glade Wharf"
+  ],
+  "region": "뉴질랜드",
+  "area": "피오르드랜드",
+  "lat": -44.9322,
+  "lon": 167.9303,
+  "sea": false,
+  "acts": [
+   "hike"
+  ],
+  "acts_src": {
+   "hike": "https://www.doc.govt.nz/milfordtrack"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "그레이트 워크 시즌(2026/27: 11/1~4/30, 마지막 출발 4/28) 산장 예약 필수",
+    "src": "https://www.doc.govt.nz/milfordtrack"
+   },
+   {
+    "kind": "entry",
+    "text": "시작점까지 차량 접근 불가, 테아나우 다운스에서 배로 이동(교통편 사전 예약)",
+    "src": "https://www.doc.govt.nz/milfordtrack"
+   }
+  ],
+  "note": "4일 3박 일방향 도보, 세 산장 숙박 필수",
+  "coord_src": "https://nominatim.openstreetmap.org/search?format=json&q=Glade+Wharf",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://nominatim.openstreetmap.org/search?format=json&q=Glade+Wharf"
+ },
+ {
+  "id": "torres-base-las-torres",
+  "name": "토레스 델 파이네 베이스 토레스 (호텔 라스 토레스 출발)",
+  "aliases": [
+   "Torres del Paine Base Torres",
+   "Hotel Las Torres",
+   "W Trek"
+  ],
+  "region": "칠레",
+  "area": "마가야네스 토레스 델 파이네",
+  "lat": -50.97316,
+  "lon": -72.87498,
+  "sea": false,
+  "acts": [
+   "hike"
+  ],
+  "acts_src": {
+   "hike": "https://parquetorresdelpaine.cl/wp-content/uploads/2026/11/English-version-boletin-pntp-2026-2027-3-reduced.pdf"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "W 트렉·O 서킷은 공원 내 숙박 예약 확정 없이 입산 금지",
+    "src": "https://parquetorresdelpaine.cl/wp-content/uploads/2026/11/English-version-boletin-pntp-2026-2027-3-reduced.pdf"
+   },
+   {
+    "kind": "entry",
+    "text": "W 트렉: 5/1~9/15 인증 가이드 동반 필수, 9/16~4/30 개인 등반 가능",
+    "src": "https://parquetorresdelpaine.cl/wp-content/uploads/2026/11/English-version-boletin-pntp-2026-2027-3-reduced.pdf"
+   },
+   {
+    "kind": "entry",
+    "text": "입장권은 pasesparques.cl 에서 사전 구매 권장",
+    "src": "https://parquetorresdelpaine.cl/wp-content/uploads/2026/11/English-version-boletin-pntp-2026-2027-3-reduced.pdf"
+   }
+  ],
+  "note": "파타고니아 대표 트레킹, 시즌 9~4월",
+  "coord_src": "https://www.wikidata.org/wiki/Q136030395",
+  "coord_note": null,
+  "src": "https://www.wikidata.org/wiki/Q136030395"
+ },
+ {
+  "id": "grand-canyon-south-kaibab",
+  "name": "그랜드캐니언 사우스 카이밥 트레일헤드",
+  "aliases": [
+   "South Kaibab Trailhead",
+   "Yaki Point",
+   "Grand Canyon South Rim"
+  ],
+  "region": "미국",
+  "area": "애리조나 그랜드캐니언",
+  "lat": 36.05861,
+  "lon": -112.08389,
+  "sea": false,
+  "acts": [
+   "hike"
+  ],
+  "acts_src": {
+   "hike": "https://www.nps.gov/grca/planyourvisit/day-hiking.htm"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "트레일헤드 주차 불가, 셔틀버스(카이밥 오렌지 노선)·도보·자전거로만 접근",
+    "src": "https://www.nps.gov/places/000/south-kaibab-trail.htm"
+   },
+   {
+    "kind": "other",
+    "text": "트레일에 물이 없음, 그늘 거의 없음, 림~강 왕복 당일 산행 금지 권고",
+    "src": "https://home.nps.gov/grca/planyourvisit/upload/SouthKaibabTrail.pdf"
+   }
+  ],
+  "note": "능선 직하강 전망 코스, 시더리지까지 왕복 3마일",
+  "coord_src": "https://www.wikidata.org/wiki/Q49471657",
+  "coord_note": null,
+  "src": "https://www.wikidata.org/wiki/Q49471657"
+ },
+ {
+  "id": "yosemite-happy-isles",
+  "name": "요세미티 해피 아일스 (미스트 트레일·하프돔 출발점)",
+  "aliases": [
+   "Happy Isles Trailhead",
+   "Mist Trail",
+   "Half Dome"
+  ],
+  "region": "미국",
+  "area": "캘리포니아 요세미티",
+  "lat": 37.73282,
+  "lon": -119.55778,
+  "sea": false,
+  "acts": [
+   "hike"
+  ],
+  "acts_src": {
+   "hike": "https://www.nps.gov/yose/planyourvisit/halfdome.htm"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "하프돔 케이블 설치 기간(5월 말~10월 중순)에는 하프돔 허가 필수, 추첨제",
+    "src": "https://www.nps.gov/yose/planyourvisit/halfdome.htm"
+   },
+   {
+    "kind": "entry",
+    "text": "하프돔 외 일반 당일 하이킹은 허가 불필요",
+    "src": "https://www.nps.gov/yose/planyourvisit/wildfaq.htm"
+   }
+  ],
+  "note": "요세미티 밸리 최대 트레일 허브",
+  "coord_src": "https://www.openstreetmap.org/node/1742208425 (ODbL)",
+  "coord_note": null,
+  "src": "https://www.openstreetmap.org/node/1742208425 (ODbL)"
+ },
+ {
+  "id": "yakushima-arakawa",
+  "name": "야쿠시마 조몬스기 아라카와 등산구",
+  "aliases": [
+   "Yakushima Jomon Sugi Arakawa Trailhead",
+   "縄文杉 荒川登山口"
+  ],
+  "region": "일본",
+  "area": "가고시마 야쿠시마",
+  "lat": 30.3399,
+  "lon": 130.5952,
+  "sea": false,
+  "acts": [
+   "hike"
+  ],
+  "acts_src": {
+   "hike": "https://www.town.yakushima.kagoshima.jp/soshiki/kanko_machizukuri/kankosushin/kankospot/yama/862.html"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "산악부 환경보전 협력금 1,000엔(일귀로), 산중 숙박 2,000엔",
+    "src": "http://yakushima-tozan.com/"
+   },
+   {
+    "kind": "entry",
+    "text": "3/1~11/30 아라카와 임도 일반 차량 진입 금지, 아라카와 등산 버스 이용",
+    "src": "http://yakushima-tozan.com/bus"
+   },
+   {
+    "kind": "other",
+    "text": "조몬스기 왕복 8~10시간, 등산 신고서 제출 권장",
+    "src": "https://www.yakushima.or.jp/assets/file/guidance/tozan_guide_jp2026.pdf"
+   }
+  ],
+  "note": "세계자연유산 야쿠시마 삼나무 숲, 편도 약 11km",
+  "coord_src": "https://nominatim.openstreetmap.org/search?format=json&q=%E8%8D%92%E5%B7%9D%E7%99%BB%E5%B1%B1%E5%8F%A3+%E5%B1%8B%E4%B9%85%E5%B3%B6",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://nominatim.openstreetmap.org/search?format=json&q=%E8%8D%92%E5%B7%9D%E7%99%BB%E5%B1%B1%E5%8F%A3+%E5%B1%8B%E4%B9%85%E5%B3%B6"
+ },
+ {
+  "id": "poon-hill-ghorepani",
+  "name": "푼힐 전망대 (고레파니)",
+  "aliases": [
+   "Poon Hill",
+   "Ghorepani",
+   "Annapurna Conservation Area"
+  ],
+  "region": "네팔",
+  "area": "간다키 먁디",
+  "lat": 28.40004,
+  "lon": 83.68954,
+  "sea": false,
+  "acts": [
+   "hike"
+  ],
+  "acts_src": {
+   "hike": "https://epermit.ntnc.org.np/"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "아나푸르나 보호구역(ACAP) 입장 허가 필요, 외국인 NRs 3,000, 체크포스트 발급은 2배",
+    "src": "https://epermit.ntnc.org.np/"
+   },
+   {
+    "kind": "drone",
+    "text": "보호구역 내 드론은 사전 승인 없이 금지",
+    "src": "https://epermit.ntnc.org.np/"
+   }
+  ],
+  "note": "안나푸르나·다울라기리 일출 전망대, 고레파니·푼힐 트레킹의 종점",
+  "coord_src": "https://www.wikidata.org/wiki/Q29015634",
+  "coord_note": null,
+  "src": "https://www.wikidata.org/wiki/Q29015634"
+ },
+ {
+  "id": "nayapul-ghorepani-trailhead",
+  "name": "나야풀 (푼힐 트레킹 출발점)",
+  "aliases": [
+   "Nayapul",
+   "Poon Hill Trek start"
+  ],
+  "region": "네팔",
+  "area": "간다키 카스키",
+  "lat": 28.30236,
+  "lon": 83.76941,
+  "sea": false,
+  "acts": [
+   "hike"
+  ],
+  "acts_src": {
+   "hike": "https://epermit.ntnc.org.np/"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "ACAP 입장 허가 필요, 외국인 NRs 3,000, 체크포스트 발급은 2배",
+    "src": "https://epermit.ntnc.org.np/"
+   },
+   {
+    "kind": "other",
+    "text": "트레킹 허가는 양도·환불 불가, 코스별 체크포스트 등록 요청",
+    "src": "https://epermit.ntnc.org.np/"
+   }
+  ],
+  "note": "포카라에서 차로 접근하는 안나푸르나 트레킹 관문",
+  "coord_src": "https://www.wikidata.org/wiki/Q136121296",
+  "coord_note": null,
+  "src": "https://www.wikidata.org/wiki/Q136121296"
+ },
+ {
+  "id": "banff-tunnel-mountain-2",
+  "name": "밴프 터널 마운틴 빌리지 II 캠프장",
+  "aliases": [
+   "Tunnel Mountain Village II",
+   "Banff"
+  ],
+  "region": "캐나다",
+  "area": "앨버타 밴프",
+  "lat": 51.1781,
+  "lon": -115.572,
+  "sea": false,
+  "acts": [
+   "camping"
+  ],
+  "acts_src": {
+   "camping": "https://parks.canada.ca/pn-np/ab/banff/activ/camping"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "밴프 국립공원 캠핑은 예약 필수, 여름 성수기 만석",
+    "src": "https://parks.canada.ca/pn-np/ab/banff/activ/camping"
+   },
+   {
+    "kind": "other",
+    "text": "빌리지 II는 연중 운영(전기 사이트), 오텐틱은 2026년 5/7~10/12",
+    "src": "https://parks.canada.ca/pn-np/ab/banff/activ/camping"
+   }
+  ],
+  "note": "밴프 시내 2.5km, 연중 캠핑 가능",
+  "coord_src": "https://www.wikidata.org/wiki/Q58337",
+  "coord_note": null,
+  "src": "https://www.wikidata.org/wiki/Q58337"
+ },
+ {
+  "id": "banff-lake-louise-hardsided",
+  "name": "레이크루이스 캠프장 (하드사이드)",
+  "aliases": [
+   "Lake Louise Hard-sided Campground"
+  ],
+  "region": "캐나다",
+  "area": "앨버타 레이크루이스",
+  "lat": 51.411,
+  "lon": -116.1719,
+  "sea": false,
+  "acts": [
+   "camping"
+  ],
+  "acts_src": {
+   "camping": "https://parks.canada.ca/pn-np/ab/banff/activ/camping"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "예약 필수, 하드사이드는 연중 운영(전기), 소프트사이드는 2026년 5/29~9/23",
+    "src": "https://parks.canada.ca/pn-np/ab/banff/activ/camping"
+   }
+  ],
+  "note": "레이크루이스·모레인 호수 접근 거점",
+  "coord_src": "https://nominatim.openstreetmap.org/search?format=json&q=Lake+Louise+Campground+Alberta",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://nominatim.openstreetmap.org/search?format=json&q=Lake+Louise+Campground+Alberta"
+ },
+ {
+  "id": "grand-canyon-mather",
+  "name": "그랜드캐니언 마더 캠프장",
+  "aliases": [
+   "Mather Campground",
+   "Grand Canyon South Rim"
+  ],
+  "region": "미국",
+  "area": "애리조나 그랜드캐니언",
+  "lat": 36.0489,
+  "lon": -112.11718,
+  "sea": false,
+  "acts": [
+   "camping"
+  ],
+  "acts_src": {
+   "camping": "https://www.nps.gov/grca/planyourvisit/camping.htm"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "성수기(3/1~11/30) 예약 권장, 6개월 전부터 recreation.gov 예약, 예약 없이 빈 사이트 사용 불가",
+    "src": "https://www.recreation.gov/camping/campgrounds/232490?tab=info"
+   },
+   {
+    "kind": "other",
+    "text": "RV 훅업 없음, 연중 운영",
+    "src": "https://www.nps.gov/grca/planyourvisit/camping.htm"
+   }
+  ],
+  "note": "국립공원 최대 캠프장, 327면",
+  "coord_src": "https://www.openstreetmap.org/way/171124802 (ODbL)",
+  "coord_note": null,
+  "src": "https://www.openstreetmap.org/way/171124802 (ODbL)"
+ },
+ {
+  "id": "zion-watchman",
+  "name": "자이언 워치맨 캠프장",
+  "aliases": [
+   "Watchman Campground",
+   "Zion National Park"
+  ],
+  "region": "미국",
+  "area": "유타 스프링데일",
+  "lat": 37.1979,
+  "lon": -112.98644,
+  "sea": false,
+  "acts": [
+   "camping"
+  ],
+  "acts_src": {
+   "camping": "https://www.recreation.gov/camping/campgrounds/232445?tab=info"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "연중 운영, 6개월 전부터 예약 가능",
+    "src": "https://www.recreation.gov/camping/campgrounds/232445?tab=info"
+   },
+   {
+    "kind": "other",
+    "text": "3~11월 자이언 캐니언은 셔틀버스로만 진입",
+    "src": "https://www.recreation.gov/camping/campgrounds/232445?tab=info"
+   }
+  ],
+  "note": "방문자 센터까지 도보 거리",
+  "coord_src": "https://www.wikidata.org/wiki/Q63565899",
+  "coord_note": null,
+  "src": "https://www.wikidata.org/wiki/Q63565899"
+ },
+ {
+  "id": "totaranui-camp",
+  "name": "토타라누이 캠프장 (아벨 태즈먼)",
+  "aliases": [
+   "Totaranui Campground",
+   "Abel Tasman National Park"
+  ],
+  "region": "뉴질랜드",
+  "area": "넬슨·태즈먼",
+  "lat": -40.8186,
+  "lon": 173.0049,
+  "sea": false,
+  "acts": [
+   "camping"
+  ],
+  "acts_src": {
+   "camping": "https://www.doc.govt.nz/totaranui"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "온라인 예약 필수, 예약 없는 방문자용 자리는 따로 남기지 않음",
+    "src": "https://www.doc.govt.nz/totaranui"
+   },
+   {
+    "kind": "other",
+    "text": "정문 야간 폐쇄(10~3월 7:30~20:30), 쓰레기는 전부 되가져가야 함",
+    "src": "https://www.doc.govt.nz/totaranui"
+   }
+  ],
+  "note": "황금빛 해변 옆 850명 규모 대형 캠프장",
+  "coord_src": "https://www.doc.govt.nz/totaranui",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.doc.govt.nz/totaranui"
+ },
+ {
+  "id": "somakgol-camp",
+  "name": "지리산 소막골 야영장",
+  "aliases": [
+   "Somakgol Campground",
+   "Jirisan"
+  ],
+  "region": "한국",
+  "area": "경남 산청",
+  "lat": 35.3485,
+  "lon": 127.8164,
+  "sea": false,
+  "acts": [
+   "camping"
+  ],
+  "acts_src": {
+   "camping": "https://reservation.knps.or.kr/contents/C/serviceGuide.do?deptId=B011006&parkId=B01&prdDvcd=C"
+  },
+  "rules": [
+   {
+    "kind": "camping",
+    "text": "국립공원 예약시스템 예약, 데크 19면, 전기 옵션, 샤워장 없음, 진입로 사설 주차장 주차료 청구 가능",
+    "src": "https://reservation.knps.or.kr/contents/C/serviceGuide.do?deptId=B011006&parkId=B01&prdDvcd=C"
+   }
+  ],
+  "note": "대원사 계곡 소규모 데크 야영장",
+  "coord_src": "https://www.google.com/maps/place?q=place_id:ChIJqxNTL1OtbzURHOrBDK8Xb3g",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.google.com/maps/place?q=place_id:ChIJqxNTL1OtbzURHOrBDK8Xb3g"
+ },
+ {
+  "id": "baekmudong-camp",
+  "name": "지리산 백무동 야영장",
+  "aliases": [
+   "Baekmudong Campground",
+   "Jirisan"
+  ],
+  "region": "한국",
+  "area": "경남 함양",
+  "lat": 35.3577,
+  "lon": 127.6795,
+  "sea": false,
+  "acts": [
+   "camping"
+  ],
+  "acts_src": {
+   "camping": "https://reservation.knps.or.kr/contents/C/serviceGuide.do?deptId=B011007&parkId=B01&prdDvcd=C"
+  },
+  "rules": [
+   {
+    "kind": "camping",
+    "text": "국립공원 예약시스템 예약, 일반(대형)야영지 30동, 입실 14시·퇴실 12시, 개별 전기 추가요금",
+    "src": "https://reservation.knps.or.kr/contents/C/serviceGuide.do?deptId=B011007&parkId=B01&prdDvcd=C"
+   }
+  ],
+  "note": "천왕봉 한신계곡 코스 들머리 야영장",
+  "coord_src": "https://www.google.com/maps/place?q=place_id:ChIJSxrUSFVKbjUR8Ma8fm0kxcA",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.google.com/maps/place?q=place_id:ChIJSxrUSFVKbjUR8Ma8fm0kxcA"
+ },
+ {
+  "id": "hakampo-camp",
+  "name": "태안해안 학암포 야영장",
+  "aliases": [
+   "Hakampo Campground",
+   "Taean Coast"
+  ],
+  "region": "한국",
+  "area": "충남 태안",
+  "lat": 36.8972,
+  "lon": 126.2027,
+  "sea": false,
+  "acts": [
+   "camping"
+  ],
+  "acts_src": {
+   "camping": "https://reservation.knps.or.kr/contents/C/serviceGuide.do?deptId=B081001&parkId=B08&prdDvcd=C"
+  },
+  "rules": [
+   {
+    "kind": "camping",
+    "text": "국립공원 예약시스템 예약, 코인샤워장은 12~3월 폐쇄, 카라반 침구·세면도구 미제공",
+    "src": "https://reservation.knps.or.kr/contents/C/serviceGuide.do?deptId=B081001&parkId=B08&prdDvcd=C"
+   }
+  ],
+  "note": "서해 해변 100m 거리, 태안 해변길 1코스 출발점",
+  "coord_src": "https://nominatim.openstreetmap.org/search?format=json&q=Hakampo+Beach+Taean (근사, 학암포해수욕장 기준)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://nominatim.openstreetmap.org/search?format=json&q=Hakampo+Beach+Taean (근사, 학암포해수욕장 기준)"
  }
 ]

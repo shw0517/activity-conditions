@@ -1,11 +1,11 @@
 // 첫 화면: 지구본에서 장소를 고르고(찍기·지명·주소·좌표) → 확대 전환 → 판정 카드 → 자세히 보기.
 // 지도 스타일은 하나(positron)를 쓰고 다크는 색만 바꾼다(라이트·다크에서 글씨 배치가 같다).
-import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261202144123';
-import { skillInfo } from '../engine/skill.js?v=20261202144123';
-import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261202144123';
-import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261202144123';
-import { mediaOf, photoStrip, wirePhotos } from './placemedia.js?v=20261202144123';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261202144123';
+import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261202144456';
+import { skillInfo } from '../engine/skill.js?v=20261202144456';
+import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261202144456';
+import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261202144456';
+import { mediaOf, photoStrip, wirePhotos } from './placemedia.js?v=20261202144456';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261202144456';
 
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
@@ -447,7 +447,8 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     if (e.target.closest('button:not(.h2-grip), a, input')) return;
     dragStart(e.clientX, e.clientY, { id: e.pointerId });
   });
-  addEventListener('pointermove', e => { if (drag && !drag.touch && e.pointerId === drag.id) dragMove(e.clientY); }, { passive: true });
+  const movePtr = e => { if (drag && !drag.touch && e.pointerId === drag.id) dragMove(e.clientY); };
+  addEventListener('pointermove', movePtr, { passive: true });
   const endPtr = e => { if (drag && !drag.touch && e.pointerId === drag.id) dragEnd(); };
   addEventListener('pointerup', endPtr); addEventListener('pointercancel', endPtr);
   addEventListener('keydown', onKey);
@@ -503,7 +504,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
       if (place) { if (!chosen || chosen.id !== place.id) show(place, 'hop'); }
       else if (state !== 'globe') toGlobe();
     },
-    destroy() { destroyed = true; cancelAnimationFrame(spinRaf); removeEventListener('resize', onResize); removeEventListener('keydown', onKey); removeEventListener('pointerup', endDrag); removeEventListener('pointercancel', endDrag); try { map?.remove(); } catch { /* */ } },
+    destroy() { destroyed = true; cancelAnimationFrame(spinRaf); removeEventListener('resize', onResize); removeEventListener('keydown', onKey); removeEventListener('pointerup', endPtr); removeEventListener('pointercancel', endPtr); removeEventListener('pointermove', movePtr); try { map?.remove(); } catch { /* */ } },
     get el() { return root; },
     reset() { resetGlobe(); },
   };
