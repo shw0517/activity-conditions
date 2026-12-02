@@ -1419,3 +1419,22 @@ button, a, [role="tab"], [role="radio"], .day, .hr { touch-action: manipulation;
 .h2 .eyebrow span { font-family: var(--num); letter-spacing: .06em; }
 .hs-t .eyebrow { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .hs-t .eyebrow .co { font: 500 10.5px var(--num); font-style: normal; letter-spacing: 0; color: var(--fg-3); opacity: .8; margin-left: 8px; }
+
+/* 처음 온 사람: "어떤 활동 하세요?" 카드. 뒤의 지구본은 흐리게 */
+.h2-welcome { position: absolute; inset: 0; z-index: 40; display: grid; place-items: center; padding: 20px 16px calc(84px + env(safe-area-inset-bottom)); background: color-mix(in srgb, var(--bg) 45%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); opacity: 0; transition: opacity .35s var(--ease); }
+.h2-welcome.in { opacity: 1; }
+.hw-card { width: min(520px, 100%); max-height: 100%; overflow: auto; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 18px; padding: 22px 18px 16px; box-shadow: 0 20px 60px rgb(0 0 0 / .3); transform: translateY(12px) scale(.98); transition: transform .4s var(--ease); }
+.h2-welcome.in .hw-card { transform: none; }
+.hw-card h2 { margin: 0; font: 800 22px/1.25 var(--font); letter-spacing: -.02em; }
+.hw-card > p { margin: 6px 0 16px; color: var(--fg-2); font-size: var(--fs-sm); line-height: 1.5; }
+.hw-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+@media (min-width: 560px) { .hw-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.hw-grid button { display: grid; justify-items: center; gap: 6px; padding: 12px 6px; border-radius: 12px; border: 1px solid var(--line-strong); background: var(--surface-2, var(--bg)); color: var(--fg-2); font-size: var(--fs-sm); transition: border-color .15s, background .15s, transform .1s; }
+.hw-grid button .ph { font-size: 22px; color: var(--ac); }
+.hw-grid button.on { border-color: var(--ac); background: color-mix(in srgb, var(--ac) 14%, transparent); color: var(--fg); box-shadow: inset 0 0 0 1px var(--ac); }
+.hw-grid button:active { transform: scale(.97); }
+.hw-go { width: 100%; margin-top: 16px; height: 48px; border-radius: 12px; background: var(--accent); color: var(--on-accent, #062a27); font: 700 16px var(--font); border: 0; }
+.hw-go:disabled { opacity: .45; }
+.hw-alt { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; margin-top: 10px; }
+.hw-alt button { background: none; border: 0; color: var(--fg-3); font-size: var(--fs-xs); text-decoration: underline; text-underline-offset: 3px; padding: 6px 2px; }
+.hw-note { margin: 4px 0; color: var(--fg-2); font-size: var(--fs-xs); text-align: center; }

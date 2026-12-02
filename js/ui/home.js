@@ -1,11 +1,11 @@
 // 첫 화면: 지구본에서 장소를 고르고(찍기·지명·주소·좌표) → 확대 전환 → 판정 카드 → 자세히 보기.
 // 지도 스타일은 하나(positron)를 쓰고 다크는 색만 바꾼다(라이트·다크에서 글씨 배치가 같다).
-import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261202161752';
-import { skillInfo } from '../engine/skill.js?v=20261202161752';
-import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261202161752';
-import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261202161752';
-import { mediaOf, photoStrip, wirePhotos } from './placemedia.js?v=20261202161752';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261202161752';
+import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261203083436';
+import { skillInfo } from '../engine/skill.js?v=20261203083436';
+import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261203083436';
+import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261203083436';
+import { mediaOf, photoStrip, wirePhotos } from './placemedia.js?v=20261203083436';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261203083436';
 
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
@@ -144,6 +144,33 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     });
   };
   drawActs();
+  // 처음 온 사람에게만: "어떤 활동 하세요?" 카드. 고른 활동의 장소만 지도에 켜 준다. 주소로 바로 들어온 경우·이미 써 본 사람은 띄우지 않는다.
+  if (!initial && !store.get('ac:welcomed') && !store.get('ac:homeActs')) {
+    const pick = new Set();
+    const w = document.createElement('div'); w.className = 'h2-welcome'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true'); w.setAttribute('aria-labelledby', 'h2wt');
+    w.innerHTML = `<div class="hw-card">
+      <h2 id="h2wt">어떤 활동 하세요?</h2>
+      <p>고른 활동의 장소만 지도에 보여 드려요. 여러 개 골라도 되고, 나중에 언제든 바꿀 수 있어요.</p>
+      <div class="hw-grid">${SHOW.map(activityById).filter(Boolean).map(a => `<button type="button" data-w="${a.id}" aria-pressed="false" style="--ac:${ACT_COLOR[a.id] || 'var(--accent)'}">${ico(a.icon)}<span>${esc(a.short)}</span></button>`).join('')}</div>
+      <button type="button" class="hw-go" disabled>골라 주세요</button>
+      <div class="hw-alt"><button type="button" data-all>아직 안 해요, 구경만 할게요</button><button type="button" data-none>제 활동은 여기 없어요</button></div>
+    </div>`;
+    app.appendChild(w);
+    requestAnimationFrame(() => w.classList.add('in'));
+    const go = w.querySelector('.hw-go');
+    const sync = () => { go.disabled = !pick.size; go.textContent = pick.size ? `${pick.size}개로 시작하기` : '골라 주세요'; };
+    w.querySelectorAll('[data-w]').forEach(b => b.onclick = () => { const id = b.dataset.w; pick.has(id) ? pick.delete(id) : pick.add(id); b.classList.toggle('on', pick.has(id)); b.setAttribute('aria-pressed', pick.has(id)); sync(); });
+    const finish = ids => {
+      store.set('ac:welcomed', 1);
+      if (ids?.length) { acts = ids.map(activityById).filter(Boolean); act = acts[0]; store.set('ac:homeActs', acts.map(x => x.id)); store.set('ac:homeAct', act.id); nightPick = null; drawActs(); map?.getSource('spots')?.setData(spotsGeo()); applyAct(); }
+      w.classList.remove('in'); setTimeout(() => w.remove(), 350);
+    };
+    go.onclick = () => finish([...pick]);
+    w.querySelector('[data-all]').onclick = () => finish(SHOW);
+    w.querySelector('[data-none]').onclick = () => { w.querySelector('.hw-alt').innerHTML = '<p class="hw-note">알려 주셔서 고마워요. 활동은 계속 늘려 갈게요. 지금은 전체 장소를 보여 드릴게요.</p>'; setTimeout(() => finish(SHOW), 1600); };
+    w.addEventListener('keydown', e => { if (e.key === 'Escape') finish(null); });
+    setTimeout(() => w.querySelector('[data-w]')?.focus({ preventScroll: true }), 400);
+  }
   // 종목에 따라 바뀌는 지도: 별 사진이면 밤의 지구
   // 밤 지구본(밤 위성 불빛 + 보라 점): 별 사진 하나만 골랐을 때 저절로. 섞어 고르면 보통 지구본이고 "밤 불빛" 단추로 켠다.
   let nightPick = null;   // null = 종목에 따라 저절로, true/false = 사용자가 고름
