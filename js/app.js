@@ -1,30 +1,30 @@
 // 화면 흐름: 앱 이름 → 장소(지도)로 볼까/활동으로 볼까 → 상세(판정 → 시간 프로필 → 관문별 근거 → 그림)
 // 앱 화면 글은 정보 전달용이다: 결론은 "~입니다"체, 근거는 개조식.
-import { PLACES, placeById, pointId, loadSpots } from './places.js?v=20261202143039';
-import { ACTIVITIES, activityById } from './activities/index.js?v=20261202143039';
-import { fetchConditions, SOURCE_CREDIT, AIR_CREDIT } from './sources/openmeteo.js?v=20261202143039';
-import { derive, buildDays, nextSummary, bestWindow, summarize, LEVELS, local, hhmm, agreement, farLabel } from './engine/engine.js?v=20261202143039';
-import { SKILLS, skillOf, setSkill, skillInfo, criteriaRows } from './engine/skill.js?v=20261202143039';
-import { lineChart, lineChartFull, compass, tideChart, skyChart, nightFacts, nightFull } from './ui/graphics.js?v=20261202143039';
-import { mountMap, latestCloudTime, baseSwitch, ACT_COLOR } from './ui/map.js?v=20261202143039';
-import { buildField, waveWord, MIN_ZOOM } from './ui/quickmaps.js?v=20261202143039';
-import { openViewer } from './ui/viewer.js?v=20261202143039';
-import { sectionsOf } from './activities/hub.js?v=20261202143039';
-import { GUIDES } from './activities/guides.js?v=20261202143039';
-import { diagram } from './ui/diagrams.js?v=20261202143039';
-import { motionPanel, startMotion } from './ui/motion.js?v=20261202143039';
-import { mountHome, judgeFrom } from './ui/home.js?v=20261202143039';
-import { mediaOf, heroHtml, wirePhotos } from './ui/placemedia.js?v=20261202143039';
-import { EASY_ALL, EASY_PILOT, easyCard } from './ui/easy.js?v=20261202143039';
-import { droneGuideHtml, wireDroneGuide } from './ui/droneguide.js?v=20261202143039';
-import { pointCheck, SITE, forcedNote } from './engine/spotcheck.js?v=20261202143039';
-import { gearArt } from './ui/gearart.js?v=20261202143039';
-import { typesOf, myGear, saveGear, overdue, spec } from './gear.js?v=20261202143039';
-import { renderTools, wireTools, TOOLS } from './ui/tools.js?v=20261202143039';
-import { moonPos, gcPos, sunAlt, moonIllum, sunTimes } from './engine/astro.js?v=20261202143039';
+import { PLACES, placeById, pointId, loadSpots } from './places.js?v=20261202143508';
+import { ACTIVITIES, activityById } from './activities/index.js?v=20261202143508';
+import { fetchConditions, SOURCE_CREDIT, AIR_CREDIT } from './sources/openmeteo.js?v=20261202143508';
+import { derive, buildDays, nextSummary, bestWindow, summarize, LEVELS, local, hhmm, agreement, farLabel } from './engine/engine.js?v=20261202143508';
+import { SKILLS, skillOf, setSkill, skillInfo, criteriaRows } from './engine/skill.js?v=20261202143508';
+import { lineChart, lineChartFull, compass, tideChart, skyChart, nightFacts, nightFull } from './ui/graphics.js?v=20261202143508';
+import { mountMap, latestCloudTime, baseSwitch, ACT_COLOR } from './ui/map.js?v=20261202143508';
+import { buildField, waveWord, MIN_ZOOM } from './ui/quickmaps.js?v=20261202143508';
+import { openViewer } from './ui/viewer.js?v=20261202143508';
+import { sectionsOf } from './activities/hub.js?v=20261202143508';
+import { GUIDES } from './activities/guides.js?v=20261202143508';
+import { diagram } from './ui/diagrams.js?v=20261202143508';
+import { motionPanel, startMotion } from './ui/motion.js?v=20261202143508';
+import { mountHome, judgeFrom } from './ui/home.js?v=20261202143508';
+import { mediaOf, heroHtml, wirePhotos } from './ui/placemedia.js?v=20261202143508';
+import { EASY_ALL, EASY_PILOT, easyCard } from './ui/easy.js?v=20261202143508';
+import { droneGuideHtml, wireDroneGuide } from './ui/droneguide.js?v=20261202143508';
+import { pointCheck, SITE, forcedNote } from './engine/spotcheck.js?v=20261202143508';
+import { gearArt } from './ui/gearart.js?v=20261202143508';
+import { typesOf, myGear, saveGear, overdue, spec } from './gear.js?v=20261202143508';
+import { renderTools, wireTools, TOOLS } from './ui/tools.js?v=20261202143508';
+import { moonPos, gcPos, sunAlt, moonIllum, sunTimes } from './engine/astro.js?v=20261202143508';
 
 const APP_NAME = '액티비티 조건';   // 가칭
-const BUILD = '20261202143039';   // tools/stamp.py 가 올릴 때마다 바꾼다
+const BUILD = '20261202143508';   // tools/stamp.py 가 올릴 때마다 바꾼다
 
 const $app = document.getElementById('app');
 const FRESH_MIN = 60;
@@ -213,14 +213,16 @@ const TABS = [
 const tabbarHtml = tab => `<nav class="tabbar" aria-label="메뉴">${TABS.map(x => `<a href="${x.href}" class="${tab === x.id ? 'on' : ''}" ${tab === x.id ? 'aria-current="page"' : ''}>${icon(x.icon)}<span>${x.name}</span></a>`).join('')}</nav>`;
 // 뒤로가기는 항상 "직전 화면"으로: 앱 안에서 한 번이라도 옮겨 다녔으면 브라우저 뒤로, 처음 들어온 화면이면 정해 둔 곳으로
 let NAVS = 0;
+// 화면 모드 단추(위 막대와 지구본 화면에서 같은 자리)
+const nextTheme = () => { const t = THEMES.find(x => x.id === theme()); return [t, THEMES[(THEMES.indexOf(t) + 1) % THEMES.length]]; };
+const themeBtn = () => { const [t, n] = nextTheme(); return `<button class="icon-btn" id="theme" aria-label="화면 모드: ${t.name}. 누르면 ${n.name}" title="화면 모드: ${t.name}">${icon(t.icon)}</button>`; };
+const wireTheme = () => { const b = document.getElementById('theme'); if (b) b.onclick = () => { setTheme(nextTheme()[1].id); if (HOME) { HOME.destroy(); HOME = null; } route(); }; };
 function frame(title, body, { back = null, sub = '', wide = false, tab = null, right = '' } = {}) {
-  const t = THEMES.find(x => x.id === theme());
-  const next = THEMES[(THEMES.indexOf(t) + 1) % THEMES.length];
   $app.innerHTML = `
     <header class="bar">
       ${back ? `<a class="icon-btn" href="${back}" aria-label="뒤로">${icon('arrow-left')}</a>` : `<span class="brand">${APP_NAME}</span>`}
       ${back ? `<div class="title"><h1>${esc(title)}</h1>${sub ? `<small>${esc(sub)}</small>` : ''}</div>` : ''}
-      <div class="bar-r">${right}<button class="icon-btn" id="theme" aria-label="화면 모드: ${t.name}. 누르면 ${next.name}" title="화면 모드: ${t.name}">${icon(t.icon)}</button></div>
+      <div class="bar-r">${right}${themeBtn()}</div>
     </header>
     <main class="${wide ? 'wide' : ''}">${body}</main>
     <footer class="foot">
@@ -228,7 +230,7 @@ function frame(title, body, { back = null, sub = '', wide = false, tab = null, r
       <p>자료: <a href="${SOURCE_CREDIT.url}" target="_blank" rel="noopener">${SOURCE_CREDIT.text}</a> · <a href="${AIR_CREDIT.url}" target="_blank" rel="noopener">${AIR_CREDIT.text}</a> · 천체 계산 astronomy-engine · 지도 OpenFreeMap, OpenMapTiles, OpenStreetMap · 위성 We acknowledge the use of imagery provided by services from NASA's Global Imagery Browse Services (GIBS) · 구름 위성 JMA Himawari(가공), NOAA GOES · 열대저기압 GDACS (EC JRC) · 지형 Mapzen Terrain Tiles</p>
     </footer>
     ${tabbarHtml(tab)}`;
-  document.getElementById('theme').onclick = () => { setTheme(next.id); route(); };
+  wireTheme();
   $app.querySelector('.bar a.icon-btn[href]')?.addEventListener('click', e => { if (NAVS > 1) { e.preventDefault(); history.back(); } });
 }
 
@@ -273,7 +275,8 @@ function homeGlobe(pid, aid) {
   HOME?.destroy(); HOME = null;
   document.body.classList.add('is-home');
   $app.innerHTML = `<div id="home2"></div>${tabbarHtml('map')}`;
-  HOME = mountHome(document.getElementById('home2'), { loadPlace, places: PLACES, dark: isDark, fits, initial: place || aid ? { place, act: aid } : null, onCompare: addCompare });
+  HOME = mountHome(document.getElementById('home2'), { loadPlace, places: PLACES, dark: isDark, fits, initial: place || aid ? { place, act: aid } : null, onCompare: addCompare, topRight: themeBtn() });
+  wireTheme();
 }
 // ---------- 비교 담기(최대 3곳, 같은 종목) ----------
 const CMP = 'ac:cmp';
@@ -340,7 +343,7 @@ async function mapHome(initial) {
       </div>
     <div class="map-legend under" id="qlegend" hidden></div>
     <p class="hint">점 색은 종목입니다. 숫자 원은 가까운 장소 묶음이라 누르면 펼쳐집니다. 위 종목을 고르면 그 종목 장소만 남습니다. 점을 누르면 판정이, 빈 곳을 누르면 그 지점 판정이 뜹니다.</p>
-    <a class="list-link panel" href="#/world">${icon('globe-hemisphere-east')}<span><b>나라별로 보기</b><small>대륙 → 나라 → 그 나라에서 할 수 있는 활동</small></span>${icon('caret-right').replace('ph ', 'ph chev ')}</a>`, { wide: true, tab: 'map', back: '#/map', sub: '광해·바다·구름', right: `<a class="bar-chip" href="#/map" title="지구본에서 장소 고르기">${icon('globe-hemisphere-east')}<span>장소 고르기</span></a>` });
+    <a class="list-link panel" href="#/world">${icon('globe-hemisphere-east')}<span><b>나라별로 보기</b><small>대륙 → 나라 → 그 나라에서 할 수 있는 활동</small></span>${icon('caret-right').replace('ph ', 'ph chev ')}</a>`, { wide: true, tab: 'map', back: '#/map', sub: '광해·바다·구름', right: `<a class="bar-chip" href="#/map" title="지구본으로">${icon('globe-hemisphere-east')}<span>지구본</span></a>` });
   const lg = document.getElementById('qlegend');
   let m, quick = '', fieldNow = null, play, timer, starClouds = false;
 
@@ -1459,7 +1462,7 @@ async function mountDetail(root, p, a) {
       </div>
       <p class="note">선택한 시간의 하늘입니다. 지평선 아래 흙빛 부분은 땅에 가려 보이지 않는 하늘입니다. 카메라 보기는 휴대폰에서 방향 센서와 카메라 허락이 필요하며, 나침반 오차로 몇 도 어긋날 수 있습니다. 별 배경: NASA/GSFC Scientific Visualization Studio, Gaia DR2: ESA/Gaia/DPAC.</p>`;
     const wrap = skyEl.querySelector('.skywrap'), box = skyEl.querySelector('.sky3d');
-    import('./ui/sky3d.js?v=20261202143039').then(m => m.mountSky(box, { lat: p.lat, lon: p.lon, ms: curMs }))
+    import('./ui/sky3d.js?v=20261202143508').then(m => m.mountSky(box, { lat: p.lat, lon: p.lon, ms: curMs }))
       .then(c => { box.querySelector('.skel')?.remove(); skyCtl = c; c.setTime(curMs); })
       .catch(() => { skyFailed = true; skyEl.remove(); skyEl = null; render(); });
     const modeBtns = skyEl.querySelectorAll('[data-mode]');

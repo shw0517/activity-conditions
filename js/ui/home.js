@@ -1,11 +1,11 @@
 // 첫 화면: 지구본에서 장소를 고르고(찍기·지명·주소·좌표) → 확대 전환 → 판정 카드 → 자세히 보기.
 // 지도 스타일은 하나(positron)를 쓰고 다크는 색만 바꾼다(라이트·다크에서 글씨 배치가 같다).
-import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261202143039';
-import { skillInfo } from '../engine/skill.js?v=20261202143039';
-import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261202143039';
-import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261202143039';
-import { mediaOf, photoStrip, wirePhotos } from './placemedia.js?v=20261202143039';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261202143039';
+import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261202143508';
+import { skillInfo } from '../engine/skill.js?v=20261202143508';
+import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261202143508';
+import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261202143508';
+import { mediaOf, photoStrip, wirePhotos } from './placemedia.js?v=20261202143508';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261202143508';
 
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
@@ -92,7 +92,7 @@ function themedGlobe(el, dark) {
   };
   im.src = 'img/globe-tex.jpg';
 }
-export function mountHome(root, { loadPlace, places, dark, initial, onDetail, onCompare, fits }) {
+export function mountHome(root, { loadPlace, places, dark, initial, onDetail, onCompare, fits, topRight = '' }) {
   let act = activityById(initial?.act || store.get('ac:homeAct') || 'diving') || ACTIVITIES[0];
   // 여러 종목: 첫째가 대표(주소·자세히 보기), 나머지는 같은 장소에서 한 줄씩 함께 판정
   let acts = (store.get('ac:homeActs') || [act.id]).map(activityById).filter(Boolean);
@@ -113,7 +113,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
         <nav class="h2-acts" aria-label="종목"></nav>
       </div>
       <button class="h2-reset" hidden aria-label="지구본으로 돌아가기" title="지구본으로"><span class="gl" aria-hidden="true"></span></button>
-      <a class="h2-layers" href="#/map/layers" title="광해·바다·구름 지도">${ico('stack')}<span>레이어 지도</span></a>
+      <div class="h2-top"><a class="bar-chip" href="#/map/layers" title="광해·바다·구름 레이어 지도">${ico('stack')}<span>레이어</span></a>${topRight}</div>
       <button class="h2-night" aria-pressed="false" title="광해 지도(밤 위성 불빛) 켜고 끄기">${ico('lightbulb')}<span>광해 지도</span></button>
       <p class="h2-legend" aria-hidden="true"><i></i>밤 위성 불빛 · 밝을수록 광해, 어두운 곳의 보라 점이 별 사진 장소</p>
       <aside class="h2-sheet" aria-live="polite" aria-label="고른 장소의 판정"><button class="h2-grip" aria-label="크게/작게"></button><div class="h2-body" id="h2sheet"></div></aside>

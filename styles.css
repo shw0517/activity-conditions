@@ -892,11 +892,8 @@ body.is-home #app { max-width: none; }
 .h2-acts button { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; font-size: var(--fs-sm); border-radius: 999px; background: var(--glass); border: 1px solid var(--line); color: var(--fg-2); backdrop-filter: blur(10px); }
 .h2-acts button.on { color: var(--fg); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
 .h2-acts .ph { font-size: 16px; }
-.h2-layers { position: absolute; right: 12px; top: calc(14px + env(safe-area-inset-top)); z-index: 6; display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 12px; border-radius: 10px; background: var(--glass); border: 1px solid var(--line); backdrop-filter: blur(10px); font-size: var(--fs-xs); color: var(--fg-2); transition: opacity .4s; }
-.h2-layers .ph { font-size: 16px; color: var(--accent); }
 .h2:not([data-state="globe"]) .h2-hero { opacity: 0; transform: translateY(-24px); pointer-events: none; }
 .h2:not([data-state="globe"]) .h2-ctl { opacity: 0; transform: translateY(24px); pointer-events: none; }
-.h2:not([data-state="globe"]) .h2-layers { opacity: 0; pointer-events: none; }
 .h2[data-state="flying"] .h2-scrim { opacity: .35; }
 @keyframes h2rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
@@ -973,7 +970,6 @@ body.is-home .tabbar { background: var(--glass); backdrop-filter: blur(14px); bo
   .h2-ctl { left: 40px; right: auto; width: 540px; bottom: auto; top: 300px; flex-direction: column; }
   .h2-res { bottom: auto; top: calc(100% + 8px); }
   .h2-acts { flex-wrap: wrap; overflow: visible; }
-  .h2-layers { top: 18px; right: 300px; }
   .h2-sheet { top: 78px; bottom: auto; left: 16px; right: auto; width: 430px; max-height: calc(100dvh - 100px); transform: translateX(-115%); }
   .h2[data-state="flying"] .h2-sheet { transform: translateX(-115%); }
   .h2:not(.tall) .hs-more { display: block; }
@@ -1390,3 +1386,11 @@ button, a, [role="tab"], [role="radio"], .day, .hr { touch-action: manipulation;
   .search.small input { flex: 0 0 0; min-width: 0; -webkit-appearance: none; appearance: none; }
   .search.small:focus-within input { flex: 1 1 auto; }
 }
+
+/* 지구본 화면 오른쪽 위: 레이어 지도 단추 + 화면 모드. 레이어 지도 화면의 위 막대(지구본 + 화면 모드)와 같은 자리 */
+.h2-top { position: absolute; z-index: 6; top: calc(10px + env(safe-area-inset-top)); right: 8px; display: flex; align-items: flex-start; gap: 2px; }
+.h2-top .bar-chip { backdrop-filter: blur(10px); transition: opacity .4s; }
+.h2-top .icon-btn { background: var(--glass); backdrop-filter: blur(10px); }
+.h2:not([data-state="globe"]) .h2-top .bar-chip { opacity: 0; pointer-events: none; }
+/* PC: 지구본 화면은 메뉴(탭)가 오른쪽 위에 있어서 그 왼쪽에 붙인다 */
+@media (min-width: 760px) { .h2-top { top: 14px; right: 284px; height: 44px; align-items: center; } }
