@@ -1,30 +1,30 @@
 // 화면 흐름: 앱 이름 → 장소(지도)로 볼까/활동으로 볼까 → 상세(판정 → 시간 프로필 → 관문별 근거 → 그림)
 // 앱 화면 글은 정보 전달용이다: 결론은 "~입니다"체, 근거는 개조식.
-import { PLACES, placeById, pointId, loadSpots } from './places.js?v=20261202134955';
-import { ACTIVITIES, activityById } from './activities/index.js?v=20261202134955';
-import { fetchConditions, SOURCE_CREDIT, AIR_CREDIT } from './sources/openmeteo.js?v=20261202134955';
-import { derive, buildDays, nextSummary, bestWindow, summarize, LEVELS, local, hhmm, agreement, farLabel } from './engine/engine.js?v=20261202134955';
-import { SKILLS, skillOf, setSkill, skillInfo, criteriaRows } from './engine/skill.js?v=20261202134955';
-import { lineChart, lineChartFull, compass, tideChart, skyChart, nightFacts, nightFull } from './ui/graphics.js?v=20261202134955';
-import { mountMap, latestCloudTime, baseSwitch, ACT_COLOR } from './ui/map.js?v=20261202134955';
-import { buildField, waveWord, MIN_ZOOM } from './ui/quickmaps.js?v=20261202134955';
-import { openViewer } from './ui/viewer.js?v=20261202134955';
-import { sectionsOf } from './activities/hub.js?v=20261202134955';
-import { GUIDES } from './activities/guides.js?v=20261202134955';
-import { diagram } from './ui/diagrams.js?v=20261202134955';
-import { motionPanel, startMotion } from './ui/motion.js?v=20261202134955';
-import { mountHome, judgeFrom } from './ui/home.js?v=20261202134955';
-import { mediaOf, heroHtml, wirePhotos } from './ui/placemedia.js?v=20261202134955';
-import { EASY_ALL, EASY_PILOT, easyCard } from './ui/easy.js?v=20261202134955';
-import { droneGuideHtml, wireDroneGuide } from './ui/droneguide.js?v=20261202134955';
-import { pointCheck, SITE, forcedNote } from './engine/spotcheck.js?v=20261202134955';
-import { gearArt } from './ui/gearart.js?v=20261202134955';
-import { typesOf, myGear, saveGear, overdue, spec } from './gear.js?v=20261202134955';
-import { renderTools, wireTools, TOOLS } from './ui/tools.js?v=20261202134955';
-import { moonPos, gcPos, sunAlt, moonIllum, sunTimes } from './engine/astro.js?v=20261202134955';
+import { PLACES, placeById, pointId, loadSpots } from './places.js?v=20261202140415';
+import { ACTIVITIES, activityById } from './activities/index.js?v=20261202140415';
+import { fetchConditions, SOURCE_CREDIT, AIR_CREDIT } from './sources/openmeteo.js?v=20261202140415';
+import { derive, buildDays, nextSummary, bestWindow, summarize, LEVELS, local, hhmm, agreement, farLabel } from './engine/engine.js?v=20261202140415';
+import { SKILLS, skillOf, setSkill, skillInfo, criteriaRows } from './engine/skill.js?v=20261202140415';
+import { lineChart, lineChartFull, compass, tideChart, skyChart, nightFacts, nightFull } from './ui/graphics.js?v=20261202140415';
+import { mountMap, latestCloudTime, baseSwitch, ACT_COLOR } from './ui/map.js?v=20261202140415';
+import { buildField, waveWord, MIN_ZOOM } from './ui/quickmaps.js?v=20261202140415';
+import { openViewer } from './ui/viewer.js?v=20261202140415';
+import { sectionsOf } from './activities/hub.js?v=20261202140415';
+import { GUIDES } from './activities/guides.js?v=20261202140415';
+import { diagram } from './ui/diagrams.js?v=20261202140415';
+import { motionPanel, startMotion } from './ui/motion.js?v=20261202140415';
+import { mountHome, judgeFrom } from './ui/home.js?v=20261202140415';
+import { mediaOf, heroHtml, wirePhotos } from './ui/placemedia.js?v=20261202140415';
+import { EASY_ALL, EASY_PILOT, easyCard } from './ui/easy.js?v=20261202140415';
+import { droneGuideHtml, wireDroneGuide } from './ui/droneguide.js?v=20261202140415';
+import { pointCheck, SITE, forcedNote } from './engine/spotcheck.js?v=20261202140415';
+import { gearArt } from './ui/gearart.js?v=20261202140415';
+import { typesOf, myGear, saveGear, overdue, spec } from './gear.js?v=20261202140415';
+import { renderTools, wireTools, TOOLS } from './ui/tools.js?v=20261202140415';
+import { moonPos, gcPos, sunAlt, moonIllum, sunTimes } from './engine/astro.js?v=20261202140415';
 
 const APP_NAME = '액티비티 조건';   // 가칭
-const BUILD = '20261202134955';   // tools/stamp.py 가 올릴 때마다 바꾼다
+const BUILD = '20261202140415';   // tools/stamp.py 가 올릴 때마다 바꾼다
 
 const $app = document.getElementById('app');
 const FRESH_MIN = 60;
@@ -1257,8 +1257,12 @@ async function mountDetail(root, p, a) {
   host.style.display = 'contents';
 
   let rendered = false, rendered2 = false, beachHtml = null;
-  const render = () => {
+  // anchor: 누른 줄(날짜 줄·시간 막대·쉽게/자세히·기준). 다시 그린 뒤에도 그 줄이 화면의 같은 높이에 있게 한다
+  // (위쪽 내용 길이가 날마다 달라도 누른 줄이 밀리지 않게). 날짜 줄 가로 위치도 그대로.
+  const render = (anchor = null) => {
     const keepY = window.scrollY;
+    const ancEl = anchor ? host.querySelector(anchor) : null, ancTop = ancEl ? ancEl.getBoundingClientRect().top : null;
+    const daysLeft = host.querySelector('.days')?.scrollLeft || 0;
     const day = days[di];
     const ahead = day.hours.filter(x => x.ms + 3600e3 > Date.now());
     const best = ahead.length ? bestWindow(ahead) : day.best;
@@ -1321,15 +1325,15 @@ async function mountDetail(root, p, a) {
     if (rendered) root.classList.add('settled');
     rendered = true;
     root.classList.toggle('easy-on', !!easy);
-    host.querySelectorAll('[data-ez]').forEach(b => b.onclick = () => { easy = b.dataset.ez === '1'; try { localStorage.setItem('ac:easy', easy ? '1' : '0'); } catch { /* */ } render(); });
+    host.querySelectorAll('[data-ez]').forEach(b => b.onclick = () => { easy = b.dataset.ez === '1'; try { localStorage.setItem('ac:easy', easy ? '1' : '0'); } catch { /* */ } render('.ez-toggle'); });
     host.querySelector('[data-ez-more]')?.addEventListener('click', () => { easy = false; pane = 'why'; render(); requestAnimationFrame(() => host.querySelector('nav.panes')?.scrollIntoView({ behavior: 'smooth', block: 'start' })); });
     host.querySelectorAll('[data-pane-btn]').forEach(b => b.onclick = () => { pane = b.dataset.paneBtn; showPane(); });
     showPane(true);   // 그 자리에서 바로(한 박자 늦으면 모든 칸이 잠깐 펼쳐졌다 접히며 화면이 튄다)
-    host.querySelectorAll('[data-day]').forEach(b => b.onclick = () => { di = +b.dataset.day; hi = null; render(); });
+    host.querySelectorAll('[data-day]').forEach(b => b.onclick = () => { di = +b.dataset.day; hi = null; render('.days'); });
     host.querySelectorAll('.check.gauged [data-gate]').forEach(li => li.onclick = () => { const d = host.querySelectorAll('details.gate')[+li.dataset.gate]; if (!d) return; d.open = true; if (pane !== 'all' && pane !== 'why') { pane = 'why'; showPane(); } d.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
-    host.querySelectorAll('[data-skill]').forEach(b => b.onclick = () => { setSkill(a.id, b.dataset.skill); const keep = di; days = buildDays(a, data, pl); di = Math.min(keep, days.length - 1); render(); });
+    host.querySelectorAll('[data-skill]').forEach(b => b.onclick = () => { setSkill(a.id, b.dataset.skill); const keep = di; days = buildDays(a, data, pl); di = Math.min(keep, days.length - 1); render('.v-skill'); });
     host.querySelector('[data-crit]')?.addEventListener('click', () => { const c = host.querySelector('#crit'); if (!c) return; c.open = true; if (pane !== 'all' && pane !== 'why') { pane = 'why'; showPane(); } c.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
-    host.querySelectorAll('[data-hr]').forEach(b => b.onclick = () => { hi = +b.dataset.hr; render(); });
+    host.querySelectorAll('[data-hr]').forEach(b => b.onclick = () => { hi = +b.dataset.hr; render('.profile .bars'); });
     // 그림마다 크게 보기
     wireShoot();
     wireDroneGuide(host);
@@ -1352,7 +1356,11 @@ async function mountDetail(root, p, a) {
     // 해수욕장 예보: 한 번 받은 내용은 기억해서 다시 그릴 때 바로 넣는다(늦게 끼어들어 화면이 밀리지 않게)
     if (['diving', 'scuba', 'surf', 'fishing'].includes(a.id)) { const sl = host.querySelector('#slot-beach'); if (beachHtml != null) { if (sl && beachHtml) sl.innerHTML = beachHtml; } else beachPanel(p).then(h => { beachHtml = h || ''; const s2 = host.querySelector('#slot-beach'); if (s2 && h) s2.innerHTML = h; }); }
     // 다시 그린 뒤 스크롤 위치를 그대로(같은 틀에서 그 자리 유지)
-    if (rendered2) { window.scrollTo(0, keepY); requestAnimationFrame(() => window.scrollTo(0, keepY)); }
+    if (rendered2) {
+      const dl = host.querySelector('.days'); if (dl) dl.scrollLeft = daysLeft;
+      const fix = () => { const el = anchor ? host.querySelector(anchor) : null; if (el && ancTop != null) window.scrollBy(0, el.getBoundingClientRect().top - ancTop); else window.scrollTo(0, keepY); };
+      fix(); requestAnimationFrame(fix);
+    }
     rendered2 = true;
     updateOverlays(h);
   };
@@ -1446,7 +1454,7 @@ async function mountDetail(root, p, a) {
       </div>
       <p class="note">선택한 시간의 하늘입니다. 지평선 아래 흙빛 부분은 땅에 가려 보이지 않는 하늘입니다. 카메라 보기는 휴대폰에서 방향 센서와 카메라 허락이 필요하며, 나침반 오차로 몇 도 어긋날 수 있습니다. 별 배경: NASA/GSFC Scientific Visualization Studio, Gaia DR2: ESA/Gaia/DPAC.</p>`;
     const wrap = skyEl.querySelector('.skywrap'), box = skyEl.querySelector('.sky3d');
-    import('./ui/sky3d.js?v=20261202134955').then(m => m.mountSky(box, { lat: p.lat, lon: p.lon, ms: curMs }))
+    import('./ui/sky3d.js?v=20261202140415').then(m => m.mountSky(box, { lat: p.lat, lon: p.lon, ms: curMs }))
       .then(c => { box.querySelector('.skel')?.remove(); skyCtl = c; c.setTime(curMs); })
       .catch(() => { skyFailed = true; skyEl.remove(); skyEl = null; render(); });
     const modeBtns = skyEl.querySelectorAll('[data-mode]');
