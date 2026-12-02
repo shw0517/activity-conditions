@@ -40,13 +40,13 @@ export async function buildField(kind, b0) {
   const key = `${kind}:${[b.w, b.e, b.s, b.n].map(x => x.toFixed(2)).join(',')}`;
   if (cache.has(key)) return cache.get(key);
   const { out, box, dx, dy } = cells(b);
-  let vals;
+  let vals; const dirs = [];
   if (kind === 'star') {
     const r = await fetch(`https://api.open-meteo.com/v1/forecast?${q(out)}&hourly=cloud_cover&forecast_days=2&timezone=auto`);
     if (!r.ok) throw new Error('구름 예보를 받지 못했습니다.');
     vals = asList(await r.json()).map(d => { const h = d?.hourly; if (!h) return null; const i = h.time.findIndex(t => t.endsWith('T23:00')); return h.cloud_cover[i] ?? null; });
   } else {
-    const r = await fetch(`https://marine-api.open-meteo.com/v1/marine?${q(out)}&hourly=wave_height&forecast_days=2&timezone=auto&cell_selection=sea`);
+    const r = await fetch(`https://marine-api.open-meteo.com/v1/marine?${q(out)}&hourly=wave_height,wave_direction&forecast_days=2&timezone=auto&cell_selection=sea`);
     if (!r.ok) throw new Error('바다 예보를 받지 못했습니다.');
     vals = asList(await r.json()).map((d, k) => {
       const h = d?.hourly, c = out[k]; if (!h) return null;
@@ -54,13 +54,14 @@ export async function buildField(kind, b0) {
       const now = new Date(Date.now() + d.utc_offset_seconds * 1000), H = now.getUTCHours();
       const keyT = H >= 6 && H < 18 ? `${now.toISOString().slice(0, 11)}${String(H).padStart(2, '0')}:00` : null;
       const i = keyT ? h.time.indexOf(keyT) : h.time.findIndex((t, j) => j > 12 && t.endsWith('T12:00'));
+      dirs[k] = h.wave_direction?.[i] ?? null;
       return h.wave_height[i] ?? null;
     });
   }
   const url = kind === 'star'
     ? paint(vals, v => [255, 255, 255, Math.round(Math.min(0.9, v / 100) * 235)])
     : paint(vals, v => [...WAVE_STEPS.find(s => v <= s[0])[1], 200]);
-  const f = { ...box, url, vals, kind, dx, dy,
+  const f = { ...box, url, vals, dirs, kind, dx, dy, cols: COLS, rows: ROWS,
     at(lat, lon) {
       const c = Math.floor((lon - box.w) / dx), r = Math.floor((box.n - lat) / dy);
       if (c < 0 || r < 0 || c >= COLS || r >= ROWS) return null;

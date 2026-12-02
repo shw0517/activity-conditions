@@ -4,7 +4,8 @@
 //  ar    카메라로 보기: 폰 방향 센서로 하늘을 돌리고 뒤 카메라 화면 위에 겹친다.
 // 지평선 아래(지구 반대편 하늘)는 흙빛으로 가라앉혀 보여 준다.
 // 별 배경: NASA SVS Deep Star Maps 2020(적경·적위, 0h 가운데, 적경은 왼쪽으로 증가). three.js(MIT).
-import { galacticToHorizon } from '../engine/astro.js?v=20261202092950';
+import { galacticToHorizon } from '../engine/astro.js?v=20261202101911';
+import { horizonProfile } from '../engine/horizon.js?v=20261202101911';
 
 const THREE_URL = 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
 const D = Math.PI / 180;
@@ -23,6 +24,16 @@ function label(THREE, text, color, size = 64) {
   const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthTest: false, transparent: true }));
   s.scale.set(26, 6.5, 1); s.renderOrder = 5;
   return s;
+}
+// 달: 오늘 위상대로 밝은 부분을 그린다(phase 0 = 삭, 180 = 보름; 차는 달은 오른쪽이 밝다)
+function drawMoon(g, phase) {
+  const c = 64, r = 46, k = Math.cos(phase * D), waxing = phase < 180;
+  g.clearRect(0, 0, 128, 128);
+  g.fillStyle = 'rgba(70,76,84,.55)'; g.beginPath(); g.arc(c, c, r, 0, Math.PI * 2); g.fill();
+  g.save(); if (!waxing) { g.translate(128, 0); g.scale(-1, 1); }
+  g.fillStyle = '#f3f0e4'; g.beginPath(); g.arc(c, c, r, -Math.PI / 2, Math.PI / 2, false);
+  g.ellipse(c, c, Math.max(0.01, Math.abs(k) * r), r, 0, Math.PI / 2, k > 0 ? -Math.PI / 2 : Math.PI * 1.5, k > 0);
+  g.fill(); g.restore();
 }
 function disc(THREE, color, r, ring = false) {
   const c = document.createElement('canvas'); c.width = c.height = 128;
@@ -83,6 +94,18 @@ export async function mountSky(el, { lat, lon, ms }) {
     l.renderOrder = 3; scene.add(l); return l;
   };
   const horizon = ring(0, 0xd7c9a8, 0.95);
+  // 실제 산 능선(지형 자료로 계산): 하늘을 가리는 만큼 어둡게 세운다
+  const ridge = new THREE.Group(); scene.add(ridge);
+  horizonProfile(lat, lon).then(prof => {
+    if (!prof || Math.max(...prof) < 0.3) return;
+    const N = prof.length, pos = [], top = [], idx = [];
+    for (let i = 0; i <= N; i++) { const az = (i % N) * 5, alt = Math.max(0, prof[i % N]); const a = vec(THREE, alt, az, 95), b = vec(THREE, -4, az, 95); pos.push(a.x, a.y, a.z, b.x, b.y, b.z); top.push(vec(THREE, alt, az, 94.8)); }
+    for (let i = 0; i < N; i++) { const a = i * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx);
+    const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: 0x0a0e12, side: THREE.DoubleSide, transparent: true, opacity: 0.97, depthWrite: false })); m.renderOrder = 3; ridge.add(m);
+    const l = new THREE.Line(new THREE.BufferGeometry().setFromPoints(top), new THREE.LineBasicMaterial({ color: 0x8fb3c2, transparent: true, opacity: 0.85 })); l.renderOrder = 3; ridge.add(l);
+    ridge.userData.ok = true; ridge.visible = mode !== 'dome'; draw();
+  }).catch(() => {});
   const rings = [ring(30, 0xbdc1c6, 0.16), ring(60, 0xbdc1c6, 0.16)];
   const cards = DIRS.map((t, k) => { const s = label(THREE, t, k % 2 ? '#bdc1c6' : '#ffffff', k % 2 ? 44 : 60); s.position.copy(vec(THREE, 3, k * 45, 90)); scene.add(s); return s; });
 
@@ -99,7 +122,10 @@ export async function mountSky(el, { lat, lon, ms }) {
   me.position.y = 3.5; dome.add(me);
   let bandUp, bandDown;
 
-  const moon = disc(THREE, COL.moon, 40); moon.scale.set(5, 5, 1); scene.add(moon);
+  const moonCv = document.createElement('canvas'); moonCv.width = moonCv.height = 128; const moonG = moonCv.getContext('2d'); drawMoon(moonG, 180);
+  const moonTex = new THREE.CanvasTexture(moonCv); moonTex.colorSpace = THREE.SRGBColorSpace;
+  const moon = new THREE.Sprite(new THREE.SpriteMaterial({ map: moonTex, depthTest: false, transparent: true })); moon.renderOrder = 4; moon.scale.set(7, 7, 1); scene.add(moon);
+  let moonPh = -999;
   const moonL = label(THREE, '달', COL.moon, 48); scene.add(moonL);
   const gc = disc(THREE, COL.gc, 40, true); gc.scale.set(7, 7, 1); scene.add(gc);
   const gcL = label(THREE, '은하수 중심', COL.gc, 48); scene.add(gcL);
@@ -159,7 +185,8 @@ export async function mountSky(el, { lat, lon, ms }) {
     t0 = tms; const t = new Date(tms);
     sky.matrix.makeBasis(horiz(0, 0, t), horiz(0, 90, t), horiz(6, 0, t)); sky.matrixWorldNeedsUpdate = true;
     const mEq = A.Equator('Moon', t, obs, true, true), mh = A.Horizon(t, obs, mEq.ra, mEq.dec, 'normal');
-    moon.userData.base = 0.35 + A.Illumination('Moon', t).phase_fraction * 0.65;
+    moon.userData.base = 1;
+    const ph = A.MoonPhase(t); if (Math.abs(ph - moonPh) > 1.5) { moonPh = ph; drawMoon(moonG, ph); moonTex.needsUpdate = true; }
     place(moon, moonL, mh.altitude, mh.azimuth, 4);
     const g = A.Horizon(t, obs, 17.7611, -29.0078, 'normal');
     place(gc, gcL, g.altitude, g.azimuth, 5);
@@ -173,7 +200,7 @@ export async function mountSky(el, { lat, lon, ms }) {
     mode = m;
     const domeOn = m === 'dome', arOn = m === 'ar';
     dome.visible = domeOn;
-    sky.visible = !domeOn; below.visible = !domeOn; glow.visible = !domeOn; rings.forEach(r => (r.visible = !domeOn));
+    sky.visible = !domeOn; below.visible = !domeOn; glow.visible = !domeOn; rings.forEach(r => (r.visible = !domeOn)); ridge.visible = !domeOn;
     skyMat.opacity = arOn ? 0.45 : 1;
     below.material.opacity = arOn ? 0.25 : 0.72;
     renderer.setClearColor(0x05070b, arOn ? 0 : 1);

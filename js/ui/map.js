@@ -145,6 +145,8 @@ export async function mountMap(el, { places = [], dark, onPick, onPlace, center,
     map.addLayer({ id: 'sky-dot', type: 'circle', source: 'sky-anim', paint: { 'circle-radius': 7, 'circle-color': ['get', 'color'], 'circle-blur': 0.2, 'circle-stroke-width': 2, 'circle-stroke-color': '#0b1118' } });
     map.addLayer({ id: 'sky-now', type: 'circle', source: 'sky', filter: ['==', ['get', 'k'], 'now'], paint: { 'circle-radius': 9, 'circle-color': ['get', 'color'], 'circle-stroke-width': 3, 'circle-stroke-color': '#ffffff' } });
     map.addLayer({ id: 'sky-text', type: 'symbol', source: 'sky', filter: ['has', 'text'], layout: { 'text-field': ['get', 'text'], 'text-size': ['get', 'size'], 'text-font': ['Noto Sans Bold'], 'text-offset': ['get', 'off'], 'text-allow-overlap': true, 'text-ignore-placement': true }, paint: { 'text-color': ['get', 'color'], 'text-halo-color': base === 'light' ? '#ffffff' : '#0b1118', 'text-halo-width': 2 } });
+    if (!map.getSource('field-flow')) map.addSource('field-flow', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+    map.addLayer({ id: 'field-flow', type: 'line', source: 'field-flow', layout: { 'line-cap': 'round' }, paint: { 'line-color': '#ffffff', 'line-width': 1.6, 'line-opacity': ['get', 'o'] } });
     map.addLayer({ id: 'dirs-label', type: 'symbol', source: 'dirs', filter: ['==', ['get', 'end'], true], layout: {
       'text-field': ['get', 'label'], 'text-size': 13, 'text-font': ['Noto Sans Bold'], 'text-offset': [0, -0.9], 'text-allow-overlap': true },
       paint: { 'text-color': ['get', 'color'], 'text-halo-color': base === 'light' ? '#ffffff' : '#111111', 'text-halo-width': 2 } });
@@ -194,10 +196,11 @@ export async function mountMap(el, { places = [], dark, onPick, onPlace, center,
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const step = now => {
       if (!map.getSource('dirs-flow') || !el.isConnected) return;
-      const tt = still ? 0.3 : (now - flowT0) / 1000;
+      const tt = still ? 0.3 : (now - flowT0) / 1000, dt = Math.min(0.05, (now - (step.last || now)) / 1000); step.last = now;
       map.getSource('dirs-flow').setData({ type: 'FeatureCollection', features: flowFeatures(tt) });
       map.getSource('sky-anim')?.setData({ type: 'FeatureCollection', features: skyAnim(tt) });
-      if (!still && flowVisible && (lastDirs || skyState)) flowRaf = requestAnimationFrame(step);
+      const ff = still ? [] : fieldFlow(dt); map.getSource('field-flow')?.setData({ type: 'FeatureCollection', features: ff });
+      if (!still && flowVisible && (lastDirs || skyState || fp)) flowRaf = requestAnimationFrame(step);
     };
     flowRaf = requestAnimationFrame(step);
   }
@@ -304,6 +307,26 @@ export async function mountMap(el, { places = [], dark, onPick, onPlace, center,
       map.fitBounds([[b[0], b[1]], [b[2], b[3]]], { padding: { top: 70, bottom: 70, left: 40, right: 40 }, maxZoom: 11, duration: 0 });
     }
   }
+  // 바다 상태 지도: 너울이 나아가는 쪽으로 흐르는 결(바다 칸에서만). 높을수록 빠르고 길다.
+  let fp = null;
+  function fieldFlow(dt) {
+    const f = field;
+    if (!f || f.kind !== 'sea' || overlay !== 'sea' || !f.dirs?.length) { fp = null; return []; }
+    const cellOf = (lon, lat) => { const c = Math.floor((lon - f.w) / f.dx), r = Math.floor((f.n - lat) / f.dy); return c < 0 || r < 0 || c >= f.cols || r >= f.rows ? -1 : r * f.cols + c; };
+    const spawn = p => { for (let k = 0; k < 12; k++) { const lon = f.w + Math.random() * (f.e - f.w), lat = f.s + Math.random() * (f.n - f.s), i = cellOf(lon, lat); if (i >= 0 && f.vals[i] != null && f.dirs[i] != null) { p.lon = lon; p.lat = lat; p.life = 0.5 + Math.random(); return; } } p.life = 0; };
+    if (!fp || fp.f !== f) { fp = { f, P: Array.from({ length: 110 }, () => { const p = {}; spawn(p); p.life *= Math.random(); return p; }) }; }
+    const out = [];
+    for (const p of fp.P) {
+      const i = cellOf(p.lon, p.lat);
+      if (p.life <= 0 || i < 0 || f.vals[i] == null) { spawn(p); continue; }
+      const h = f.vals[i], to = (f.dirs[i] + 180) * Math.PI / 180, sp = (0.12 + Math.min(3, h) * 0.22) * dt;
+      const ex = Math.sin(to), ny = Math.cos(to);
+      p.lon += ex * f.dx * sp; p.lat += ny * f.dy * sp; p.life -= dt * 0.5;
+      const L = 0.18 + Math.min(3, h) * 0.12;
+      out.push({ type: 'Feature', properties: { o: Math.min(1, p.life * 1.5) * 0.6 }, geometry: { type: 'LineString', coordinates: [[p.lon - ex * f.dx * L, p.lat - ny * f.dy * L], [p.lon, p.lat]] } });
+    }
+    return out;
+  }
   let dirsFitted = false, skyState = null, skyFitted = false;
   const skyPt = q => dest(skyState.c.lat, skyState.c.lon, q.az, skyState.R * (1 - Math.max(0, q.alt) / 90));
   function drawSky() {
@@ -322,7 +345,7 @@ export async function mountMap(el, { places = [], dark, onPick, onPlace, center,
       const flush = () => { if (seg.length > 1) F.push({ type: 'Feature', properties: { k: 'path', color: P.color, key: P.key }, geometry: { type: 'LineString', coordinates: seg } }); seg = []; };
       P.pts.forEach(q => { if (q.alt > 0) seg.push(skyPt(q)); else flush(); }); flush();
       P.pts.forEach((q, n) => { if (q.alt > 0 && q.h != null && n % 2 === 0) { F.push({ type: 'Feature', properties: { k: 'tick', color: P.color }, geometry: { type: 'Point', coordinates: skyPt(q) } }); F.push({ type: 'Feature', properties: { text: `${q.h}시`, color: P.color, size: 11, off: [0, 1.1] }, geometry: { type: 'Point', coordinates: skyPt(q) } }); } });
-      if (P.now && P.now.alt > 0) { F.push({ type: 'Feature', properties: { k: 'now', color: P.color }, geometry: { type: 'Point', coordinates: skyPt(P.now) } }); F.push({ type: 'Feature', properties: { text: P.now.text, color: P.color, size: 13, off: [0, -1.5] }, geometry: { type: 'Point', coordinates: skyPt(P.now) } }); }
+      if (P.now && P.now.alt > 0) F.push({ type: 'Feature', properties: { text: P.now.text, color: P.color, size: 12, off: [0, -2.4] }, geometry: { type: 'Point', coordinates: skyPt(P.now) } });
     }
     map.getSource('sky').setData({ type: 'FeatureCollection', features: F });
   }
@@ -350,8 +373,8 @@ export async function mountMap(el, { places = [], dark, onPick, onPlace, center,
       if (b === base) return;
       base = b; map.setStyle(STYLES[b], { diff: false });
     },
-    setOverlay(o) { overlay = o; ready.then(() => { applyOverlay(); if (satOn) vis('sat', true); }); },
-    setField(f) { ready.then(() => placeField(f)); },
+    setOverlay(o) { overlay = o; ready.then(() => { applyOverlay(); if (satOn) vis('sat', true); fieldFlow(0); tickFlow(); }); },
+    setField(f) { ready.then(() => { placeField(f); fp = null; fieldFlow(0); tickFlow(); }); },
     setGrid(features) { gridData = { type: 'FeatureCollection', features }; ready.then(() => map.getSource('grid')?.setData(gridData)); },
     setCloudTime(ms) { cloudTime = ms; ready.then(() => { for (const id of CLOUD_IDS) map.getSource(id)?.setTiles(cloudTiles(id, iso10(ms))); }); },
     async loadStorms() { const f = await storms().catch(() => []); stormData = { type: 'FeatureCollection', features: f }; await ready; map.getSource('storms')?.setData(stormData); return f; },
@@ -371,6 +394,7 @@ export async function mountMap(el, { places = [], dark, onPick, onPlace, center,
     setDirections(c, dirs) { lastDirs = { c, dirs }; ready.then(() => setDirs(c, dirs)); },
     // paths: [{ key, label, color, pts: [{ ms, az, alt, h }], now: { az, alt, text } }] · R: 지평선 원 반지름(km)
     setSkyPaths(c, paths, R = 26) { skyState = { c, paths, R }; ready.then(() => { drawSky(); tickFlow(); if (!skyFitted) { skyFitted = true; const n = dest(c.lat, c.lon, 0, R * 1.15), s_ = dest(c.lat, c.lon, 180, R * 1.15), e_ = dest(c.lat, c.lon, 90, R * 1.15), w_ = dest(c.lat, c.lon, 270, R * 1.15); map.fitBounds([[w_[0], s_[1]], [e_[0], n[1]]], { padding: { top: 64, bottom: 64, left: 20, right: 20 }, duration: 0 }); } }); },
+    skyLngLat(az, alt) { return skyState && alt > 0 ? skyPt({ az, alt }) : null; },
     focusSky(key) {
       const P = skyState?.paths.find(x => x.key === key); if (!P) return;
       const at = P.now && P.now.alt > 0 ? skyPt(P.now) : (P.pts.find(q => q.alt > 0) ? skyPt(P.pts.find(q => q.alt > 0)) : [skyState.c.lon, skyState.c.lat]);
