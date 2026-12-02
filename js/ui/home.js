@@ -1,11 +1,11 @@
 // 첫 화면: 지구본에서 장소를 고르고(찍기·지명·주소·좌표) → 확대 전환 → 판정 카드 → 자세히 보기.
 // 지도 스타일은 하나(positron)를 쓰고 다크는 색만 바꾼다(라이트·다크에서 글씨 배치가 같다).
-import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261203083436';
-import { skillInfo } from '../engine/skill.js?v=20261203083436';
-import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261203083436';
-import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261203083436';
-import { mediaOf, photoStrip, wirePhotos } from './placemedia.js?v=20261203083436';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261203083436';
+import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261203085707';
+import { skillInfo } from '../engine/skill.js?v=20261203085707';
+import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261203085707';
+import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261203085707';
+import { mediaOf, photoStrip, wirePhotos } from './placemedia.js?v=20261203085707';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261203085707';
 
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
@@ -107,7 +107,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     <div class="h2" data-state="globe">
       <div class="h2-map" id="h2map" aria-label="지구본. 끌어서 돌리고 눌러서 장소를 고릅니다"></div>
       <div class="h2-scrim" aria-hidden="true"></div>
-      <section class="h2-hero"><p class="eyebrow"><span>01</span> 장소 고르기</p><h1>어디로 갈까요?</h1><p class="lede">지구본을 돌려 눌러도 되고, 지명·주소·좌표로 찾아도 됩니다.</p></section>
+      <section class="h2-hero"><p class="eyebrow"><span>01</span> 포인트 찾기</p><h1>어디로 갈까요?</h1><p class="lede">지구본을 돌려 눌러도 되고, 지명·주소·좌표로 찾아도 됩니다.</p></section>
       <div class="h2-ctl">
         <form class="h2-search" role="search" autocomplete="off"><label>${ico('magnifying-glass')}<input id="h2q" type="search" enterkeyhint="search" placeholder="지명·주소·좌표 (예: 울진, 우도, 33.25 126.56)"></label><ul class="h2-res" id="h2res" hidden></ul></form>
         <nav class="h2-acts" aria-label="종목"></nav>

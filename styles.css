@@ -1435,6 +1435,6 @@ button, a, [role="tab"], [role="radio"], .day, .hr { touch-action: manipulation;
 .hw-grid button:active { transform: scale(.97); }
 .hw-go { width: 100%; margin-top: 16px; height: 48px; border-radius: 12px; background: var(--accent); color: var(--on-accent, #062a27); font: 700 16px var(--font); border: 0; }
 .hw-go:disabled { opacity: .45; }
-.hw-alt { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; margin-top: 10px; }
-.hw-alt button { background: none; border: 0; color: var(--fg-3); font-size: var(--fs-xs); text-decoration: underline; text-underline-offset: 3px; padding: 6px 2px; }
-.hw-note { margin: 4px 0; color: var(--fg-2); font-size: var(--fs-xs); text-align: center; }
+.hw-alt { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 18px; margin-top: 8px; }
+.hw-alt button { background: none; border: 0; color: var(--fg-2); font-size: var(--fs-sm); text-decoration: underline; text-underline-offset: 3px; padding: 10px 4px; min-height: 40px; }
+.hw-note { margin: 4px 0; color: var(--fg-2); font-size: var(--fs-sm); text-align: center; }
