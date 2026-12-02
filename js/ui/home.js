@@ -1,11 +1,11 @@
 // 첫 화면: 지구본에서 장소를 고르고(찍기·지명·주소·좌표) → 확대 전환 → 판정 카드 → 자세히 보기.
 // 지도 스타일은 하나(positron)를 쓰고 다크는 색만 바꾼다(라이트·다크에서 글씨 배치가 같다).
-import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261202144456';
-import { skillInfo } from '../engine/skill.js?v=20261202144456';
-import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261202144456';
-import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261202144456';
-import { mediaOf, photoStrip, wirePhotos } from './placemedia.js?v=20261202144456';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261202144456';
+import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261202145800';
+import { skillInfo } from '../engine/skill.js?v=20261202145800';
+import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261202145800';
+import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261202145800';
+import { mediaOf, photoStrip, wirePhotos } from './placemedia.js?v=20261202145800';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261202145800';
 
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
@@ -132,8 +132,8 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
   // ---------- 종목 ----------
   const drawActs = () => {
     const on = id => acts.some(a => a.id === id);
-    $('.h2-acts').innerHTML = SHOW.map(id => activityById(id)).filter(Boolean).map(a => `<button data-act="${a.id}" class="${on(a.id) ? 'on' : ''}${a.id === act.id && acts.length > 1 ? ' main' : ''}" aria-pressed="${on(a.id)}" style="--ac:${ACT_COLOR[a.id] || 'var(--accent)'}">${on(a.id) ? '<i class="ad"></i>' : ''}${ico(a.icon)}${esc(a.short)}</button>`).join('')
-      + `<span class="h2-acts-hint">${acts.length > 1 ? `${acts.length}개 함께 보기 · <i class="ad multi"></i>흰 점 = 여러 종목 되는 곳` : '여러 개 고를 수 있어요'}</span>`;
+    $('.h2-acts').innerHTML = SHOW.map(id => activityById(id)).filter(Boolean).map(a => `<button data-act="${a.id}" class="${on(a.id) ? 'on' : ''}${a.id === act.id && acts.length > 1 ? ' main' : ''}" aria-pressed="${on(a.id)}" style="--ac:${ACT_COLOR[a.id] || 'var(--accent)'}">${on(a.id) ? '<i class="ad"></i>' : ''}${ico(a.icon)}${esc(a.short)}<small class="cnt" aria-label="장소 ${places.filter(p => fitsOne(a, p)).length}곳">${places.filter(p => fitsOne(a, p)).length}</small></button>`).join('')
+      + `<span class="h2-acts-hint"><b>점 ${places.filter(fitsAny).length}곳</b> · ${acts.length > 1 ? `${acts.length}개 함께 보기 · <i class="ad multi"></i>흰 점 = 여러 종목 되는 곳` : '여러 개 고를 수 있어요'}</span>`;
     $('.h2-acts').querySelectorAll('[data-act]').forEach(b => b.onclick = () => {
       const a = activityById(b.dataset.act);
       if (on(a.id)) { if (acts.length === 1) return; acts = acts.filter(x => x.id !== a.id); if (act.id === a.id) act = acts[0]; }

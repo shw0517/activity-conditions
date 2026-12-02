@@ -605,8 +605,8 @@ input[type=number] { -moz-appearance: textfield; appearance: textfield; }
 .mag picture, .mag img { display: block; width: 100%; }
 .mag img { aspect-ratio: 16 / 9; object-fit: cover; }
 @media (min-width: 700px) { .mag img { aspect-ratio: 21 / 9; } }
-.mag::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,.55) 100%); pointer-events: none; }
-.mag-txt { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; padding: 18px 20px; color: #fff; display: grid; gap: 2px; }
+/* 그림자는 글자 층(.mag-txt)에 같이 둔다: 화면 전환 때 사진과 함께 떠오르게 */
+.mag-txt { position: absolute; inset: 0; z-index: 1; padding: 18px 20px; color: #fff; display: grid; gap: 2px; align-content: end; background: linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,.55) 100%); pointer-events: none; }
 .mag-k { font: 600 12px var(--font); letter-spacing: .12em; text-transform: uppercase; opacity: .8; }
 .mag-k:empty { display: none; }
 .mag h2 { margin: 0; font: 800 clamp(28px, 6vw, 52px)/1.05 var(--font); letter-spacing: -.02em; text-wrap: balance; text-shadow: 0 1px 12px rgba(0,0,0,.25); }
@@ -1280,7 +1280,7 @@ main > * { animation: none; }
   #app:has(.dgrid) { max-width: 1280px; }
   .dgrid { grid-template-columns: minmax(360px, 420px) minmax(0, 1fr); align-items: start; gap: 22px; }
   .dl, .dr { display: grid; gap: 16px; min-width: 0; align-content: start; }
-  .dl { position: sticky; top: 64px; max-height: calc(100dvh - 76px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding-bottom: 8px; }
+  .dl { position: sticky; top: var(--dlt, 64px); padding-bottom: 8px; }   /* 칸 안 스크롤 없음. --dlt는 fitDl()이 칸 높이에 맞춰 정함 */
   .dl .days { margin: 0; padding: 0; flex-wrap: wrap; }
   .dr > * { order: 0; }
   .ez-feel, .ez-two { grid-template-columns: 1fr; }
@@ -1396,3 +1396,20 @@ button, a, [role="tab"], [role="radio"], .day, .hr { touch-action: manipulation;
 @media (min-width: 760px) { .h2-top { top: 14px; right: 284px; height: 44px; align-items: center; } }
 /* 폰 카드 2단계: 판정~날짜 줄만. 안쪽 스크롤 없이 위로 밀면 3단계(가로 사진 줄은 그대로 넘김) */
 @media (max-width: 759px) { .h2[data-stage="1"] .h2-body, .h2[data-stage="2"] .h2-body { overflow: hidden; touch-action: pan-x; } }
+
+/* 활동 화면: 사진이 타일에서 날아와 커지는 동안 제목도 사진 위 층에서 함께 떠오른다(전환이 끝난 뒤 늦게 뜨지 않게) */
+.mag-txt { view-transition-name: act-title; }
+::view-transition-new(act-title) { animation: act-title-in .5s cubic-bezier(.22, 1, .36, 1) both; }
+::view-transition-old(act-title) { animation: act-title-out .18s ease both; }
+@keyframes act-title-in { from { opacity: 0; transform: translateY(10px); } }
+@keyframes act-title-out { to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { ::view-transition-new(act-title), ::view-transition-old(act-title) { animation: none; } }
+/* 광해 지도 단추: 지구본(처음 크기로) 단추 바로 왼쪽, 같은 줄. 지구본 단추가 숨어 있으면 그 자리로 붙는다 */
+.h2-night { top: calc(108px + env(safe-area-inset-top)); right: 64px; transition: right .3s var(--ease), opacity .4s; }
+.h2-reset[hidden] ~ .h2-night { right: 12px; }
+@media (min-width: 760px) { .h2-night { top: 66px; right: 68px; } .h2-reset[hidden] ~ .h2-night { right: 16px; } }
+/* 종목별 장소 수: PC는 단추 옆에 작게, 폰은 단추 줄이 길어지지 않게 숨기고 아래 안내 줄에 합계만 */
+.h2-acts button .cnt { font: 600 11px/1 var(--font); font-variant-numeric: tabular-nums; color: var(--fg-3); padding: 2px 5px; border-radius: 999px; background: color-mix(in srgb, var(--fg) 8%, transparent); }
+.h2-acts button.on .cnt { color: var(--fg-2); }
+.h2-acts-hint b { font-weight: 650; color: var(--fg-2); }
+@media (max-width: 759px) { .h2-acts button:not(.on) .cnt { display: none; } }   /* 폰: 고른 종목에만 숫자(안내 줄 합계는 옆으로 밀어야 보여서) */
