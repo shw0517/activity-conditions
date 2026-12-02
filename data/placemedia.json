@@ -86,13 +86,26 @@
   },
   "photos": [
    {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Chelonia_mydas_%288491998714%29.jpg/960px-Chelonia_mydas_%288491998714%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "page": "https://commons.wikimedia.org/wiki/File:Chelonia_mydas_(8491998714).jpg",
-    "author": "Christian Gloor",
-    "license": "CC BY 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-    "caption": "부나켄의 푸른바다거북",
-    "km": 4.7
+    "url": "https://images.unsplash.com/photo-1696855179895-207976ec1a97?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMDk2NTUwfDB8MXxhbGx8fHx8fHx8fHwxNzk2MTgxOTE3fA&ixlib=rb-4.1.0&q=80&w=1080",
+    "page": "https://unsplash.com/photos/a-green-turtle-swimming-over-a-coral-reef-XDaVYRJ05sg",
+    "author": "Claus Giering",
+    "authorUrl": "https://unsplash.com/@claus_g",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "caption": "부나켄 산호초 위를 헤엄치는 푸른바다거북",
+    "focus": "45% 40%",
+    "src": "unsplash"
+   },
+   {
+    "url": "https://images.unsplash.com/photo-1715899735604-10c58aabd39f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMDk2NTUwfDB8MXxhbGx8fHx8fHx8fHwxNzk2MTgxOTE4fA&ixlib=rb-4.1.0&q=80&w=1080",
+    "page": "https://unsplash.com/photos/an-underwater-view-of-a-coral-reef-in-the-ocean-TZF6RDa9Q4s",
+    "author": "Ricky Beron",
+    "authorUrl": "https://unsplash.com/@nacio1966",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "caption": "부나켄 얕은 산호초 정원",
+    "focus": "50% 60%",
+    "src": "unsplash"
    },
    {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/The_Wall_-_Bunaken%2C_Indonesia_%288086328768%29.jpg/960px-The_Wall_-_Bunaken%2C_Indonesia_%288086328768%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -101,7 +114,19 @@
     "license": "CC BY 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
     "caption": "부나켄 마이크스 포인트 월",
-    "km": 4.6
+    "km": 4.6,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://images.unsplash.com/photo-1600481171699-a5c3359c3aa5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMDk2NTUwfDB8MXxhbGx8fHx8fHx8fHwxNzk2MTgxOTE5fA&ixlib=rb-4.1.0&q=80&w=1080",
+    "page": "https://unsplash.com/photos/green-sea-near-mountain-under-blue-sky-during-daytime-87t_qFNWrmw",
+    "author": "Helen G",
+    "authorUrl": "https://unsplash.com/@helengdesigns",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "caption": "부나켄 앞바다와 마나도 투아 화산섬",
+    "focus": "50% 55%",
+    "src": "unsplash"
    },
    {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Corals_%2831104498462%29.jpg/960px-Corals_%2831104498462%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -110,7 +135,8 @@
     "license": "CC BY 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
     "caption": "부나켄 산호초와 다이버",
-    "km": null
+    "km": null,
+    "focus": "50% 50%"
    }
   ]
  },
@@ -139,22 +165,37 @@
   },
   "photos": [
    {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/2014_11_Moalboal_21_sardine_run_%2816024303526%29.jpg/960px-2014_11_Moalboal_21_sardine_run_%2816024303526%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "page": "https://commons.wikimedia.org/wiki/File:2014_11_Moalboal_21_sardine_run_(16024303526).jpg",
-    "author": "Lakshmi Sawitri",
-    "license": "CC BY 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "url": "https://images.unsplash.com/photo-1697484373501-ed80ff8cca5d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMDk2NTUwfDB8MXxhbGx8fHx8fHx8fHwxNzk2MTgxOTIxfA&ixlib=rb-4.1.0&q=80&w=1080",
+    "page": "https://unsplash.com/photos/a-large-group-of-fish-swimming-in-the-ocean-5raHJCu3GN8",
+    "author": "Claus Giering",
+    "authorUrl": "https://unsplash.com/@claus_g",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
     "caption": "모알보알 정어리 떼(사딘 런)",
-    "km": null
+    "focus": "60% 35%",
+    "src": "unsplash"
    },
    {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Moalboal_sardine_run_%26_sea_turtle_17.jpg/960px-Moalboal_sardine_run_%26_sea_turtle_17.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "page": "https://commons.wikimedia.org/wiki/File:Moalboal_sardine_run_%26_sea_turtle_17.jpg",
-    "author": "Jhe098",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "caption": "모알보알 거북과 스노클러",
-    "km": null
+    "url": "https://images.unsplash.com/photo-1573551089778-46a7abc39d9f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMDk2NTUwfDB8MXxhbGx8fHx8fHx8fHwxNzk2MTgxOTIwfA&ixlib=rb-4.1.0&q=80&w=1080",
+    "page": "https://unsplash.com/photos/brown-sea-turtle-iRgbLpf50IE",
+    "author": "Olga ga",
+    "authorUrl": "https://unsplash.com/@olgaga",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "caption": "모알보알 얕은 바다의 푸른바다거북",
+    "focus": "50% 50%",
+    "src": "unsplash"
+   },
+   {
+    "url": "https://images.unsplash.com/photo-1578721730435-453c4055edef?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMDk2NTUwfDB8MXxhbGx8fHx8fHx8fHwxNzk2MTgxOTI1fA&ixlib=rb-4.1.0&q=80&w=1080",
+    "page": "https://unsplash.com/photos/brown-sea-turtle-42yTnDolMW4",
+    "author": "Vladislav S",
+    "authorUrl": "https://unsplash.com/@moalboaladventures",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "caption": "파낙사마 산호 위에서 쉬는 푸른바다거북",
+    "focus": "45% 50%",
+    "src": "unsplash"
    },
    {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Moalboal_sardine_run_%26_sea_turtle_05.jpg/960px-Moalboal_sardine_run_%26_sea_turtle_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -163,16 +204,19 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "caption": "파낙사마 월을 따라 흐르는 정어리 떼",
-    "km": null
+    "km": null,
+    "focus": "50% 50%"
    },
    {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Pescador_Island_%28Unsplash%29.jpg/960px-Pescador_Island_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "page": "https://commons.wikimedia.org/wiki/File:Pescador_Island_(Unsplash).jpg",
+    "url": "https://images.unsplash.com/photo-1495162048225-6b3b37b8a69e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMDk2NTUwfDB8MXxhbGx8fHx8fHx8fHwxNzk2MTgxOTIzfA&ixlib=rb-4.1.0&q=80&w=1080",
+    "page": "https://unsplash.com/photos/aerial-photography-of-several-white-boats-near-island-oO7d1Q9mJZQ",
     "author": "Ken Suarez",
-    "license": "CC0",
-    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "caption": "페스카도르섬(위에서 본 모습)",
-    "km": null
+    "authorUrl": "https://unsplash.com/@kensuarez",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "caption": "페스카도르섬과 다이빙 보트(위에서 본 모습)",
+    "focus": "45% 50%",
+    "src": "unsplash"
    }
   ]
  },
@@ -201,22 +245,46 @@
   },
   "photos": [
    {
+    "url": "https://images.unsplash.com/photo-1574244980072-fe5f32c4676b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMDk2NTUwfDB8MXxhbGx8fHx8fHx8fHwxNzk2MTgxOTMwfA&ixlib=rb-4.1.0&q=80&w=1080",
+    "page": "https://unsplash.com/photos/underwater-photo-of-seaweeds-Bq8LJBue4vY",
+    "author": "Olga ga",
+    "authorUrl": "https://unsplash.com/@olgaga",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "caption": "발리카삭 월의 연산호",
+    "focus": "40% 50%",
+    "src": "unsplash"
+   },
+   {
+    "url": "https://images.unsplash.com/photo-1574249292777-391006cfa6c6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMDk2NTUwfDB8MXxhbGx8fHx8fHx8fHwxNzk2MTgxOTI5fA&ixlib=rb-4.1.0&q=80&w=1080",
+    "page": "https://unsplash.com/photos/person-diving-underwater-IQMCYVVa2Wc",
+    "author": "Olga ga",
+    "authorUrl": "https://unsplash.com/@olgaga",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "caption": "발리카삭에서 다이빙하는 다이버",
+    "focus": "55% 50%",
+    "src": "unsplash"
+   },
+   {
+    "url": "img/places/balicasag-1.jpg",
+    "page": "https://pixabay.com/photos/philippine-crab-boat-732812/",
+    "author": "iricoyh",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "발리카삭 해변의 방카(아웃리거 보트)",
+    "focus": "50% 60%",
+    "src": "pixabay"
+   },
+   {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Balicasag_Marine_Sanctuary%2C_Bohol%2C_Philippines_02.jpg/960px-Balicasag_Marine_Sanctuary%2C_Bohol%2C_Philippines_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "page": "https://commons.wikimedia.org/wiki/File:Balicasag_Marine_Sanctuary,_Bohol,_Philippines_02.jpg",
     "author": "Marie Antoinette Calvez",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "caption": "발리카삭 해양보호구역 얕은 바다",
-    "km": null
-   },
-   {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Balicasag_Island%2C_Panglao%2C_Bohol.jpg/960px-Balicasag_Island%2C_Panglao%2C_Bohol.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "page": "https://commons.wikimedia.org/wiki/File:Balicasag_Island,_Panglao,_Bohol.jpg",
-    "author": "Ric V Obedencio",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "caption": "발리카삭섬 백사장",
-    "km": null
+    "km": null,
+    "focus": "50% 60%"
    }
   ]
  },
@@ -245,13 +313,34 @@
   },
   "photos": [
    {
+    "url": "img/places/anbandegi-1.jpg",
+    "page": "https://pixabay.com/photos/anbandegi-gangneung-korea-4959758/",
+    "author": "YHBae",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "해 질 녘 안반데기 배추밭과 풍력발전기(겨울)",
+    "focus": "65% 50%",
+    "src": "pixabay"
+   },
+   {
+    "url": "img/places/anbandegi-2.jpg",
+    "page": "https://pixabay.com/photos/anbandegi-gangneung-fog-2431163/",
+    "author": "02kim_",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "안개 낀 아침 안반데기",
+    "focus": "50% 60%",
+    "src": "pixabay"
+   },
+   {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/20200711_162940_items_places_in_south_korea_IMG_3402.jpg/960px-20200711_162940_items_places_in_south_korea_IMG_3402.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "page": "https://commons.wikimedia.org/wiki/File:20200711_162940_items_places_in_south_korea_IMG_3402.jpg",
     "author": "Choi Kwang-mo",
     "license": "CC0",
     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
     "caption": "안반데기 고랭지 배추밭과 풍력발전기(7월, 흐린 날)",
-    "km": 0.4
+    "km": 0.4,
+    "focus": "50% 50%"
    }
   ]
  },
@@ -276,13 +365,24 @@
   },
   "photos": [
    {
+    "url": "img/places/misiryeong-old-road-1.jpg",
+    "page": "https://pixabay.com/photos/korea-gangwon-do-sokcho-mt-seolark-4353331/",
+    "author": "coffeeNwaffle",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "울산바위 위 은하수(설악산·속초, 촬영 지점 표기 없음)",
+    "focus": "50% 55%",
+    "src": "pixabay"
+   },
+   {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/20160714_Ulsanbawi_Rock_as_seen_from_the_Misiryeong_Ridge.jpg/960px-20160714_Ulsanbawi_Rock_as_seen_from_the_Misiryeong_Ridge.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "page": "https://commons.wikimedia.org/wiki/File:20160714_Ulsanbawi_Rock_as_seen_from_the_Misiryeong_Ridge.jpg",
     "author": "Misiryeong",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "caption": "미시령 옛길에서 본 울산바위(낮)",
-    "km": null
+    "km": null,
+    "focus": "50% 50%"
    }
   ]
  },
@@ -317,7 +417,8 @@
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "caption": "인구·죽도 해변 일대(죽도 옆)",
-    "km": 0.6
+    "km": 0.6,
+    "focus": "50% 50%"
    }
   ]
  },
@@ -346,13 +447,34 @@
   },
   "photos": [
    {
+    "url": "img/places/yangbangsan-1.jpg",
+    "page": "https://pixabay.com/photos/landscape-mountain-range-paragliding-3629311/",
+    "author": "sunset_winter_mountain",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "단양 활공장에서 내려다본 산줄기와 패러글라이더",
+    "focus": "45% 45%",
+    "src": "pixabay"
+   },
+   {
+    "url": "img/places/yangbangsan-2.jpg",
+    "page": "https://pixabay.com/photos/paragliding-flight-sports-wind-air-3626202/",
+    "author": "sunset_winter_mountain",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "단양 활공장 이륙장의 패러글라이더",
+    "focus": "50% 45%",
+    "src": "pixabay"
+   },
+   {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Paragliders_in_Danyang.jpg/960px-Paragliders_in_Danyang.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "page": "https://commons.wikimedia.org/wiki/File:Paragliders_in_Danyang.jpg",
     "author": "Douglas Perkins",
     "license": "CC BY 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
     "caption": "단양 남한강 위 패러글라이더",
-    "km": null
+    "km": null,
+    "focus": "50% 50%"
    }
   ]
  },
@@ -404,7 +526,8 @@
     "license": "CC BY 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
     "caption": "설악동 일대 설악산 계곡과 봉우리(야영장에서 약 1km)",
-    "km": 1.2
+    "km": 1.2,
+    "focus": "50% 50%"
    },
    {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/%EC%84%A4%EC%95%85%EC%82%B0.jpg/960px-%EC%84%A4%EC%95%85%EC%82%B0.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -413,7 +536,8 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "caption": "설악산 소나무와 암봉(야영장에서 약 0.4km)",
-    "km": 0.4
+    "km": 0.4,
+    "focus": "50% 50%"
    }
   ]
  }

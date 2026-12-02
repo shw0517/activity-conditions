@@ -5,7 +5,8 @@ let P;
 export const loadMedia = () => (P ||= fetch(`data/placemedia.json?v=${V}`).then(r => (r.ok ? r.json() : {})).catch(() => ({})));
 export const mediaOf = async id => (id && !String(id).startsWith('pt:') ? (await loadMedia())[id] || null : null);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const credit = ph => `${esc(ph.author || '')}${ph.license ? ` · ${esc(ph.license)}` : ''}`;
+// 출처 표기: Unsplash는 "작가 / Unsplash"(작가·사진 링크), 나머지는 작가 · 라이선스
+const credit = ph => (/unsplash/i.test(ph.license || '') ? `${esc(ph.author || '')} / Unsplash` : /pixabay/i.test(ph.license || '') ? `${esc(ph.author || '')} / Pixabay` : `${esc(ph.author || '')}${ph.license ? ` · ${esc(ph.license)}` : ''}`);
 
 // 가로 사진 줄(구글 지도처럼). 누르면 크게.
 const fpos = x => (x?.focus ? ` style="object-position:${esc(x.focus)}"` : '');
@@ -42,7 +43,7 @@ export function wirePhotos(root, m) {
 export function openPhotos(ph, i = 0) {
   const ov = document.createElement('div'); ov.className = 'pm-box'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', '사진');
   const draw = () => { const x = ph[i]; ov.innerHTML = `<button class="pm-x" aria-label="닫기"><i class="ph ph-x"></i></button>
-    <figure><img src="${esc(x.url)}" alt="${esc(x.caption || '')}"><figcaption><b>${esc(x.caption || '')}</b><a href="${esc(x.page)}" target="_blank" rel="noopener">${credit(x)} · 원본</a><span>${i + 1} / ${ph.length}</span></figcaption></figure>
+    <figure><img src="${esc(x.url)}" alt="${esc(x.caption || '')}"><figcaption><b>${esc(x.caption || '')}</b>${x.authorUrl ? `<a href="${esc(x.authorUrl)}" target="_blank" rel="noopener">${esc(x.author || '')}</a>` : ''}<a href="${esc(x.page)}" target="_blank" rel="noopener">${credit(x)} · 원본</a><span>${i + 1} / ${ph.length}</span></figcaption></figure>
     ${ph.length > 1 ? '<button class="pm-nav prev" aria-label="이전"><i class="ph ph-caret-left"></i></button><button class="pm-nav next" aria-label="다음"><i class="ph ph-caret-right"></i></button>' : ''}`;
     ov.querySelector('.pm-x').onclick = close; ov.querySelector('.prev')?.addEventListener('click', e => { e.stopPropagation(); i = (i - 1 + ph.length) % ph.length; draw(); }); ov.querySelector('.next')?.addEventListener('click', e => { e.stopPropagation(); i = (i + 1) % ph.length; draw(); }); };
   const key = e => { if (e.key === 'Escape') close(); if (e.key === 'ArrowRight' && ph.length > 1) { i = (i + 1) % ph.length; draw(); } if (e.key === 'ArrowLeft' && ph.length > 1) { i = (i - 1 + ph.length) % ph.length; draw(); } };
