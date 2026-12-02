@@ -1380,3 +1380,13 @@ button, a, [role="tab"], [role="radio"], .day, .hr { touch-action: manipulation;
 .h2-acts button .ad, .h2-acts-hint .ad { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--ac, var(--accent)); box-shadow: 0 0 0 2px color-mix(in srgb, var(--ac, var(--accent)) 25%, transparent); flex: 0 0 auto; }
 .h2-acts button.on { border-color: color-mix(in srgb, var(--ac) 70%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ac) 70%, transparent); }
 .h2-acts-hint .ad.multi { background: #fff; box-shadow: 0 0 0 1.5px #0b1118; margin: 0 4px 0 2px; vertical-align: middle; }
+/* 레이어 지도 ↔ 지구본 전환 단추(첫 화면의 '레이어 지도'와 같은 자리·모양) */
+.bar-chip { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border-radius: 10px; background: var(--glass); border: 1px solid var(--line); font-size: var(--fs-xs); color: var(--fg-2); text-decoration: none; margin-right: 6px; }
+.bar-chip .ph { font-size: 16px; color: var(--accent); }
+/* 폰 레이어 지도 돋보기: 접힌 상태에서 동그라미 가운데에 바로 앉게(입력칸이 자리를 차지하지 않게) */
+@media (max-width: 600px) {
+  .search.small { box-sizing: border-box; flex: 0 0 auto; }
+  .search.small .ph { margin: 0; font-size: 17px; flex: 0 0 auto; }
+  .search.small input { flex: 0 0 0; min-width: 0; -webkit-appearance: none; appearance: none; }
+  .search.small:focus-within input { flex: 1 1 auto; }
+}
