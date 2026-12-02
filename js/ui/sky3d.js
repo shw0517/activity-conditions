@@ -4,8 +4,8 @@
 //  ar    카메라로 보기: 폰 방향 센서로 하늘을 돌리고 뒤 카메라 화면 위에 겹친다.
 // 지평선 아래(지구 반대편 하늘)는 흙빛으로 가라앉혀 보여 준다.
 // 별 배경: NASA SVS Deep Star Maps 2020(적경·적위, 0h 가운데, 적경은 왼쪽으로 증가). three.js(MIT).
-import { galacticToHorizon } from '../engine/astro.js?v=20261202123636';
-import { horizonProfile } from '../engine/horizon.js?v=20261202123636';
+import { galacticToHorizon } from '../engine/astro.js?v=20261202132336';
+import { horizonProfile } from '../engine/horizon.js?v=20261202132336';
 
 const THREE_URL = 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
 const D = Math.PI / 180;
@@ -86,7 +86,7 @@ export async function mountSky(el, { lat, lon, ms }) {
   scene.add(glow);
   // 땅 아래 하늘: 흙빛으로 덮되 별이 비치게(지구 반대편 하늘이라는 표시)
   const below = new THREE.Mesh(new THREE.SphereGeometry(97, 64, 16, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2),
-    new THREE.MeshBasicMaterial({ color: COL.ground, side: THREE.BackSide, transparent: true, opacity: 0.72, depthWrite: false }));
+    new THREE.MeshBasicMaterial({ color: 0x04070b, side: THREE.BackSide, transparent: true, opacity: 0.9, depthWrite: false }));
   below.renderOrder = 2; scene.add(below);
   const ring = (alt, color, opacity, r = 96) => {
     const pts = []; for (let a = 0; a <= 360; a += 3) pts.push(vec(THREE, alt, a, r));
@@ -202,7 +202,7 @@ export async function mountSky(el, { lat, lon, ms }) {
     dome.visible = domeOn;
     sky.visible = !domeOn; below.visible = !domeOn; glow.visible = !domeOn; rings.forEach(r => (r.visible = !domeOn)); ridge.visible = !domeOn;
     skyMat.opacity = arOn ? 0.45 : 1;
-    below.material.opacity = arOn ? 0.25 : 0.72;
+    below.material.opacity = arOn ? 0.25 : 0.9;
     renderer.setClearColor(0x05070b, arOn ? 0 : 1);
     video.style.display = arOn ? 'block' : 'none';
     setTime(t0); aim(); draw();

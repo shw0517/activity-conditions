@@ -1152,7 +1152,8 @@ main > * { animation: none; }
 .skywrap .sky3d, .sky3d { height: clamp(380px, 62vh, 620px); }
 .viewer-body > .skywrap.in-viewer .sky3d, .viewer-body > .sky3d.in-viewer { height: 100%; }
 /* 현장 지도: 내 위치 사진 핀, 달·은하수 중심 그림 표식 */
-.photo-pin { display: grid; justify-items: center; pointer-events: none; filter: drop-shadow(0 6px 14px rgb(0 0 0 / .45)); animation: pin-drop .5s var(--ease) both; }
+.photo-pin { display: grid; justify-items: center; pointer-events: none; filter: drop-shadow(0 6px 14px rgb(0 0 0 / .45)); }
+.photo-pin .pp-card, .photo-pin .pp-tip { animation: pin-drop .5s var(--ease) both; }
 .pp-card { display: flex; align-items: center; gap: 7px; padding: 4px 10px 4px 4px; border-radius: 999px; background: var(--surface); border: 1.5px solid var(--accent); }
 .pp-img { width: 30px; height: 30px; border-radius: 50%; background: center / cover no-repeat #10202a; flex: 0 0 auto; }
 .pp-card b { font-size: 12px; font-weight: 700; color: var(--fg); white-space: nowrap; }
@@ -1304,3 +1305,30 @@ main > * { animation: none; }
   #app:has(.atiles) { max-width: 1280px; }
   .atiles[style*="--n"] { grid-template-columns: repeat(var(--n), minmax(0, 250px)); }
 }
+/* 지구본으로 단추: 글자 없이, 작은 지구가 자전한다(세계지도가 동그란 창 안에서 흐름) */
+.h2-reset { top: calc(104px + env(safe-area-inset-top)); right: 12px; width: 44px; height: 44px; padding: 0; justify-content: center; border-radius: 50%; }
+.h2-reset .gl { width: 28px; height: 28px; border-radius: 50%; background: url(img/globe-tex.jpg) 0 50% / auto 100% repeat-x; box-shadow: inset -6px -3px 8px rgba(0, 0, 0, .55), inset 2px 2px 4px rgba(255, 255, 255, .25), 0 0 0 1px rgba(255, 255, 255, .15); animation: gl-spin 9s linear infinite; }
+@keyframes gl-spin { from { background-position-x: 0; } to { background-position-x: -56px; } }
+@media (prefers-reduced-motion: reduce) { .h2-reset .gl { animation: none; } }
+.h2:not([data-state="globe"]) .h2-reset { display: inline-flex; }
+@media (min-width: 760px) { .h2-reset, .h2.zoomed .h2-reset { top: 62px; right: 16px; left: auto; } .h2[data-state="place"] .h2-reset { top: 16px; right: 16px; } }
+/* 카드: 크게 펼쳐 스크롤해도 머리(이름·뒤로)는 위에 붙어 있어 잡고 내릴 수 있게 */
+.h2-sheet .hs-head { position: sticky; top: 0; z-index: 3; background: inherit; margin: 0 -16px; padding-left: 16px; padding-right: 16px; }
+:root:not([data-theme="light"]) .h2-sheet .hs-head, :root[data-theme="dark"] .h2-sheet .hs-head { background: rgb(18, 27, 39); }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .h2-sheet .hs-head { background: var(--surface); } }
+:root[data-theme="light"] .h2-sheet .hs-head { background: var(--surface); }
+/* 사진 핀: 점 위로 띄워 점이 보이게(꼬리가 점을 가리킴) */
+/* 지도 표식은 지도가 위치를 transform으로 잡으므로 표식 자체엔 transform을 주지 않는다 */
+.photo-pin .pp-tip { margin-top: -7px; }
+.photo-pin::after { content: ''; width: 2px; height: 12px; background: var(--accent); margin-top: -2px; border-radius: 1px; }
+/* 날짜·시간·기준·쉽게/자세히를 바꿔 다시 그릴 땐 떠오르는 효과 없이 살짝만 바뀐다(덜컹임 없음) */
+.settled .dl > *, .settled .dr > *, #nowbox.settled > *, .settled > .dgrid, .settled [data-pane]:not([hidden]) { animation: none; }
+.settled .verdict, .settled .easy, .settled .profile .bars { animation: fadein .2s ease-out both; }
+.pane-anim [data-pane]:not([hidden]) { animation: fadein .3s ease-out both !important; }
+/* 비교: 표가 폰 폭보다 넓어도 화면 전체가 옆으로 밀리지 않게(사파리 뒤로가기 제스처 방지), 표 안에서만 옆으로 넘김 */
+main > * { min-width: 0; }
+html, body { overflow-x: clip; }
+.cmp { max-width: 100%; min-width: 0; overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
+.cmp-grid { width: max-content; min-width: 100%; }
+.cmp-grid > .cmp-k { position: sticky; left: 0; z-index: 1; background: var(--surface); }
+main { grid-template-columns: minmax(0, 1fr); }

@@ -1,10 +1,10 @@
 // 첫 화면: 지구본에서 장소를 고르고(찍기·지명·주소·좌표) → 확대 전환 → 판정 카드 → 자세히 보기.
 // 지도 스타일은 하나(positron)를 쓰고 다크는 색만 바꾼다(라이트·다크에서 글씨 배치가 같다).
-import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261202123636';
-import { skillInfo } from '../engine/skill.js?v=20261202123636';
-import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261202123636';
-import { mediaOf, photoStrip, wirePhotos } from './placemedia.js?v=20261202123636';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261202123636';
+import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261202132336';
+import { skillInfo } from '../engine/skill.js?v=20261202132336';
+import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261202132336';
+import { mediaOf, photoStrip, wirePhotos } from './placemedia.js?v=20261202132336';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261202132336';
 
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
@@ -97,9 +97,9 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
         <form class="h2-search" role="search" autocomplete="off"><label>${ico('magnifying-glass')}<input id="h2q" type="search" enterkeyhint="search" placeholder="지명·주소·좌표 (예: 울진, 우도, 33.25 126.56)"></label><ul class="h2-res" id="h2res" hidden></ul></form>
         <nav class="h2-acts" aria-label="종목"></nav>
       </div>
-      <button class="h2-reset" hidden>${ico('globe-hemisphere-east')}<span>지구본으로</span></button>
+      <button class="h2-reset" hidden aria-label="지구본으로 돌아가기" title="지구본으로"><span class="gl" aria-hidden="true"></span></button>
       <a class="h2-layers" href="#/map/layers" title="광해·바다·구름 지도">${ico('stack')}<span>레이어 지도</span></a>
-      <button class="h2-night" aria-pressed="false" title="밤 위성 불빛(광해) 켜고 끄기">${ico('lightbulb')}<span>밤 불빛</span></button>
+      <button class="h2-night" aria-pressed="false" title="광해 지도(밤 위성 불빛) 켜고 끄기">${ico('lightbulb')}<span>광해 지도</span></button>
       <p class="h2-legend" aria-hidden="true"><i></i>밤 위성 불빛 · 밝을수록 광해, 어두운 곳의 보라 점이 별 사진 장소</p>
       <aside class="h2-sheet" aria-live="polite" aria-label="고른 장소의 판정"><button class="h2-grip" aria-label="크게/작게"></button><div class="h2-body" id="h2sheet"></div></aside>
     </div>`;
@@ -170,9 +170,15 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     let first = true;
     map.on('style.load', () => { if (!first) return; first = false; if (initial?.place) show(initial.place, 'quick'); });
     // 지구본 상태에서 확대하면: 제목을 접고, "지구본으로" 단추를 보인다
-    const zoomUi = () => { const z = state === 'globe' && map.getZoom() > HOME_Z + 0.9; app.classList.toggle('zoomed', z); $('.h2-reset').hidden = !z; };
+    const zoomUi = () => { const big = map.getZoom() > HOME_Z + 0.9, z = state === 'globe' && big; app.classList.toggle('zoomed', z); $('.h2-reset').hidden = !big; };
     map.on('zoomend', zoomUi); map.on('moveend', zoomUi);
-    $('.h2-reset').onclick = () => { popup?.remove(); map.flyTo({ zoom: HOME_Z, pitch: 0, bearing: 0, padding: homePad(), duration: reduce() ? 0 : 1400, easing: easeIO }); map.once('moveend', () => { zoomUi(); pauseSpin(); }); };
+    // 지구본 단추: 장소를 보고 있으면 장소를 닫고, 어디서든 처음 지구본 크기로 날아간다
+    $('.h2-reset').onclick = () => {
+      popup?.remove();
+      if (state !== 'globe') { history.replaceState(null, '', '#/map'); req++; chosen = null; state = 'globe'; app.dataset.state = 'globe'; marker?.remove(); app.classList.remove('tall'); }
+      map.flyTo({ zoom: HOME_Z, pitch: 0, bearing: 0, padding: homePad(), duration: reduce() ? 0 : 1400, easing: easeIO });
+      map.once('moveend', () => { zoomUi(); spinning = !reduce(); spin(); });
+    };
     map.on('load', () => { $('#h2map').classList.add('ready'); if (!initial?.place) spin(); });
     setTimeout(() => $('#h2map')?.classList.add('ready'), 6000);   // 느린 연결에서도 언젠가는 보이게
     map.on('moveend', () => { const c = map.getCenter(); if (map.isStyleLoaded() && inKR(c.lng, c.lat) !== map.__kr) { paint(map, dark()); delete app.dataset.nightLabels; applyAct(); } });
@@ -196,7 +202,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     const step = now => {
       spinRaf = 0; if (destroyed || !map) return;
       const dt = Math.min(0.05, (now - (spinLast || now)) / 1000); spinLast = now;
-      if (spinning && state === 'globe' && !userBusy && !map.isMoving() && !popup?.isOpen()) { const c = map.getCenter(); map.setCenter([c.lng - 5 * dt, c.lat]); }
+      if (spinning && state === 'globe' && !userBusy && !map.isMoving() && !popup?.isOpen() && map.getZoom() <= HOME_Z + 0.5) { const c = map.getCenter(); map.setCenter([c.lng - 5 * dt, c.lat]); }
       if (spinning && state === 'globe') spinRaf = requestAnimationFrame(step); else spinLast = 0;
     };
     spinRaf = requestAnimationFrame(step);
@@ -266,15 +272,14 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     if (my !== req || destroyed) return;
     app.dataset.state = 'place';
     render(p, r);
-    requestAnimationFrame(() => map.setPadding(sheetPad()));
+    requestAnimationFrame(() => { if (wide()) map.setPadding(sheetPad()); else padTo($('.h2-sheet').offsetHeight || 300); });
   }
   function back() { if (history.state?.home) history.back(); else { history.replaceState(null, '', '#/map'); toGlobe(); } }
+  // 장소를 닫아도 지금 보던 확대 상태는 그대로(줌아웃 안 함). 처음 지구본은 구석 지구본 단추로.
   function toGlobe() {
     req++; chosen = null; state = 'globe'; app.dataset.state = 'globe'; marker?.remove(); popup?.remove(); app.classList.remove('tall');
-    const c = map.getCenter();
-    const cam = { center: [c.lng, Math.max(-30, Math.min(30, c.lat))], zoom: HOME_Z, pitch: 0, bearing: 0, padding: homePad() };
-    if (reduce()) map.jumpTo(cam); else map.flyTo({ ...cam, duration: 2000, easing: easeIO });
-    map.once('moveend', () => { spinning = !reduce(); spin(); });
+    if (reduce()) map.jumpTo({ pitch: 0, bearing: 0, padding: homePad() }); else map.easeTo({ pitch: 0, bearing: 0, padding: homePad(), duration: 700, easing: easeIO });
+    map.once('moveend', () => { map.fire('zoomend'); spinning = !reduce(); spin(); });
   }
 
   // ---------- 판정 카드 ----------
@@ -284,7 +289,13 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     const box = $('#h2sheet');
     if (r.multi) {
       const lvWord = (a, x) => x.blocked ? '판정 안 함' : x.noSea ? '바다 아님' : x.none ? '-' : (x.check?.note ? `날씨 ${['좋음', '괜찮음', '주의', '나쁨'][x.h.level]}` : (a.verdicts[x.h.level].split(' ').slice(1).join(' ') || a.verdicts[x.h.level]));
-      box.innerHTML = `${head(p)}<ul class="hs-multi">${r.multi.map(({ a, r: x }, n) => { const k = x.h ? keyItem(x.h) : null;
+      // 이곳에서 해당 없는 종목(바다 아님·등록 장소 아님 등)은 줄을 아예 빼고, 되는 것만 보인다
+      const ok = r.multi.map((m, n) => ({ ...m, n })).filter(({ r: x }) => !x.blocked && !x.noSea && !x.none && !x.err);
+      if (!ok.length) { const near = places.filter(fitsAny).map(x => ({ x, d: km(x, p) })).sort((m, n) => m.d - n.d).slice(0, 3);
+        box.innerHTML = `${head(p)}<p class="hs-msg">${ico('info')}<span>고른 종목 중 이곳에서 할 수 있는 게 없어요.</span></p>${near.length ? `<p class="hs-lbl">가까운 장소</p><div class="hs-near">${near.map((o, k) => `<button data-near="${k}">${esc(o.x.name)}<small>${Math.round(o.d)}km</small></button>`).join('')}</div>` : ''}`;
+        box.querySelectorAll('[data-near]').forEach(b => b.onclick = () => go(near[+b.dataset.near].x));
+      } else
+      box.innerHTML = `${head(p)}<ul class="hs-multi">${ok.map(({ a, r: x, n }) => { const k = x.h ? keyItem(x.h) : null;
         return `<li><button data-pick="${n}" data-lv="${x.h && !x.blocked ? x.h.level : ''}" class="${a.id === act.id ? 'main' : ''}">${ico(a.icon)}<span class="mn">${esc(a.short)}</span><b>${esc(lvWord(a, x))}</b><small>${k && !x.blocked ? `${esc(k.label)} ${esc(fmtIt(k))}` : x.blocked ? '등록 장소 아님' : ''}${x.best && !x.blocked ? ` · 최적 ${hhmm(x.best.from, x.data.offset)}–${hhmm(x.best.to, x.data.offset)}` : ''}</small>${ico('caret-right')}</button></li>`; }).join('')}</ul>
         <p class="hs-lbl" style="margin-top:8px">줄을 누르면 그 종목만 자세히 봅니다</p>`;
       box.querySelectorAll('[data-pick]').forEach(b => b.onclick = () => { const it = r.multi[+b.dataset.pick]; act = it.a; store.set('ac:homeAct', act.id); acts = [act, ...acts.filter(x => x.id !== act.id)]; drawActs(); history.replaceState({ home: 1 }, '', `#/map/p/${encodeURIComponent(p.id)}/${act.id}`); render(p, it.r, true); });
@@ -334,7 +345,14 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
   }
   // 카드 끌기(폰): 손가락을 따라 늘어나고 줄어든다. 놓으면 가까운 높이(작게/크게)로 붙고, 작은 상태에서 아래로 길게 내리면 닫힌다.
   const sheet = $('.h2-sheet');
-  const setTall = on => { app.classList.toggle('tall', on); setTimeout(() => map?.setPadding(sheetPad()), 480); };
+  // 카드 크기가 바뀌는 동안 지도도 같은 속도로 따라 움직인다(끝난 뒤 툭 옮기지 않게)
+  let compactH = 0;
+  const padTo = h => { if (!map || wide()) return; map.easeTo({ padding: { left: 0, top: 70, right: 0, bottom: h + 8 }, duration: reduce() ? 0 : 460, easing: easeIO }); };
+  const setTall = on => {
+    const sh = $('.h2-sheet'); if (!app.classList.contains('tall')) compactH = sh.offsetHeight || compactH;
+    app.classList.toggle('tall', on);
+    padTo(on ? Math.min(sh.scrollHeight, innerHeight - 120) : (compactH || 300));
+  };
   $('.h2-grip').onclick = () => { if (!dragMoved) setTall(!app.classList.contains('tall')); };
   let drag = null, dragMoved = false;
   sheet.addEventListener('pointerdown', e => {
