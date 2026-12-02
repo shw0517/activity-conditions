@@ -86,7 +86,9 @@ function koreanLabels(map) {
   }
 }
 // 종목 색(점 색). 여러 종목인 장소는 첫 종목 색.
-export const ACT_COLOR = { diving: '#1a73e8', scuba: '#12b5cb', astrophoto: '#8e6bd8', camping: '#e37400', hike: '#188038', surf: '#00a38c', fishing: '#9c6b4e', paraglide: '#f4511e', skydive: '#d81b60', aviation: '#3f51b5', drone: '#e8a400' };
+// 종목 색: 11종목이 지도 위에서 서로 헷갈리지 않게 색상환을 고르게 나눴다. 여러 종목이 겹치는 장소는 MULTI_COLOR 하나로.
+export const ACT_COLOR = { paraglide: '#ef4444', camping: '#f97316', fishing: '#b45309', drone: '#facc15', surf: '#a3e635', hike: '#22c55e', scuba: '#22d3ee', diving: '#3b82f6', aviation: '#6366f1', astrophoto: '#a78bfa', skydive: '#e879f9' };
+export const MULTI_COLOR = '#ffffff';
 export async function mountMap(el, { places = [], dark, onPick, onPlace, center, zoom, pickable = true, cluster = false }) {
   await loadLib();
   let base = dark ? 'dark' : 'light', overlay = '', cloudTime = Date.now() - 60 * 60e3;

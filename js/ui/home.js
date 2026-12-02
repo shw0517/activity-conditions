@@ -1,10 +1,11 @@
 // 첫 화면: 지구본에서 장소를 고르고(찍기·지명·주소·좌표) → 확대 전환 → 판정 카드 → 자세히 보기.
 // 지도 스타일은 하나(positron)를 쓰고 다크는 색만 바꾼다(라이트·다크에서 글씨 배치가 같다).
-import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261202141412';
-import { skillInfo } from '../engine/skill.js?v=20261202141412';
-import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261202141412';
-import { mediaOf, photoStrip, wirePhotos } from './placemedia.js?v=20261202141412';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261202141412';
+import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261202141909';
+import { skillInfo } from '../engine/skill.js?v=20261202141909';
+import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261202141909';
+import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261202141909';
+import { mediaOf, photoStrip, wirePhotos } from './placemedia.js?v=20261202141909';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261202141909';
 
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
@@ -125,13 +126,14 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
   const fitsOne = (a, p) => fits ? fits(a, p) : (a.matchActs || [a.id]).some(x => (p.acts || []).includes(x));
   const fitsAct = p => fitsOne(act, p);
   const fitsAny = p => acts.some(a => fitsOne(a, p));
-  const spotsGeo = () => ({ type: 'FeatureCollection', features: places.filter(fitsAny).map(p => ({ type: 'Feature', geometry: { type: 'Point', coordinates: [p.lon, p.lat] }, properties: { id: p.id } })) });
+  // 점 색: 고른 종목 중 이곳에서 되는 게 하나면 그 종목 색, 둘 이상이면 겹침 색(흰색) 하나로
+  const spotsGeo = () => ({ type: 'FeatureCollection', features: places.filter(fitsAny).map(p => { const m = acts.filter(a => fitsOne(a, p)); return { type: 'Feature', geometry: { type: 'Point', coordinates: [p.lon, p.lat] }, properties: { id: p.id, color: m.length > 1 ? MULTI_COLOR : (ACT_COLOR[m[0]?.id] || '#35d0c4'), multi: m.length > 1 ? 1 : 0 } }; }) });
 
   // ---------- 종목 ----------
   const drawActs = () => {
     const on = id => acts.some(a => a.id === id);
-    $('.h2-acts').innerHTML = SHOW.map(id => activityById(id)).filter(Boolean).map(a => `<button data-act="${a.id}" class="${on(a.id) ? 'on' : ''}${a.id === act.id && acts.length > 1 ? ' main' : ''}" aria-pressed="${on(a.id)}">${ico(a.icon)}${esc(a.short)}</button>`).join('')
-      + `<span class="h2-acts-hint">${acts.length > 1 ? `${acts.length}개 함께 보기` : '여러 개 고를 수 있어요'}</span>`;
+    $('.h2-acts').innerHTML = SHOW.map(id => activityById(id)).filter(Boolean).map(a => `<button data-act="${a.id}" class="${on(a.id) ? 'on' : ''}${a.id === act.id && acts.length > 1 ? ' main' : ''}" aria-pressed="${on(a.id)}" style="--ac:${ACT_COLOR[a.id] || 'var(--accent)'}">${on(a.id) ? '<i class="ad"></i>' : ''}${ico(a.icon)}${esc(a.short)}</button>`).join('')
+      + `<span class="h2-acts-hint">${acts.length > 1 ? `${acts.length}개 함께 보기 · <i class="ad multi"></i>흰 점 = 여러 종목 되는 곳` : '여러 개 고를 수 있어요'}</span>`;
     $('.h2-acts').querySelectorAll('[data-act]').forEach(b => b.onclick = () => {
       const a = activityById(b.dataset.act);
       if (on(a.id)) { if (acts.length === 1) return; acts = acts.filter(x => x.id !== a.id); if (act.id === a.id) act = acts[0]; }
@@ -153,8 +155,8 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     if (!map?.getLayer('lights')) return;
     const acc = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#35d0c4';
     map.setLayoutProperty('lights', 'visibility', night ? 'visible' : 'none');
-    map.setPaintProperty('spots', 'circle-color', night ? '#b9a3ff' : acc);
-    map.setPaintProperty('spots-glow', 'circle-color', night ? '#b9a3ff' : acc);
+    map.setPaintProperty('spots', 'circle-color', night ? '#b9a3ff' : ['get', 'color']);
+    map.setPaintProperty('spots-glow', 'circle-color', night ? '#b9a3ff' : ['get', 'color']);
     // 라이트 화면에서 밤 지구본을 켜면 어두운 글자가 검은 땅에 묻힌다 → 글자를 밝게. 끄면 원래 색으로.
     if (night && !dark()) { for (const l of map.getStyle().layers) if (l.type === 'symbol' && l.layout?.['text-field'] && !/shield/.test(l.id)) try { map.setPaintProperty(l.id, 'text-color', '#e6eef2'); map.setPaintProperty(l.id, 'text-halo-color', '#0a1118'); } catch { /* */ } app.dataset.nightLabels = '1'; }
     else if (app.dataset.nightLabels) { delete app.dataset.nightLabels; paint(map, dark()); }
