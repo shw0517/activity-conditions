@@ -1,10 +1,10 @@
 // 첫 화면: 지구본에서 장소를 고르고(찍기·지명·주소·좌표) → 확대 전환 → 판정 카드 → 자세히 보기.
 // 지도 스타일은 하나(positron)를 쓰고 다크는 색만 바꾼다(라이트·다크에서 글씨 배치가 같다).
-import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261202132336';
-import { skillInfo } from '../engine/skill.js?v=20261202132336';
-import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261202132336';
-import { mediaOf, photoStrip, wirePhotos } from './placemedia.js?v=20261202132336';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261202132336';
+import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261202134955';
+import { skillInfo } from '../engine/skill.js?v=20261202134955';
+import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261202134955';
+import { mediaOf, photoStrip, wirePhotos } from './placemedia.js?v=20261202134955';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261202134955';
 
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
@@ -78,6 +78,19 @@ export function judgeFrom(data, act, p, force = false) {
   return { data, days, day, h, best: ahead.length ? bestWindow(ahead) : day.best, check };
 }
 
+// 지구본 단추 그림: 실사 사진 대신, 지금 지구본과 같은 색(라이트/다크)으로 땅·바다만 칠한 작은 그림을 만든다(파일 7KB를 재료로 씀)
+function themedGlobe(el, dark) {
+  const im = new Image();
+  im.onload = () => {
+    const W = 128, H = 64, c = document.createElement('canvas'); c.width = W; c.height = H;
+    const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(im, 0, 0, W, H);
+    const d = g.getImageData(0, 0, W, H), px = d.data;
+    const land = dark ? [46, 74, 88] : [250, 251, 250], sea = dark ? [12, 33, 49] : [178, 205, 216];
+    for (let k = 0; k < px.length; k += 4) { const r = px[k], gg = px[k + 1], b = px[k + 2], water = b > r + 8 && b >= gg - 4; const col = water ? sea : land; px[k] = col[0]; px[k + 1] = col[1]; px[k + 2] = col[2]; }
+    g.putImageData(d, 0, 0); el.style.backgroundImage = `url(${c.toDataURL()})`;
+  };
+  im.src = 'img/globe-tex.jpg';
+}
 export function mountHome(root, { loadPlace, places, dark, initial, onDetail, onCompare, fits }) {
   let act = activityById(initial?.act || store.get('ac:homeAct') || 'diving') || ACTIVITIES[0];
   // 여러 종목: 첫째가 대표(주소·자세히 보기), 나머지는 같은 장소에서 한 줄씩 함께 판정
@@ -87,6 +100,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
   if (initial?.act && !(store.get('ac:homeActs') || []).includes(initial.act)) acts = [act];
   acts = [act, ...acts.filter(a => a.id !== act.id)];
   let lastData = null;
+  let resetGlobe = () => {};
   let state = 'globe', chosen = null, spinning = !reduce(), idleT, popup, marker, map, destroyed = false, req = 0;
   root.innerHTML = `
     <div class="h2" data-state="globe">
@@ -104,6 +118,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
       <aside class="h2-sheet" aria-live="polite" aria-label="고른 장소의 판정"><button class="h2-grip" aria-label="크게/작게"></button><div class="h2-body" id="h2sheet"></div></aside>
     </div>`;
   const $ = s => root.querySelector(s), app = $('.h2');
+  themedGlobe($('.h2-reset .gl'), dark());
   const wide = () => innerWidth >= 760;
   const sheetPad = () => (wide() ? { left: 460, top: 0, right: 0, bottom: 0 } : { left: 0, top: 70, right: 0, bottom: ($('.h2-sheet').offsetHeight || 300) + 8 });
   const homePad = () => (wide() ? { left: Math.min(620, innerWidth * 0.45), top: 0, right: 0, bottom: 0 } : { left: 0, top: 150, right: 0, bottom: 170 });
@@ -173,9 +188,9 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     const zoomUi = () => { const big = map.getZoom() > HOME_Z + 0.9, z = state === 'globe' && big; app.classList.toggle('zoomed', z); $('.h2-reset').hidden = !big; };
     map.on('zoomend', zoomUi); map.on('moveend', zoomUi);
     // 지구본 단추: 장소를 보고 있으면 장소를 닫고, 어디서든 처음 지구본 크기로 날아간다
-    $('.h2-reset').onclick = () => {
+    $('.h2-reset').onclick = resetGlobe = () => {
       popup?.remove();
-      if (state !== 'globe') { history.replaceState(null, '', '#/map'); req++; chosen = null; state = 'globe'; app.dataset.state = 'globe'; marker?.remove(); app.classList.remove('tall'); }
+      if (state !== 'globe') { history.replaceState(null, '', '#/map'); req++; chosen = null; state = 'globe'; app.dataset.state = 'globe'; marker?.remove(); setStage(0, { pad: false }); }
       map.flyTo({ zoom: HOME_Z, pitch: 0, bearing: 0, padding: homePad(), duration: reduce() ? 0 : 1400, easing: easeIO });
       map.once('moveend', () => { zoomUi(); spinning = !reduce(); spin(); });
     };
@@ -258,26 +273,31 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
   }
   async function show(p, how = 'fly') {
     const my = ++req; chosen = p; spinning = false; clearTimeout(idleT); popup?.remove();
+    const wasPlace = state === 'place' && stageNow >= 2;
     state = 'place'; app.dataset.state = how === 'fly' ? 'flying' : 'place';
     $('#h2sheet').innerHTML = skeleton(p); $('.h2-body').classList.remove('in');
     pin(p);
     const job = loadPlace(p).then(d => { lastData = d; return acts.length > 1 ? { multi: acts.map(a => ({ a, r: judgeFrom(d, a, p) })), data: d } : judgeFrom(d, act, p); }).catch(e => ({ err: e.message }));
-    const cam = { center: [p.lon, p.lat], zoom: p.custom ? (p.name === '고른 지점' ? 6.5 : 9.6) : 11, pitch: wide() ? 50 : 42, bearing: -14, padding: sheetPad() };
-    if (how === 'fly' && !reduce()) { map.flyTo({ ...cam, duration: 2600, curve: 1.6, easing: easeIO }); await new Promise(r => map.once('moveend', r)); }
+    const padNow = () => (wide() ? sheetPad() : { left: 0, top: 70, right: 0, bottom: (wasPlace ? stageH(2) : PEEK) + 8 });
+    const cam = { center: [p.lon, p.lat], zoom: p.custom ? (p.name === '고른 지점' ? 6.5 : 9.6) : 11, pitch: wide() ? 50 : 42, bearing: -14, padding: padNow() };
+    // 1단계: 줌인이 거의 끝날 때(70%) 카드가 살짝 나온다. 이미 카드가 떠 있으면(옆 장소로 옮김) 그 높이를 유지.
+    const peekAt = ms => { if (wasPlace) return; setTimeout(() => { if (my === req && !destroyed && stageNow < 2) setStage(1, { pad: false }); }, ms); };
+    if (how === 'fly' && !reduce()) { peekAt(1800); map.flyTo({ ...cam, duration: 2600, curve: 1.6, easing: easeIO }); await new Promise(r => map.once('moveend', r)); }
     else if (how === 'none') { /* 종목만 바꿈: 지도는 그대로 */ }
-    else if (how === 'hop' && !reduce() && km({ lat: map.getCenter().lat, lon: map.getCenter().lng }, p) > 250) { map.flyTo({ ...cam, duration: 1800, curve: 1.5, easing: easeIO }); await new Promise(r => map.once('moveend', r)); }
-    else if (how === 'hop' && !reduce()) map.easeTo({ ...cam, zoom: map.getZoom() > 8 ? map.getZoom() : cam.zoom, duration: 900, easing: easeIO });
-    else map.jumpTo(cam);
+    else if (how === 'hop' && !reduce() && km({ lat: map.getCenter().lat, lon: map.getCenter().lng }, p) > 250) { peekAt(1200); map.flyTo({ ...cam, duration: 1800, curve: 1.5, easing: easeIO }); await new Promise(r => map.once('moveend', r)); }
+    else if (how === 'hop' && !reduce()) { peekAt(500); map.easeTo({ ...cam, zoom: map.getZoom() > 8 ? map.getZoom() : cam.zoom, duration: 900, easing: easeIO }); await new Promise(r => map.once('moveend', r)); }
+    else { map.jumpTo(cam); if (!wasPlace) setStage(1, { pad: false }); }
     const r = await job;
     if (my !== req || destroyed) return;
     app.dataset.state = 'place';
     render(p, r);
-    requestAnimationFrame(() => { if (wide()) map.setPadding(sheetPad()); else padTo($('.h2-sheet').offsetHeight || 300); });
+    // 2단계: 줌인이 끝나고 내용이 그려지면 반 화면으로 스르륵(옆 장소로 옮긴 경우는 보던 단계 유지)
+    requestAnimationFrame(() => requestAnimationFrame(() => { if (wide()) map.setPadding(sheetPad()); else setStage(wasPlace && stageNow === 3 ? 3 : 2); }));
   }
   function back() { if (history.state?.home) history.back(); else { history.replaceState(null, '', '#/map'); toGlobe(); } }
   // 장소를 닫아도 지금 보던 확대 상태는 그대로(줌아웃 안 함). 처음 지구본은 구석 지구본 단추로.
   function toGlobe() {
-    req++; chosen = null; state = 'globe'; app.dataset.state = 'globe'; marker?.remove(); popup?.remove(); app.classList.remove('tall');
+    req++; chosen = null; state = 'globe'; app.dataset.state = 'globe'; marker?.remove(); popup?.remove(); setStage(0, { pad: false });
     if (reduce()) map.jumpTo({ pitch: 0, bearing: 0, padding: homePad() }); else map.easeTo({ pitch: 0, bearing: 0, padding: homePad(), duration: 700, easing: easeIO });
     map.once('moveend', () => { map.fire('zoomend'); spinning = !reduce(); spin(); });
   }
@@ -335,6 +355,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     // 장소 사진 줄(등록 장소만)
     mediaOf(p.id).then(m => { const el = box.querySelector('[data-ph]'); if (!el || !m?.photos?.length) return; el.innerHTML = photoStrip(m); wirePhotos(el, m); });
     requestAnimationFrame(() => requestAnimationFrame(() => $('.h2-body').classList.add('in')));
+    if (!wide() && stageNow >= 2) requestAnimationFrame(() => setStage(stageNow));   // 내용이 바뀌면 같은 단계의 높이를 다시 맞춤
   }
   // 자세히 보기: 카드가 화면을 덮으며 커지는 동안 지도는 더 기울어 다가가고, 그 뒤 상세로 넘어간다
   function expandTo(href) {
@@ -343,47 +364,46 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     if (chosen) map.easeTo({ center: [chosen.lon, chosen.lat], zoom: map.getZoom() + 1.2, pitch: 62, duration: 650, easing: easeIO });
     setTimeout(() => { location.hash = href; }, 520);
   }
-  // 카드 끌기(폰): 손가락을 따라 늘어나고 줄어든다. 놓으면 가까운 높이(작게/크게)로 붙고, 작은 상태에서 아래로 길게 내리면 닫힌다.
+  // ---------- 폰 카드 3단계 ----------
+  // 1 = 살짝(줌인이 거의 끝날 때), 2 = 화면 반(줌인이 끝나면; 내용이 더 길면 카드 안에서 스크롤), 3 = 크게(손잡이를 끌어 올림).
+  // 2와 3은 손잡이·머리를 끌어서 오간다. 카드는 장소를 닫기(← 또는 점 다시 누르기) 전엔 2보다 작아지지 않는다.
   const sheet = $('.h2-sheet');
-  // 카드 크기가 바뀌는 동안 지도도 같은 속도로 따라 움직인다(끝난 뒤 툭 옮기지 않게)
-  let compactH = 0;
-  const padTo = h => { if (!map || wide()) return; map.easeTo({ padding: { left: 0, top: 70, right: 0, bottom: h + 8 }, duration: reduce() ? 0 : 460, easing: easeIO }); };
-  const setTall = on => {
-    const sh = $('.h2-sheet'); if (!app.classList.contains('tall')) compactH = sh.offsetHeight || compactH;
-    app.classList.toggle('tall', on);
-    padTo(on ? Math.min(sh.scrollHeight, innerHeight - 120) : (compactH || 300));
-  };
-  $('.h2-grip').onclick = () => { if (!dragMoved) setTall(!app.classList.contains('tall')); };
+  let stageNow = 0;
+  const PEEK = 118, TAB = 70;
+  const contentH = () => ($('.h2-body').scrollHeight || 0) + 26;
+  const stageH = n => n === 0 ? 0 : n === 1 ? PEEK : n === 2 ? Math.min(contentH(), Math.round(innerHeight * 0.5)) : Math.min(contentH(), innerHeight - TAB - 64);
+  const padTo = h => { if (!map || wide()) return; map.easeTo({ padding: { left: 0, top: 70, right: 0, bottom: h + 8 }, duration: reduce() ? 0 : 480, easing: easeIO }); };
+  function setStage(n, { pad = true } = {}) {
+    if (wide()) { stageNow = n; return; }
+    stageNow = n; app.dataset.stage = n;
+    const h = stageH(n); sheet.style.setProperty('--sh', `${h}px`);
+    if (pad && n >= 1) padTo(Math.max(h, PEEK));
+  }
+  const setTall = on => setStage(on ? 3 : 2);
   let drag = null, dragMoved = false;
+  $('.h2-grip').onclick = () => { if (!dragMoved && state === 'place') setStage(stageNow === 3 ? 2 : 3); };
   sheet.addEventListener('pointerdown', e => {
-    if (wide() || state !== 'place' || e.button > 0) return;
-    const onHandle = e.target.closest('.h2-grip, .hs-head, .hs-v, .hs-key, .hs-days');
-    const body = $('.h2-body');
-    if (!onHandle && (app.classList.contains('tall') && body.scrollTop > 0)) return;
+    if (wide() || state !== 'place' || e.button > 0 || stageNow < 2) return;
+    if (!e.target.closest('.h2-grip, .hs-head')) return;            // 손잡이·머리에서만 끈다(내용은 카드 안 스크롤)
     if (e.target.closest('button:not(.h2-grip), a, input')) return;
-    drag = { y: e.clientY, h: sheet.offsetHeight, tall: app.classList.contains('tall'), id: e.pointerId, moved: false };
-    dragMoved = false;
+    drag = { y: e.clientY, h: sheet.offsetHeight, id: e.pointerId, moved: false }; dragMoved = false;
   });
   addEventListener('pointermove', e => {
     if (!drag || e.pointerId !== drag.id) return;
     const dy = e.clientY - drag.y;
-    if (!drag.moved && Math.abs(dy) < 6) return;
-    if (!drag.moved) { drag.moved = dragMoved = true; sheet.classList.add('dragging'); if (!drag.tall) app.classList.add('tall'); try { sheet.setPointerCapture(drag.id); } catch { /* */ } }
-    const max = innerHeight - 120;
-    if (dy < 0 || drag.tall) { sheet.style.maxHeight = `${Math.max(140, Math.min(max, drag.h - dy))}px`; sheet.style.transform = ''; }
-    else { sheet.style.maxHeight = `${drag.h}px`; sheet.style.transform = `translateY(${dy * 0.6}px)`; }
+    if (!drag.moved && Math.abs(dy) < 5) return;
+    if (!drag.moved) { drag.moved = dragMoved = true; sheet.classList.add('dragging'); try { sheet.setPointerCapture(drag.id); } catch { /* */ } }
+    const lo = stageH(2) - 40, hi = stageH(3) + 20;
+    sheet.style.setProperty('--sh', `${Math.max(lo, Math.min(hi, drag.h - dy))}px`);
   }, { passive: true });
   const endDrag = e => {
     if (!drag || (e.pointerId != null && e.pointerId !== drag.id)) return;
-    const dy = e.clientY - drag.y, was = drag.tall, moved = drag.moved; drag = null;
+    const moved = drag.moved, cur = sheet.offsetHeight; drag = null;
     if (!moved) return;
     sheet.classList.remove('dragging');
-    requestAnimationFrame(() => {
-      sheet.style.maxHeight = ''; sheet.style.transform = '';
-      if (!was && dy > 120) { app.classList.remove('tall'); back(); }
-      else setTall(was ? dy < 70 : dy < -40);
-    });
-    setTimeout(() => { dragMoved = false; }, 50);
+    const mid = (stageH(2) + stageH(3)) / 2;
+    requestAnimationFrame(() => setStage(cur > mid ? 3 : 2));
+    setTimeout(() => { dragMoved = false; }, 60);
   };
   addEventListener('pointerup', endDrag); addEventListener('pointercancel', endDrag);
   addEventListener('keydown', onKey);
@@ -441,5 +461,6 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     },
     destroy() { destroyed = true; cancelAnimationFrame(spinRaf); removeEventListener('resize', onResize); removeEventListener('keydown', onKey); removeEventListener('pointerup', endDrag); removeEventListener('pointercancel', endDrag); try { map?.remove(); } catch { /* */ } },
     get el() { return root; },
+    reset() { resetGlobe(); },
   };
 }

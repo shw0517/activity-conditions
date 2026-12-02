@@ -1042,7 +1042,7 @@ main > * { animation: none; }
 .h2-sheet.dragging { transition: none !important; }
 @media (max-width: 759px) {
   .h2-grip { height: 26px; touch-action: none; cursor: grab; }
-  .h2:not(.tall) .h2-sheet, .h2-sheet .hs-head, .h2-sheet .hs-v, .h2-sheet .hs-key, .h2-sheet .hs-days { touch-action: none; }
+  .h2-sheet .hs-head { touch-action: none; }   /* 머리만 끌기, 나머지는 카드 안 스크롤 */
 }
 /* 자세히 보기: 카드가 화면을 덮을 때 상세 화면 바탕색이 되어 이어지게 */
 .h2.expanding .h2-sheet, :root .h2.expanding .h2-sheet { background: var(--bg) !important; border-color: transparent !important; box-shadow: none !important; backdrop-filter: none; }
@@ -1307,7 +1307,7 @@ main > * { animation: none; }
 }
 /* 지구본으로 단추: 글자 없이, 작은 지구가 자전한다(세계지도가 동그란 창 안에서 흐름) */
 .h2-reset { top: calc(104px + env(safe-area-inset-top)); right: 12px; width: 44px; height: 44px; padding: 0; justify-content: center; border-radius: 50%; }
-.h2-reset .gl { width: 28px; height: 28px; border-radius: 50%; background: url(img/globe-tex.jpg) 0 50% / auto 100% repeat-x; box-shadow: inset -6px -3px 8px rgba(0, 0, 0, .55), inset 2px 2px 4px rgba(255, 255, 255, .25), 0 0 0 1px rgba(255, 255, 255, .15); animation: gl-spin 9s linear infinite; }
+.h2-reset .gl { width: 28px; height: 28px; border-radius: 50%; background: var(--surface-2) 0 50% / auto 100% repeat-x; box-shadow: inset -6px -3px 8px rgba(0, 0, 0, .55), inset 2px 2px 4px rgba(255, 255, 255, .25), 0 0 0 1px rgba(255, 255, 255, .15); animation: gl-spin 9s linear infinite; }
 @keyframes gl-spin { from { background-position-x: 0; } to { background-position-x: -56px; } }
 @media (prefers-reduced-motion: reduce) { .h2-reset .gl { animation: none; } }
 .h2:not([data-state="globe"]) .h2-reset { display: inline-flex; }
@@ -1323,7 +1323,7 @@ main > * { animation: none; }
 .photo-pin::after { content: ''; width: 2px; height: 12px; background: var(--accent); margin-top: -2px; border-radius: 1px; }
 /* 날짜·시간·기준·쉽게/자세히를 바꿔 다시 그릴 땐 떠오르는 효과 없이 살짝만 바뀐다(덜컹임 없음) */
 .settled .dl > *, .settled .dr > *, #nowbox.settled > *, .settled > .dgrid, .settled [data-pane]:not([hidden]) { animation: none; }
-.settled .verdict, .settled .easy, .settled .profile .bars { animation: fadein .2s ease-out both; }
+/* 다시 그릴 땐 깜빡이지 않는다(어두워졌다 밝아지는 효과 없음) */
 .pane-anim [data-pane]:not([hidden]) { animation: fadein .3s ease-out both !important; }
 /* 비교: 표가 폰 폭보다 넓어도 화면 전체가 옆으로 밀리지 않게(사파리 뒤로가기 제스처 방지), 표 안에서만 옆으로 넘김 */
 main > * { min-width: 0; }
@@ -1332,3 +1332,38 @@ html, body { overflow-x: clip; }
 .cmp-grid { width: max-content; min-width: 100%; }
 .cmp-grid > .cmp-k { position: sticky; left: 0; z-index: 1; background: var(--surface); }
 main { grid-template-columns: minmax(0, 1fr); }
+
+/* 폰 카드 3단계: 높이(--sh)로 움직인다. 1 살짝 · 2 반 화면(넘치면 카드 안 스크롤) · 3 크게. 끌 때는 손가락을 그대로 따라간다. */
+@media (max-width: 759px) {
+  .h2-sheet { transform: none !important; height: var(--sh, 0px); max-height: none !important; transition: height .5s cubic-bezier(.22, 1, .36, 1), opacity .3s; }
+  .h2[data-state="globe"] .h2-sheet { opacity: 0; pointer-events: none; }
+  .h2:not([data-state="globe"]) .h2-sheet { opacity: 1; }
+  .h2-sheet .h2-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+  .h2:not(.tall) .hs-more { display: block; }
+  .h2[data-stage="1"] .h2-body { overflow: hidden; }
+  .h2-sheet .hs-head { touch-action: none; }
+  .h2.expanding .h2-sheet { height: calc(100dvh - 0px) !important; bottom: 0 !important; }
+}
+
+/* 두 번 눌러 확대 막기(손가락 두 개로 벌리는 확대는 그대로) */
+html { touch-action: manipulation; }
+button, a, [role="tab"], [role="radio"], .day, .hr { touch-action: manipulation; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+
+/* ===== 글자 역할 통일(전체 검수): 제목 15/650 · 항목 이름 13/650 · 값 13/650 숫자 자릿수 맞춤 · 큰 숫자 17/650 · 설명 13/400 · 메모 12/400 =====
+   숫자 전용 글꼴(Mono)은 영문 머리글에만. 한글·단위가 섞인 값은 본문 글꼴로. 이 블록은 파일 맨 끝에 있어야 한다. */
+.maplibregl-map, .maplibregl-popup, .maplibregl-marker { font-family: var(--font); }
+.panel-h h2, figcaption span, details.crit > summary b, .rules .rules-h h2 { font-size: var(--fs-md); font-weight: 650; line-height: 1.55; }
+.items .k, .check b, .crit-list li > b, .gearcmp .gc b, .shoot .kit b { font-size: var(--fs-sm); font-weight: 650; color: var(--fg); }
+.items .v, .check .cv strong, .gearcmp .gc span, .hs-key b, .hs-gates .gv b, .hs-best b, .cmp-c b { font-family: var(--font); font-size: var(--fs-sm); font-weight: 650; font-variant-numeric: tabular-nums; color: var(--fg); }
+.hs-key b { font-size: var(--fs-md); }
+.facts dd, figcaption b, .tool-out dd { font-size: var(--fs-lg); font-weight: 650; color: var(--fg); font-variant-numeric: tabular-nums; }
+.facts dd.dd-text { font-size: var(--fs-md); }
+.cap-sub { font-size: var(--fs-xs); color: var(--fg-3); }
+.items p, .crit-list li p, .mo-cap, .compass li, .shoot .kit, .shoot p, .tl-out, .pm-sec li, .rules li { font-size: var(--fs-sm); font-weight: 400; color: var(--fg-2); line-height: 1.55; }
+.rules li span:not(.tag) { color: var(--fg); }
+.note, .crit-note, .shoot small.hint, .panel-h small, figure p.muted, .panel p.muted, .legend-line, .facts dt, .gearcmp .gc small { font-size: var(--fs-xs); font-weight: 400; color: var(--fg-3); line-height: 1.55; }
+.hs-gates .gn { font: 500 12px var(--font); letter-spacing: 0; color: var(--fg-3); }
+.hs-days small, .hs-v span, .h2-pop small, .h2-res em { font-family: var(--font); font-size: 11px; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+.ez-feel em { font: 500 12px var(--font); font-variant-numeric: tabular-nums; }
+.day .far { font-size: 11px; }
+.pp-card b { font-family: var(--font); }
