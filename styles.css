@@ -1280,7 +1280,9 @@ main > * { animation: none; }
   #app:has(.dgrid) { max-width: 1280px; }
   .dgrid { grid-template-columns: minmax(360px, 420px) minmax(0, 1fr); align-items: start; gap: 22px; }
   .dl, .dr { display: grid; gap: 16px; min-width: 0; align-content: start; }
-  .dl { position: sticky; top: var(--dlt, 64px); padding-bottom: 8px; }   /* 칸 안 스크롤 없음. --dlt는 fitDl()이 칸 높이에 맞춰 정함 */
+  .dl { position: sticky; top: 64px; max-height: calc(100dvh - 76px); overflow-y: auto; overscroll-behavior: contain; padding-bottom: 8px; scrollbar-width: thin; scrollbar-color: transparent transparent; transition: scrollbar-color .2s; }
+  .dl:hover { scrollbar-color: color-mix(in srgb, var(--fg) 28%, transparent) transparent; }
+  .dl.more { -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(180deg, #000 calc(100% - 36px), transparent); }
   .dl .days { margin: 0; padding: 0; flex-wrap: wrap; }
   .dr > * { order: 0; }
   .ez-feel, .ez-two { grid-template-columns: 1fr; }
@@ -1413,3 +1415,8 @@ button, a, [role="tab"], [role="radio"], .day, .hr { touch-action: manipulation;
 .h2-acts button.on .cnt { color: var(--fg-2); }
 .h2-acts-hint b { font-weight: 650; color: var(--fg-2); }
 @media (max-width: 759px) { .h2-acts button:not(.on) .cnt { display: none; } }   /* 폰: 고른 종목에만 숫자(안내 줄 합계는 옆으로 밀어야 보여서) */
+/* 한글 작은 글씨는 보통 글씨체·좁은 간격(고정폭+넓은 간격이면 띄엄띄엄해 보임). 숫자(번호·좌표)만 고정폭 */
+.h2 .eyebrow { font: 600 11.5px/1.4 var(--font); letter-spacing: .01em; }
+.h2 .eyebrow span { font-family: var(--num); letter-spacing: .06em; }
+.hs-t .eyebrow { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hs-t .eyebrow .co { font: 500 10.5px var(--num); font-style: normal; letter-spacing: 0; color: var(--fg-3); opacity: .8; margin-left: 8px; }

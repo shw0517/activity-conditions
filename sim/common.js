@@ -49,6 +49,8 @@ export async function shell({ title, conds, hud = [], note = '', credit = '' }) 
   return {
     V, fc, root, get i() { return curI; },
     onChange: f => listeners.push(f),
+    // 화면에서 직접 조작(끌기·휠)한 값을 조건 막대에 반영: 범위 안으로 맞추고 막대·표시를 따라 움직인다
+    set: patch => { for (const [k, v] of Object.entries(patch)) { const c = conds.find(x => x.id === k); if (c && isFinite(v)) V[k] = Math.min(c.max, Math.max(c.min, v)); } show(); listeners.forEach(f => f(V)); },
     hud: (id, val) => { const el = root.querySelector(`[data-h="${id}"]`); if (el) el.textContent = val; },
     hudLabel: (id, label, unit) => { const b = root.querySelector(`[data-h="${id}"]`); if (!b) return; b.previousElementSibling.textContent = label; if (unit != null) b.nextElementSibling.textContent = unit; },
     warn: t => { warnEl.textContent = t || ''; warnEl.hidden = !t; },

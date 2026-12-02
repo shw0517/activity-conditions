@@ -1,11 +1,11 @@
 // 첫 화면: 지구본에서 장소를 고르고(찍기·지명·주소·좌표) → 확대 전환 → 판정 카드 → 자세히 보기.
 // 지도 스타일은 하나(positron)를 쓰고 다크는 색만 바꾼다(라이트·다크에서 글씨 배치가 같다).
-import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261202145800';
-import { skillInfo } from '../engine/skill.js?v=20261202145800';
-import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261202145800';
-import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261202145800';
-import { mediaOf, photoStrip, wirePhotos } from './placemedia.js?v=20261202145800';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261202145800';
+import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261202152229';
+import { skillInfo } from '../engine/skill.js?v=20261202152229';
+import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261202152229';
+import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261202152229';
+import { mediaOf, photoStrip, wirePhotos } from './placemedia.js?v=20261202152229';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261202152229';
 
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
@@ -307,7 +307,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
   }
 
   // ---------- 판정 카드 ----------
-  const head = p => `<header class="hs-head"><button class="hs-back" aria-label="뒤로" data-back>${ico('arrow-left')}</button><div class="hs-t"><p class="eyebrow">${acts.length > 1 ? `${acts.map(a => esc(a.short)).join(' · ')}` : esc(act.name)} · ${p.lat.toFixed(3)}°, ${p.lon.toFixed(3)}°</p><h2>${esc(p.name)}</h2><p class="sub">${esc([p.area, p.region].filter(Boolean).join(' · '))}</p></div></header><div class="hs-ph" data-ph></div>`;
+  const head = p => `<header class="hs-head"><button class="hs-back" aria-label="뒤로" data-back>${ico('arrow-left')}</button><div class="hs-t"><p class="eyebrow">${acts.length > 3 ? `${acts.slice(0, 2).map(a => esc(a.short)).join(' · ')} 외 ${acts.length - 2}개` : acts.length > 1 ? acts.map(a => esc(a.short)).join(' · ') : esc(act.name)}<em class="co">${p.lat.toFixed(3)}°, ${p.lon.toFixed(3)}°</em></p><h2>${esc(p.name)}</h2><p class="sub">${esc([p.area, p.region].filter(Boolean).join(' · '))}</p></div></header><div class="hs-ph" data-ph></div>`;
   const skeleton = p => `${head(p)}<div class="hs-sk"><span></span><span></span><span></span></div>`;
   function render(p, r, single = false) {
     const box = $('#h2sheet');

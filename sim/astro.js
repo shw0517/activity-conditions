@@ -9,7 +9,7 @@ const pitchUm = spec('astrophoto', 'camera', 'pitch_um'), crop = spec('astrophot
 const S = await shell({
   title: '은하수 촬영 미리보기',
   conds: [
-    { id: 'az', label: '카메라 방향', min: 0, max: 355, step: 5, def: 180, fmt: d => `${dn(d)} ${d}°` },
+    { id: 'az', label: '카메라 방향', min: 0, max: 359, step: 1, def: 180, fmt: d => `${dn(d)} ${d}°` },
     { id: 'alt', label: '카메라 올려 본 각', min: 0, max: 85, step: 1, def: 20, unit: '°' },
     { id: 'roll', label: '세로 사진', min: 0, max: 1, step: 1, def: 0, fmt: x => (x ? '세로' : '가로') },
     { id: 'fl', label: '초점 거리', min: 10, max: 85, step: 1, unit: 'mm', def: fl?.value || 20 },
@@ -136,6 +136,7 @@ st.onDraw((ctx, W, H) => {
   const V = S.V;
   let quick = false;
   if (playT0) { const k = (performance.now() - playT0) / 12000; extraMs = Math.floor(k * 10 * 3600e3 / 600e3) * 600e3; if (k >= 1) { playT0 = 0; extraMs = 0; } dirty = true; quick = !!playT0; }
+  if (dragging) quick = true;   // 끄는 동안은 가볍게(놓으면 다시 또렷하게)
   if ((dirty || !frame || frame.W !== W || frame.H !== H) && !busy) { busy = true; render(W, H, quick); frame.W = W; frame.H = H; dirty = false; busy = false; }
   const F = frame; if (!F) return;
   ctx.fillStyle = COL.bg; ctx.fillRect(0, 0, W, H);
@@ -151,6 +152,8 @@ st.onDraw((ctx, W, H) => {
   if (F.moonIn) { const [x, y] = at(F.moonIn); ctx.fillStyle = '#f4f0dc'; ctx.beginPath(); ctx.arc(x, y, 7, 0, Math.PI * 2); ctx.fill(); label(ctx, `달 ${Math.round(F.mi * 100)}%`, x + 12, y + 4, '#f4f0dc', 'left', 650); }
   label(ctx, `${dn(V.az)} ${V.az}° · 올려 ${V.alt}° · ${fmtT(F.ms)}`, fx, fy - 8, COL.fg2, 'left', 600);
   if (playT0) label(ctx, '밤 흐름 재생 중 · 10분씩(빠른 미리보기)', fx, fy + F.fh + 18, COL.warn, 'left', 600);
+  else { ctx.font = '500 12px Pretendard, "Apple SD Gothic Neo", system-ui, sans-serif'; ctx.fillStyle = COL.fg3; ctx.textAlign = 'right'; ctx.fillText(matchMedia('(pointer: coarse)').matches ? '사진을 끌면 방향·각도 · 두 손가락으로 초점 거리' : '사진을 끌면 방향·각도 · 휠로 초점 거리', fx + F.fw, fy + F.fh + 18); ctx.textAlign = 'left'; }
+  view = { fx, fy, fw: F.fw, fh: F.fh, hfov: F.hfov };
   // 계기·설명
   const pu = pitchUm?.value || 5.9, npf = (35 * V.N + 30 * pu) / V.fl, trail = V.exp / npf;
   S.hud('npf', npf.toFixed(1)); S.hud('look', trail <= 1 ? '점' : trail <= 2 ? '살짝 늘어짐' : '선(궤적)');
@@ -159,3 +162,31 @@ st.onDraw((ctx, W, H) => {
   leg(`<b style="color:${trail <= 1 ? COL.ok : COL.warn}">${V.fl}mm F${V.N} ${V.exp}초 ISO${V.iso} · ${trail <= 1 ? '별이 점으로 찍힘' : `NPF ${npf.toFixed(0)}초를 넘어 별이 늘어남`}</b><br>${!dark ? `해가 지평선 아래 ${Math.max(0, -F.sAlt).toFixed(0)}°: 아직 하늘이 밝습니다(완전한 밤은 18°부터). ` : ''}${moonUp ? `달이 떠 있음(밝기 ${Math.round(F.mi * 100)}%, ${dn(F.mp.azimuth)}쪽 ${Math.round(F.mp.altitude)}°). ` : '달 없음. '}${F.gc.altitude > 0 ? (F.gcIn ? '은하수 중심이 사진 틀 안에 있습니다.' : '은하수 중심은 틀 밖입니다("은하수 쪽"을 누르면 맞춥니다).') : `은하수 중심은 지평선 아래${F.best ? `, 대신 <b>${F.best.name}</b> 쪽 띠가 ${dn(F.best.az)} ${Math.round(F.best.alt)}°에 있습니다(점선이 은하수 띠).` : '입니다.'}`}`);
   S.warn(!MAP ? '별 지도를 불러오지 못했습니다.' : '');
 });
+
+// 끌어서 겨누기: 사진(하늘)을 손으로 잡아 끌듯이 움직이면 카메라 방향·올려 본 각이 따라오고 조건 막대도 같이 움직인다.
+// 오른쪽으로 끌면 하늘이 오른쪽으로 가니 카메라는 왼쪽(방향 각 감소), 아래로 끌면 카메라는 위로(올려 본 각 증가). 휠·두 손가락 벌리기 = 초점 거리.
+let view = null, dragging = false, grab = null;
+const cvEl = document.querySelector('#stage canvas'), pts = new Map();
+cvEl.style.touchAction = 'none'; cvEl.style.cursor = 'grab';
+const inFrame = (x, y) => view && x >= view.fx - 20 && x <= view.fx + view.fw + 20 && y >= view.fy - 20 && y <= view.fy + view.fh + 20;
+const regrab = () => { const v = [...pts.values()]; if (v.length >= 2) grab = { pinch: Math.hypot(v[0][0] - v[1][0], v[0][1] - v[1][1]) || 1, fl: S.V.fl }; else if (v.length === 1) grab = { x: v[0][0], y: v[0][1], az: S.V.az, alt: S.V.alt }; else grab = null; };
+cvEl.addEventListener('pointerdown', e => {
+  const r = cvEl.getBoundingClientRect(); if (!pts.size && !inFrame(e.clientX - r.left, e.clientY - r.top)) return;
+  try { cvEl.setPointerCapture(e.pointerId); } catch { /* */ }
+  pts.set(e.pointerId, [e.clientX, e.clientY]); regrab(); dragging = true; cvEl.style.cursor = 'grabbing';
+});
+cvEl.addEventListener('pointermove', e => {
+  if (!pts.has(e.pointerId)) { const r = cvEl.getBoundingClientRect(); cvEl.style.cursor = inFrame(e.clientX - r.left, e.clientY - r.top) ? 'grab' : ''; return; }
+  pts.set(e.pointerId, [e.clientX, e.clientY]); if (!grab || !view) return;
+  if (grab.pinch != null) { const v = [...pts.values()]; if (v.length < 2) return; S.set({ fl: Math.round(grab.fl * Math.hypot(v[0][0] - v[1][0], v[0][1] - v[1][1]) / grab.pinch) }); return; }
+  const dpp = (view.hfov / D2R) / view.fw;
+  S.set({ az: Math.round(((grab.az - (e.clientX - grab.x) * dpp) % 360 + 360) % 360) % 360, alt: Math.round(grab.alt + (e.clientY - grab.y) * dpp) });
+});
+const release = e => { if (!pts.delete(e.pointerId)) return; regrab(); if (!pts.size) { dragging = false; dirty = true; cvEl.style.cursor = 'grab'; } };
+cvEl.addEventListener('pointerup', release); cvEl.addEventListener('pointercancel', release);
+let wheelT = 0;
+cvEl.addEventListener('wheel', e => {
+  const r = cvEl.getBoundingClientRect(); if (!inFrame(e.clientX - r.left, e.clientY - r.top)) return;
+  e.preventDefault(); dragging = true; clearTimeout(wheelT); wheelT = setTimeout(() => { dragging = false; dirty = true; }, 220);
+  S.set({ fl: Math.round(S.V.fl * (e.deltaY > 0 ? 1 / 1.06 : 1.06)) });
+}, { passive: false });
