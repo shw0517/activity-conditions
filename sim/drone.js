@@ -50,7 +50,7 @@ map.on('style.load', () => {
   for (const l of map.getStyle().layers) {
     if (l.type === 'background') try { map.setPaintProperty(l.id, 'background-color', '#0d1820'); } catch { /* */ }
     if (l.type === 'fill' && /water/.test(l.id)) try { map.setPaintProperty(l.id, 'fill-color', '#0a2233'); } catch { /* */ }
-    if (l.type === 'symbol' && /name/.test(JSON.stringify(l.layout?.['text-field'] || ''))) try { map.setLayoutProperty(l.id, 'text-field', ['coalesce', ['get', 'name:ko'], ['get', 'name']]); } catch { /* */ }
+    if (l.type === 'symbol' && /name/.test(JSON.stringify(l.layout?.['text-field'] || ''))) try { map.setLayoutProperty(l.id, 'text-field', (place.lat > 32.8 && place.lat < 38.9 && place.lon > 124 && place.lon < 131.9 ? ['coalesce', ['get', 'name:ko'], ['get', 'name']] : ['coalesce', ['get', 'name:ko'], ['get', 'name:en'], ['get', 'name_en'], ['get', 'name:latin'], ['get', 'name']])); } catch { /* */ }
   }
   try { map.setSky({ 'sky-color': '#07121b', 'horizon-color': '#2f6d86', 'fog-color': '#0b1a24', 'fog-ground-blend': 0.6, 'horizon-fog-blend': 0.6, 'sky-horizon-blend': 0.7, 'atmosphere-blend': 0 }); } catch { /* */ }
   map.addLayer(layer);

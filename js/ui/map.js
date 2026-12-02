@@ -72,13 +72,17 @@ function setSky(map, base) {
   } catch { /* 대기 효과를 못 쓰는 브라우저 */ }
 }
 
-// 바탕 지도 글자를 한글로: 한국어 이름(name:ko)이 있으면 그것, 없으면 현지 이름
+// 바탕 지도 글자: 한국어 이름(name:ko)이 먼저. 없으면 한국 안에서는 현지 이름(한글), 한국 밖에서는 영어 이름
+// (현지 문자—한자·태국어·미얀마어 등—는 읽기 어려우므로). 지도를 옮겨 한국 안팎이 바뀌면 다시 바꾼다.
+const inKR = (lng, lat) => lat > 32.8 && lat < 38.9 && lng > 124 && lng < 131.9;
+const labelExpr = (kr => kr ? ['coalesce', ['get', 'name:ko'], ['get', 'name']] : ['coalesce', ['get', 'name:ko'], ['get', 'name:en'], ['get', 'name_en'], ['get', 'name:latin'], ['get', 'name']]);
 function koreanLabels(map) {
+  const c = map.getCenter(), kr = inKR(c.lng, c.lat); map.__kr = kr;
   for (const l of map.getStyle().layers) {
     if (l.type !== 'symbol' || !l.layout?.['text-field'] || l.id.startsWith('pl-') || l.id.startsWith('dirs') || l.id.startsWith('storms')) continue;
     const tf = JSON.stringify(l.layout['text-field']);
     if (!/name/.test(tf) || /ref|housenumber/.test(l.id)) continue;
-    try { map.setLayoutProperty(l.id, 'text-field', ['coalesce', ['get', 'name:ko'], ['get', 'name']]); } catch { /* 그대로 */ }
+    try { map.setLayoutProperty(l.id, 'text-field', labelExpr(kr)); } catch { /* 그대로 */ }
   }
 }
 // 종목 색(점 색). 여러 종목인 장소는 첫 종목 색.
@@ -162,6 +166,7 @@ export async function mountMap(el, { places = [], dark, onPick, onPlace, center,
     readyRes();
   };
   map.on('style.load', setup);
+  map.on('moveend', () => { const c = map.getCenter(); if (map.isStyleLoaded() && inKR(c.lng, c.lat) !== map.__kr) koreanLabels(map); });
   map.on('styledata', () => { if (map.isStyleLoaded()) setup(); });
 
   const dirPop = (lngLat, label) => { const d = lastDirs?.dirs.find(x => x.label === label); if (!d) return; new window.maplibregl.Popup({ closeButton: false, maxWidth: '260px' }).setLngLat(lngLat).setHTML(`<b>${d.label}</b><br>${d.info || ''}`).addTo(map); };

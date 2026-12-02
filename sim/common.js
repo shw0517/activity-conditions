@@ -70,7 +70,7 @@ export function initMap(el, { center, zoom = 12, pitch = 0, terrain = false } = 
     map.addLayer({ id: 'hs', type: 'hillshade', source: 'dem-hs', paint: { 'hillshade-shadow-color': '#02060a', 'hillshade-highlight-color': '#4d8fa3', 'hillshade-exaggeration': 0.6 } }, firstSym);
     for (const l of map.getStyle().layers) {
       if (l.type === 'fill' && /water/.test(l.id)) try { map.setPaintProperty(l.id, 'fill-color', '#0a2233'); } catch { /* */ }
-      if (l.type === 'symbol' && /name/.test(JSON.stringify(l.layout?.['text-field'] || ''))) try { map.setLayoutProperty(l.id, 'text-field', ['coalesce', ['get', 'name:ko'], ['get', 'name']]); } catch { /* */ }
+      if (l.type === 'symbol' && /name/.test(JSON.stringify(l.layout?.['text-field'] || ''))) try { map.setLayoutProperty(l.id, 'text-field', (place.lat > 32.8 && place.lat < 38.9 && place.lon > 124 && place.lon < 131.9 ? ['coalesce', ['get', 'name:ko'], ['get', 'name']] : ['coalesce', ['get', 'name:ko'], ['get', 'name:en'], ['get', 'name_en'], ['get', 'name:latin'], ['get', 'name']])); } catch { /* */ }
     }
     try { map.setSky({ 'sky-color': '#07121b', 'horizon-color': '#2f6d86', 'fog-color': '#0b1a24', 'atmosphere-blend': 0 }); } catch { /* */ }
     ok(map);

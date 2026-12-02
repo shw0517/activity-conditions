@@ -1,9 +1,9 @@
 // 첫 화면: 지구본에서 장소를 고르고(찍기·지명·주소·좌표) → 확대 전환 → 판정 카드 → 자세히 보기.
 // 지도 스타일은 하나(positron)를 쓰고 다크는 색만 바꾼다(라이트·다크에서 글씨 배치가 같다).
-import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261202101911';
-import { skillInfo } from '../engine/skill.js?v=20261202101911';
-import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261202101911';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261202101911';
+import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261202102233';
+import { skillInfo } from '../engine/skill.js?v=20261202102233';
+import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261202102233';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261202102233';
 
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
@@ -24,7 +24,10 @@ const HOME_Z = 1.45;
 const store = { get: k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* */ } } };
 
 // 다크: 같은 스타일의 색만 바꾼다(계기판 남색)
+const inKR = (lng, lat) => lat > 32.8 && lat < 38.9 && lng > 124 && lng < 131.9;
+const labelExpr = (kr => kr ? ['coalesce', ['get', 'name:ko'], ['get', 'name']] : ['coalesce', ['get', 'name:ko'], ['get', 'name:en'], ['get', 'name_en'], ['get', 'name:latin'], ['get', 'name']]);
 function paint(map, dark) {
+  const cc = map.getCenter(), kr = inKR(cc.lng, cc.lat); map.__kr = kr;
   const P = dark
     ? { bg: '#0a1118', land: '#0e1820', park: '#0f1d1c', water: '#0b2030', road: '#22323d', road2: '#1a2731', border: '#3b5060', text: '#c3d2d9', halo: '#0a1118', build: '#121d26' }
     : { bg: '#eef2f0', land: '#e9eeec', park: '#dfe9e2', water: '#c9dbe3', road: '#ffffff', road2: '#f6f8f7', border: '#9aa9ad', text: '#2c3c43', halo: '#f7f9f8', build: '#dde3e1' };
@@ -35,9 +38,9 @@ function paint(map, dark) {
       else if (l.type === 'fill') map.setPaintProperty(id, 'fill-color', /water/.test(id) ? P.water : /park|wood|grass|landcover/.test(id) ? P.park : /building/.test(id) ? P.build : P.land);
       else if (l.type === 'line') map.setPaintProperty(id, 'line-color', /water|river|stream/.test(id) ? P.water : /boundary|admin/.test(id) ? P.border : /minor|service|path|track/.test(id) ? P.road2 : P.road);
       else if (l.type === 'symbol' && l.layout?.['text-field']) {
-        map.setPaintProperty(id, 'text-color', /water|ocean|sea|marine/.test(id) ? (dark ? '#5f8aa3' : '#5a7f92') : P.text);
-        map.setPaintProperty(id, 'text-halo-color', P.halo);
-        if (/name/.test(JSON.stringify(l.layout['text-field'])) && !/housenumber|ref/.test(id)) map.setLayoutProperty(id, 'text-field', ['coalesce', ['get', 'name:ko'], ['get', 'name']]);
+        map.setPaintProperty(id, 'text-color', /shield/.test(id) ? '#2c3c43' : /water|ocean|sea|marine/.test(id) ? (dark ? '#5f8aa3' : '#5a7f92') : P.text);
+        map.setPaintProperty(id, 'text-halo-color', /shield/.test(id) ? 'rgba(0,0,0,0)' : P.halo);
+        if (/name/.test(JSON.stringify(l.layout['text-field'])) && !/housenumber|ref/.test(id)) map.setLayoutProperty(id, 'text-field', labelExpr(kr));
       }
     } catch { /* 스타일 층마다 속성이 달라도 넘어간다 */ }
   }
@@ -79,6 +82,8 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
   // 여러 종목: 첫째가 대표(주소·자세히 보기), 나머지는 같은 장소에서 한 줄씩 함께 판정
   let acts = (store.get('ac:homeActs') || [act.id]).map(activityById).filter(Boolean);
   if (!acts.some(a => a.id === act.id)) acts = [act, ...acts];
+  // 주소로 들어온 종목이 저장된 묶음에 없으면 그 종목 하나만(의도치 않은 여러 개 방지)
+  if (initial?.act && !(store.get('ac:homeActs') || []).includes(initial.act)) acts = [act];
   acts = [act, ...acts.filter(a => a.id !== act.id)];
   let lastData = null;
   let state = 'globe', chosen = null, spinning = !reduce(), idleT, popup, marker, map, destroyed = false, req = 0;
@@ -154,6 +159,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     map.on('load', () => { $('#h2map').classList.add('ready'); if (!initial?.place) spin(); });
     setTimeout(() => $('#h2map')?.classList.add('ready'), 6000);   // 느린 연결에서도 언젠가는 보이게
     map.on('moveend', spin);
+    map.on('moveend', () => { const c = map.getCenter(); if (map.isStyleLoaded() && inKR(c.lng, c.lat) !== map.__kr) paint(map, dark()); });
     ['mousedown', 'touchstart', 'wheel'].forEach(ev => map.getCanvas().addEventListener(ev, pauseSpin, { passive: true }));
     map.on('click', 'spots', e => { e.preventDefault(); const p = places.find(x => x.id === e.features[0].properties.id); if (p) pick(p, true); });
     map.on('click', e => { if (e.defaultPrevented) return; pick({ lat: e.lngLat.lat, lon: e.lngLat.lng }, false); });
@@ -217,6 +223,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     const cam = { center: [p.lon, p.lat], zoom: p.custom ? (p.name === '고른 지점' ? 6.5 : 9.6) : 11, pitch: wide() ? 50 : 42, bearing: -14, padding: sheetPad() };
     if (how === 'fly' && !reduce()) { map.flyTo({ ...cam, duration: 2600, curve: 1.6, easing: easeIO }); await new Promise(r => map.once('moveend', r)); }
     else if (how === 'none') { /* 종목만 바꿈: 지도는 그대로 */ }
+    else if (how === 'hop' && !reduce() && km({ lat: map.getCenter().lat, lon: map.getCenter().lng }, p) > 250) { map.flyTo({ ...cam, duration: 1800, curve: 1.5, easing: easeIO }); await new Promise(r => map.once('moveend', r)); }
     else if (how === 'hop' && !reduce()) map.easeTo({ ...cam, zoom: map.getZoom() > 8 ? map.getZoom() : cam.zoom, duration: 900, easing: easeIO });
     else map.jumpTo(cam);
     const r = await job;

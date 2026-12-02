@@ -1161,3 +1161,4 @@ main > * { animation: none; }
 .sky-mark { width: 34px; height: 34px; border-radius: 50%; background: center / cover no-repeat #10161d; box-shadow: 0 0 0 2px rgba(255, 255, 255, .85), 0 6px 16px rgb(0 0 0 / .5); }
 .sky-mark.gc { width: 40px; height: 40px; box-shadow: 0 0 0 2px #fbbc04, 0 0 18px rgba(251, 188, 4, .55); }
 .sky-mark.moon { box-shadow: 0 0 0 2px rgba(255, 255, 255, .9), 0 0 16px rgba(255, 255, 240, .45); }
+@media (min-width: 760px) { .h2.expanding .h2-sheet { left: 0 !important; right: 0 !important; bottom: 0 !important; top: 0 !important; max-height: 100dvh !important; width: auto !important; transform: none !important; border-radius: 0; } }
