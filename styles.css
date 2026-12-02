@@ -1037,3 +1037,49 @@ main > * { animation: none; }
 .sim-go { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; border-radius: var(--r-ctl); background: var(--accent); color: var(--on-accent); font-weight: 700; font-size: var(--fs-md); text-decoration: none; transition: transform .12s var(--ease); }
 .sim-go:active { transform: scale(.98); }
 .simcard .hint { font-size: var(--fs-xs); color: var(--fg-3); }
+
+/* 첫 화면 카드 끌기 */
+.h2-sheet.dragging { transition: none !important; }
+@media (max-width: 759px) {
+  .h2-grip { height: 26px; touch-action: none; cursor: grab; }
+  .h2:not(.tall) .h2-sheet, .h2-sheet .hs-head, .h2-sheet .hs-v, .h2-sheet .hs-key, .h2-sheet .hs-days { touch-action: none; }
+}
+/* 자세히 보기: 카드가 화면을 덮을 때 상세 화면 바탕색이 되어 이어지게 */
+.h2.expanding .h2-sheet, :root .h2.expanding .h2-sheet { background: var(--bg) !important; border-color: transparent !important; box-shadow: none !important; backdrop-filter: none; }
+/* 느린 연결에서만 로딩 뼈대가 보이게(빠르면 바로 내용) */
+.skel-wait { animation: appear .2s .35s both; }
+@keyframes appear { from { opacity: 0; } to { opacity: 1; } }
+#d > section, #d > .days, #d > nav, #d > div { animation: rise .42s var(--ease) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+/* 화면 전환 기능이 없는 브라우저: 새 화면이 살짝 떠오르며 나타난다 */
+.no-vt main { animation: rise .38s var(--ease) both; }
+@media (prefers-reduced-motion: reduce) { .skel-wait, #d > *, .no-vt main { animation: none !important; } }
+/* 아무 데나 찍은 지점 안내 */
+.hs-note, .pt-note { display: flex; gap: 8px; align-items: flex-start; margin: 10px 0 6px; padding: 10px 12px; border-radius: 12px; background: var(--warn-bg); color: var(--fg); font-size: var(--fs-sm); line-height: 1.6; border: 1px solid color-mix(in srgb, var(--warn) 35%, transparent); }
+.hs-note .ph, .pt-note .ph { color: var(--warn); font-size: 18px; flex: 0 0 auto; margin-top: 2px; }
+.pt-note { margin: 0 0 12px; }
+.pt-block .pt-msg { display: flex; gap: 10px; font-size: var(--fs-md); line-height: 1.6; margin: 0 0 14px; }
+.pt-block .pt-msg .ph { font-size: 22px; color: var(--warn); flex: 0 0 auto; }
+.pt-block h3 { font-size: var(--fs-sm); color: var(--fg-2); margin: 6px 0; }
+.hs-force { margin-top: 10px; font-size: var(--fs-sm); }
+/* 조건 화면 → 상세로: 장소 이름은 위, 버튼은 짧게 */
+.go-detail { display: grid; justify-items: center; gap: 6px; margin: 18px 0 8px; text-align: center; }
+.go-detail small { color: var(--fg-3); font-size: var(--fs-xs); }
+.go-detail small:first-child { color: var(--fg-2); font-size: var(--fs-sm); font-weight: 600; }
+.go-detail .chipbtn.big { width: 100%; max-width: 420px; justify-content: center; gap: 8px; }
+/* 3D 지형 단추: 아이콘 + "3D" 글자 */
+.fab[data-terrain] { width: auto; min-width: 44px; border-radius: 999px; padding: 0 12px; display: inline-flex; align-items: center; gap: 5px; }
+.fab[data-terrain] span { font: 700 12px var(--num); letter-spacing: .02em; }
+.sky-sum { display: grid; gap: 6px; margin: 10px 0 0; padding: 10px 12px; border-radius: 12px; background: var(--surface-2); font-size: var(--fs-sm); line-height: 1.5; }
+.sky-sum span { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.sky-sum i { width: 14px; height: 4px; border-radius: 2px; display: inline-block; }
+/* 이곳 규정: 아이콘을 글자 크기에 맞추고, 금지·통제만 빨갛게 */
+.rules .rules-h { padding: 14px 16px 10px; display: grid; gap: 2px; }
+.rules .rules-h h2 { margin: 0; display: flex; align-items: center; gap: 6px; font-size: var(--fs-md); line-height: 1.3; }
+.rules .rules-h h2 .ph { font-size: 1.05em; color: var(--accent); }
+.rules .rules-h small { color: var(--fg-3); font-size: var(--fs-xs); }
+.rules .tag { background: var(--surface-2); color: var(--fg-2); border: 1px solid var(--line-strong); white-space: nowrap; }
+.rules .tag.strict { background: color-mix(in srgb, var(--bad) 16%, transparent); color: var(--bad); border-color: color-mix(in srgb, var(--bad) 35%, transparent); }
+/* 시간표 제목은 한 줄, 설명은 그 아래 줄 */
+.heat .panel-h { flex-wrap: wrap; row-gap: 2px; }
+.heat .panel-h h2 { white-space: nowrap; }

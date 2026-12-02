@@ -38,7 +38,8 @@ export function placeById(id) {
     if (!isFinite(lat) || !isFinite(lon)) return null;
     const ns = lat >= 0 ? `북위 ${lat.toFixed(3)}` : `남위 ${(-lat).toFixed(3)}`;
     const ew = lon >= 0 ? `동경 ${lon.toFixed(3)}` : `서경 ${(-lon).toFixed(3)}`;
-    return { id, name: '지도에서 고른 지점', region: `${ns}, ${ew}`, lat, lon, sea: undefined, custom: true };
+    let nm = null; try { nm = JSON.parse(sessionStorage.getItem(`ac:ptname:${id}`)); } catch { /* */ }
+    return { id, name: nm?.name || '지도에서 고른 지점', area: nm?.area, region: `${ns}, ${ew}`, lat, lon, sea: undefined, custom: true };
   }
   return PLACES.find(p => p.id === id) || null;
 }

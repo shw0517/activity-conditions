@@ -129,6 +129,22 @@ export async function mountMap(el, { places = [], dark, onPick, onPlace, center,
     map.addSource('dirs', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
     map.addLayer({ id: 'dirs-line', type: 'line', source: 'dirs', paint: {
       'line-color': ['get', 'color'], 'line-width': ['get', 'width'], 'line-dasharray': ['case', ['get', 'dash'], ['literal', [2, 2]], ['literal', [1, 0]]] } });
+    // 손가락으로 누르기 쉽게: 보이지 않는 굵은 선을 깔고 거기서 누르기를 받는다
+    map.addLayer({ id: 'dirs-hit', type: 'line', source: 'dirs', filter: ['!=', ['get', 'end'], true], paint: { 'line-color': '#000', 'line-opacity': 0.01, 'line-width': 28 } });
+    // 흐름: 선을 따라 움직이는 점과 화살촉(바람·파도는 지점 쪽으로, 해류는 지점에서 바깥으로)
+    if (!map.getSource('dirs-flow')) map.addSource('dirs-flow', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+    map.addLayer({ id: 'dirs-arrow', type: 'line', source: 'dirs-flow', filter: ['==', ['get', 'k'], 'arrow'], layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': ['get', 'color'], 'line-width': 4 } });
+    map.addLayer({ id: 'dirs-dot', type: 'circle', source: 'dirs-flow', filter: ['==', ['get', 'k'], 'dot'], paint: { 'circle-color': ['get', 'color'], 'circle-radius': ['get', 'r'], 'circle-opacity': ['get', 'o'], 'circle-stroke-width': 1, 'circle-stroke-color': base === 'light' ? '#ffffff' : '#0b1118', 'circle-stroke-opacity': ['get', 'o'] } });
+    // 하늘 원(별 사진): 가운데 = 머리 위, 바깥 원 = 지평선. 오늘 밤 은하수 중심·달이 지나가는 길.
+    if (!map.getSource('sky')) map.addSource('sky', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+    if (!map.getSource('sky-anim')) map.addSource('sky-anim', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+    map.addLayer({ id: 'sky-ring', type: 'line', source: 'sky', filter: ['==', ['get', 'k'], 'ring'], paint: { 'line-color': ['get', 'color'], 'line-width': ['get', 'w'], 'line-opacity': ['get', 'o'], 'line-dasharray': [2, 3] } });
+    map.addLayer({ id: 'sky-path', type: 'line', source: 'sky', filter: ['==', ['get', 'k'], 'path'], layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': ['get', 'color'], 'line-width': 4, 'line-opacity': 0.85 } });
+    map.addLayer({ id: 'sky-hit', type: 'line', source: 'sky', filter: ['==', ['get', 'k'], 'path'], paint: { 'line-color': '#000', 'line-opacity': 0.01, 'line-width': 26 } });
+    map.addLayer({ id: 'sky-tick', type: 'circle', source: 'sky', filter: ['==', ['get', 'k'], 'tick'], paint: { 'circle-radius': 3, 'circle-color': ['get', 'color'], 'circle-stroke-width': 1, 'circle-stroke-color': '#0b1118' } });
+    map.addLayer({ id: 'sky-dot', type: 'circle', source: 'sky-anim', paint: { 'circle-radius': 7, 'circle-color': ['get', 'color'], 'circle-blur': 0.2, 'circle-stroke-width': 2, 'circle-stroke-color': '#0b1118' } });
+    map.addLayer({ id: 'sky-now', type: 'circle', source: 'sky', filter: ['==', ['get', 'k'], 'now'], paint: { 'circle-radius': 9, 'circle-color': ['get', 'color'], 'circle-stroke-width': 3, 'circle-stroke-color': '#ffffff' } });
+    map.addLayer({ id: 'sky-text', type: 'symbol', source: 'sky', filter: ['has', 'text'], layout: { 'text-field': ['get', 'text'], 'text-size': ['get', 'size'], 'text-font': ['Noto Sans Bold'], 'text-offset': ['get', 'off'], 'text-allow-overlap': true, 'text-ignore-placement': true }, paint: { 'text-color': ['get', 'color'], 'text-halo-color': base === 'light' ? '#ffffff' : '#0b1118', 'text-halo-width': 2 } });
     map.addLayer({ id: 'dirs-label', type: 'symbol', source: 'dirs', filter: ['==', ['get', 'end'], true], layout: {
       'text-field': ['get', 'label'], 'text-size': 13, 'text-font': ['Noto Sans Bold'], 'text-offset': [0, -0.9], 'text-allow-overlap': true },
       paint: { 'text-color': ['get', 'color'], 'text-halo-color': base === 'light' ? '#ffffff' : '#111111', 'text-halo-width': 2 } });
@@ -137,7 +153,7 @@ export async function mountMap(el, { places = [], dark, onPick, onPlace, center,
       'circle-color': ['get', 'color'], 'circle-radius': 7, 'circle-stroke-color': '#ffffff', 'circle-stroke-width': 2 } });
     if (cluster) addPlaceLayers();
     // 다시 깔린 경우 이전 상태를 되살린다
-    applyOverlay(); if (field) placeField(field); if (lastDirs) setDirs(lastDirs.c, lastDirs.dirs);
+    applyOverlay(); if (field) placeField(field); if (lastDirs) setDirs(lastDirs.c, lastDirs.dirs); if (skyState) { drawSky(); tickFlow(); }
     if (terrainOn) { terrainOn = false; api.toggleTerrain(true); }
     // 글자 바꾸기는 맨 끝에(바꾸는 순간 styledata 가 다시 불려 setup 이 겹치지 않게, 위에서 우리 층이 이미 있으면 바로 돌아간다)
     koreanLabels(map);
@@ -146,10 +162,45 @@ export async function mountMap(el, { places = [], dark, onPick, onPlace, center,
   map.on('style.load', setup);
   map.on('styledata', () => { if (map.isStyleLoaded()) setup(); });
 
-  map.on('click', 'dirs-line', e => {
-    const f = e.features[0]; if (!f) return;
-    new window.maplibregl.Popup({ closeButton: false }).setLngLat(e.lngLat).setHTML(`<b>${f.properties.label}</b><br>${f.properties.info || ''}`).addTo(map);
-  });
+  const dirPop = (lngLat, label) => { const d = lastDirs?.dirs.find(x => x.label === label); if (!d) return; new window.maplibregl.Popup({ closeButton: false, maxWidth: '260px' }).setLngLat(lngLat).setHTML(`<b>${d.label}</b><br>${d.info || ''}`).addTo(map); };
+  map.on('click', 'dirs-hit', e => { const f = e.features[0]; if (f) dirPop(e.lngLat, f.properties.label); });
+  map.on('click', 'dirs-label', e => { const f = e.features[0]; if (f) dirPop(e.lngLat, f.properties.label); });
+  for (const id of ['dirs-hit', 'dirs-label']) { map.on('mouseenter', id, () => (map.getCanvas().style.cursor = 'pointer')); map.on('mouseleave', id, () => (map.getCanvas().style.cursor = '')); }
+  // 흐름 움직이기(화면에 보일 때만, 움직임 줄이기 설정이면 멈춘 화살표만)
+  let flowRaf = 0, flowT0 = performance.now(), flowVisible = true;
+  try { new IntersectionObserver(es => { flowVisible = es[0].isIntersecting; if (flowVisible) tickFlow(); }).observe(el); } catch { /* */ }
+  function flowFeatures(t) {
+    if (!lastDirs) return [];
+    const { c, dirs } = lastDirs, out = [];
+    for (const d of dirs) {
+      if (d.az == null) continue;
+      const far = dest(c.lat, c.lon, d.az, d.km || 25), here = [c.lon, c.lat], a = d.inbound ? far : here, b = d.inbound ? here : far;
+      const at = f => [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f];
+      // 화살촉: 흐르는 방향 쪽 70% 지점
+      const tip = at(0.72), back = at(0.6), bx = back[0] - tip[0], by = back[1] - tip[1], k = Math.cos(c.lat * Math.PI / 180);
+      const rot = (x, y, ang) => { const X = x * k; return [(X * Math.cos(ang) - y * Math.sin(ang)) / k, X * Math.sin(ang) + y * Math.cos(ang)]; };
+      const w1 = rot(bx, by, 0.5), w2 = rot(bx, by, -0.5);
+      out.push({ type: 'Feature', properties: { k: 'arrow', color: d.color }, geometry: { type: 'LineString', coordinates: [[tip[0] + w1[0], tip[1] + w1[1]], tip, [tip[0] + w2[0], tip[1] + w2[1]]] } });
+      const sp = Math.max(0.15, Math.min(1.6, d.speed ?? 0.5)), n = 4;
+      for (let j = 0; j < n; j++) {
+        const f = ((t * 0.16 * sp) + j / n) % 1;
+        out.push({ type: 'Feature', properties: { k: 'dot', color: d.color, r: 3 + (d.width || 3) * 0.5, o: Math.sin(Math.PI * f) * 0.95 }, geometry: { type: 'Point', coordinates: at(f) } });
+      }
+    }
+    return out;
+  }
+  function tickFlow() {
+    cancelAnimationFrame(flowRaf);
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const step = now => {
+      if (!map.getSource('dirs-flow') || !el.isConnected) return;
+      const tt = still ? 0.3 : (now - flowT0) / 1000;
+      map.getSource('dirs-flow').setData({ type: 'FeatureCollection', features: flowFeatures(tt) });
+      map.getSource('sky-anim')?.setData({ type: 'FeatureCollection', features: skyAnim(tt) });
+      if (!still && flowVisible && (lastDirs || skyState)) flowRaf = requestAnimationFrame(step);
+    };
+    flowRaf = requestAnimationFrame(step);
+  }
 
   // ----- 장소 점: 묶음(클러스터)으로 그린다. 멀리서 보면 숫자 원, 가까이 가면 종목 색 점과 이름 -----
   let placeList = places, placeFilter = null;
@@ -198,7 +249,7 @@ export async function mountMap(el, { places = [], dark, onPick, onPlace, center,
     if (Date.now() < quietUntil) return; // 검색 직후 들어오는 누름은 무시
     // 말풍선이 열려 있으면 이 누름은 '닫기'로만 쓴다(다른 곳으로 이동하지 않는다)
     if (bubbleP && bubbleP.isOpen()) { bubbleP.remove(); return; }
-    if (map.getLayer('dirs-line') && map.queryRenderedFeatures(e.point, { layers: ['dirs-line'] }).length) return;
+    if (map.getLayer('dirs-hit') && map.queryRenderedFeatures(e.point, { layers: ['dirs-hit', 'dirs-label'] }).length) return;
     const { lat, lng } = e.lngLat;
     if (!picked) { const m = document.createElement('div'); m.className = 'pick-pin'; m.innerHTML = '<i class="ph ph-map-pin"></i>'; picked = new window.maplibregl.Marker({ element: m, anchor: 'bottom' }); }
     picked.setLngLat([lng, lat]).addTo(map);
@@ -244,7 +295,47 @@ export async function mountMap(el, { places = [], dark, onPick, onPlace, center,
       ];
     }).flat();
     map.getSource('dirs')?.setData({ type: 'FeatureCollection', features: feats });
+    tickFlow();
+    // 처음 한 번: 선 끝 이름까지 화면 안에 들어오게(위아래 단추 자리를 비운다)
+    if (!dirsFitted && feats.length) {
+      dirsFitted = true;
+      const pts = feats.filter(f => f.geometry.type === 'Point').map(f => f.geometry.coordinates).concat([[c.lon, c.lat]]);
+      const b = pts.reduce((m, q) => [Math.min(m[0], q[0]), Math.min(m[1], q[1]), Math.max(m[2], q[0]), Math.max(m[3], q[1])], [Infinity, Infinity, -Infinity, -Infinity]);
+      map.fitBounds([[b[0], b[1]], [b[2], b[3]]], { padding: { top: 70, bottom: 70, left: 40, right: 40 }, maxZoom: 11, duration: 0 });
+    }
   }
+  let dirsFitted = false, skyState = null, skyFitted = false;
+  const skyPt = q => dest(skyState.c.lat, skyState.c.lon, q.az, skyState.R * (1 - Math.max(0, q.alt) / 90));
+  function drawSky() {
+    if (!skyState || !map.getSource('sky')) return;
+    const { c, paths, R } = skyState, F = [], ring = [];
+    for (let a = 0; a <= 360; a += 4) ring.push(dest(c.lat, c.lon, a, R));
+    F.push({ type: 'Feature', properties: { k: 'ring', color: base === 'light' ? '#33515c' : '#9fc3d1', w: 1.5, o: 0.7 }, geometry: { type: 'LineString', coordinates: ring } });
+    const ring2 = []; for (let a = 0; a <= 360; a += 6) ring2.push(dest(c.lat, c.lon, a, R * (1 - 45 / 90)));
+    F.push({ type: 'Feature', properties: { k: 'ring', color: base === 'light' ? '#33515c' : '#9fc3d1', w: 1, o: 0.35 }, geometry: { type: 'LineString', coordinates: ring2 } });
+    const tc = base === 'light' ? '#33515c' : '#cfe3ea';
+    [['북', 0], ['동', 90], ['남', 180], ['서', 270]].forEach(([t, a]) => F.push({ type: 'Feature', properties: { text: t, color: tc, size: 13, off: [0, 0] }, geometry: { type: 'Point', coordinates: dest(c.lat, c.lon, a, R * 1.08) } }));
+    F.push({ type: 'Feature', properties: { text: '지평선', color: tc, size: 10, off: [0, -0.8] }, geometry: { type: 'Point', coordinates: dest(c.lat, c.lon, 225, R) } });
+    F.push({ type: 'Feature', properties: { text: '45°', color: tc, size: 10, off: [0, -0.8] }, geometry: { type: 'Point', coordinates: dest(c.lat, c.lon, 225, R / 2) } });
+    for (const P of paths) {
+      let seg = [];
+      const flush = () => { if (seg.length > 1) F.push({ type: 'Feature', properties: { k: 'path', color: P.color, key: P.key }, geometry: { type: 'LineString', coordinates: seg } }); seg = []; };
+      P.pts.forEach(q => { if (q.alt > 0) seg.push(skyPt(q)); else flush(); }); flush();
+      P.pts.forEach((q, n) => { if (q.alt > 0 && q.h != null && n % 2 === 0) { F.push({ type: 'Feature', properties: { k: 'tick', color: P.color }, geometry: { type: 'Point', coordinates: skyPt(q) } }); F.push({ type: 'Feature', properties: { text: `${q.h}시`, color: P.color, size: 11, off: [0, 1.1] }, geometry: { type: 'Point', coordinates: skyPt(q) } }); } });
+      if (P.now && P.now.alt > 0) { F.push({ type: 'Feature', properties: { k: 'now', color: P.color }, geometry: { type: 'Point', coordinates: skyPt(P.now) } }); F.push({ type: 'Feature', properties: { text: P.now.text, color: P.color, size: 13, off: [0, -1.5] }, geometry: { type: 'Point', coordinates: skyPt(P.now) } }); }
+    }
+    map.getSource('sky').setData({ type: 'FeatureCollection', features: F });
+  }
+  function skyAnim(t) {
+    if (!skyState) return [];
+    return skyState.paths.map(P => {
+      const vis = P.pts.filter(q => q.alt > 0); if (vis.length < 2) return null;
+      const f = (t * 0.08) % 1, j = f * (vis.length - 1), a = Math.floor(j), b = Math.min(a + 1, vis.length - 1), u = j - a;
+      const pa = skyPt(vis[a]), pb = skyPt(vis[b]);
+      return { type: 'Feature', properties: { color: P.color }, geometry: { type: 'Point', coordinates: [pa[0] + (pb[0] - pa[0]) * u, pa[1] + (pb[1] - pa[1]) * u] } };
+    }).filter(Boolean);
+  }
+  map.on('click', 'sky-hit', e => { const k = e.features[0]?.properties.key, P = skyState?.paths.find(x => x.key === k); if (P) new window.maplibregl.Popup({ closeButton: false, maxWidth: '270px' }).setLngLat(e.lngLat).setHTML(`<b>${P.label}</b><br>${P.info || ''}`).addTo(map); });
 
   const api = {
     // 종목 고르기: null 이면 전부. 묶음은 고른 종목 장소만으로 다시 계산된다
@@ -278,6 +369,13 @@ export async function mountMap(el, { places = [], dark, onPick, onPlace, center,
       return terrainOn;
     },
     setDirections(c, dirs) { lastDirs = { c, dirs }; ready.then(() => setDirs(c, dirs)); },
+    // paths: [{ key, label, color, pts: [{ ms, az, alt, h }], now: { az, alt, text } }] · R: 지평선 원 반지름(km)
+    setSkyPaths(c, paths, R = 26) { skyState = { c, paths, R }; ready.then(() => { drawSky(); tickFlow(); if (!skyFitted) { skyFitted = true; const n = dest(c.lat, c.lon, 0, R * 1.15), s_ = dest(c.lat, c.lon, 180, R * 1.15), e_ = dest(c.lat, c.lon, 90, R * 1.15), w_ = dest(c.lat, c.lon, 270, R * 1.15); map.fitBounds([[w_[0], s_[1]], [e_[0], n[1]]], { padding: { top: 64, bottom: 64, left: 20, right: 20 }, duration: 0 }); } }); },
+    focusSky(key) {
+      const P = skyState?.paths.find(x => x.key === key); if (!P) return;
+      const at = P.now && P.now.alt > 0 ? skyPt(P.now) : (P.pts.find(q => q.alt > 0) ? skyPt(P.pts.find(q => q.alt > 0)) : [skyState.c.lon, skyState.c.lat]);
+      new window.maplibregl.Popup({ closeButton: false, maxWidth: '270px' }).setLngLat(at).setHTML(`<b>${P.label}</b><br>${P.info || ''}`).addTo(map);
+    },
     focusDirection(key) {
       const d = lastDirs?.dirs.find(x => x.key === key); if (!d || d.az == null) return;
       const far = dest(lastDirs.c.lat, lastDirs.c.lon, d.az, d.km || 25);

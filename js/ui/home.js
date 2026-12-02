@@ -1,8 +1,9 @@
 // 첫 화면: 지구본에서 장소를 고르고(찍기·지명·주소·좌표) → 확대 전환 → 판정 카드 → 자세히 보기.
 // 지도 스타일은 하나(positron)를 쓰고 다크는 색만 바꾼다(라이트·다크에서 글씨 배치가 같다).
-import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261202043732';
-import { skillInfo } from '../engine/skill.js?v=20261202043732';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261202043732';
+import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261202092950';
+import { skillInfo } from '../engine/skill.js?v=20261202092950';
+import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261202092950';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261202092950';
 
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
@@ -61,13 +62,16 @@ function gauge(it) {
   const [x, y, z] = it.lim, max = Math.max(z * 1.35, it.num * 1.05), pc = v => Math.max(0, Math.min(100, (v / max) * 100));
   return `<span class="hg" style="--x:${pc(x)}%;--y:${pc(y)}%;--z:${pc(z)}%;--v:${pc(it.num)}%"><em></em></span>`;
 }
-export function judgeFrom(data, act, p) {
+export function judgeFrom(data, act, p, force = false) {
   if (act.needsSea && !data.sea) return { noSea: true, data };
+  let check = pointCheck(act, p, data);
+  if (check.block && !(force && check.block === 'site')) return { blocked: check, data };
+  if (check.block) check = { block: null, note: forcedNote(act) };
   const pl = { ...p, sea: data.sea }, days = buildDays(act, data, pl);
   if (!days.length) return { none: true, data };
   const day = days.find(d => d.hours.some(h => h.ms + 3600e3 > Date.now())) || days[0];
   const ahead = day.hours.filter(h => h.ms + 3600e3 > Date.now()), h = ahead[0] || day.hours[0];
-  return { data, days, day, h, best: ahead.length ? bestWindow(ahead) : day.best };
+  return { data, days, day, h, best: ahead.length ? bestWindow(ahead) : day.best, check };
 }
 
 export function mountHome(root, { loadPlace, places, dark, initial, onDetail, onCompare, fits }) {
@@ -172,6 +176,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
   // 주소에 남겨 뒤로가기·새로고침이 같은 곳으로 오게 한다
   function go(p0) {
     const p = placeOf(p0), h = `#/map/p/${encodeURIComponent(p.id)}/${act.id}`;
+    if (p.custom && p.name && p.name !== '고른 지점') try { sessionStorage.setItem(`ac:ptname:${p.id}`, JSON.stringify({ name: p.name, area: p.area })); } catch { /* */ }
     if (state === 'globe') history.pushState({ home: 1 }, '', h); else history.replaceState({ home: 1 }, '', h);
     show(p, state === 'globe' ? 'fly' : 'hop');
   }
@@ -210,7 +215,14 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
   function render(p, r) {
     const box = $('#h2sheet');
     if (r.err || r.none) box.innerHTML = `${head(p)}<p class="hs-msg">${r.err ? `자료를 받지 못했습니다. ${esc(r.err)} <button class="linkish" data-retry>다시 시도</button>` : '계산할 시간이 없습니다.'}</p>`;
-    else if (r.noSea) {
+    else if (r.blocked) {
+      const near = places.filter(fitsAct).map(x => ({ x, d: km(x, p) })).sort((a, b) => a.d - b.d).slice(0, 3);
+      box.innerHTML = `${head(p)}<p class="hs-msg">${ico(r.blocked.block === 'sea' ? 'waves' : 'map-pin-line')}<span>${r.blocked.note}</span></p>
+        ${near.length ? `<p class="hs-lbl">가까운 ${esc(SITE[act.id] || act.short + ' 장소')}</p><div class="hs-near">${near.map((o, k) => `<button data-near="${k}">${esc(o.x.name)}<small>${Math.round(o.d)}km</small></button>`).join('')}</div>` : ''}
+        ${r.blocked.block === 'site' ? '<button class="linkish hs-force" data-force>그래도 이 지점 날씨만 보기</button>' : ''}`;
+      box.querySelectorAll('[data-near]').forEach(b => b.onclick = () => go(near[+b.dataset.near].x));
+      box.querySelector('[data-force]')?.addEventListener('click', () => { try { sessionStorage.setItem(`ac:force:${p.id}:${act.id}`, '1'); } catch { /* */ } render(p, judgeFrom(r.data, act, p, true)); });
+    } else if (r.noSea) {
       const near = places.filter(fitsAct).map(x => ({ x, d: km(x, p) })).sort((a, b) => a.d - b.d).slice(0, 3);
       box.innerHTML = `${head(p)}<p class="hs-msg">${ico('waves')}<span>여기는 바다 자료가 없는 육지입니다. ${esc(act.short)}는 해안이나 바다 위를 눌러 주십시오.</span></p>
         ${near.length ? `<p class="hs-lbl">가까운 ${esc(act.short)} 장소</p><div class="hs-near">${near.map((o, k) => `<button data-near="${k}">${esc(o.x.name)}<small>${Math.round(o.d)}km</small></button>`).join('')}</div>` : ''}`;
@@ -220,7 +232,8 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
       const gates = h.gates.map((g, n) => { const skip = h.blockedAt >= 0 && n > h.blockedAt; const w = g.items.length ? g.items.reduce((a, b) => (b.level > a.level || (b.level === a.level && b.lim && !a.lim) ? b : a)) : null;
         return `<li data-lv="${skip ? '' : g.level}"><span class="gn">${esc(g.name)}</span><span class="gv">${w ? `${esc(w.label)} <b>${esc(fmtIt(w))}</b>` : '-'}</span><span class="gs">${skip ? '참고' : ['통과', '참고', '주의', '막힘'][g.level]}</span>${w && !skip ? gauge(w) : ''}</li>`; }).join('');
       box.innerHTML = `${head(p)}
-        <div class="hs-v" data-lv="${h.level}"><b>${esc(act.verdicts[h.level])}</b><span>${L.m}/${L.d} ${String(L.h).padStart(2, '0')}:00 기준</span></div>
+        ${r.check?.note ? `<p class="hs-note">${ico('info')}<span>${r.check.note}</span></p>` : ''}
+        <div class="hs-v" data-lv="${h.level}"><b>${esc(r.check?.note ? `날씨 ${['좋음', '괜찮음', '주의', '나쁨'][h.level]}` : act.verdicts[h.level])}</b><span>${L.m}/${L.d} ${String(L.h).padStart(2, '0')}:00 기준</span></div>
         ${k ? `<p class="hs-key">${esc(k.label)} <b>${esc(fmtIt(k))}</b> <span>· ${esc(limText(k, act))}</span></p>` : ''}
         <div class="hs-days">${days.slice(0, 7).map((d, n) => `<span data-lv="${d.best.level}" class="${n >= 3 ? 'far' : ''}"><small>${n === 0 ? '오늘' : `${d.label.m}/${d.label.d}`}</small><i></i><b>${esc(act.verdicts[d.best.level].split(' ')[1])}</b></span>`).join('')}</div>
         <div class="hs-more">
@@ -243,7 +256,42 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     if (chosen) map.easeTo({ center: [chosen.lon, chosen.lat], zoom: map.getZoom() + 1.2, pitch: 62, duration: 650, easing: easeIO });
     setTimeout(() => { location.hash = href; }, 520);
   }
-  $('.h2-grip').onclick = () => { app.classList.toggle('tall'); setTimeout(() => map?.setPadding(sheetPad()), 460); };
+  // 카드 끌기(폰): 손가락을 따라 늘어나고 줄어든다. 놓으면 가까운 높이(작게/크게)로 붙고, 작은 상태에서 아래로 길게 내리면 닫힌다.
+  const sheet = $('.h2-sheet');
+  const setTall = on => { app.classList.toggle('tall', on); setTimeout(() => map?.setPadding(sheetPad()), 480); };
+  $('.h2-grip').onclick = () => { if (!dragMoved) setTall(!app.classList.contains('tall')); };
+  let drag = null, dragMoved = false;
+  sheet.addEventListener('pointerdown', e => {
+    if (wide() || state !== 'place' || e.button > 0) return;
+    const onHandle = e.target.closest('.h2-grip, .hs-head, .hs-v, .hs-key, .hs-days');
+    const body = $('.h2-body');
+    if (!onHandle && (app.classList.contains('tall') && body.scrollTop > 0)) return;
+    if (e.target.closest('button:not(.h2-grip), a, input')) return;
+    drag = { y: e.clientY, h: sheet.offsetHeight, tall: app.classList.contains('tall'), id: e.pointerId, moved: false };
+    dragMoved = false;
+  });
+  addEventListener('pointermove', e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dy = e.clientY - drag.y;
+    if (!drag.moved && Math.abs(dy) < 6) return;
+    if (!drag.moved) { drag.moved = dragMoved = true; sheet.classList.add('dragging'); if (!drag.tall) app.classList.add('tall'); try { sheet.setPointerCapture(drag.id); } catch { /* */ } }
+    const max = innerHeight - 120;
+    if (dy < 0 || drag.tall) { sheet.style.maxHeight = `${Math.max(140, Math.min(max, drag.h - dy))}px`; sheet.style.transform = ''; }
+    else { sheet.style.maxHeight = `${drag.h}px`; sheet.style.transform = `translateY(${dy * 0.6}px)`; }
+  }, { passive: true });
+  const endDrag = e => {
+    if (!drag || (e.pointerId != null && e.pointerId !== drag.id)) return;
+    const dy = e.clientY - drag.y, was = drag.tall, moved = drag.moved; drag = null;
+    if (!moved) return;
+    sheet.classList.remove('dragging');
+    requestAnimationFrame(() => {
+      sheet.style.maxHeight = ''; sheet.style.transform = '';
+      if (!was && dy > 120) { app.classList.remove('tall'); back(); }
+      else setTall(was ? dy < 70 : dy < -40);
+    });
+    setTimeout(() => { dragMoved = false; }, 50);
+  };
+  addEventListener('pointerup', endDrag); addEventListener('pointercancel', endDrag);
   addEventListener('keydown', onKey);
   function onKey(e) { if (e.key === 'Escape' && state === 'place') back(); }
 
@@ -292,7 +340,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
       if (place) { if (!chosen || chosen.id !== place.id) show(place, 'hop'); }
       else if (state !== 'globe') toGlobe();
     },
-    destroy() { destroyed = true; removeEventListener('resize', onResize); removeEventListener('keydown', onKey); try { map?.remove(); } catch { /* */ } },
+    destroy() { destroyed = true; removeEventListener('resize', onResize); removeEventListener('keydown', onKey); removeEventListener('pointerup', endDrag); removeEventListener('pointercancel', endDrag); try { map?.remove(); } catch { /* */ } },
     get el() { return root; },
   };
 }
