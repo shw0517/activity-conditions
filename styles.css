@@ -1049,7 +1049,7 @@ main > * { animation: none; }
 /* 느린 연결에서만 로딩 뼈대가 보이게(빠르면 바로 내용) */
 .skel-wait { animation: appear .2s .35s both; }
 @keyframes appear { from { opacity: 0; } to { opacity: 1; } }
-#d > section, #d > .days, #d > nav, #d > div { animation: rise .42s var(--ease) both; }
+#d > section, #d > .days, #d > nav, #d > div, .dl > *, .dr > * { animation: rise .42s var(--ease) both; }
 @keyframes rise { from { opacity: 0; transform: translateY(10px); } }
 /* 화면 전환 기능이 없는 브라우저: 새 화면이 살짝 떠오르며 나타난다 */
 .no-vt main { animation: rise .38s var(--ease) both; }
@@ -1270,3 +1270,37 @@ main > * { animation: none; }
 .ez-words dt { font-weight: 650; } .ez-words dd { margin: 0; color: var(--fg-2); }
 .ez-more { justify-self: start; display: inline-flex; align-items: center; gap: 6px; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--fg); font-size: var(--fs-sm); }
 .ez-act span { display: grid; gap: 4px; } .ez-why { font-size: var(--fs-sm); font-weight: 500; color: var(--warn); }
+
+/* 상세: 폰은 한 줄(사진 → 규정 → 쉽게/자세히 → 판정 → 날짜 → 시간 → 근거…), PC는 두 칸 */
+.dgrid { display: grid; gap: 16px; min-width: 0; }
+.dl, .dr { display: contents; }
+.dr > .pm-hero { order: 1; } .dr > .pt-note { order: 2; } .dr > .rules { order: 3; }
+.dl > .ez-toggle { order: 4; } .dl > .verdict { order: 5; } .dl > .days { order: 6; } .dl > .profile { order: 7; } .dl > .easy { order: 8; }
+.dr > * { order: 9; }
+.dr > .pm-hero, .dr > .pt-note, .dr > .rules { order: initial; }
+.dr > .pm-hero { order: 1; } .dr > .pt-note { order: 2; } .dr > .rules { order: 3; }
+@media (min-width: 1100px) {
+  #app:has(.dgrid) { max-width: 1280px; }
+  .dgrid { grid-template-columns: minmax(360px, 420px) minmax(0, 1fr); align-items: start; gap: 22px; }
+  .dl, .dr { display: grid; gap: 16px; min-width: 0; align-content: start; }
+  .dl { position: sticky; top: 64px; max-height: calc(100dvh - 76px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding-bottom: 8px; }
+  .dl .days { margin: 0; padding: 0; flex-wrap: wrap; }
+  .dr > * { order: 0; }
+  .ez-feel, .ez-two { grid-template-columns: 1fr; }
+}
+/* PC 지구본: 장소를 고른 뒤에도 종목 칩을 카드 위에 남겨 바로 바꾸거나 더할 수 있게 */
+@media (min-width: 760px) {
+  .h2[data-state="place"] .h2-ctl, .h2[data-state="flying"] .h2-ctl { opacity: 1; transform: none; pointer-events: auto; top: 16px; left: 16px; width: 430px; }
+  .h2[data-state="place"] .h2-search, .h2[data-state="flying"] .h2-search { display: none; }
+  .h2[data-state="place"] .h2-acts, .h2[data-state="flying"] .h2-acts { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+  .h2[data-state="place"] .h2-acts-hint { display: none; }
+  .h2[data-state="place"] .h2-sheet { top: 70px; }
+}
+.newbuild { position: fixed; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 120; display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 14px; border-radius: 999px; background: var(--fg); color: var(--bg); box-shadow: 0 10px 30px rgb(0 0 0 / .35); font-size: var(--fs-sm); animation: rise .35s var(--ease) both; white-space: nowrap; }
+.newbuild button { padding: 7px 12px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-weight: 700; border: 0; }
+.newbuild button.x { background: transparent; color: var(--bg); padding: 6px; }
+/* 활동 타일 PC: 묶음마다 타일 수만큼 한 줄로(혼자 남는 타일 없이), 너무 커지지 않게 */
+@media (min-width: 1000px) {
+  #app:has(.atiles) { max-width: 1280px; }
+  .atiles[style*="--n"] { grid-template-columns: repeat(var(--n), minmax(0, 250px)); }
+}
