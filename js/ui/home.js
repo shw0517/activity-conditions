@@ -1,11 +1,11 @@
 // 첫 화면: 지구본에서 장소를 고르고(찍기·지명·주소·좌표) → 확대 전환 → 판정 카드 → 자세히 보기.
 // 지도 스타일은 하나(positron)를 쓰고 다크는 색만 바꾼다(라이트·다크에서 글씨 배치가 같다).
-import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261202143508';
-import { skillInfo } from '../engine/skill.js?v=20261202143508';
-import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261202143508';
-import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261202143508';
-import { mediaOf, photoStrip, wirePhotos } from './placemedia.js?v=20261202143508';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261202143508';
+import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261202143723';
+import { skillInfo } from '../engine/skill.js?v=20261202143723';
+import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261202143723';
+import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261202143723';
+import { mediaOf, photoStrip, wirePhotos } from './placemedia.js?v=20261202143723';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261202143723';
 
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
@@ -355,7 +355,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     box.querySelector('[data-back]').onclick = single && acts.length > 1 && lastData ? () => render(p, { multi: acts.map(a => ({ a, r: judgeFrom(lastData, a, p) })), data: lastData }) : back;
     box.querySelector('[data-retry]')?.addEventListener('click', () => show(p, 'hop'));
     // 장소 사진 줄(등록 장소만)
-    mediaOf(p.id).then(m => { const el = box.querySelector('[data-ph]'); if (!el || !m?.photos?.length) return; el.innerHTML = photoStrip(m); wirePhotos(el, m); });
+    mediaOf(p.id).then(m => { const el = box.querySelector('[data-ph]'); if (!el || !m?.photos?.length) return; el.innerHTML = photoStrip(m); wirePhotos(el, m); if (!wide() && stageNow >= 2) requestAnimationFrame(() => setStage(stageNow)); });
     requestAnimationFrame(() => requestAnimationFrame(() => $('.h2-body').classList.add('in')));
     if (!wide() && stageNow >= 2) requestAnimationFrame(() => setStage(stageNow));   // 내용이 바뀌면 같은 단계의 높이를 다시 맞춤
   }
@@ -366,18 +366,27 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     if (chosen) map.easeTo({ center: [chosen.lon, chosen.lat], zoom: map.getZoom() + 1.2, pitch: 62, duration: 650, easing: easeIO });
     setTimeout(() => { location.hash = href; }, 520);
   }
-  // ---------- 폰 카드 3단계 ----------
-  // 1 = 살짝(줌인이 거의 끝날 때), 2 = 화면 반(줌인이 끝나면; 내용이 더 길면 카드 안에서 스크롤), 3 = 크게(손잡이를 끌어 올림).
+  // ---------- 폰 카드 단계 ----------
+  // 1 = 살짝(줌인이 거의 끝날 때만 잠깐), 2 = 판정~날짜 줄, 3 = 자세히 보기까지(내용이 화면보다 길면 카드 안에서 스크롤).
   // 2와 3은 손잡이·머리를 끌어서 오간다. 카드는 장소를 닫기(← 또는 점 다시 누르기) 전엔 2보다 작아지지 않는다.
   const sheet = $('.h2-sheet');
   let stageNow = 0;
   const PEEK = 118, TAB = 70;
   const contentH = () => ($('.h2-body').scrollHeight || 0) + 26;
-  const stageH = n => n === 0 ? 0 : n === 1 ? PEEK : n === 2 ? Math.min(contentH(), Math.round(innerHeight * 0.5)) : Math.min(contentH(), innerHeight - TAB - 64);
+  // 2 = 판정부터 날짜 줄까지 딱 맞게, 3 = 자세히 보기까지 내용 높이만큼(빈 칸 없이). 날짜 줄이 없는 카드(여러 종목·바다 아님 등)는 화면 반까지.
+  const fullH = () => Math.min(contentH(), innerHeight - TAB - 64);
+  const compactH = () => {
+    const body = $('.h2-body'), d = body?.querySelector('.hs-days');
+    if (!d) return Math.min(contentH(), Math.round(innerHeight * 0.5));
+    const y = d.getBoundingClientRect().bottom - body.getBoundingClientRect().top + body.scrollTop;
+    return Math.min(fullH(), Math.round(y + 26 + 14));
+  };
+  const stageH = n => n === 0 ? 0 : n === 1 ? PEEK : n === 2 ? compactH() : fullH();
   const padTo = h => { if (!map || wide()) return; map.easeTo({ padding: { left: 0, top: 70, right: 0, bottom: h + 8 }, duration: reduce() ? 0 : 480, easing: easeIO }); };
   function setStage(n, { pad = true } = {}) {
     if (wide()) { stageNow = n; return; }
     stageNow = n; app.dataset.stage = n;
+    if (n <= 2) { const b = $('.h2-body'); if (b) b.scrollTop = 0; }
     const h = stageH(n); sheet.style.setProperty('--sh', `${h}px`);
     if (pad && n >= 1) padTo(Math.max(h, PEEK));
   }
@@ -386,7 +395,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
   $('.h2-grip').onclick = () => { if (!dragMoved && state === 'place') setStage(stageNow === 3 ? 2 : 3); };
   sheet.addEventListener('pointerdown', e => {
     if (wide() || state !== 'place' || e.button > 0 || stageNow < 2) return;
-    if (!e.target.closest('.h2-grip, .hs-head')) return;            // 손잡이·머리에서만 끈다(내용은 카드 안 스크롤)
+    if (!e.target.closest('.h2-grip, .hs-head') && !(stageNow === 2 && e.target.closest('.h2-body'))) return;   // 2단계는 카드 어디서나 올려서 펼침, 3단계는 손잡이·머리에서만(내용은 카드 안 스크롤)
     if (e.target.closest('button:not(.h2-grip), a, input')) return;
     drag = { y: e.clientY, h: sheet.offsetHeight, id: e.pointerId, moved: false }; dragMoved = false;
   });
