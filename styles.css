@@ -1395,4 +1395,4 @@ button, a, [role="tab"], [role="radio"], .day, .hr { touch-action: manipulation;
 /* PC: 지구본 화면은 메뉴(탭)가 오른쪽 위에 있어서 그 왼쪽에 붙인다 */
 @media (min-width: 760px) { .h2-top { top: 14px; right: 284px; height: 44px; align-items: center; } }
 /* 폰 카드 2단계: 판정~날짜 줄만. 안쪽 스크롤 없이 위로 밀면 3단계(가로 사진 줄은 그대로 넘김) */
-@media (max-width: 759px) { .h2[data-stage="2"] .h2-body { overflow: hidden; touch-action: pan-x; } }
+@media (max-width: 759px) { .h2[data-stage="1"] .h2-body, .h2[data-stage="2"] .h2-body { overflow: hidden; touch-action: pan-x; } }

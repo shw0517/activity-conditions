@@ -1,11 +1,11 @@
 // 첫 화면: 지구본에서 장소를 고르고(찍기·지명·주소·좌표) → 확대 전환 → 판정 카드 → 자세히 보기.
 // 지도 스타일은 하나(positron)를 쓰고 다크는 색만 바꾼다(라이트·다크에서 글씨 배치가 같다).
-import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261202143723';
-import { skillInfo } from '../engine/skill.js?v=20261202143723';
-import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261202143723';
-import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261202143723';
-import { mediaOf, photoStrip, wirePhotos } from './placemedia.js?v=20261202143723';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261202143723';
+import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261202144123';
+import { skillInfo } from '../engine/skill.js?v=20261202144123';
+import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261202144123';
+import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261202144123';
+import { mediaOf, photoStrip, wirePhotos } from './placemedia.js?v=20261202144123';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261202144123';
 
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
@@ -207,7 +207,9 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     const nearSpot = pt => { if (!map.getLayer('spots')) return null; const r = matchMedia('(pointer: coarse)').matches ? 22 : 14;
       const fs = map.queryRenderedFeatures([[pt.x - r, pt.y - r], [pt.x + r, pt.y + r]], { layers: ['spots'] }); if (!fs.length) return null;
       let best = null, bd = Infinity; for (const f of fs) { const q = map.project(f.geometry.coordinates), d = Math.hypot(q.x - pt.x, q.y - pt.y); if (d < bd) { bd = d; best = f; } } return best; };
-    map.on('click', e => { const f = nearSpot(e.point); if (f) { const p = places.find(x => x.id === f.properties.id); if (p) return pick(p, true); } pick({ lat: e.lngLat.lat, lon: e.lngLat.lng }, false); });
+    map.on('click', e => { const f = nearSpot(e.point); if (f) { const p = places.find(x => x.id === f.properties.id); if (p) return pick(p, true); }
+      if (!wide() && state === 'place' && stageNow === 1) return back();   // 카드를 이름까지 내린 상태에서 점 아닌 곳을 누르면 선택 해제
+      pick({ lat: e.lngLat.lat, lon: e.lngLat.lng }, false); });
     map.on('mousemove', e => { map.getCanvas().style.cursor = nearSpot(e.point) ? 'pointer' : ''; });
     map.on('mouseenter', 'spots', () => (map.getCanvas().style.cursor = 'pointer'));
     map.on('mouseleave', 'spots', () => (map.getCanvas().style.cursor = ''));
@@ -275,12 +277,12 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
   }
   async function show(p, how = 'fly') {
     const my = ++req; chosen = p; spinning = false; clearTimeout(idleT); popup?.remove();
-    const wasPlace = state === 'place' && stageNow >= 2;
+    const wasPlace = state === 'place' && stageNow >= 1, keepStage = stageNow;
     state = 'place'; app.dataset.state = how === 'fly' ? 'flying' : 'place';
     $('#h2sheet').innerHTML = skeleton(p); $('.h2-body').classList.remove('in');
     pin(p);
     const job = loadPlace(p).then(d => { lastData = d; return acts.length > 1 ? { multi: acts.map(a => ({ a, r: judgeFrom(d, a, p) })), data: d } : judgeFrom(d, act, p); }).catch(e => ({ err: e.message }));
-    const padNow = () => (wide() ? sheetPad() : { left: 0, top: 70, right: 0, bottom: (wasPlace ? stageH(2) : PEEK) + 8 });
+    const padNow = () => (wide() ? sheetPad() : { left: 0, top: 70, right: 0, bottom: (wasPlace ? stageH(keepStage) : PEEK) + 8 });
     const cam = { center: [p.lon, p.lat], zoom: p.custom ? (p.name === '고른 지점' ? 6.5 : 9.6) : 11, pitch: wide() ? 50 : 42, bearing: -14, padding: padNow() };
     // 1단계: 줌인이 거의 끝날 때(70%) 카드가 살짝 나온다. 이미 카드가 떠 있으면(옆 장소로 옮김) 그 높이를 유지.
     const peekAt = ms => { if (wasPlace) return; setTimeout(() => { if (my === req && !destroyed && stageNow < 2) setStage(1, { pad: false }); }, ms); };
@@ -294,7 +296,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     app.dataset.state = 'place';
     render(p, r);
     // 2단계: 줌인이 끝나고 내용이 그려지면 반 화면으로 스르륵(옆 장소로 옮긴 경우는 보던 단계 유지)
-    requestAnimationFrame(() => requestAnimationFrame(() => { if (wide()) map.setPadding(sheetPad()); else setStage(wasPlace && stageNow === 3 ? 3 : 2); }));
+    requestAnimationFrame(() => requestAnimationFrame(() => { if (wide()) map.setPadding(sheetPad()); else setStage(wasPlace ? keepStage : 2); }));
   }
   function back() { if (history.state?.home) history.back(); else { history.replaceState(null, '', '#/map'); toGlobe(); } }
   // 장소를 닫아도 지금 보던 확대 상태는 그대로(줌아웃 안 함). 처음 지구본은 구석 지구본 단추로.
@@ -355,9 +357,9 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     box.querySelector('[data-back]').onclick = single && acts.length > 1 && lastData ? () => render(p, { multi: acts.map(a => ({ a, r: judgeFrom(lastData, a, p) })), data: lastData }) : back;
     box.querySelector('[data-retry]')?.addEventListener('click', () => show(p, 'hop'));
     // 장소 사진 줄(등록 장소만)
-    mediaOf(p.id).then(m => { const el = box.querySelector('[data-ph]'); if (!el || !m?.photos?.length) return; el.innerHTML = photoStrip(m); wirePhotos(el, m); if (!wide() && stageNow >= 2) requestAnimationFrame(() => setStage(stageNow)); });
+    mediaOf(p.id).then(m => { const el = box.querySelector('[data-ph]'); if (!el || !m?.photos?.length) return; el.innerHTML = photoStrip(m); wirePhotos(el, m); if (!wide() && stageNow >= 1) requestAnimationFrame(() => setStage(stageNow)); });
     requestAnimationFrame(() => requestAnimationFrame(() => $('.h2-body').classList.add('in')));
-    if (!wide() && stageNow >= 2) requestAnimationFrame(() => setStage(stageNow));   // 내용이 바뀌면 같은 단계의 높이를 다시 맞춤
+    if (!wide() && stageNow >= 1) requestAnimationFrame(() => setStage(stageNow));   // 내용이 바뀌면 같은 단계의 높이를 다시 맞춤
   }
   // 자세히 보기: 카드가 화면을 덮으며 커지는 동안 지도는 더 기울어 다가가고, 그 뒤 상세로 넘어간다
   function expandTo(href) {
@@ -367,7 +369,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     setTimeout(() => { location.hash = href; }, 520);
   }
   // ---------- 폰 카드 단계 ----------
-  // 1 = 살짝(줌인이 거의 끝날 때만 잠깐), 2 = 판정~날짜 줄, 3 = 자세히 보기까지(내용이 화면보다 길면 카드 안에서 스크롤).
+  // 0 = 닫힘(끝까지 내리면 선택 해제), 1 = 장소 이름까지(지도를 보며 다른 곳 고르기), 2 = 판정~날짜 줄(처음 열 때), 3 = 자세히 보기까지.
   // 2와 3은 손잡이·머리를 끌어서 오간다. 카드는 장소를 닫기(← 또는 점 다시 누르기) 전엔 2보다 작아지지 않는다.
   const sheet = $('.h2-sheet');
   let stageNow = 0;
@@ -381,7 +383,12 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     const y = d.getBoundingClientRect().bottom - body.getBoundingClientRect().top + body.scrollTop;
     return Math.min(fullH(), Math.round(y + 26 + 14));
   };
-  const stageH = n => n === 0 ? 0 : n === 1 ? PEEK : n === 2 ? compactH() : fullH();
+  const nameH = () => {
+    const body = $('.h2-body'), h = body?.querySelector('.hs-head');
+    if (!h) return PEEK;
+    return Math.round(h.getBoundingClientRect().bottom - body.getBoundingClientRect().top + body.scrollTop + 26 + 10);
+  };
+  const stageH = n => n === 0 ? 0 : n === 1 ? nameH() : n === 2 ? compactH() : fullH();
   const padTo = h => { if (!map || wide()) return; map.easeTo({ padding: { left: 0, top: 70, right: 0, bottom: h + 8 }, duration: reduce() ? 0 : 480, easing: easeIO }); };
   function setStage(n, { pad = true } = {}) {
     if (wide()) { stageNow = n; return; }
@@ -391,32 +398,58 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     if (pad && n >= 1) padTo(Math.max(h, PEEK));
   }
   const setTall = on => setStage(on ? 3 : 2);
+  // 끌기: 카드가 손가락을 그대로 따라가고, 놓으면 가장 가까운 단계로 붙는다(빠르게 튕기면 그 방향 다음 단계).
+  // 맨 아래(0)까지 내리면 카드가 사라지며 장소 선택이 풀린다. 1·2단계는 카드 어디서나, 3단계는 머리·손잡이 또는 안쪽이 맨 위일 때 아래로.
   let drag = null, dragMoved = false;
-  $('.h2-grip').onclick = () => { if (!dragMoved && state === 'place') setStage(stageNow === 3 ? 2 : 3); };
-  sheet.addEventListener('pointerdown', e => {
-    if (wide() || state !== 'place' || e.button > 0 || stageNow < 2) return;
-    if (!e.target.closest('.h2-grip, .hs-head') && !(stageNow === 2 && e.target.closest('.h2-body'))) return;   // 2단계는 카드 어디서나 올려서 펼침, 3단계는 손잡이·머리에서만(내용은 카드 안 스크롤)
-    if (e.target.closest('button:not(.h2-grip), a, input')) return;
-    drag = { y: e.clientY, h: sheet.offsetHeight, id: e.pointerId, moved: false }; dragMoved = false;
-  });
-  addEventListener('pointermove', e => {
-    if (!drag || e.pointerId !== drag.id) return;
-    const dy = e.clientY - drag.y;
-    if (!drag.moved && Math.abs(dy) < 5) return;
-    if (!drag.moved) { drag.moved = dragMoved = true; sheet.classList.add('dragging'); try { sheet.setPointerCapture(drag.id); } catch { /* */ } }
-    const lo = stageH(2) - 40, hi = stageH(3) + 20;
-    sheet.style.setProperty('--sh', `${Math.max(lo, Math.min(hi, drag.h - dy))}px`);
-  }, { passive: true });
-  const endDrag = e => {
-    if (!drag || (e.pointerId != null && e.pointerId !== drag.id)) return;
-    const moved = drag.moved, cur = sheet.offsetHeight; drag = null;
-    if (!moved) return;
+  $('.h2-grip').onclick = () => { if (!dragMoved && state === 'place') setStage(stageNow >= 3 ? 2 : stageNow + 1); };
+  const dragStart = (x, y, extra) => { const t = performance.now(); drag = { x, y, h: sheet.offsetHeight, moved: false, ly: y, lt: t, v: 0, ...extra }; dragMoved = false; };
+  function dragMove(y) {
+    const dy = y - drag.y;
+    if (!drag.moved) { if (Math.abs(dy) < 6) return; drag.moved = dragMoved = true; sheet.classList.add('dragging'); }
+    const t = performance.now(); if (t > drag.lt) { drag.v = drag.v * 0.4 + ((y - drag.ly) / (t - drag.lt)) * 0.6; drag.ly = y; drag.lt = t; }
+    sheet.style.setProperty('--sh', `${Math.max(0, Math.min(stageH(3) + 24, drag.h - dy))}px`);
+  }
+  function dragEnd() {
+    const d = drag; drag = null; if (!d?.moved) return;
     sheet.classList.remove('dragging');
-    const mid = (stageH(2) + stageH(3)) / 2;
-    requestAnimationFrame(() => setStage(cur > mid ? 3 : 2));
+    const cur = sheet.offsetHeight, hs = [0, stageH(1), stageH(2), stageH(3)];
+    let i = hs.reduce((bi, h, k) => (Math.abs(h - cur) < Math.abs(hs[bi] - cur) ? k : bi), 0);
+    if (d.v > 0.5) { i = 0; for (let k = 3; k >= 0; k--) if (hs[k] < cur - 4) { i = k; break; } }        // 아래로 튕김
+    else if (d.v < -0.5) { i = 3; for (let k = 0; k <= 3; k++) if (hs[k] > cur + 4) { i = k; break; } }  // 위로 튕김
+    if (i === 0) { sheet.style.setProperty('--sh', '0px'); back(); }
+    else requestAnimationFrame(() => setStage(i));
     setTimeout(() => { dragMoved = false; }, 60);
-  };
-  addEventListener('pointerup', endDrag); addEventListener('pointercancel', endDrag);
+  }
+  const bodyEl = () => $('.h2-body');
+  // 손가락(폰)
+  sheet.addEventListener('touchstart', e => {
+    if (wide() || state !== 'place' || e.touches.length > 1 || e.target.closest('input')) return;
+    const head = !!e.target.closest('.h2-grip, .hs-head');
+    if (!head && !e.target.closest('.h2-body')) return;
+    const t = e.touches[0]; dragStart(t.clientX, t.clientY, { touch: true, head, top: bodyEl().scrollTop <= 0 });
+  }, { passive: true });
+  sheet.addEventListener('touchmove', e => {
+    if (!drag?.touch) return;
+    if (e.touches.length > 1) { drag = null; sheet.classList.remove('dragging'); return; }
+    const t = e.touches[0], dx = t.clientX - drag.x, dy = t.clientY - drag.y;
+    if (!drag.moved) {
+      if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 6) { drag = null; return; }                      // 가로(사진 줄 넘기기)는 그대로
+      if (stageNow >= 3 && !drag.head && !(drag.top && dy > 0 && bodyEl().scrollTop <= 0)) { if (Math.abs(dy) > 6) drag = null; return; }   // 안쪽 스크롤 우선
+    }
+    e.preventDefault(); dragMove(t.clientY);
+  }, { passive: false });
+  sheet.addEventListener('touchend', () => { if (drag?.touch) dragEnd(); });
+  sheet.addEventListener('touchcancel', () => { if (drag?.touch) dragEnd(); });
+  // 마우스(폰 크기로 줄인 PC 창)
+  sheet.addEventListener('pointerdown', e => {
+    if (e.pointerType === 'touch' || wide() || state !== 'place' || e.button > 0) return;
+    if (!e.target.closest('.h2-grip, .hs-head') && !(stageNow <= 2 && e.target.closest('.h2-body'))) return;
+    if (e.target.closest('button:not(.h2-grip), a, input')) return;
+    dragStart(e.clientX, e.clientY, { id: e.pointerId });
+  });
+  addEventListener('pointermove', e => { if (drag && !drag.touch && e.pointerId === drag.id) dragMove(e.clientY); }, { passive: true });
+  const endPtr = e => { if (drag && !drag.touch && e.pointerId === drag.id) dragEnd(); };
+  addEventListener('pointerup', endPtr); addEventListener('pointercancel', endPtr);
   addEventListener('keydown', onKey);
   function onKey(e) { if (e.key === 'Escape' && state === 'place') back(); }
 
