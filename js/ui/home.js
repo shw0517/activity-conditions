@@ -1,12 +1,12 @@
 // 첫 화면: 지구본에서 장소를 고르고(찍기·지명·주소·좌표) → 확대 전환 → 판정 카드 → 자세히 보기.
 // 지도 스타일은 하나(positron)를 쓰고 다크는 색만 바꾼다(라이트·다크에서 글씨 배치가 같다).
-import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261203094624';
-import { skillInfo } from '../engine/skill.js?v=20261203094624';
-import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261203094624';
-import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261203094624';
-import { mediaOf, photoStrip, wirePhotos } from './placemedia.js?v=20261203094624';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261203094624';
-import { startTour } from './tour.js?v=20261203094624';
+import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261203100119';
+import { skillInfo } from '../engine/skill.js?v=20261203100119';
+import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261203100119';
+import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261203100119';
+import { mediaOf, photoStrip, wirePhotos } from './placemedia.js?v=20261203100119';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261203100119';
+import { startTour } from './tour.js?v=20261203100119';
 
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
@@ -176,10 +176,14 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
   // 사용법 안내: 활동 카드 다음에 한 번(또는 ?intro). 지구본 위 실제 단추들을 차례로 가리킨다.
   function runTour() {
     if (destroyed) return;
-    const globeSpot = () => { const W = innerWidth, H = innerHeight, cx = wide() ? (Math.min(620, W * 0.45) + W) / 2 : W / 2, cy = wide() ? H / 2 : (150 + H - 170) / 2, r = Math.min(110, W * 0.28); return { left: cx - r, top: cy - r, width: r * 2, height: r * 2, right: cx + r, bottom: cy + r }; };
+    const globeSpot = () => {   // 지금 화면에 보이는 지구본 전체(가운데·반지름을 지도에서 읽음). 확대돼 있으면 지도 영역 전체
+      const el = $('#h2map').getBoundingClientRect();
+      if (map && map.getZoom() < 3) { const c = map.project(map.getCenter()), r = 512 * 2 ** map.getZoom() / (2 * Math.PI) + 6, cx = el.left + c.x, cy = el.top + c.y; return { left: cx - r, top: cy - r, width: r * 2, height: r * 2, right: cx + r, bottom: cy + r }; }
+      return { left: el.left + 12, top: el.top + 80, width: el.width - 24, height: el.height - 260, right: el.right - 12, bottom: el.bottom - 180 };
+    };
     startTour([
       { sel: '.h2-acts', title: '활동 고르기', text: '고른 활동의 포인트만 지도에 떠요. 여러 개 골라도 되고, 숫자는 포인트 수예요.' },
-      { rect: globeSpot, round: true, pad: 0, title: '포인트 누르기', text: '지구본을 돌리다가 점을 누르면 그 포인트의 7일 날씨 판정과 가기 좋은 시간이 나와요.' },
+      { rect: globeSpot, round: true, pad: 0, tip: 'auto', title: '포인트 누르기', text: '지구본을 돌리다가 점을 누르면 그 포인트의 7일 날씨 판정과 가기 좋은 시간이 나와요.' },
       { sel: '.h2-search', title: '검색', text: '지명·주소·좌표로 바로 찾을 수도 있어요. 등록 안 된 곳도 날씨는 볼 수 있어요.' },
       { sel: '.h2-top .bar-chip', title: '레이어 지도', text: '광해(밤하늘 밝기)·바다 상태·구름을 지도로 겹쳐 볼 수 있어요.' },
       { sel: '.tabbar', pad: 4, title: wide() ? '메뉴' : '아래 메뉴', text: '활동별 규정·장비·시뮬레이션은 "활동"에, 저장한 포인트는 "내 장소"에 있어요.' },

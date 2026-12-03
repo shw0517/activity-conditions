@@ -1480,3 +1480,6 @@ button, a, [role="tab"], [role="radio"], .day, .hr { touch-action: manipulation;
 .hs-fav, .cp-fav { display: inline-grid; place-items: center; width: 34px; height: 34px; margin-left: 6px; vertical-align: -6px; border-radius: 50%; background: none; border: 0; color: var(--fg-3); font-size: 20px; }
 .hs-fav.on, .cp-fav.on, .icon-btn.fav.on { color: #f5b400; }
 .hs-fav.on, .cp-fav.on { background: color-mix(in srgb, #f5b400 16%, transparent); }
+.tour-tip[data-side="right"] .tour-arrow { left: -8px !important; border-right: 0; border-top: 0; transform: translateY(-50%) rotate(45deg); }
+.tour-tip[data-side="left"] .tour-arrow { left: auto !important; right: -8px; border-left: 0; border-bottom: 0; transform: translateY(-50%) rotate(45deg); }
+.tour-tip[data-side="over"] .tour-arrow { display: none; }

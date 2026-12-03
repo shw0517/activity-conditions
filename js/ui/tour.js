@@ -19,11 +19,11 @@ export function startTour(steps, { onDone } = {}) {
   // 밝은 구멍만 옮긴다(스크롤 중에는 이것만 따라간다)
   const setHole = (s, r, follow = false) => {
     const pad = s.pad ?? 8, W = innerWidth, H = innerHeight;
-    const x = Math.max(4, r.left - pad), y = r.top - pad, w = Math.min(W - 8, r.width + pad * 2), h = r.height + pad * 2;
+    const x = s.round ? r.left - pad : Math.max(4, r.left - pad), y = r.top - pad, w = s.round ? r.width + pad * 2 : Math.min(W - 8, r.width + pad * 2), h = r.height + pad * 2;   // 동그라미는 화면을 넘어가도 찌그러뜨리지 않는다
     hole.classList.toggle('follow', follow);
-    Object.assign(hole.style, { left: `${x}px`, top: `${y}px`, width: `${w}px`, height: `${Math.min(h, H * 1.5)}px`, borderRadius: s.round ? '50%' : '14px' });
+    Object.assign(hole.style, { left: `${x}px`, top: `${y}px`, width: `${w}px`, height: `${s.round ? h : Math.min(h, H * 1.5)}px`, borderRadius: s.round ? '50%' : '14px' });
     const yy = Math.max(4, y);
-    return { x, y: yy, w, h: Math.min(h - (yy - y), H - 8 - yy) };
+    const xx = Math.max(4, x); return { x: xx, y: yy, w: Math.min(w - (xx - x), W - 8 - xx), h: Math.min(h - (yy - y), H - 8 - yy) };
   };
   // 말풍선까지 그린다
   const show = (s, r) => {
@@ -33,12 +33,21 @@ export function startTour(steps, { onDone } = {}) {
     ov.querySelector('.tour-n').textContent = `${i + 1} / ${live.length}`;
     ov.querySelector('.tour-next').textContent = i === live.length - 1 ? '시작하기' : '다음';
     const tw = Math.min(320, W - 32); tip.style.width = `${tw}px`;
-    const th = tip.offsetHeight || 140, below = H - (y + h) > th + 28;
-    const cx = x + w / 2, left = Math.max(16, Math.min(W - tw - 16, cx - tw / 2));
-    tip.style.left = `${left}px`;
-    tip.style.top = below ? `${y + h + 14}px` : `${Math.max(12, y - th - 14)}px`;
-    tip.dataset.side = below ? 'below' : 'above';
-    arrow.style.left = `${Math.max(18, Math.min(tw - 18, cx - left))}px`;
+    const th = tip.offsetHeight || 140, below = H - (y + h) > th + 28, above = y > th + 28;
+    const cx = x + w / 2, cy = y + h / 2;
+    // 위·아래에 자리가 없으면(큰 대상) 옆 빈 곳에 붙인다. 옆도 없으면 아래쪽에 겹쳐 띄운다.
+    const side = !below && !above ? (W - (x + w) > tw + 28 ? 'right' : x > tw + 28 ? 'left' : '') : '';
+    if (side) {
+      const top = Math.max(12, Math.min(H - th - 12, cy - th / 2));
+      tip.style.left = `${side === 'right' ? x + w + 14 : x - tw - 14}px`; tip.style.top = `${top}px`;
+      tip.dataset.side = side; arrow.style.left = ''; arrow.style.top = `${Math.max(16, Math.min(th - 16, cy - top))}px`;
+    } else {
+      const left = Math.max(16, Math.min(W - tw - 16, cx - tw / 2));
+      tip.style.left = `${left}px`;
+      tip.style.top = below ? `${y + h + 14}px` : above ? `${y - th - 14}px` : `${H - th - 96}px`;
+      tip.dataset.side = below ? 'below' : above ? 'above' : 'over';
+      arrow.style.top = ''; arrow.style.left = `${Math.max(18, Math.min(tw - 18, cx - left))}px`;
+    }
     tip.classList.remove('hide');
     ov.classList.add('in');
   };
