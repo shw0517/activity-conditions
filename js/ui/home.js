@@ -1,12 +1,13 @@
 // 첫 화면: 지구본에서 장소를 고르고(찍기·지명·주소·좌표) → 확대 전환 → 판정 카드 → 자세히 보기.
 // 지도 스타일은 하나(positron)를 쓰고 다크는 색만 바꾼다(라이트·다크에서 글씨 배치가 같다).
-import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261203100419';
-import { skillInfo } from '../engine/skill.js?v=20261203100419';
-import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261203100419';
-import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261203100419';
-import { mediaOf, photoStrip, wirePhotos } from './placemedia.js?v=20261203100419';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261203100419';
-import { startTour } from './tour.js?v=20261203100419';
+import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261203120313';
+import { skillInfo } from '../engine/skill.js?v=20261203120313';
+import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261203120313';
+import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261203120313';
+import { mediaOf, photoStrip, wirePhotos } from './placemedia.js?v=20261203120313';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261203120313';
+import { startTour } from './tour.js?v=20261203120313';
+import { metaPills, statusBanner, noJudge, areaPolygon } from './pointmeta.js?v=20261203120313';
 
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
@@ -128,7 +129,9 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
   const fitsAct = p => fitsOne(act, p);
   const fitsAny = p => acts.some(a => fitsOne(a, p));
   // 점 색: 고른 종목 중 이곳에서 되는 게 하나면 그 종목 색, 둘 이상이면 겹침 색(흰색) 하나로
-  const spotsGeo = () => ({ type: 'FeatureCollection', features: places.filter(fitsAny).map(p => { const m = acts.filter(a => fitsOne(a, p)); return { type: 'Feature', geometry: { type: 'Point', coordinates: [p.lon, p.lat] }, properties: { id: p.id, color: m.length > 1 ? MULTI_COLOR : (ACT_COLOR[m[0]?.id] || '#35d0c4'), multi: m.length > 1 ? 1 : 0 } }; }) });
+  const spotsGeo = () => ({ type: 'FeatureCollection', features: places.filter(fitsAny).map(p => { const m = acts.filter(a => fitsOne(a, p)); return { type: 'Feature', geometry: { type: 'Point', coordinates: [p.lon, p.lat] }, properties: { id: p.id, color: noJudge(p) ? '#8a8f98' : m.length > 1 ? MULTI_COLOR : (ACT_COLOR[m[0]?.id] || '#35d0c4'), multi: m.length > 1 ? 1 : 0 } }; }) });
+  const areasGeo = () => ({ type: 'FeatureCollection', features: places.filter(p => p.kind === 'area' && fitsAny(p)).map(p => { const m = acts.filter(a => fitsOne(a, p)); return areaPolygon(p, { color: m.length > 1 ? MULTI_COLOR : (ACT_COLOR[m[0]?.id] || '#35d0c4') }); }) });
+  const refreshSpots = () => { refreshSpots(); map?.getSource('areas')?.setData(areasGeo()); };
 
   // ---------- 종목 ----------
   const drawActs = () => {
@@ -140,7 +143,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
       if (on(a.id)) { if (acts.length === 1) return; acts = acts.filter(x => x.id !== a.id); if (act.id === a.id) act = acts[0]; }
       else acts = [...acts, a];
       store.set('ac:homeActs', acts.map(x => x.id)); store.set('ac:homeAct', act.id);
-      nightPick = null; drawActs(); map?.getSource('spots')?.setData(spotsGeo()); applyAct();
+      nightPick = null; drawActs(); refreshSpots(); applyAct();
       if (chosen) { if (state === 'place') history.replaceState({ home: 1 }, '', `#/map/p/${encodeURIComponent(chosen.id)}/${act.id}`); show(chosen, 'none'); }
     });
   };
@@ -164,7 +167,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     const finish = ids => {
       store.set('ac:welcomed', 1);
       setTimeout(runTour, 450);
-      if (ids?.length) { acts = ids.map(activityById).filter(Boolean); act = acts[0]; store.set('ac:homeActs', acts.map(x => x.id)); store.set('ac:homeAct', act.id); nightPick = null; drawActs(); map?.getSource('spots')?.setData(spotsGeo()); applyAct(); }
+      if (ids?.length) { acts = ids.map(activityById).filter(Boolean); act = acts[0]; store.set('ac:homeActs', acts.map(x => x.id)); store.set('ac:homeAct', act.id); nightPick = null; drawActs(); refreshSpots(); applyAct(); }
       w.classList.remove('in'); setTimeout(() => w.remove(), 350);
     };
     go.onclick = () => finish([...pick]);
@@ -223,6 +226,10 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
       const firstSym = map.getStyle().layers.find(l => l.type === 'symbol')?.id;
       map.addSource('lights', { type: 'raster', tiles: [LIGHTS], tileSize: 256, maxzoom: 8, attribution: 'NASA GIBS Black Marble' });
       map.addLayer({ id: 'lights', type: 'raster', source: 'lights', layout: { visibility: 'none' }, paint: { 'raster-opacity': 0.95, 'raster-fade-duration': 300 } }, firstSym);
+      // 일대 포인트: 확대했을 때만 흐린 원(멀리서는 점만)
+      map.addSource('areas', { type: 'geojson', data: areasGeo() });
+      map.addLayer({ id: 'areas-fill', type: 'fill', source: 'areas', minzoom: 6, paint: { 'fill-color': ['get', 'color'], 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 6, 0, 8, 0.1] } });
+      map.addLayer({ id: 'areas-line', type: 'line', source: 'areas', minzoom: 6, paint: { 'line-color': ['get', 'color'], 'line-width': 1.2, 'line-dasharray': [2, 2], 'line-opacity': ['interpolate', ['linear'], ['zoom'], 6, 0, 8, 0.55] } });
       map.addSource('spots', { type: 'geojson', data: spotsGeo() });
       const c = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#35d0c4';
       map.addLayer({ id: 'spots-glow', type: 'circle', source: 'spots', paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 1, 6, 8, 16], 'circle-color': c, 'circle-opacity': 0.2, 'circle-blur': 0.7 } });
@@ -327,7 +334,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     state = 'place'; app.dataset.state = how === 'fly' ? 'flying' : 'place';
     $('#h2sheet').innerHTML = skeleton(p); $('.h2-body').classList.remove('in');
     pin(p);
-    const job = loadPlace(p).then(d => { lastData = d; const reg = !!(p.id && !String(p.id).startsWith('pt:') && p.acts?.length);
+    const job = loadPlace(p).then(d => { lastData = d; if (noJudge(p)) return { statusOnly: true, data: d }; const reg = !!(p.id && !String(p.id).startsWith('pt:') && p.acts?.length);
       // 등록 포인트인데 고른 종목이 여기 등록돼 있지 않으면(검색으로 들어온 경우 등) 그곳에 등록된 종목들로 보여 준다
       if (acts.length === 1 && reg && !fitsOne(act, p)) { const own = ACTIVITIES.filter(a => fitsOne(a, p)); if (own.length) return { multi: own.map(a => ({ a, r: judgeFrom(d, a, p) })), data: d }; }
       return acts.length > 1 ? { multi: acts.map(a => ({ a, r: judgeFrom(d, a, p) })), data: d } : judgeFrom(d, act, p); }).catch(e => ({ err: e.message }));
@@ -356,11 +363,12 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
   }
 
   // ---------- 판정 카드 ----------
-  const head = p => `<header class="hs-head"><button class="hs-back" aria-label="뒤로" data-back>${ico('arrow-left')}</button><div class="hs-t"><p class="eyebrow">${(() => { const reg = !!(p.id && !String(p.id).startsWith('pt:') && p.acts?.length); const L = reg ? ACTIVITIES.filter(a => fitsOne(a, p)) : acts; return L.length > 3 ? `${L.slice(0, 2).map(a => esc(a.short)).join(' · ')} 외 ${L.length - 2}개` : L.length > 1 ? L.map(a => esc(a.short)).join(' · ') : esc((L[0] || act).name); })()}<em class="co">${p.lat.toFixed(3)}°, ${p.lon.toFixed(3)}°</em></p><h2>${esc(p.name)}</h2>${fav ? `<button class="hs-fav ${fav.is(p.id) ? 'on' : ''}" data-hfav aria-pressed="${fav.is(p.id)}" aria-label="내 장소에 저장">${ico('star')}</button>` : ''}<p class="sub">${esc([p.area, p.region].filter(Boolean).join(' · '))}</p></div></header><div class="hs-ph" data-ph></div>`;
+  const head = p => `<header class="hs-head"><button class="hs-back" aria-label="뒤로" data-back>${ico('arrow-left')}</button><div class="hs-t"><p class="eyebrow">${(() => { const reg = !!(p.id && !String(p.id).startsWith('pt:') && p.acts?.length); const L = reg ? ACTIVITIES.filter(a => fitsOne(a, p)) : acts; return L.length > 3 ? `${L.slice(0, 2).map(a => esc(a.short)).join(' · ')} 외 ${L.length - 2}개` : L.length > 1 ? L.map(a => esc(a.short)).join(' · ') : esc((L[0] || act).name); })()}<em class="co">${p.lat.toFixed(3)}°, ${p.lon.toFixed(3)}°</em></p><h2>${esc(p.name)}</h2>${fav ? `<button class="hs-fav ${fav.is(p.id) ? 'on' : ''}" data-hfav aria-pressed="${fav.is(p.id)}" aria-label="내 장소에 저장">${ico('star')}</button>` : ''}<p class="sub">${esc([p.area, p.region].filter(Boolean).join(' · '))}${metaPills(p)}</p></div></header><div class="hs-ph" data-ph></div>`;
   const skeleton = p => `${head(p)}<div class="hs-sk"><span></span><span></span><span></span></div>`;
   function render(p, r, single = false) {
     const box = $('#h2sheet');
-    if (r.multi) {
+    if (r.statusOnly) { box.innerHTML = `${head(p)}${statusBanner(p.status)}`; }
+    else if (r.multi) {
       const lvWord = (a, x) => x.blocked ? '판정 안 함' : x.noSea ? '바다 아님' : x.none ? '-' : (x.check?.note ? `날씨 ${['좋음', '괜찮음', '주의', '나쁨'][x.h.level]}` : (a.verdicts[x.h.level].split(' ').slice(1).join(' ') || a.verdicts[x.h.level]));
       // 이곳에서 해당 없는 종목(바다 아님·등록 장소 아님 등)은 줄을 아예 빼고, 되는 것만 보인다
       const reg = !!(p.id && !String(p.id).startsWith('pt:') && p.acts?.length);   // 등록 포인트는 등록된 종목만(날씨로 될 것 같아도 근거 없는 종목은 빼기)
@@ -405,6 +413,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
       box.querySelector('[data-cmp]')?.addEventListener('click', () => onCompare({ p, act, r }));
     }
     // 이 장소 날씨·환경 자료: 종목과 상관없이 모든 값을 겹치지 않게 묶어 맨 아래 접어 둔다(장소 화면·판정 화면과 같은 규칙)
+    if (p.status && !r.statusOnly) box.querySelector('.hs-head')?.insertAdjacentHTML('afterend', statusBanner(p.status));   // 제한(허가 필요) 같은 상태는 판정 위에 안내만
     const envData = r.data || (r.multi ? lastData : null);
     if (envHtml && envData && !r.err) box.insertAdjacentHTML('beforeend', envHtml(envData));
     box.querySelector('[data-hfav]')?.addEventListener('click', e => { e.stopPropagation(); const b = e.currentTarget, on = fav.toggle(p); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
@@ -553,7 +562,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
   return {
     // 주소가 바뀌었을 때(뒤로가기 등): 장소가 있으면 그곳, 없으면 지구본
     sync(place, actId) {
-      if (actId && actId !== act.id && activityById(actId)) { act = activityById(actId); if (!acts.some(x => x.id === act.id)) acts = [act]; else acts = [act, ...acts.filter(x => x.id !== act.id)]; store.set('ac:homeActs', acts.map(x => x.id)); drawActs(); map?.getSource('spots')?.setData(spotsGeo()); }
+      if (actId && actId !== act.id && activityById(actId)) { act = activityById(actId); if (!acts.some(x => x.id === act.id)) acts = [act]; else acts = [act, ...acts.filter(x => x.id !== act.id)]; store.set('ac:homeActs', acts.map(x => x.id)); drawActs(); refreshSpots(); }
       if (!map) return;
       if (place) { if (!chosen || chosen.id !== place.id) show(place, 'hop'); }
       else if (state !== 'globe') toGlobe();

@@ -155,14 +155,16 @@
   "lon": 130.8586,
   "acts": [
    "diving",
-   "fishing"
+   "fishing",
+   "hike"
   ],
   "sea": true,
   "note": "동해 화산섬, 좌표는 섬 중심 기준",
   "src": "https://www.openstreetmap.org/relation/12907714",
   "acts_src": {
    "diving": "https://www.ktriptips.com/kor/leisure/1200671",
-   "fishing": "https://m.cafe.daum.net/happydinak/5pwT/65"
+   "fishing": "https://m.cafe.daum.net/happydinak/5pwT/65",
+   "hike": "https://www.forest.go.kr/kfsweb/kfi/kfs/foreston/main/contents/FmmntSrch/selectFmmntSrchList.do?mn=AR02_02_05_01&mntUnit=100"
   },
   "rules": [
    {
@@ -174,7 +176,23 @@
     "kind": "drone",
     "text": "항만시설 안 드론 비행·촬영 금지, 위반 시 과태료 최대 300만원",
     "src": "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156788552"
+   },
+   {
+    "kind": "entry",
+    "text": "산불조심기간(가을 11.1~12.15, 봄은 연초~5.15 안팎)에는 산림청·지자체가 입산통제구역·등산로를 지정함. 통제 구간 무허가 출입 시 과태료, 입산해도 라이터·버너 등 화기 휴대 금지. 올해 구간은 지도·고시로 확인",
+    "src": "https://hiking.kworks.co.kr/"
+   },
+   {
+    "kind": "entry",
+    "text": "봄철 산불조심기간은 해마다 1월 하순~5월 15일 안팎(변동 가능). 입산통제구역·통행제한 등산로 출입 금지, 입산 가능 지역도 화기·인화물질 휴대 금지",
+    "src": "https://www.foresttrip.go.kr/pot/cc/nm/selectNticBbrssDtlView.do?bbrssMsterId=BBRSSMSTER_00000051&hmpgId=0188&menuId=005001&twbbsId=187333"
    }
+  ],
+  "aliases": [
+   "Seonginbong",
+   "울릉도",
+   "성인봉 원시림",
+   "Ulleungdo"
   ]
  },
  {
@@ -3177,7 +3195,10 @@
   "aliases": [
    "유명산",
    "Yangpyeong paragliding",
-   "양평 패러글라이딩"
+   "양평 패러글라이딩",
+   "Yumyeongsan",
+   "유명산자연휴양림",
+   "가평"
   ],
   "region": "한국",
   "area": "경기 양평",
@@ -3185,10 +3206,12 @@
   "lon": 127.483,
   "sea": false,
   "acts": [
-   "paraglide"
+   "paraglide",
+   "hike"
   ],
   "acts_src": {
-   "paraglide": "https://lady.khan.co.kr/issue/article/11318"
+   "paraglide": "https://lady.khan.co.kr/issue/article/11318",
+   "hike": "https://www.forest.go.kr/kfsweb/kfi/kfs/foreston/main/contents/FmmntSrch/selectFmmntSrchList.do?mn=AR02_02_05_01&mntUnit=100"
   },
   "rules": [
    {
@@ -3200,6 +3223,16 @@
     "kind": "entry",
     "text": "장비 대여·활공장 이용은 교육기관 회비(기사 기준 일 3만원) 방식, 시기별 변동",
     "src": "https://lady.khan.co.kr/issue/article/11318"
+   },
+   {
+    "kind": "entry",
+    "text": "산불조심기간(가을 11.1~12.15, 봄은 연초~5.15 안팎)에는 산림청·지자체가 입산통제구역·등산로를 지정함. 통제 구간 무허가 출입 시 과태료, 입산해도 라이터·버너 등 화기 휴대 금지. 올해 구간은 지도·고시로 확인",
+    "src": "https://hiking.kworks.co.kr/"
+   },
+   {
+    "kind": "entry",
+    "text": "봄철 산불조심기간은 해마다 1월 하순~5월 15일 안팎(변동 가능). 입산통제구역·통행제한 등산로 출입 금지, 입산 가능 지역도 화기·인화물질 휴대 금지",
+    "src": "https://www.foresttrip.go.kr/pot/cc/nm/selectNticBbrssDtlView.do?bbrssMsterId=BBRSSMSTER_00000051&hmpgId=0188&menuId=005001&twbbsId=187333"
    }
   ],
   "note": "나무 없이 넓은 이륙장, 수도권에서 가장 가까운 활공장 중 하나",
@@ -5242,7 +5275,10 @@
    "Gajisan",
    "영남알프스",
    "석남사",
-   "울주"
+   "울주",
+   "가지산",
+   "영남알프스 가지산",
+   "밀양 은하수"
   ],
   "region": "한국",
   "area": "울산·경남 밀양",
@@ -5250,10 +5286,12 @@
   "lon": 129.00306,
   "sea": false,
   "acts": [
-   "hike"
+   "hike",
+   "astrophoto"
   ],
   "acts_src": {
-   "hike": "https://www.forest.go.kr/kfsweb/kfi/kfs/foreston/main/contents/FmmntSrch/selectFmmntSrchList.do?mn=AR02_02_05_01&mntUnit=100"
+   "hike": "https://www.forest.go.kr/kfsweb/kfi/kfs/foreston/main/contents/FmmntSrch/selectFmmntSrchList.do?mn=AR02_02_05_01&mntUnit=100",
+   "astrophoto": "https://r1.community.samsung.com/t5/%EA%B0%A4%EB%9F%AC%EB%A6%AC/%EB%B0%80%EC%96%91-%EA%B0%80%EC%A7%80%EC%82%B0-%EC%9D%80%ED%95%98%EC%88%98/m-p/27787039/highlight/true"
   },
   "rules": [
    {
@@ -11555,5 +11593,809 @@
   "coord_src": "https://nominatim.openstreetmap.org/search?format=json&q=Hakampo+Beach+Taean (근사, 학암포해수욕장 기준)",
   "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
   "src": "https://nominatim.openstreetmap.org/search?format=json&q=Hakampo+Beach+Taean (근사, 학암포해수욕장 기준)"
+ },
+ {
+  "id": "timbis-bali",
+  "name": "발리 팀비스 비치",
+  "aliases": [
+   "Timbis",
+   "Timbis Beach",
+   "Kutuh",
+   "South Kuta",
+   "Bali paragliding",
+   "발리 패러글라이딩",
+   "울루와뚜"
+  ],
+  "region": "인도네시아",
+  "area": "발리 남부",
+  "lat": -8.85682,
+  "lon": 115.17711,
+  "sea": true,
+  "acts": [
+   "paraglide"
+  ],
+  "acts_src": {
+   "paraglide": "https://pelago.com/articles/best-paragliding-spots-in-bali"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "쿠투 마을 절벽에서 이륙하는 탠덤, 상품별 10~15분",
+    "src": "https://www.klook.com/activity/17558-paragliding-activity-timbis-beach-bali/?aid=17620"
+   }
+  ],
+  "note": "절벽에서 인도양 위로 나는 탠덤",
+  "coord_src": "https://www.wikidata.org/wiki/Q12493183",
+  "coord_note": "원래 좌표(-8.8298, 115.1771)가 육지라 3km 떨어진 바다 쪽으로 자동 보정(대략 위치)",
+  "approx": true,
+  "src": "https://www.wikidata.org/wiki/Q12493183"
+ },
+ {
+  "id": "green-island",
+  "name": "그린아일랜드 (뤼다오)",
+  "aliases": [
+   "Green Island",
+   "綠島",
+   "Ludao",
+   "녹도",
+   "타이둥",
+   "Taitung",
+   "Shilang",
+   "Dabaisha"
+  ],
+  "region": "대만",
+  "area": "타이둥",
+  "lat": 22.67502,
+  "lon": 121.47926,
+  "sea": true,
+  "acts": [
+   "scuba"
+  ],
+  "acts_src": {
+   "scuba": "https://www.twosevenths.com/en/outdoors/diving-greenisland-scuba/"
+  },
+  "rules": [
+   {
+    "kind": "diving",
+    "text": "합법 업체·강사 동반, 혼자 다이빙 금지, 어패류·산호 채취 금지, 다이빙 깃발 게시",
+    "src": "https://www.eastcoast-nsa.gov.tw/en/travel/waters/diving"
+   }
+  ],
+  "note": "인공어초와 열대 산호, 5~9월 북부 시즌",
+  "coord_src": "https://www.wikidata.org/wiki/Q701689",
+  "coord_note": "원래 좌표(22.6667, 121.4830)가 육지라 1km 떨어진 바다 쪽으로 자동 보정(대략 위치)",
+  "approx": true,
+  "src": "https://www.wikidata.org/wiki/Q701689"
+ },
+ {
+  "id": "xiaoliuqiu",
+  "name": "샤오류추 (소류구)",
+  "aliases": [
+   "Xiaoliuqiu",
+   "Liuqiu",
+   "小琉球",
+   "소류구",
+   "Meiren Cave",
+   "美人洞",
+   "Pingtung",
+   "핑둥"
+  ],
+  "region": "대만",
+  "area": "핑둥",
+  "lat": 22.3353,
+  "lon": 120.37633,
+  "sea": true,
+  "acts": [
+   "diving",
+   "scuba"
+  ],
+  "acts_src": {
+   "diving": "https://msocean.com.tw/archives/1707",
+   "scuba": "https://www.twosevenths.com/en/outdoors/diving-liuqiu-sites/"
+  },
+  "rules": [],
+  "note": "바다거북이 많은 프리다이빙·스쿠버 섬, 동강에서 페리 25~30분",
+  "coord_src": "https://www.wikidata.org/wiki/Q708227",
+  "coord_note": "원래 좌표(22.3417, 120.3694)가 육지라 1km 떨어진 바다 쪽으로 자동 보정(대략 위치)",
+  "approx": true,
+  "src": "https://www.wikidata.org/wiki/Q708227"
+ },
+ {
+  "id": "kenting-houbihu",
+  "name": "컨딩 허우비후",
+  "aliases": [
+   "Kenting",
+   "墾丁",
+   "후비호",
+   "Houbihu",
+   "後壁湖",
+   "컨팅"
+  ],
+  "region": "대만",
+  "area": "핑둥 컨딩",
+  "lat": 21.95063,
+  "lon": 120.75087,
+  "sea": true,
+  "acts": [
+   "scuba"
+  ],
+  "acts_src": {
+   "scuba": "https://taiwanoutdoors.com/diving/diving-guide-taiwan/"
+  },
+  "rules": [
+   {
+    "kind": "diving",
+    "text": "Houbihu 산호 훼손(밟기) 지적 있음, 접촉 주의",
+    "src": "https://www.twosevenths.com/en/outdoors/diving-top10/"
+   }
+  ],
+  "note": "컨딩 대표 비치·보트 다이빙 포인트, 연중 가능",
+  "coord_src": "https://www.openstreetmap.org/?mlat=21.957&mlon=120.744#map=14/21.957/120.744 (ODbL, 좌표는 기억 기반 근사값이라 확인 필요)",
+  "coord_note": "원래 좌표(21.9570, 120.7440)가 육지라 1km 떨어진 바다 쪽으로 자동 보정(대략 위치)",
+  "approx": true,
+  "src": "https://www.openstreetmap.org/?mlat=21.957&mlon=120.744#map=14/21.957/120.744 (ODbL, 좌표는 기억 기반 근사값이라 확인 필요)"
+ },
+ {
+  "id": "anilao-cathedral",
+  "name": "아닐라오 일대 추가 포인트",
+  "aliases": [
+   "Anilao",
+   "Mabini",
+   "Batangas",
+   "Cathedral Rock",
+   "Secret Bay",
+   "아닐라오"
+  ],
+  "region": "필리핀",
+  "area": "바탕가스 마비니",
+  "lat": 13.68949,
+  "lon": 120.901,
+  "sea": true,
+  "acts": [
+   "scuba"
+  ],
+  "acts_src": {
+   "scuba": "https://www.dive-the-world.com/resort-travel-philippines.php"
+  },
+  "rules": [],
+  "note": "마닐라에서 2~3시간 거리 마크로 다이빙(기존 아닐라오 보완)",
+  "coord_src": "https://www.openstreetmap.org/?mlat=13.703&mlon=120.901#map=14/13.703/120.901 (ODbL, 좌표는 기억 기반 근사값이라 확인 필요)",
+  "coord_note": "원래 좌표(13.7030, 120.9010)가 육지라 1.5km 떨어진 바다 쪽으로 자동 보정(대략 위치)",
+  "approx": true,
+  "src": "https://www.openstreetmap.org/?mlat=13.703&mlon=120.901#map=14/13.703/120.901 (ODbL, 좌표는 기억 기반 근사값이라 확인 필요)"
+ },
+ {
+  "id": "komodo-batu-bolong",
+  "name": "코모도 바투볼롱",
+  "aliases": [
+   "Batu Bolong",
+   "Komodo",
+   "코모도",
+   "라부안바조"
+  ],
+  "region": "인도네시아",
+  "area": "플로레스 코모도",
+  "lat": -8.57804,
+  "lon": 119.515,
+  "sea": true,
+  "acts": [
+   "scuba"
+  ],
+  "acts_src": {
+   "scuba": "https://www.scubadiving.com/guide-to-scuba-diving-in-komodo-national-park"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "국립공원 입장료와 2026 주요 포인트 방문 인원 제한, SiORA 예약",
+    "src": "https://divebooker.com/blog/?p=5113"
+   }
+  ],
+  "note": "강한 조류 속 상어·거북이, 중급 이상",
+  "coord_src": "https://www.openstreetmap.org/?mlat=-8.542&mlon=119.515#map=14/-8.542/119.515 (ODbL, 좌표는 기억 기반 근사값이라 확인 필요)",
+  "coord_note": "원래 좌표(-8.5420, 119.5150)가 육지라 4km 떨어진 바다 쪽으로 자동 보정(대략 위치)",
+  "approx": true,
+  "src": "https://www.openstreetmap.org/?mlat=-8.542&mlon=119.515#map=14/-8.542/119.515 (ODbL, 좌표는 기억 기반 근사값이라 확인 필요)"
+ },
+ {
+  "id": "amed",
+  "name": "아메드",
+  "aliases": [
+   "Amed",
+   "Bali",
+   "발리",
+   "Jemeluk",
+   "Tulamben",
+   "아멧"
+  ],
+  "region": "인도네시아",
+  "area": "발리 동부",
+  "lat": -8.34628,
+  "lon": 115.67921,
+  "sea": true,
+  "acts": [
+   "scuba"
+  ],
+  "acts_src": {
+   "scuba": "https://www.islands.com/1931618/url-island-dive-spots-southeast-asia/"
+  },
+  "rules": [],
+  "note": "보트 없이 해변에서 입수하는 해안 다이빙 마을",
+  "coord_src": "https://www.openstreetmap.org/?mlat=-8.348&mlon=115.675#map=14/-8.348/115.675 (ODbL, 좌표는 기억 기반 근사값이라 확인 필요)",
+  "coord_note": "원래 좌표(-8.3480, 115.6750)가 육지라 0.5km 떨어진 바다 쪽으로 자동 보정(대략 위치)",
+  "approx": true,
+  "src": "https://www.openstreetmap.org/?mlat=-8.348&mlon=115.675#map=14/-8.348/115.675 (ODbL, 좌표는 기억 기반 근사값이라 확인 필요)"
+ },
+ {
+  "id": "tioman",
+  "name": "티오만섬",
+  "aliases": [
+   "Tioman",
+   "Pulau Tioman",
+   "티오만",
+   "Pahang"
+  ],
+  "region": "말레이시아",
+  "area": "파항",
+  "lat": 2.82357,
+  "lon": 104.2,
+  "sea": true,
+  "acts": [
+   "scuba"
+  ],
+  "acts_src": {
+   "scuba": "https://www.padi.com/ae/en/blog/best-liveaboard-trips-in-southeast-asia"
+  },
+  "rules": [],
+  "note": "풍경과 2차대전 난파선, 초중급 다이버용",
+  "coord_src": "https://www.wikidata.org/wiki/Q771765",
+  "coord_note": "원래 좌표(2.8167, 104.1833)가 육지라 2km 떨어진 바다 쪽으로 자동 보정(대략 위치)",
+  "approx": true,
+  "src": "https://www.wikidata.org/wiki/Q771765"
+ },
+ {
+  "id": "redang",
+  "name": "르당섬",
+  "aliases": [
+   "Redang",
+   "Pulau Redang",
+   "르당",
+   "Terengganu"
+  ],
+  "region": "말레이시아",
+  "area": "테렝가누",
+  "lat": 5.78748,
+  "lon": 103.0202,
+  "sea": true,
+  "acts": [
+   "scuba"
+  ],
+  "acts_src": {
+   "scuba": "https://www.bluewaterdivetravel.com/article/best-diving-asia"
+  },
+  "rules": [],
+  "note": "초중급 다이버용 맑은 바다 섬",
+  "coord_src": "https://www.wikidata.org/wiki/Q1897123",
+  "coord_note": "원래 좌표(5.7750, 103.0150)가 육지라 1.5km 떨어진 바다 쪽으로 자동 보정(대략 위치)",
+  "approx": true,
+  "src": "https://www.wikidata.org/wiki/Q1897123"
+ },
+ {
+  "id": "nha-trang-hon-mun",
+  "name": "나트랑 혼문",
+  "aliases": [
+   "Nha Trang",
+   "나짱",
+   "Hon Mun",
+   "혼문 해양보호구역"
+  ],
+  "region": "베트남",
+  "area": "칸호아",
+  "lat": 12.1605,
+  "lon": 109.3,
+  "sea": true,
+  "acts": [
+   "scuba"
+  ],
+  "acts_src": {
+   "scuba": "https://www.traveldojo.com/southeast-asia/diving"
+  },
+  "rules": [
+   {
+    "kind": "other",
+    "text": "혼문 해양보호구역(MPA) 안에서 다이빙",
+    "src": "https://www.traveldojo.com/southeast-asia/diving"
+   }
+  ],
+  "note": "혼문 해양보호구역 중심 당일 보트 다이빙",
+  "coord_src": "https://www.openstreetmap.org/?mlat=12.165&mlon=109.3#map=14/12.165/109.3 (ODbL, 좌표는 기억 기반 근사값이라 확인 필요)",
+  "coord_note": "원래 좌표(12.1650, 109.3000)가 육지라 0.5km 떨어진 바다 쪽으로 자동 보정(대략 위치)",
+  "approx": true,
+  "src": "https://www.openstreetmap.org/?mlat=12.165&mlon=109.3#map=14/12.165/109.3 (ODbL, 좌표는 기억 기반 근사값이라 확인 필요)"
+ },
+ {
+  "id": "saipan-grotto",
+  "name": "사이판 그로토",
+  "aliases": [
+   "Saipan",
+   "사이판",
+   "Grotto",
+   "그로토"
+  ],
+  "region": "북마리아나(사이판)",
+  "area": "사이판",
+  "lat": 15.26068,
+  "lon": 145.81643,
+  "sea": true,
+  "acts": [
+   "scuba"
+  ],
+  "acts_src": {
+   "scuba": "https://en.wikivoyage.org/wiki/Diving_in_Saipan"
+  },
+  "rules": [
+   {
+    "kind": "diving",
+    "text": "강한 조류 주의",
+    "src": "https://www.lonelyplanet.com/points-of-interest/the-grotto/1046526"
+   }
+  ],
+  "note": "동굴 연못에서 바다로 이어지는 3개 통로의 다이빙",
+  "coord_src": "https://www.openstreetmap.org/?mlat=15.269&mlon=145.82#map=14/15.269/145.82 (ODbL, 좌표는 기억 기반 근사값이라 확인 필요)",
+  "coord_note": "원래 좌표(15.2690, 145.8200)가 육지라 1km 떨어진 바다 쪽으로 자동 보정(대략 위치)",
+  "approx": true,
+  "src": "https://www.openstreetmap.org/?mlat=15.269&mlon=145.82#map=14/15.269/145.82 (ODbL, 좌표는 기억 기반 근사값이라 확인 필요)"
+ },
+ {
+  "id": "ningaloo-exmouth",
+  "name": "닝갈루 엑스머스",
+  "aliases": [
+   "Ningaloo",
+   "닝갈루",
+   "Exmouth",
+   "고래상어",
+   "Whale shark",
+   "Western Australia"
+  ],
+  "region": "호주",
+  "area": "서호주",
+  "lat": -21.96822,
+  "lon": 114.1412,
+  "sea": true,
+  "acts": [
+   "scuba"
+  ],
+  "acts_src": {
+   "scuba": "https://world.dan.org/alert-diver/article/ningaloo-reef/"
+  },
+  "rules": [
+   {
+    "kind": "fishing",
+    "text": "일부 구역은 낚시 제한(Sanctuary zone), 사전 확인",
+    "src": "https://parksaustralia.gov.au/marine/parks/north-west/ningaloo"
+   }
+  ],
+  "note": "3월말~8월초 고래상어 스노클 투어",
+  "coord_src": "https://www.openstreetmap.org/?mlat=-21.93&mlon=114.1#map=14/-21.93/114.1 (ODbL, 좌표는 기억 기반 근사값이라 확인 필요)",
+  "coord_note": "원래 좌표(-21.9300, 114.1000)가 육지라 6km 떨어진 바다 쪽으로 자동 보정(대략 위치)",
+  "approx": true,
+  "src": "https://www.openstreetmap.org/?mlat=-21.93&mlon=114.1#map=14/-21.93/114.1 (ODbL, 좌표는 기억 기반 근사값이라 확인 필요)"
+ },
+ {
+  "id": "ingu-yangyang",
+  "name": "양양 인구해변",
+  "aliases": [
+   "Ingu Beach",
+   "인구",
+   "양양 죽도 옆",
+   "현남"
+  ],
+  "region": "한국",
+  "area": "강원 양양",
+  "lat": 37.97057,
+  "lon": 128.76207,
+  "sea": true,
+  "acts": [
+   "surf"
+  ],
+  "acts_src": {
+   "surf": "https://tour.yangyang.go.kr/pub/funsurfing.do"
+  },
+  "rules": [
+   {
+    "kind": "other",
+    "text": "주거지와 가까워 저녁 시간 소음을 자제해야 함",
+    "src": "https://tour.yangyang.go.kr/pub/funsurfing.do"
+   },
+   {
+    "kind": "other",
+    "text": "양양군 안내: 서핑스쿨이 허가업체인지, 강사의 CPR·인명구조 자격과 보험이 있는지 확인하고, 파도 순서·보드 관리 등 서퍼 룰을 지킬 것",
+    "src": "https://tour.yangyang.go.kr/pub/funsurfing.do"
+   }
+  ],
+  "note": "죽도 바로 남쪽, 철조망 없이 해안도로와 맞닿은 서핑 거점",
+  "coord_src": "https://www.openstreetmap.org/way/663679392 (ODbL) 인구항길 기준 근사",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/way/663679392 (ODbL) 인구항길 기준 근사"
+ },
+ {
+  "id": "dongsan-yangyang",
+  "name": "양양 동산해변",
+  "aliases": [
+   "Dongsan Beach",
+   "동산항",
+   "동산",
+   "현남"
+  ],
+  "region": "한국",
+  "area": "강원 양양",
+  "lat": 37.98275,
+  "lon": 128.76089,
+  "sea": true,
+  "acts": [
+   "surf"
+  ],
+  "acts_src": {
+   "surf": "https://tour.yangyang.go.kr/pub/funsurfing.do"
+  },
+  "rules": [
+   {
+    "kind": "other",
+    "text": "주거지와 가까워 저녁 시간 소음을 자제해야 함",
+    "src": "https://tour.yangyang.go.kr/pub/funsurfing.do"
+   },
+   {
+    "kind": "other",
+    "text": "양양군 안내: 서핑스쿨이 허가업체인지, 강사의 CPR·인명구조 자격과 보험이 있는지 확인하고, 파도 순서·보드 관리 등 서퍼 룰을 지킬 것",
+    "src": "https://tour.yangyang.go.kr/pub/funsurfing.do"
+   }
+  ],
+  "note": "죽도·인구와 한 거점으로 묶이는 맑은 물의 해변",
+  "coord_src": "https://www.openstreetmap.org/node/12105537146 (ODbL) 동산해변 정류장",
+  "coord_note": "원래 좌표(37.9810, 128.7556)가 육지라 0.5km 떨어진 바다 쪽으로 자동 보정(대략 위치)",
+  "approx": true,
+  "src": "https://www.openstreetmap.org/node/12105537146 (ODbL) 동산해변 정류장"
+ },
+ {
+  "id": "sampo-goseong",
+  "name": "고성 삼포해변",
+  "aliases": [
+   "Sampo Beach",
+   "삼포",
+   "서프오션",
+   "미드나잇피크닉"
+  ],
+  "region": "한국",
+  "area": "강원 고성",
+  "lat": 38.31511,
+  "lon": 128.53507,
+  "sea": true,
+  "acts": [
+   "surf"
+  ],
+  "acts_src": {
+   "surf": "https://gwgs.go.kr/prog/tursmCn/tour/sub02_12/view.do?cntno=38"
+  },
+  "rules": [
+   {
+    "kind": "other",
+    "text": "고성군 관내 서핑 사업 등록업체 목록이 군 관광포털에 있음",
+    "src": "https://gwgs.go.kr/prog/tursmCn/tour/sub02_12/view.do?cntno=38"
+   }
+  ],
+  "note": "서핑 페스티벌(미드나잇 피크닉)이 열리는 고성 해변",
+  "coord_src": "https://www.openstreetmap.org/way/567399440 (ODbL)",
+  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
+  "src": "https://www.openstreetmap.org/way/567399440 (ODbL)"
+ },
+ {
+  "id": "saryangdo-fishing",
+  "name": "사량도 낚시",
+  "aliases": [
+   "Saryangdo",
+   "사량도",
+   "하사량도",
+   "묵방",
+   "통영"
+  ],
+  "region": "한국",
+  "area": "경남 통영",
+  "lat": 34.80858,
+  "lon": 128.24451,
+  "sea": true,
+  "acts": [
+   "fishing"
+  ],
+  "acts_src": {
+   "fishing": "https://www.badatime.com/28/spots"
+  },
+  "rules": [
+   {
+    "kind": "fishing",
+    "text": "지자체가 낚시통제구역을 지정할 수 있고 지정 구역 낚시는 과태료 300만원 이하. 현장 안내판과 시·군 고시 확인",
+    "src": "https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1025998223"
+   },
+   {
+    "kind": "fishing",
+    "text": "금어기·금지체장 예: 감성돔 금어기 5.1~5.31, 감성돔 25cm·참돔 24cm·돌돔 24cm·농어 30cm·조피볼락 23cm 이하 포획 금지, 주꾸미 5.11~8.31. 위반 시 비어업인도 1천만원 이하 벌금",
+    "src": "https://www.nifs.go.kr/cmmn/file/file_04.pdf"
+   },
+   {
+    "kind": "other",
+    "text": "해양수산부 안내: 구명조끼 착용, 갯바위·썰물바위는 추락과 고립 위험, 기상·물때 확인, 풍랑특보 시 안전조치 명령 가능",
+    "src": "https://www.mof.go.kr/doc/ko/selectDoc.do?bbsSeq=22&docSeq=11290&menuSeq=1009"
+   }
+  ],
+  "note": "하사량도 갯바위(묵방 등)가 낚시 포인트로 소개되는 통영의 섬",
+  "coord_src": "https://www.openstreetmap.org/way/22787530 (ODbL) 사량도 하도",
+  "coord_note": "원래 좌표(34.8181, 128.2329)가 육지라 1.5km 떨어진 바다 쪽으로 자동 보정(대략 위치)",
+  "approx": true,
+  "src": "https://www.openstreetmap.org/way/22787530 (ODbL) 사량도 하도"
+ },
+ {
+  "id": "gujora-geoje",
+  "name": "거제 구조라항 방파제",
+  "aliases": [
+   "Gujora",
+   "구조라",
+   "거제"
+  ],
+  "region": "한국",
+  "area": "경남 거제",
+  "lat": 34.80586,
+  "lon": 128.69266,
+  "sea": true,
+  "acts": [
+   "fishing"
+  ],
+  "acts_src": {
+   "fishing": "https://www.badatime.com/21/spots"
+  },
+  "rules": [
+   {
+    "kind": "fishing",
+    "text": "지자체가 낚시통제구역을 지정할 수 있고 지정 구역 낚시는 과태료 300만원 이하. 현장 안내판과 시·군 고시 확인",
+    "src": "https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1025998223"
+   },
+   {
+    "kind": "fishing",
+    "text": "금어기·금지체장 예: 감성돔 금어기 5.1~5.31, 감성돔 25cm·참돔 24cm·돌돔 24cm·농어 30cm·조피볼락 23cm 이하 포획 금지, 주꾸미 5.11~8.31. 위반 시 비어업인도 1천만원 이하 벌금",
+    "src": "https://www.nifs.go.kr/cmmn/file/file_04.pdf"
+   },
+   {
+    "kind": "other",
+    "text": "해양수산부 안내: 구명조끼 착용, 갯바위·썰물바위는 추락과 고립 위험, 기상·물때 확인, 풍랑특보 시 안전조치 명령 가능",
+    "src": "https://www.mof.go.kr/doc/ko/selectDoc.do?bbsSeq=22&docSeq=11290&menuSeq=1009"
+   }
+  ],
+  "note": "거제 구조라항 방파제 낚시",
+  "coord_src": "https://www.openstreetmap.org/node/415146724 (ODbL) 구조라리 근사",
+  "coord_note": "원래 좌표(34.8104, 128.6927)가 육지라 0.5km 떨어진 바다 쪽으로 자동 보정(대략 위치)",
+  "approx": true,
+  "src": "https://www.openstreetmap.org/node/415146724 (ODbL) 구조라리 근사"
+ },
+ {
+  "id": "mijo-namhae",
+  "name": "남해 미조항",
+  "aliases": [
+   "Mijo",
+   "미조",
+   "남해",
+   "미조항 방파제"
+  ],
+  "region": "한국",
+  "area": "경남 남해",
+  "lat": 34.70491,
+  "lon": 128.03359,
+  "sea": true,
+  "acts": [
+   "fishing"
+  ],
+  "acts_src": {
+   "fishing": "https://www.badatime.com/36/spots"
+  },
+  "rules": [
+   {
+    "kind": "fishing",
+    "text": "지자체가 낚시통제구역을 지정할 수 있고 지정 구역 낚시는 과태료 300만원 이하. 현장 안내판과 시·군 고시 확인",
+    "src": "https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1025998223"
+   },
+   {
+    "kind": "fishing",
+    "text": "금어기·금지체장 예: 감성돔 금어기 5.1~5.31, 감성돔 25cm·참돔 24cm·돌돔 24cm·농어 30cm·조피볼락 23cm 이하 포획 금지, 주꾸미 5.11~8.31. 위반 시 비어업인도 1천만원 이하 벌금",
+    "src": "https://www.nifs.go.kr/cmmn/file/file_04.pdf"
+   },
+   {
+    "kind": "other",
+    "text": "해양수산부 안내: 구명조끼 착용, 갯바위·썰물바위는 추락과 고립 위험, 기상·물때 확인, 풍랑특보 시 안전조치 명령 가능",
+    "src": "https://www.mof.go.kr/doc/ko/selectDoc.do?bbsSeq=22&docSeq=11290&menuSeq=1009"
+   }
+  ],
+  "note": "미조항 방파제(하얀등대) 낚시",
+  "coord_src": "https://www.openstreetmap.org/node/415165006 (ODbL) 미조리 근사",
+  "coord_note": "원래 좌표(34.7139, 128.0336)가 육지라 1km 떨어진 바다 쪽으로 자동 보정(대략 위치)",
+  "approx": true,
+  "src": "https://www.openstreetmap.org/node/415165006 (ODbL) 미조리 근사"
+ },
+ {
+  "id": "eocheongdo",
+  "name": "어청도",
+  "aliases": [
+   "Eocheongdo",
+   "어청도",
+   "군산 섬 낚시"
+  ],
+  "region": "한국",
+  "area": "전북 군산",
+  "lat": 36.11705,
+  "lon": 125.97084,
+  "sea": true,
+  "acts": [
+   "fishing"
+  ],
+  "acts_src": {
+   "fishing": "https://www.badatime.com/124/spots"
+  },
+  "rules": [
+   {
+    "kind": "fishing",
+    "text": "지자체가 낚시통제구역을 지정할 수 있고 지정 구역 낚시는 과태료 300만원 이하. 현장 안내판과 시·군 고시 확인",
+    "src": "https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1025998223"
+   },
+   {
+    "kind": "fishing",
+    "text": "금어기·금지체장 예: 감성돔 금어기 5.1~5.31, 감성돔 25cm·참돔 24cm·돌돔 24cm·농어 30cm·조피볼락 23cm 이하 포획 금지, 주꾸미 5.11~8.31. 위반 시 비어업인도 1천만원 이하 벌금",
+    "src": "https://www.nifs.go.kr/cmmn/file/file_04.pdf"
+   },
+   {
+    "kind": "other",
+    "text": "해양수산부 안내: 구명조끼 착용, 갯바위·썰물바위는 추락과 고립 위험, 기상·물때 확인, 풍랑특보 시 안전조치 명령 가능",
+    "src": "https://www.mof.go.kr/doc/ko/selectDoc.do?bbsSeq=22&docSeq=11290&menuSeq=1009"
+   }
+  ],
+  "note": "군산 서쪽 외딴 섬, 수협 부근 방파제·갯바위 낚시",
+  "coord_src": "https://www.openstreetmap.org/relation/11579365 (ODbL)",
+  "coord_note": "원래 좌표(36.1188, 125.9760)가 육지라 0.5km 떨어진 바다 쪽으로 자동 보정(대략 위치)",
+  "approx": true,
+  "src": "https://www.openstreetmap.org/relation/11579365 (ODbL)"
+ },
+ {
+  "id": "wido",
+  "name": "부안 위도",
+  "aliases": [
+   "Wido",
+   "위도",
+   "부안 위도 낚시"
+  ],
+  "region": "한국",
+  "area": "전북 부안",
+  "lat": 35.59091,
+  "lon": 126.2688,
+  "sea": true,
+  "acts": [
+   "fishing"
+  ],
+  "acts_src": {
+   "fishing": "https://www.badatime.com/112/spots"
+  },
+  "rules": [
+   {
+    "kind": "fishing",
+    "text": "지자체가 낚시통제구역을 지정할 수 있고 지정 구역 낚시는 과태료 300만원 이하. 현장 안내판과 시·군 고시 확인",
+    "src": "https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1025998223"
+   },
+   {
+    "kind": "fishing",
+    "text": "금어기·금지체장 예: 감성돔 금어기 5.1~5.31, 감성돔 25cm·참돔 24cm·돌돔 24cm·농어 30cm·조피볼락 23cm 이하 포획 금지, 주꾸미 5.11~8.31. 위반 시 비어업인도 1천만원 이하 벌금",
+    "src": "https://www.nifs.go.kr/cmmn/file/file_04.pdf"
+   },
+   {
+    "kind": "other",
+    "text": "해양수산부 안내: 구명조끼 착용, 갯바위·썰물바위는 추락과 고립 위험, 기상·물때 확인, 풍랑특보 시 안전조치 명령 가능",
+    "src": "https://www.mof.go.kr/doc/ko/selectDoc.do?bbsSeq=22&docSeq=11290&menuSeq=1009"
+   }
+  ],
+  "note": "위도항 방파제와 석금 일대 낚시",
+  "coord_src": "https://www.openstreetmap.org/relation/11597766 (ODbL)",
+  "coord_note": "원래 좌표(35.5944, 126.2790)가 육지라 1km 떨어진 바다 쪽으로 자동 보정(대략 위치)",
+  "approx": true,
+  "src": "https://www.openstreetmap.org/relation/11597766 (ODbL)"
+ },
+ {
+  "id": "yosemite-upper-pines",
+  "name": "요세미티 어퍼 파인스 캠프장",
+  "aliases": [
+   "Upper Pines Campground",
+   "Yosemite Valley"
+  ],
+  "region": "미국",
+  "area": "캘리포니아 요세미티",
+  "lat": 37.73646,
+  "lon": -119.56382,
+  "sea": false,
+  "acts": [
+   "camping"
+  ],
+  "acts_src": {
+   "camping": "https://www.nps.gov/yose/planyourvisit/campgrounds.htm"
+  },
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "연중 예약제, 5개월 전 매월 15일 오전 7시(태평양시) 예약 오픈, 몇 분 만에 매진",
+    "src": "https://www.recreation.gov/camping/campgrounds/232447?tab=info"
+   },
+   {
+    "kind": "other",
+    "text": "캠프파이어는 요세미티 밸리 캠프장에서 17~22시만 허용",
+    "src": "https://www.nps.gov/yose/planyourvisit/campgrounds.htm"
+   }
+  ],
+  "note": "요세미티 밸리 최대 예약 캠프장, 236면",
+  "coord_src": "https://www.openstreetmap.org/way/339688148 (ODbL)",
+  "src": "https://www.openstreetmap.org/way/339688148 (ODbL)"
+ },
+ {
+  "id": "cheonhwang-camp",
+  "name": "월출산 천황 야영장",
+  "aliases": [
+   "Cheonhwang Campground",
+   "Wolchulsan"
+  ],
+  "region": "한국",
+  "area": "전남 영암",
+  "lat": 34.76778,
+  "lon": 126.70444,
+  "sea": false,
+  "acts": [
+   "camping"
+  ],
+  "acts_src": {
+   "camping": "https://reservation.knps.or.kr/contents/C/serviceGuide.do?parkId=B20"
+  },
+  "rules": [
+   {
+    "kind": "camping",
+    "text": "국립공원 예약시스템 예약, 일반(대형) 데크 14동, 입실 14시·퇴실 12시, 주차료·전기 별도",
+    "src": "https://reservation.knps.or.kr/contents/C/serviceGuide.do?parkId=B20"
+   }
+  ],
+  "note": "월출산 천황사 산행 들머리 야영장",
+  "coord_src": "https://www.wikidata.org/wiki/Q482741",
+  "src": "https://www.wikidata.org/wiki/Q482741"
+ },
+ {
+  "id": "samcheok-jangho",
+  "name": "삼척 장호·용화 앞바다",
+  "aliases": [
+   "Samcheok",
+   "Jangho",
+   "Yonghwa"
+  ],
+  "region": "한국",
+  "area": "강원 삼척",
+  "lat": 37.292,
+  "lon": 129.30794,
+  "sea": true,
+  "acts": [
+   "scuba",
+   "diving"
+  ],
+  "acts_src": {
+   "scuba": "https://www.samcheok.go.kr/tour/01458/01506/03501.web",
+   "diving": "https://www.samcheok.go.kr/tour/01458/01506/03501.web"
+  },
+  "rules": [
+   {
+    "kind": "other",
+    "text": "확인된 규정 없음 · 현지 안내 확인 필요",
+    "src": "https://www.samcheok.go.kr/tour/01458/01506/03501.web"
+   }
+  ],
+  "note": "삼척시 관광 안내에 스쿠버·프리다이빙 업체 등록(장호항·용화해변)",
+  "coord_src": "https://en.wikipedia.org/wiki/Samcheok (장호항 일대, 근사)",
+  "coord_note": "원래 좌표(37.2920, 129.2400)가 육지라 6km 떨어진 바다 쪽으로 자동 보정(대략 위치)",
+  "approx": true,
+  "src": "https://en.wikipedia.org/wiki/Samcheok (장호항 일대, 근사)"
  }
 ]

@@ -1483,3 +1483,28 @@ button, a, [role="tab"], [role="radio"], .day, .hr { touch-action: manipulation;
 .tour-tip[data-side="right"] .tour-arrow { left: -8px !important; border-right: 0; border-top: 0; transform: translateY(-50%) rotate(45deg); }
 .tour-tip[data-side="left"] .tour-arrow { left: auto !important; right: -8px; border-left: 0; border-bottom: 0; transform: translateY(-50%) rotate(45deg); }
 .tour-tip[data-side="over"] .tour-arrow { display: none; }
+
+/* 근거 등급·상태·일대 표식: 이름 옆 작은 색 표식(글 흐름을 해치지 않게) */
+.mps { display: inline-flex; gap: 4px; margin-left: 6px; vertical-align: 1px; flex-wrap: wrap; }
+.mp { font: 650 10.5px/1 var(--font); padding: 3px 6px; border-radius: 999px; letter-spacing: 0; white-space: nowrap; }
+.mp.t2 { background: color-mix(in srgb, #3b82f6 14%, transparent); color: #3b82f6; }
+.mp.t3 { background: color-mix(in srgb, #f59e0b 16%, transparent); color: #c27c00; }
+.mp.t4 { background: color-mix(in srgb, #a78bfa 18%, transparent); color: #8b5cf6; }
+.mp.area { background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); }
+.mp.approx { background: color-mix(in srgb, var(--fg) 8%, transparent); color: var(--fg-3); }
+.mp.st-banned, .mp.st-closed, .mp.st-suspended { background: color-mix(in srgb, #ef4444 16%, transparent); color: #dc2626; }
+.mp.st-restricted { background: color-mix(in srgb, #f59e0b 18%, transparent); color: #b45309; }
+.d-meta { margin: 0 0 10px; } .d-meta .mps { margin-left: 0; }
+/* 금지·폐업 안내: 판정 자리 위에 따로, 눈에 띄게 */
+.st-banner { display: flex; gap: 10px; align-items: flex-start; margin: 10px 0 12px; padding: 12px 14px; border-radius: 12px; background: color-mix(in srgb, #ef4444 10%, var(--surface)); border: 1px solid color-mix(in srgb, #ef4444 40%, transparent); }
+.st-banner[data-type="restricted"] { background: color-mix(in srgb, #f59e0b 10%, var(--surface)); border-color: color-mix(in srgb, #f59e0b 45%, transparent); }
+.st-banner > .ph { font-size: 22px; color: #dc2626; margin-top: 1px; } .st-banner[data-type="restricted"] > .ph { color: #b45309; }
+.st-banner b { display: block; font-size: var(--fs-md, 15px); } .st-banner span { display: block; font-size: var(--fs-sm); color: var(--fg); margin-top: 2px; }
+.st-banner small { display: block; font-size: var(--fs-xs); color: var(--fg-3); margin-top: 4px; }
+.no-judge .panel.verdict, .no-judge .days, .no-judge .profile, .no-judge .ez-toggle, .no-judge .panel.easy { display: none !important; }
+
+/* 조건 화면: 장소 이름 바로 옆에 별 */
+.cp-name { display: inline-flex; align-items: center; gap: 2px; min-width: 0; }
+.cp-name .cp-fav { margin-left: 2px; vertical-align: 0; }
+/* PC 쉽게 보기 오른쪽 칸(챙길 것·처음이라면·낱말 풀이) */
+@media (min-width: 1100px) { .easy-side { order: 4; } .easy-side .ez-two { grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 0; } .easy-side .ez-words { margin-top: 14px; } }

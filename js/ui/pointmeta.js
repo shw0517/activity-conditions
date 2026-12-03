@@ -1,0 +1,36 @@
+// 포인트의 "근거 등급·상태·범위"를 화면에 붙이는 작은 도구들.
+//  - 근거 등급(tier): 1 공식(표시 없음) · 2 업체 정보 · 3 커뮤니티 정보 · 4 제보. 글 흐름을 해치지 않게 작은 색 표식만.
+//  - 상태(status): banned 금지 · closed 폐업 · suspended 일시 중단 · restricted 제한. 금지·폐업·중단은 판정 대신 사유 안내.
+//  - 범위(kind:'area', radius_km): "○○ 일대". 지도에선 흐린 원, 판정은 대표 지점으로.
+//  - 대략 위치(approx): 바다 쪽으로 자동 보정한 좌표.
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+export const TIER = { 2: '업체 정보', 3: '커뮤니티 정보', 4: '제보' };
+export const STATUS = { banned: '금지', closed: '폐업', suspended: '일시 중단', restricted: '제한' };
+export const noJudge = p => ['banned', 'closed', 'suspended'].includes(p?.status?.type);
+
+// 이름 옆 작은 표식들(등급·일대·대략 위치). 아무것도 없으면 빈 문자열.
+export function metaPills(p) {
+  if (!p) return '';
+  const out = [];
+  if (p.status?.type) out.push(`<span class="mp st-${esc(p.status.type)}">${STATUS[p.status.type] || '확인 필요'}</span>`);
+  if (TIER[p.tier]) out.push(`<span class="mp t${p.tier}" title="근거: ${TIER[p.tier]}">${TIER[p.tier]}</span>`);
+  if (p.kind === 'area') out.push(`<span class="mp area" title="정확한 지점이 아니라 이 일대(반경 약 ${p.radius_km || 3}km)">일대</span>`);
+  else if (p.approx) out.push('<span class="mp approx" title="좌표를 바다 쪽으로 자동 보정한 대략 위치">대략 위치</span>');
+  return out.length ? `<span class="mps">${out.join('')}</span>` : '';
+}
+
+const since = s => { if (!s) return ''; const [y, m] = String(s).split('-'); return m ? `${y}년 ${+m}월부터` : `${y}년부터`; };
+// 금지·폐업 같은 상태 안내(판정 자리 위에 따로 띄운다)
+export function statusBanner(st) {
+  if (!st?.type) return '';
+  const t = STATUS[st.type] || '확인 필요', s = since(st.since);
+  const msg = st.type === 'restricted' ? '허가·예약이 필요한 곳이에요. 판정은 날씨만 본 값이에요.' : '지금은 할 수 없는 곳이라 판정하지 않아요. 정보만 볼 수 있어요.';
+  return `<div class="st-banner" data-type="${esc(st.type)}" role="note"><i class="ph ph-${st.type === 'restricted' ? 'warning' : 'prohibit'}" aria-hidden="true"></i><div><b>${t}${s ? ` · ${s}` : ''}</b><span>${esc(st.reason || '')}</span><small>${msg}${st.src ? ` <a href="${esc(st.src)}" target="_blank" rel="noopener">출처</a>` : ''}</small></div></div>`;
+}
+
+// 일대 포인트의 원(지도용 GeoJSON 다각형)
+export function areaPolygon(p, props = {}) {
+  const r = (p.radius_km || 3) / 111.32, n = 48, k = Math.cos(p.lat * Math.PI / 180), ring = [];
+  for (let i = 0; i <= n; i++) { const a = (i / n) * 2 * Math.PI; ring.push([p.lon + (r * Math.sin(a)) / k, p.lat + r * Math.cos(a)]); }
+  return { type: 'Feature', geometry: { type: 'Polygon', coordinates: [ring] }, properties: { id: p.id, ...props } };
+}
