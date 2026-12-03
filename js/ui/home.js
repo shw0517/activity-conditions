@@ -1,13 +1,13 @@
 // 첫 화면: 지구본에서 장소를 고르고(찍기·지명·주소·좌표) → 확대 전환 → 판정 카드 → 자세히 보기.
 // 지도 스타일은 하나(positron)를 쓰고 다크는 색만 바꾼다(라이트·다크에서 글씨 배치가 같다).
-import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261203151443';
-import { skillInfo } from '../engine/skill.js?v=20261203151443';
-import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261203151443';
-import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261203151443';
-import { mediaOf, photoStrip, wirePhotos } from './placemedia.js?v=20261203151443';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261203151443';
-import { startTour } from './tour.js?v=20261203151443';
-import { metaPills, statusBanner, noJudge, areaPolygon } from './pointmeta.js?v=20261203151443';
+import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261203152145';
+import { skillInfo } from '../engine/skill.js?v=20261203152145';
+import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261203152145';
+import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261203152145';
+import { mediaOf, photoStrip, wirePhotos } from './placemedia.js?v=20261203152145';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261203152145';
+import { startTour } from './tour.js?v=20261203152145';
+import { metaPills, statusBanner, noJudge, areaPolygon } from './pointmeta.js?v=20261203152145';
 
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
@@ -269,6 +269,10 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
       const fs = map.queryRenderedFeatures([[pt.x - r, pt.y - r], [pt.x + r, pt.y + r]], { layers: ['spots'] }); if (!fs.length) return null;
       let best = null, bd = Infinity; for (const f of fs) { const q = map.project(f.geometry.coordinates), d = Math.hypot(q.x - pt.x, q.y - pt.y); if (d < bd) { bd = d; best = f; } } return best; };
     map.on('click', e => { const f = nearSpot(e.point); if (f) { const p = places.find(x => x.id === f.properties.id); if (p) return pick(p, true); }
+      if (state === 'globe' && map.getZoom() < 3) {   // 지구본 밖(우주)을 누르면 아무것도 안 한다(지평선 끝 좌표가 잡혀 끝으로 날아가던 문제)
+        const c = map.project(map.getCenter()), r = 512 * 2 ** map.getZoom() / (2 * Math.PI);
+        if (Math.hypot(e.point.x - c.x, e.point.y - c.y) > r * 0.97) return;
+      }
       if (state === 'place' || state === 'flying') return back();   // 카드가 떠 있으면(폰·PC, 단계 상관없이) 점 아닌 곳을 누르면 선택만 풀고, 한 번 더 누르면 그때 그 지점 날씨
       pick({ lat: e.lngLat.lat, lon: e.lngLat.lng }, false); });
     map.on('mousemove', e => { map.getCanvas().style.cursor = nearSpot(e.point) ? 'pointer' : ''; });

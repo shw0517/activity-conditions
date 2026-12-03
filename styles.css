@@ -1548,3 +1548,8 @@ button, a, [role="tab"], [role="radio"], .day, .hr { touch-action: manipulation;
 @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .theme-flash { background: color-mix(in srgb, var(--surface) 72%, transparent); } }
 :root[data-theme="light"] .theme-flash { background: color-mix(in srgb, var(--surface) 72%, transparent); }
 .theme-flash .ph { opacity: 1; }
+/* 폰 지구본: 광해 버튼은 제목 줄 오른쪽(레이어 아래), 설명 줄은 소개 문구 바로 아래(버튼이 있던 자리) */
+@media (max-width: 759px) {
+  .h2-night { top: calc(56px + env(safe-area-inset-top)); right: 12px; height: 34px; padding: 0 11px; }
+  .h2-legend { top: calc(112px + env(safe-area-inset-top)); left: 20px; right: 64px; font-size: 11px; line-height: 1.35; }
+}
