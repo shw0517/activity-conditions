@@ -8016,7 +8016,20 @@
    "t": "5월부터 9월까지 광어 낚시 성수기",
    "src": "https://www.homeralaska.org/fishing/"
   },
-  "photos": []
+  "photos": [
+   {
+    "url": "img/places/homer-halibut-alaska-1.jpg",
+    "page": "https://pixabay.com/photos/homer-alaska-kachemak-bay-sea-7695996/",
+    "author": "WorldsBiggestFrog",
+    "authorUrl": "https://pixabay.com/users/WorldsBiggestFrog-32594772/",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "같은 호머 앞 카차마크 만 바다 위로 쏟아지는 햇살(이 일대, 약 10km 이내)",
+    "km": 10,
+    "focus": "50% 50%",
+    "src": "pixabay"
+   }
+  ]
  },
  "bariloche-cerro-otto-paraglide": {
   "highlights": [
@@ -8041,7 +8054,28 @@
    "t": "날씨가 허락하면 연중 비행 가능",
    "src": "https://www.interpatagonia.com/bariloche/paragliding-over-bariloche-flying-above-lake-nahuel-huapi.html"
   },
-  "photos": []
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/-i---i-_%2832923973161%29.jpg/960px--i---i-_%2832923973161%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:-i---i-_(32923973161).jpg",
+    "author": "Thomas Woodtli from Zürich, Switzerland",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "caption": "같은 바릴로체 세로 오토 능선에서 내려다본 나우엘 우아피 호수와 섬들(이곳에서 약 1km)",
+    "km": 1.3,
+    "focus": "50% 55%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/-i---i-_%2832205259084%29.jpg/960px--i---i-_%2832205259084%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:-i---i-_(32205259084).jpg",
+    "author": "Thomas Woodtli from Zürich, Switzerland",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "caption": "같은 바릴로체 세로 오토에서 본 호수와 숲(이곳에서 약 1km)",
+    "km": 1.2,
+    "focus": "50% 50%"
+   }
+  ]
  },
  "golfo-nuevo-valdes-diving": {
   "highlights": [
@@ -8096,7 +8130,18 @@
     "src": "https://www.infoviajera.com/2026/03/aeropuertos-argentina-le-pone-fichas-a-la-aviacion-general-un-segmento-que-no-para-de-crecer/"
    }
   ],
-  "photos": []
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Desde_el_suelo%2C_mirando_para_arriba..._LV-GSX_-_panoramio.jpg/960px-Desde_el_suelo%2C_mirando_para_arriba..._LV-GSX_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Desde_el_suelo,_mirando_para_arriba..._LV-GSX_-_panoramio.jpg",
+    "author": "Lucas Centurión",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "caption": "같은 산 페르난도 공항 상공을 나는 경비행기(이곳에서 약 0.4km)",
+    "km": 0.4,
+    "focus": "40% 40%"
+   }
+  ]
  },
  "pucon-skydive": {
   "highlights": [
@@ -8167,7 +8212,28 @@
     "src": "https://www.civitatis.com/pt/rio-de-janeiro/trilha-pedra-bonita/"
    }
   ],
-  "photos": []
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/S%C3%A3o_Conrado_e_Morro_Dois_Irm%C3%A3os.jpg/960px-S%C3%A3o_Conrado_e_Morro_Dois_Irm%C3%A3os.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:S%C3%A3o_Conrado_e_Morro_Dois_Irm%C3%A3os.jpg",
+    "author": "Halley Pacheco de Oliveira",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "caption": "같은 페드라 보니타에서 내려다본 상콩라두 해안과 바다(이곳 자체)",
+    "km": 0.0,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Pedra_da_Gavea_-_panoramio.jpg/960px-Pedra_da_Gavea_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Pedra_da_Gavea_-_panoramio.jpg",
+    "author": "odeciojunior",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "caption": "같은 페드라 보니타 활공 데크에서 본 상콩라두 해변(이곳에서 거의 같은 위치)",
+    "km": 0.0,
+    "focus": "50% 40%"
+   }
+  ]
  },
  "vale-do-pati-chapada-diamantina": {
   "highlights": [
@@ -8803,7 +8869,28 @@
    "t": "파타고니아 낚시 시즌은 11월 1일부터 5월 1일까지(2024/25 시즌 기준) · 시즌 초에는 물이 불어 위험",
    "src": "https://www.rionegro.com.ar/?p=3859643"
   },
-  "photos": []
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/-i---i-_%2833008633796%29.jpg/960px--i---i-_%2833008633796%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:-i---i-_(33008633796).jpg",
+    "author": "Thomas Woodtli from Zürich, Switzerland",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "caption": "같은 리마이 강 상류 일대 나우엘 우아피 호수와 파타고니아 관목 초원(이곳에서 약 1.5km)",
+    "km": 1.5,
+    "focus": "50% 55%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/San_Carlos_de_Bariloche_desde_Neuqu%C3%A9n.jpg/960px-San_Carlos_de_Bariloche_desde_Neuqu%C3%A9n.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:San_Carlos_de_Bariloche_desde_Neuqu%C3%A9n.jpg",
+    "author": "Dario Alpern",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "같은 나우엘 우아피 호수 건너로 본 바릴로체와 설산(이곳에서 약 1.6km)",
+    "km": 1.6,
+    "focus": "50% 40%"
+   }
+  ]
  },
  "mar-del-plata-surf": {
   "highlights": [
@@ -9647,7 +9734,28 @@
    "t": "줄무늬청새치 11~3월 절정(연중 가능) · 블루·블랙 마린 7~10월 · 돌고래고기(마히마히) 7~8월 절정 · 8~9월은 무더위와 습도, 9월은 허리케인·열대폭풍 시기",
    "src": "https://fishingbooker.com/blog/fishing-in-cabo-san-lucas-all-you-need-to-know/"
   },
-  "photos": []
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/CaboSanLucasMarina06.JPG/960px-CaboSanLucasMarina06.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:CaboSanLucasMarina06.JPG",
+    "author": "Thelmadatter",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "같은 카보산루카스 마리나의 요트와 낚시 배들(이곳에서 약 0.1km)",
+    "km": 0.0,
+    "focus": "50% 55%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Marina_del_Rey_%28Cabo_San_Lucas%29_2.jpg/960px-Marina_del_Rey_%28Cabo_San_Lucas%29_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Marina_del_Rey_(Cabo_San_Lucas)_2.jpg",
+    "author": "Alexis Doine",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "caption": "같은 카보산루카스 마리나 선착장과 맑은 하늘(이곳에서 약 0.2km)",
+    "km": 0.2,
+    "focus": "50% 55%"
+   }
+  ]
  },
  "limay-medio-neuquen-fishing": {
   "highlights": [
@@ -9789,7 +9897,28 @@
    "t": "9~11월과 3~5월이 밤이 길고 기온이 쾌적해 좋고, 은하수는 신월 무렵이 가장 선명",
    "src": "https://www.meteored.cl/noticias/astronomia/guia-de-astroturismo-en-el-valle-del-elqui-el-secreto-para-elegir-el-mejor-tour-y-cuando-ir.html"
   },
-  "photos": []
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Sunset_in_Elqui_valley_-_panoramio.jpg/960px-Sunset_in_Elqui_valley_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Sunset_in_Elqui_valley_-_panoramio.jpg",
+    "author": "René Bongard",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "caption": "같은 엘키 계곡의 해 질 녘 산 능선과 노을(이곳에서 약 11km)",
+    "km": 10.6,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Mountain_view_Elqui_valley_-_panoramio.jpg/960px-Mountain_view_Elqui_valley_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Mountain_view_Elqui_valley_-_panoramio.jpg",
+    "author": "René Bongard",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "caption": "같은 엘키 계곡 붉게 물든 산(이곳에서 약 11km)",
+    "km": 10.6,
+    "focus": "50% 50%"
+   }
+  ]
  },
  "camino-inca-machu-picchu": {
   "highlights": [
@@ -9860,7 +9989,32 @@
     "src": "https://www.estadao.com.br/sao-paulo/boituva-propoe-mudar-maior-centro-de-paraquedismo-da-america-latina-de-lugar-e-causa-polemica"
    }
   ],
-  "photos": []
+  "photos": [
+   {
+    "url": "img/places/boituva-skydive-area-1.jpg",
+    "page": "https://pixabay.com/photos/balloon-boituva-balloon-festival-3856312/",
+    "author": "rouwert",
+    "authorUrl": "https://pixabay.com/users/rouwert-3698477/",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "같은 보이투바 하늘을 수놓은 열기구들(이곳에서 약 5km 이내)",
+    "km": 5,
+    "focus": "50% 45%",
+    "src": "pixabay"
+   },
+   {
+    "url": "img/places/boituva-skydive-area-2.jpg",
+    "page": "https://pixabay.com/photos/parachute-boituva-skydiving-3856318/",
+    "author": "rouwert",
+    "authorUrl": "https://pixabay.com/users/rouwert-3698477/",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "같은 보이투바 하늘의 스카이다이버 낙하산(이곳에서 약 5km 이내)",
+    "km": 5,
+    "focus": "50% 40%",
+    "src": "pixabay"
+   }
+  ]
  },
  "miraflores-costa-verde-paraglide": {
   "highlights": [
@@ -10225,7 +10379,28 @@
     "src": "https://en.wikipedia.org/wiki/Dean%27s_Blue_Hole"
    }
   ],
-  "photos": []
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Bahamas_1989_%28624%29_Long_Island_Clarence_Town_%2825637934031%29.jpg/960px-Bahamas_1989_%28624%29_Long_Island_Clarence_Town_%2825637934031%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Bahamas_1989_(624)_Long_Island_Clarence_Town_(25637934031).jpg",
+    "author": "Rüdiger Stehn from Kiel, Deutschland",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "caption": "같은 롱아일랜드 클래런스 타운 일대의 바다와 섬 풍경(이곳에서 약 4km)",
+    "km": 4.2,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Bahamas_1989_%28623%29_Long_Island_Clarence_Town_%2825433228330%29.jpg/960px-Bahamas_1989_%28623%29_Long_Island_Clarence_Town_%2825433228330%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Bahamas_1989_(623)_Long_Island_Clarence_Town_(25433228330).jpg",
+    "author": "Rüdiger Stehn from Kiel, Deutschland",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "caption": "같은 롱아일랜드 클래런스 타운의 하얀 성당과 바다(이곳에서 약 4km)",
+    "km": 3.8,
+    "focus": "50% 50%"
+   }
+  ]
  },
  "aconcagua-horcones-confluencia": {
   "highlights": [
@@ -10246,7 +10421,28 @@
     "src": "https://www.mendoza.gov.ar/wp-content/uploads/sites/71/2020/12/Trekking-ESP.pdf"
    }
   ],
-  "photos": []
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Aconcagua_-_panoramio.jpg/960px-Aconcagua_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Aconcagua_-_panoramio.jpg",
+    "author": "Estany3",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "caption": "같은 멘도사주 아콩카과 일대 안데스 산과 계곡(이곳에서 약 4km)",
+    "km": 4.4,
+    "focus": "50% 40%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Las_Cuevas%2C_Mendoza%2C_Argentina_-_panoramio_%284%29.jpg/960px-Las_Cuevas%2C_Mendoza%2C_Argentina_-_panoramio_%284%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Las_Cuevas,_Mendoza,_Argentina_-_panoramio_(4).jpg",
+    "author": "Nelson Pérez",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "caption": "같은 라스 쿠에바스 일대 분홍빛 노을과 설산(이곳에서 약 5km)",
+    "km": 4.8,
+    "focus": "50% 50%"
+   }
+  ]
  },
  "el-chalten-fitz-roy-area": {
   "highlights": [
@@ -10696,7 +10892,28 @@
     "src": "https://www.melhoresdestinos.com.br/flutuacao-bonito.html"
    }
   ],
-  "photos": []
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Lagoa_azul.jpg/960px-Lagoa_azul.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Lagoa_azul.jpg",
+    "author": "Edmilson sanches",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "caption": "같은 보니투 지역의 라고아 아줄 동굴과 푸른 호수(이곳에서 약 0.1km 이내)",
+    "km": 0.1,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Abismo_anhumas-_bonito-ms.jpg/960px-Abismo_anhumas-_bonito-ms.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Abismo_anhumas-_bonito-ms.jpg",
+    "author": "Edmilson sanches",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "caption": "같은 보니투 아뷔스무 아뉴마스 동굴 호수에 비치는 빛줄기(이곳에서 약 0.1km)",
+    "km": 0.1,
+    "focus": "50% 40%"
+   }
+  ]
  },
  "olympic-hoh-rain-forest": {
   "highlights": [
@@ -11043,7 +11260,28 @@
    "t": "9~5월 잔잔한 바다와 맑은 시야, 수온 24~28°C · 고래상어는 10~4월 · 여름은 조류·바람으로 시야 저하 가능",
    "src": "https://travel.padi.com/es/diving-in/mexico/cabo-pulmo/"
   },
-  "photos": []
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Cabo_Pulmo_-_Plage_au_coucher_du_Soleil_-_1.jpg/960px-Cabo_Pulmo_-_Plage_au_coucher_du_Soleil_-_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Cabo_Pulmo_-_Plage_au_coucher_du_Soleil_-_1.jpg",
+    "author": "This illustration was made by Peter Potrowl.\nPlease credit this with : © Peter P",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "같은 카보 풀모 해변의 해 질 녘(이곳에서 약 2km)",
+    "km": 2.1,
+    "focus": "50% 55%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Cabo_Pulmo_-_Plage_au_coucher_du_Soleil_-_2.jpg/960px-Cabo_Pulmo_-_Plage_au_coucher_du_Soleil_-_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Cabo_Pulmo_-_Plage_au_coucher_du_Soleil_-_2.jpg",
+    "author": "This illustration was made by Peter Potrowl.\nPlease credit this with : © Peter P",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "같은 카보 풀모 해변의 노을 풍경(이곳에서 약 2km)",
+    "km": 2.1,
+    "focus": "50% 55%"
+   }
+  ]
  },
  "kenai-river-alaska": {
   "highlights": [
@@ -11072,7 +11310,32 @@
    "t": "치누크 조기 5월 중순~6월 · 후기 7월 중하순 · 소카이 7월 말 절정, 8월 말 종료 · 은연어 7월 말~10월 초",
    "src": "https://adfg.alaska.gov/Static-sf/Region2/pdfpubs/Fishing_the_Kenai_River_2022.pdf"
   },
-  "photos": []
+  "photos": [
+   {
+    "url": "img/places/kenai-river-alaska-1.jpg",
+    "page": "https://pixabay.com/photos/kenai-river-fishing-boat-alaska-566589/",
+    "author": "BarbaraJackson",
+    "authorUrl": "https://pixabay.com/users/BarbaraJackson-494586/",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "같은 알래스카 키나이 강의 잔잔한 물과 침엽수림, 보트(같은 강, 약 10km 이내)",
+    "km": 10,
+    "focus": "50% 50%",
+    "src": "pixabay"
+   },
+   {
+    "url": "img/places/kenai-river-alaska-2.jpg",
+    "page": "https://pixabay.com/photos/kenai-peninsula-alaska-mountain-5414431/",
+    "author": "u_z3u7n7e7",
+    "authorUrl": "https://pixabay.com/users/u_z3u7n7e7-17520182/",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "같은 알래스카 키나이 반도의 습지와 설산(같은 반도, 약 30km 이내)",
+    "km": 30,
+    "focus": "50% 50%",
+    "src": "pixabay"
+   }
+  ]
  },
  "chascomus-skydive": {
   "highlights": [
@@ -11164,7 +11427,28 @@
     "src": "https://www.tiempodesanjuan.com/san-juan/fotografia-nocturna-vinos-y-astronomia-casleo-celebra-sus-40-anos-una-experiencia-unica-n430059/amp"
    }
   ],
-  "photos": []
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/CASLEO_Enero_de_2023_-_BugWarp_10.jpg/960px-CASLEO_Enero_de_2023_-_BugWarp_10.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:CASLEO_Enero_de_2023_-_BugWarp_10.jpg",
+    "author": "BugWarp",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "같은 엘 레온시토 천문 단지가 있는 산등성이와 푸른 하늘(이곳에서 거의 같은 위치)",
+    "km": 0.1,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/CASLEO_Enero_de_2023_-_BugWarp_04.jpg/960px-CASLEO_Enero_de_2023_-_BugWarp_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:CASLEO_Enero_de_2023_-_BugWarp_04.jpg",
+    "author": "BugWarp",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "같은 엘 레온시토 천문 단지 돔 안의 망원경(이곳에서 거의 같은 위치)",
+    "km": 0.1,
+    "focus": "50% 50%"
+   }
+  ]
  },
  "curacavi-skydive": {
   "highlights": [
