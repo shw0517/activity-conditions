@@ -1596,5 +1596,11 @@ button, a, [role="tab"], [role="radio"], .day, .hr { touch-action: manipulation;
 .logo .wm { display: inline-flex; align-items: center; gap: .06em; font: 900 17px/1 var(--font); letter-spacing: .02em; }
 .logo .wm i { display: inline-block; width: .78em; height: .78em; border-radius: 50%; box-sizing: border-box; }
 .logo .wm i.d { background: var(--logo-go); }
-.logo .wm i.r { border: .15em solid var(--logo-no); }
+.logo .wm i.r { border: .15em solid var(--logo-o); }
 @media (min-width: 760px) { .h2-logo .wm { font-size: 19px; } }
+
+/* 글자 로고 G●N○G● 의 빈 원은 회색(마크 ●○ 의 빈 원만 검정/흰색) */
+:root { --logo-o: #8597a8; }
+:root[data-theme="dark"], :root:not([data-theme="light"]) { --logo-o: #5c7186; }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { --logo-o: #8597a8; } }
+:root[data-theme="light"] { --logo-o: #8597a8; }
