@@ -10018,7 +10018,18 @@
    "t": "와카토비는 연중 다이빙이 가능하나 12~2월은 비 올 확률이 높아 3~11월을 권하고, 성수기는 3~5월과 9~11월 · 수온 26~30도, 시야 20~60m (와카토비 국립공원 전체 기준) · 호가섬 방문기에는 남동 무역풍이 계속 불어 비와 거친 수면을 만났다는 언급이 있다",
    "src": "https://www.bluewaterdivetravel.com/destination/wakatobi-national-park-diving"
   },
-  "photos": []
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Fan-tastic_-_Flickr_-_Christian_Gloor.jpg/960px-Fan-tastic_-_Flickr_-_Christian_Gloor.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Fan-tastic_-_Flickr_-_Christian_Gloor.jpg",
+    "author": "Christian Gloor from Wakatobi Dive Resort, Indonesia",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "caption": "호가섬 인근 같은 와카토비 해역의 부채산호(이곳에서 9.0km)",
+    "km": 9.0,
+    "focus": "50% 55%"
+   }
+  ]
  },
  "maldives-maaya-thila": {
   "highlights": [
@@ -11094,18 +11105,7 @@
    "t": "비사야 건기인 2~5월에 시야가 가장 좋다고 하며, 비가 레이테·세부보다 훨씬 적어 연중 다이빙이 가능하다 · 계절풍 방향에 따라 파도가 달라도 항상 바람을 피한 포인트가 있다",
    "src": "https://www.liveaboard.com/diving/philippines/siquijor"
   },
-  "photos": [
-   {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Salagdoong_Beach%2C_Siquijor.jpg/960px-Salagdoong_Beach%2C_Siquijor.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "page": "https://commons.wikimedia.org/wiki/File:Salagdoong_Beach,_Siquijor.jpg",
-    "author": "FroyAgta",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "caption": "같은 시키호르 섬 북동쪽 살라그둥 해변(이곳에서 115.7km)",
-    "km": 115.7,
-    "focus": "50% 55%"
-   }
-  ]
+  "photos": []
  },
  "koh-lanta-hin-daeng": {
   "highlights": [
@@ -11644,7 +11644,7 @@
     "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
     "caption": "괌 블루홀",
     "km": 0.0,
-    "focus": "50% 55%"
+    "focus": "50% 50%"
    },
    {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Blue_Hole%2C_Guam_%2838973926660%29.jpg/960px-Blue_Hole%2C_Guam_%2838973926660%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -11654,7 +11654,7 @@
     "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
     "caption": "괌 블루홀",
     "km": 0.0,
-    "focus": "50% 55%"
+    "focus": "50% 50%"
    }
   ]
  },
