@@ -1,12 +1,12 @@
 // 첫 화면: 지구본에서 장소를 고르고(찍기·지명·주소·좌표) → 확대 전환 → 판정 카드 → 자세히 보기.
 // 지도 스타일은 하나(positron)를 쓰고 다크는 색만 바꾼다(라이트·다크에서 글씨 배치가 같다).
-import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261203093313';
-import { skillInfo } from '../engine/skill.js?v=20261203093313';
-import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261203093313';
-import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261203093313';
-import { mediaOf, photoStrip, wirePhotos } from './placemedia.js?v=20261203093313';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261203093313';
-import { startTour } from './tour.js?v=20261203093313';
+import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261203093831';
+import { skillInfo } from '../engine/skill.js?v=20261203093831';
+import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261203093831';
+import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261203093831';
+import { mediaOf, photoStrip, wirePhotos } from './placemedia.js?v=20261203093831';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261203093831';
+import { startTour } from './tour.js?v=20261203093831';
 
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
@@ -323,7 +323,10 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     state = 'place'; app.dataset.state = how === 'fly' ? 'flying' : 'place';
     $('#h2sheet').innerHTML = skeleton(p); $('.h2-body').classList.remove('in');
     pin(p);
-    const job = loadPlace(p).then(d => { lastData = d; return acts.length > 1 ? { multi: acts.map(a => ({ a, r: judgeFrom(d, a, p) })), data: d } : judgeFrom(d, act, p); }).catch(e => ({ err: e.message }));
+    const job = loadPlace(p).then(d => { lastData = d; const reg = !!(p.id && !String(p.id).startsWith('pt:') && p.acts?.length);
+      // 등록 포인트인데 고른 종목이 여기 등록돼 있지 않으면(검색으로 들어온 경우 등) 그곳에 등록된 종목들로 보여 준다
+      if (acts.length === 1 && reg && !fitsOne(act, p)) { const own = ACTIVITIES.filter(a => fitsOne(a, p)); if (own.length) return { multi: own.map(a => ({ a, r: judgeFrom(d, a, p) })), data: d }; }
+      return acts.length > 1 ? { multi: acts.map(a => ({ a, r: judgeFrom(d, a, p) })), data: d } : judgeFrom(d, act, p); }).catch(e => ({ err: e.message }));
     const padNow = () => (wide() ? sheetPad() : { left: 0, top: 70, right: 0, bottom: (wasPlace ? stageH(keepStage) : PEEK) + 8 });
     const cam = { center: [p.lon, p.lat], zoom: p.custom ? (p.name === '고른 지점' ? 6.5 : 9.6) : 11, pitch: wide() ? 50 : 42, bearing: -14, padding: padNow() };
     // 1단계: 줌인이 거의 끝날 때(70%) 카드가 살짝 나온다. 이미 카드가 떠 있으면(옆 장소로 옮김) 그 높이를 유지.
@@ -356,7 +359,8 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     if (r.multi) {
       const lvWord = (a, x) => x.blocked ? '판정 안 함' : x.noSea ? '바다 아님' : x.none ? '-' : (x.check?.note ? `날씨 ${['좋음', '괜찮음', '주의', '나쁨'][x.h.level]}` : (a.verdicts[x.h.level].split(' ').slice(1).join(' ') || a.verdicts[x.h.level]));
       // 이곳에서 해당 없는 종목(바다 아님·등록 장소 아님 등)은 줄을 아예 빼고, 되는 것만 보인다
-      const ok = r.multi.map((m, n) => ({ ...m, n })).filter(({ r: x }) => !x.blocked && !x.noSea && !x.none && !x.err);
+      const reg = !!(p.id && !String(p.id).startsWith('pt:') && p.acts?.length);   // 등록 포인트는 등록된 종목만(날씨로 될 것 같아도 근거 없는 종목은 빼기)
+      const ok = r.multi.map((m, n) => ({ ...m, n })).filter(({ a, r: x }) => !x.blocked && !x.noSea && !x.none && !x.err && (!reg || fitsOne(a, p)));
       if (!ok.length) { const near = places.filter(fitsAny).map(x => ({ x, d: km(x, p) })).sort((m, n) => m.d - n.d).slice(0, 3);
         box.innerHTML = `${head(p)}<p class="hs-msg">${ico('info')}<span>고른 종목 중 이곳에서 할 수 있는 게 없어요.</span></p>${near.length ? `<p class="hs-lbl">가까운 장소</p><div class="hs-near">${near.map((o, k) => `<button data-near="${k}">${esc(o.x.name)}<small>${Math.round(o.d)}km</small></button>`).join('')}</div>` : ''}`;
         box.querySelectorAll('[data-near]').forEach(b => b.onclick = () => go(near[+b.dataset.near].x));
