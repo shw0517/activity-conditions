@@ -1671,3 +1671,24 @@ button, a, [role="tab"], [role="radio"], .day, .hr { touch-action: manipulation;
 .h2-acts .all-btn { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 5px; padding: 8px 12px; font-size: var(--fs-sm); font-weight: 650; border-radius: 999px; background: transparent; border: 1px dashed var(--line-strong); color: var(--fg-2); }
 .h2-acts .all-btn .ph { font-size: 15px; }
 .h2-acts .all-btn[aria-pressed="true"] { color: var(--fg-3); }
+/* 길찾기(카드 버튼 줄): 누르면 지도 앱 고르기 */
+.hs-nav { position: relative; flex: 0 0 auto; }
+.hs-nav summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; height: 100%; padding: 0 14px; border-radius: 12px; border: 1px solid var(--line-strong); color: var(--fg); font-weight: 650; font-size: var(--fs-sm); }
+.hs-nav summary::-webkit-details-marker { display: none; }
+.hs-nav[open] summary { border-color: var(--accent); }
+.hs-nav > div { position: absolute; bottom: calc(100% + 6px); left: 0; z-index: 5; min-width: 140px; display: grid; padding: 6px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line-strong); box-shadow: 0 10px 30px rgb(0 0 0 / .3); }
+.hs-nav > div a { padding: 9px 10px; border-radius: 8px; color: var(--fg); text-decoration: none; font-size: var(--fs-sm); font-weight: 600; }
+.hs-nav > div a:hover { background: var(--surface-2); }
+/* 날짜 창이 검색·종목 칩·광해 설명 줄에 가려지던 문제: 열려 있을 땐 제목 묶음을 맨 위로 */
+.h2-hero:has(.h2-when-pop:not([hidden])) { z-index: 40; }
+.hs-acts { display: flex; align-items: stretch; } .hs-acts .hs-go { flex: 1 1 auto; } .hs-acts .hs-cmp { flex: 0 0 auto; }
+.hs-acts:has(> .hs-nav:only-child) .hs-nav summary { padding: 10px 16px; }
+/* 길찾기 자리: 카드는 별 아래 오른쪽, 상세는 표식 줄 오른쪽 끝 */
+.hs-t > .hs-nav { position: absolute; right: -4px; top: 58px; }
+.hs-t > .hs-nav summary, .d-meta .hs-nav summary { padding: 6px 12px; height: auto; font-size: 12.5px; border-radius: 999px; gap: 4px; }
+.hs-t > .hs-nav > div { bottom: auto; top: calc(100% + 6px); left: auto; right: 0; }
+.d-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.d-meta .hs-nav { margin-left: 4px; }
+.d-meta .hs-nav > div { bottom: auto; top: calc(100% + 6px); left: 0; right: auto; }
+.hs-nav summary .ph { font-size: 14px; color: var(--accent); }
+.hs-t:has(> .hs-nav) .hs-tags { margin-right: 88px; }   /* 길찾기 단추와 알약이 겹치지 않게 */

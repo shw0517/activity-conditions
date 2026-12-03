@@ -34,3 +34,13 @@ export function areaPolygon(p, props = {}) {
   for (let i = 0; i <= n; i++) { const a = (i / n) * 2 * Math.PI; ring.push([p.lon + (r * Math.sin(a)) / k, p.lat + r * Math.cos(a)]); }
   return { type: 'Feature', geometry: { type: 'Polygon', coordinates: [ring] }, properties: { id: p.id, ...props } };
 }
+
+// 길찾기: 폰 지도 앱으로 넘긴다(키·비용 없음, 각 회사 공식 링크). 한국은 카카오·네이버·구글, 해외는 구글.
+export const navLinks = p => {
+  if (!p || p.lat == null) return '';
+  const n = encodeURIComponent(String(p.name || '목적지').replace(/\s*\(.*?\)/g, '')), ll = `${p.lat},${p.lon}`;
+  const g = `<a href="https://www.google.com/maps/dir/?api=1&destination=${ll}" target="_blank" rel="noopener">구글 지도</a>`;
+  const kr = p.region === '한국' || (p.lat > 33 && p.lat < 38.7 && p.lon > 124.5 && p.lon < 131.9);
+  const list = kr ? `<a href="https://map.kakao.com/link/to/${n},${ll}" target="_blank" rel="noopener">카카오맵</a><a href="https://map.naver.com/p/directions/-/${p.lon},${p.lat},${n},,/-/car" target="_blank" rel="noopener">네이버 지도</a>${g}` : g;
+  return `<details class="hs-nav"><summary><i class="ph ph-navigation-arrow" aria-hidden="true"></i>길찾기</summary><div>${list}</div></details>`;
+};
