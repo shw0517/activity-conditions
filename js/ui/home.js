@@ -1,11 +1,11 @@
 // 첫 화면: 지구본에서 장소를 고르고(찍기·지명·주소·좌표) → 확대 전환 → 판정 카드 → 자세히 보기.
 // 지도 스타일은 하나(positron)를 쓰고 다크는 색만 바꾼다(라이트·다크에서 글씨 배치가 같다).
-import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261203085707';
-import { skillInfo } from '../engine/skill.js?v=20261203085707';
-import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261203085707';
-import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261203085707';
-import { mediaOf, photoStrip, wirePhotos } from './placemedia.js?v=20261203085707';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261203085707';
+import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261203092511';
+import { skillInfo } from '../engine/skill.js?v=20261203092511';
+import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261203092511';
+import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261203092511';
+import { mediaOf, photoStrip, wirePhotos } from './placemedia.js?v=20261203092511';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261203092511';
 
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
@@ -107,7 +107,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     <div class="h2" data-state="globe">
       <div class="h2-map" id="h2map" aria-label="지구본. 끌어서 돌리고 눌러서 장소를 고릅니다"></div>
       <div class="h2-scrim" aria-hidden="true"></div>
-      <section class="h2-hero"><p class="eyebrow"><span>01</span> 포인트 찾기</p><h1>어디로 갈까요?</h1><p class="lede">지구본을 돌려 눌러도 되고, 지명·주소·좌표로 찾아도 됩니다.</p></section>
+      <section class="h2-hero"><p class="eyebrow"><span>01</span> 포인트 찾기</p><h1>어디로 갈까요?</h1><p class="lede">포인트를 누르면 날씨 판정이 나와요.</p></section>
       <div class="h2-ctl">
         <form class="h2-search" role="search" autocomplete="off"><label>${ico('magnifying-glass')}<input id="h2q" type="search" enterkeyhint="search" placeholder="지명·주소·좌표 (예: 울진, 우도, 33.25 126.56)"></label><ul class="h2-res" id="h2res" hidden></ul></form>
         <nav class="h2-acts" aria-label="종목"></nav>
@@ -144,8 +144,8 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     });
   };
   drawActs();
-  // 처음 온 사람에게만: "어떤 활동 하세요?" 카드. 고른 활동의 장소만 지도에 켜 준다. 주소로 바로 들어온 경우·이미 써 본 사람은 띄우지 않는다.
-  if (!initial && !store.get('ac:welcomed') && !store.get('ac:homeActs')) {
+  // "어떤 활동 하세요?" 카드: 아직 안 본 사람에게 한 번. 고른 활동의 장소만 지도에 켜 준다. 장소 주소로 바로 들어온 경우엔 띄우지 않는다.
+  if ((!initial && !store.get('ac:welcomed')) || /[?&]intro\b/.test(location.search)) {   // 아직 못 본 사람은 한 번(기존 사용자 포함). 주소에 ?intro를 붙이면 언제든 다시 보기
     const pick = new Set();
     const w = document.createElement('div'); w.className = 'h2-welcome'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true'); w.setAttribute('aria-labelledby', 'h2wt');
     w.innerHTML = `<div class="hw-card">
