@@ -8540,7 +8540,28 @@
     "src": "https://programadestinosmexico.com/aventura-y-ecoturismo/parapente-en-el-estado-de-mexico.html"
    }
   ],
-  "photos": []
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Water_between_the_mountains.jpg/960px-Water_between_the_mountains.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Water_between_the_mountains.jpg",
+    "author": "Enrique Ramirez Santillan",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "같은 발레 데 브라보 산 위에서 본 호수와 산(이곳에서 약 5km)",
+    "km": 4.7,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Cascada_Velo_de_Novia%2C_Valle_de_Bravo%2C_M%C3%A9xico.jpg/960px-Cascada_Velo_de_Novia%2C_Valle_de_Bravo%2C_M%C3%A9xico.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Cascada_Velo_de_Novia,_Valle_de_Bravo,_M%C3%A9xico.jpg",
+    "author": "Contribucion",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "caption": "같은 발레 데 브라보 벨로 데 노비아 폭포(이곳에서 약 6km)",
+    "km": 6.3,
+    "focus": "50% 50%"
+   }
+  ]
  },
  "steamer-lane-santa-cruz": {
   "highlights": [
@@ -9402,7 +9423,18 @@
    "t": "연중 개방 · 새벽~일몰(날씨 허용 시), 공휴일 휴무 없음",
    "src": "https://www.utah.com/destinations/state-parks/flight-park-state-park/"
   },
-  "photos": []
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Traverse_Mountains_%28South_Mountain%29%2C_Draper_and_Alpine%2C_Utah_%2867181504%29.jpg/960px-Traverse_Mountains_%28South_Mountain%29%2C_Draper_and_Alpine%2C_Utah_%2867181504%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Traverse_Mountains_(South_Mountain),_Draper_and_Alpine,_Utah_(67181504).jpg",
+    "author": "Ken Lund from Reno, Nevada, USA",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "caption": "같은 유타 트래버스 산맥(포인트 오브 더 마운틴 일대)의 설경 항공 사진(이곳에서 약 1km)",
+    "km": 1.3,
+    "focus": "50% 40%"
+   }
+  ]
  },
  "tofino-long-beach-chesterman": {
   "highlights": [
@@ -9469,7 +9501,28 @@
    "t": "벨리즈 건기 12~5월, 우기 6~11월 · 벨리즈 수온은 보통 25.5~27.8°C로 연중 비슷",
    "src": "https://dan.org/alert-diver/article/belize/"
   },
-  "photos": []
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Belize_Barrier_Reef.jpg/960px-Belize_Barrier_Reef.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Belize_Barrier_Reef.jpg",
+    "author": "xiquinhosilva",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "caption": "같은 라이트하우스 리프의 그레이트 블루홀 항공 사진(이곳에서 약 2km)",
+    "km": 1.9,
+    "focus": "50% 40%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Belize_Barrier_Reef_-_55446195890.jpg/960px-Belize_Barrier_Reef_-_55446195890.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Belize_Barrier_Reef_-_55446195890.jpg",
+    "author": "xiquinhosilva",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "caption": "같은 그레이트 블루홀과 주변 산호 환초(이곳에서 약 2km)",
+    "km": 1.9,
+    "focus": "50% 50%"
+   }
+  ]
  },
  "dos-ojos-tulum": {
   "highlights": [
@@ -16562,22 +16615,22 @@
   ],
   "photos": [
    {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Pic_du_Midi_de_Bigorre_-_terrasse_sud-_coupole_1.jpg/960px-Pic_du_Midi_de_Bigorre_-_terrasse_sud-_coupole_1.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Pic_du_Midi_de_Bigorre_-_terrasse_sud-_coupole_1.jpg",
-    "author": "Serge Ottaviani",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "caption": "피크 뒤 미디 드 비고르 남쪽 테라스와 돔",
-    "km": 0.0,
-    "focus": "50% 50%"
-   },
-   {
     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Panoramique_Des_Montagnes_Au_Alentours.jpg/960px-Panoramique_Des_Montagnes_Au_Alentours.jpg",
     "page": "https://commons.wikimedia.org/wiki/File:Panoramique_Des_Montagnes_Au_Alentours.jpg",
     "author": "MaxSuperCool",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "caption": "피크 뒤 미디 일대 산악 파노라마",
+    "km": 0.0,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Pic_du_Midi_de_Bigorre_-_terrasse_sud-_coupole_1.jpg/960px-Pic_du_Midi_de_Bigorre_-_terrasse_sud-_coupole_1.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Pic_du_Midi_de_Bigorre_-_terrasse_sud-_coupole_1.jpg",
+    "author": "Serge Ottaviani",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "caption": "피크 뒤 미디 드 비고르 남쪽 테라스와 돔",
     "km": 0.0,
     "focus": "50% 50%"
    }
