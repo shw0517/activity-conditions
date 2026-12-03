@@ -1,13 +1,13 @@
 // 첫 화면: 지구본에서 장소를 고르고(찍기·지명·주소·좌표) → 확대 전환 → 판정 카드 → 자세히 보기.
 // 지도 스타일은 하나(positron)를 쓰고 다크는 색만 바꾼다(라이트·다크에서 글씨 배치가 같다).
-import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261203143839';
-import { skillInfo } from '../engine/skill.js?v=20261203143839';
-import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261203143839';
-import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261203143839';
-import { mediaOf, photoStrip, wirePhotos } from './placemedia.js?v=20261203143839';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261203143839';
-import { startTour } from './tour.js?v=20261203143839';
-import { metaPills, statusBanner, noJudge, areaPolygon } from './pointmeta.js?v=20261203143839';
+import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261203144433';
+import { skillInfo } from '../engine/skill.js?v=20261203144433';
+import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261203144433';
+import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261203144433';
+import { mediaOf, photoStrip, wirePhotos } from './placemedia.js?v=20261203144433';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261203144433';
+import { startTour } from './tour.js?v=20261203144433';
+import { metaPills, statusBanner, noJudge, areaPolygon } from './pointmeta.js?v=20261203144433';
 
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
@@ -131,7 +131,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
   // 점 색: 고른 종목 중 이곳에서 되는 게 하나면 그 종목 색, 둘 이상이면 겹침 색(흰색) 하나로
   const spotsGeo = () => ({ type: 'FeatureCollection', features: places.filter(fitsAny).map(p => { const m = acts.filter(a => fitsOne(a, p)); return { type: 'Feature', geometry: { type: 'Point', coordinates: [p.lon, p.lat] }, properties: { id: p.id, color: noJudge(p) ? '#8a8f98' : m.length > 1 ? MULTI_COLOR : (ACT_COLOR[m[0]?.id] || '#35d0c4'), multi: m.length > 1 ? 1 : 0 } }; }) });
   const areasGeo = () => ({ type: 'FeatureCollection', features: places.filter(p => p.kind === 'area' && fitsAny(p)).map(p => { const m = acts.filter(a => fitsOne(a, p)); return areaPolygon(p, { color: m.length > 1 ? MULTI_COLOR : (ACT_COLOR[m[0]?.id] || '#35d0c4') }); }) });
-  const refreshSpots = () => { refreshSpots(); map?.getSource('areas')?.setData(areasGeo()); };
+  const refreshSpots = () => { map?.getSource('spots')?.setData(spotsGeo()); map?.getSource('areas')?.setData(areasGeo()); };
 
   // ---------- 종목 ----------
   const drawActs = () => {
