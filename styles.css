@@ -1556,3 +1556,20 @@ button, a, [role="tab"], [role="radio"], .day, .hr { touch-action: manipulation;
 /* 폰 상세: 칸 폭을 화면에 묶는다(사진 원본 폭이 칸을 807px까지 늘려 오른쪽이 잘리던 문제) */
 @media (max-width: 1099px) { .dgrid { grid-template-columns: minmax(0, 1fr); } .pm-hero img, .pm-th img { max-width: 100%; } }
 .chips-row.wrap .chipbtn { max-width: 100%; white-space: normal; text-align: left; min-width: 0; } .chips-row.wrap .chipbtn small { white-space: normal; }
+/* 지구본 카드 머리: 이름 줄과 지역 줄 사이를 좁게(별 단추가 줄 높이를 키우지 않게) */
+.hs-t .hs-fav { width: 30px; height: 30px; margin: -6px 0 -6px 2px; vertical-align: middle; font-size: 19px; }
+.hs-t .sub { margin-top: 1px; }
+/* 기대 단어: 점으로 잇는 한 줄(넘치면 두 줄까지) */
+.hs-tags { margin: 6px 0 0; display: flex; flex-wrap: wrap; gap: 4px 0; font-size: var(--fs-xs); font-weight: 600; color: var(--fg-2); line-height: 1.35; max-height: 2.8em; overflow: hidden; }
+.hs-tags span { white-space: nowrap; }
+.hs-tags span + span::before { content: '·'; margin: 0 6px; color: var(--fg-3); font-weight: 400; }
+/* 별 단추는 머리 오른쪽 위에 따로 붙인다(긴 이름이면 별이 다음 줄로 내려가 틈이 생기던 문제) */
+.hs-t { position: relative; padding-right: 34px; min-width: 0; }
+.hs-t h2 { display: block; }
+.hs-t .hs-fav { position: absolute; top: 14px; right: -4px; margin: 0; }
+/* 기대 단어는 작은 알약으로(줄이 바뀌어도 점이 줄 앞에 매달리지 않게) */
+.hs-tags { gap: 4px; max-height: none; }
+.hs-tags span { padding: 2px 8px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--fg); font-weight: 600; font-size: 11.5px; }
+.hs-tags span + span::before { content: none; }
+.hs-t h2 { word-break: keep-all; overflow-wrap: anywhere; }
+.chipbtn i.ph { width: auto; height: auto; border-radius: 0; display: inline-block; font-size: 16px; line-height: 1; }   /* 범례 색띠용 i 규칙이 아이콘까지 4px로 눌러 아래로 처지던 문제 */

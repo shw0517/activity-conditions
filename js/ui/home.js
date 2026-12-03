@@ -1,13 +1,13 @@
 // 첫 화면: 지구본에서 장소를 고르고(찍기·지명·주소·좌표) → 확대 전환 → 판정 카드 → 자세히 보기.
 // 지도 스타일은 하나(positron)를 쓰고 다크는 색만 바꾼다(라이트·다크에서 글씨 배치가 같다).
-import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261203154720';
-import { skillInfo } from '../engine/skill.js?v=20261203154720';
-import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261203154720';
-import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261203154720';
-import { mediaOf, photoStrip, wirePhotos } from './placemedia.js?v=20261203154720';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261203154720';
-import { startTour } from './tour.js?v=20261203154720';
-import { metaPills, statusBanner, noJudge, areaPolygon } from './pointmeta.js?v=20261203154720';
+import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261203155546';
+import { skillInfo } from '../engine/skill.js?v=20261203155546';
+import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261203155546';
+import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261203155546';
+import { mediaOf, photoStrip, wirePhotos } from './placemedia.js?v=20261203155546';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261203155546';
+import { startTour } from './tour.js?v=20261203155546';
+import { metaPills, statusBanner, noJudge, areaPolygon } from './pointmeta.js?v=20261203155546';
 
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
@@ -440,7 +440,10 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     box.querySelector('[data-back]').onclick = single && acts.length > 1 && lastData ? () => render(p, { multi: acts.map(a => ({ a, r: judgeFrom(lastData, a, p) })), data: lastData }) : back;
     box.querySelector('[data-retry]')?.addEventListener('click', () => show(p, 'hop'));
     // 장소 사진 줄(등록 장소만)
-    mediaOf(p.id).then(m => { const el = box.querySelector('[data-ph]'); if (!el || !m?.photos?.length) return; el.innerHTML = photoStrip(m); wirePhotos(el, m); if (!wide() && stageNow >= 1) requestAnimationFrame(() => setStage(stageNow)); });
+    mediaOf(p.id).then(m => {
+      // 기대 단어(세계 3대 다이빙 · 혹등고래 …): 출처 있는 특징 문장에서 뽑은 것만. 자세한 건 '자세히'에서
+      const tg = m?.tags?.length && box.querySelector('.hs-t'); if (tg && !tg.querySelector('.hs-tags')) tg.insertAdjacentHTML('beforeend', `<p class="hs-tags">${m.tags.slice(0, 5).map(t => `<span>${esc(t)}</span>`).join('')}</p>`);
+      const el = box.querySelector('[data-ph]'); if (!el || !m?.photos?.length) return; el.innerHTML = photoStrip(m); wirePhotos(el, m); if (!wide() && stageNow >= 1) requestAnimationFrame(() => setStage(stageNow)); });
     requestAnimationFrame(() => requestAnimationFrame(() => $('.h2-body').classList.add('in')));
     if (!wide() && stageNow >= 1) requestAnimationFrame(() => setStage(stageNow));   // 내용이 바뀌면 같은 단계의 높이를 다시 맞춤
   }
