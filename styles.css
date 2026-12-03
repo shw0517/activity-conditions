@@ -1667,3 +1667,7 @@ button, a, [role="tab"], [role="radio"], .day, .hr { touch-action: manipulation;
 .trip-line[data-b="near"] span { color: var(--accent); } .trip-line[data-b="na"] span { color: var(--fg-2); }
 .days-cap { margin: 8px 0 4px; font-size: 11px; color: var(--fg-3); font-weight: 700; letter-spacing: .02em; }
 .hs-days span.trip { outline: 2px solid var(--accent); outline-offset: 1px; }
+/* 종목 칩 줄 맨 앞: 전체 선택 ↔ 전체 해제 */
+.h2-acts .all-btn { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 5px; padding: 8px 12px; font-size: var(--fs-sm); font-weight: 650; border-radius: 999px; background: transparent; border: 1px dashed var(--line-strong); color: var(--fg-2); }
+.h2-acts .all-btn .ph { font-size: 15px; }
+.h2-acts .all-btn[aria-pressed="true"] { color: var(--fg-3); }
