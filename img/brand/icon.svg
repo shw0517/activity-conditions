@@ -1,8 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <!-- GONOGO: 두 칸 신호등. 위 = GO(켜짐), 아래 = NO GO(꺼짐) -->
+  <!-- GONOGO: 꽉 찬 점 = GO(갈까), 빈 원 = NO GO(말까) -->
   <rect width="512" height="512" rx="112" fill="#0b1118"/>
-  <rect x="166" y="72" width="180" height="368" rx="90" fill="none" stroke="#2a3a4a" stroke-width="16"/>
-  <circle cx="256" cy="168" r="62" fill="#35d0c4"/>
-  <circle cx="256" cy="168" r="86" fill="#35d0c4" opacity=".16"/>
-  <circle cx="256" cy="344" r="54" fill="none" stroke="#3b4d60" stroke-width="16"/>
+  <circle cx="178" cy="256" r="84" fill="#35d0c4"/>
+  <circle cx="350" cy="256" r="66" fill="none" stroke="#5c7186" stroke-width="26"/>
 </svg>

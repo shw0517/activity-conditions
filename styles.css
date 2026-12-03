@@ -1573,3 +1573,22 @@ button, a, [role="tab"], [role="radio"], .day, .hr { touch-action: manipulation;
 .hs-tags span + span::before { content: none; }
 .hs-t h2 { word-break: keep-all; overflow-wrap: anywhere; }
 .chipbtn i.ph { width: auto; height: auto; border-radius: 0; display: inline-block; font-size: 16px; line-height: 1; }   /* 범례 색띠용 i 규칙이 아이콘까지 4px로 눌러 아래로 처지던 문제 */
+/* ===== 로고(고노고): 꽉 찬 점 = 갈까, 빈 원 = 말까 ===== */
+:root { --logo-go: #12a597; --logo-no: #8597a8; }
+:root[data-theme="dark"], :root:not([data-theme="light"]) { --logo-go: #35d0c4; --logo-no: #5c7186; }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { --logo-go: #12a597; --logo-no: #8597a8; } }
+:root[data-theme="light"] { --logo-go: #12a597; --logo-no: #8597a8; }
+.logo { display: inline-flex; align-items: center; gap: 7px; color: var(--fg); text-decoration: none; }
+.logo .logo-mk { width: 30px; height: 15px; flex: 0 0 auto; }
+.logo b { font: 800 17px/1 var(--font); letter-spacing: -.01em; }
+.brand.logo { padding-left: 8px; }
+/* 지구본 첫 화면: 왼쪽 위에 로고, 제목 묶음은 그만큼 아래로 */
+.h2-logo { position: absolute; z-index: 6; left: 20px; top: calc(16px + env(safe-area-inset-top)); transition: opacity .4s; }
+.h2:not([data-state="globe"]) .h2-logo { opacity: 0; pointer-events: none; }
+@media (max-width: 759px) {
+  .h2-hero { top: calc(52px + env(safe-area-inset-top)); }
+  .h2-night { top: calc(90px + env(safe-area-inset-top)); }
+  .h2-legend { top: calc(146px + env(safe-area-inset-top)); }
+  .h2-reset { top: calc(138px + env(safe-area-inset-top)); }
+}
+@media (min-width: 760px) { .h2-logo { left: 40px; top: 28px; } .h2-logo .logo-mk { width: 34px; height: 17px; } .h2-logo b { font-size: 19px; } }

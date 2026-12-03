@@ -1,6 +1,6 @@
 {
-  "name": "GONOGO",
-  "short_name": "GONOGO",
+  "name": "고노고",
+  "short_name": "고노고",
   "description": "야외 활동 포인트의 7일 날씨로 갈지 말지 판정",
   "start_url": "./#/map",
   "display": "standalone",
