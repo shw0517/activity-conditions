@@ -1,13 +1,13 @@
 // 첫 화면: 지구본에서 장소를 고르고(찍기·지명·주소·좌표) → 확대 전환 → 판정 카드 → 자세히 보기.
 // 지도 스타일은 하나(positron)를 쓰고 다크는 색만 바꾼다(라이트·다크에서 글씨 배치가 같다).
-import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261203152933';
-import { skillInfo } from '../engine/skill.js?v=20261203152933';
-import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261203152933';
-import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261203152933';
-import { mediaOf, photoStrip, wirePhotos } from './placemedia.js?v=20261203152933';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261203152933';
-import { startTour } from './tour.js?v=20261203152933';
-import { metaPills, statusBanner, noJudge, areaPolygon } from './pointmeta.js?v=20261203152933';
+import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261203153117';
+import { skillInfo } from '../engine/skill.js?v=20261203153117';
+import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261203153117';
+import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261203153117';
+import { mediaOf, photoStrip, wirePhotos } from './placemedia.js?v=20261203153117';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261203153117';
+import { startTour } from './tour.js?v=20261203153117';
+import { metaPills, statusBanner, noJudge, areaPolygon } from './pointmeta.js?v=20261203153117';
 
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
@@ -125,7 +125,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
   const wide = () => innerWidth >= 760;
   const sheetPad = () => (wide() ? { left: 460, top: 0, right: 0, bottom: 0 } : { left: 0, top: 70, right: 0, bottom: ($('.h2-sheet').offsetHeight || 300) + 8 });
   // PC: 지구본 지름이 화면 높이의 약 62%가 되게(작은 노트북~큰 모니터 모두 비슷한 비율)
-  const homeZ = () => (wide() ? Math.min(2.5, Math.max(HOME_Z, Math.log2((0.31 * innerHeight * 2 * Math.PI) / 512))) : HOME_Z);
+  const homeZ = () => (wide() ? Math.min(2.5, Math.max(HOME_Z, Math.log2((0.31 * innerHeight * 2 * Math.PI) / 512))) : HOME_Z - 0.05);   // 폰: 줄일 수 있는 가장 작은 크기가 기본
   const homePad = () => (wide() ? { left: Math.max(innerWidth * 0.35, 600), top: 0, right: 0, bottom: 0 } : { left: 0, top: 150, right: 0, bottom: 170 });
   const fitsOne = (a, p) => fits ? fits(a, p) : (a.matchActs || [a.id]).some(x => (p.acts || []).includes(x));
   const fitsAct = p => fitsOne(act, p);
@@ -245,6 +245,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
       applyAct();
     });
     map.setPadding(homePad());
+    if (location.hostname === 'localhost') window.__h2map = map;   // 개발 중 확인용(배포 주소에선 안 붙는다)
     let first = true;
     map.on('style.load', () => { if (!first) return; first = false; if (initial?.place) show(initial.place, 'quick'); });
     // 지구본 상태에서 확대하면: 제목을 접고, "지구본으로" 단추를 보인다
@@ -254,7 +255,9 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     $('.h2-reset').onclick = resetGlobe = () => {
       popup?.remove();
       if (state !== 'globe') { history.replaceState(null, '', '#/map'); req++; chosen = null; state = 'globe'; app.dataset.state = 'globe'; marker?.remove(); setStage(0, { pad: false }); }
-      map.flyTo({ zoom: homeZ(), pitch: 0, bearing: 0, padding: homePad(), duration: reduce() ? 0 : 1400, easing: easeIO });
+      // 처음 모습으로: 위도·확대·기울기·방향을 처음 값으로(경도는 지금 그대로 두어 크게 휙 돌지 않게). flyTo는 중간에 줌이 출렁여서 easeTo
+      map.stop(); const c0 = map.getCenter();
+      map.easeTo({ center: [c0.lng, 24], zoom: homeZ(), pitch: 0, bearing: 0, padding: homePad(), duration: reduce() ? 0 : 1100, easing: easeIO });
       map.once('moveend', () => { zoomUi(); spinning = !reduce(); spin(); });
     };
     map.on('load', () => { $('#h2map').classList.add('ready'); if (!initial?.place) spin(); });
