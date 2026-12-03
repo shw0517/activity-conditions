@@ -1,14 +1,15 @@
 // 첫 화면: 지구본에서 장소를 고르고(찍기·지명·주소·좌표) → 확대 전환 → 판정 카드 → 자세히 보기.
 // 지도 스타일은 하나(positron)를 쓰고 다크는 색만 바꾼다(라이트·다크에서 글씨 배치가 같다).
-import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261204013904';
-import { skillInfo } from '../engine/skill.js?v=20261204013904';
-import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261204013904';
-import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261204013904';
-import { mediaOf, photoStrip, wirePhotos } from './placemedia.js?v=20261204013904';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261204013904';
-import { startTour } from './tour.js?v=20261204013904';
-import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261204013904';
-import { metaPills, statusBanner, noJudge, areaPolygon, navLinks } from './pointmeta.js?v=20261204013904';
+import { dayWx, wxCell } from '../engine/wx.js?v=20261204021447';
+import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261204021447';
+import { skillInfo } from '../engine/skill.js?v=20261204021447';
+import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261204021447';
+import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261204021447';
+import { mediaOf, photoStrip, wirePhotos } from './placemedia.js?v=20261204021447';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261204021447';
+import { startTour } from './tour.js?v=20261204021447';
+import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261204021447';
+import { metaPills, statusBanner, noJudge, areaPolygon, navLinks } from './pointmeta.js?v=20261204021447';
 
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
@@ -439,6 +440,8 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
       // 이곳에서 해당 없는 종목(바다 아님·등록 장소 아님 등)은 줄을 아예 빼고, 되는 것만 보인다
       const reg = !!(p.id && !String(p.id).startsWith('pt:') && p.acts?.length);   // 등록 포인트는 등록된 종목만(날씨로 될 것 같아도 근거 없는 종목은 빼기)
       const ok = r.multi.map((m, n) => ({ ...m, n })).filter(({ a, r: x }) => !x.blocked && !x.noSea && !x.none && !x.err && (!reg || fitsOne(a, p)));
+      // 여기서 되는 종목이 하나뿐이면 목록 없이 바로 그 종목 판정 카드(뒤로는 지구본으로)
+      if (ok.length === 1) { const it = ok[0]; act = it.a; store.set('ac:homeAct', act.id); acts = [act, ...acts.filter(x => x.id !== act.id)]; drawActs(); return render(p, it.r); }
       if (!ok.length) { const near = places.filter(fitsAny).map(x => ({ x, d: km(x, p) })).sort((m, n) => m.d - n.d).slice(0, 3);
         box.innerHTML = `${head(p)}<p class="hs-msg">${ico('info')}<span>고른 종목 중 이곳에서 할 수 있는 게 없어요.</span></p>${near.length ? `<p class="hs-lbl">가까운 장소</p><div class="hs-near">${near.map((o, k) => `<button data-near="${k}">${esc(o.x.name)}<small>${Math.round(o.d)}km</small></button>`).join('')}</div>` : ''}`;
         box.querySelectorAll('[data-near]').forEach(b => b.onclick = () => go(near[+b.dataset.near].x));
@@ -468,7 +471,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
         ${r.check?.note ? `<p class="hs-note">${ico('info')}<span>${r.check.note}</span></p>` : ''}
         <div class="hs-v" data-lv="${h.level}"><b>${esc(r.check?.note ? `날씨 ${['좋음', '괜찮음', '주의', '나쁨'][h.level]}` : act.verdicts[h.level])}</b><span>${L.m}/${L.d} ${String(L.h).padStart(2, '0')}:00 기준</span></div>
         ${k ? `<p class="hs-key">${esc(k.label)} <b>${esc(fmtIt(k))}</b> <span>· ${esc(limText(k, act))}</span></p>` : ''}
-        <div class="hs-days">${days.slice(0, 7).map((d, n) => `<span data-lv="${d.best.level}" class="${n >= 3 ? 'far' : ''}${tripDays(getTrip()).has(n) ? ' trip' : ''}"><small>${n === 0 ? '오늘' : `${d.label.m}/${d.label.d}`}</small><i></i><b>${esc(act.verdicts[d.best.level].split(' ')[1])}</b></span>`).join('')}</div>
+        <div class="hs-days">${days.slice(0, 7).map((d, n) => `<span data-lv="${d.best.level}" class="${n >= 3 ? 'far' : ''}${tripDays(getTrip()).has(n) ? ' trip' : ''}"><small>${n === 0 ? '오늘' : `${d.label.m}/${d.label.d}`}</small>${wxCell(dayWx(data, d.label.key), ico)}<i></i><b>${esc(act.verdicts[d.best.level].split(' ')[1])}</b></span>`).join('')}</div>
         <div class="hs-more">
           <ul class="hs-gates">${gates}</ul>
           <p class="hs-best">${best.level >= 3 ? '오늘은 계속 좋지 않습니다.' : `오늘 최적 <b>${hhmm(best.from, data.offset)}–${hhmm(best.to, data.offset)}</b> · ${esc(act.verdicts[best.level])}`}</p>
@@ -525,7 +528,10 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
   const sheet = $('.h2-sheet');
   let stageNow = 0;
   const PEEK = 118, TAB = 70;
-  const contentH = () => ($('.h2-body').scrollHeight || 0) + 26;
+  // 내용 실제 높이(마지막 칸 아래 끝까지). scrollHeight 는 카드를 끌어 키우면 같이 커져서(빈 칸 포함) 짧은 카드가 끝없이 올라가고 그 자리에 멈췄다
+  const contentH = () => { const b = $('.h2-body'), l = b?.lastElementChild; if (!l) return 26;
+    const pb = parseFloat(getComputedStyle(b).paddingBottom) || 0;
+    return Math.round(l.getBoundingClientRect().bottom - b.getBoundingClientRect().top + b.scrollTop + pb) + 26; };
   // 2 = 판정부터 날짜 줄까지 딱 맞게, 3 = 자세히 보기까지 내용 높이만큼(빈 칸 없이). 날짜 줄이 없는 카드(여러 종목·바다 아님 등)는 화면 반까지.
   const fullH = () => Math.min(contentH(), innerHeight - TAB - 64);
   const compactH = () => {

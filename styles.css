@@ -1725,3 +1725,17 @@ button, a, [role="tab"], [role="radio"], .day, .hr { touch-action: manipulation;
 /* 첫 화면 위 줄('01 어디로 갈까요?')은 아래 설명 줄과 같은 크기(PC·모바일 모두 설명 줄을 따라감) */
 .h2-hero .eyebrow, .h2-hero .eyebrow span { font-size: var(--fs-md); line-height: 1.5; }
 .h2-hero .lede { white-space: nowrap; max-width: none !important; }
+/* 날짜 칸 안 기본 날씨: 날짜 > 하늘 아이콘 > 최고/최저 > 색 막대 > 판정 (카드·쉽게 보기 공통) */
+.hs-days .wx, .ez-days .wx { display: grid; place-items: center; height: 18px; font-style: normal; color: var(--fg-2); }
+.hs-days .wx i, .ez-days .wx i { width: auto; height: auto; background: none; border-radius: 0; transform: none; transition: none; font-size: 17px; }
+.hs-days .tt, .ez-days .tt { display: flex; gap: 3px; align-items: baseline; text-decoration: none; font: 600 11px var(--font); font-variant-numeric: tabular-nums; line-height: 1; }
+.hs-days .tt b, .ez-days .tt b { color: var(--fg); font-size: 11px; font-weight: 650; }
+.hs-days .tt s, .ez-days .tt s { color: var(--fg-3); text-decoration: none; font-weight: 500; font-size: 10px; }
+.day .wx { display: grid; place-items: center; height: 18px; font-style: normal; color: var(--fg-2); }
+.day .wx i { font-size: 17px; }
+.day .tt { display: flex; gap: 3px; align-items: baseline; justify-content: center; text-decoration: none; font: 600 11px var(--font); font-variant-numeric: tabular-nums; line-height: 1; }
+.day .tt b { color: var(--fg); font-size: 11px; font-weight: 650; }
+.day .tt s { color: var(--fg-3); text-decoration: none; font-weight: 500; font-size: 10px; }
+/* 자세히: 판정 한 줄과 관문 표 사이의 그날 기본 날씨 한 줄 */
+.v-wx { display: flex; align-items: center; gap: 8px; margin: 10px 0 0; padding: 8px 12px; border-radius: 10px; background: color-mix(in srgb, var(--fg) 5%, transparent); font-size: var(--fs-sm); color: var(--fg-2); font-variant-numeric: tabular-nums; }
+.v-wx .ph { font-size: 20px; color: var(--fg); flex: none; }
