@@ -1508,3 +1508,5 @@ button, a, [role="tab"], [role="radio"], .day, .hr { touch-action: manipulation;
 .cp-name .cp-fav { margin-left: 2px; vertical-align: 0; }
 /* PC 쉽게 보기 오른쪽 칸(챙길 것·처음이라면·낱말 풀이) */
 @media (min-width: 1100px) { .easy-side { order: 4; } .easy-side .ez-two { grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 0; } .easy-side .ez-words { margin-top: 14px; } }
+@media (min-width: 1100px) { .dr > .panel.easy:not(.easy-side) { order: 4; } .dr > .easy-side { order: 5; } }
+@media (min-width: 1100px) { .dr .panel.easy .ez-feel { grid-template-columns: 1fr 1fr; } }
