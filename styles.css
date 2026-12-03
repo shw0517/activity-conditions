@@ -1510,3 +1510,27 @@ button, a, [role="tab"], [role="radio"], .day, .hr { touch-action: manipulation;
 @media (min-width: 1100px) { .easy-side { order: 4; } .easy-side .ez-two { grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 0; } .easy-side .ez-words { margin-top: 14px; } }
 @media (min-width: 1100px) { .dr > .panel.easy:not(.easy-side) { order: 4; } .dr > .easy-side { order: 5; } }
 @media (min-width: 1100px) { .dr .panel.easy .ez-feel { grid-template-columns: 1fr 1fr; } }
+
+/* PC 지구본 카드: 비율 그대로 조금 크게(작은 글씨·지역명이 잘 보이게). 칩 줄도 카드 폭에 맞춘다 */
+@media (min-width: 760px) {
+  .h2-sheet { zoom: 1.14; width: 430px; top: calc(78px / 1.14); left: calc(16px / 1.14); max-height: calc((100dvh - 100px) / 1.14); }
+  .h2[data-state="place"] .h2-sheet { top: calc(70px / 1.14); }
+  .h2[data-state="place"] .h2-ctl, .h2[data-state="flying"] .h2-ctl { width: 490px; }
+}
+/* 종목 칩 줄이 옆으로 넘칠 때: 끝을 뚝 자르지 말고 은은하게 사라지게(스크롤 위치에 따라 왼쪽·오른쪽) */
+.h2-acts.fade-r { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 48px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 48px), transparent); }
+.h2-acts.fade-l { -webkit-mask-image: linear-gradient(90deg, transparent, #000 48px); mask-image: linear-gradient(90deg, transparent, #000 48px); }
+.h2-acts.fade-l.fade-r { -webkit-mask-image: linear-gradient(90deg, transparent, #000 48px, #000 calc(100% - 48px), transparent); mask-image: linear-gradient(90deg, transparent, #000 48px, #000 calc(100% - 48px), transparent); }
+/* 쉽게/자세히: 다른 알약 버튼들과 섞여 안 보이던 문제 → 한 덩어리 스위치, 고른 쪽은 꽉 찬 색 */
+.ez-toggle { gap: 10px; margin: 2px 0 12px; }
+.ez-seg { position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; padding: 4px; border-radius: 14px; background: color-mix(in srgb, var(--fg) 7%, var(--surface)); border: 1px solid var(--line-strong); box-shadow: inset 0 1px 2px rgb(0 0 0 / .08); }
+.ez-seg .ez-knob { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 10px; background: var(--accent); box-shadow: 0 2px 10px color-mix(in srgb, var(--accent) 40%, transparent); transition: transform .32s var(--ease); }
+.ez-seg[data-on="full"] .ez-knob { transform: translateX(100%); }
+.ez-toggle .ez-seg button { position: relative; z-index: 1; justify-content: center; min-width: 108px; padding: 10px 18px; border: 0; border-radius: 10px; background: transparent; color: var(--fg-2); font-size: var(--fs-md, 15px); font-weight: 600; }
+.ez-toggle .ez-seg button.on { background: transparent; color: #fff; border: 0; font-weight: 700; }
+:root[data-theme="dark"] .ez-toggle .ez-seg button.on, :root:not([data-theme="light"]) .ez-toggle .ez-seg button.on { color: #04161a; }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .ez-toggle .ez-seg button.on { color: #fff; } }
+:root[data-theme="light"] .ez-toggle .ez-seg button.on { color: #fff; }
+.ez-toggle small { font-size: var(--fs-sm); color: var(--fg-2); }
+@media (prefers-reduced-motion: reduce) { .ez-seg .ez-knob { transition: none; } }
+@media (min-width: 760px) { .h2-sheet, .h2-sheet * { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--fg) 25%, transparent) transparent; } }

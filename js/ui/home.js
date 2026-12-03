@@ -1,13 +1,13 @@
 // 첫 화면: 지구본에서 장소를 고르고(찍기·지명·주소·좌표) → 확대 전환 → 판정 카드 → 자세히 보기.
 // 지도 스타일은 하나(positron)를 쓰고 다크는 색만 바꾼다(라이트·다크에서 글씨 배치가 같다).
-import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261203145254';
-import { skillInfo } from '../engine/skill.js?v=20261203145254';
-import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261203145254';
-import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261203145254';
-import { mediaOf, photoStrip, wirePhotos } from './placemedia.js?v=20261203145254';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261203145254';
-import { startTour } from './tour.js?v=20261203145254';
-import { metaPills, statusBanner, noJudge, areaPolygon } from './pointmeta.js?v=20261203145254';
+import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261203150109';
+import { skillInfo } from '../engine/skill.js?v=20261203150109';
+import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261203150109';
+import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261203150109';
+import { mediaOf, photoStrip, wirePhotos } from './placemedia.js?v=20261203150109';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261203150109';
+import { startTour } from './tour.js?v=20261203150109';
+import { metaPills, statusBanner, noJudge, areaPolygon } from './pointmeta.js?v=20261203150109';
 
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
@@ -135,6 +135,8 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
   const areasGeo = () => ({ type: 'FeatureCollection', features: places.filter(p => p.kind === 'area' && fitsAny(p)).map(p => { const m = acts.filter(a => fitsOne(a, p)); return areaPolygon(p, { color: m.length > 1 ? MULTI_COLOR : (ACT_COLOR[m[0]?.id] || '#35d0c4') }); }) });
   const refreshSpots = () => { map?.getSource('spots')?.setData(spotsGeo()); map?.getSource('areas')?.setData(areasGeo()); };
 
+  // 칩 줄이 옆으로 넘치면 넘친 쪽 끝만 은은하게 흐리게(뚝 잘려 보이지 않게)
+  const actsFade = () => { const el = $('.h2-acts'); if (!el) return; const over = el.scrollWidth - el.clientWidth > 2; el.classList.toggle('fade-l', over && el.scrollLeft > 2); el.classList.toggle('fade-r', over && el.scrollLeft < el.scrollWidth - el.clientWidth - 2); };
   // ---------- 종목 ----------
   const drawActs = () => {
     const on = id => acts.some(a => a.id === id);
@@ -148,8 +150,12 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
       nightPick = null; drawActs(); refreshSpots(); applyAct();
       if (chosen) { if (state === 'place') history.replaceState({ home: 1 }, '', `#/map/p/${encodeURIComponent(chosen.id)}/${act.id}`); show(chosen, 'none'); }
     });
+    requestAnimationFrame(actsFade);
   };
   drawActs();
+  $('.h2-acts').addEventListener('scroll', () => requestAnimationFrame(actsFade), { passive: true });
+  addEventListener('resize', actsFade);
+  new MutationObserver(() => setTimeout(actsFade, 50)).observe(app, { attributes: true, attributeFilter: ['data-state'] });
   // "어떤 활동 하세요?" 카드: 아직 안 본 사람에게 한 번. 고른 활동의 장소만 지도에 켜 준다. 장소 주소로 바로 들어온 경우엔 띄우지 않는다.
   if ((!initial && !store.get('ac:welcomed')) || /[?&]intro\b/.test(location.search)) {   // 아직 못 본 사람은 한 번(기존 사용자 포함). 주소에 ?intro를 붙이면 언제든 다시 보기
     const pick = new Set();
