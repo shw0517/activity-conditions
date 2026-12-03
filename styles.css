@@ -1722,3 +1722,6 @@ button, a, [role="tab"], [role="radio"], .day, .hr { touch-action: manipulation;
 @media (max-width: 759px) {
   .h2.zoomed[data-state="globe"] .h2-hero h1, .h2.zoomed[data-state="globe"] .h2-hero .lede, .h2.zoomed[data-state="globe"] .h2-hero .eyebrow { text-shadow: 0 0 2px var(--bg), 0 0 3px var(--bg), 0 0 4px var(--bg), 0 0 8px var(--bg), 0 0 14px var(--bg), 0 0 22px var(--bg); }
 }
+/* 첫 화면 위 작은 줄('01 어디로 갈까요?')만 조금 크게 */
+.h2-hero .eyebrow { font-size: 14px; }
+@media (max-width: 759px) { .h2-hero .eyebrow { font-size: 13px; } }
