@@ -1592,3 +1592,9 @@ button, a, [role="tab"], [role="radio"], .day, .hr { touch-action: manipulation;
   .h2-reset { top: calc(138px + env(safe-area-inset-top)); }
 }
 @media (min-width: 760px) { .h2-logo { left: 40px; top: 28px; } .h2-logo .logo-mk { width: 34px; height: 17px; } .h2-logo b { font-size: 19px; } }
+/* 글자 로고 G●N○G●: O 자리를 점(갈까)·빈 원(말까)으로 */
+.logo .wm { display: inline-flex; align-items: center; gap: .06em; font: 900 17px/1 var(--font); letter-spacing: .02em; }
+.logo .wm i { display: inline-block; width: .78em; height: .78em; border-radius: 50%; box-sizing: border-box; }
+.logo .wm i.d { background: var(--logo-go); }
+.logo .wm i.r { border: .15em solid var(--logo-no); }
+@media (min-width: 760px) { .h2-logo .wm { font-size: 19px; } }
