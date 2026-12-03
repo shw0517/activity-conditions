@@ -1692,3 +1692,13 @@ button, a, [role="tab"], [role="radio"], .day, .hr { touch-action: manipulation;
 .d-meta .hs-nav > div { bottom: auto; top: calc(100% + 6px); left: 0; right: auto; }
 .hs-nav summary .ph { font-size: 14px; color: var(--accent); }
 .hs-t:has(> .hs-nav) .hs-tags { margin-right: 88px; }   /* 길찾기 단추와 알약이 겹치지 않게 */
+/* 내 위치 단추: 지구본 단추 바로 아래 */
+.h2-locate { position: absolute; z-index: 6; right: 12px; top: calc(190px + env(safe-area-inset-top)); width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: var(--glass); border: 1px solid var(--line-strong); color: var(--fg); backdrop-filter: blur(12px); }
+.h2-locate .ph { font-size: 20px; }
+.h2-locate.busy .ph { animation: gl-spin 1.2s linear infinite; color: var(--accent); }
+.h2-locate.denied { border-color: var(--bad); }
+.h2:not([data-state="globe"]) .h2-locate { display: none; }
+@media (min-width: 760px) { .h2-locate { top: 114px; right: 16px; } }
+.me-dot { width: 16px; height: 16px; border-radius: 50%; background: #3b82f6; border: 3px solid #fff; box-shadow: 0 0 0 6px rgb(59 130 246 / .25), 0 2px 8px rgb(0 0 0 / .4); }
+/* 확대해도 '어디로 갈까요?' 크기는 그대로(작아지던 것 없앰). 뒤 지도 위에서 읽히게 바탕만 깐다 */
+.h2.zoomed[data-state="globe"] .h2-hero h1 { font-size: clamp(30px, 5.6vw, 54px); padding: 4px 14px 8px; }

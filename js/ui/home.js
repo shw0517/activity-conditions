@@ -1,14 +1,14 @@
 // 첫 화면: 지구본에서 장소를 고르고(찍기·지명·주소·좌표) → 확대 전환 → 판정 카드 → 자세히 보기.
 // 지도 스타일은 하나(positron)를 쓰고 다크는 색만 바꾼다(라이트·다크에서 글씨 배치가 같다).
-import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261203212917';
-import { skillInfo } from '../engine/skill.js?v=20261203212917';
-import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261203212917';
-import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261203212917';
-import { mediaOf, photoStrip, wirePhotos } from './placemedia.js?v=20261203212917';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261203212917';
-import { startTour } from './tour.js?v=20261203212917';
-import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261203212917';
-import { metaPills, statusBanner, noJudge, areaPolygon, navLinks } from './pointmeta.js?v=20261203212917';
+import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261203213149';
+import { skillInfo } from '../engine/skill.js?v=20261203213149';
+import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261203213149';
+import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261203213149';
+import { mediaOf, photoStrip, wirePhotos } from './placemedia.js?v=20261203213149';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261203213149';
+import { startTour } from './tour.js?v=20261203213149';
+import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261203213149';
+import { metaPills, statusBanner, noJudge, areaPolygon, navLinks } from './pointmeta.js?v=20261203213149';
 
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
@@ -116,7 +116,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
         <form class="h2-search" role="search" autocomplete="off"><label>${ico('magnifying-glass')}<input id="h2q" type="search" enterkeyhint="search" placeholder="지명·주소·좌표 (예: 울진, 우도, 33.25 126.56)"></label><ul class="h2-res" id="h2res" hidden></ul></form>
         <nav class="h2-acts" aria-label="종목"></nav>
       </div>
-      <button class="h2-reset" hidden aria-label="지구본으로 돌아가기" title="지구본으로"><span class="gl" aria-hidden="true"></span></button>
+      <button class="h2-reset" hidden aria-label="지구본으로 돌아가기" title="지구본으로"><span class="gl" aria-hidden="true"></span></button><button class="h2-locate" type="button" aria-label="내 위치로" title="내 위치로">${ico('crosshair-simple')}</button>
       <div class="h2-top"><a class="bar-chip" href="#/map/layers" title="광해·바다·구름 레이어 지도">${ico('stack')}<span>레이어</span></a>${topRight}</div>
       <button class="h2-night" aria-pressed="false" title="광해 지도(밤 위성 불빛) 켜고 끄기">${ico('lightbulb')}<span>광해 지도</span></button>
       <p class="h2-legend" aria-hidden="true"><i></i>밤 위성 불빛 · 밝을수록 광해, 어두운 곳의 보라 점이 별 사진 장소</p>
@@ -239,6 +239,19 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
   $('[data-wok]').onclick = () => { const f = $('[data-wf]').value, t = $('[data-wt]').value || f; whenApply(f ? { from: f, to: t < f ? f : t } : null); };
   $('[data-wclear]').onclick = () => whenApply(null);
   document.addEventListener('click', e => { if (!whenPop.hidden && !e.target.closest('.h2-when-wrap')) whenPop.hidden = true; });
+  // 내 위치: 브라우저에 한 번 묻고 그 자리로 날아간다(위치는 저장·전송하지 않고 이 화면에서만 쓴다)
+  let meMarker = null;
+  $('.h2-locate').onclick = () => {
+    const b = $('.h2-locate');
+    if (!navigator.geolocation) { b.title = '이 브라우저는 위치를 지원하지 않아요'; return; }
+    b.classList.add('busy');
+    navigator.geolocation.getCurrentPosition(pos => {
+      b.classList.remove('busy');
+      const ll = [pos.coords.longitude, pos.coords.latitude];
+      if (!meMarker) { const el = document.createElement('div'); el.className = 'me-dot'; meMarker = new maplibregl.Marker({ element: el }).setLngLat(ll).addTo(map); } else meMarker.setLngLat(ll);
+      map.flyTo({ center: ll, zoom: Math.max(map.getZoom(), 8.5), pitch: 0, bearing: 0, duration: reduce() ? 0 : 1800, essential: true });
+    }, () => { b.classList.remove('busy'); b.classList.add('denied'); b.title = '위치 권한이 꺼져 있어요(브라우저 설정에서 허용)'; setTimeout(() => b.classList.remove('denied'), 1500); }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 });
+  };
   $('.h2-night').onclick = () => { nightPick = !(nightPick ?? autoNight()); applyAct(); };
   if (initial?.place) { state = 'place'; app.dataset.state = 'place'; $('#h2sheet').innerHTML = `<div class="hs-sk"><span></span><span></span><span></span></div>`; }
 
