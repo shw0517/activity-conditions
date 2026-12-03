@@ -16,9 +16,9 @@
   <link rel="apple-touch-icon" href="img/brand/icon-180.png">
   <style>
     /* 시작 화면: ●○ → ○● → ●○ (고·노·고) 한 번 깜빡인 뒤 글자 로고 G●N○G● 가 한 자씩 */
-    #splash { --sp-bg: #080d13; --sp-fg: #eef4f6; --sp-go: #35d0c4; --sp-go0: rgba(53,208,196,0); --sp-no: #5c7186; }
-    :root[data-theme="light"] #splash { --sp-bg: #e9eeec; --sp-fg: #101c22; --sp-go: #12a597; --sp-go0: rgba(18,165,151,0); --sp-no: #8597a8; }
-    @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) #splash { --sp-bg: #e9eeec; --sp-fg: #101c22; --sp-go: #12a597; --sp-go0: rgba(18,165,151,0); --sp-no: #8597a8; } }
+    #splash { --sp-bg: #080d13; --sp-fg: #eef4f6; --sp-go: #35d0c4; --sp-go0: rgba(53,208,196,0); --sp-no: #eef4f6; }
+    :root[data-theme="light"] #splash { --sp-bg: #e9eeec; --sp-fg: #101c22; --sp-go: #12a597; --sp-go0: rgba(18,165,151,0); --sp-no: #101c22; }
+    @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) #splash { --sp-bg: #e9eeec; --sp-fg: #101c22; --sp-go: #12a597; --sp-go0: rgba(18,165,151,0); --sp-no: #101c22; } }
     #splash { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; background: var(--sp-bg); color: var(--sp-fg); transition: opacity .45s ease, visibility .45s; }
     #splash.out { opacity: 0; visibility: hidden; }
     #splash .sp { display: flex; align-items: center; gap: 16px; }
@@ -44,8 +44,8 @@
   </style>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="vendor/phosphor/style.css?v=20261203162008">
-  <link rel="stylesheet" href="styles.css?v=20261203162008">
+  <link rel="stylesheet" href="vendor/phosphor/style.css?v=20261203162110">
+  <link rel="stylesheet" href="styles.css?v=20261203162110">
   <script>
     // 주소에 ?first 를 붙이면 이 브라우저에 남은 기록(고른 종목·본 안내·즐겨찾기 등)을 지우고 처음 온 사람처럼 시작한다(시연용).
     try { if (/[?&]first\b/.test(location.search)) { for (const st of [localStorage, sessionStorage]) Object.keys(st).filter(k => k.startsWith('ac:')).forEach(k => st.removeItem(k)); history.replaceState(null, '', location.pathname + location.hash); } } catch {}
@@ -65,7 +65,7 @@
       setTimeout(window.__hideSplash, 3500); })();
   </script>
   <div id="app"></div>
-  <script src="vendor/astronomy.browser.min.js?v=20261203162008"></script>
-  <script type="module" src="js/app.js?v=20261203162008"></script>
+  <script src="vendor/astronomy.browser.min.js?v=20261203162110"></script>
+  <script type="module" src="js/app.js?v=20261203162110"></script>
 </body>
 </html>

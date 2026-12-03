@@ -2,5 +2,5 @@
   <!-- GONOGO: 꽉 찬 점 = GO(갈까), 빈 원 = NO GO(말까) -->
   <rect width="512" height="512" rx="112" fill="#0b1118"/>
   <circle cx="178" cy="256" r="84" fill="#35d0c4"/>
-  <circle cx="350" cy="256" r="66" fill="none" stroke="#5c7186" stroke-width="26"/>
+  <circle cx="350" cy="256" r="66" fill="none" stroke="#eef4f6" stroke-width="26"/>
 </svg>

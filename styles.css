@@ -1574,10 +1574,10 @@ button, a, [role="tab"], [role="radio"], .day, .hr { touch-action: manipulation;
 .hs-t h2 { word-break: keep-all; overflow-wrap: anywhere; }
 .chipbtn i.ph { width: auto; height: auto; border-radius: 0; display: inline-block; font-size: 16px; line-height: 1; }   /* 범례 색띠용 i 규칙이 아이콘까지 4px로 눌러 아래로 처지던 문제 */
 /* ===== 로고(고노고): 꽉 찬 점 = 갈까, 빈 원 = 말까 ===== */
-:root { --logo-go: #12a597; --logo-no: #8597a8; }
-:root[data-theme="dark"], :root:not([data-theme="light"]) { --logo-go: #35d0c4; --logo-no: #5c7186; }
-@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { --logo-go: #12a597; --logo-no: #8597a8; } }
-:root[data-theme="light"] { --logo-go: #12a597; --logo-no: #8597a8; }
+:root { --logo-go: #12a597; --logo-no: #101c22; }
+:root[data-theme="dark"], :root:not([data-theme="light"]) { --logo-go: #35d0c4; --logo-no: #eef4f6; }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { --logo-go: #12a597; --logo-no: #101c22; } }
+:root[data-theme="light"] { --logo-go: #12a597; --logo-no: #101c22; }
 .logo { display: inline-flex; align-items: center; gap: 7px; color: var(--fg); text-decoration: none; }
 .logo .logo-mk { width: 30px; height: 15px; flex: 0 0 auto; }
 .logo b { font: 800 17px/1 var(--font); letter-spacing: -.01em; }
