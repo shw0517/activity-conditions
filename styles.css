@@ -1622,3 +1622,34 @@ button, a, [role="tab"], [role="radio"], .day, .hr { touch-action: manipulation;
   .dr > .pm-hero { order: 6; } .dr > .pt-note { order: 7; } .dr > .rules { order: 8; }
   .pm-hero .pm-main img { max-height: 46vw; }
 }
+/* ===== 언제 가요?(여행 날짜) + 카드 시즌(지난 기록) ===== */
+.h2-when-wrap { position: relative; margin-top: 12px; pointer-events: auto; }
+.h2-when { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--glass); backdrop-filter: blur(10px); color: var(--fg-2); font-size: var(--fs-sm); font-weight: 600; }
+.h2-when .ph { font-size: 16px; color: var(--accent); }
+.h2-when.on { color: var(--fg); border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, var(--glass)); }
+.h2-when-pop { position: absolute; z-index: 20; top: calc(100% + 8px); left: 0; width: 260px; padding: 14px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line-strong); box-shadow: 0 14px 40px rgb(0 0 0 / .3); display: grid; gap: 10px; }
+.h2-when-pop[hidden] { display: none; }
+.h2-when-pop label { display: grid; gap: 4px; font-size: var(--fs-xs); color: var(--fg-3); font-weight: 600; }
+.h2-when-pop input { font: inherit; font-size: var(--fs-md); padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--bg); color: var(--fg); color-scheme: light dark; }
+.h2-when-pop .row { display: flex; gap: 8px; }
+.h2-when-pop .row button { flex: 1; padding: 9px; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--surface-2); color: var(--fg); font-weight: 650; }
+.h2-when-pop .row .go { background: var(--accent); border-color: var(--accent); color: #04161a; }
+.h2-when-pop small { color: var(--fg-3); font-size: 11.5px; line-height: 1.4; }
+.h2.zoomed .h2-when-wrap { display: none; }
+.hs-season { margin-top: 12px; display: grid; gap: 8px; }
+.hs-trip { margin: 0; display: grid; grid-template-columns: auto auto 1fr; align-items: baseline; gap: 2px 10px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line-strong); background: var(--surface-2); }
+.hs-trip b { font-size: var(--fs-md); font-weight: 800; }
+.hs-trip span { font-weight: 800; font-size: var(--fs-md); }
+.hs-trip em { font-style: normal; justify-self: end; font-weight: 700; font-variant-numeric: tabular-nums; }
+.hs-trip small { grid-column: 1 / -1; color: var(--fg-3); font-size: 11px; }
+.hs-trip[data-b="good"] span { color: var(--ok, #2fbf71); } .hs-trip[data-b="mid"] span { color: var(--fair); } .hs-trip[data-b="low"] span { color: var(--bad, #e25b4b); }
+.ms { display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px; align-items: end; height: 56px; }
+.ms button { all: unset; cursor: pointer; display: grid; grid-template-rows: 1fr auto; height: 100%; gap: 3px; text-align: center; border-radius: 6px; }
+.ms button i { align-self: end; height: var(--h); min-height: 3px; border-radius: 3px 3px 1px 1px; background: var(--fg-3); opacity: .55; transition: opacity .2s; }
+.ms button[data-b="good"] i { background: var(--ok, #2fbf71); opacity: .85; } .ms button[data-b="mid"] i { background: var(--fair); opacity: .85; } .ms button[data-b="low"] i { background: var(--bad, #e25b4b); opacity: .7; }
+.ms button small { font-size: 10px; color: var(--fg-3); font-variant-numeric: tabular-nums; }
+.ms button.now small { color: var(--fg); font-weight: 800; }
+.ms button.trip { background: color-mix(in srgb, var(--accent) 14%, transparent); }
+.ms button.sel i { outline: 2px solid var(--fg); outline-offset: 1px; opacity: 1; }
+.ms-say { margin: 0; font-size: 12px; color: var(--fg-2); }
+.ms-say span, .ms-say small { color: var(--fg-3); }

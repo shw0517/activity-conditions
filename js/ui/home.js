@@ -1,13 +1,14 @@
 // 첫 화면: 지구본에서 장소를 고르고(찍기·지명·주소·좌표) → 확대 전환 → 판정 카드 → 자세히 보기.
 // 지도 스타일은 하나(positron)를 쓰고 다크는 색만 바꾼다(라이트·다크에서 글씨 배치가 같다).
-import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261203171558';
-import { skillInfo } from '../engine/skill.js?v=20261203171558';
-import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261203171558';
-import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261203171558';
-import { mediaOf, photoStrip, wirePhotos } from './placemedia.js?v=20261203171558';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261203171558';
-import { startTour } from './tour.js?v=20261203171558';
-import { metaPills, statusBanner, noJudge, areaPolygon } from './pointmeta.js?v=20261203171558';
+import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261203172007';
+import { skillInfo } from '../engine/skill.js?v=20261203172007';
+import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261203172007';
+import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261203172007';
+import { mediaOf, photoStrip, wirePhotos } from './placemedia.js?v=20261203172007';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261203172007';
+import { startTour } from './tour.js?v=20261203172007';
+import { climOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel } from '../engine/climate.js?v=20261203172007';
+import { metaPills, statusBanner, noJudge, areaPolygon } from './pointmeta.js?v=20261203172007';
 
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
@@ -109,7 +110,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     <div class="h2" data-state="globe">
       <div class="h2-map" id="h2map" aria-label="지구본. 끌어서 돌리고 눌러서 장소를 고릅니다"></div>
       <div class="h2-scrim" aria-hidden="true"></div>
-      <a class="h2-logo logo" href="#/map" aria-label="GONOGO"><svg class="logo-mk" viewBox="0 0 96 48" aria-hidden="true"><circle cx="24" cy="24" r="17" fill="var(--logo-go)"/><circle cx="70" cy="24" r="13.5" fill="none" stroke="var(--logo-no)" stroke-width="5"/></svg><b class="wm">G<i class="d"></i>N<i class="r"></i>G<i class="d"></i></b></a><section class="h2-hero"><p class="eyebrow"><span>01</span> 포인트 찾기</p><h1>어디로 갈까요?</h1><p class="lede">포인트를 누르면 날씨 판정이 나와요.</p></section>
+      <a class="h2-logo logo" href="#/map" aria-label="GONOGO"><svg class="logo-mk" viewBox="0 0 96 48" aria-hidden="true"><circle cx="24" cy="24" r="17" fill="var(--logo-go)"/><circle cx="70" cy="24" r="13.5" fill="none" stroke="var(--logo-no)" stroke-width="5"/></svg><b class="wm">G<i class="d"></i>N<i class="r"></i>G<i class="d"></i></b></a><section class="h2-hero"><p class="eyebrow"><span>01</span> 포인트 찾기</p><h1>어디로 갈까요?</h1><p class="lede">포인트를 누르면 날씨 판정이 나와요.</p><div class="h2-when-wrap"><button type="button" class="h2-when" data-when aria-haspopup="dialog">${ico('calendar-blank')}<span>언제 가요?</span></button><div class="h2-when-pop" hidden role="dialog" aria-label="여행 날짜"><label>가는 날<input type="date" data-wf></label><label>오는 날<input type="date" data-wt></label><div class="row"><button type="button" data-wclear>이번 주로</button><button type="button" class="go" data-wok>적용</button></div><small>16일 넘게 남은 날짜는 예보가 아니라 지난 10년 기록으로 봐요.</small></div></div></section>
       <div class="h2-ctl">
         <form class="h2-search" role="search" autocomplete="off"><label>${ico('magnifying-glass')}<input id="h2q" type="search" enterkeyhint="search" placeholder="지명·주소·좌표 (예: 울진, 우도, 33.25 126.56)"></label><ul class="h2-res" id="h2res" hidden></ul></form>
         <nav class="h2-acts" aria-label="종목"></nav>
@@ -218,6 +219,16 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     if (night && !dark()) { for (const l of map.getStyle().layers) if (l.type === 'symbol' && l.layout?.['text-field'] && !/shield/.test(l.id)) try { map.setPaintProperty(l.id, 'text-color', '#e6eef2'); map.setPaintProperty(l.id, 'text-halo-color', '#0a1118'); } catch { /* */ } app.dataset.nightLabels = '1'; }
     else if (app.dataset.nightLabels) { delete app.dataset.nightLabels; paint(map, dark()); }
   }
+  // 여행 날짜(언제 가요?): 하루 또는 범위. 저장해 두고 카드에서 '지난 기록'으로 그 시기를 알려 준다.
+  const whenBtn = $('[data-when]'), whenPop = $('.h2-when-pop');
+  const whenLabel = () => { const t = getTrip(); whenBtn.querySelector('span').textContent = t ? tripLabel(t) : '언제 가요?'; whenBtn.classList.toggle('on', !!t); };
+  whenLabel();
+  whenBtn.onclick = e => { e.stopPropagation(); const t = getTrip(); $('[data-wf]').value = t?.from || ''; $('[data-wt]').value = t?.to || ''; whenPop.hidden = !whenPop.hidden; };
+  $('[data-wf]').onchange = e => { const to = $('[data-wt]'); if (!to.value || to.value < e.target.value) to.value = e.target.value; to.min = e.target.value; };
+  const whenApply = t => { setTrip(t); whenLabel(); whenPop.hidden = true; if (chosen && state === 'place') show(chosen, 'none'); };
+  $('[data-wok]').onclick = () => { const f = $('[data-wf]').value, t = $('[data-wt]').value || f; whenApply(f ? { from: f, to: t < f ? f : t } : null); };
+  $('[data-wclear]').onclick = () => whenApply(null);
+  document.addEventListener('click', e => { if (!whenPop.hidden && !e.target.closest('.h2-when-wrap')) whenPop.hidden = true; });
   $('.h2-night').onclick = () => { nightPick = !(nightPick ?? autoNight()); applyAct(); };
   if (initial?.place) { state = 'place'; app.dataset.state = 'place'; $('#h2sheet').innerHTML = `<div class="hs-sk"><span></span><span></span><span></span></div>`; }
 
@@ -439,6 +450,20 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     box.querySelector('[data-hfav]')?.addEventListener('click', e => { e.stopPropagation(); const b = e.currentTarget, on = fav.toggle(p); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
     box.querySelector('[data-back]').onclick = single && acts.length > 1 && lastData ? () => render(p, { multi: acts.map(a => ({ a, r: judgeFrom(lastData, a, p) })), data: lastData }) : back;
     box.querySelector('[data-retry]')?.addEventListener('click', () => show(p, 'hop'));
+    // 지난 기록(예보 아님): 고른 여행 날짜 한 줄 + 12달 막대. 판정·날짜 줄 바로 아래(단계 2 안).
+    if (!r.statusOnly && !r.multi) climOf(p.id, act).then(c => {
+      if (!c || box !== $('#h2sheet') || box.querySelector('.hs-season')) return;
+      const M = months(c.bins), now = new Date().getMonth(), t = getTrip(), far = t && daysUntil(t.from) > 6;
+      const tm = new Set(); if (t) for (let d = new Date(t.from + 'T00:00'), e = new Date((t.to || t.from) + 'T00:00'); d <= e && tm.size < 13; d.setDate(d.getDate() + 1)) tm.add(d.getMonth());
+      const tp = far ? rangePct(c.bins, t.from, t.to) : null;
+      const html = `<div class="hs-season">${far ? `<p class="hs-trip" data-b="${band(tp)}"><b>${tripLabel(t)}</b><span>${BAND_WORD[band(tp)]}</span><em>${tp == null ? '-' : `갈 만한 날 ${tp}%`}</em><small>지난 10년 기록</small></p>` : ''}
+        <div class="ms" role="img" aria-label="달마다 갈 만했던 날 비율(지난 기록)">${M.map((v, m) => `<button type="button" class="${m === now ? 'now' : ''}${tm.has(m) ? ' trip' : ''}" data-m="${m}" data-b="${band(v)}" title="${m + 1}월 · 갈 만한 날 ${v ?? '-'}%"><i style="--h:${v ?? 0}%"></i><small>${m + 1}</small></button>`).join('')}</div>
+        <p class="ms-say" aria-live="polite"><span>달마다 갈 만했던 날 · 지난 10년 기록${c.wave ? '' : ' · 날씨만'}</span></p></div>`;
+      (box.querySelector('.hs-days') || box.querySelector('.hs-head')).insertAdjacentHTML('afterend', html);
+      const say = box.querySelector('.ms-say');
+      box.querySelectorAll('.ms [data-m]').forEach(bt => bt.onclick = e => { e.stopPropagation(); const m = +bt.dataset.m, v = M[m]; box.querySelectorAll('.ms .sel').forEach(x => x.classList.remove('sel')); bt.classList.add('sel'); say.innerHTML = `<b>${m + 1}월</b> · ${BAND_WORD[band(v)]} · 갈 만한 날 ${v ?? '-'}% <small>지난 10년 기록</small>`; });
+      if (!wide() && stageNow >= 1) requestAnimationFrame(() => setStage(stageNow));
+    });
     // 장소 사진 줄(등록 장소만)
     mediaOf(p.id).then(m => {
       // 기대 단어(세계 3대 다이빙 · 혹등고래 …): 출처 있는 특징 문장에서 뽑은 것만. 자세한 건 '자세히'에서
@@ -464,7 +489,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
   // 2 = 판정부터 날짜 줄까지 딱 맞게, 3 = 자세히 보기까지 내용 높이만큼(빈 칸 없이). 날짜 줄이 없는 카드(여러 종목·바다 아님 등)는 화면 반까지.
   const fullH = () => Math.min(contentH(), innerHeight - TAB - 64);
   const compactH = () => {
-    const body = $('.h2-body'), d = body?.querySelector('.hs-days');
+    const body = $('.h2-body'), d = body?.querySelector('.hs-season') || body?.querySelector('.hs-days');
     if (!d) return Math.min(contentH(), Math.round(innerHeight * 0.5));
     const y = d.getBoundingClientRect().bottom - body.getBoundingClientRect().top + body.scrollTop;
     return Math.min(fullH(), Math.round(y + 26 + 14));
