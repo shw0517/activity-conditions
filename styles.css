@@ -1553,3 +1553,6 @@ button, a, [role="tab"], [role="radio"], .day, .hr { touch-action: manipulation;
   .h2-night { top: calc(56px + env(safe-area-inset-top)); right: 12px; height: 34px; padding: 0 11px; }
   .h2-legend { top: calc(112px + env(safe-area-inset-top)); left: 20px; right: 64px; font-size: 11px; line-height: 1.35; }
 }
+/* 폰 상세: 칸 폭을 화면에 묶는다(사진 원본 폭이 칸을 807px까지 늘려 오른쪽이 잘리던 문제) */
+@media (max-width: 1099px) { .dgrid { grid-template-columns: minmax(0, 1fr); } .pm-hero img, .pm-th img { max-width: 100%; } }
+.chips-row.wrap .chipbtn { max-width: 100%; white-space: normal; text-align: left; min-width: 0; } .chips-row.wrap .chipbtn small { white-space: normal; }
