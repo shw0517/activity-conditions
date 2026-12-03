@@ -1,14 +1,14 @@
 // 첫 화면: 지구본에서 장소를 고르고(찍기·지명·주소·좌표) → 확대 전환 → 판정 카드 → 자세히 보기.
 // 지도 스타일은 하나(positron)를 쓰고 다크는 색만 바꾼다(라이트·다크에서 글씨 배치가 같다).
-import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261203172007';
-import { skillInfo } from '../engine/skill.js?v=20261203172007';
-import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261203172007';
-import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261203172007';
-import { mediaOf, photoStrip, wirePhotos } from './placemedia.js?v=20261203172007';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261203172007';
-import { startTour } from './tour.js?v=20261203172007';
-import { climOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel } from '../engine/climate.js?v=20261203172007';
-import { metaPills, statusBanner, noJudge, areaPolygon } from './pointmeta.js?v=20261203172007';
+import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261203173016';
+import { skillInfo } from '../engine/skill.js?v=20261203173016';
+import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261203173016';
+import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261203173016';
+import { mediaOf, photoStrip, wirePhotos } from './placemedia.js?v=20261203173016';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261203173016';
+import { startTour } from './tour.js?v=20261203173016';
+import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261203173016';
+import { metaPills, statusBanner, noJudge, areaPolygon } from './pointmeta.js?v=20261203173016';
 
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
@@ -110,7 +110,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     <div class="h2" data-state="globe">
       <div class="h2-map" id="h2map" aria-label="지구본. 끌어서 돌리고 눌러서 장소를 고릅니다"></div>
       <div class="h2-scrim" aria-hidden="true"></div>
-      <a class="h2-logo logo" href="#/map" aria-label="GONOGO"><svg class="logo-mk" viewBox="0 0 96 48" aria-hidden="true"><circle cx="24" cy="24" r="17" fill="var(--logo-go)"/><circle cx="70" cy="24" r="13.5" fill="none" stroke="var(--logo-no)" stroke-width="5"/></svg><b class="wm">G<i class="d"></i>N<i class="r"></i>G<i class="d"></i></b></a><section class="h2-hero"><p class="eyebrow"><span>01</span> 포인트 찾기</p><h1>어디로 갈까요?</h1><p class="lede">포인트를 누르면 날씨 판정이 나와요.</p><div class="h2-when-wrap"><button type="button" class="h2-when" data-when aria-haspopup="dialog">${ico('calendar-blank')}<span>언제 가요?</span></button><div class="h2-when-pop" hidden role="dialog" aria-label="여행 날짜"><label>가는 날<input type="date" data-wf></label><label>오는 날<input type="date" data-wt></label><div class="row"><button type="button" data-wclear>이번 주로</button><button type="button" class="go" data-wok>적용</button></div><small>16일 넘게 남은 날짜는 예보가 아니라 지난 10년 기록으로 봐요.</small></div></div></section>
+      <a class="h2-logo logo" href="#/map" aria-label="GONOGO"><svg class="logo-mk" viewBox="0 0 96 48" aria-hidden="true"><circle cx="24" cy="24" r="17" fill="var(--logo-go)"/><circle cx="70" cy="24" r="13.5" fill="none" stroke="var(--logo-no)" stroke-width="5"/></svg><b class="wm">G<i class="d"></i>N<i class="r"></i>G<i class="d"></i></b></a><section class="h2-hero"><p class="eyebrow"><span>01</span> 포인트 찾기</p><h1>어디로 갈까요?</h1><p class="lede">포인트를 누르면 날씨 판정이 나와요.</p><div class="h2-when-wrap"><button type="button" class="h2-when" data-when aria-haspopup="dialog">${ico('calendar-blank')}<span>언제 가요?</span></button><div class="h2-when-pop" hidden role="dialog" aria-label="여행 날짜"><label>가는 날<input type="date" data-wf></label><label>오는 날<input type="date" data-wt></label><div class="row"><button type="button" data-wclear>이번 주로</button><button type="button" class="go" data-wok>적용</button></div><small>16일 넘게 남은 날짜는 예보가 아니라 지난 5년 기록으로 봐요.</small></div></div></section>
       <div class="h2-ctl">
         <form class="h2-search" role="search" autocomplete="off"><label>${ico('magnifying-glass')}<input id="h2q" type="search" enterkeyhint="search" placeholder="지명·주소·좌표 (예: 울진, 우도, 33.25 126.56)"></label><ul class="h2-res" id="h2res" hidden></ul></form>
         <nav class="h2-acts" aria-label="종목"></nav>
@@ -433,7 +433,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
         ${r.check?.note ? `<p class="hs-note">${ico('info')}<span>${r.check.note}</span></p>` : ''}
         <div class="hs-v" data-lv="${h.level}"><b>${esc(r.check?.note ? `날씨 ${['좋음', '괜찮음', '주의', '나쁨'][h.level]}` : act.verdicts[h.level])}</b><span>${L.m}/${L.d} ${String(L.h).padStart(2, '0')}:00 기준</span></div>
         ${k ? `<p class="hs-key">${esc(k.label)} <b>${esc(fmtIt(k))}</b> <span>· ${esc(limText(k, act))}</span></p>` : ''}
-        <div class="hs-days">${days.slice(0, 7).map((d, n) => `<span data-lv="${d.best.level}" class="${n >= 3 ? 'far' : ''}"><small>${n === 0 ? '오늘' : `${d.label.m}/${d.label.d}`}</small><i></i><b>${esc(act.verdicts[d.best.level].split(' ')[1])}</b></span>`).join('')}</div>
+        <div class="hs-days">${days.slice(0, 7).map((d, n) => `<span data-lv="${d.best.level}" class="${n >= 3 ? 'far' : ''}${tripDays(getTrip()).has(n) ? ' trip' : ''}"><small>${n === 0 ? '오늘' : `${d.label.m}/${d.label.d}`}</small><i></i><b>${esc(act.verdicts[d.best.level].split(' ')[1])}</b></span>`).join('')}</div>
         <div class="hs-more">
           <ul class="hs-gates">${gates}</ul>
           <p class="hs-best">${best.level >= 3 ? '오늘은 계속 좋지 않습니다.' : `오늘 최적 <b>${hhmm(best.from, data.offset)}–${hhmm(best.to, data.offset)}</b> · ${esc(act.verdicts[best.level])}`}</p>
@@ -450,18 +450,23 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     box.querySelector('[data-hfav]')?.addEventListener('click', e => { e.stopPropagation(); const b = e.currentTarget, on = fav.toggle(p); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
     box.querySelector('[data-back]').onclick = single && acts.length > 1 && lastData ? () => render(p, { multi: acts.map(a => ({ a, r: judgeFrom(lastData, a, p) })), data: lastData }) : back;
     box.querySelector('[data-retry]')?.addEventListener('click', () => show(p, 'hop'));
-    // 지난 기록(예보 아님): 고른 여행 날짜 한 줄 + 12달 막대. 판정·날짜 줄 바로 아래(단계 2 안).
+    // 여행 날짜(고른 경우): 판정 바로 위에 한 줄 — 멀면 지난 기록, 이번 주면 날짜 칸 표시. 자료가 아직 없어도 날짜는 늘 보인다.
+    const anchor = box.querySelector('[data-ph]');
+    if (!r.statusOnly && getTrip() && anchor) { anchor.insertAdjacentHTML('afterend', `<div class="trip-slot">${tripLine(null, getTrip())}</div>`); if (daysUntil(getTrip().from) > 6) box.querySelector('.hs-days')?.insertAdjacentHTML('beforebegin', '<p class="days-cap">이번 주 예보</p>'); }
+    // 여러 종목 카드: 여행 줄은 이 장소에서 되는 첫 종목의 지난 기록으로
+    if (r.multi && getTrip()) { const fa = (r.multi.find(x => !x.r?.err)?.a) || act; climOf(p.id, fa).then(c => { const sl = box.querySelector('.trip-slot'); if (sl && box === $('#h2sheet')) sl.innerHTML = tripLine(c, getTrip()); }); }
+    // 12달 막대(지난 기록): 날짜 줄 바로 아래(단계 2 안)
     if (!r.statusOnly && !r.multi) climOf(p.id, act).then(c => {
-      if (!c || box !== $('#h2sheet') || box.querySelector('.hs-season')) return;
-      const M = months(c.bins), now = new Date().getMonth(), t = getTrip(), far = t && daysUntil(t.from) > 6;
+      if (box !== $('#h2sheet')) return;
+      const slot = box.querySelector('.trip-slot'); if (slot) slot.innerHTML = tripLine(c, getTrip());
+      if (!c || box.querySelector('.hs-season')) return;
+      const M = months(c.bins), now = new Date().getMonth(), t = getTrip();
       const tm = new Set(); if (t) for (let d = new Date(t.from + 'T00:00'), e = new Date((t.to || t.from) + 'T00:00'); d <= e && tm.size < 13; d.setDate(d.getDate() + 1)) tm.add(d.getMonth());
-      const tp = far ? rangePct(c.bins, t.from, t.to) : null;
-      const html = `<div class="hs-season">${far ? `<p class="hs-trip" data-b="${band(tp)}"><b>${tripLabel(t)}</b><span>${BAND_WORD[band(tp)]}</span><em>${tp == null ? '-' : `갈 만한 날 ${tp}%`}</em><small>지난 10년 기록</small></p>` : ''}
-        <div class="ms" role="img" aria-label="달마다 갈 만했던 날 비율(지난 기록)">${M.map((v, m) => `<button type="button" class="${m === now ? 'now' : ''}${tm.has(m) ? ' trip' : ''}" data-m="${m}" data-b="${band(v)}" title="${m + 1}월 · 갈 만한 날 ${v ?? '-'}%"><i style="--h:${v ?? 0}%"></i><small>${m + 1}</small></button>`).join('')}</div>
-        <p class="ms-say" aria-live="polite"><span>달마다 갈 만했던 날 · 지난 10년 기록${c.wave ? '' : ' · 날씨만'}</span></p></div>`;
+      const html = `<div class="hs-season"><div class="ms" role="img" aria-label="달마다 갈 만했던 날 비율(지난 기록)">${M.map((v, m) => `<button type="button" class="${m === now ? 'now' : ''}${tm.has(m) ? ' trip' : ''}" data-m="${m}" data-b="${band(v)}" title="${m + 1}월 · 갈 만한 날 ${v ?? '-'}%"><i style="--h:${v ?? 0}%"></i><small>${m + 1}</small></button>`).join('')}</div>
+        <p class="ms-say" aria-live="polite"><span>달마다 갈 만했던 날 · 지난 5년 기록${c.wave ? '' : ' · 날씨만'}</span></p></div>`;
       (box.querySelector('.hs-days') || box.querySelector('.hs-head')).insertAdjacentHTML('afterend', html);
       const say = box.querySelector('.ms-say');
-      box.querySelectorAll('.ms [data-m]').forEach(bt => bt.onclick = e => { e.stopPropagation(); const m = +bt.dataset.m, v = M[m]; box.querySelectorAll('.ms .sel').forEach(x => x.classList.remove('sel')); bt.classList.add('sel'); say.innerHTML = `<b>${m + 1}월</b> · ${BAND_WORD[band(v)]} · 갈 만한 날 ${v ?? '-'}% <small>지난 10년 기록</small>`; });
+      box.querySelectorAll('.ms [data-m]').forEach(bt => bt.onclick = e => { e.stopPropagation(); const m = +bt.dataset.m, v = M[m]; box.querySelectorAll('.ms .sel').forEach(x => x.classList.remove('sel')); bt.classList.add('sel'); sstOf(p.id).then(T => { say.innerHTML = `<b>${m + 1}월</b> · ${BAND_WORD[band(v)]} · 갈 만한 날 ${v ?? '-'}%${T?.[m] != null ? ` · 수온 ${T[m]}℃` : ''} <small>지난 5년 기록</small>`; }); });
       if (!wide() && stageNow >= 1) requestAnimationFrame(() => setStage(stageNow));
     });
     // 장소 사진 줄(등록 장소만)
