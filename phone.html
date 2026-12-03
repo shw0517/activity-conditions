@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>휴대폰 화면으로 보기</title>
+<meta name="robots" content="noindex">
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; min-height: 100dvh; display: grid; place-items: center; background: #0b1118; font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Pretendard", sans-serif; color: #9fb0bf; }
+  .wrap { display: grid; gap: 14px; justify-items: center; padding: 24px 16px; }
+  .phone { width: 390px; height: 844px; border-radius: 48px; padding: 12px; background: #1b232d; box-shadow: 0 30px 80px rgb(0 0 0 / .55), inset 0 0 0 2px #2c3846; }
+  iframe { width: 100%; height: 100%; border: 0; border-radius: 38px; background: #fff; display: block; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+  button { font: inherit; color: #dbe6ef; background: #18212b; border: 1px solid #2c3846; border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+  @media (max-height: 900px) { .phone { transform: scale(.86); transform-origin: top center; margin-bottom: -118px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="phone"><iframe id="f" src="./" title="액티비티 조건 휴대폰 화면"></iframe></div>
+  <div class="row">
+    <button data-u="./">처음부터</button>
+    <button data-u="./?first">처음 온 사람처럼(기록 지움)</button>
+    <button data-r>새로고침</button>
+  </div>
+</div>
+<script>
+  const f = document.getElementById('f');
+  document.querySelectorAll('[data-u]').forEach(b => b.onclick = () => { f.src = b.dataset.u + '#/map'; });
+  document.querySelector('[data-r]').onclick = () => f.contentWindow.location.reload();
+</script>
+</body>
+</html>
