@@ -1,13 +1,13 @@
 // 첫 화면: 지구본에서 장소를 고르고(찍기·지명·주소·좌표) → 확대 전환 → 판정 카드 → 자세히 보기.
 // 지도 스타일은 하나(positron)를 쓰고 다크는 색만 바꾼다(라이트·다크에서 글씨 배치가 같다).
-import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261203162144';
-import { skillInfo } from '../engine/skill.js?v=20261203162144';
-import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261203162144';
-import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261203162144';
-import { mediaOf, photoStrip, wirePhotos } from './placemedia.js?v=20261203162144';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261203162144';
-import { startTour } from './tour.js?v=20261203162144';
-import { metaPills, statusBanner, noJudge, areaPolygon } from './pointmeta.js?v=20261203162144';
+import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261203170513';
+import { skillInfo } from '../engine/skill.js?v=20261203170513';
+import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261203170513';
+import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261203170513';
+import { mediaOf, photoStrip, wirePhotos } from './placemedia.js?v=20261203170513';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261203170513';
+import { startTour } from './tour.js?v=20261203170513';
+import { metaPills, statusBanner, noJudge, areaPolygon } from './pointmeta.js?v=20261203170513';
 
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
@@ -429,7 +429,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
           ${ag ? `<p class="hs-trust" data-lv="${ag.level}">${ico(ag.level ? 'git-fork' : 'check-circle')} ${esc(ag.word)} <small>${esc(ag.names)} · ${esc(ag.text)}</small></p>` : ''}
         </div>
         <div class="hs-acts">${onCompare ? `<button class="hs-cmp" data-cmp>${ico('plus-square')}비교에 담기</button>` : ''}<a class="hs-go" href="#/detail/${encodeURIComponent(p.id)}/${act.id}" data-detail>자세히 보기 ${ico('arrow-right')}</a></div>`;
-      box.querySelector('[data-detail]').onclick = e => { e.preventDefault(); expandTo(`#/detail/${encodeURIComponent(p.id)}/${act.id}`); };
+      box.querySelector('[data-detail]').onclick = e => { e.preventDefault(); try { localStorage.setItem('ac:easy', '1'); } catch { /* */ } expandTo(`#/detail/${encodeURIComponent(p.id)}/${act.id}`); };
       box.querySelector('[data-cmp]')?.addEventListener('click', () => onCompare({ p, act, r }));
     }
     // 이 장소 날씨·환경 자료: 종목과 상관없이 모든 값을 겹치지 않게 묶어 맨 아래 접어 둔다(장소 화면·판정 화면과 같은 규칙)
