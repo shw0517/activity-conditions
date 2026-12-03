@@ -1,12 +1,12 @@
 // 첫 화면: 지구본에서 장소를 고르고(찍기·지명·주소·좌표) → 확대 전환 → 판정 카드 → 자세히 보기.
 // 지도 스타일은 하나(positron)를 쓰고 다크는 색만 바꾼다(라이트·다크에서 글씨 배치가 같다).
-import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261203100119';
-import { skillInfo } from '../engine/skill.js?v=20261203100119';
-import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261203100119';
-import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261203100119';
-import { mediaOf, photoStrip, wirePhotos } from './placemedia.js?v=20261203100119';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261203100119';
-import { startTour } from './tour.js?v=20261203100119';
+import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261203100419';
+import { skillInfo } from '../engine/skill.js?v=20261203100419';
+import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261203100419';
+import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261203100419';
+import { mediaOf, photoStrip, wirePhotos } from './placemedia.js?v=20261203100419';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261203100419';
+import { startTour } from './tour.js?v=20261203100419';
 
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
@@ -254,7 +254,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
       const fs = map.queryRenderedFeatures([[pt.x - r, pt.y - r], [pt.x + r, pt.y + r]], { layers: ['spots'] }); if (!fs.length) return null;
       let best = null, bd = Infinity; for (const f of fs) { const q = map.project(f.geometry.coordinates), d = Math.hypot(q.x - pt.x, q.y - pt.y); if (d < bd) { bd = d; best = f; } } return best; };
     map.on('click', e => { const f = nearSpot(e.point); if (f) { const p = places.find(x => x.id === f.properties.id); if (p) return pick(p, true); }
-      if (!wide() && state === 'place' && stageNow === 1) return back();   // 카드를 이름까지 내린 상태에서 점 아닌 곳을 누르면 선택 해제
+      if (state === 'place' || state === 'flying') return back();   // 카드가 떠 있으면(폰·PC, 단계 상관없이) 점 아닌 곳을 누르면 선택만 풀고, 한 번 더 누르면 그때 그 지점 날씨
       pick({ lat: e.lngLat.lat, lon: e.lngLat.lng }, false); });
     map.on('mousemove', e => { map.getCanvas().style.cursor = nearSpot(e.point) ? 'pointer' : ''; });
     map.on('mouseenter', 'spots', () => (map.getCanvas().style.cursor = 'pointer'));
