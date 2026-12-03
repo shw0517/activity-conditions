@@ -1724,4 +1724,4 @@ button, a, [role="tab"], [role="radio"], .day, .hr { touch-action: manipulation;
 }
 /* 첫 화면 위 줄('01 어디로 갈까요?')은 아래 설명 줄과 같은 크기(PC·모바일 모두 설명 줄을 따라감) */
 .h2-hero .eyebrow, .h2-hero .eyebrow span { font-size: var(--fs-md); line-height: 1.5; }
-.h2-hero .lede { word-break: keep-all; }
+.h2-hero .lede { white-space: nowrap; max-width: none !important; }

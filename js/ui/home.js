@@ -1,14 +1,14 @@
 // 첫 화면: 지구본에서 장소를 고르고(찍기·지명·주소·좌표) → 확대 전환 → 판정 카드 → 자세히 보기.
 // 지도 스타일은 하나(positron)를 쓰고 다크는 색만 바꾼다(라이트·다크에서 글씨 배치가 같다).
-import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261204013659';
-import { skillInfo } from '../engine/skill.js?v=20261204013659';
-import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261204013659';
-import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261204013659';
-import { mediaOf, photoStrip, wirePhotos } from './placemedia.js?v=20261204013659';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261204013659';
-import { startTour } from './tour.js?v=20261204013659';
-import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261204013659';
-import { metaPills, statusBanner, noJudge, areaPolygon, navLinks } from './pointmeta.js?v=20261204013659';
+import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261204013828';
+import { skillInfo } from '../engine/skill.js?v=20261204013828';
+import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261204013828';
+import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261204013828';
+import { mediaOf, photoStrip, wirePhotos } from './placemedia.js?v=20261204013828';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261204013828';
+import { startTour } from './tour.js?v=20261204013828';
+import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261204013828';
+import { metaPills, statusBanner, noJudge, areaPolygon, navLinks } from './pointmeta.js?v=20261204013828';
 
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
@@ -111,7 +111,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     <div class="h2" data-state="globe">
       <div class="h2-map" id="h2map" aria-label="지구본. 끌어서 돌리고 눌러서 장소를 고릅니다"></div>
       <div class="h2-scrim" aria-hidden="true"></div>
-      <a class="h2-logo logo" href="#/map" aria-label="GONOGO"><svg class="logo-mk" viewBox="0 0 96 48" aria-hidden="true"><circle cx="24" cy="24" r="17" fill="var(--logo-go)"/><circle cx="70" cy="24" r="13.5" fill="none" stroke="var(--logo-no)" stroke-width="5"/></svg><b class="wm">G<i class="d"></i>N<i class="r"></i>G<i class="d"></i></b></a><section class="h2-hero"><p class="eyebrow"><span>01</span> 어디로 갈까요?</p><h1>아웃도어 포인트 찾기</h1><p class="lede">날씨, 시기, 볼거리, 주의할 점까지 한번에 알아보기</p><div class="h2-when-wrap"><button type="button" class="h2-when" data-when aria-haspopup="dialog">${ico('calendar-blank')}<span>언제 가요?</span></button><div class="h2-when-pop" hidden role="dialog" aria-label="여행 날짜"><label>가는 날<input type="date" data-wf></label><label>오는 날<input type="date" data-wt></label><div class="row"><button type="button" data-wclear>이번 주로</button><button type="button" class="go" data-wok>적용</button></div><small>16일 넘게 남은 날짜는 예보가 아니라 지난 5년 기록으로 봐요.</small></div></div></section>
+      <a class="h2-logo logo" href="#/map" aria-label="GONOGO"><svg class="logo-mk" viewBox="0 0 96 48" aria-hidden="true"><circle cx="24" cy="24" r="17" fill="var(--logo-go)"/><circle cx="70" cy="24" r="13.5" fill="none" stroke="var(--logo-no)" stroke-width="5"/></svg><b class="wm">G<i class="d"></i>N<i class="r"></i>G<i class="d"></i></b></a><section class="h2-hero"><p class="eyebrow"><span>01</span> 어디로 갈까요?</p><h1>액티비티 포인트 찾기</h1><p class="lede">날씨 · 시기 · 볼거리 · 주의할 점</p><div class="h2-when-wrap"><button type="button" class="h2-when" data-when aria-haspopup="dialog">${ico('calendar-blank')}<span>언제 가요?</span></button><div class="h2-when-pop" hidden role="dialog" aria-label="여행 날짜"><label>가는 날<input type="date" data-wf></label><label>오는 날<input type="date" data-wt></label><div class="row"><button type="button" data-wclear>이번 주로</button><button type="button" class="go" data-wok>적용</button></div><small>16일 넘게 남은 날짜는 예보가 아니라 지난 5년 기록으로 봐요.</small></div></div></section>
       <div class="h2-ctl">
         <form class="h2-search" role="search" autocomplete="off"><label>${ico('magnifying-glass')}<input id="h2q" type="search" enterkeyhint="search" placeholder="지명·주소·좌표 (예: 울진, 우도, 33.25 126.56)"></label><ul class="h2-res" id="h2res" hidden></ul></form>
         <nav class="h2-acts" aria-label="종목"></nav>
@@ -219,6 +219,11 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     // PC: 검색·종목 묶음은 범례 자리(켜져 있든 아니든)까지 비우고 그 아래에. 제목 줄이 길어져도 안 겹치게
     if (innerWidth >= 760) { const ct = Math.max(300, t + (lg.offsetHeight || 31) + 12); app.style.setProperty('--ctl-top', `${ct}px`); app.style.setProperty('--ctl-origin', `0 ${h.offsetTop - ct}px`); }
   };
+  // 설명 줄은 무조건 한 줄, 제목 폭을 넘지 않게(넘으면 글씨를 줄인다). 윗줄도 같은 크기
+  const fitLede = () => { const l = $('.h2-hero .lede'), t = $('.h2-hero h1'), e = $('.h2-hero .eyebrow'); if (!l || !t) return; l.style.fontSize = e.style.fontSize = '';
+    const w = el => { const r = document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect().width; };
+    const k = w(t) / w(l); if (k < 1) { const f = `${Math.floor(parseFloat(getComputedStyle(l).fontSize) * k * 10) / 10}px`; l.style.fontSize = e.style.fontSize = f; } };
+  addEventListener('resize', fitLede); document.fonts?.ready.then(fitLede); requestAnimationFrame(fitLede);
   addEventListener('resize', placeLegend); document.fonts?.ready.then(placeLegend); if (window.ResizeObserver) new ResizeObserver(() => placeLegend()).observe($('.h2-hero'));
   let nightPick = null;   // null = 종목에 따라 저절로, true/false = 사용자가 고름
   const autoNight = () => acts.length === 1 && acts[0].id === 'astrophoto';
