@@ -1,13 +1,13 @@
 // 첫 화면: 지구본에서 장소를 고르고(찍기·지명·주소·좌표) → 확대 전환 → 판정 카드 → 자세히 보기.
 // 지도 스타일은 하나(positron)를 쓰고 다크는 색만 바꾼다(라이트·다크에서 글씨 배치가 같다).
-import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261203144433';
-import { skillInfo } from '../engine/skill.js?v=20261203144433';
-import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261203144433';
-import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261203144433';
-import { mediaOf, photoStrip, wirePhotos } from './placemedia.js?v=20261203144433';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261203144433';
-import { startTour } from './tour.js?v=20261203144433';
-import { metaPills, statusBanner, noJudge, areaPolygon } from './pointmeta.js?v=20261203144433';
+import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261203145254';
+import { skillInfo } from '../engine/skill.js?v=20261203145254';
+import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261203145254';
+import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261203145254';
+import { mediaOf, photoStrip, wirePhotos } from './placemedia.js?v=20261203145254';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261203145254';
+import { startTour } from './tour.js?v=20261203145254';
+import { metaPills, statusBanner, noJudge, areaPolygon } from './pointmeta.js?v=20261203145254';
 
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
@@ -24,7 +24,7 @@ const easeIO = t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const LIGHTS = 'https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_Black_Marble/default/2016-01-01/GoogleMapsCompatible_Level8/{z}/{y}/{x}.png';
 const SHOW = ['diving', 'scuba', 'astrophoto', 'surf', 'drone', 'camping', 'hike', 'fishing', 'paraglide', 'skydive', 'aviation'];
-const HOME_Z = 1.45;
+const HOME_Z = 1.45;   // 휴대폰 기준. PC(넓은 화면)는 homeZ()로 조금 크게
 const store = { get: k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* */ } } };
 
 // 다크: 같은 스타일의 색만 바꾼다(계기판 남색)
@@ -124,7 +124,9 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
   themedGlobe($('.h2-reset .gl'), dark());
   const wide = () => innerWidth >= 760;
   const sheetPad = () => (wide() ? { left: 460, top: 0, right: 0, bottom: 0 } : { left: 0, top: 70, right: 0, bottom: ($('.h2-sheet').offsetHeight || 300) + 8 });
-  const homePad = () => (wide() ? { left: Math.min(620, innerWidth * 0.45), top: 0, right: 0, bottom: 0 } : { left: 0, top: 150, right: 0, bottom: 170 });
+  // PC: 지구본 지름이 화면 높이의 약 62%가 되게(작은 노트북~큰 모니터 모두 비슷한 비율)
+  const homeZ = () => (wide() ? Math.min(2.5, Math.max(HOME_Z, Math.log2((0.31 * innerHeight * 2 * Math.PI) / 512))) : HOME_Z);
+  const homePad = () => (wide() ? { left: Math.max(innerWidth * 0.35, 600), top: 0, right: 0, bottom: 0 } : { left: 0, top: 150, right: 0, bottom: 170 });
   const fitsOne = (a, p) => fits ? fits(a, p) : (a.matchActs || [a.id]).some(x => (p.acts || []).includes(x));
   const fitsAct = p => fitsOne(act, p);
   const fitsAny = p => acts.some(a => fitsOne(a, p));
@@ -216,7 +218,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
   // ---------- 지도 ----------
   loadLib().then(() => {
     if (destroyed) return;
-    map = new maplibregl.Map({ container: $('#h2map'), style: STYLE, center: [initial?.place?.lon ?? 127.5, initial?.place ? initial.place.lat : 24], zoom: initial?.place ? 9 : HOME_Z, minZoom: HOME_Z - 0.05, attributionControl: { compact: true }, maxPitch: 70 });
+    map = new maplibregl.Map({ container: $('#h2map'), style: STYLE, center: [initial?.place?.lon ?? 127.5, initial?.place ? initial.place.lat : 24], zoom: initial?.place ? 9 : homeZ(), minZoom: HOME_Z - 0.05, attributionControl: { compact: true }, maxPitch: 70 });
     $('#h2map').__map = map;   // 점검용
     map.getContainer().addEventListener('click', e => { const b = e.target.closest('.maplibregl-ctrl-attrib-button'); if (b) b.closest('.maplibregl-ctrl-attrib')?.classList.toggle('user-open'); });
     map.on('style.load', () => {
@@ -240,13 +242,13 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     let first = true;
     map.on('style.load', () => { if (!first) return; first = false; if (initial?.place) show(initial.place, 'quick'); });
     // 지구본 상태에서 확대하면: 제목을 접고, "지구본으로" 단추를 보인다
-    const zoomUi = () => { const big = map.getZoom() > HOME_Z + 0.9, z = state === 'globe' && big; app.classList.toggle('zoomed', z); $('.h2-reset').hidden = !big; };
+    const zoomUi = () => { const big = map.getZoom() > homeZ() + 0.9, z = state === 'globe' && big; app.classList.toggle('zoomed', z); $('.h2-reset').hidden = !big; };
     map.on('zoomend', zoomUi); map.on('moveend', zoomUi);
     // 지구본 단추: 장소를 보고 있으면 장소를 닫고, 어디서든 처음 지구본 크기로 날아간다
     $('.h2-reset').onclick = resetGlobe = () => {
       popup?.remove();
       if (state !== 'globe') { history.replaceState(null, '', '#/map'); req++; chosen = null; state = 'globe'; app.dataset.state = 'globe'; marker?.remove(); setStage(0, { pad: false }); }
-      map.flyTo({ zoom: HOME_Z, pitch: 0, bearing: 0, padding: homePad(), duration: reduce() ? 0 : 1400, easing: easeIO });
+      map.flyTo({ zoom: homeZ(), pitch: 0, bearing: 0, padding: homePad(), duration: reduce() ? 0 : 1400, easing: easeIO });
       map.once('moveend', () => { zoomUi(); spinning = !reduce(); spin(); });
     };
     map.on('load', () => { $('#h2map').classList.add('ready'); if (!initial?.place) spin(); });
@@ -274,7 +276,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     const step = now => {
       spinRaf = 0; if (destroyed || !map) return;
       const dt = Math.min(0.05, (now - (spinLast || now)) / 1000); spinLast = now;
-      if (spinning && state === 'globe' && !userBusy && !map.isMoving() && !popup?.isOpen() && map.getZoom() <= HOME_Z + 0.5) { const c = map.getCenter(); map.setCenter([c.lng - 5 * dt, c.lat]); }
+      if (spinning && state === 'globe' && !userBusy && !map.isMoving() && !popup?.isOpen() && map.getZoom() <= homeZ() + 0.5) { const c = map.getCenter(); map.setCenter([c.lng - 5 * dt, c.lat]); }
       if (spinning && state === 'globe') spinRaf = requestAnimationFrame(step); else spinLast = 0;
     };
     spinRaf = requestAnimationFrame(step);
