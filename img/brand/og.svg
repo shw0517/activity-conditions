@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" font-family="Apple SD Gothic Neo, Pretendard, Helvetica, sans-serif">
+  <rect width="1200" height="630" fill="#080d13"/>
+  <circle cx="1040" cy="560" r="420" fill="#35d0c4" opacity=".05"/>
+  <g transform="translate(96 178)">
+    <circle cx="44" cy="44" r="40" fill="#35d0c4"/>
+    <circle cx="150" cy="44" r="31" fill="none" stroke="#eef4f6" stroke-width="11"/>
+    <g transform="translate(236 78)" font-size="92" font-weight="900" fill="#eef4f6">
+      <text x="0" y="0">G</text>
+      <circle cx="104" cy="-32" r="32" fill="#35d0c4"/>
+      <text x="148" y="0">N</text>
+      <circle cx="262" cy="-32" r="26" fill="none" stroke="#5c7186" stroke-width="10"/>
+      <text x="304" y="0">G</text>
+      <circle cx="408" cy="-32" r="32" fill="#35d0c4"/>
+    </g>
+  </g>
+  <text x="96" y="380" font-size="54" font-weight="800" fill="#eef4f6">갈까, 말까. 날씨로 판정합니다</text>
+  <text x="96" y="450" font-size="30" font-weight="500" fill="#9fb2bc">스쿠버 · 프리다이빙 · 서핑 · 스카이다이빙 · 별 사진 · 패러글라이딩 · 등산</text>
+  <text x="96" y="500" font-size="30" font-weight="500" fill="#9fb2bc">전 세계 포인트 · 7일 예보 판정 · 여행 날짜는 지난 기록으로</text>
+</svg>
