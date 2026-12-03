@@ -1,32 +1,32 @@
 // 화면 흐름: 앱 이름 → 장소(지도)로 볼까/활동으로 볼까 → 상세(판정 → 시간 프로필 → 관문별 근거 → 그림)
 // 앱 화면 글은 정보 전달용이다: 결론은 "~입니다"체, 근거는 개조식.
-import { PLACES, placeById, pointId, loadSpots } from './places.js?v=20261203150236';
-import { ACTIVITIES, activityById } from './activities/index.js?v=20261203150236';
-import { fetchConditions, SOURCE_CREDIT, AIR_CREDIT } from './sources/openmeteo.js?v=20261203150236';
-import { derive, buildDays, nextSummary, bestWindow, summarize, LEVELS, local, hhmm, agreement, farLabel } from './engine/engine.js?v=20261203150236';
-import { SKILLS, skillOf, setSkill, skillInfo, criteriaRows } from './engine/skill.js?v=20261203150236';
-import { lineChart, lineChartFull, compass, tideChart, skyChart, nightFacts, nightFull } from './ui/graphics.js?v=20261203150236';
-import { mountMap, latestCloudTime, baseSwitch, ACT_COLOR } from './ui/map.js?v=20261203150236';
-import { buildField, waveWord, MIN_ZOOM } from './ui/quickmaps.js?v=20261203150236';
-import { openViewer } from './ui/viewer.js?v=20261203150236';
-import { sectionsOf } from './activities/hub.js?v=20261203150236';
-import { GUIDES } from './activities/guides.js?v=20261203150236';
-import { diagram } from './ui/diagrams.js?v=20261203150236';
-import { motionPanel, startMotion } from './ui/motion.js?v=20261203150236';
-import { mountHome, judgeFrom } from './ui/home.js?v=20261203150236';
-import { startTour } from './ui/tour.js?v=20261203150236';
-import { metaPills, statusBanner, noJudge } from './ui/pointmeta.js?v=20261203150236';
-import { mediaOf, heroHtml, wirePhotos } from './ui/placemedia.js?v=20261203150236';
-import { EASY_ALL, EASY_PILOT, easyCard } from './ui/easy.js?v=20261203150236';
-import { droneGuideHtml, wireDroneGuide } from './ui/droneguide.js?v=20261203150236';
-import { pointCheck, SITE, forcedNote } from './engine/spotcheck.js?v=20261203150236';
-import { gearArt } from './ui/gearart.js?v=20261203150236';
-import { typesOf, myGear, saveGear, overdue, spec } from './gear.js?v=20261203150236';
-import { renderTools, wireTools, TOOLS } from './ui/tools.js?v=20261203150236';
-import { moonPos, gcPos, sunAlt, moonIllum, sunTimes } from './engine/astro.js?v=20261203150236';
+import { PLACES, placeById, pointId, loadSpots } from './places.js?v=20261203151154';
+import { ACTIVITIES, activityById } from './activities/index.js?v=20261203151154';
+import { fetchConditions, SOURCE_CREDIT, AIR_CREDIT } from './sources/openmeteo.js?v=20261203151154';
+import { derive, buildDays, nextSummary, bestWindow, summarize, LEVELS, local, hhmm, agreement, farLabel } from './engine/engine.js?v=20261203151154';
+import { SKILLS, skillOf, setSkill, skillInfo, criteriaRows } from './engine/skill.js?v=20261203151154';
+import { lineChart, lineChartFull, compass, tideChart, skyChart, nightFacts, nightFull } from './ui/graphics.js?v=20261203151154';
+import { mountMap, latestCloudTime, baseSwitch, ACT_COLOR } from './ui/map.js?v=20261203151154';
+import { buildField, waveWord, MIN_ZOOM } from './ui/quickmaps.js?v=20261203151154';
+import { openViewer } from './ui/viewer.js?v=20261203151154';
+import { sectionsOf } from './activities/hub.js?v=20261203151154';
+import { GUIDES } from './activities/guides.js?v=20261203151154';
+import { diagram } from './ui/diagrams.js?v=20261203151154';
+import { motionPanel, startMotion } from './ui/motion.js?v=20261203151154';
+import { mountHome, judgeFrom } from './ui/home.js?v=20261203151154';
+import { startTour } from './ui/tour.js?v=20261203151154';
+import { metaPills, statusBanner, noJudge } from './ui/pointmeta.js?v=20261203151154';
+import { mediaOf, heroHtml, wirePhotos } from './ui/placemedia.js?v=20261203151154';
+import { EASY_ALL, EASY_PILOT, easyCard } from './ui/easy.js?v=20261203151154';
+import { droneGuideHtml, wireDroneGuide } from './ui/droneguide.js?v=20261203151154';
+import { pointCheck, SITE, forcedNote } from './engine/spotcheck.js?v=20261203151154';
+import { gearArt } from './ui/gearart.js?v=20261203151154';
+import { typesOf, myGear, saveGear, overdue, spec } from './gear.js?v=20261203151154';
+import { renderTools, wireTools, TOOLS } from './ui/tools.js?v=20261203151154';
+import { moonPos, gcPos, sunAlt, moonIllum, sunTimes } from './engine/astro.js?v=20261203151154';
 
 const APP_NAME = '액티비티 조건';   // 가칭
-const BUILD = '20261203150236';   // tools/stamp.py 가 올릴 때마다 바꾼다
+const BUILD = '20261203151154';   // tools/stamp.py 가 올릴 때마다 바꾼다
 
 const $app = document.getElementById('app');
 const FRESH_MIN = 60;
@@ -220,7 +220,15 @@ const dlMore = dl => dl.classList.toggle('more', dl.scrollTop + dl.clientHeight 
 // 화면 모드 단추(위 막대와 지구본 화면에서 같은 자리)
 const nextTheme = () => { const t = THEMES.find(x => x.id === theme()); return [t, THEMES[(THEMES.indexOf(t) + 1) % THEMES.length]]; };
 const themeBtn = () => { const [t, n] = nextTheme(); return `<button class="icon-btn" id="theme" aria-label="화면 모드: ${t.name}. 누르면 ${n.name}" title="화면 모드: ${t.name}">${icon(t.icon)}</button>`; };
-const wireTheme = () => { const b = document.getElementById('theme'); if (b) b.onclick = () => { setTheme(nextTheme()[1].id); if (HOME) { HOME.destroy(); HOME = null; } route(); }; };
+// 모드를 바꾸면 그 모드 아이콘을 화면 가운데 크게 잠깐 띄운다(자동이 지금 모드와 같아 화면이 안 바뀌어도 눌린 걸 알 수 있게)
+let themeFlashT = 0;
+function themeFlash(t) {
+  document.querySelector('.theme-flash')?.remove(); clearTimeout(themeFlashT);
+  const el = document.createElement('div'); el.className = 'theme-flash'; el.setAttribute('aria-hidden', 'true'); el.innerHTML = icon(t.icon);
+  document.body.appendChild(el); requestAnimationFrame(() => el.classList.add('in'));
+  themeFlashT = setTimeout(() => { el.classList.remove('in'); el.classList.add('out'); setTimeout(() => el.remove(), 400); }, 750);
+}
+const wireTheme = () => { const b = document.getElementById('theme'); if (b) b.onclick = () => { const n = nextTheme()[1]; setTheme(n.id); if (HOME) { HOME.destroy(); HOME = null; } route(); themeFlash(n); }; };
 function frame(title, body, { back = null, sub = '', wide = false, tab = null, right = '' } = {}) {
   $app.innerHTML = `
     <header class="bar">
@@ -1489,7 +1497,7 @@ async function mountDetail(root, p, a) {
       </div>
       <p class="note">선택한 시간의 하늘입니다. 지평선 아래 흙빛 부분은 땅에 가려 보이지 않는 하늘입니다. 카메라 보기는 휴대폰에서 방향 센서와 카메라 허락이 필요하며, 나침반 오차로 몇 도 어긋날 수 있습니다. 별 배경: NASA/GSFC Scientific Visualization Studio, Gaia DR2: ESA/Gaia/DPAC.</p>`;
     const wrap = skyEl.querySelector('.skywrap'), box = skyEl.querySelector('.sky3d');
-    import('./ui/sky3d.js?v=20261203150236').then(m => m.mountSky(box, { lat: p.lat, lon: p.lon, ms: curMs }))
+    import('./ui/sky3d.js?v=20261203151154').then(m => m.mountSky(box, { lat: p.lat, lon: p.lon, ms: curMs }))
       .then(c => { box.querySelector('.skel')?.remove(); skyCtl = c; c.setTime(curMs); })
       .catch(() => { skyFailed = true; skyEl.remove(); skyEl = null; render(); });
     const modeBtns = skyEl.querySelectorAll('[data-mode]');

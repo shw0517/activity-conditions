@@ -4,8 +4,8 @@
 //  ar    카메라로 보기: 폰 방향 센서로 하늘을 돌리고 뒤 카메라 화면 위에 겹친다.
 // 지평선 아래(지구 반대편 하늘)는 흙빛으로 가라앉혀 보여 준다.
 // 별 배경: NASA SVS Deep Star Maps 2020(적경·적위, 0h 가운데, 적경은 왼쪽으로 증가). three.js(MIT).
-import { galacticToHorizon } from '../engine/astro.js?v=20261203150236';
-import { horizonProfile } from '../engine/horizon.js?v=20261203150236';
+import { galacticToHorizon } from '../engine/astro.js?v=20261203151154';
+import { horizonProfile } from '../engine/horizon.js?v=20261203151154';
 
 const THREE_URL = 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
 const D = Math.PI / 180;
