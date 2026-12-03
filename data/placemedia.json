@@ -16243,16 +16243,6 @@
   ],
   "photos": [
    {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Paraglider_landing_%2830074988668%29.jpg/960px-Paraglider_landing_%2830074988668%29.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Paraglider_landing_(30074988668).jpg",
-    "author": "Jernej Furman from Maribor, Slovenia",
-    "license": "CC BY 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-    "caption": "보베츠 인근 패러글라이더 착륙 (0.4km)",
-    "km": 0.4,
-    "focus": "50% 50%"
-   },
-   {
     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Vrh_Jereb%C4%8Deve%2C_Kanin-Sella_Nevea_Ski_Resort.jpg/960px-Vrh_Jereb%C4%8Deve%2C_Kanin-Sella_Nevea_Ski_Resort.jpg",
     "page": "https://commons.wikimedia.org/wiki/File:Vrh_Jereb%C4%8Deve,_Kanin-Sella_Nevea_Ski_Resort.jpg",
     "author": "Herzi Pinki",
@@ -16260,6 +16250,16 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "caption": "카닌-셀라 네베아 스키장 정상부 (0km)",
     "km": 0.0,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Paraglider_landing_%2830074988668%29.jpg/960px-Paraglider_landing_%2830074988668%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Paraglider_landing_(30074988668).jpg",
+    "author": "Jernej Furman from Maribor, Slovenia",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "caption": "보베츠 인근 패러글라이더 착륙 (0.4km)",
+    "km": 0.4,
     "focus": "50% 50%"
    }
   ]
@@ -16285,16 +16285,6 @@
   ],
   "photos": [
    {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Lake_Annecy_%28Lac_d%27Annecy%29%2C_Haute-Savoie%2C_France_-_Flickr_-_Wloski.jpg/960px-Lake_Annecy_%28Lac_d%27Annecy%29%2C_Haute-Savoie%2C_France_-_Flickr_-_Wloski.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Lake_Annecy_(Lac_d%27Annecy),_Haute-Savoie,_France_-_Flickr_-_Wloski.jpg",
-    "author": "Stefan Wloch",
-    "license": "CC BY-SA 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-    "caption": "안시 호수와 단 드 란퐁 일몰 (1.4km)",
-    "km": 1.4,
-    "focus": "50% 50%"
-   },
-   {
     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Rive_Est_du_Lac_d%27Annecy.jpg/960px-Rive_Est_du_Lac_d%27Annecy.jpg",
     "page": "https://commons.wikimedia.org/wiki/File:Rive_Est_du_Lac_d%27Annecy.jpg",
     "author": "Fvtvr3r",
@@ -16302,6 +16292,16 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "caption": "안시 호수 동쪽 기슭 (1.3km)",
     "km": 1.3,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Lake_Annecy_%28Lac_d%27Annecy%29%2C_Haute-Savoie%2C_France_-_Flickr_-_Wloski.jpg/960px-Lake_Annecy_%28Lac_d%27Annecy%29%2C_Haute-Savoie%2C_France_-_Flickr_-_Wloski.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Lake_Annecy_(Lac_d%27Annecy),_Haute-Savoie,_France_-_Flickr_-_Wloski.jpg",
+    "author": "Stefan Wloch",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "caption": "안시 호수와 단 드 란퐁 일몰 (1.4km)",
+    "km": 1.4,
     "focus": "50% 50%"
    }
   ]
@@ -16422,16 +16422,6 @@
   ],
   "photos": [
    {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Craignaw_summit_cairn_%28geograph_3810684%29.jpg/960px-Craignaw_summit_cairn_%28geograph_3810684%29.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Craignaw_summit_cairn_(geograph_3810684).jpg",
-    "author": "Colin Kinnear",
-    "license": "CC BY-SA 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-    "caption": "갤러웨이 포리스트 파크 크레이그노 정상 케른 (0.6km)",
-    "km": 0.6,
-    "focus": "50% 50%"
-   },
-   {
     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Loch_Enoch_-_geograph.org.uk_-_2147149.jpg/960px-Loch_Enoch_-_geograph.org.uk_-_2147149.jpg",
     "page": "https://commons.wikimedia.org/wiki/File:Loch_Enoch_-_geograph.org.uk_-_2147149.jpg",
     "author": "Leslie Barrie",
@@ -16439,6 +16429,16 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
     "caption": "갤러웨이 포리스트 파크 로크 이녹 (1.8km)",
     "km": 1.8,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Craignaw_summit_cairn_%28geograph_3810684%29.jpg/960px-Craignaw_summit_cairn_%28geograph_3810684%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Craignaw_summit_cairn_(geograph_3810684).jpg",
+    "author": "Colin Kinnear",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "caption": "갤러웨이 포리스트 파크 크레이그노 정상 케른 (0.6km)",
+    "km": 0.6,
     "focus": "50% 50%"
    }
   ]
@@ -16456,22 +16456,22 @@
   ],
   "photos": [
    {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/The_view_across_Winsford_Hill_-_geograph.org.uk_-_3551176.jpg/960px-The_view_across_Winsford_Hill_-_geograph.org.uk_-_3551176.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:The_view_across_Winsford_Hill_-_geograph.org.uk_-_3551176.jpg",
-    "author": "Steve Daniels",
-    "license": "CC BY-SA 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-    "caption": "엑스무어 윈스퍼드 힐에서 본 풍경",
-    "km": 0.5,
-    "focus": "50% 50%"
-   },
-   {
     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/West_Somerset_%2C_Exmoor_Scenery_-_geograph.org.uk_-_4479170.jpg/960px-West_Somerset_%2C_Exmoor_Scenery_-_geograph.org.uk_-_4479170.jpg",
     "page": "https://commons.wikimedia.org/wiki/File:West_Somerset_,_Exmoor_Scenery_-_geograph.org.uk_-_4479170.jpg",
     "author": "Lewis Clarke",
     "license": "CC BY-SA 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
     "caption": "엑스무어 풍경 (웨스트 서머싯)",
+    "km": 0.5,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/The_view_across_Winsford_Hill_-_geograph.org.uk_-_3551176.jpg/960px-The_view_across_Winsford_Hill_-_geograph.org.uk_-_3551176.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:The_view_across_Winsford_Hill_-_geograph.org.uk_-_3551176.jpg",
+    "author": "Steve Daniels",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "caption": "엑스무어 윈스퍼드 힐에서 본 풍경",
     "km": 0.5,
     "focus": "50% 50%"
    }
