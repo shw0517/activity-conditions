@@ -26,13 +26,24 @@ export function heroHtml(m) {
     ${highlights(m)}
   </section>`;
 }
+// 기대 단어 알약(카드와 같은 tags). 상세 맨 위에 짧게.
+export function tagsHtml(m) {
+  const t = m?.tags || [];
+  return t.length ? `<p class="d-tags">${t.slice(0, 5).map(x => `<span>${esc(x)}</span>`).join('')}</p>` : '';
+}
+// 특징 문장을 '볼거리'와 '가기 전 확인'(운영·요금·예약·규정)으로 나눈다. 둘 다 접은 채로 시작(글이 화면을 덮지 않게).
+const BEFORE = /예약|요금|가격|비용|CHF|USD|\$|달러|유로|원\b|운영|오픈|휴무|영업|입장|허가|금지|규정|제한|신청|면허|자격|체중|나이|연령|운행|폐쇄|과태료|최소|필수/;
 export function highlights(m) {
   const hl = m?.highlights || [], se = m?.season;
   if (!hl.length && !se) return '';
+  const see = hl.filter(h => !BEFORE.test(h.t)), pre = hl.filter(h => BEFORE.test(h.t));
+  const li = h => `<li>${esc(h.t)}${h.src ? ` <a href="${esc(h.src)}" target="_blank" rel="noopener">출처</a>` : ''}</li>`;
   const lines = se ? se.t.split(/\s*·\s*/).filter(Boolean) : [];
+  const sec = (title, n, body) => `<details class="pm-sec"><summary>${title}<small>${n}</small><i class="ph ph-caret-down"></i></summary>${body}</details>`;
   return `<div class="pm-hl">
-    ${hl.length ? `<details class="pm-sec" open><summary>특징<i class="ph ph-caret-down"></i></summary><ul>${hl.map(h => `<li>${esc(h.t)}${h.src ? ` <a href="${esc(h.src)}" target="_blank" rel="noopener">출처</a>` : ''}</li>`).join('')}</ul></details>` : ''}
-    ${lines.length ? `<details class="pm-sec" open><summary>시기<i class="ph ph-caret-down"></i></summary><ul class="pm-season">${lines.map(l => `<li>${esc(l)}</li>`).join('')}${se.src ? `<li class="src"><a href="${esc(se.src)}" target="_blank" rel="noopener">출처</a></li>` : ''}</ul></details>` : ''}
+    ${see.length ? sec('볼거리', see.length, `<ul>${see.map(li).join('')}</ul>`) : ''}
+    ${lines.length ? sec('시기', lines.length, `<ul class="pm-season">${lines.map(l => `<li>${esc(l)}</li>`).join('')}${se.src ? `<li class="src"><a href="${esc(se.src)}" target="_blank" rel="noopener">출처</a></li>` : ''}</ul>`) : ''}
+    ${pre.length ? sec('가기 전 확인', pre.length, `<ul>${pre.map(li).join('')}</ul>`) : ''}
   </div>`;
 }
 // 사진 누르면 크게(좌우 넘기기·ESC 닫기)

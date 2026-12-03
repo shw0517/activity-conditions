@@ -1604,3 +1604,21 @@ button, a, [role="tab"], [role="radio"], .day, .hr { touch-action: manipulation;
 :root[data-theme="dark"], :root:not([data-theme="light"]) { --logo-o: #5c7186; }
 @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { --logo-o: #8597a8; } }
 :root[data-theme="light"] { --logo-o: #8597a8; }
+/* ===== 상세 첫 화면(친구 평가 반영): 알약 → 쉽게/자세히 → 판정 → 날짜, 사진·글은 그 아래. 글은 접은 칩 ===== */
+.d-tags { display: flex; flex-wrap: wrap; gap: 5px; margin: 0; }
+.d-tags span { padding: 4px 10px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 13%, transparent); color: var(--fg); font-size: 12.5px; font-weight: 650; white-space: nowrap; }
+.pm-hl { display: flex; flex-wrap: wrap; gap: 6px; align-items: flex-start; }
+.pm-hl .pm-sec { flex: 0 0 auto; }
+.pm-hl .pm-sec[open] { flex: 1 0 100%; }
+.pm-hl .pm-sec summary { padding: 6px 11px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--fg-2); font-size: 12.5px; font-weight: 650; letter-spacing: 0; gap: 5px; }
+.pm-hl .pm-sec summary small { font-weight: 600; color: var(--fg-3); }
+.pm-hl .pm-sec[open] summary { border-color: var(--accent); color: var(--fg); }
+.pm-hl .pm-sec ul { margin-top: 8px; flex-direction: column; gap: 6px; }
+@media (max-width: 1099px) {
+  .dl > .d-tags { order: 0; }
+  .dl > .ez-toggle { order: 1; } .dl > .verdict { order: 2; } .dl > .days { order: 3; } .dl > .profile { order: 4; } .dl > .easy { order: 5; }
+  .dr > .pm-hero { order: 6; } .dr > .pt-note { order: 7; } .dr > .rules { order: 8; }
+  .dr > * { order: 9; }
+  .dr > .pm-hero { order: 6; } .dr > .pt-note { order: 7; } .dr > .rules { order: 8; }
+  .pm-hero .pm-main img { max-height: 46vw; }
+}
