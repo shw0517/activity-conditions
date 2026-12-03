@@ -1,14 +1,14 @@
 // 첫 화면: 지구본에서 장소를 고르고(찍기·지명·주소·좌표) → 확대 전환 → 판정 카드 → 자세히 보기.
 // 지도 스타일은 하나(positron)를 쓰고 다크는 색만 바꾼다(라이트·다크에서 글씨 배치가 같다).
-import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261203215423';
-import { skillInfo } from '../engine/skill.js?v=20261203215423';
-import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261203215423';
-import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261203215423';
-import { mediaOf, photoStrip, wirePhotos } from './placemedia.js?v=20261203215423';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261203215423';
-import { startTour } from './tour.js?v=20261203215423';
-import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261203215423';
-import { metaPills, statusBanner, noJudge, areaPolygon, navLinks } from './pointmeta.js?v=20261203215423';
+import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261203220533';
+import { skillInfo } from '../engine/skill.js?v=20261203220533';
+import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261203220533';
+import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261203220533';
+import { mediaOf, photoStrip, wirePhotos } from './placemedia.js?v=20261203220533';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261203220533';
+import { startTour } from './tour.js?v=20261203220533';
+import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261203220533';
+import { metaPills, statusBanner, noJudge, areaPolygon, navLinks } from './pointmeta.js?v=20261203220533';
 
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
@@ -214,9 +214,9 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
   if (!initial && store.get('ac:welcomed') && !store.get('ac:toured') && !/[?&]intro\b/.test(location.search)) setTimeout(runTour, 1200);
   // 종목에 따라 바뀌는 지도: 별 사진이면 밤의 지구
   // 밤 지구본(밤 위성 불빛 + 보라 점): 별 사진 하나만 골랐을 때 저절로. 섞어 고르면 보통 지구본이고 "밤 불빛" 단추로 켠다.
-  // PC: 광해 범례는 '언제 가요?' 버튼 바로 아래(제목 크기가 화면마다 달라 고정 위치면 겹친다)
-  const placeLegend = () => { const lg = $('.h2-legend'), h = $('.h2-hero'); if (!lg || !h) return; const pc = innerWidth >= 760, t = h.offsetTop + h.offsetHeight + 8; lg.style.top = pc ? `${t}px` : ''; lg.style.transformOrigin = pc ? `0 ${h.offsetTop - t}px` : ''; };
-  addEventListener('resize', placeLegend); document.fonts?.ready.then(placeLegend);
+  // 광해 범례는 '언제 가요?' 버튼 바로 아래(PC·모바일)(제목 크기가 화면마다 달라 고정 위치면 겹친다)
+  const placeLegend = () => { const lg = $('.h2-legend'), h = $('.h2-hero'); if (!lg || !h) return; const pc = innerWidth >= 760, w = $('.h2-when'), t = pc ? h.offsetTop + h.offsetHeight + 8 : Math.round(w.getBoundingClientRect().bottom - app.getBoundingClientRect().top + 8); lg.style.top = `${t}px`; lg.style.transformOrigin = pc ? `0 ${h.offsetTop - t}px` : ''; };
+  addEventListener('resize', placeLegend); document.fonts?.ready.then(placeLegend); if (window.ResizeObserver) new ResizeObserver(() => placeLegend()).observe($('.h2-hero'));
   let nightPick = null;   // null = 종목에 따라 저절로, true/false = 사용자가 고름
   const autoNight = () => acts.length === 1 && acts[0].id === 'astrophoto';
   function applyAct() {
@@ -287,7 +287,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     let first = true;
     map.on('style.load', () => { if (!first) return; first = false; if (initial?.place) show(initial.place, 'quick'); });
     // 지구본 상태에서 확대하면: 제목을 접고, "지구본으로" 단추를 보인다
-    const zoomUi = () => { const big = map.getZoom() > homeZ() + 0.9, z = state === 'globe' && big; app.classList.toggle('zoomed', z); $('.h2-reset').hidden = !big; };
+    const zoomUi = () => { const big = map.getZoom() > homeZ() + 0.9, z = state === 'globe' && big; if (app.classList.contains('zoomed') !== z) { app.classList.toggle('zoomed', z); setTimeout(placeLegend, 420); } $('.h2-reset').hidden = !big; };
     map.on('zoomend', zoomUi); map.on('moveend', zoomUi);
     // 지구본 단추: 장소를 보고 있으면 장소를 닫고, 어디서든 처음 지구본 크기로 날아간다
     $('.h2-reset').onclick = resetGlobe = () => {
