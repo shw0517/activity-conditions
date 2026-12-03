@@ -1710,3 +1710,9 @@ button, a, [role="tab"], [role="radio"], .day, .hr { touch-action: manipulation;
   .h2-ctl { transform-origin: 0 -210px; }
   .h2.zoomed[data-state="globe"] .h2-hero, .h2.zoomed[data-state="globe"] .h2-ctl, .h2.zoomed[data-state="globe"] .h2-legend { transform: scale(.68); }
 }
+/* 모바일: 전체 선택/해제는 글씨 없이 동그라미 아이콘만(체크 ↔ 엑스) */
+@media (max-width: 759px) {
+  .h2-acts .all-btn { width: 38px; height: 38px; padding: 0; justify-content: center; }
+  .h2-acts .all-btn span { display: none; }
+  .h2-acts .all-btn .ph { font-size: 20px; }
+}

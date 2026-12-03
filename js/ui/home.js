@@ -1,14 +1,14 @@
 // 첫 화면: 지구본에서 장소를 고르고(찍기·지명·주소·좌표) → 확대 전환 → 판정 카드 → 자세히 보기.
 // 지도 스타일은 하나(positron)를 쓰고 다크는 색만 바꾼다(라이트·다크에서 글씨 배치가 같다).
-import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261203214635';
-import { skillInfo } from '../engine/skill.js?v=20261203214635';
-import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261203214635';
-import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261203214635';
-import { mediaOf, photoStrip, wirePhotos } from './placemedia.js?v=20261203214635';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261203214635';
-import { startTour } from './tour.js?v=20261203214635';
-import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261203214635';
-import { metaPills, statusBanner, noJudge, areaPolygon, navLinks } from './pointmeta.js?v=20261203214635';
+import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261203215423';
+import { skillInfo } from '../engine/skill.js?v=20261203215423';
+import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261203215423';
+import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261203215423';
+import { mediaOf, photoStrip, wirePhotos } from './placemedia.js?v=20261203215423';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261203215423';
+import { startTour } from './tour.js?v=20261203215423';
+import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261203215423';
+import { metaPills, statusBanner, noJudge, areaPolygon, navLinks } from './pointmeta.js?v=20261203215423';
 
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
@@ -143,7 +143,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
   const drawActs = () => {
     const on = id => acts.some(a => a.id === id);
     const allOn = SHOW.every(id => on(id));
-    $('.h2-acts').innerHTML = `<button type="button" class="all-btn" data-all aria-pressed="${allOn}">${ico(allOn ? 'x-circle' : 'check-circle')}${allOn ? '전체 해제' : '전체 선택'}</button>` + SHOW.map(id => activityById(id)).filter(Boolean).map(a => `<button data-act="${a.id}" class="${on(a.id) ? 'on' : ''}${a.id === act.id && acts.length > 1 ? ' main' : ''}" aria-pressed="${on(a.id)}" style="--ac:${ACT_COLOR[a.id] || 'var(--accent)'}">${on(a.id) ? '<i class="ad"></i>' : ''}${ico(a.icon)}${esc(a.short)}<small class="cnt" aria-label="장소 ${places.filter(p => fitsOne(a, p)).length}곳">${places.filter(p => fitsOne(a, p)).length}</small></button>`).join('')
+    $('.h2-acts').innerHTML = `<button type="button" class="all-btn" data-all aria-pressed="${allOn}" aria-label="${allOn ? '전체 해제' : '전체 선택'}" title="${allOn ? '전체 해제' : '전체 선택'}">${ico(allOn ? 'x-circle' : 'check-circle')}<span>${allOn ? '전체 해제' : '전체 선택'}</span></button>` + SHOW.map(id => activityById(id)).filter(Boolean).map(a => `<button data-act="${a.id}" class="${on(a.id) ? 'on' : ''}${a.id === act.id && acts.length > 1 ? ' main' : ''}" aria-pressed="${on(a.id)}" style="--ac:${ACT_COLOR[a.id] || 'var(--accent)'}">${on(a.id) ? '<i class="ad"></i>' : ''}${ico(a.icon)}${esc(a.short)}<small class="cnt" aria-label="장소 ${places.filter(p => fitsOne(a, p)).length}곳">${places.filter(p => fitsOne(a, p)).length}</small></button>`).join('')
       + `<span class="h2-acts-hint"><b>점 ${places.filter(fitsAny).length}곳</b> · ${acts.length > 1 ? `${acts.length}개 함께 보기 · <i class="ad multi"></i>흰 점 = 여러 종목 되는 곳` : '여러 개 고를 수 있어요'}</span>`;
     // 전체 선택 ↔ 전체 해제(해제하면 지금 보던 대표 종목 하나만 남긴다 — 종목이 하나도 없으면 판정할 게 없어서)
     $('.h2-acts [data-all]').onclick = () => {
