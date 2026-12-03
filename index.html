@@ -5,11 +5,33 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <title>액티비티 조건</title>
+  <title>GONOGO</title>
+  <meta name="description" content="스쿠버·프리다이빙·서핑·스카이다이빙·별 사진 등 야외 활동 포인트를 지도에서 고르면 7일 날씨로 갈지 말지 판정합니다.">
+  <meta name="theme-color" content="#0b1118">
+  <meta name="apple-mobile-web-app-title" content="GONOGO">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="img/brand/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="img/brand/icon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="img/brand/icon-180.png">
+  <style>
+    /* 시작 화면(1초 안팎): 스타일 파일을 기다리지 않게 여기 둔다 */
+    #splash { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; background: #0b1118; color: #e8f1f5; transition: opacity .45s ease, visibility .45s; }
+    #splash.out { opacity: 0; visibility: hidden; }
+    #splash .sp { display: grid; justify-items: center; gap: 18px; }
+    #splash svg { width: 46px; height: 74px; }
+    #splash .go { transform-origin: 20px 20px; animation: sp-on .9s cubic-bezier(.2,.9,.3,1.2) .15s both; }
+    #splash .halo { animation: sp-halo 1.4s ease-out .5s both; transform-origin: 20px 20px; }
+    #splash b { font: 800 22px/1 Pretendard, -apple-system, BlinkMacSystemFont, sans-serif; letter-spacing: .32em; margin-right: -.32em; animation: sp-up .6s ease .35s both; }
+    @keyframes sp-on { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: none; } }
+    @keyframes sp-halo { 0% { opacity: .5; transform: scale(.8); } 100% { opacity: 0; transform: scale(2.2); } }
+    @keyframes sp-up { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { #splash * { animation: none !important; } }
+  </style>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="vendor/phosphor/style.css?v=20261203155605">
-  <link rel="stylesheet" href="styles.css?v=20261203155605">
+  <link rel="stylesheet" href="vendor/phosphor/style.css?v=20261203160527">
+  <link rel="stylesheet" href="styles.css?v=20261203160527">
   <script>
     // 주소에 ?first 를 붙이면 이 브라우저에 남은 기록(고른 종목·본 안내·즐겨찾기 등)을 지우고 처음 온 사람처럼 시작한다(시연용).
     try { if (/[?&]first\b/.test(location.search)) { for (const st of [localStorage, sessionStorage]) Object.keys(st).filter(k => k.startsWith('ac:')).forEach(k => st.removeItem(k)); history.replaceState(null, '', location.pathname + location.hash); } } catch {}
@@ -18,8 +40,18 @@
   </script>
 </head>
 <body>
+  <div id="splash" aria-hidden="true"><div class="sp">
+    <svg viewBox="0 0 40 64"><rect x="3" y="3" width="34" height="58" rx="17" fill="none" stroke="#2a3a4a" stroke-width="3"/><circle class="halo" cx="20" cy="20" r="10" fill="#35d0c4" opacity="0"/><circle class="go" cx="20" cy="20" r="10" fill="#35d0c4"/><circle cx="20" cy="44" r="8.5" fill="none" stroke="#3b4d60" stroke-width="3"/></svg>
+    <b>GONOGO</b>
+  </div></div>
+  <script>
+    // 시작 화면: 최소 0.9초 보여 주고, 첫 화면이 그려지면(app.js가 __hideSplash 호출) 걷는다. 늦어도 2.5초에 걷는다.
+    (() => { const t0 = Date.now(); let done = false;
+      window.__hideSplash = () => { if (done) return; done = true; setTimeout(() => { const s = document.getElementById('splash'); if (!s) return; s.classList.add('out'); setTimeout(() => s.remove(), 500); }, Math.max(0, 900 - (Date.now() - t0))); };
+      setTimeout(window.__hideSplash, 2500); })();
+  </script>
   <div id="app"></div>
-  <script src="vendor/astronomy.browser.min.js?v=20261203155605"></script>
-  <script type="module" src="js/app.js?v=20261203155605"></script>
+  <script src="vendor/astronomy.browser.min.js?v=20261203160527"></script>
+  <script type="module" src="js/app.js?v=20261203160527"></script>
 </body>
 </html>
