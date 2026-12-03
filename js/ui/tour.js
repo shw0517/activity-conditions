@@ -13,7 +13,7 @@ export function startTour(steps, { onDone } = {}) {
   document.body.appendChild(ov);
   const hole = ov.querySelector('.tour-hole'), tip = ov.querySelector('.tour-tip'), arrow = ov.querySelector('.tour-arrow');
   const place = () => {
-    const s = live[i], r = box(s); if (!r) return next();
+    const s = live[i], r = box(s, true); if (!r) return next();
     const pad = s.pad ?? 8, W = innerWidth, H = innerHeight;
     const x = Math.max(4, r.left - pad), y = Math.max(4, r.top - pad), w = Math.min(W - 8, r.width + pad * 2), h = Math.min(H - 8, r.height + pad * 2);
     Object.assign(hole.style, { left: `${x}px`, top: `${y}px`, width: `${w}px`, height: `${h}px`, borderRadius: s.round ? '50%' : '14px' });
@@ -31,19 +31,24 @@ export function startTour(steps, { onDone } = {}) {
     arrow.style.left = `${Math.max(18, Math.min(tw - 18, cx - left))}px`;
     ov.classList.add('in');
   };
-  const end = () => { if (ended) return; ended = true; removeEventListener('resize', place); removeEventListener('keydown', key); ov.classList.remove('in'); setTimeout(() => ov.remove(), 300); onDone?.(); };
+  const onScroll = () => { if (!ended) requestAnimationFrame(place); };
+  const end = () => { if (ended) return; ended = true; removeEventListener('resize', place); removeEventListener('scroll', onScroll); removeEventListener('keydown', key); ov.classList.remove('in'); setTimeout(() => ov.remove(), 300); onDone?.(); };
   function next() { if (++i >= live.length) return end(); tip.classList.remove('pop'); void tip.offsetWidth; tip.classList.add('pop'); place(); }
   const key = e => { if (e.key === 'Escape') end(); if (e.key === 'ArrowRight' || e.key === 'Enter') next(); };
   ov.addEventListener('click', e => { if (e.target.closest('.tour-skip')) return end(); next(); });
-  addEventListener('resize', place); addEventListener('keydown', key);
+  addEventListener('resize', place); addEventListener('keydown', key); addEventListener('scroll', onScroll, { passive: true });
   requestAnimationFrame(() => { place(); tip.classList.add('pop'); ov.querySelector('.tour-next').focus({ preventScroll: true }); });
   return end;
 }
 
-function box(s) {
+function box(s, bring = false) {
   if (s.rect) return s.rect();
   const el = document.querySelector(s.sel); if (!el) return null;
-  const r = el.getBoundingClientRect();
-  if (!r.width || !r.height || r.bottom < 0 || r.top > innerHeight) return null;
+  let r = el.getBoundingClientRect();
+  if (!r.width || !r.height) return null;
+  if (bring && (r.top < 70 || r.bottom > innerHeight - 90)) {   // 화면 밖이면 가운데로 끌어와서 잰다
+    const fixed = getComputedStyle(el).position === 'fixed' || el.closest('.tabbar, .bar');
+    if (!fixed) { el.scrollIntoView({ block: r.height > innerHeight * 0.6 ? 'start' : 'center', behavior: 'instant' }); r = el.getBoundingClientRect(); }   // PC 왼쪽 칸처럼 안쪽 스크롤도 함께
+  }
   return r;
 }

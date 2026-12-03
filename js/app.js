@@ -1,30 +1,31 @@
 // 화면 흐름: 앱 이름 → 장소(지도)로 볼까/활동으로 볼까 → 상세(판정 → 시간 프로필 → 관문별 근거 → 그림)
 // 앱 화면 글은 정보 전달용이다: 결론은 "~입니다"체, 근거는 개조식.
-import { PLACES, placeById, pointId, loadSpots } from './places.js?v=20261203092845';
-import { ACTIVITIES, activityById } from './activities/index.js?v=20261203092845';
-import { fetchConditions, SOURCE_CREDIT, AIR_CREDIT } from './sources/openmeteo.js?v=20261203092845';
-import { derive, buildDays, nextSummary, bestWindow, summarize, LEVELS, local, hhmm, agreement, farLabel } from './engine/engine.js?v=20261203092845';
-import { SKILLS, skillOf, setSkill, skillInfo, criteriaRows } from './engine/skill.js?v=20261203092845';
-import { lineChart, lineChartFull, compass, tideChart, skyChart, nightFacts, nightFull } from './ui/graphics.js?v=20261203092845';
-import { mountMap, latestCloudTime, baseSwitch, ACT_COLOR } from './ui/map.js?v=20261203092845';
-import { buildField, waveWord, MIN_ZOOM } from './ui/quickmaps.js?v=20261203092845';
-import { openViewer } from './ui/viewer.js?v=20261203092845';
-import { sectionsOf } from './activities/hub.js?v=20261203092845';
-import { GUIDES } from './activities/guides.js?v=20261203092845';
-import { diagram } from './ui/diagrams.js?v=20261203092845';
-import { motionPanel, startMotion } from './ui/motion.js?v=20261203092845';
-import { mountHome, judgeFrom } from './ui/home.js?v=20261203092845';
-import { mediaOf, heroHtml, wirePhotos } from './ui/placemedia.js?v=20261203092845';
-import { EASY_ALL, EASY_PILOT, easyCard } from './ui/easy.js?v=20261203092845';
-import { droneGuideHtml, wireDroneGuide } from './ui/droneguide.js?v=20261203092845';
-import { pointCheck, SITE, forcedNote } from './engine/spotcheck.js?v=20261203092845';
-import { gearArt } from './ui/gearart.js?v=20261203092845';
-import { typesOf, myGear, saveGear, overdue, spec } from './gear.js?v=20261203092845';
-import { renderTools, wireTools, TOOLS } from './ui/tools.js?v=20261203092845';
-import { moonPos, gcPos, sunAlt, moonIllum, sunTimes } from './engine/astro.js?v=20261203092845';
+import { PLACES, placeById, pointId, loadSpots } from './places.js?v=20261203093313';
+import { ACTIVITIES, activityById } from './activities/index.js?v=20261203093313';
+import { fetchConditions, SOURCE_CREDIT, AIR_CREDIT } from './sources/openmeteo.js?v=20261203093313';
+import { derive, buildDays, nextSummary, bestWindow, summarize, LEVELS, local, hhmm, agreement, farLabel } from './engine/engine.js?v=20261203093313';
+import { SKILLS, skillOf, setSkill, skillInfo, criteriaRows } from './engine/skill.js?v=20261203093313';
+import { lineChart, lineChartFull, compass, tideChart, skyChart, nightFacts, nightFull } from './ui/graphics.js?v=20261203093313';
+import { mountMap, latestCloudTime, baseSwitch, ACT_COLOR } from './ui/map.js?v=20261203093313';
+import { buildField, waveWord, MIN_ZOOM } from './ui/quickmaps.js?v=20261203093313';
+import { openViewer } from './ui/viewer.js?v=20261203093313';
+import { sectionsOf } from './activities/hub.js?v=20261203093313';
+import { GUIDES } from './activities/guides.js?v=20261203093313';
+import { diagram } from './ui/diagrams.js?v=20261203093313';
+import { motionPanel, startMotion } from './ui/motion.js?v=20261203093313';
+import { mountHome, judgeFrom } from './ui/home.js?v=20261203093313';
+import { startTour } from './ui/tour.js?v=20261203093313';
+import { mediaOf, heroHtml, wirePhotos } from './ui/placemedia.js?v=20261203093313';
+import { EASY_ALL, EASY_PILOT, easyCard } from './ui/easy.js?v=20261203093313';
+import { droneGuideHtml, wireDroneGuide } from './ui/droneguide.js?v=20261203093313';
+import { pointCheck, SITE, forcedNote } from './engine/spotcheck.js?v=20261203093313';
+import { gearArt } from './ui/gearart.js?v=20261203093313';
+import { typesOf, myGear, saveGear, overdue, spec } from './gear.js?v=20261203093313';
+import { renderTools, wireTools, TOOLS } from './ui/tools.js?v=20261203093313';
+import { moonPos, gcPos, sunAlt, moonIllum, sunTimes } from './engine/astro.js?v=20261203093313';
 
 const APP_NAME = '액티비티 조건';   // 가칭
-const BUILD = '20261203092845';   // tools/stamp.py 가 올릴 때마다 바꾼다
+const BUILD = '20261203093313';   // tools/stamp.py 가 올릴 때마다 바꾼다
 
 const $app = document.getElementById('app');
 const FRESH_MIN = 60;
@@ -1479,7 +1480,7 @@ async function mountDetail(root, p, a) {
       </div>
       <p class="note">선택한 시간의 하늘입니다. 지평선 아래 흙빛 부분은 땅에 가려 보이지 않는 하늘입니다. 카메라 보기는 휴대폰에서 방향 센서와 카메라 허락이 필요하며, 나침반 오차로 몇 도 어긋날 수 있습니다. 별 배경: NASA/GSFC Scientific Visualization Studio, Gaia DR2: ESA/Gaia/DPAC.</p>`;
     const wrap = skyEl.querySelector('.skywrap'), box = skyEl.querySelector('.sky3d');
-    import('./ui/sky3d.js?v=20261203092845').then(m => m.mountSky(box, { lat: p.lat, lon: p.lon, ms: curMs }))
+    import('./ui/sky3d.js?v=20261203093313').then(m => m.mountSky(box, { lat: p.lat, lon: p.lon, ms: curMs }))
       .then(c => { box.querySelector('.skel')?.remove(); skyCtl = c; c.setTime(curMs); })
       .catch(() => { skyFailed = true; skyEl.remove(); skyEl = null; render(); });
     const modeBtns = skyEl.querySelectorAll('[data-mode]');
@@ -1736,6 +1737,56 @@ const stillHere = n => n === NAV;
 const jsonCache = new Map();
 const getJSON = url => { if (!jsonCache.has(url)) jsonCache.set(url, fetch(url).then(r => { if (!r.ok) throw new Error(String(r.status)); return r.json(); }).catch(e => { jsonCache.delete(url); throw e; })); return jsonCache.get(url); };
 function leaveHome() { if (HOME) { HOME.destroy(); HOME = null; } document.body.classList.remove('is-home'); }
+// ---------- 페이지별 사용법 안내: 처음 들어온 페이지에서 한 번(?intro를 붙이면 그 창에서 페이지마다 다시) ----------
+const PAGE_TOURS = {
+  detail: { ready: '.panel.verdict', steps: () => [
+    { sel: '.pm-hero', title: '포인트 사진·특징', text: '그곳에서 실제로 찍힌 사진과 특징, 가기 좋은 시기예요. 사진을 누르면 크게 봐요.' },
+    { sel: '.rules', title: '규정', text: '이 포인트에서 지켜야 할 규정과 허가 정보예요. 출처도 같이 있어요.' },
+    { sel: '.ez-toggle', title: '쉽게 / 자세히', text: '처음이면 "쉽게"로 할 일만 보고, 익숙하면 "자세히"로 숫자와 근거까지 봐요.' },
+    { sel: '.panel.verdict', title: '판정', text: '지금 할 만한지 한눈에 보여 줘요. 줄마다 날씨·바다 같은 항목이 기준을 넘는지 나와요.' },
+    { sel: '.v-skill', title: '판정 기준', text: '초보·보통·숙련에 따라 기준이 달라요. 내 수준을 고르면 판정이 바뀌어요.' },
+    { sel: '.days', title: '날짜', text: '다른 날을 누르면 그날 판정으로 바뀌어요. 7일까지 볼 수 있어요.' },
+    { sel: '.profile', title: '시간별 판정', text: '막대를 누르면 그 시간 기준으로 바뀌어요. 색이 좋은 시간을 알려 줘요.' },
+    { sel: '.panes', title: '더 보기', text: '근거 숫자·시뮬레이션·현장 지도·현장 영상·시간별 값을 골라 봐요.' },
+  ] },
+  layers: { ready: '.map-ui.top', steps: () => [
+    { sel: '.map-ui.top', title: '레이어', text: '기본·광해·바다 상태·구름을 바꿔 가며 지도에 겹쳐 봐요.' },
+    { sel: '.map-ui.filters', title: '종목 거르기', text: '보고 싶은 종목의 포인트만 남겨요.' },
+    { rect: () => { const m = document.querySelector('.mapwrap')?.getBoundingClientRect(); if (!m) return null; const r = Math.min(90, m.width * 0.25), cx = m.left + m.width / 2, cy = m.top + m.height / 2; return { left: cx - r, top: cy - r, width: r * 2, height: r * 2, right: cx + r, bottom: cy + r }; }, round: true, pad: 0, title: '점 누르기', text: '점을 누르면 판정이 나와요. 숫자 원은 가까운 포인트 묶음이라 누르면 펼쳐져요.' },
+    { sel: '.map-ui.bottom', title: '지도 모양', text: '라이트·다크·위성, 3D로 지형까지 볼 수 있어요.' },
+    { sel: '.bar-chip', title: '지구본으로', text: '포인트를 고르는 지구본 화면으로 돌아가요.' },
+  ] },
+  activities: { ready: '.atile', steps: () => [
+    { sel: '.atile', title: '활동 타일', text: '타일 위의 바람·물결·별은 지금 실제 조건대로 움직여요. 누르면 그 활동으로 들어가요.' },
+    { sel: '.tile-h', title: '묶음', text: '바다·하늘·땅으로 나눠 놨어요.' },
+  ] },
+  hub: { ready: '.hub-t', steps: () => [
+    { sel: '.hub-t', title: '조건', text: '지금과 7일 예보, 포인트별 판정을 봐요.' },
+    { sel: '.hub', title: '활동마다 있는 것', text: '추천 포인트·장비·시뮬레이션·기록·현장 제보·규정·배우기가 있어요.' },
+  ] },
+};
+const pageTourKey = h => { const [, r, x, y] = (h || '').split('/'); if (r === 'detail' || (r === 'activity' && y === 'conditions')) return 'detail'; if (r === 'map' && x === 'layers') return 'layers'; if (r === 'activities') return 'activities'; if (r === 'activity' && x && !y) return 'hub'; return null; };
+let tourT = 0;
+function maybePageTour() {
+  clearTimeout(tourT);
+  const k = pageTourKey(location.hash); if (!k) return;
+  const force = /[?&]intro\b/.test(location.search);
+  const seen = force ? sessionStorage.getItem('ac:tourS:' + k) : store.get('tour:' + k);
+  if (seen) return;
+  const t0 = Date.now();
+  const tick = () => {
+    if (pageTourKey(location.hash) !== k || document.querySelector('.tour')) return;
+    if (!document.querySelector(PAGE_TOURS[k].ready)) { if (Date.now() - t0 < 8000) tourT = setTimeout(tick, 400); return; }
+    tourT = setTimeout(() => {
+      if (pageTourKey(location.hash) !== k || document.querySelector('.tour')) return;
+      const y0 = scrollY;
+      startTour(PAGE_TOURS[k].steps(), { onDone: () => { store.set('tour:' + k, 1); try { sessionStorage.setItem('ac:tourS:' + k, '1'); } catch { /* */ } window.scrollTo({ top: y0, behavior: 'smooth' }); } });
+    }, 900);
+  };
+  tick();
+}
+addEventListener('hashchange', () => setTimeout(maybePageTour, 60));
+
 function route() {
   NAV++; NAVS++;
   const [, r, x, y, z] = (location.hash || '#/').split('/');
@@ -1781,7 +1832,7 @@ window.addEventListener('hashchange', () => {
     } catch { run(); }
   } else { document.documentElement.classList.toggle('no-vt', !calm && !inHome); route(); }
 });
-loadSpots(BUILD).then(route);
+loadSpots(BUILD).then(route).then(() => maybePageTour());
 // 새 판 알림: 깃허브 페이지는 옛 파일을 몇 분 들고 있다. 새 판이 올라왔으면 아래에 알림을 띄우고, 누르면 새 판으로 다시 연다.
 async function checkNewBuild() {
   try {
