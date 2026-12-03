@@ -1,14 +1,14 @@
 // 첫 화면: 지구본에서 장소를 고르고(찍기·지명·주소·좌표) → 확대 전환 → 판정 카드 → 자세히 보기.
 // 지도 스타일은 하나(positron)를 쓰고 다크는 색만 바꾼다(라이트·다크에서 글씨 배치가 같다).
-import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261203214033';
-import { skillInfo } from '../engine/skill.js?v=20261203214033';
-import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261203214033';
-import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261203214033';
-import { mediaOf, photoStrip, wirePhotos } from './placemedia.js?v=20261203214033';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261203214033';
-import { startTour } from './tour.js?v=20261203214033';
-import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261203214033';
-import { metaPills, statusBanner, noJudge, areaPolygon, navLinks } from './pointmeta.js?v=20261203214033';
+import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261203214526';
+import { skillInfo } from '../engine/skill.js?v=20261203214526';
+import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261203214526';
+import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261203214526';
+import { mediaOf, photoStrip, wirePhotos } from './placemedia.js?v=20261203214526';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261203214526';
+import { startTour } from './tour.js?v=20261203214526';
+import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261203214526';
+import { metaPills, statusBanner, noJudge, areaPolygon, navLinks } from './pointmeta.js?v=20261203214526';
 
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
@@ -214,11 +214,15 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
   if (!initial && store.get('ac:welcomed') && !store.get('ac:toured') && !/[?&]intro\b/.test(location.search)) setTimeout(runTour, 1200);
   // 종목에 따라 바뀌는 지도: 별 사진이면 밤의 지구
   // 밤 지구본(밤 위성 불빛 + 보라 점): 별 사진 하나만 골랐을 때 저절로. 섞어 고르면 보통 지구본이고 "밤 불빛" 단추로 켠다.
+  // PC: 광해 범례는 '언제 가요?' 버튼 바로 아래(제목 크기가 화면마다 달라 고정 위치면 겹친다)
+  const placeLegend = () => { const lg = $('.h2-legend'), h = $('.h2-hero'); if (!lg || !h) return; lg.style.top = innerWidth >= 760 ? `${Math.round(h.getBoundingClientRect().bottom - app.getBoundingClientRect().top + 8)}px` : ''; };
+  addEventListener('resize', placeLegend); document.fonts?.ready.then(placeLegend);
   let nightPick = null;   // null = 종목에 따라 저절로, true/false = 사용자가 고름
   const autoNight = () => acts.length === 1 && acts[0].id === 'astrophoto';
   function applyAct() {
     const night = nightPick ?? autoNight();
     app.classList.toggle('night', night);
+    placeLegend();
     const nb = $('.h2-night'); nb.classList.toggle('on', night); nb.setAttribute('aria-pressed', night);
     if (!map?.getLayer('lights')) return;
     const acc = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#35d0c4';
