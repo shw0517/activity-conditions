@@ -13654,7 +13654,27 @@
     "src": "https://en.wikipedia.org/wiki/Lahinch"
    }
   ],
-  "photos": []
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Lahinch_Beach%2C_March_2012.JPG/960px-Lahinch_Beach%2C_March_2012.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Lahinch_Beach,_March_2012.JPG",
+    "author": "Lukemcurley",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "caption": "라힌치 해변 (2012년 3월)",
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Beach_Front_at_Lehinch_-_panoramio.jpg/960px-Beach_Front_at_Lehinch_-_panoramio.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Beach_Front_at_Lehinch_-_panoramio.jpg",
+    "author": "Lobster1",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "caption": "라힌치 해변가 (0.7km)",
+    "km": 0.7,
+    "focus": "50% 50%"
+   }
+  ]
  },
  "unstad-lofoten": {
   "highlights": [
@@ -13721,7 +13741,26 @@
     "src": "https://en.wikipedia.org/wiki/Biarritz"
    }
   ],
-  "photos": []
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/Biarritz-Plage-de-la-Cote-des-Basques-Sauveteurs-byRundvald.jpg/960px-Biarritz-Plage-de-la-Cote-des-Basques-Sauveteurs-byRundvald.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Biarritz-Plage-de-la-Cote-des-Basques-Sauveteurs-byRundvald.jpg",
+    "author": "Rundvald",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "비아리츠 코트 데 바스크 해변의 구조대와 해수욕객",
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Biarritz_Panorama.jpg/960px-Biarritz_Panorama.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Biarritz_Panorama.jpg",
+    "author": "Anagy",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "비아리츠 해변 파노라마",
+    "focus": "50% 50%"
+   }
+  ]
  },
  "zenobia-wreck": {
   "highlights": [
@@ -13742,7 +13781,28 @@
     "src": "https://en.wikipedia.org/wiki/MS_Zenobia"
    }
   ],
-  "photos": []
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Larnaka_Sunrise_-_panoramio.jpg/960px-Larnaka_Sunrise_-_panoramio.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Larnaka_Sunrise_-_panoramio.jpg",
+    "author": "Tanya Dedyukhina",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "caption": "라르나카 해안의 일출 (1.6km)",
+    "km": 1.6,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Spiaggia_a_fine_stagione.JPG/960px-Spiaggia_a_fine_stagione.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Spiaggia_a_fine_stagione.JPG",
+    "author": "Pinotto42",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "caption": "라르나카 맥켄지 해변 (1.4km)",
+    "km": 1.4,
+    "focus": "50% 50%"
+   }
+  ]
  },
  "cirkewwa-malta": {
   "highlights": [
@@ -13857,7 +13917,26 @@
     "src": "https://en.wikipedia.org/wiki/Christ_of_the_Abyss"
    }
   ],
-  "photos": []
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/Abadia_de_San_Fruttuoso_%28Camogli%29_y_Torre_Doria.jpg/960px-Abadia_de_San_Fruttuoso_%28Camogli%29_y_Torre_Doria.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Abadia_de_San_Fruttuoso_(Camogli)_y_Torre_Doria.jpg",
+    "author": "Yazle",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "caption": "산 프루투오소 수도원과 도리아 탑",
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Porto_di_San_Fruttuoso.jpg/960px-Porto_di_San_Fruttuoso.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Porto_di_San_Fruttuoso.jpg",
+    "author": "Davide Mauro",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "산 프루투오소 항",
+    "focus": "50% 50%"
+   }
+  ]
  },
  "vis-island-diving": {
   "highlights": [
@@ -13882,7 +13961,17 @@
    "t": "다이빙 시즌 4월 중순~10월 중순 · 수면 수온 약 20~28°C, 용승으로 깊은 곳은 더 차가워 드라이슈트 권장",
    "src": "https://dan.org/alert-diver/article/vis-island-croatia/"
   },
-  "photos": []
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/J32_479_Vis%2C_S%C3%BCdk%C3%BCste.jpg/960px-J32_479_Vis%2C_S%C3%BCdk%C3%BCste.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:J32_479_Vis,_S%C3%BCdk%C3%BCste.jpg",
+    "author": "Falk2",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "비스 섬 남쪽 해안",
+    "focus": "50% 50%"
+   }
+  ]
  },
  "ustica-marine-reserve": {
   "highlights": [
@@ -13977,7 +14066,17 @@
     "src": "https://en.wikipedia.org/wiki/Princess_Alice_Bank"
    }
   ],
-  "photos": []
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Plong%C3%A9e_sur_le_banc_Princesse_Alice.jpg/960px-Plong%C3%A9e_sur_le_banc_Princesse_Alice.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Plong%C3%A9e_sur_le_banc_Princesse_Alice.jpg",
+    "author": "Waielbi",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "caption": "프린세스 앨리스 뱅크 정상부 다이빙",
+    "focus": "50% 50%"
+   }
+  ]
  },
  "villefranche-freediving": {
   "highlights": [
@@ -13998,7 +14097,28 @@
     "src": "https://alchemy.gr/blogs/news/freediving-in-nice-france"
    }
   ],
-  "photos": []
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Mobeye-%C3%89t%C3%A9DesVilles-Villefranche-sur-Mer-39.jpg/960px-Mobeye-%C3%89t%C3%A9DesVilles-Villefranche-sur-Mer-39.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Mobeye-%C3%89t%C3%A9DesVilles-Villefranche-sur-Mer-39.jpg",
+    "author": "StelliAngel",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "caption": "빌프랑슈쉬르메르 만과 항구",
+    "km": 0.1,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Villefranche_sur_Mer_harbor_-_panoramio.jpg/960px-Villefranche_sur_Mer_harbor_-_panoramio.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Villefranche_sur_Mer_harbor_-_panoramio.jpg",
+    "author": "Art Anderson",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "caption": "빌프랑슈쉬르메르 항구",
+    "km": 0.1,
+    "focus": "50% 50%"
+   }
+  ]
  },
  "kas-freediving": {
   "highlights": [
@@ -14073,7 +14193,28 @@
     "src": "https://www.soca-valley.com/en/in-search-of-adventure/activities/in-the-air/2021011817112542/"
    }
   ],
-  "photos": []
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Paraglider_landing_%2830074988668%29.jpg/960px-Paraglider_landing_%2830074988668%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Paraglider_landing_(30074988668).jpg",
+    "author": "Jernej Furman from Maribor, Slovenia",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "caption": "보베츠 인근 패러글라이더 착륙 (0.4km)",
+    "km": 0.4,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Vrh_Jereb%C4%8Deve%2C_Kanin-Sella_Nevea_Ski_Resort.jpg/960px-Vrh_Jereb%C4%8Deve%2C_Kanin-Sella_Nevea_Ski_Resort.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Vrh_Jereb%C4%8Deve,_Kanin-Sella_Nevea_Ski_Resort.jpg",
+    "author": "Herzi Pinki",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "카닌-셀라 네베아 스키장 정상부 (0km)",
+    "km": 0.0,
+    "focus": "50% 50%"
+   }
+  ]
  },
  "annecy-forclaz-paragliding": {
   "highlights": [
@@ -14333,7 +14474,28 @@
     "src": "https://en.wikipedia.org/wiki/Kerry_International_Dark-Sky_Reserve"
    }
   ],
-  "photos": []
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Waterville_Beach_%26_Ballinskelligs_Bay%2C_Ring_of_Kerry_%28506540%29_%2828026002485%29.jpg/960px-Waterville_Beach_%26_Ballinskelligs_Bay%2C_Ring_of_Kerry_%28506540%29_%2828026002485%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Waterville_Beach_%26_Ballinskelligs_Bay,_Ring_of_Kerry_(506540)_(28026002485).jpg",
+    "author": "Robert Linsdell from St. Andrews, Canada",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "caption": "워터빌 해변과 발린스켈릭스 만 (2.9km)",
+    "km": 2.9,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Way_down_to_the_beach%2C_Waterville_-_geograph.org.uk_-_5952656.jpg/960px-Way_down_to_the_beach%2C_Waterville_-_geograph.org.uk_-_5952656.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Way_down_to_the_beach,_Waterville_-_geograph.org.uk_-_5952656.jpg",
+    "author": "Humphrey Bolton",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "caption": "워터빌 해변 가는 길 (2.9km)",
+    "km": 2.9,
+    "focus": "50% 50%"
+   }
+  ]
  },
  "pic-du-midi-dark-sky": {
   "highlights": [
@@ -14384,7 +14546,28 @@
     "src": "https://en.wikipedia.org/wiki/Brecon_Beacons_National_Park"
    }
   ],
-  "photos": []
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Streams_and_valleys_-_geograph.org.uk_-_6419009.jpg/960px-Streams_and_valleys_-_geograph.org.uk_-_6419009.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Streams_and_valleys_-_geograph.org.uk_-_6419009.jpg",
+    "author": "Alan Hughes",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "caption": "브레콘 비콘스 계곡과 개울 (1.7km)",
+    "km": 1.7,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Afon_y_Waun_-_geograph.org.uk_-_3167165.jpg/960px-Afon_y_Waun_-_geograph.org.uk_-_3167165.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Afon_y_Waun_-_geograph.org.uk_-_3167165.jpg",
+    "author": "Alan Bowring",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "caption": "아본 이 와운 (1.8km)",
+    "km": 1.8,
+    "focus": "50% 50%"
+   }
+  ]
  },
  "alqueva-dark-sky": {
   "highlights": [
@@ -14497,7 +14680,28 @@
    "t": "경험자·가이드 동반 등산은 6월 중순~9월 중순 (눈 녹는 시기에 따라 다름) · 9월 말~6월은 보통 눈·얼음 · 여름엔 10시 전 출발, 9월엔 8시 전 출발 권장",
    "src": "https://en.wikipedia.org/wiki/Trolltunga"
   },
-  "photos": []
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Trolltunga%2C_Odda%2C_Norway_%28Unsplash_Xj8TdoAbmos%29.jpg/960px-Trolltunga%2C_Odda%2C_Norway_%28Unsplash_Xj8TdoAbmos%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Trolltunga,_Odda,_Norway_(Unsplash_Xj8TdoAbmos).jpg",
+    "author": "Wolf Vandierendonck wolf_",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "caption": "트롤퉁가 바위",
+    "km": 0.2,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/View_of_Trolltunga_from_the_air_in_early_October.jpg/960px-View_of_Trolltunga_from_the_air_in_early_October.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:View_of_Trolltunga_from_the_air_in_early_October.jpg",
+    "author": "Midhun Subhash",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "caption": "트롤퉁가 항공 사진",
+    "km": 0.2,
+    "focus": "50% 50%"
+   }
+  ]
  },
  "reinebringen": {
   "highlights": [
@@ -14560,7 +14764,28 @@
     "src": "https://en.wikipedia.org/wiki/Tour_du_Mont_Blanc"
    }
   ],
-  "photos": []
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Ogiven_auf_dem_Mer_de_Glace.jpg/960px-Ogiven_auf_dem_Mer_de_Glace.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Ogiven_auf_dem_Mer_de_Glace.jpg",
+    "author": "Günter Seggebäing",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "caption": "몽블랑 산군 메르 드 글라스 빙하 (1.6km)",
+    "km": 1.6,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Cima_Monte_Bianco.jpg/960px-Cima_Monte_Bianco.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Cima_Monte_Bianco.jpg",
+    "author": "Serberg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "caption": "몽블랑 정상 (2km, 같은 몽블랑 산군)",
+    "km": 2.0,
+    "focus": "50% 50%"
+   }
+  ]
  },
  "tre-cime-lavaredo": {
   "highlights": [
@@ -14581,7 +14806,28 @@
     "src": "https://en.wikipedia.org/wiki/Tre_Cime_di_Lavaredo"
    }
   ],
-  "photos": []
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Tre_Cimes_%28145137477%29.jpeg/960px-Tre_Cimes_%28145137477%29.jpeg",
+    "page": "https://commons.wikimedia.org/wiki/File:Tre_Cimes_(145137477).jpeg",
+    "author": "Ramon",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "caption": "트레 치메 디 라바레도",
+    "km": 0.3,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Trail_to_Rifugio_Lavaredo.jpg/960px-Trail_to_Rifugio_Lavaredo.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Trail_to_Rifugio_Lavaredo.jpg",
+    "author": "Tiia Monto",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "caption": "리파주 라바레도 가는 길 (0.8km)",
+    "km": 0.8,
+    "focus": "50% 50%"
+   }
+  ]
  },
  "snowdon": {
   "highlights": [
@@ -14606,7 +14852,28 @@
     "src": "https://en.wikipedia.org/wiki/Snowdon"
    }
   ],
-  "photos": []
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Panorama_at_summit_of_Mount_Snowdon_%2821261572053%29.jpg/960px-Panorama_at_summit_of_Mount_Snowdon_%2821261572053%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Panorama_at_summit_of_Mount_Snowdon_(21261572053).jpg",
+    "author": "Takver from Australia",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "caption": "스노든 정상 파노라마",
+    "km": 0.0,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Snowdon_landscape_photography_%28Unsplash%29.jpg/960px-Snowdon_landscape_photography_%28Unsplash%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Snowdon_landscape_photography_(Unsplash).jpg",
+    "author": "Joshua Harvey josharvey",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "caption": "스노든 풍경",
+    "km": 0.0,
+    "focus": "50% 50%"
+   }
+  ]
  },
  "picos-de-europa": {
   "highlights": [
@@ -14669,7 +14936,27 @@
    "t": "보통 6월 중순~9월 중순 개방 (눈·날씨에 따라 다름) · 7~8월이 가장 안정적, 7월 말~8월 초가 가장 안전한 시기 · 6월은 눈과 불어난 물, 9월 말은 이른 겨울 날씨 가능",
    "src": "https://www.roughguides.com/iceland/how-to-hike-laugavegur-trail/"
   },
-  "photos": []
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Hattfell_from_Laugavegur_hiking_trail%2C_Iceland_12.jpg/960px-Hattfell_from_Laugavegur_hiking_trail%2C_Iceland_12.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Hattfell_from_Laugavegur_hiking_trail,_Iceland_12.jpg",
+    "author": "Michal Klajban",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "라우가베구르 트레일에서 본 하트펠",
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Landscape_during_Laugavegur_hiking_trail_2.jpg/960px-Landscape_during_Laugavegur_hiking_trail_2.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Landscape_during_Laugavegur_hiking_trail_2.jpg",
+    "author": "Chmee2/Valtameri",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "caption": "라우가베구르 트레일 풍경 (7km)",
+    "km": 7.1,
+    "focus": "50% 50%"
+   }
+  ]
  },
  "abisko-kungsleden": {
   "highlights": [
@@ -14732,7 +15019,28 @@
     "src": "https://ulysse.com/news/gr20-2026-reservation-prix-nouvelles-regles"
    }
   ],
-  "photos": []
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Gr-20-calvi-to-ortu-di-u-piobbu-06.jpg/960px-Gr-20-calvi-to-ortu-di-u-piobbu-06.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Gr-20-calvi-to-ortu-di-u-piobbu-06.jpg",
+    "author": "MartinThoma",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "caption": "GR20 칼비/칼렌차나에서 오르투 디 우 피오부 산장 구간 (1km)",
+    "km": 1.1,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Calenzana_vallon_de_Frintogna.jpg/960px-Calenzana_vallon_de_Frintogna.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Calenzana_vallon_de_Frintogna.jpg",
+    "author": "Pierre Bona",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "caption": "칼렌차나 프린토냐 계곡 (1.3km)",
+    "km": 1.3,
+    "focus": "50% 50%"
+   }
+  ]
  },
  "cinque-terre-trails": {
   "highlights": [
@@ -14971,7 +15279,28 @@
    "t": "앵커·킬러 포인트는 10~3월 (앵커는 깨끗한 북서 너울·오프쇼어 바람·중간 조수, 킬러는 약 5ft 이상 겨울 너울) · 해시 포인트는 연중",
    "src": "https://www.sun-trails.com/morocco-travel-experiences/where-to-surf-morocco/"
   },
-  "photos": []
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Taghazout_coast_-_2026-02-02_03.jpg/960px-Taghazout_coast_-_2026-02-02_03.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Taghazout_coast_-_2026-02-02_03.jpg",
+    "author": "瑞丽江的河水",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "타가주트 해안",
+    "km": 0.1,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/HAI1.jpg/960px-HAI1.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:HAI1.jpg",
+    "author": "Hicham151",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "타가주트 해변",
+    "km": 0.3,
+    "focus": "50% 50%"
+   }
+  ]
  },
  "imsouane-the-bay": {
   "highlights": [
@@ -15088,7 +15417,18 @@
    "t": "남서 너울에 가장 좋고 남~남동풍이 적합, 큰 너울이 올 때마다 연중 가능 · 가이드는 4~10월을 서핑 시즌으로 소개",
    "src": "http://en.wannasurf.com/spot/Africa/Reunion/Saint_Leu/"
   },
-  "photos": []
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/St-Leu.jpg/960px-St-Leu.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:St-Leu.jpg",
+    "author": "Adie090291",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "생르 해변 (0.3km)",
+    "km": 0.3,
+    "focus": "50% 50%"
+   }
+  ]
  },
  "reunion-saint-leu-paragliding": {
   "highlights": [
@@ -15113,7 +15453,18 @@
    "t": "연중 비행 가능 · 서·남서 해안이 조건 가장 좋음",
    "src": "https://www.checkyeti.com/blog/fr/parapente-la-reunion-tout-savoir"
   },
-  "photos": []
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/St-Leu.jpg/960px-St-Leu.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:St-Leu.jpg",
+    "author": "Adie090291",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "생르 해변 (3.6km, 같은 생르 지역)",
+    "km": 3.6,
+    "focus": "50% 50%"
+   }
+  ]
  },
  "skydive-dubai-desert": {
   "highlights": [
@@ -15385,7 +15736,28 @@
     "src": "https://www.capetownetc.com/things-to-do-cape-town/the-ultimate-guide-to-hiking-table-mountain/"
    }
   ],
-  "photos": []
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/View_from_near_the_top_of_the_Platteklip_Gorge_trail%2C_Table_Mountain_in_Cape_Town%2C_South_Africa_05.jpg/960px-View_from_near_the_top_of_the_Platteklip_Gorge_trail%2C_Table_Mountain_in_Cape_Town%2C_South_Africa_05.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:View_from_near_the_top_of_the_Platteklip_Gorge_trail,_Table_Mountain_in_Cape_Town,_South_Africa_05.jpg",
+    "author": "Lovemedead",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "플래터클립 협곡 등산로 정상 부근에서 본 풍경 (0.15km)",
+    "km": 0.1,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Table_mountainview.jpg/960px-Table_mountainview.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Table_mountainview.jpg",
+    "author": "Margott",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "테이블마운틴 정상에서 본 풍경 (0.16km)",
+    "km": 0.2,
+    "focus": "50% 50%"
+   }
+  ]
  },
  "tofo-mozambique": {
   "highlights": [
@@ -15506,7 +15878,27 @@
    "t": "11월·3월 바다가 가장 잔잔하고 시야 최대 · 연중 다이빙 가능",
    "src": "https://en.wikipedia.org/wiki/Mnemba_Island"
   },
-  "photos": []
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Mnemba_Atoll.jpg/960px-Mnemba_Atoll.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Mnemba_Atoll.jpg",
+    "author": "I've Got It On Film!",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "caption": "음네바 환초 다이빙",
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Mnemba.jpg/960px-Mnemba.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Mnemba.jpg",
+    "author": "Oogstweg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "음네바 섬 (2.7km)",
+    "km": 2.7,
+    "focus": "50% 50%"
+   }
+  ]
  },
  "nosy-tanikely": {
   "highlights": [
@@ -15946,7 +16338,18 @@
    "t": "오션딕 화이트팁은 9/10~12월이 가장 안정적 · 수온 6~9월 약 28°C, 10~12월 24~26°C, 1~3월 약 22°C · 시야 보통 20~30m",
    "src": "https://www.liveaboard.com/diving/egypt/elphinstone?cid=7116"
   },
-  "photos": []
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Carcharhinus_longimanus_334402825.jpg/960px-Carcharhinus_longimanus_334402825.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Carcharhinus_longimanus_334402825.jpg",
+    "author": "Daniel Benák",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "caption": "엘핀스톤 리프 부근에서 관찰된 흰동가리상어 (iNaturalist, 1km)",
+    "km": 1.0,
+    "focus": "50% 50%"
+   }
+  ]
  },
  "brothers-islands": {
   "highlights": [
@@ -16057,7 +16460,28 @@
     "src": "https://www.omanobserver.om/article/19781/Main/daymaniyat-islands-new-guidelines-for-visitors-activities"
    }
   ],
-  "photos": []
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Dimaniyat_Islands_2.jpg/960px-Dimaniyat_Islands_2.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Dimaniyat_Islands_2.jpg",
+    "author": "Wusel007",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "다이마니야트 제도",
+    "km": 1.0,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Limestone_rocks_in_Al_Dimaniyyat_Islands_Nature_Reserve_in_Oman_%2853698184390%29.jpg/960px-Limestone_rocks_in_Al_Dimaniyyat_Islands_Nature_Reserve_in_Oman_%2853698184390%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Limestone_rocks_in_Al_Dimaniyyat_Islands_Nature_Reserve_in_Oman_(53698184390).jpg",
+    "author": "\"dronepicr\"",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "caption": "다이마니야트 제도 자연보호구역의 석회암 바위 (0.8km)",
+    "km": 0.8,
+    "focus": "50% 50%"
+   }
+  ]
  },
  "jebel-shams-balcony-walk": {
   "highlights": [
@@ -16128,7 +16552,28 @@
    "t": "남반구 겨울인 5/1~9/16에만 트레킹 허용",
    "src": "https://en.wikipedia.org/wiki/Fish_River_Canyon"
   },
-  "photos": []
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Fish_river_canyon-2159_-_Flickr_-_Ragnhild_%26_Neil_Crawford.jpg/960px-Fish_river_canyon-2159_-_Flickr_-_Ragnhild_%26_Neil_Crawford.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Fish_river_canyon-2159_-_Flickr_-_Ragnhild_%26_Neil_Crawford.jpg",
+    "author": "Ragnhild&Neil Crawford from Sweden",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "caption": "피시리버 캐니언 (2.4km)",
+    "km": 2.4,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Fish_River_Canyon%2C_Namibia_-_panoramio.jpg/960px-Fish_River_Canyon%2C_Namibia_-_panoramio.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Fish_River_Canyon,_Namibia_-_panoramio.jpg",
+    "author": "Martin Tuchscherer",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "caption": "피시리버 캐니언 (2.9km)",
+    "km": 2.9,
+    "focus": "50% 50%"
+   }
+  ]
  },
  "skydive-swakopmund": {
   "highlights": [
@@ -16174,7 +16619,28 @@
    "t": "봄(특히 4~5월)이 적기, 9~10월도 좋음 · 6~8월 매우 더움 · 11~4월 겨울 등반은 눈·얼음으로 크램폰·아이스액스 등 기술 필요",
    "src": "https://www.mountainiq.com/guides/climb-mount-toubkal"
   },
-  "photos": []
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Imlil_and_its_valley_and_way_to_Jbel_Toubkal_01.jpg/960px-Imlil_and_its_valley_and_way_to_Jbel_Toubkal_01.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Imlil_and_its_valley_and_way_to_Jbel_Toubkal_01.jpg",
+    "author": "Erokhin",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "이믈릴 계곡과 투브칼로 가는 길",
+    "km": 0.1,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Imlil_village%2C_High_Atlas_Mountains.jpg/960px-Imlil_village%2C_High_Atlas_Mountains.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Imlil_village,_High_Atlas_Mountains.jpg",
+    "author": "Mounir Neddi",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "이믈릴 마을, 하이아틀라스 (0.7km)",
+    "km": 0.7,
+    "focus": "50% 50%"
+   }
+  ]
  },
  "watamu-malindi-kenya": {
   "highlights": [
@@ -16375,7 +16841,28 @@
     "src": "https://m.thepaper.cn/newsDetail_forward_22292320"
    }
   ],
-  "photos": []
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Rock_spires_at_Zhangjiajie%2C_Hunan%2C_China_2004_-_panoramio.jpg/960px-Rock_spires_at_Zhangjiajie%2C_Hunan%2C_China_2004_-_panoramio.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Rock_spires_at_Zhangjiajie,_Hunan,_China_2004_-_panoramio.jpg",
+    "author": "Raymond M. Coveney, …",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "caption": "장가계의 바위 봉우리들 (0.1km)",
+    "km": 0.1,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Wulingyuan_1.jpg/960px-Wulingyuan_1.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Wulingyuan_1.jpg",
+    "author": "Filipe Fortes from New York, United States",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "caption": "우링위안 (0.4km)",
+    "km": 0.4,
+    "focus": "50% 50%"
+   }
+  ]
  },
  "nijibetsu-auto-camp": {
   "highlights": [
@@ -16430,7 +16917,28 @@
     "src": "https://dtinews.dantri.com.vn/print/20240614210452070.htm"
    }
   ],
-  "photos": []
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Hon_Mun_island_%28H%C3%B2n_Mun%29%2C_Cam_Ranh%2C_Nha_Trang%2C_Vi%E1%BB%87t_Nam_20140518_105634_%28taken_with_Samsung_Galaxy_Note_3%29.jpg/960px-Hon_Mun_island_%28H%C3%B2n_Mun%29%2C_Cam_Ranh%2C_Nha_Trang%2C_Vi%E1%BB%87t_Nam_20140518_105634_%28taken_with_Samsung_Galaxy_Note_3%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Hon_Mun_island_(H%C3%B2n_Mun),_Cam_Ranh,_Nha_Trang,_Vi%E1%BB%87t_Nam_20140518_105634_(taken_with_Samsung_Galaxy_Note_3).jpg",
+    "author": "Nguyen Hung Vu",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "caption": "혼문섬 해변 (1.4km)",
+    "km": 1.4,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Panorama_of_V%E1%BB%8Bnh_Nha_Trang_coastline.jpg/960px-Panorama_of_V%E1%BB%8Bnh_Nha_Trang_coastline.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Panorama_of_V%E1%BB%8Bnh_Nha_Trang_coastline.jpg",
+    "author": "Tony24986",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "나짱 만 해안 풍경 (1.4km)",
+    "km": 1.4,
+    "focus": "50% 50%"
+   }
+  ]
  },
  "south-ari-atoll": {
   "highlights": [
@@ -16675,7 +17183,28 @@
    "t": "7~9월 밍크고래 조우 피크 시즌",
    "src": "https://divernet.com/world-dives/amazing-agincourt-ribbon-reefs/"
   },
-  "photos": []
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/Agincourt_Reef%2C_Great_Barrier_Reef%2C_Queensland_-_panoramio_%2861%29.jpg/960px-Agincourt_Reef%2C_Great_Barrier_Reef%2C_Queensland_-_panoramio_%2861%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Agincourt_Reef,_Great_Barrier_Reef,_Queensland_-_panoramio_(61).jpg",
+    "author": "Bob Linsdell",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "caption": "애진코트 리프 (5.3km, 같은 산호초 지대)",
+    "km": 5.3,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Agincourt_Reef%2C_Great_Barrier_Reef%2C_Queensland_%28483825%29_%289440789385%29.jpg/960px-Agincourt_Reef%2C_Great_Barrier_Reef%2C_Queensland_%28483825%29_%289440789385%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Agincourt_Reef,_Great_Barrier_Reef,_Queensland_(483825)_(9440789385).jpg",
+    "author": "Robert Linsdell from St. Andrews, Canada",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "caption": "애진코트 리프 (5.3km, 같은 산호초 지대)",
+    "km": 5.3,
+    "focus": "50% 50%"
+   }
+  ]
  },
  "byron-bay-the-pass": {
   "highlights": [
@@ -16826,7 +17355,28 @@
     "src": "https://en.wikipedia.org/wiki/Moalboal"
    }
   ],
-  "photos": []
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Pescador_Island_%28Unsplash%29.jpg/960px-Pescador_Island_%28Unsplash%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Pescador_Island_(Unsplash).jpg",
+    "author": "Ken Suarez kensuarez",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "caption": "모알보알 페스카도르 섬 (3.6km)",
+    "km": 3.6,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Moalboal_2025-07-04_001.jpg/960px-Moalboal_2025-07-04_001.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Moalboal_2025-07-04_001.jpg",
+    "author": "Martin Michlmayr",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "모알보알 풍경 (0.8km)",
+    "km": 0.8,
+    "focus": "50% 50%"
+   }
+  ]
  },
  "green-island-diving": {
   "highlights": [
@@ -17002,7 +17552,18 @@
     "src": "https://en.wikipedia.org/wiki/Terelj"
    }
   ],
-  "photos": []
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Krajobraz_w_Parku_Narodowym_Gorchi-Tereld%C5%BC_33.JPG/960px-Krajobraz_w_Parku_Narodowym_Gorchi-Tereld%C5%BC_33.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Krajobraz_w_Parku_Narodowym_Gorchi-Tereld%C5%BC_33.JPG",
+    "author": "Marcin Konsek",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "고르히-테를지 국립공원 풍경 (1km)",
+    "km": 1.0,
+    "focus": "50% 50%"
+   }
+  ]
  },
  "fansipan-tram-ton": {
   "highlights": [
@@ -17908,7 +18469,28 @@
     "src": "https://www.vatnajokulsthjodgardur.is/en/drone-rules"
    }
   ],
-  "photos": []
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Skaftafellsj%C3%B6kull_panorama.jpg/960px-Skaftafellsj%C3%B6kull_panorama.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Skaftafellsj%C3%B6kull_panorama.jpg",
+    "author": "Óðinn",
+    "license": "CC BY-SA 2.5 ca",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/ca/deed.en",
+    "caption": "스카프타펠스외퀴들 빙하 파노라마 (4.3km)",
+    "km": 4.3,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Glacier_view_in_Skaftafell_N.P._-_Iceland_-_panoramio.jpg/960px-Glacier_view_in_Skaftafell_N.P._-_Iceland_-_panoramio.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Glacier_view_in_Skaftafell_N.P._-_Iceland_-_panoramio.jpg",
+    "author": "diego_cue",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "caption": "스카프타펠 국립공원 빙하 전경 (2.5km)",
+    "km": 2.5,
+    "focus": "50% 50%"
+   }
+  ]
  },
  "airfield-hwaseong-skynuri": {
   "highlights": [
@@ -18055,7 +18637,28 @@
     "src": "https://pelago.com/articles/best-paragliding-spots-in-bali"
    }
   ],
-  "photos": []
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/Sunset_at_Pandawa_beach.jpg/960px-Sunset_at_Pandawa_beach.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Sunset_at_Pandawa_beach.jpg",
+    "author": "Ikeforwiki",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "caption": "인근 판다와 해변의 일몰 (1.5km, 같은 반도)",
+    "km": 1.5,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Pandawa_Beach%2C_Bali%2C_Indonesia_-_panoramio.jpg/960px-Pandawa_Beach%2C_Bali%2C_Indonesia_-_panoramio.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Pandawa_Beach,_Bali,_Indonesia_-_panoramio.jpg",
+    "author": "Rudi M",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "caption": "판다와 해변 (1.7km, 같은 반도)",
+    "km": 1.7,
+    "focus": "50% 50%"
+   }
+  ]
  },
  "gajisan-miryang": {
   "highlights": [
@@ -18154,7 +18757,18 @@
    "t": "연중 다이빙 가능 · 수온 여름 약 29°C, 겨울 23°C 이상 · 맑을 때 시야 20m 이상 · 11~12월은 허우스 리프가 북쪽 너울을 피하기 좋음",
    "src": "https://www.twosevenths.com/en/outdoors/diving-top10/"
   },
-  "photos": []
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/%E5%B0%8F%E7%90%89%E7%90%83%E5%A4%A7%E7%A6%8F%E6%BC%81%E6%B8%AF.jpg/960px-%E5%B0%8F%E7%90%89%E7%90%83%E5%A4%A7%E7%A6%8F%E6%BC%81%E6%B8%AF.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:%E5%B0%8F%E7%90%89%E7%90%83%E5%A4%A7%E7%A6%8F%E6%BC%81%E6%B8%AF.jpg",
+    "author": "Outlookxp",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "샤오류추 다푸 항 (0.14km)",
+    "km": 0.1,
+    "focus": "50% 50%"
+   }
+  ]
  },
  "kenting-houbihu": {
   "highlights": [
@@ -18253,7 +18867,17 @@
    "t": "연중 다이빙 가능 · 6월 중순~9월 바람 강할 수 있고 10~11월이 보통 가장 잔잔 · 수온 28~30°C",
    "src": "https://www.diveplanit.com/indonesia/raja-ampat"
   },
-  "photos": []
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Kipas_laut_di_Misool%2C_RajaAmpat.jpg/960px-Kipas_laut_di_Misool%2C_RajaAmpat.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Kipas_laut_di_Misool,_RajaAmpat.jpg",
+    "author": "Rizalubun",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "미솔의 부채산호(고르고니언)",
+    "focus": "50% 50%"
+   }
+  ]
  },
  "komodo-batu-bolong": {
   "highlights": [
@@ -18270,7 +18894,18 @@
     "src": "https://en.wikipedia.org/wiki/Komodo_National_Park"
    }
   ],
-  "photos": []
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Komodo_%2850399081236%29.jpg/960px-Komodo_%2850399081236%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Komodo_(50399081236).jpg",
+    "author": "Nina R from Africa",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "caption": "코모도 섬 (0.1km)",
+    "km": 0.1,
+    "focus": "50% 50%"
+   }
+  ]
  },
  "amed": {
   "highlights": [
@@ -18474,7 +19109,27 @@
    "t": "고래상어 3~7월(4~5월 최적) · 혹등고래 6~10월 · 수온 12~2월 27~30°C, 3~5월 24~27°C, 겨울 18~24°C, 봄 22~26°C",
    "src": "https://world.dan.org/alert-diver/article/ningaloo-reef/"
   },
-  "photos": []
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Cape_Range_National_Park_and_Ningaloo_Reef_from_the_air.jpg/960px-Cape_Range_National_Park_and_Ningaloo_Reef_from_the_air.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Cape_Range_National_Park_and_Ningaloo_Reef_from_the_air.jpg",
+    "author": "Andrew Turner",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "케이프 레인지 국립공원과 닝갈루 리프 항공 사진",
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/00_0775_K%C3%BCste_-_Ningaloo_Reef%2C_Western_Australia.jpg/960px-00_0775_K%C3%BCste_-_Ningaloo_Reef%2C_Western_Australia.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:00_0775_K%C3%BCste_-_Ningaloo_Reef,_Western_Australia.jpg",
+    "author": "W. Bulach",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "같은 닝갈루 해양공원 안의 남쪽 산호초 해안(이곳에서 약 135km)",
+    "km": 134.6,
+    "focus": "50% 50%"
+   }
+  ]
  },
  "byeonsan": {
   "highlights": [
@@ -18712,7 +19367,18 @@
    "t": "봄 노래미·도다리·볼락 · 여름·가을 감성돔·고등어·농어·벵에돔·참돔(가을 삼치 추가) · 겨울 노래미·농어·볼락·학공치",
    "src": "https://www.badatime.com/21/spots"
   },
-  "photos": []
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Aerial_View_of_Oedo.jpg/960px-Aerial_View_of_Oedo.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Aerial_View_of_Oedo.jpg",
+    "author": "NabinMewahang",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "거제 외도 항공 사진 (4.4km, 같은 거제도)",
+    "km": 4.4,
+    "focus": "50% 50%"
+   }
+  ]
  },
  "mijo-namhae": {
   "highlights": [
@@ -18915,5 +19581,19 @@
    }
   ],
   "photos": []
+ },
+ "geoje": {
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Aerial_View_of_Oedo.jpg/960px-Aerial_View_of_Oedo.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Aerial_View_of_Oedo.jpg",
+    "author": "NabinMewahang",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "거제 외도 항공 사진 (3.6km, 같은 거제도)",
+    "km": 3.6,
+    "focus": "50% 50%"
+   }
+  ]
  }
 }
