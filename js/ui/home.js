@@ -1,13 +1,13 @@
 // 첫 화면: 지구본에서 장소를 고르고(찍기·지명·주소·좌표) → 확대 전환 → 판정 카드 → 자세히 보기.
 // 지도 스타일은 하나(positron)를 쓰고 다크는 색만 바꾼다(라이트·다크에서 글씨 배치가 같다).
-import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261203152738';
-import { skillInfo } from '../engine/skill.js?v=20261203152738';
-import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261203152738';
-import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261203152738';
-import { mediaOf, photoStrip, wirePhotos } from './placemedia.js?v=20261203152738';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261203152738';
-import { startTour } from './tour.js?v=20261203152738';
-import { metaPills, statusBanner, noJudge, areaPolygon } from './pointmeta.js?v=20261203152738';
+import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261203152933';
+import { skillInfo } from '../engine/skill.js?v=20261203152933';
+import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261203152933';
+import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261203152933';
+import { mediaOf, photoStrip, wirePhotos } from './placemedia.js?v=20261203152933';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261203152933';
+import { startTour } from './tour.js?v=20261203152933';
+import { metaPills, statusBanner, noJudge, areaPolygon } from './pointmeta.js?v=20261203152933';
 
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
@@ -262,7 +262,11 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     map.on('moveend', () => { const c = map.getCenter(); if (map.isStyleLoaded() && inKR(c.lng, c.lat) !== map.__kr) { paint(map, dark()); delete app.dataset.nightLabels; applyAct(); } });
     // 손가락·마우스가 닿는 순간(지도보다 먼저, 잡는 단계에서) 회전을 멈춘다. 떼고 6초 뒤 다시.
     const box = map.getCanvasContainer();
-    ['pointerdown', 'touchstart', 'wheel', 'mousedown'].forEach(ev => box.addEventListener(ev, () => { userBusy = true; pauseSpin(); }, { passive: true, capture: true }));
+    // 지구본 밖(우주)인지: 화면 좌표가 지구본 원 바깥이면 true(확대해서 지구본이 화면을 채우면 항상 false)
+    const inSpace = ev => { if (map.getZoom() >= 3) return false; const t = ev.touches?.[0] || ev, rc = box.getBoundingClientRect(), c = map.project(map.getCenter()), r = 512 * 2 ** map.getZoom() / (2 * Math.PI); return Math.hypot(t.clientX - rc.left - c.x, t.clientY - rc.top - c.y) > r * 0.97; };
+    // 우주를 누르면: 회전도 안 멈추고, 두 번 눌러도 확대하지 않는다(지구본 위에서는 두 번 눌러 확대 그대로)
+    ['pointerdown', 'touchstart', 'mousedown'].forEach(ev => box.addEventListener(ev, e => { const sp = inSpace(e); if (sp) map.doubleClickZoom.disable(); else { map.doubleClickZoom.enable(); userBusy = true; pauseSpin(); } }, { passive: true, capture: true }));
+    box.addEventListener('wheel', () => { userBusy = true; pauseSpin(); }, { passive: true, capture: true });
     ['pointerup', 'touchend', 'touchcancel', 'mouseup'].forEach(ev => addEventListener(ev, () => { userBusy = false; }, { passive: true }));
     // 점 누르기: 손가락 둘레(폰 22px, PC 14px) 안에 점이 있으면 빈 땅보다 점을 먼저 잡는다(가장 가까운 점)
     const nearSpot = pt => { if (!map.getLayer('spots')) return null; const r = matchMedia('(pointer: coarse)').matches ? 22 : 14;
