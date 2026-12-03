@@ -91,7 +91,7 @@ export const ACT_COLOR = { paraglide: '#ef4444', camping: '#f97316', fishing: '#
 export const MULTI_COLOR = '#ffffff';
 export async function mountMap(el, { places = [], dark, onPick, onPlace, center, zoom, pickable = true, cluster = false }) {
   await loadLib();
-  let base = dark ? 'dark' : 'light', overlay = '', cloudTime = Date.now() - 60 * 60e3;
+  let base = dark ? 'dark' : 'light', overlay = '', lightsOn = false, cloudTime = Date.now() - 60 * 60e3;
   let bubbleP = null, lastDirs = null, gridData = { type: 'FeatureCollection', features: [] }, field = null, stormData = { type: 'FeatureCollection', features: [] }, terrainOn = false;
   const map = new window.maplibregl.Map({
     container: el, style: STYLES[base],
@@ -272,13 +272,13 @@ export async function mountMap(el, { places = [], dark, onPick, onPlace, center,
   const labelOrig = new Map();
   function applyOverlay() {
     foldAttrib();
-    vis('sat', overlay === 'sat'); vis('lights', overlay === 'lights' || overlay === 'star');
+    vis('sat', overlay === 'sat'); vis('lights', overlay === 'lights' || overlay === 'star' || lightsOn);
     for (const id of CLOUD_IDS) vis(id, overlay === 'clouds' || overlay === 'starfar');
     vis('storms', overlay === 'clouds'); vis('storms-label', overlay === 'clouds');
     vis('field', overlay === 'star' || overlay === 'sea');
     vis('grid-dot', overlay === 'sea');
     // 사진(위성·구름·불빛)을 깔면 지명은 흰 글자 + 어두운 테두리로 바꿔 뭉개지지 않게 한다
-    const photo = ['sat', 'clouds', 'starfar', 'lights', 'star'].includes(overlay) || satOn;
+    const photo = ['sat', 'clouds', 'starfar', 'lights', 'star'].includes(overlay) || satOn || lightsOn;
     for (const l of map.getStyle().layers) {
       if (l.type !== 'symbol' || !l.layout?.['text-field'] || /^(pl-|dirs|storms)/.test(l.id)) continue;
       if (!labelOrig.has(l.id)) labelOrig.set(l.id, { c: map.getPaintProperty(l.id, 'text-color'), h: map.getPaintProperty(l.id, 'text-halo-color'), w: map.getPaintProperty(l.id, 'text-halo-width') });
@@ -380,6 +380,9 @@ export async function mountMap(el, { places = [], dark, onPick, onPlace, center,
       if (b === base) return;
       base = b; map.setStyle(STYLES[b], { diff: false });
     },
+    // 광해(밤 위성 불빛)를 어떤 지도·어떤 덮개 위에든 따로 켜고 끈다. 낚시 섬이 별 보기에도 좋은지 같은 걸 보려고.
+    setLights(on) { lightsOn = !!on; ready.then(() => applyOverlay()); },
+    get lightsOn() { return lightsOn; },
     setOverlay(o) { overlay = o; ready.then(() => { applyOverlay(); if (satOn) vis('sat', true); fieldFlow(0); tickFlow(); }); },
     setField(f) { ready.then(() => { placeField(f); fp = null; fieldFlow(0); tickFlow(); }); },
     setGrid(features) { gridData = { type: 'FeatureCollection', features }; ready.then(() => map.getSource('grid')?.setData(gridData)); },
@@ -439,14 +442,24 @@ export async function mountMap(el, { places = [], dark, onPick, onPlace, center,
 }
 
 // 지도 위 바탕 고르기 단추(라이트 / 다크 / 위성). 모든 지도가 같이 쓴다.
-export function baseSwitch(ctl) {
-  const wrap = document.createElement('span');
-  wrap.className = 'seg'; wrap.setAttribute('role', 'group'); wrap.setAttribute('aria-label', '바탕 지도');
+export function baseSwitch(ctl, { lights = true } = {}) {
+  const wrap = document.createElement('span'); wrap.className = 'baseswitch';
+  const seg = document.createElement('span');
+  seg.className = 'seg'; seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', '바탕 지도');
   const opts = [['light', '라이트'], ['dark', '다크'], ['sat', '위성']];
-  wrap.innerHTML = opts.map(([k, n]) => `<button data-base="${k}" class="${k === ctl.base ? 'on' : ''}">${n}</button>`).join('');
-  wrap.querySelectorAll('[data-base]').forEach(b => b.onclick = () => {
-    wrap.querySelectorAll('[data-base]').forEach(x => x.classList.toggle('on', x === b));
+  seg.innerHTML = opts.map(([k, n]) => `<button data-base="${k}" class="${k === ctl.base ? 'on' : ''}">${n}</button>`).join('');
+  seg.querySelectorAll('[data-base]').forEach(b => b.onclick = () => {
+    seg.querySelectorAll('[data-base]').forEach(x => x.classList.toggle('on', x === b));
     ctl.setBase(b.dataset.base);
   });
+  wrap.appendChild(seg);
+  // 광해: 바탕과 따로 켜고 끄는 단추(바탕이 무엇이든 위에 밤 불빛을 겹친다)
+  if (lights && ctl.setLights) {
+    const lb = document.createElement('button');
+    lb.className = 'chipbtn lightbtn'; lb.type = 'button'; lb.setAttribute('aria-pressed', 'false'); lb.title = '광해(밤 위성 불빛) 겹쳐 보기';
+    lb.innerHTML = '<i class="ph ph-lightbulb" aria-hidden="true"></i>광해';
+    lb.onclick = () => { const on = !ctl.lightsOn; ctl.setLights(on); lb.classList.toggle('on', on); lb.setAttribute('aria-pressed', on); };
+    wrap.appendChild(lb);
+  }
   return wrap;
 }

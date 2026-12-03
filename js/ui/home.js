@@ -1,12 +1,12 @@
 // 첫 화면: 지구본에서 장소를 고르고(찍기·지명·주소·좌표) → 확대 전환 → 판정 카드 → 자세히 보기.
 // 지도 스타일은 하나(positron)를 쓰고 다크는 색만 바꾼다(라이트·다크에서 글씨 배치가 같다).
-import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261203094024';
-import { skillInfo } from '../engine/skill.js?v=20261203094024';
-import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261203094024';
-import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261203094024';
-import { mediaOf, photoStrip, wirePhotos } from './placemedia.js?v=20261203094024';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261203094024';
-import { startTour } from './tour.js?v=20261203094024';
+import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261203094624';
+import { skillInfo } from '../engine/skill.js?v=20261203094624';
+import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261203094624';
+import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261203094624';
+import { mediaOf, photoStrip, wirePhotos } from './placemedia.js?v=20261203094624';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261203094624';
+import { startTour } from './tour.js?v=20261203094624';
 
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
@@ -93,7 +93,7 @@ function themedGlobe(el, dark) {
   };
   im.src = 'img/globe-tex.jpg';
 }
-export function mountHome(root, { loadPlace, places, dark, initial, onDetail, onCompare, fits, topRight = '', envHtml = null }) {
+export function mountHome(root, { loadPlace, places, dark, initial, onDetail, onCompare, fits, topRight = '', envHtml = null, fav = null }) {
   let act = activityById(initial?.act || store.get('ac:homeAct') || 'diving') || ACTIVITIES[0];
   // 여러 종목: 첫째가 대표(주소·자세히 보기), 나머지는 같은 장소에서 한 줄씩 함께 판정
   let acts = (store.get('ac:homeActs') || [act.id]).map(activityById).filter(Boolean);
@@ -352,7 +352,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
   }
 
   // ---------- 판정 카드 ----------
-  const head = p => `<header class="hs-head"><button class="hs-back" aria-label="뒤로" data-back>${ico('arrow-left')}</button><div class="hs-t"><p class="eyebrow">${(() => { const reg = !!(p.id && !String(p.id).startsWith('pt:') && p.acts?.length); const L = reg ? ACTIVITIES.filter(a => fitsOne(a, p)) : acts; return L.length > 3 ? `${L.slice(0, 2).map(a => esc(a.short)).join(' · ')} 외 ${L.length - 2}개` : L.length > 1 ? L.map(a => esc(a.short)).join(' · ') : esc((L[0] || act).name); })()}<em class="co">${p.lat.toFixed(3)}°, ${p.lon.toFixed(3)}°</em></p><h2>${esc(p.name)}</h2><p class="sub">${esc([p.area, p.region].filter(Boolean).join(' · '))}</p></div></header><div class="hs-ph" data-ph></div>`;
+  const head = p => `<header class="hs-head"><button class="hs-back" aria-label="뒤로" data-back>${ico('arrow-left')}</button><div class="hs-t"><p class="eyebrow">${(() => { const reg = !!(p.id && !String(p.id).startsWith('pt:') && p.acts?.length); const L = reg ? ACTIVITIES.filter(a => fitsOne(a, p)) : acts; return L.length > 3 ? `${L.slice(0, 2).map(a => esc(a.short)).join(' · ')} 외 ${L.length - 2}개` : L.length > 1 ? L.map(a => esc(a.short)).join(' · ') : esc((L[0] || act).name); })()}<em class="co">${p.lat.toFixed(3)}°, ${p.lon.toFixed(3)}°</em></p><h2>${esc(p.name)}</h2>${fav ? `<button class="hs-fav ${fav.is(p.id) ? 'on' : ''}" data-hfav aria-pressed="${fav.is(p.id)}" aria-label="내 장소에 저장">${ico('star')}</button>` : ''}<p class="sub">${esc([p.area, p.region].filter(Boolean).join(' · '))}</p></div></header><div class="hs-ph" data-ph></div>`;
   const skeleton = p => `${head(p)}<div class="hs-sk"><span></span><span></span><span></span></div>`;
   function render(p, r, single = false) {
     const box = $('#h2sheet');
@@ -403,6 +403,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     // 이 장소 날씨·환경 자료: 종목과 상관없이 모든 값을 겹치지 않게 묶어 맨 아래 접어 둔다(장소 화면·판정 화면과 같은 규칙)
     const envData = r.data || (r.multi ? lastData : null);
     if (envHtml && envData && !r.err) box.insertAdjacentHTML('beforeend', envHtml(envData));
+    box.querySelector('[data-hfav]')?.addEventListener('click', e => { e.stopPropagation(); const b = e.currentTarget, on = fav.toggle(p); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
     box.querySelector('[data-back]').onclick = single && acts.length > 1 && lastData ? () => render(p, { multi: acts.map(a => ({ a, r: judgeFrom(lastData, a, p) })), data: lastData }) : back;
     box.querySelector('[data-retry]')?.addEventListener('click', () => show(p, 'hop'));
     // 장소 사진 줄(등록 장소만)

@@ -1463,3 +1463,20 @@ button, a, [role="tab"], [role="radio"], .day, .hr { touch-action: manipulation;
 .h2-body .envp summary small { flex-basis: 100%; }
 .h2-body .envt { font-size: var(--fs-xs); }
 .h2-body .envp summary small { order: 3; }
+/* 사용법 안내: 스크롤로 이동하는 동안 구멍은 대상에 딱 붙어 따라가고, 말풍선은 잠깐 숨긴다 */
+.tour-hole.follow { transition: none; }
+.tour-tip { transition: left .38s var(--ease), top .38s var(--ease), opacity .2s; }
+.tour-tip.hide { opacity: 0; pointer-events: none; }
+
+/* 지도 아래 바탕 고르기 + 광해 켜기 */
+.baseswitch { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.lightbtn { padding: 6px 10px; }
+.lightbtn .ph { color: var(--fg-3); }
+.lightbtn.on { background: #1d1638; color: #e4dcff; border-color: #6c5ad6; }
+.lightbtn.on .ph { color: #c9b8ff; }
+
+/* 즐겨찾기 별: 지구본 카드 이름 옆, 조건 화면 장소 이름 옆 */
+.hs-t h2 { display: inline; }
+.hs-fav, .cp-fav { display: inline-grid; place-items: center; width: 34px; height: 34px; margin-left: 6px; vertical-align: -6px; border-radius: 50%; background: none; border: 0; color: var(--fg-3); font-size: 20px; }
+.hs-fav.on, .cp-fav.on, .icon-btn.fav.on { color: #f5b400; }
+.hs-fav.on, .cp-fav.on { background: color-mix(in srgb, #f5b400 16%, transparent); }
