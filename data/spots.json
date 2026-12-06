@@ -18,15 +18,19 @@
   "rules": [
    {
     "kind": "entry",
-    "text": "문섬·범섬은 천연기념물 제421호 공개제한지역(국가유산청 허가 필요). 2012년 기사: 낚시·스쿠버는 해경 신고 후 입도 가능, 화기·입산 금지. 현행 허가 조건은 확인 못 함",
-    "src": "https://m.go.seoul.co.kr/news/2012/01/26/20120126016003"
+    "text": "천연기념물 제421호 공개제한지역은 육상부(19만412㎡)로 한정되어 상륙·입산은 국가유산청장 허가 대상. 해역부(약 900만6410㎡)는 2023-03-07 공개제한에서 해제되어 허가·신고 없이 스쿠버 가능(2012년 해경 신고 규정은 폐지됨). 제주도 '문섬·범섬 천연보호구역 운영 및 관리 지침' 적용: 선주·스쿠버강사는 연 2회 해양생태계 환경교육 의무 이수(미이수 시 출입 제한 가능), 해송·연산호 등 법정보호종 접촉 금지. 입도 시 반려동물 동반 금지, 흡연·취사·숙박 금지.",
+    "src": "https://www.jnuri.net/news/article.html?no=55023",
+    "checked": "2026-12-07"
    },
    {
     "kind": "fishing",
-    "text": "문섬·범섬·섶섬은 낚시 목적 입도가 허용돼 레저낚시 훼손이 지적됨(2026 기사). 현재 금지·허가 여부는 확인 못 함",
-    "src": "https://m.seoul.co.kr/news/2026/07/13/20260713500027"
+    "text": "갯바위 낚시·입도는 현재 불법이 아니며, 별도 허가·신고나 입도 인원 제한 규정이 없다(2024-10 KBS 보도). 2026-08 여행 매체는 관광어선 이용 시 선주가 세계유산본부에 신고하고 승선 신고를 마치면 이용 가능하다고 설명한다. 이 매체 설명은 공식 문서로 확인하지 못했다. 이용 시 친환경 낚시도구 사용과 법정보호종 접촉 금지 조건이 있다.",
+    "src": "https://v.daum.net/v/20241025152324311",
+    "checked": "2026-12-07"
    }
-  ]
+  ],
+  "checked": "2026-12-07",
+  "checked_by": "ai"
  },
  {
   "id": "beomseom",
@@ -47,15 +51,19 @@
   "rules": [
    {
     "kind": "entry",
-    "text": "문섬·범섬은 천연기념물 제421호 공개제한지역(국가유산청 허가 필요). 2012년 기사: 낚시·스쿠버는 해경 신고 후 입도 가능, 화기·입산 금지. 현행 허가 조건은 확인 못 함",
-    "src": "https://m.go.seoul.co.kr/news/2012/01/26/20120126016003"
+    "text": "천연기념물 제421호. 공개제한은 섬 육상부에만 적용(무단 상륙 금지, 국가유산청장 허가 필요). 2023-03-07 고시로 해역부는 제한 해제되어 스쿠버다이빙은 별도 허가 불필요. 2012년 해경 신고 규정은 낡은 정보. 현재는 제주도 지침에 따라 관광어선 선주가 세계유산본부에 승선 신고하는 방식(여행매체 2026-08 보도, 공식 확인은 못 함).",
+    "src": "https://www.jnuri.net/news/article.html?no=55023",
+    "checked": "2026-12-07"
    },
    {
     "kind": "fishing",
-    "text": "문섬·범섬·섶섬은 낚시 목적 입도가 허용돼 레저낚시 훼손이 지적됨(2026 기사). 현재 금지·허가 여부는 확인 못 함",
-    "src": "https://m.seoul.co.kr/news/2026/07/13/20260713500027"
+    "text": "갯바위 낚시는 2023-04 고시 이후 해역부 기준 불법이 아니며 신고·허가·인원 제한 규정도 없음(2024-10 KBS 보도). 낚시 허용은 유지 중이며 금지 조치는 찾지 못함. 의무사항: 친환경 낚시도구 사용, 반려동물 동반 금지, 흡연·취사·숙박 금지.",
+    "src": "https://v.daum.net/v/20241025152324311",
+    "checked": "2026-12-07"
    }
-  ]
+  ],
+  "checked": "2026-12-07",
+  "checked_by": "ai"
  },
  {
   "id": "seopseom",
@@ -76,15 +84,19 @@
   "rules": [
    {
     "kind": "entry",
-    "text": "섶섬 일대는 2012년 기사 기준 10년 출입 제한(신고 후 낚시·스쿠버 입도 예외). 현행 여부 확인 못 함",
-    "src": "https://m.go.seoul.co.kr/news/2012/01/26/20120126016003"
+    "text": "섶섬 육상부는 현재도 공개제한지역(국가유산청장 허가 필요, 위반 시 2년 이하 징역 또는 2천만 원 이하 벌금)이며, 2021-12 고시로 공개제한이 10년 연장된 것으로 보도됨. 해역에서의 스쿠버는 관리단체 승인·승선 신고를 거치면 이용 가능. 섬 상륙·숲 출입은 금지.",
+    "src": "https://namu.wiki/w/%EC%84%B6%EC%84%AC",
+    "checked": "2026-12-07"
    },
    {
     "kind": "fishing",
-    "text": "문섬·범섬·섶섬은 낚시 목적 입도가 허용돼 레저낚시 훼손이 지적됨(2026 기사). 현재 금지·허가 여부는 확인 못 함",
-    "src": "https://m.seoul.co.kr/news/2026/07/13/20260713500027"
+    "text": "2021-12 고시로 해역까지 넓혔던 공개제한은 2023년 운영·관리 지침 개편으로 섬 지역 중심으로 축소됨. 관광어선 이용 시 선주가 신고하고, 스쿠버·낚시 시 법정보호종(연산호 등)을 건드리지 말고 친환경 낚시용품을 써야 함. 단 이 완화 지침의 명시적 대상은 문섬·범섬이며 섶섬 적용 여부는 자료마다 다름.",
+    "src": "https://www.telltrip.com/domestic-travel/jeju-munseom-island-access-viewing-guide/",
+    "checked": "2026-12-07"
    }
-  ]
+  ],
+  "checked": "2026-12-07",
+  "checked_by": "ai"
  },
  {
   "id": "chagwido",
@@ -169,8 +181,9 @@
   "rules": [
    {
     "kind": "fishing",
-    "text": "일부 무인도는 절대보전 무인도서로 레저·낚시 전면 금지. 울릉도 본섬 규정은 확인 못 함",
-    "src": "https://kbmaeil.com/article/20260826500273"
+    "text": "절대보전 무인도서(공암·딴바위·일선암·삼선암2)는 출입 금지, 삼선암1은 준보전구역으로 출입 제한입니다. 무인도서 주변 해역은 만조수위선에서 최대 1km까지 적용될 수 있어, 상륙하지 않아도 인근 스노클링·스쿠버·프리다이빙이 제한될 수 있습니다. 울릉군의 관리유형 변경 신청은 해수부가 반영하지 않았습니다. 본섬 해안 다이빙·낚시를 전면 금지하는 규정은 확인되지 않았습니다.",
+    "src": "https://www.idaegu.com/news/articleView.html?idxno=665439",
+    "checked": "2026-12-07"
    },
    {
     "kind": "drone",
@@ -184,8 +197,9 @@
    },
    {
     "kind": "entry",
-    "text": "봄철 산불조심기간은 해마다 1월 하순~5월 15일 안팎(변동 가능). 입산통제구역·통행제한 등산로 출입 금지, 입산 가능 지역도 화기·인화물질 휴대 금지",
-    "src": "https://www.foresttrip.go.kr/pot/cc/nm/selectNticBbrssDtlView.do?bbrssMsterId=BBRSSMSTER_00000051&hmpgId=0188&menuId=005001&twbbsId=187333"
+    "text": "울릉도 성인봉 원시림 관련 안내(바다온·인터파크)에는 봄철 통제기간이 3.2~4.30, 가을철이 11.1~12.15로 적혀 있습니다. 다만 이 자료는 연도가 불명확하고 기간은 해마다 조정될 수 있으므로, 올해 구간은 산림청 통제구간 지도나 울릉군 고시로 확인해야 합니다. 정규 등산로 이탈 시 조난 사고가 반복되므로 정해진 등산로만 이용해야 합니다.",
+    "src": "https://badaon.or.kr/seantour_map/travel/destination/detail.do?destId=FCID110999",
+    "checked": "2026-12-07"
    }
   ],
   "aliases": [
@@ -193,7 +207,9 @@
    "울릉도",
    "성인봉 원시림",
    "Ulleungdo"
-  ]
+  ],
+  "checked": "2026-12-07",
+  "checked_by": "ai"
  },
  {
   "id": "moalboal",
@@ -214,21 +230,31 @@
   "rules": [
    {
     "kind": "entry",
-    "text": "모알보알 환경 요금 PHP25(도착 시 체크포인트 납부, Cathay 안내). 현행 금액은 확인 못 함",
-    "src": "https://www.cathaypacific.com/cx/en_CA/inspiration/wellness/moalboal-sardine-run.html"
+    "text": "환경이용료는 2021년 조례(Ordinance 165)상 PHP25이나, 2025~2026년 현장에서는 PHP100(현금, 영수증 요청)이 징수된다는 안내가 다수. 두 금액이 병존하며 공식 정리본은 확인 못 함. 다이버는 운영사를 통해 해양공원 요금(약 PHP100/다이빙, 비공식 안내)을 내는 경우가 많음. 소액 현금 준비 권장.",
+    "src": "https://suroy.ph/moalboal-basdaku-and-basdiot-the-face-of-paradise/",
+    "checked": "2026-12-07"
    },
    {
     "kind": "fishing",
-    "text": "파나가사마 일대 보호구역에서 낚시·해양자원 채취 금지로 안내됨(블로그성 출처, 공식 확인 못 함)",
-    "src": "https://suroy.ph/shore-entry-snorkeling-cebu-bohol/"
+    "text": "파나가사마는 해양보호구역으로 그물 어업·작살 낚시가 금지됨. 2015년 3.2ha 정어리 보호구역과 정어리 어업 금지기간이 설정됨. 산호·해양생물 접촉은 조례상 위반으로 PHP2,500 벌금. (여행 안내 사이트 기준, 조례 원문은 확인 못 함)",
+    "src": "https://cebu.travel/diving/moalboal",
+    "checked": "2026-12-07"
    },
    {
     "kind": "drone",
     "text": "필리핀 드론은 CAAP 규정 적용(등록·조종 자격 요건은 문서마다 달라 현행 기준 확인 못 함). 지자체별 추가 제한 가능",
     "src": "https://www.caap.gov.ph/rpas-regulations/"
+   },
+   {
+    "kind": "update",
+    "text": "조례 165호(2021)는 스노클링·Pescador 섬 투어·해양보호구역 이용을 규제함. 거북이를 쫓거나 만지지 말고 정어리 떼를 흩뜨리지 않도록 주의해야 함.",
+    "src": "https://divearoo.com/destinations/philippines/moalboal",
+    "checked": "2026-12-07"
    }
   ],
-  "coord_note": "마을 중심 좌표(노트 명시). 실제 입수지 파나가사마 해안과 다르고 PLACES.js 값(9.948,123.366)과 약 3.7km 차이"
+  "coord_note": "마을 중심 좌표(노트 명시). 실제 입수지 파나가사마 해안과 다르고 PLACES.js 값(9.948,123.366)과 약 3.7km 차이",
+  "checked": "2026-12-07",
+  "checked_by": "ai"
  },
  {
   "id": "malapascua",
@@ -249,13 +275,15 @@
   "rules": [
    {
     "kind": "entry",
-    "text": "섬 방문 시 해양공원 요금 1인 1일 150페소(2015 팩트시트). 현행 금액 확인 못 함",
-    "src": "https://sharks.cms.int/sites/default/files/publication/Elasmobranch%20Tourism_Factsheets_Threshers%20%26%20Monad%20Shoal.pdf"
+    "text": "현재는 마야항(Maya Port) 관광데스크에서 승선 전 환경세를 1회 납부함. 금액은 출처마다 ₱75~170으로 다름(2026년 5월 기준 ₱140 보고, 외국인 ₱170·내국인 ₱90 보고도 있음). 공식 고시 확인 못 함. 현지에서 최종 확인 필요.",
+    "src": "https://lakbaypinas.com/malapascua-island-cebu-travel-guide-diving-shark/",
+    "checked": "2026-12-07"
    },
    {
     "kind": "other",
-    "text": "모나드 숄은 깊어(어드밴스드 오픈워터 권장) 상어·가오리 보호구역. 가토섬과 함께 2015 주 단위 보호구역 지정",
-    "src": "https://sharks.cms.int/sites/default/files/publication/Elasmobranch%20Tourism_Factsheets_Threshers%20%26%20Monad%20Shoal.pdf"
+    "text": "모나드 숄은 2002년 해양보호구역(MPA)으로 지정됨. 2015년 중반 가토섬과 함께 필리핀 최초의 상어·가오리 보호구역이 됨. 이 지정은 세부 주(province) 차원의 행정명령/조례에 따른 것이므로, '주 단위'는 맞지만 '주 단위 보호구역'보다 '세부주 상어·가오리 보호구역'이 더 정확함. 모나드 숄 MPA 내 모든 어업은 금지. 모나드는 대체로 어드밴스드 수준으로 안내됨.",
+    "src": "https://dan.org/alert-diver/article/malapascua/",
+    "checked": "2026-12-07"
    },
    {
     "kind": "drone",
@@ -263,7 +291,9 @@
     "src": "https://www.caap.gov.ph/rpas-regulations/"
    }
   ],
-  "coord_note": "섬 내 마을 기준(노트 명시). 모나드 숄 등 포인트는 섬 밖"
+  "coord_note": "섬 내 마을 기준(노트 명시). 모나드 숄 등 포인트는 섬 밖",
+  "checked": "2026-12-07",
+  "checked_by": "ai"
  },
  {
   "id": "balicasag",
@@ -284,15 +314,18 @@
   "rules": [
    {
     "kind": "entry",
-    "text": "보호구역 입장 환경비 1인 1일 약 250페소, 하루 다이버 수 제한으로 사전 예약 필요(포럼 글, 공식 요금 확인 못 함)",
-    "src": "https://scubaboard.com/community/threads/new-rules-for-diving-at-balicasag-island-panglao-bohol.504714/"
+    "text": "스쿠버 환경비는 1인 1일 약 250페소로 다이브 센터 다수가 동일하게 안내한다(스노클링은 약 300페소). 보트당 계류료 하루 300페소를 탑승자가 나눠 부담한다. 하루 150명 상한(2회 다이빙)이며 파글라오 지자체 예약 시스템을 통해 알로나 비치의 인가 다이브 업체만 예약할 수 있다. 업체가 인증서 정보를 담은 예약서를 제출하므로 현장 예약은 불가능하다. 업체당 1척·최대 20명, 업체별 주 5회까지로 제한된다. 체험다이빙·오픈워터 교육은 불가하고 자격증이 필요하며, 가이드 동행이 필수라는 안내도 있다. 공식 요금표는 확인하지 못했고 다이브 센터 안내 기준이다.",
+    "src": "https://panglao.ph/ocean/diving/",
+    "checked": "2026-12-07"
    },
    {
     "kind": "drone",
     "text": "필리핀 드론은 CAAP 규정 적용(등록·조종 자격 요건은 문서마다 달라 현행 기준 확인 못 함). 지자체별 추가 제한 가능",
     "src": "https://www.caap.gov.ph/rpas-regulations/"
    }
-  ]
+  ],
+  "checked": "2026-12-07",
+  "checked_by": "ai"
  },
  {
   "id": "anilao",
@@ -313,11 +346,14 @@
   "rules": [
    {
     "kind": "drone",
-    "text": "필리핀 드론은 CAAP 규정 적용(등록·조종 자격 요건은 문서마다 달라 현행 기준 확인 못 함). 지자체별 추가 제한 가능",
-    "src": "https://www.caap.gov.ph/rpas-regulations/"
+    "text": "CAAP 규정 적용: 비상업·취미 목적 7kg 미만 드론은 등록·조종증 불필요, 7kg 이상 또는 모든 상업 촬영(유료 콘텐츠 포함)은 등록·RPA Controller Certificate·운영자 인증 필요. 2차 자료 기준이며 CAAP 공식 페이지는 모든 운영자의 증명서 취득·등록을 강조해 표현이 엇갈리므로 출발 전 CAAP 확인 권장. 지자체별 추가 제한 가능.",
+    "src": "https://www.caap.gov.ph/caap-highlights-drone-safety-and-regulatory-oversight-at-drone-warfare-summit-2025/",
+    "checked": "2026-12-07"
    }
   ],
-  "coord_note": "인근 마을 기준(노트 명시). 포인트는 해안·산호초 쪽 보트 입수"
+  "coord_note": "인근 마을 기준(노트 명시). 포인트는 해안·산호초 쪽 보트 입수",
+  "checked": "2026-12-07",
+  "checked_by": "ai"
  },
  {
   "id": "tubbataha",
@@ -338,8 +374,9 @@
   "rules": [
    {
     "kind": "entry",
-    "text": "입장 허가(Entry permit)와 보존 요금 선납 필요. 요금 출처별로 상이(USD 100~150대, 공식 표 확인 못 함)",
-    "src": "https://tubbatahareefs.org/permits-and-fees"
+    "text": "공식 관리사무소(TMO) 요금표 기준 방문자 보존요금은 1인당 PHP 5,000(약 USD 80~86), 다이브마스터 PHP 500, 12세 이하 면제. 필리핀 페소로 허가 발급 전에 납부. 입장허가(Visitor Entry Permit)와 선박 허가(Permit to Operate, 총톤수별 PHP 5,500~11,000)가 별도로 필요하며 보통 리브어보드 운영사가 대행/징수. 일부 업체의 USD 100~145 표기는 번들·구정보라 업체에 확인 필요.",
+    "src": "https://tubbatahareefs.org/permits-and-fees",
+    "checked": "2026-12-07"
    },
    {
     "kind": "entry",
@@ -356,7 +393,9 @@
     "text": "섬 상륙·숙박 불가(모래톱 출입 금지, 보트 상주)",
     "src": "https://en.wikipedia.org/wiki/Tubbataha_Reef"
    }
-  ]
+  ],
+  "checked": "2026-12-07",
+  "checked_by": "ai"
  },
  {
   "id": "tulamben",
@@ -374,7 +413,22 @@
   "acts_src": {
    "diving": "https://padi.com/dive-site/indonesia/indonesia-bali-tulamben-uss-liberty-wreck"
   },
-  "rules": []
+  "rules": [
+   {
+    "kind": "update",
+    "text": "인도네시아 관광부 규정상 레크리에이션 다이버는 현지 가이드 동반이 원칙이며 단독 다이빙은 금지됨(단속은 약하나 대부분 업체가 가이드·포터 포함 가격으로 운영). 해안 입수는 자갈 바닥이므로 두꺼운 부츠와 오픈힐 핀을 권장.",
+    "src": "https://www.tripadvisor.com/ShowTopic-g469406-i13650-k14058427-Diving_in_Tulamben_and_Penida_island_need_guides_recos-Tulamben_Bali.html",
+    "checked": "2026-12-07"
+   },
+   {
+    "kind": "update",
+    "text": "발리 관광세 1인 IDR 150,000을 온라인 등으로 납부해야 함. 현지 마을·정부 세금(1회 다이빙일당 약 IDR 50,000)을 별도로 받는 업체도 있음.",
+    "src": "https://divearoo.com/destinations/indonesia/bali/tulamben",
+    "checked": "2026-12-07"
+   }
+  ],
+  "checked": "2026-12-07",
+  "checked_by": "ai"
  },
  {
   "id": "manta-point-penida",
@@ -395,10 +449,13 @@
   "rules": [
    {
     "kind": "entry",
-    "text": "누사페니다 만타 포인트 다이빙 보존 요금 1인 100,000루피아(예약 사이트 표기, 현행 확인 못 함)",
-    "src": "https://www.booking.com/attractions/id/pryzxldnimcf-scuba-diving-in-nusa-penida-manta-point.html"
+    "text": "누사페니다 해양보호구역(KKP) 입장 retribusi가 2023-07-01부터 시행 중. 외국인 성인 1인 1일 100,000루피아(어린이 50,000), 내국인 성인 10,000루피아. 다이빙·스노클링 활동자에게만 부과되며 보통 투어 요금과 별도로 현금 지불. 발리주 조례(Perda 2021년 7호) 근거.",
+    "src": "https://www.detik.com/bali/berita/d-6803340/penarikan-retribusi-di-kkp-nusa-penida-untuk-kelestarian-biota-laut",
+    "checked": "2026-12-07"
    }
-  ]
+  ],
+  "checked": "2026-12-07",
+  "checked_by": "ai"
  },
  {
   "id": "gili-trawangan",
@@ -416,8 +473,29 @@
   "acts_src": {
    "diving": "https://blog.padi.com/top-8-dive-sites-in-gili-islands-indonesia/"
   },
-  "rules": [],
-  "coord_note": "섬 기준(노트 명시)"
+  "rules": [
+   {
+    "kind": "update",
+    "text": "해양공원(Gili Indah/Matra) 입장료 1회 Rp100,000 필수 + 길리 에코 트러스트 기부 Rp50,000(관행상 필수), 현장 지불. 일부 업체는 공원비 불필요라고 표기해 업체별 상이.",
+    "src": "https://www.getyourguide.com/gili-islands-l2491/gili-trawangan-discovery-scuba-diving-t767325/",
+    "checked": "2026-12-07"
+   },
+   {
+    "kind": "update",
+    "text": "체험다이빙은 만 10세 이상, 최대 수심 12m, 의료 문진표 작성 필수. 자격증 다이버는 통상 18m 이내(OW), 난파선 Glenn Nusa(22~28m)는 AOW 필요.",
+    "src": "https://divearoo.com/destinations/indonesia/gili-islands/gili-trawangan",
+    "checked": "2026-12-07"
+   },
+   {
+    "kind": "update",
+    "text": "거북이를 쫓거나 먹이 주거나 만지지 말 것, 산호를 밟거나 만지거나 채취 금지. 마지막 다이빙 후 비행·고산 트레킹까지 최소 24시간(업체 FAQ) 간격 권장.",
+    "src": "https://gili-islands.org/diving/",
+    "checked": "2026-12-07"
+   }
+  ],
+  "coord_note": "섬 기준(노트 명시)",
+  "checked": "2026-12-07",
+  "checked_by": "ai"
  },
  {
   "id": "cape-kri",
@@ -438,10 +516,13 @@
   "rules": [
    {
     "kind": "entry",
-    "text": "라자암팟 해양공원 입장 카드(Marine Park Entry Card) 필수, 레인저가 케이프 크리 등에서 확인. 금액은 출처별로 상이해 확인 못 함",
-    "src": "https://kkprajaampat.com/en/entry-card/"
+    "text": "해양공원 카드(TLPJL/PIN)는 여전히 필수. 외국인 700,000루피아·12개월 유효·12세 미만 면제라는 출처가 다수(공원청 요율을 인용). 단 2026-08-03 인상으로 1,000,000루피아라는 출처도 있고 8월 24일 신규 요율이 보류됐다는 보도도 있어 SIPARI/운영사에서 출발 주에 재확인 필요. 추가로 군 방문세(Perbup 34/2025) 외국인 1,000,000루피아가 방문 1회당 별도 부과(2026-01 인상, 기존 300,000). SIPARI 온라인 사전 등록 필요, 현금 결제가 일반적.",
+    "src": "https://www.neptuneliveaboards.com/blog/indonesia-liveaboard-park-fees-visa/",
+    "checked": "2026-12-07"
    }
-  ]
+  ],
+  "checked": "2026-12-07",
+  "checked_by": "ai"
  },
  {
   "id": "ko-tao",
@@ -488,13 +569,15 @@
   "rules": [
    {
     "kind": "entry",
-    "text": "시밀란·수린 국립공원은 매년 약 5개월 휴장(2025: 5/16~10/14). 이후 시즌 10/15~5/15 안내",
-    "src": "https://thailand.prd.go.th/en/content/category/detail/id/2078/iid/389350"
+    "text": "2026년에는 5/15~10/15 휴장 후 2026-10-15 개장했고, 현 시즌은 2027-05-15까지 운영. 이후 다시 약 5개월 휴장 예정이며, 악천후나 조기 몬순 시 일시 폐쇄될 수 있음.",
+    "src": "https://www.nationthailand.com/news/tourism/40066673",
+    "checked": "2026-12-07"
    },
    {
     "kind": "entry",
-    "text": "e-티켓 필수. 외국인 성인 500바트(2023 자료, 현행 확인 못 함)",
-    "src": "https://www.nationthailand.com/news/tourism/40050202"
+    "text": "외국인 성인 500바트, 아동(3~14세) 250바트가 2026년 기준으로 확인됨. e-티켓(여권 정보 연동)은 사전 또는 당일 08:00 전 구매. 다이버는 1일 200바트 추가. 일일 입장 한도는 3,850명(다이버 525명 포함). 다만 이 수치는 운영사·여행 블로그 자료이며 DNP 공식 사이트에서는 직접 확인하지 못함.",
+    "src": "https://blog.wego.com/similan-islands/",
+    "checked": "2026-12-07"
    },
    {
     "kind": "drone",
@@ -502,7 +585,9 @@
     "src": "https://thailand.go.th/issue-focus-detail/updated-guide-for-tourists-regarding-flying-a-drone-in-thailand"
    }
   ],
-  "coord_note": "공원 중심 기준(노트 명시)"
+  "coord_note": "공원 중심 기준(노트 명시)",
+  "checked": "2026-12-07",
+  "checked_by": "ai"
  },
  {
   "id": "richelieu-rock",
@@ -525,8 +610,34 @@
     "kind": "entry",
     "text": "수린 국립공원 안 암초, 리브어보드·일일 투어로 접근, 조류 강해 숙련자용. 시밀란·수린 휴장 기간(5/16~10/14, 2025) 적용 여부는 확인 못 함",
     "src": "https://thailand.prd.go.th/en/content/category/detail/id/2078/iid/389350"
+   },
+   {
+    "kind": "update",
+    "text": "적용됨. 리슐리외 락은 수린 국립공원 내이며 매년 약 5/16~10/14 폐쇄(2026년은 5/15~10/15 폐쇄 후 10/15 재개 보도). 시즌은 10/15~5/15이며 악천후 시 조기 폐쇄·일시 폐쇄 가능.",
+    "src": "https://www.khaosodenglish.com/tourism/2025/05/15/thailand-closes-similan-islands-for-5-months-to-restore-nature/",
+    "checked": "2026-12-07"
+   },
+   {
+    "kind": "update",
+    "text": "국립공원 입장료 외국인 성인 500바트 + 다이빙 1일 200바트(운영사 현장 징수 시 700바트/일로 안내). 시밀란 일정에 포함 시 수린 공원 입장료가 별도 추가됨.",
+    "src": "https://similanliveaboard.com/similan-national-park-fees/",
+    "checked": "2026-12-07"
+   },
+   {
+    "kind": "update",
+    "text": "2025-10-15 시즌부터 DNP 전자티켓(QueQ 앱/DNP 웹사이트) 필수라는 보도(시밀란 기준, 수린 포함 여부는 운영사 확인 필요).",
+    "src": "https://similannationalpark.com/",
+    "checked": "2026-12-07"
+   },
+   {
+    "kind": "update",
+    "text": "리브어보드 외에 카오락(Khao Lak)발 스피드보트 일일 투어(다이브 2회)도 운영. 조류가 있어 어드밴스드 권장(오픈워터도 가능하나 조류 주의), 스노클링은 불가.",
+    "src": "https://www.khaolakexplorer.com/diving-daytrips/richelieu-rock-diving/",
+    "checked": "2026-12-07"
    }
-  ]
+  ],
+  "checked": "2026-12-07",
+  "checked_by": "ai"
  },
  {
   "id": "sipadan",
@@ -547,15 +658,31 @@
   "rules": [
    {
     "kind": "entry",
-    "text": "시파단은 하루 입장 허가 수 제한(120명 안내와 178·250대 보도 혼재), 운영사가 허가 취득, 현장 구매 불가. 현행 쿼터 확인 못 함",
-    "src": "https://en.wikivoyage.org/wiki/Sipadan"
+    "text": "하루 허가 쿼터는 다이버·스노클러 합산 약 252~254개(2025년 120대에서 증액, 일부 업체는 176/178 등 구수치 표기). 허가는 Sabah Parks가 면허 운영사에만 배정하며 개인 신청·현장 구매 불가. 쿼터 수치는 출처별로 약간 달라 정확한 현행값은 운영사에 확인 필요.",
+    "src": "https://www.sipadan.com/",
+    "checked": "2026-12-07"
    },
    {
     "kind": "entry",
-    "text": "2022 보도: 하루 2회 다이빙, 허가 요금 RM250(말레이시아인)/RM350(외국인)",
-    "src": "https://www.malaymail.com/news/malaysia/2022/09/29/sabah-park-director-tighter-restrictions-for-sipadan-diving-permits-to-preserve-marine-life/30839"
+    "text": "2026년 5월부터 Sabah Parks가 허가일당 3회 다이빙을 다시 허용(다만 운영사 일정상 시파단 2회+마불 1회로 운영하는 곳도 많음). 요금: 외국인 RM450/일(보존료 RM100+다이빙 허가 RM350), 말레이시아인 RM300/일(RM50+RM250). 기존 RM250/350은 다이빙 허가료 부분만 해당.",
+    "src": "https://sabahguide.com/places/diving-snorkeling/",
+    "checked": "2026-12-07"
+   },
+   {
+    "kind": "update",
+    "text": "매년 11월 1~30일 시파단 전면 폐쇄(다이빙·스노클링·상륙 불가), 12월 1일 재개. 인근 마불·카팔라이는 운영.",
+    "src": "https://www.sipadan.com/",
+    "checked": "2026-12-07"
+   },
+   {
+    "kind": "update",
+    "text": "2022년 10월 1일부터 어드밴스드 오픈워터(또는 동급) 이상 자격 소지자만 다이빙 가능. 오픈워터만으로는 허가 불가.",
+    "src": "https://www.borneodream.com/sipadan-permit-rules/",
+    "checked": "2026-12-07"
    }
-  ]
+  ],
+  "checked": "2026-12-07",
+  "checked_by": "ai"
  },
  {
   "id": "kapalai",
@@ -574,7 +701,9 @@
    "diving": "https://www.padi.com/ko/diving-in/sipadan-kapalai-and-mabul/"
   },
   "rules": [],
-  "coord_note": "사주섬 기준(노트 명시)"
+  "coord_note": "사주섬 기준(노트 명시)",
+  "checked": "2026-12-07",
+  "checked_by": "ai"
  },
  {
   "id": "apo-island",
@@ -595,15 +724,19 @@
   "rules": [
    {
     "kind": "entry",
-    "text": "섬 입장·보호구역 다이빙에 요금 부과(금액은 출처마다 달라 확인 못 함)",
-    "src": "https://en.wikipedia.org/wiki/Apo_Island"
+    "text": "요금 부과는 유효함. 다이버 요금은 현재 3회 다이빙 기준 약 PHP 300(입장 100 + 다이빙 200)으로 보고됨. 운영업체는 2026년 말까지 약 2배 인상될 것으로 예상하나 공식 확정은 확인 못 함. 요금은 대개 다이브 업체 패키지에 포함되며 예약 전 최신 금액 확인 필요. 스노클링은 별도 요금(입장 100, 가이드 등) 부과.",
+    "src": "https://divebongo.com/guides/apo-island-diving-guide",
+    "checked": "2026-12-07"
    },
    {
     "kind": "drone",
-    "text": "필리핀 드론은 CAAP 규정 적용(등록·조종 자격 요건은 문서마다 달라 현행 기준 확인 못 함). 지자체별 추가 제한 가능",
-    "src": "https://www.caap.gov.ph/rpas-regulations/"
+    "text": "CAAP 공식 등록 페이지 기준으로 비상업 취미용 드론은 7kg 미만이면 등록·조종자격 불필요(7kg 이상 및 모든 상업 촬영은 등록 필요). 일부 사이트의 '250g 이상 등록'은 미국 기준과 혼동된 것으로 보임. 운항 한도: 고도 120m, 가시권, 주간, 사람과 30m, 공항 10km 이내 금지. 아포섬은 보호지역이므로 현지(PAMB/지자체) 별도 허가 여부는 확인 못 함 — 사전 문의 권장.",
+    "src": "https://suroy.ph/drone-rules-philippines-2026/",
+    "checked": "2026-12-07"
    }
-  ]
+  ],
+  "checked": "2026-12-07",
+  "checked_by": "ai"
  },
  {
   "id": "menjangan",
@@ -648,11 +781,20 @@
   "rules": [
    {
     "kind": "entry",
-    "text": "부나켄 국립공원 입장 태그 필수(일일권/연간 태그). 금액은 2009년 자료만 확인, 현행 확인 못 함",
-    "src": "https://bunakenmanado.blogspot.com/2009/08/bunaken-national-park-entrance-fee.html"
+    "text": "국립공원 입장료 필수. 외국인 1인 1일 IDR 150,000(약 US$9~10), 내국인 IDR 5,000. 다이빙은 활동요금 IDR 25,000/일이 별도 부과됨(리조트 안내 기준, 공식 확인은 못 함). 2024년 PNBP 요금 규정(PP 36/2024)에 근거. 공식 e-ticket 시스템이 있으며 실제로는 리조트·다이브샵이 대행·징수하는 경우가 많음. 'IDR 50,000 일일 태그'는 현재 없음.",
+    "src": "https://www.neptuneliveaboards.com/blog/bunaken-diving/",
+    "checked": "2026-12-07"
+   },
+   {
+    "kind": "update",
+    "text": "입장료는 2014년 PP 12/2014 기준 외국인 Rp150,000, 내국인 Rp5,000으로 국립공원 관리청이 안내했고, 입장권 창구는 리앙 해변(Pantai Liang)에 있음. 순찰 중 티켓 미소지자는 구매 안내를 받음.",
+    "src": "https://tn-bunaken.com/2022/06/08/memantau-aktivitas-pengunjung-di-kawasan-taman-nasional-bunaken/",
+    "checked": "2026-12-07"
    }
   ],
-  "coord_note": "섬 기준(노트 명시)"
+  "coord_note": "섬 기준(노트 명시)",
+  "checked": "2026-12-07",
+  "checked_by": "ai"
  },
  {
   "id": "gato-island",
@@ -678,10 +820,25 @@
    },
    {
     "kind": "drone",
-    "text": "필리핀 드론은 CAAP 규정 적용(등록·조종 자격 요건은 문서마다 달라 현행 기준 확인 못 함). 지자체별 추가 제한 가능",
-    "src": "https://www.caap.gov.ph/rpas-regulations/"
+    "text": "CAAP 공식 등록 기준은 비상업 취미용 7kg 이상 대형 드론만 등록 대상이고 모든 상업용은 무게와 무관하게 등록 필요. 7kg 미만 취미 비행은 등록·조종사 증명 불필요. 운용 제한은 고도 120m, 육안 가시권, 주간, 사람과 30m, 공항 10km 이내 금지. 250g 기준을 말하는 일부 사이트는 미국 기준과 혼동한 것으로 보임. 광고수익 등 상업 촬영은 상업 운용으로 분류될 수 있음. 지자체별 조례 가능성은 여전함.",
+    "src": "https://suroy.ph/drone-rules-philippines-2026/",
+    "checked": "2026-12-07"
+   },
+   {
+    "kind": "update",
+    "text": "해양보호구역(생추어리) 요금은 현재 1인 1일 약 300페소(현지 다이브샵 2026~2027 가격표 기준). 일부 안내 사이트는 약 400페소로 표기하므로 예약 시 운영사에 확인 필요. 보호구역 요금은 다이브샵이 대행 징수하며 보트 연료비 등은 별도.",
+    "src": "https://www.malapascua-plongee.com/wp-content/uploads/2026/07/Full-price-list-2027-with-courses.pdf",
+    "checked": "2026-12-07"
+   },
+   {
+    "kind": "update",
+    "text": "가토섬 터널(동굴) 구간이 지진 이후 다이버 출입 금지라는 현지 전언이 있음(2025-09-30 세부 북부 규모 6.9 지진 이후로 추정되나 확정 못 함). 공식 공지는 확인 못 했으므로 예약 전 운영사에 터널 입수 가능 여부 확인 필요.",
+    "src": "https://divemasteraustin.com/dive-sites/gato-island-malapascua",
+    "checked": "2026-12-07"
    }
-  ]
+  ],
+  "checked": "2026-12-07",
+  "checked_by": "ai"
  },
  {
   "id": "pulau-weh",
@@ -699,8 +856,29 @@
   "acts_src": {
    "diving": "https://travel.padi.com/dive-center/indonesia/iboih-dive-center"
   },
-  "rules": [],
-  "coord_note": "섬 기준(노트 명시)"
+  "rules": [
+   {
+    "kind": "update",
+    "text": "매주 금요일 14:00까지 와섬 전역에서 다이빙 등 모든 수중·해상 활동 금지(관습법). 일부 운영사는 목요일 18시부터 금요일 14시까지 금지로 안내하며, 목요일 야간 다이빙도 불가한 경우가 있음.",
+    "src": "https://iboihdivecentre.com/dive-sites/",
+    "checked": "2026-12-07"
+   },
+   {
+    "kind": "update",
+    "text": "이둘피트리(Eid) 첫날에는 이보이·가팡 지역 다이빙/낚시 금지, 섬 다른 지역은 최대 3일까지 연장될 수 있음. 이둘아드하, 5월 바다축제, 12월 26일(쓰나미 추모)에도 운영 중단/제한.",
+    "src": "https://lumbalumba.com/",
+    "checked": "2026-12-07"
+   },
+   {
+    "kind": "update",
+    "text": "The Canyon 등 섬 반대편 포인트는 파도·기상 악화 시 출항하지 않을 수 있으며, 현지 운영사에서 추가 요금을 받는 경우가 있음. 일부 포인트(Shark Plateau, Canyon, Arus Balee 등)는 어드밴스드 수준임.",
+    "src": "https://sabangdiving.com/diving-pulau-weh-guide/",
+    "checked": "2026-12-07"
+   }
+  ],
+  "coord_note": "섬 기준(노트 명시)",
+  "checked": "2026-12-07",
+  "checked_by": "ai"
  },
  {
   "id": "yeongyang-firefly",
@@ -721,10 +899,13 @@
   "rules": [
    {
     "kind": "night",
-    "text": "천문대 야간 관측은 하루 3회 시간표(계절별 변경), 시작 5분 전 발권 마감. 문의 054-680-5332",
-    "src": "https://www.imaeil.com/page/view/2026100615052802583"
+    "text": "야간 운영 19:30~22:00, 관측 1차 20:00~20:30 / 2차 20:40~21:10 / 3차 21:20~21:50(각 30분). 온라인 예약 불가, 현장 매표만 가능하며 각 회차 시작 최소 5분 전까지 매표. 휴관: 매주 월요일(월요일이 공휴일이면 다음 날), 공휴일 다음 날, 1/1, 설·추석 당일. 성수기(2026년은 7/22~8/21)에는 휴관 없이 10~23시로 연장. 입장료 성인 4,000원·청소년 3,000원(우천 시 2,000원). 반려동물 입장 금지. 전화번호와 5분 전 마감은 기존 내용과 일치.",
+    "src": "https://www.ardentnews.co.kr/news/articleView.html?idxno=22067",
+    "checked": "2026-12-07"
    }
-  ]
+  ],
+  "checked": "2026-12-07",
+  "checked_by": "ai"
  },
  {
   "id": "yeongyang-county",
@@ -782,8 +963,16 @@
     "kind": "night",
     "text": "운영 14:00~22:00, 월요일·1/1·설추석 휴관, 폭우·강풍·구름·안개 시 출입 제한. 문의 033-818-1929",
     "src": "https://mom-mom.net/travel/places/637345d15a24c706c9168dd0"
+   },
+   {
+    "kind": "update",
+    "text": "운영 14:00~22:00(17:00~18:00 휴게, 발권 마감 21:30). 휴관: 매주 월요일(월요일이 공휴일이면 다음 날), 1/1, 설·추석 당일. 입장료 유료(성인 3,000원·청소년 2,000원·어린이 1,000원, 7세 이하 무료). 일부 프로그램(별 헤는 밤 등)은 예약제.",
+    "src": "https://access.visitkorea.or.kr/ms/detail.do?cotId=04246e11-002a-4d59-87d6-40a92c5b1dd4",
+    "checked": "2026-12-07"
    }
-  ]
+  ],
+  "checked": "2026-12-07",
+  "checked_by": "ai"
  },
  {
   "id": "bohyeonsan",
@@ -882,15 +1071,19 @@
   "rules": [
    {
     "kind": "camping",
-    "text": "육백마지기는 취사·텐트·야영 금지 차박 전용이라는 민간 글. 평창군 공식 확인 못 함",
-    "src": "https://teslacharger.co.kr/community/view/42879"
+    "text": "차박 전용이 아니라 차박·야영·취사가 모두 금지다. 평창군이 2019년 8월 보도에서 다음 달부터 불법취사와 야영을 전면 금지한다고 밝혔고, 2020년 경향신문은 차박 금지로 보도했다. 2025년 여행 매체도 차박·야영·취사 전면 금지로 안내한다. 다만 평창군 공식 고시문 원문은 확인하지 못했다.",
+    "src": "https://www.kwnews.co.kr/article/201908210417551",
+    "checked": "2026-12-07"
    },
    {
     "kind": "entry",
-    "text": "산불예방 입산통제 봄 2/1~5/15, 가을 11/1~12/15(관광정보 사이트), 동절기 시설 폐쇄",
-    "src": "https://xn--ok0b236bp0a.com/place/10611"
+    "text": "동절기 시설 폐쇄는 사실이다. 2026-11-30~2027-04-01 운영이 중단되고 관리사무소·화장실·주차장이 폐쇄된다. 입산통제 기간은 이번 검색에서 공식 근거를 찾지 못했다.",
+    "src": "https://www.gukjenews.com/news/articleView.html?idxno=3758669",
+    "checked": "2026-12-07"
    }
-  ]
+  ],
+  "checked": "2026-12-07",
+  "checked_by": "ai"
  },
  {
   "id": "seonjaryeong",
@@ -923,7 +1116,9 @@
   "acts_src": {
    "astrophoto": "https://travelmapjourney.com/hapcheon-hwangmaesan-milkyway-guide/"
   },
-  "rules": []
+  "rules": [],
+  "checked": "2026-12-07",
+  "checked_by": "ai"
  },
  {
   "id": "gureopdo",
@@ -946,8 +1141,22 @@
     "kind": "camping",
     "text": "백패킹 성지로 알려짐. 굴업도 자체 야영 규정은 확인 못 함, 출발 전 옹진군 확인 필요",
     "src": "https://www.wikitree.co.kr/articles/1134030"
+   },
+   {
+    "kind": "update",
+    "text": "야영(텐트 설치)은 가능하나 섬 전역 취사·화기(버너 등) 휴대·사용이 금지됨. 비화식(불 없이 먹는 음식)만 가능. 섬에 금지 팻말이 있고, 2016년 백패커 부주의로 큰 화재가 난 뒤 금지됐다고 알려져 있음(블로그 기반, 공식 고시는 미확인).",
+    "src": "https://kimsunho.com/2026-goolupdo-backpacking/",
+    "checked": "2026-12-07"
+   },
+   {
+    "kind": "update",
+    "text": "성수기는 5월과 9~10월이며 연휴·성수기에 방문객이 몰려 정전이 발생한 적이 있음. 배편은 하루 1회, 기상에 따른 결항이 잦고 성수기 예약이 빨리 마감되므로 미리 예약 필요.",
+    "src": "https://www.incheonilbo.com/news/articleView.html?idxno=1288519",
+    "checked": "2026-12-07"
    }
-  ]
+  ],
+  "checked": "2026-12-07",
+  "checked_by": "ai"
  },
  {
   "id": "gombaeryeong",
@@ -970,8 +1179,40 @@
     "kind": "entry",
     "text": "탐방예약제(숲나들e, 수요일 9시 오픈). 입산 마감 오전 11시, 동행인 신분증, 호우·태풍·대설 특보 시 전면 통제. 정원은 출처별 450/900명으로 상이",
     "src": "https://goodinfo.leedolife.com/gombae-ryeong-reservation-weather-hiking/"
+   },
+   {
+    "kind": "update",
+    "text": "숲나들e에서 매주 수요일 9시 오픈하며, 탐방일 기준 4주 전 수요일이 포함된 주가 열림(선착순). 1인 월 1회, 예약자 포함 성인 최대 4명(일부 출처는 2명으로 달라 예약 화면 확인 필요). 예약·취소 마감은 출처별로 전날 18시/23:59로 엇갈림.",
+    "src": "https://www.make2t.kr/2026/12/jeombongsan-gombaeryeong-trail-reservation.html",
+    "checked": "2026-12-07"
+   },
+   {
+    "kind": "update",
+    "text": "하절기(4.21~10.31)는 9·10·11시 정시 입산, 동절기(12.16~2.28)는 10·11시만 입산. 중간초소는 12시 이후 입산 통제, 정상부 탐방 마감은 코스1 14시/코스2 13:30, 센터 종료 16시. 매주 월·화 휴무, 탐방료 무료.",
+    "src": "https://www.foresttrip.go.kr/pot/frtrl/et/selectEcoTravelDtl1.do?hmpgId=ID05030005",
+    "checked": "2026-12-07"
+   },
+   {
+    "kind": "update",
+    "text": "예약자와 동행자 모두 신분증 지참 필수이며, 미지참 시 탐방 불가. 센터에서 확인 후 입산허가증을 발급.",
+    "src": "https://www.foresttrip.go.kr/pot/rm/ug/selectRsrvtTermsView.do?hmpgId=ID05030005&menuId=004004003&ruleId=210",
+    "checked": "2026-12-07"
+   },
+   {
+    "kind": "update",
+    "text": "기상특보 시 입산 통제가 맞음(2026-08-08 인제 호우주의보 발효로 통제한 공지 있음). 특보 시 곰배골 방향 하산도 막혀 원점회귀로만 이용 가능.",
+    "src": "https://www.foresttrip.go.kr/indvz/main.do?hmpgId=ID05030005",
+    "checked": "2026-12-07"
+   },
+   {
+    "kind": "update",
+    "text": "산림청 숲나들e 구간은 일 450명(시간대당 150명)이라는 출처가 다수. 900명은 숲나들e 450명+마을(민박) 대행 450명을 합산한 값이라는 설명이 있으나, 공식 페이지에서는 정원 수치를 직접 확인하지 못함.",
+    "src": "https://ttplay.kr/%EC%A0%90%EB%B4%89%EC%82%B0-%EA%B3%B0%EB%B0%B0%EB%A0%B9-%ED%83%90%EB%B0%A9-%EC%98%88%EC%95%BD%ED%95%98%EB%8A%94-%EB%B2%95-2026%EB%85%84-%EC%B5%9C%EC%8B%A0/",
+    "checked": "2026-12-07"
    }
-  ]
+  ],
+  "checked": "2026-12-07",
+  "checked_by": "ai"
  },
  {
   "id": "deogyusan-hyangjeok",
@@ -992,10 +1233,13 @@
   "rules": [
    {
     "kind": "entry",
-    "text": "설천봉~향적봉 구간은 시기에 따라 탐방예약제(기사 기준 6월 말까지). 곤돌라는 리조트에서 별도 예약",
-    "src": "https://bravo.etoday.co.kr/view/atc_view/11079"
+    "text": "설천봉~향적봉(0.6km) 탐방예약제는 매년 특정 기간만 운영(2026년은 5/19~6/22, 10시~15시, 일 1,350명, 위반 시 50만원 이하 과태료). 운영기간 외에는 예약 없이 탐방 가능. 곤돌라는 리조트에서 별도 예약: 10~2월 주말·공휴일은 사전예약(탑승일 포함 2주 전 17시 오픈), 3~9월과 10~2월 평일은 현장 발권. 곤돌라 예약이 탐방로 출입 허가를 대신하지 않음.",
+    "src": "https://res.knps.or.kr/bbs/notice/20260604065540115.pdf",
+    "checked": "2026-12-07"
    }
-  ]
+  ],
+  "checked": "2026-12-07",
+  "checked_by": "ai"
  },
  {
   "id": "taebaeksan",
@@ -1016,10 +1260,25 @@
   "rules": [
    {
     "kind": "night",
-    "text": "야간 입산·별 촬영 규정은 확인 못 함. 새벽 일출 산행 사례는 있음(2008 기사)",
-    "src": "https://m.seoul.co.kr/news/2008/12/25/20081225020003"
+    "text": "태백산국립공원은 입산시간지정제 시행 중. 당골·유일사·백단사·화방재(천제단 방향) 기준 하절기(4~10월) 03:00~16:00, 동절기(11~3월) 04:00~15:00에만 입산 가능하며 이 시간 외에는 입산할 수 없음. 따라서 야간 입산·심야 별 촬영 목적 산행은 불가(새벽 03:00/04:00 이후 일출 산행만 가능). 시간 외 산행은 과태료 대상.",
+    "src": "https://m.knps.or.kr/main/menuctrl.do?menuNo=09",
+    "checked": "2026-12-07"
+   },
+   {
+    "kind": "update",
+    "text": "산불조심기간(2026년 봄은 3.3~5.15)에는 12개 구간(37.1km)이 전면 통제되며 무단 출입 시 과태료 부과. 보도된 통제 구간은 금천~문수봉 갈림길, 부쇠봉~깃대배기봉, 만항재~화방재 등이며, 유일사·당골 주 등산로가 통제 목록에서 빠졌다는 내용은 비공식 블로그(sandogam) 정보라 매년 확인 필요.",
+    "src": "https://m.news.nate.com/view/20260227n24433",
+    "checked": "2026-12-07"
+   },
+   {
+    "kind": "update",
+    "text": "기상특보(호우·대설·강풍 등) 발효 시 탐방로가 전면 통제될 수 있음. 출발 전 국립공원공단 탐방통제정보 확인 필요(태백산국립공원사무소 033-550-0000).",
+    "src": "https://m.knps.or.kr/main/ctrlDtl.do?rstId=0029",
+    "checked": "2026-12-07"
    }
-  ]
+  ],
+  "checked": "2026-12-07",
+  "checked_by": "ai"
  },
  {
   "id": "sobaeksan-birobong",
@@ -1043,7 +1302,9 @@
     "text": "국립공원은 지정 야영장 밖 야영·취사 금지, 적발 시 1차 20만원 과태료(2026 보도)",
     "src": "https://www.fnnews.com/news/202607011451412051"
    }
-  ]
+  ],
+  "checked": "2026-12-07",
+  "checked_by": "ai"
  },
  {
   "id": "bromo",
@@ -1076,8 +1337,22 @@
     "kind": "entry",
     "text": "2015년 화구 등반 금지·출입 제한 구역 확대 이력, 화산 경보 시 방문 금지",
     "src": "https://en.wikipedia.org/wiki/Mount_Bromo"
+   },
+   {
+    "kind": "update",
+    "text": "2026-08-08~20 산불로 전면 휴장 후 재개. 이후 2026-09-10 발생 산불로 재휴장, 9/19 00:01 재개(Kompas 보도). 일일 상한 2,752명은 유지. 명절·연휴에는 +1,000명(3,572명)까지 확대되기도 함.",
+    "src": "https://go.kompas.com/read/2026/09/22/115544874/fire-extinguished-mount-bromo-tourist-area-reopens-saturday-september-19",
+    "checked": "2026-12-07"
+   },
+   {
+    "kind": "update",
+    "text": "온라인 예약 전용, 현장 판매 없음(2019-12부터). 공식 예약 사이트는 bromotenggersemeru.id. 외국인 입장료는 1인 1일 Rp255,000(2024-10-30부터). 예약자 이름은 신분증·여권과 일치해야 함.",
+    "src": "https://mount-bromo.org/entrance-fee/",
+    "checked": "2026-12-07"
    }
-  ]
+  ],
+  "checked": "2026-12-07",
+  "checked_by": "ai"
  },
  {
   "id": "mauna-kea",
@@ -1098,15 +1373,19 @@
   "rules": [
    {
     "kind": "night",
-    "text": "정상부는 일몰 30분 후~일출 30분 전 방문 불가. 별 구경은 Park 2 아래/방문자센터(2,800m)에서",
-    "src": "https://hilo.hawaii.edu/maunakea/visitor-information/important-things-to-know"
+    "text": "기존 내용 유효. 추가로 정상 도로(VIS 위)는 4WD(저단 기어) 필수, VIS에서 최소 30분 고소적응 후 진행 권장.",
+    "src": "https://www.lovebigisland.com/stargazing/",
+    "checked": "2026-12-07"
    },
    {
     "kind": "drone",
-    "text": "UH 관리 마우나케아 부지에서 허가 없는 드론 금지(2020 행정규칙, 2차 출처)",
-    "src": "https://darkerview.com/wordpress/?p=24116"
+    "text": "UH 관리 구역 내 드론·무인기·연·풍선 등 에어토이 사용 금지(HAR §20-26-29, 2020-01-23 시행). 공식 출처로 확인됨(2차 출처 표기 삭제 가능). 면제는 특별사용허가 신청으로만 가능.",
+    "src": "https://hilo.hawaii.edu/maunakea/admin-rules-chapter-26",
+    "checked": "2026-12-07"
    }
-  ]
+  ],
+  "checked": "2026-12-07",
+  "checked_by": "ai"
  },
  {
   "id": "jukdo-yangyang",
@@ -1164,7 +1443,28 @@
   "acts_src": {
    "surf": "https://mobile.newsis.com/view/NISX20200117_0000891903"
   },
-  "rules": []
+  "rules": [
+   {
+    "kind": "update",
+    "text": "개장기간(2026년 6/26~8/31)에는 지정된 서핑 구역(2023년 250m, 안전구역 제외) 밖에서 보드를 탈 수 없다. 구역 길이는 해마다 해운대구가 협의해 고시하므로 2026년 정확한 길이는 확인하지 못했다. 개장 전후에는 해변 전 구간에서 서핑이 가능하다.",
+    "src": "http://bgtimes.kr/bbs/board.php?bo_table=news&wr_id=2104",
+    "checked": "2026-12-07"
+   },
+   {
+    "kind": "update",
+    "text": "개장기간에는 송정해수욕장에 수상레저 금지구역(해안선 기준 120m 이내 해상, 수영안전수역 포함)이 지정된다. 서핑 구역과 수영 구역을 구분해 이용해야 하며 현장 안내와 안전요원 지시를 따라야 한다.",
+    "src": "https://www.ulex.co.kr/%EB%B2%95%EB%A5%A0/2100000136470-63495-%EB%B6%80%EC%82%B0%ED%95%B4%EC%96%91%EA%B2%BD",
+    "checked": "2026-12-07"
+   },
+   {
+    "kind": "update",
+    "text": "2026년 해운대구는 안전사고 우려 구역을 물놀이 금지구역으로 확대 지정한다고 밝혔다. 정확한 범위는 현장 안내로 확인해야 한다.",
+    "src": "https://www.newsis.com/view/NISX20260612_0003666569",
+    "checked": "2026-12-07"
+   }
+  ],
+  "checked": "2026-12-07",
+  "checked_by": "ai"
  },
  {
   "id": "jungmun-saekdal",
@@ -1182,7 +1482,9 @@
   "acts_src": {
    "surf": "https://world.nol.com/en/content/pois/7e96dce8-7042-48fa-80dc-0f3a764c624d"
   },
-  "rules": []
+  "rules": [],
+  "checked": "2026-12-07",
+  "checked_by": "ai"
  },
  {
   "id": "kuta-bali",
@@ -1200,7 +1502,28 @@
   "acts_src": {
    "surf": "https://thesurfatlas.com/bali-surf/kuta-surf/"
   },
-  "rules": []
+  "rules": [
+   {
+    "kind": "update",
+    "text": "외국인 관광객은 발리 입국 시 1인당 IDR 150,000(약 10달러)의 관광세를 1회 납부해야 함(Love Bali 공식 사이트/앱, 현금 불가). 2026년 8월 말부터 국제선 기내 안내가 의무화됨.",
+    "src": "https://balidiscovery.com/first-9-months-of-2026-bali-foreign-tourist-tax-collection-hits-rp235-billion/",
+    "checked": "2026-12-07"
+   },
+   {
+    "kind": "update",
+    "text": "안전: 빨강-노랑 깃발 사이(감시구역)에서만 수영하고, 서핑은 흑백 체크 깃발 구역에서 해야 함. 적색 단색 깃발이 올라오면 입수 금지. 파도가 클 때는 이안류 주의(Balawista 라이프가드 상시 순찰).",
+    "src": "https://baligasm.com/destinations/kuta/kuta-beach",
+    "checked": "2026-12-07"
+   },
+   {
+    "kind": "update",
+    "text": "니피(Nyepi, 2027-03-08) 당일에는 해변이 모든 사람에게 폐쇄됨.",
+    "src": "https://baligasm.com/destinations/kuta/kuta-beach",
+    "checked": "2026-12-07"
+   }
+  ],
+  "checked": "2026-12-07",
+  "checked_by": "ai"
  },
  {
   "id": "padang-padang",
@@ -1223,8 +1546,16 @@
     "kind": "other",
     "text": "암초 위 얕은 파도로 숙련자용. 초보 강습은 인접한 Baby Padang에서 진행",
     "src": "https://www.rapturecamps.com/surfcamp/bali/padang-padang"
+   },
+   {
+    "kind": "update",
+    "text": "해변 입장료는 외국인 성인 15,000IDR, 어린이 10,000IDR이고 현금만 받음. 주차는 별도(오토바이 약 2,000IDR, 차 3,000~5,000IDR). 운영시간은 대략 07시~일몰 또는 19시.",
+    "src": "https://www.water-sports-bali.com/padang-padang-beach-entrance-fee/",
+    "checked": "2026-12-07"
    }
-  ]
+  ],
+  "checked": "2026-12-07",
+  "checked_by": "ai"
  },
  {
   "id": "canggu",
@@ -1245,10 +1576,13 @@
   "rules": [
    {
     "kind": "other",
-    "text": "인명구조대(라이프가드) 순찰이 없다는 안내",
-    "src": "https://www.hotels.com/go/indonesia/best-bali-beginners-surf-beaches"
+    "text": "대체로 정식 순찰은 없으나 일부 구간(바투볼롱 등)은 주간에 라이프가드가 있다는 자료도 있고 자료마다 엇갈림. 항상 순찰이 있다고 가정하지 말고 깃발이 없으면 자기 책임으로 입수할 것.",
+    "src": "https://propertia.com/best-beaches-in-canggu/",
+    "checked": "2026-12-07"
    }
-  ]
+  ],
+  "checked": "2026-12-07",
+  "checked_by": "ai"
  },
  {
   "id": "siargao",
@@ -1269,11 +1603,32 @@
   "rules": [
    {
     "kind": "other",
-    "text": "섬 전체가 2018 법(RA 11038)에 따라 국립공원 지정. 구체 규정은 확인 못 함",
-    "src": "https://en.wikipedia.org/wiki/Siargao"
+    "text": "시아르가오 전역은 SIPLAS(시아르가오 제도 보호 경관·해양경관)로, 1996년 대통령 포고 902호로 처음 지정되었고 2018년 RA 11038(E-NIPAS)로 법률상 보호지역이 됨. 면적 약 283,975ha(해양 약 76%). '국립공원'이 아니라 보호 경관·해양경관 범주이며 PAMB가 관리. 산호초·맹그로브·해초 훼손은 ₱5,000~₱500,000 벌금 및 징역 대상.",
+    "src": "https://lawphil.net/statutes/repacts/ra2018/ra_11038_2018.html",
+    "checked": "2026-12-07"
+   },
+   {
+    "kind": "update",
+    "text": "클라우드나인 보드워크 입장·환경 보전비 약 ₱50~100/인(출처마다 다름, 현장 확인 필요). 서핑 자체는 무료라는 안내도 있음.",
+    "src": "https://lakbaypinas.com/cloud-9-siargao-itinerary-fees-surf-tips-guide/",
+    "checked": "2026-12-07"
+   },
+   {
+    "kind": "update",
+    "text": "클라우드나인은 초보자 금지: 인증 강사 동반이 아니면 숍이 초보자에게 보드를 대여하지 않으며 초보자 레슨도 열리지 않는다는 보도(2025, 블로그 단일 출처, 공식 확인 못 함). 초보자는 6피트 이상에서 서핑 금지, 상급자용 얕은 암초 브레이크.",
+    "src": "https://www.siargao.ph/2025/08/why-beginners-are-no-longer-allowed-at.html",
+    "checked": "2026-12-07"
+   },
+   {
+    "kind": "update",
+    "text": "드론: 클라우드나인·제너럴루나·보호 맹그로브 인근 비행은 허가 필요. 보호지역 엄격보호구역은 드론/저공비행 제한. 시청에 사전 통보 권장.",
+    "src": "https://www.flyingglass.com.au/drone-laws-philippines/",
+    "checked": "2026-12-07"
    }
   ],
-  "coord_note": "섬 기준(노트 명시)"
+  "coord_note": "섬 기준(노트 명시)",
+  "checked": "2026-12-07",
+  "checked_by": "ai"
  },
  {
   "id": "baler-sabang",
@@ -1291,7 +1646,9 @@
   "acts_src": {
    "surf": "https://www.puertoparrot.com/articles/surfing-at-sabang-beach-in-baler-aurora"
   },
-  "rules": []
+  "rules": [],
+  "checked": "2026-12-07",
+  "checked_by": "ai"
  },
  {
   "id": "hossegor",
@@ -1309,8 +1666,29 @@
   "acts_src": {
    "surf": "https://en.wikipedia.org/wiki/Hossegor"
   },
-  "rules": [],
-  "coord_note": "마을 기준(노트 명시)"
+  "rules": [
+   {
+    "kind": "update",
+    "text": "서핑·바디보드(핀 착용)·SUP은 수영 구역 밖, 수영 구역 깃발에서 최소 50m 떨어진 곳(흑백 체크 깃발 기준)에서만 가능하며 리쉬(leash) 착용이 의무. 수영 구역 안에서는 서핑 금지.",
+    "src": "https://www.soorts-hossegor.fr/infos-plages/infos-plages",
+    "checked": "2026-12-07"
+   },
+   {
+    "kind": "update",
+    "text": "뇌우(번개) 시 모든 해상 활동 금지. 수질 오염 또는 예방 차원에서 시장이 수영·해상 활동 금지 조치를 내릴 수 있음.",
+    "src": "https://www.soorts-hossegor.fr/infos-plages/infos-plages",
+    "checked": "2026-12-07"
+   },
+   {
+    "kind": "update",
+    "text": "라 그라비에르·라 노르 등은 초보자에게 위험한 숏브레이크라 초보자는 다른 해변(예: 라 쉬드)에서 서핑 학교와 함께 배우는 것을 권장.",
+    "src": "https://figaronautisme.meteoconsult.fr/actus-nautisme-loisirs/2026-11-24/94555-la-graviere-a-hossegor-comprendre-lune-des-vagues-les-plus-puissantes-deurope",
+    "checked": "2026-12-07"
+   }
+  ],
+  "coord_note": "마을 기준(노트 명시)",
+  "checked": "2026-12-07",
+  "checked_by": "ai"
  },
  {
   "id": "arugam-bay",
@@ -1328,7 +1706,9 @@
   "acts_src": {
    "surf": "https://en.wikipedia.org/wiki/Arugam_Bay"
   },
-  "rules": []
+  "rules": [],
+  "checked": "2026-12-07",
+  "checked_by": "ai"
  },
  {
   "id": "yangbangsan",
@@ -1349,13 +1729,15 @@
   "rules": [
    {
     "kind": "other",
-    "text": "패러글라이딩은 업체별 이륙장 확인 필요(양방산 전망대 이륙장 업체와 두산 활공장 업체 혼재). 기상 악화 시 취소·환불",
-    "src": "https://www.ktriptips.com/kor/leisure/3089064"
+    "text": "기존 내용 대체로 유효. 양방산 정상 군립 활공장(군이 조성해 민간 위탁)과 인접 사유지 영업장이 함께 있고, 두산 활공장은 민간 운영이라 예약 전 업체별 이륙장 확인이 필요함.",
+    "src": "https://www.newsis.com/view/NISX20230315_0002227189",
+    "checked": "2026-12-07"
    },
    {
     "kind": "entry",
-    "text": "2021-04 단양군이 양방산 활공장을 폐쇄하고 주차장·도로를 만들 계획이라 논란(이후 결과 확인 못 함). 2026 보도엔 단양 활공장 영업 계속",
-    "src": "https://www.fnnews.com/news/202104261505194967"
+    "text": "2021-05 뉴시스 보도: 군은 활공장 주차장 확충을 순환도로 조성(향후 케이블카·모노레일 추진 목적)으로 변경했고, 군의회가 추경 공사비를 전액 삭감해 사업 중단 가능성이 제기됨. 활공장 폐쇄 근거는 확인되지 않음. 양방산 활공장은 계속 운영되며 2026-08-31~09-06 코리아 오픈 대회 장거리 종목 이륙장으로 사용됨(정밀착륙은 두산 이륙장).",
+    "src": "https://www.newsis.com/view/?id=NISX20210516_0001442623&pc_view=1",
+    "checked": "2026-12-07"
    },
    {
     "kind": "national",
@@ -1368,7 +1750,9 @@
   "tier_src": [
    "https://www.fnnews.com/news/202104261505194967",
    "https://www.ccreview.co.kr/news/articleView.html?idxno=343738"
-  ]
+  ],
+  "checked": "2026-12-07",
+  "checked_by": "ai"
  },
  {
   "id": "daecheongbong",
@@ -1389,15 +1773,19 @@
   "rules": [
    {
     "kind": "entry",
-    "text": "봄(3~5/15)·가을 산불조심기간에 대청봉 구간 입산통제 사례 다수. 현행 일정은 공단 공지 확인 필요",
-    "src": "https://www.khan.co.kr/article/202102041438001"
+    "text": "2026 봄 통제는 3/4~5/15(5/16 03:00 개방). 가을 통제는 11/15~12/15(대청봉 연결 오색·백담·비선대~희운각 등 9개 구간, 곰배령 2구간은 11/1부터). 위반 시 과태료 1차 20만/2차 30만/3차 50만원. 소공원~비선대·울산바위·주전골 등 저지대는 개방. 통제 종료 후에도 입산시간지정제 적용(하절기 오색→대청봉 12:00 통제 시작, 동절기는 더 이름).",
+    "src": "https://www.khan.co.kr/article/202611051039001/",
+    "checked": "2026-12-07"
    },
    {
     "kind": "camping",
-    "text": "국립공원은 지정 야영장 밖 야영·취사 금지, 적발 시 1차 20만원 과태료(2026 보도)",
-    "src": "https://www.fnnews.com/news/202607011451412051"
+    "text": "지정 장소 밖 야영은 1차 20만원(2차 30만, 3차 50만)이 맞으나, 지정 장소 밖 취사는 별도로 1차 10만원임. 흡연은 1차 60만원. 규칙 문구에 취사 10만원·흡연 60만원 구분 필요.",
+    "src": "https://www.knps.or.kr/portal/main/contents.do?menuNo=8000377",
+    "checked": "2026-12-07"
    }
-  ]
+  ],
+  "checked": "2026-12-07",
+  "checked_by": "ai"
  },
  {
   "id": "cheonwangbong",
@@ -1423,10 +1811,31 @@
    },
    {
     "kind": "camping",
-    "text": "국립공원은 지정 야영장 밖 야영·취사 금지, 적발 시 1차 20만원 과태료(2026 보도)",
-    "src": "https://www.fnnews.com/news/202607011451412051"
+    "text": "지정장소 외 취사·야영 금지와 자연공원법상 과태료 부과는 확인됨(2026 여름 집중단속). 다만 '1차 20만원' 금액은 이번 검색에서 확인하지 못함.",
+    "src": "https://www.gnnews.co.kr/news/articleView.html?idxno=641139",
+    "checked": "2026-12-07"
+   },
+   {
+    "kind": "update",
+    "text": "산불조심기간(가을 11/15~12/15, 봄 2/15~4/30)에는 중산리~천왕봉, 백무동~천왕봉, 대원사~치밭목 등 일부만 개방되고 종주 능선 등 12개 구간은 전면 통제됨. 통제구간 무단 출입 시 최대 200만원 이하 과태료. 출발 전 통제 현황 확인 필요.",
+    "src": "https://jinju.news/front/news/view.do?articleId=ARTICLE_00048731",
+    "checked": "2026-12-07"
+   },
+   {
+    "kind": "update",
+    "text": "입산시간 지정제 운영: 하절기(4~10월) 중산리 03:00~14:00, 백무동 03:00~13:00 등 시간 이후에는 천왕봉 방향 입산 불가(대피소 예약자는 연장). 천왕봉 자체는 예약 불필요. (2차 자료 기준, 공단 공지로 재확인 권장)",
+    "src": "https://sandogam.com/m/jirisan/",
+    "checked": "2026-12-07"
+   },
+   {
+    "kind": "update",
+    "text": "칠선계곡(추성동~비선담 이후 비선담~천왕봉 5.4km)은 2026-05-01~10-31 탐방예약제(월·화·금·토·일, 1일 60명, 오전 7시 출발). 예약 없이 출입 시 자연공원법상 과태료 부과 가능.",
+    "src": "https://www.newsis.com/view/NISX20260401_0003573493",
+    "checked": "2026-12-07"
    }
-  ]
+  ],
+  "checked": "2026-12-07",
+  "checked_by": "ai"
  },
  {
   "id": "hallasan",
@@ -1447,15 +1856,19 @@
   "rules": [
    {
     "kind": "entry",
-    "text": "성판악·관음사 코스만 백록담까지 가능, 탐방예약제 운영. 2026-10부터 입산 마감 11:30(시작 05:00), 백록담 동릉 13:30 하산",
-    "src": "https://www.wikitree.co.kr/articles/1162513"
+    "text": "성판악·관음사 코스만 백록담까지 가능. 예약은 진달래밭(성판악)·삼각봉(관음사)~백록담 구간에만 적용(그 아래 구간은 예약 불필요, 2025-05-03부터). 동절기(2026-10-01~2027-03-31) 입산 05:00~11:30, 백록담 동릉 13:30까지 하산 시작, 진달래밭·삼각봉 대피소 15:30. 기존 내용은 대체로 정확함.",
+    "src": "https://www.fnnews.com/news/202609281104039884",
+    "checked": "2026-12-07"
    },
    {
     "kind": "entry",
-    "text": "탐방예약제 개선 논의(2025). 현행 예약 인원 확인 못 함",
-    "src": "https://www.seoul.co.kr/news/society/2025/03/21/20250321500030"
+    "text": "2025-12-01부터 예약 시간대가 05:00~08:00(성판악 800명, 관음사 400명)과 08:01~11:30(성판악 200명, 관음사 100명) 2개로 개편됨. 일 정원은 성판악 1,000명, 관음사 500명. 예약은 전월 첫 업무일 09시에 시작, 1회 최대 4명, 주 1회. 예약 후 미입산·미취소 시 페널티(1회 3개월, 2회 1년 예약 제한). QR코드와 신분증 확인, 양도·거래 금지.",
+    "src": "https://visithalla.jeju.go.kr/board/boardView.do?bbsId=notice&seq=1291",
+    "checked": "2026-12-07"
    }
-  ]
+  ],
+  "checked": "2026-12-07",
+  "checked_by": "ai"
  },
  {
   "id": "baegundae",
@@ -1479,7 +1892,9 @@
     "text": "국립공원은 지정 야영장 밖 야영·취사 금지, 적발 시 1차 20만원 과태료(2026 보도)",
     "src": "https://www.fnnews.com/news/202607011451412051"
    }
-  ]
+  ],
+  "checked": "2026-12-07",
+  "checked_by": "ai"
  },
  {
   "id": "woraksan",
@@ -1500,10 +1915,13 @@
   "rules": [
    {
     "kind": "camping",
-    "text": "국립공원은 지정 야영장 밖 야영·취사 금지, 적발 시 1차 20만원 과태료(2026 보도)",
-    "src": "https://www.fnnews.com/news/202607011451412051"
+    "text": "지정 장소 밖 야영은 1차 20만원(2차 30만·3차 50만), 지정 장소 밖 취사는 별도로 1차 10만원 과태료. 흡연은 1차 60만원. 기존 문구는 야영 기준으로만 정확하며 취사는 10만원임.",
+    "src": "https://www.knps.or.kr/portal/main/contents.do?menuNo=8000377",
+    "checked": "2026-12-07"
    }
-  ]
+  ],
+  "checked": "2026-12-07",
+  "checked_by": "ai"
  },
  {
   "id": "gayasan",

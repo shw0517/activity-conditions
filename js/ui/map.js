@@ -33,7 +33,7 @@ async function storms() {
   if (!r.ok) return [];
   const j = await r.json();
   return (j.features || []).filter(f => f.properties?.iscurrent === true || f.properties?.iscurrent === 'true')
-    .map(f => ({ type: 'Feature', geometry: f.geometry, properties: { name: f.properties.name || '열대저기압' } }));
+    .map(f => ({ type: 'Feature', geometry: f.geometry, properties: { name: f.properties.name || (window.__tr || (x => x))('열대저기압') } }));
 }
 
 let loading;
@@ -75,7 +75,9 @@ function setSky(map, base) {
 // 바탕 지도 글자: 한국어 이름(name:ko)이 먼저. 없으면 한국 안에서는 현지 이름(한글), 한국 밖에서는 영어 이름
 // (현지 문자—한자·태국어·미얀마어 등—는 읽기 어려우므로). 지도를 옮겨 한국 안팎이 바뀌면 다시 바꾼다.
 const inKR = (lng, lat) => lat > 32.8 && lat < 38.9 && lng > 124 && lng < 131.9;
-const labelExpr = (kr => kr ? ['coalesce', ['get', 'name:ko'], ['get', 'name']] : ['coalesce', ['get', 'name:ko'], ['get', 'name:en'], ['get', 'name_en'], ['get', 'name:latin'], ['get', 'name']]);
+// 다국어(window.__lang): 그 언어 이름(name:en·ja·zh·es)이 먼저, 없으면 영어·라틴 표기
+const LBL = { en: 'name:en', ja: 'name:ja', zh: 'name:zh', es: 'name:es' }[window.__lang];
+const labelExpr = (kr => LBL ? ['coalesce', ['get', LBL], ['get', 'name:en'], ['get', 'name_en'], ['get', 'name:latin'], ['get', 'name']] : kr ? ['coalesce', ['get', 'name:ko'], ['get', 'name']] : ['coalesce', ['get', 'name:ko'], ['get', 'name:en'], ['get', 'name_en'], ['get', 'name:latin'], ['get', 'name']]);
 function koreanLabels(map) {
   const c = map.getCenter(), kr = inKR(c.lng, c.lat); map.__kr = kr;
   for (const l of map.getStyle().layers) {
@@ -216,7 +218,7 @@ export async function mountMap(el, { places = [], dark, onPick, onPlace, center,
   let placeList = places, placeFilter = null;
   const toFeatures = () => ({ type: 'FeatureCollection', features: placeList.filter(p => !placeFilter || (p.acts || []).some(a => placeFilter.includes(a))).map(p => {
     const acts = p.acts || [], main = (placeFilter && acts.find(a => placeFilter.includes(a))) || acts[0];
-    return { type: 'Feature', properties: { id: p.id, name: p.name, color: ['banned', 'closed', 'suspended'].includes(p.status?.type) ? '#8a8f98' : ACT_COLOR[main] || '#5f6368' }, geometry: { type: 'Point', coordinates: [p.lon, p.lat] } };
+    return { type: 'Feature', properties: { id: p.id, name: (window.__tr || (x => x))(p.name), color: ['banned', 'closed', 'suspended'].includes(p.status?.type) ? '#8a8f98' : ACT_COLOR[main] || '#5f6368' }, geometry: { type: 'Point', coordinates: [p.lon, p.lat] } };
   }) });
   function addPlaceLayers() {
     if (map.getSource('places')) return;

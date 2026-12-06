@@ -14,6 +14,7 @@ export function metaPills(p) {
   const out = [];
   if (p.status?.type) out.push(`<span class="mp st-${esc(p.status.type)}">${STATUS[p.status.type] || '확인 필요'}</span>`);
   if (TIER[p.tier]) out.push(`<span class="mp t${p.tier}" title="근거: ${TIER[p.tier]}">${TIER[p.tier]}</span>`);
+  if (p.checked) { const [y, m, d] = String(p.checked).split('-'); out.push(`<span class="mp chk" title="웹 검색으로 운영·규정 정보를 다시 확인한 날짜입니다. 사람이 현장에서 확인한 것은 아닙니다.">AI 확인 ${y}.${+m}.${+d}</span>`); }
   if (p.kind === 'area') out.push(`<span class="mp area" title="정확한 지점이 아니라 이 일대(반경 약 ${p.radius_km || 3}km)">일대</span>`);
   else if (p.approx) out.push('<span class="mp approx" title="좌표를 바다 쪽으로 자동 보정한 대략 위치">대략 위치</span>');
   return out.length ? `<span class="mps">${out.join('')}</span>` : '';
@@ -42,5 +43,7 @@ export const navLinks = p => {
   const g = `<a href="https://www.google.com/maps/dir/?api=1&destination=${ll}" target="_blank" rel="noopener">구글 지도</a>`;
   const kr = p.region === '한국' || (p.lat > 33 && p.lat < 38.7 && p.lon > 124.5 && p.lon < 131.9);
   const list = kr ? `<a href="https://map.kakao.com/link/to/${n},${ll}" target="_blank" rel="noopener">카카오맵</a><a href="https://map.naver.com/p/directions/-/${p.lon},${p.lat},${n},,/-/car" target="_blank" rel="noopener">네이버 지도</a>${g}` : g;
-  return `<details class="hs-nav"><summary><i class="ph ph-navigation-arrow" aria-hidden="true"></i>길찾기</summary><div>${list}</div></details>`;
+  return `<details class="hs-nav"><summary><i class="ph ph-navigation-arrow" aria-hidden="true"></i>길찾기</summary><div>${list}</div></details>${shareBtn(p)}`;
 };
+// 공유: 등록 장소는 검색용 장소 페이지 주소(카톡 미리보기에 이름·사진이 뜸), 찍은 지점은 지금 앱 주소. 누르면 app.js 가 처리
+export const shareBtn = p => (p && p.lat != null ? `<button type="button" class="hs-share" data-share="${p.id && !String(p.id).startsWith('pt:') && p.acts?.length ? esc(p.id) : ''}" data-name="${esc(String(p.name || '').replace(/\s*\(.*?\)/g, ''))}" aria-label="공유" title="공유"><i class="ph ph-share-network" aria-hidden="true"></i></button>` : '');
