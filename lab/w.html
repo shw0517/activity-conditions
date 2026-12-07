@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>GONOGO 위젯</title>
+<link rel="stylesheet" href="/vendor/phosphor/style.css">
+<style>
+html,body{margin:0;background:transparent;font:14px/1.4 system-ui,-apple-system,'Apple SD Gothic Neo',sans-serif}
+a.box{display:block;box-sizing:border-box;width:100%;max-width:360px;padding:12px 14px;border-radius:14px;background:#0f1820;color:#e8eef2;text-decoration:none;border:1px solid #22303b}
+.h{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.h b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.h small{color:#8fa1ae;font-size:11px;white-space:nowrap}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.d{display:grid;justify-items:center;gap:1px;padding:6px 2px;border-radius:9px;background:color-mix(in srgb,var(--c) 14%,transparent);border:1px solid color-mix(in srgb,var(--c) 40%,transparent)}
+.d small{color:#a9b6c1;font-size:11px}.d i{font-size:18px}.d b{color:var(--c);font-size:12px}.d span{font-size:11px}
+.f{display:flex;justify-content:space-between;margin-top:8px;font-size:11px;color:#6f8190}.f em{font-style:normal;color:#35d0c4;font-weight:700}
+</style></head><body>
+<a class="box" id="b" target="_blank" rel="noopener"><div class="h"><b id="n">…</b><small id="a"></small></div><div class="row" id="r"></div><div class="f"><span>이번 주 예보 판정</span><em>GONOGO ›</em></div></a>
+<script src="/vendor/astronomy.browser.min.js"></script>
+<script type="module">
+import { Q, esc, LV_COLOR, ICON, loadPlace, week } from './lab.js';
+const { p } = await loadPlace(Q.get('id') || 'jukdo-yangyang');
+const { act, days } = await week(p, Q.get('act'));
+document.getElementById('n').textContent = p.name;
+document.getElementById('a').textContent = act.short || act.name;
+document.getElementById('b').href = `https://gonogo.kr/p/${p.id}/`;
+document.getElementById('r').innerHTML = days.slice(0, 3).map(d => `<div class="d" style="--c:${LV_COLOR[d.level]}"><small>${d.label}</small>${d.wx ? `<i class="ph ph-${ICON[d.wx.kind]}"></i><span>${d.wx.tmax}° / ${d.wx.tmin}°</span>` : ''}<b>${esc(d.word.slice(0, 4))}</b></div>`).join('');
+</script></body></html>

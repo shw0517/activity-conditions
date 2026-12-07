@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /lab/
+Disallow: /admin/
+Disallow: /api/
 
 Sitemap: https://gonogo.kr/sitemap.xml

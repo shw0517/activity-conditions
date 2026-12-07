@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>시안 · 검색 페이지</title>
+<link rel="stylesheet" href="/vendor/phosphor/style.css">
+<style>
+:root{color-scheme:light dark;--bg:#0b1117;--fg:#e8eef2;--fg2:#a9b6c1;--ac:#35d0c4;--line:#22303b;--card:#111a22}
+@media (prefers-color-scheme:light){:root{--bg:#f4f6f5;--fg:#13202a;--fg2:#4d5d69;--ac:#0f8f86;--line:#d5dde2;--card:#fff}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,'Apple SD Gothic Neo',sans-serif}
+main{max-width:760px;margin:0 auto;padding:0 0 60px}.pad{padding:0 18px}
+.lab{background:#f5a524;color:#1b1300;font-size:13px;font-weight:700;padding:6px 18px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;font-weight:800}.top a{color:var(--fg);text-decoration:none}
+.hero{position:relative;height:240px;background:#1b2630 center/cover}.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,var(--bg))}
+h1{font-size:28px;line-height:1.2;margin:-46px 0 4px;position:relative}.sub{color:var(--fg);opacity:.75;margin:0 0 10px;position:relative}
+.acts span{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:3px 10px;margin:0 6px 6px 0;font-size:14px}
+.live{margin:14px 0;padding:14px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.live h2{font-size:16px;margin:0 0 10px;display:flex;align-items:center;gap:6px}.live h2 small{margin-left:auto;color:var(--fg2);font-weight:400;font-size:12px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.d{display:grid;justify-items:center;gap:2px;padding:6px 2px;border-radius:9px;border:1px solid color-mix(in srgb,var(--c) 35%,transparent);background:color-mix(in srgb,var(--c) 12%,transparent);font-size:11px}
+.d{min-width:0}.d small{color:var(--fg2)}.d i.ph{font-size:18px}.d b{color:var(--c);font-size:11px}.d .t{display:grid;justify-items:center;line-height:1.15;font-variant-numeric:tabular-nums}.d .t em{font-style:normal;font-weight:650}.d .t s{text-decoration:none;color:var(--fg2);font-size:10px}
+.go{display:flex;align-items:center;justify-content:center;gap:8px;margin:14px 0 4px;padding:14px;border-radius:14px;background:var(--ac);color:#04161a;font-weight:800;text-decoration:none;font-size:17px}
+.hint{font-size:12px;color:var(--fg2);text-align:center;margin:0}
+h3{font-size:18px;margin:24px 0 6px}ul{padding-left:20px}li{margin:4px 0}
+.note{margin-top:22px;padding:12px;border-radius:12px;border:1px dashed var(--line);color:var(--fg2);font-size:13px}
+</style></head><body><main>
+<div class="lab">시안 · 검색에서 들어온 사람이 처음 보는 장소 페이지</div>
+<div class="top"><a href="/">GONOGO</a><span style="font-weight:500;color:var(--fg2);font-size:13px">KO · EN · JA · 中 · ES</span></div>
+<div class="hero" id="hero"></div>
+<div class="pad">
+  <h1 id="name">…</h1><p class="sub" id="area"></p><p class="acts" id="acts"></p>
+  <section class="live" id="live"><h2><i class="ph ph-lightning"></i>이번 주 판정 <small>지금 계산한 예보</small></h2><div class="days" id="days">계산 중…</div>
+    <a class="go" id="go" href="/"><i class="ph ph-globe-hemisphere-east"></i>지구본에서 보기</a><p class="hint">누르면 앱이 이 장소로 날아가 카드가 열린 채 시작해요</p></section>
+  <div id="text"></div>
+  <p class="note">↑ 여기까지가 시안이야. 검색엔진은 아래 글(볼거리·시기·규정·달별 표)을 읽고, 사람은 들어오자마자 위 '이번 주 판정'을 봐. 이 판정 칸은 들어올 때마다 새로 계산돼.</p>
+</div></main>
+<script src="/vendor/astronomy.browser.min.js"></script>
+<script type="module">
+import { Q, esc, LV_COLOR, ICON, loadPlace, week, appUrl } from './lab.js';
+const { p, m } = await loadPlace(Q.get('id') || 'kurodake-daisetsu');
+const ph = (m.photos || []).find(x => x.url);
+if (ph) document.getElementById('hero').style.backgroundImage = `url("${ph.url}")`;
+document.getElementById('name').textContent = p.name;
+document.getElementById('area').textContent = [p.area, p.region].filter(Boolean).join(' · ');
+document.getElementById('text').innerHTML = [
+  m.highlights?.length ? `<h3>볼거리</h3><ul>${m.highlights.map(h => `<li>${esc(h.t)}</li>`).join('')}</ul>` : '',
+  m.season?.t ? `<h3>시기</h3><p>${esc(m.season.t)}</p>` : '',
+  p.rules?.length ? `<h3>가기 전 확인</h3><ul>${p.rules.slice(0, 4).map(r => `<li>${esc(r.text)}</li>`).join('')}</ul>` : ''].join('');
+const { act, days } = await week(p, Q.get('act'));
+document.getElementById('acts').innerHTML = (p.acts || []).map(a => `<span>${esc(a === act.id ? act.short || act.name : a)}</span>`).join('');
+document.getElementById('go').href = appUrl(p, act);
+document.getElementById('days').innerHTML = days.map(d => `<div class="d" style="--c:${LV_COLOR[d.level]}"><small>${d.label}</small>${d.wx ? `<i class="ph ph-${ICON[d.wx.kind]}"></i><span class="t"><em>${d.wx.tmax}°</em><s>${d.wx.tmin}°</s></span>` : ''}<b>${esc(d.word)}</b></div>`).join('');
+</script></body></html>
