@@ -24,13 +24,16 @@ export async function loadSpots(ver) {
       for (let k = PLACES.length - 1; k >= 0; k--) { const pm = m[PLACES[k].id]; if (!pm) continue;
         if (pm.hidden) { PLACES.splice(k, 1); continue; } Object.assign(PLACES[k], { acts: pm.acts, actsSrc: pm.acts_src, rules: pm.rules }); } } catch { /* 없으면 그대로 */ }
     // 기본 장소와 1km 안에 겹치면 건너뛴다(같은 곳 중복 방지)
-    const near = x => PLACES.some(p => Math.abs(p.lat - x.lat) < 0.01 && Math.abs(p.lon - x.lon) < 0.012);
+    const near = x => { const b = PLACES.find(p => Math.abs(p.lat - x.lat) < 0.01 && Math.abs(p.lon - x.lon) < 0.012); if (b && b.id !== x.id) ALIAS[x.id] = b.id; return !!b; };
     // 장소 추가 규칙: 실제로 하는 활동(출처)이 없는 곳(hidden)은 넣지 않는다
     for (const x of list) if (!x.hidden && !have.has(x.id) && !near(x)) PLACES.push({ id: x.id, name: x.name, region: x.region, area: x.area, lat: x.lat, lon: x.lon, sea: !!x.sea, acts: x.acts, note: x.note, src: x.src, rules: x.rules, actsSrc: x.acts_src, aliases: x.aliases, kind: x.kind, radius_km: x.radius_km, tier: x.tier, tierSrc: x.tier_src, status: x.status, approx: x.approx });
     // 해안에서 바다 쪽 방향(tools/seaward.py): 바람이 바다에서 부는지 육지에서 부는지 가르는 데 쓴다
     try { const sw = await (await fetch(`data/seaward.json?v=${ver}`)).json(); for (const p of PLACES) if (sw[p.id] != null) p.seaward = sw[p.id]; } catch { /* 없으면 방향 보정 없이 */ }
   } catch { /* 없으면 기본 장소만 */ }
 }
+
+// 기본 장소와 겹쳐 합쳐진 장소의 id → 기본 장소 id (정적 페이지 /p/munseom/ 의 '지구본에서 보기' 링크가 열리게)
+export const ALIAS = Object.create(null);
 
 export function placeById(id) {
   if (id?.startsWith('pt:')) {
@@ -41,5 +44,5 @@ export function placeById(id) {
     let nm = null; try { nm = JSON.parse(sessionStorage.getItem(`ac:ptname:${id}`)); } catch { /* */ }
     return { id, name: nm?.name || '지도에서 고른 지점', area: nm?.area, region: `${ns}, ${ew}`, lat, lon, sea: undefined, custom: true };
   }
-  return PLACES.find(p => p.id === id) || null;
+  return PLACES.find(p => p.id === id) || (ALIAS[id] ? PLACES.find(p => p.id === ALIAS[id]) : null) || null;
 }

@@ -29,17 +29,20 @@
     return { re: new RegExp(re + '$'), order, t };
   };
   const WD = '일월화수목금토';
+  // 요일은 번역 사전(X)에 두지 않는다: 사전에서 '월'이 '달(Month/mes)'로, '일'이 'Day'로 섞여 있었음
+  const WDX = { en: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], ja: ['日', '月', '火', '水', '木', '金', '土'], zh: ['周日', '周一', '周二', '周三', '周四', '周五', '周六'], es: ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'] }[L];
+  const wd = w => (WDX && WD.includes(w)) ? WDX[WD.indexOf(w)] : (X[w] ?? w);
   function tr(s, top = true) {
     if (s == null || !HANG.test(s)) return s;
     if (top && cache.has(s)) return cache.get(s);
     const lead = s.match(/^\s*/)[0], tail = s.match(/\s*$/)[0], k = s.trim().replace(/\s+/g, ' ');
-    let out = X[k];
+    let out = (k.length === 1 && WD.includes(k)) ? wd(k) : X[k];   // 요일 한 글자(날짜 탭)
     if (out == null) {   // 앞뒤 기호(· , : ( ) 등)를 떼고 다시
       const m = k.match(/^([\s·,:;/()\-–~]*)([\s\S]*?)([\s·,:;/()\-–~.]*)$/);
       if (m && (m[1] || m[3]) && m[2] && X[m[2]] != null) out = m[1] + X[m[2]] + m[3];
     }
     if (out == null && /\((?:[일월화수목금토])\)/.test(k)) {   // 날짜 옆 요일 12/8(화)
-      const t = k.replace(/\(([일월화수목금토])\)/g, (_, w) => `(${X[w] ?? w})`);
+      const t = k.replace(/\(([일월화수목금토])\)/g, (_, w) => `(${wd(w)})`);
       out = HANG.test(t) ? tr(t, false) : t;
       if (HANG.test(out)) out = null;
     }
