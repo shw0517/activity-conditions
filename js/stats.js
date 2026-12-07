@@ -1,28 +1,50 @@
 // 방문 통계 보내기: 하루 합계 숫자만(서버 /api/hit). 개인을 알아볼 값은 보내지 않는다.
-// uv(방문 기기 수)는 이 브라우저가 오늘 처음 왔을 때 한 번만 센다(날짜만 기기에 적어 둠).
+// 기기에는 '오늘 왔음' 날짜와 '처음 온 적 있음' 표시만 적어 둔다(방문 기기 수·새 방문 세기용).
 const today = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
 const local = /^(localhost|127\.|\[::1\])|\.localhost$/.test(location.hostname);
-export function hit(keys) {
+export function hit(keys, extra) {
   if (local || !keys.length) return;
-  try { fetch('/api/hit', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ k: keys }), keepalive: true }).catch(() => {}); } catch { /* */ }
+  const body = JSON.stringify({ k: keys, ...extra });
+  try { if (navigator.sendBeacon?.('/api/hit', new Blob([body], { type: 'text/plain' }))) return; } catch { /* */ }
+  try { fetch('/api/hit', { method: 'POST', body, keepalive: true }).catch(() => {}); } catch { /* */ }
 }
 // 들어온 곳: 다른 사이트에서 왔으면 그 주소(도메인만), 아니면 direct
 function refKey() {
   try {
-    const r = document.referrer && new URL(document.referrer).hostname.replace(/^www\.|^m\./, '');
+    const r = document.referrer && new URL(document.referrer).hostname.replace(/^(www|m)\./, '');
     if (!r || /(^|\.)gonogo\.kr$|(^|\.)getgonogo\.com$/.test(r)) return 'ref:direct';
-    return 'ref:' + r.toLowerCase();
+    return 'ref:' + r.toLowerCase().slice(0, 60);
   } catch { return 'ref:direct'; }
 }
+// 공유 링크 꼬리표: ?s=threads 또는 ?utm_source=threads
+function srcKey() {
+  const q = new URLSearchParams(location.search), s = (q.get('s') || q.get('utm_source') || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 30);
+  return s ? [`src:${s}`] : [];
+}
+// 머문 시간: 화면이 보이던 시간만 더해서, 처음 떠날(숨겨질) 때 한 번 보낸다
+let shown = document.visibilityState === 'visible' ? Date.now() : 0, spent = 0, sentDur = false;
+function sendDur() {
+  if (sentDur) return; if (shown) { spent += Date.now() - shown; shown = 0; }
+  const s = Math.round(spent / 1000); if (s < 1) return; sentDur = true;
+  const b = s < 10 ? 'lt10' : s < 30 ? 'lt30' : s < 60 ? 'lt60' : s < 180 ? 'lt180' : s < 600 ? 'lt600' : 'gte600';
+  hit([`dur:${b}`], { s });
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') sendDur(); else if (!shown) shown = Date.now(); });
+addEventListener('pagehide', sendDur);
 // 페이지 한 번 열림: first = 'pv'(앱) 또는 'spv'(장소 소개 페이지)
 export function pageHit(first, extra = []) {
-  let uv = false;
-  try { if (localStorage.getItem('ac:seen') !== today()) { localStorage.setItem('ac:seen', today()); uv = true; } } catch { /* */ }
-  hit([first, ...(uv ? ['uv'] : []), `lang:${window.__lang || document.documentElement.lang.slice(0, 2) || 'ko'}`, refKey(), ...extra]);
+  const k = [first];
+  try {
+    if (localStorage.getItem('ac:seen') !== today()) { localStorage.setItem('ac:seen', today()); k.push('uv'); }
+    if (!localStorage.getItem('ac:first')) { localStorage.setItem('ac:first', '1'); k.push('new'); }
+  } catch { /* */ }
+  k.push(`lang:${window.__lang || document.documentElement.lang.slice(0, 2) || 'ko'}`, refKey(), ...srcKey());
+  hit(k.slice(0, 8));
+  if (extra.length) hit(extra);
 }
-// 장소 카드를 연 횟수: 같은 장소는 한 번 열린 동안 한 번만
+// 장소 카드를 연 횟수(+ 그때 종목): 같은 장소는 한 번 열린 동안 한 번만
 const opened = new Set();
-export function placeHit(id) {
-  if (!id || id.startsWith('pt:') || opened.has(id)) return;
-  opened.add(id); hit([`place:${id}`]);
+export function placeHit(id, act) {
+  if (!id || String(id).startsWith('pt:') || opened.has(id)) return;
+  opened.add(id); hit([`place:${id}`, ...(act ? [`act:${act}`] : [])]);
 }

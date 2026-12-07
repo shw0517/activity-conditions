@@ -23,8 +23,8 @@ export async function onRequest({ request, env, params }) {
     return json({ ok: true });
   }
   if (m === 'GET' && a === 'stats') {   // 통계: 기간의 2배(지난 기간 비교용) 하루 합계 + 같이 만들기 숫자
-    const days = Math.min(400, Math.max(1, +new URL(request.url).searchParams.get('days') || 28));
-    const from = new Date(Date.now() + 9 * 3600e3 - (days * 2 - 1) * 864e5).toISOString().slice(0, 10);
+    const q = new URL(request.url).searchParams, days = Math.min(4000, Math.max(1, +q.get('days') || 28));
+    const from = /^\d{4}-\d{2}-\d{2}$/.test(q.get('from') || '') ? q.get('from') : new Date(Date.now() + 9 * 3600e3 - (days * 2 - 1) * 864e5).toISOString().slice(0, 10);
     let rows = [];
     try { rows = (await env.DB.prepare('SELECT day, k, n FROM stats WHERE day >= ? ORDER BY day').bind(from).all()).results; } catch { /* 아직 통계 표 없음 */ }
     const one = async q => (await env.DB.prepare(q).first()) || {};
