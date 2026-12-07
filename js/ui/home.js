@@ -1,15 +1,15 @@
 // 첫 화면: 지구본에서 장소를 고르고(찍기·지명·주소·좌표) → 확대 전환 → 판정 카드 → 자세히 보기.
 // 지도 스타일은 하나(positron)를 쓰고 다크는 색만 바꾼다(라이트·다크에서 글씨 배치가 같다).
-import { dayWx, wxCell } from '../engine/wx.js?v=20261207110943';
-import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261207110943';
-import { skillInfo } from '../engine/skill.js?v=20261207110943';
-import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261207110943';
-import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261207110943';
-import { mediaOf, photoStrip, wirePhotos } from './placemedia.js?v=20261207110943';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261207110943';
-import { startTour } from './tour.js?v=20261207110943';
-import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261207110943';
-import { metaPills, statusBanner, noJudge, areaPolygon, navLinks } from './pointmeta.js?v=20261207110943';
+import { dayWx, wxCell } from '../engine/wx.js?v=20261207111928';
+import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261207111928';
+import { skillInfo } from '../engine/skill.js?v=20261207111928';
+import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261207111928';
+import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261207111928';
+import { mediaOf, photoStrip, wirePhotos } from './placemedia.js?v=20261207111928';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261207111928';
+import { startTour } from './tour.js?v=20261207111928';
+import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261207111928';
+import { metaPills, statusBanner, noJudge, areaPolygon, navLinks } from './pointmeta.js?v=20261207111928';
 
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
@@ -223,15 +223,20 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     if (innerWidth >= 760) { const ct = Math.max(300, t + (lg.offsetHeight || 31) + 12); app.style.setProperty('--ctl-top', `${ct}px`); app.style.setProperty('--ctl-origin', `0 ${h.offsetTop - ct}px`); }
   };
   // 설명 줄은 무조건 한 줄, 제목 폭을 넘지 않게(넘으면 글씨를 줄인다). 윗줄도 같은 크기
-  const fitLede = () => { const l = $('.h2-hero .lede'), t = $('.h2-hero h1'), e = $('.h2-hero .eyebrow'); if (!l || !t) return; l.style.fontSize = e.style.fontSize = t.style.fontSize = '';
+  const fitLede = () => { const l = $('.h2-hero .lede'), t = $('.h2-hero h1'), e = $('.h2-hero .eyebrow'); if (!l || !t || app.classList.contains('zoomed')) return;   // 확대 중엔 묶음이 축소돼 있어 재지 않는다 l.style.fontSize = e.style.fontSize = t.style.fontSize = t.style.maxWidth = '';
     const w = el => { const r = document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect().width; };
     // 제목도 한 줄: 오른쪽 단추(광해 지도 등)와 같은 높이에 걸치면 그 앞까지만 쓰고, 넘치면 글씨를 줄인다(언어마다 길이가 달라서)
     const tr0 = t.getBoundingClientRect(), lr0 = l.getBoundingClientRect(); let room = (app.getBoundingClientRect().right) - tr0.left - 12;
     // 제목~설명 줄 높이에 걸친 오른쪽 단추들 앞까지가 쓸 수 있는 폭
     app.querySelectorAll('.h2-night, .h2-top, .h2-reset:not([hidden]), .h2-locate').forEach(b => { const r = b.getBoundingClientRect(); if (r.width && r.bottom > tr0.top + 4 && r.top < lr0.bottom - 2 && r.left > tr0.left) room = Math.min(room, r.left - tr0.left - 10); });
-    const tw = w(t); if (tw > room && room > 80) t.style.fontSize = `${Math.max(16, Math.floor(parseFloat(getComputedStyle(t).fontSize) * room / tw))}px`;
+    t.style.maxWidth = ''; t.style.whiteSpace = 'nowrap';   // 한 줄로 폈을 때 길이로 잰다
+    const tw = w(t); t.style.whiteSpace = '';
+    if (tw > room && room > 80) {   // 한 줄로 줄여 보고, 20px 아래로 가야 하면(일본어처럼 긴 제목) 20px 로 두 줄
+      const fs = Math.floor(parseFloat(getComputedStyle(t).fontSize) * room / tw);
+      if (fs >= 20) t.style.fontSize = `${fs}px`; else { t.style.fontSize = '20px'; t.style.maxWidth = `${Math.round(room)}px`; }
+    }
     l.style.whiteSpace = l.style.maxWidth = '';
-    const lim = Math.min(w(t), room), k = lim / w(l);
+    const lim = Math.min(w(t), room), lw = w(l), k = lim / lw;
     if (k < 1) {   // 한 줄로 줄이되 12px 아래로는 안 줄인다. 그래도 길면(긴 언어) 두 줄로 접는다
       const f0 = parseFloat(getComputedStyle(l).fontSize), f = Math.max(12, Math.floor(f0 * k * 10) / 10);
       l.style.fontSize = e.style.fontSize = `${f}px`;
@@ -242,7 +247,13 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
   // 제목·설명 글이 바뀌면(번역 등) 다시 맞추고, 단추 자리가 늦게 잡히는 경우를 위해 몇 번 더
   new MutationObserver(() => requestAnimationFrame(fitLede)).observe($('.h2-hero'), { subtree: true, childList: true, characterData: true });
   [400, 1200, 3000].forEach(ms => setTimeout(fitLede, ms));
-  if (window.ResizeObserver) { const ro = new ResizeObserver(() => requestAnimationFrame(fitLede)); [$('.h2-night'), $('.h2-hero .lede'), $('.h2-top')].forEach(x => x && ro.observe(x)); }
+  if (window.ResizeObserver) { const ro = new ResizeObserver(() => requestAnimationFrame(fitLede)); [$('.h2-night'), $('.h2-top')].forEach(x => x && ro.observe(x)); }   // 설명 줄은 지켜보지 않는다(맞추기가 서로를 다시 부르는 고리가 생김)
+  // PC: 위쪽 메뉴(탭) 폭은 언어·칸 수에 따라 달라진다 → 레이어·언어·화면모드 단추를 메뉴 왼쪽에 붙인다
+  const placeTop = () => { const tb = document.querySelector('body.is-home .tabbar'), top = $('.h2-top'); if (!top) return;
+    if (innerWidth < 760 || !tb) { top.style.right = ''; return; }
+    const r = tb.getBoundingClientRect(); if (r.width) top.style.right = `${Math.round(innerWidth - r.left + 8)}px`; };
+  addEventListener('resize', placeTop); addEventListener('i18n-ready', () => setTimeout(placeTop, 40)); [0, 300, 1200, 3000].forEach(ms => setTimeout(placeTop, ms));
+  if (window.ResizeObserver) { const tb = document.querySelector('.tabbar'); if (tb) new ResizeObserver(() => placeTop()).observe(tb); }
   addEventListener('resize', placeLegend); document.fonts?.ready.then(placeLegend); if (window.ResizeObserver) new ResizeObserver(() => placeLegend()).observe($('.h2-hero'));
   let nightPick = null;   // null = 종목에 따라 저절로, true/false = 사용자가 고름
   const autoNight = () => acts.length === 1 && acts[0].id === 'astrophoto';
