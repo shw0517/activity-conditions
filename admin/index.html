@@ -43,7 +43,7 @@ img{max-width:180px;max-height:140px;border-radius:8px;margin:4px 6px 0 0;vertic
 .lock{padding:40px 20px;text-align:center;color:var(--fg2)}.lock i{font-size:40px;color:var(--ac)}.lock b{display:block;color:var(--fg);font-size:16px;margin:8px 0 4px}
 @media (max-width:640px){header{gap:8px;padding:0 12px}header b small{display:none}main{padding:14px 12px 50px}.tile b{font-size:20px}.big b{font-size:24px}.chart svg{height:200px}.grid2{grid-template-columns:1fr}.facts li{flex-wrap:wrap}.facts li span{min-width:0;width:100%}}
 </style></head><body>
-<header><b>GONOGO<small>스튜디오</small></b>
+<header><b>GONOGO<small>스튜디오</small></b><button id="nostat" class="btn" style="margin:0 0 0 auto;order:3;white-space:nowrap" title="내 폰·PC 방문은 통계에서 빼기"></button>
   <nav><button data-tab="sum" class="on"><i class="ph ph-gauge"></i>요약</button><button data-tab="stats"><i class="ph ph-chart-line-up"></i>통계</button><button data-tab="tips"><i class="ph ph-tray"></i>제보함<span class="badge" id="tipn" hidden></span></button><button data-tab="posts"><i class="ph ph-chats-circle"></i>게시판</button><button data-tab="write"><i class="ph ph-megaphone-simple"></i>공지 쓰기</button></nav></header>
 <main>
 <section id="sum">
@@ -287,5 +287,10 @@ $('#ns').onclick = async () => {
   try { await api('notice', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ body }) }); $('#nb').value = ''; $('#nm').textContent = '올렸어요'; }
   catch (e) { $('#nm').textContent = '실패: ' + e.message; }
 };
+// 이 기기 통계에서 빼기(앱과 같은 주소라 같은 기기 기록을 씀)
+const ns = () => { let on = false; try { on = localStorage.getItem('ac:nostat') === '1'; } catch { /* */ } $('#nostat').innerHTML = `<i class="ph ph-${on ? 'eye-slash' : 'eye'}"></i> 이 기기 ${on ? '통계에서 빠짐' : '통계에 포함'}`; $('#nostat').style.borderColor = on ? 'var(--ac)' : ''; };
+$('#nostat').onclick = () => { try { localStorage.setItem('ac:nostat', localStorage.getItem('ac:nostat') === '1' ? '0' : '1'); } catch { /* */ } ns(); };
+ns();
+addEventListener('hashchange', () => location.reload());
 loadAll(); loadLists();
 </script></body></html>

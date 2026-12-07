@@ -2,8 +2,10 @@
 // 기기에는 '오늘 왔음' 날짜와 '처음 온 적 있음' 표시만 적어 둔다(방문 기기 수·새 방문 세기용).
 const today = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
 const local = /^(localhost|127\.|\[::1\])|\.localhost$/.test(location.hostname);
+// 운영자 기기 빼기: 스튜디오의 '이 기기 통계에서 빼기' 또는 주소에 ?nostat=1 (?nostat=0 이면 다시 셈)
+const off = (() => { try { const q = new URLSearchParams(location.search).get('nostat'); if (q != null) localStorage.setItem('ac:nostat', q === '0' ? '0' : '1'); return localStorage.getItem('ac:nostat') === '1'; } catch { return false; } })();
 export function hit(keys, extra) {
-  if (local || !keys.length) return;
+  if (local || off || !keys.length) return;
   const body = JSON.stringify({ k: keys, ...extra });
   try { if (navigator.sendBeacon?.('/api/hit', new Blob([body], { type: 'text/plain' }))) return; } catch { /* */ }
   try { fetch('/api/hit', { method: 'POST', body, keepalive: true }).catch(() => {}); } catch { /* */ }
