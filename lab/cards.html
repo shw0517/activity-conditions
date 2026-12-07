@@ -5,223 +5,109 @@
 <style>
 :root{color-scheme:dark}body{margin:0;background:#070b10;color:#e8eef2;font:15px/1.6 "Pretendard Variable",system-ui,sans-serif}
 main{max-width:1180px;margin:0 auto;padding:0 16px 60px}.lab{background:#f5a524;color:#1b1300;font-size:13px;font-weight:700;padding:6px 16px;margin:0 -16px 16px}
-h1{font-size:20px;margin:8px 0 4px}p.d{color:#a9b6c1;margin:0 0 16px;font-size:14px}
-.set{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+h1{font-size:20px;margin:26px 0 8px}.set{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
 figure{margin:0}canvas{width:100%;height:auto;border-radius:10px;display:block}figcaption{font-size:12px;color:#8fa1ae;margin:6px 2px 0}
-.cap{margin-top:22px;padding:16px;border-radius:14px;background:#111a22;border:1px solid #22303b;white-space:pre-wrap;font-size:14px}.cap b{display:block;color:#35d0c4;margin-bottom:6px}
+.cap{margin-top:16px;padding:16px;border-radius:14px;background:#111a22;border:1px solid #22303b;white-space:pre-wrap;font-size:14px}.cap b{display:block;color:#35d0c4;margin-bottom:6px}
+#mapbox{position:fixed;left:-2000px;top:0;width:480px;height:480px}
 </style></head><body><main>
-<div class="lab">시안 · 사진 중심 카드뉴스 (인스타·스레드 공용 1080×1350) — 이번 주말 실제 예보로 장소를 골라 자동으로 만듦</div>
-<p class="d">후보 장소들의 이번 주말 예보를 계산해서 좋은 순으로 4곳을 고르고, 장소 사진 위에 제목만 얹었어요. 사진이 그 장소가 아니라 근처 풍경이면 아래에 '근처 풍경'이라고 적어요.</p>
-<div class="set" id="set"></div>
-<div class="cap" id="cap">계산 중…</div>
+<div class="lab">시안 · 사진 중심 카드뉴스 2개 (1080×1350) — 표지 사진은 임시(위키미디어), 모든 사진에 같은 보정</div>
+<div id="out">만드는 중…</div>
 </main>
+<div id="mapbox"></div>
 <script src="/vendor/astronomy.browser.min.js"></script>
+<script src="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.js"></script>
 <script type="module">
-import { loadPlace, week } from './lab.js';
-import { fetchConditions } from '../js/sources/openmeteo.js';
-import { derive } from '../js/engine/engine.js';
-import { nightSummary } from '../js/engine/astro.js';
-
+import { gcPos } from '../js/engine/astro.js';
 const FONT = '"Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif';
 await Promise.all([800, 600, 500].map(w => document.fonts.load(`${w} 40px ${FONT}`).catch(() => {})));
-const WD = '일월화수목금토';
-const SEA = ['jungmun-saekdal', 'hamdeok-jeju', 'gwakji-jeju', 'iho-jeju', 'surfyy-beach', 'namae-yangyang', 'yonghan-pohang', 'mallipo-taean', 'dadaepo-busan'];
-const STAR = ['misiryeong-old-road', 'cheongoksan', 'hwahak-tunnel-park', 'jeongnyeongchi', 'unyeo-beach', 'hambaeksan-bonghwadae', 'yuchae-plaza-pyoseon', 'hyeongjebong-hadong'];
-const LV = ['조건 좋음', '무난', '주의', '비추천'];
-
-// 이번 주 토·일: 판정(종목 기준) + 밤 구름·달
-async function info(id, act) {
-  const { p, m } = await loadPlace(id), w = await week(p, act), data = derive(await fetchConditions(p)), off = data.offset * 1000;
-  const days = w.days.filter(d => d.wd === '토' || d.wd === '일').map(d => {
-    const [mm, dd] = d.label === '오늘' ? [new Date(Date.now() + off).getUTCMonth() + 1, new Date(Date.now() + off).getUTCDate()] : d.label.split('/').map(Number);
-    const day = Date.UTC(new Date(Date.now() + off).getUTCFullYear(), mm - 1, dd);
-    const from = day + 21 * 3600e3 - off, to = from + 6 * 3600e3;
-    const cl = data.times.map((t, i) => [t, data.v.cloud[i]]).filter(([t, c]) => t >= from && t <= to && c != null).map(x => x[1]);
-    const ns = nightSummary(day + 12 * 3600e3 - off, p.lat, p.lon);
-    return { wd: d.wd, md: `${mm}월 ${dd}일`, level: d.level, cloud: cl.length ? Math.round(cl.reduce((a, b) => a + b, 0) / cl.length) : null, moon: Math.round(ns.illum * 100) };
-  });
-  const photos = (m.photos || []).filter(x => x.url && !/SA/.test(x.license || ''));
-  return { p, m, photos, days };
+const S = await fetch('/data/spots.json').then(r => r.json()), C = await fetch('/data/climate.json').then(r => r.json()), M = await fetch('/data/placemedia.json').then(r => r.json());
+const spot = id => S.find(s => s.id === id);
+const pct = (id, act, m) => { const b = C[id]?.a?.[act]; if (!b) return null; const v = [b[(m - 1) * 2], b[(m - 1) * 2 + 1]].filter(x => x != null); return v.length ? Math.round(v.reduce((a, c) => a + c, 0) / v.length) : null; };
+const photo = (id, n = 0) => (M[id]?.photos || []).filter(p => p.url && !/-SA/i.test(p.license || ''))[n];
+const W = (url, author, license) => ({ url, author, license });
+function gcBest(s) {
+  let best = null;
+  for (let h = 21; h <= 29; h += .25) { const g = gcPos(Date.UTC(2027, 4, 15, h - 9), s.lat, s.lon); if (!best || g.altitude > best.alt) best = { alt: g.altitude, az: g.azimuth, h: Math.floor(h % 24) }; }
+  if (!best || best.alt < 5) return null;
+  return { h: best.h === 0 ? '자정' : best.h < 12 ? `새벽 ${best.h}시` : `밤 ${best.h - 12}시`, dir: ['북', '북동', '동', '남동', '남', '남서', '서', '북서'][Math.round(best.az / 45) % 8], alt: Math.round(best.alt) };
 }
-const sky = c => (c == null ? '' : c < 25 ? '맑음' : c < 55 ? '구름 조금' : c < 80 ? '구름 많음' : '흐림');
-const moonTxt = m => (m < 15 ? '달빛 거의 없음' : m < 50 ? '달빛 약함' : '달빛 밝음');
-
-const img = src => new Promise((res, rej) => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => res(i); i.onerror = rej; i.src = src; });
-async function firstPhoto(photos, used) {   // 불러와지는 첫 사진(같은 사진 두 번 안 씀)
-  for (const ph of photos) { if (used.has(ph.url)) continue; try { const im = await img(ph.url.startsWith('http') ? ph.url : '/' + ph.url); used.add(ph.url); return { ph, im }; } catch { /* 다음 */ } }
-  return null;
-}
+const SETS = [
+  { act: 'surf', month: 3, tags: '#서핑 #서핑여행 #제주서핑 #부산서핑 #양양서핑',
+    cover: W('https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Cox_Bay_Surfing_6991.jpg/1280px-Cox_Bay_Surfing_6991.jpg', 'ImagePerson', 'CC BY 4.0'),
+    coverTitle: '3월에\n서핑하기 좋은 바다', coverSub: '지난 5년 3월 기록으로 파도·바람이 좋았던 날이 많은 곳',
+    places: [['jungmun-saekdal', 0], ['songjeong-busan', 0], ['surfyy-beach', 0]],
+    line: (s, v) => `지난 5년 3월, 서핑하기 좋은 날이 열흘 중 ${Math.round(v / 10)}일 정도`,
+    end: W('https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/Surfing_-_Cocoa_Beach_-_Florida.jpg/1280px-Surfing_-_Cocoa_Beach_-_Florida.jpg', 'Watts', 'CC BY 2.0'),
+    endTitle: '가려는 바다의\n이번 주 파도', endSub: '장소를 고르면 7일 동안의 파도·바람을 보고\n갈 만한 날을 알려 드려요' },
+  { act: 'astrophoto', month: 5, tags: '#은하수 #은하수촬영 #별사진 #천체사진 #육백마지기',
+    cover: W('https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Milky_Way_Night_Sky_Black_Rock_Desert_Nevada.jpg/1280px-Milky_Way_Night_Sky_Black_Rock_Desert_Nevada.jpg', 'Steve Jurvetson', 'CC BY 2.0'),
+    coverTitle: '5월,\n은하수 보러 가기 좋은 곳', coverSub: '은하수 중심이 밤하늘에 오르기 시작하는 달',
+    places: [['misiryeong-old-road', 0], ['cheongoksan', 1]],
+    line: s => { const t = gcBest(s); return t ? `5월 중순 ${t.h}쯤 ${t.dir}쪽 하늘, 고도 ${t.alt}°` : '5월 밤 은하수 중심이 낮게 떠요'; },
+    end: W('https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Milky_Way_over_the_valley_of_Marukha_River%2C_Arkhyz%2C_Russi%D0%B0.jpg/1280px-Milky_Way_over_the_valley_of_Marukha_River%2C_Arkhyz%2C_Russi%D0%B0.jpg', 'Alexander Kurilov', 'CC BY 4.0'),
+    endTitle: '가려는 곳의\n이번 주 밤하늘', endSub: '장소를 고르면 7일 동안의 구름·달빛을 보고\n갈 만한 밤을 알려 드려요' },
+];
+const img = src => new Promise((res, rej) => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => res(i); i.onerror = rej; i.src = src.startsWith('http') ? src : '/' + src; });
 function cover(x, im, focus = '50% 50%') {
   const [fx, fy] = (focus || '50% 50%').split(' ').map(v => parseFloat(v) / 100), k = Math.max(1080 / im.width, 1350 / im.height), w = im.width * k, h = im.height * k;
-  x.drawImage(im, (1080 - w) * fx, (1350 - h) * fy, w, h);
+  x.filter = 'contrast(1.08) saturate(0.85) brightness(0.94)';   // 모든 사진 같은 보정
+  x.drawImage(im, (1080 - w) * fx, (1350 - h) * fy, w, h); x.filter = 'none';
+  const v = x.createRadialGradient(540, 640, 300, 540, 640, 900); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.35)'); x.fillStyle = v; x.fillRect(0, 0, 1080, 1350);
 }
-function wrap(x, text, maxW) {
-  const out = [];
-  for (const para of text.split('\n')) {
-    let line = '';
-    for (const w of para.split(' ')) { const t = line ? line + ' ' + w : w; if (x.measureText(t).width > maxW && line) { out.push(line); line = w; } else line = t; }
-    out.push(line);
-  }
-  return out;
+function wrap(x, text, maxW) { const out = []; for (const para of text.split('\n')) { let line = ''; for (const w of para.split(' ')) { const t = line ? line + ' ' + w : w; if (x.measureText(t).width > maxW && line) { out.push(line); line = w; } else line = t; } out.push(line); } return out; }
+let map = null, KOREA = null;
+try {
+  map = new maplibregl.Map({ container: 'mapbox', style: 'https://tiles.openfreemap.org/styles/positron', center: [127.8, 36.1], zoom: 5.4, interactive: false, attributionControl: false, canvasContextAttributes: { preserveDrawingBuffer: true }, preserveDrawingBuffer: true });
+  await Promise.race([new Promise(r => map.once('idle', r)), new Promise(r => setTimeout(r, 8000))]);
+  KOREA = document.createElement('canvas'); KOREA.width = KOREA.height = 480; KOREA.getContext('2d').drawImage(map.getCanvas(), 0, 0, 480, 480);
+} catch { map = null; }
+function inset(x, s) {
+  if (!map) return;
+  const X = 820, Y = 150, R = 200;
+  x.save(); x.shadowColor = 'rgba(0,0,0,.45)'; x.shadowBlur = 24; x.beginPath(); x.roundRect(X, Y, R, R, 24); x.fillStyle = '#fff'; x.fill(); x.restore();
+  x.save(); x.beginPath(); x.roundRect(X, Y, R, R, 24); x.clip(); x.drawImage(KOREA, 40, 40, 400, 400, X, Y, R, R);
+  const p = map.project([s.lon, s.lat]), px = X + (p.x - 40) / 400 * R, py = Y + (p.y - 40) / 400 * R;
+  x.fillStyle = 'rgba(239,68,68,.25)'; x.beginPath(); x.arc(px, py, 18, 0, 7); x.fill(); x.fillStyle = '#ef4444'; x.strokeStyle = '#fff'; x.lineWidth = 4; x.beginPath(); x.arc(px, py, 9, 0, 7); x.fill(); x.stroke();
+  x.font = `400 13px ${FONT}`; x.fillStyle = 'rgba(0,0,0,.45)'; x.textAlign = 'right'; x.fillText('© OpenStreetMap · OpenFreeMap', X + R - 8, Y + R - 8); x.textAlign = 'left'; x.restore();
 }
-function card({ im, ph, label, title, sub, dim = 0 }) {
+async function card({ ph, label, title, sub, dim = 0, place }) {
   const c = document.createElement('canvas'); c.width = 1080; c.height = 1350; const x = c.getContext('2d');
   x.fillStyle = '#0b1117'; x.fillRect(0, 0, 1080, 1350);
-  if (im) cover(x, im, ph.focus);
+  try { cover(x, await img(ph.url), ph.focus); } catch { /* */ }
   if (dim) { x.fillStyle = `rgba(0,0,0,${dim})`; x.fillRect(0, 0, 1080, 1350); }
   const g = x.createLinearGradient(0, 560, 0, 1350); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(.55, 'rgba(0,0,0,.55)'); g.addColorStop(1, 'rgba(0,0,0,.86)'); x.fillStyle = g; x.fillRect(0, 560, 1080, 790);
-  const t = x.createLinearGradient(0, 0, 0, 220); t.addColorStop(0, 'rgba(0,0,0,.35)'); t.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = t; x.fillRect(0, 0, 1080, 220);
   x.fillStyle = '#fff'; x.beginPath(); x.arc(76, 80, 9, 0, 7); x.fill(); x.strokeStyle = '#fff'; x.lineWidth = 3; x.beginPath(); x.arc(102, 80, 8, 0, 7); x.stroke();
-  x.font = `700 26px ${FONT}`; x.textBaseline = 'middle'; x.fillText('GONOGO', 122, 81);
-  x.textBaseline = 'alphabetic'; x.shadowColor = 'rgba(0,0,0,.35)'; x.shadowBlur = 16;
+  x.font = `700 26px ${FONT}`; x.textBaseline = 'middle'; x.fillText('GONOGO', 122, 81); x.textBaseline = 'alphabetic';
+  if (place) inset(x, place);
+  x.shadowColor = 'rgba(0,0,0,.35)'; x.shadowBlur = 16;
   x.font = `800 76px ${FONT}`; const lines = wrap(x, title, 920);
   x.font = `500 32px ${FONT}`; const subs = sub ? wrap(x, sub, 920) : [];
   let y = 1262 - subs.length * 46 - (subs.length ? 26 : 0) - (lines.length - 1) * 94;
-  x.font = `600 30px ${FONT}`; x.fillStyle = 'rgba(255,255,255,.82)'; x.fillText(label, 72, y - 100);
+  x.font = `600 30px ${FONT}`; x.fillStyle = 'rgba(255,255,255,.85)'; x.fillText(label, 72, y - 100);
   x.font = `800 76px ${FONT}`; x.fillStyle = '#fff'; lines.forEach((l, i) => x.fillText(l, 70, y + i * 94 - 4));
   y += (lines.length - 1) * 94 + 30;
-  x.font = `500 32px ${FONT}`; x.fillStyle = 'rgba(255,255,255,.78)'; subs.forEach((l, i) => x.fillText(l, 72, y + 46 * (i + 1)));
+  x.font = `500 32px ${FONT}`; x.fillStyle = 'rgba(255,255,255,.8)'; subs.forEach((l, i) => x.fillText(l, 72, y + 46 * (i + 1)));
   x.shadowBlur = 0;
-  if (ph) { const near = /^같은/.test(ph.caption || '') ? '근처 풍경 · ' : ''; const cr = `${near}사진 ${[ph.author, ph.license].filter(Boolean).join(' · ')}`.replace(/\s+/g, ' ').slice(0, 72);
-    x.font = `400 18px ${FONT}`; x.fillStyle = 'rgba(255,255,255,.55)'; x.textAlign = 'right'; x.fillText(cr, 1040, 1328); x.textAlign = 'left'; }
+  const cr = `사진 ${[ph.author, ph.license].filter(Boolean).join(' · ')}`.replace(/\s+/g, ' ').slice(0, 72);
+  x.font = `400 18px ${FONT}`; x.fillStyle = 'rgba(255,255,255,.55)'; x.textAlign = 'right'; x.fillText(cr, 1040, 1328); x.textAlign = 'left';
   return c;
 }
-const area = p => p.area || '';
-const name = p => p.name.replace(/\s*\(.*?\)/g, '');
-const hook = m => (m.highlights || []).map(h => h.t).find(t => t && t.length < 34 && !/^\[/.test(t)) || '';
-
-async function makeSet({ heading, ids, act, rank, cover: coverTitle, coverSub, line, endTitle, endSub, coverFrom, tags }) {
-  const used = new Set();
-  const all = (await Promise.all(ids.map(id => info(id, act).catch(() => null)))).filter(x => x && x.photos.length && x.days.length);
-  all.sort(rank);
-  const pick = [];
-  for (const s of all) { if (pick.length === 4) break; const f = await firstPhoto(s.photos, used); if (f) pick.push({ ...s, ...f }); }
-  const md = all[0].days.map(d => d.md).join('~').replace(/월 (\d+)일~(\d+)월 /, '월 $1~');
-  let cv = null;
-  if (coverFrom) { const s = all.find(z => z.p.id === coverFrom) || (await info(coverFrom, act)); cv = await firstPhoto(s.photos, new Set()); }
-  if (!cv) for (const z of all.filter(z => !pick.includes(z))) { cv = await firstPhoto(z.photos, used); if (cv) break; }   // 표지는 안쪽 카드와 다른 사진
-  cv ||= { im: pick[0].im, ph: pick[0].ph };
-  const cards = [card({ ...cv, label: `${md} 주말`, title: coverTitle, sub: coverSub })];
-  for (const s of pick) cards.push(card({ im: s.im, ph: s.ph, label: area(s.p), title: name(s.p), sub: `${hook(s.m) ? hook(s.m) + '\n' : ''}${line(s)}` }));
-  const rest = all.filter(z => !pick.includes(z)); let end = null;
-  for (const s of rest) { end = await firstPhoto(s.photos, used); if (end) break; }
-  end ||= { im: pick[pick.length - 1].im, ph: pick[pick.length - 1].ph };
-  cards.push(card({ ...end, dim: .3, label: 'gonogo.kr', title: endTitle, sub: endSub }));
-  const sec = document.createElement('section'); sec.innerHTML = `<h1 style="margin-top:22px">${heading}</h1>`;
+const name = s => s.name.replace(/\s*\(.*?\)/g, '');
+const hook = id => (M[id]?.highlights || []).map(h => h.t).find(t => t && t.length < 36 && !/^\[/.test(t)) || '';
+const out = document.getElementById('out'); out.textContent = '';
+for (const set of SETS) {
+  const cards = [await card({ ph: set.cover, label: 'GONOGO 추천', title: set.coverTitle, sub: set.coverSub })], lines = [];
+  for (const [id, n] of set.places) {
+    const s = spot(id), ln = set.line(s, pct(id, set.act, set.month));
+    cards.push(await card({ ph: photo(id, n), label: s.area, title: name(s), sub: `${hook(id) ? hook(id) + '\n' : ''}${ln}`, place: s }));
+    lines.push(`📍 ${name(s)} (${s.area}) — ${ln}`);
+  }
+  cards.push(await card({ ph: set.end, dim: .3, label: 'gonogo.kr', title: set.endTitle, sub: set.endSub }));
+  const sec = document.createElement('section'); sec.innerHTML = `<h1>${set.coverTitle.replace('\n', ' ')}</h1>`;
   const grid = document.createElement('div'); grid.className = 'set';
-  cards.forEach((c, i) => { const f = document.createElement('figure'); f.append(c); const cap = document.createElement('figcaption'); cap.textContent = i === 0 ? '표지' : i === cards.length - 1 ? '마지막 장' : `${i}. ${name(pick[i - 1].p)}`; f.append(cap); grid.append(f); });
+  cards.forEach((c, i) => { const f = document.createElement('figure'); f.append(c); grid.append(f); });
   const capt = document.createElement('div'); capt.className = 'cap';
-  capt.innerHTML = `<b>같이 올릴 글 초안 (자동)</b>${coverTitle.replace('\n', ' ')} (${md})\n\n${pick.map((s, i) => `${i + 1}. ${name(s.p)} (${area(s.p)}) — ${line(s)}`).join('\n')}\n\n다른 곳은 gonogo.kr 에서 확인할 수 있어요.\n${tags}`;
-  sec.append(grid, capt); document.getElementById('set').before(sec);
+  capt.innerHTML = `<b>같이 올릴 글 초안</b>${set.coverTitle.replace('\n', ' ')}\n지난 5년 ${set.month}월 날씨 기록으로 골랐어요.\n\n${lines.join('\n')}\n\n가려는 날 날씨는 gonogo.kr 에서 확인할 수 있어요.\n${set.tags}`;
+  sec.append(grid, capt); out.append(sec);
 }
-const best = s => s.days.slice().sort((a, b) => a.level - b.level)[0];
-await makeSet({
-  heading: '① 바다 · 이번 주말 서핑하기 좋은 바다', ids: SEA, act: 'surf',
-  rank: (a, b) => best(a).level - best(b).level,
-  cover: '이번 주말\n서핑하기 좋은 바다', coverSub: '파도·바람 예보를 서핑 기준으로 보고 골랐어요',
-  line: s => s.days.map(d => `${d.wd}요일 ${LV[d.level]}`).join(' · '),
-  endTitle: '가려는 바다의\n이번 주 파도', endSub: '장소를 고르면 7일 동안의 파도·바람을 보고\n갈 만한 날을 알려 드려요', tags: '#서핑 #서핑여행 #양양서핑 #제주서핑',
-});
-await makeSet({
-  heading: '② 별 · 이번 주말 별 보러 가기 좋은 곳', ids: STAR, act: 'astrophoto', coverFrom: 'misiryeong-old-road',
-  rank: (a, b) => Math.min(...a.days.map(d => d.cloud ?? 100)) - Math.min(...b.days.map(d => d.cloud ?? 100)),
-  cover: '이번 주말\n별 보러 가기 좋은 곳', coverSub: '주말 밤 구름과 달빛을 기준으로 골랐어요',
-  line: s => { const d = s.days.slice().sort((a, b) => (a.cloud ?? 100) - (b.cloud ?? 100))[0]; return `${d.wd}요일 밤 ${sky(d.cloud)} · ${moonTxt(d.moon)}`; },
-  endTitle: '가려는 곳의\n이번 주 밤하늘', endSub: '장소를 고르면 7일 동안의 구름·달빛을 보고\n갈 만한 밤을 알려 드려요', tags: '#은하수 #별사진 #별보러가자 #천체사진',
-});
-document.getElementById('set').remove(); document.getElementById('cap').remove();
-</script>
-<script type="module">
-import { loadPlace, week } from './lab.js';
-import { fetchConditions } from '../js/sources/openmeteo.js';
-import { derive } from '../js/engine/engine.js';
-import { nightSummary } from '../js/engine/astro.js';
-
-const FONT = '"Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif';
-await Promise.all([800, 600, 500].map(w => document.fonts.load(`${w} 40px ${FONT}`).catch(() => {})));
-const CANDS = ['misiryeong-old-road', 'cheongoksan', 'hwahak-tunnel-park', 'jeongnyeongchi', 'unyeo-beach', 'hyeongjebong-hadong', 'hambaeksan-bonghwadae', 'yuchae-plaza-pyoseon'];
-const WD = '일월화수목금토';
-
-// 이번 주 토·일 밤(21시~다음 날 3시) 평균 구름과 달
-async function nightOf(id) {
-  const { p, m } = await loadPlace(id), data = derive(await fetchConditions(p)), off = data.offset * 1000;
-  const now = new Date(Date.now() + off), nights = [];
-  for (let k = 0; k < 7; k++) {
-    const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + k));
-    if (d.getUTCDay() !== 6 && d.getUTCDay() !== 0) continue;
-    const from = d.getTime() + 21 * 3600e3 - off, to = from + 6 * 3600e3;
-    const cl = data.times.map((t, i) => [t, data.v.cloud[i]]).filter(([t, c]) => t >= from && t <= to && c != null).map(x => x[1]);
-    if (!cl.length) continue;
-    const ns = nightSummary(d.getTime() + 12 * 3600e3 - off, p.lat, p.lon);
-    nights.push({ wd: WD[d.getUTCDay()], md: `${d.getUTCMonth() + 1}월 ${d.getUTCDate()}일`, cloud: Math.round(cl.reduce((a, b) => a + b, 0) / cl.length), moon: Math.round(ns.illum * 100) });
-  }
-  const photo = (m.photos || []).find(x => x.url && !/SA/.test(x.license || ''));
-  const best = nights.slice().sort((a, b) => a.cloud - b.cloud)[0];
-  return { p, m, photo, nights, best };
-}
-const list = (await Promise.all(CANDS.map(id => nightOf(id).catch(() => null)))).filter(x => x && x.photo && x.best);
-list.sort((a, b) => a.best.cloud - b.best.cloud);
-const pick = list.slice(0, 4);
-const sky = c => (c < 25 ? '맑음' : c < 55 ? '구름 조금' : c < 80 ? '구름 많음' : '흐림');
-const moonTxt = m => (m < 15 ? '달빛 거의 없음' : m < 50 ? '달빛 약함' : '달빛 밝음');
-
-const img = src => new Promise((res, rej) => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => res(i); i.onerror = rej; i.src = src; });
-function cover(x, im, focus = '50% 50%') {
-  const [fx, fy] = (focus || '50% 50%').split(' ').map(v => parseFloat(v) / 100), k = Math.max(1080 / im.width, 1350 / im.height), w = im.width * k, h = im.height * k;
-  x.drawImage(im, (1080 - w) * fx, (1350 - h) * fy, w, h);
-}
-function wrap(x, text, maxW) {   // 낱말(띄어쓰기) 단위로 줄바꿈, \n 은 강제 줄바꿈
-  const out = [];
-  for (const para of text.split('\n')) {
-    let line = '';
-    for (const w of para.split(' ')) { const t = line ? line + ' ' + w : w; if (x.measureText(t).width > maxW && line) { out.push(line); line = w; } else line = t; }
-    out.push(line);
-  }
-  return out;
-}
-async function card({ photo, label, title, sub, credit, dim = 0 }) {
-  const c = document.createElement('canvas'); c.width = 1080; c.height = 1350; const x = c.getContext('2d');
-  x.fillStyle = '#0b1117'; x.fillRect(0, 0, 1080, 1350);
-  try { cover(x, await img(photo.url), photo.focus); } catch { /* 사진 못 그리면 바탕만 */ }
-  if (dim) { x.fillStyle = `rgba(0,0,0,${dim})`; x.fillRect(0, 0, 1080, 1350); }
-  const g = x.createLinearGradient(0, 560, 0, 1350); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(.55, 'rgba(0,0,0,.55)'); g.addColorStop(1, 'rgba(0,0,0,.86)'); x.fillStyle = g; x.fillRect(0, 560, 1080, 790);
-  const t = x.createLinearGradient(0, 0, 0, 220); t.addColorStop(0, 'rgba(0,0,0,.35)'); t.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = t; x.fillRect(0, 0, 1080, 220);
-  // 작은 브랜드 표시
-  x.fillStyle = '#fff'; x.beginPath(); x.arc(76, 80, 9, 0, 7); x.fill(); x.strokeStyle = '#fff'; x.lineWidth = 3; x.beginPath(); x.arc(102, 80, 8, 0, 7); x.stroke();
-  x.font = `700 26px ${FONT}`; x.textBaseline = 'middle'; x.fillText('GONOGO', 122, 81);
-  // 제목(아래에서부터 쌓기)
-  x.textBaseline = 'alphabetic'; x.shadowColor = 'rgba(0,0,0,.35)'; x.shadowBlur = 16;
-  x.font = `800 76px ${FONT}`; const lines = wrap(x, title, 920);
-  x.font = `500 32px ${FONT}`; const subs = sub ? wrap(x, sub, 920) : [];
-  let y = 1270 - subs.length * 46 - (subs.length ? 26 : 0) - (lines.length - 1) * 94;
-  x.font = `600 30px ${FONT}`; x.fillStyle = 'rgba(255,255,255,.82)'; x.fillText(label, 72, y - 100);
-  x.font = `800 76px ${FONT}`; x.fillStyle = '#fff'; lines.forEach((l, i) => x.fillText(l, 70, y + i * 94 - 4));
-  y += (lines.length - 1) * 94 + 30;
-  x.font = `500 32px ${FONT}`; x.fillStyle = 'rgba(255,255,255,.78)'; subs.forEach((l, i) => x.fillText(l, 72, y + 46 * (i + 1)));
-  x.shadowBlur = 0;
-  if (credit) { x.font = `400 18px ${FONT}`; x.fillStyle = 'rgba(255,255,255,.55)'; x.textAlign = 'right'; x.fillText(credit, 1040, 1328); x.textAlign = 'left'; }
-  return c;
-}
-const credit = ph => `사진 ${[ph.author, ph.license].filter(Boolean).join(' · ')}`.replace(/\s+/g, ' ').slice(0, 70);
-const area = p => [p.area].filter(Boolean).join(' ');
-const name = p => p.name.replace(/\s*\(.*?\)/g, '');
-const hook = m => (m.highlights || []).map(h => h.t).find(t => t && t.length < 40) || '';
-const wkend = pick[0]?.nights.map(n => n.md).join('~').replace(/월 (\d+)일~(\d+)월 /, '월 $1~') || '';
-
-const cards = [];
-cards.push(await card({ photo: pick[0].photo, label: `${wkend} 주말`, title: '이번 주말\n별 보러 가기 좋은 곳', sub: '주말 밤 구름과 달빛을 기준으로 4곳을 골랐어요', credit: credit(pick[0].photo) }));
-for (const s of pick) {
-  const n = s.best, h = hook(s.m);
-  cards.push(await card({ photo: s.photo, label: area(s.p), title: name(s.p), sub: `${h ? h + '\n' : ''}${n.wd}요일 밤 ${sky(n.cloud)} · ${moonTxt(n.moon)}`, credit: credit(s.photo) }));
-}
-const last = list.find(s => !pick.includes(s)) || pick[pick.length - 1];
-cards.push(await card({ photo: last.photo, dim: .25, label: 'gonogo.kr', title: '가려는 곳의\n이번 주 하늘', sub: '장소를 고르면 7일 동안의 구름·달·바람을 보고\n갈 만한 날을 알려 드려요', credit: credit(last.photo) }));
-const set = document.getElementById('set');
-cards.forEach((c, i) => { const f = document.createElement('figure'); f.append(c); const cap = document.createElement('figcaption'); cap.textContent = i === 0 ? '표지' : i === cards.length - 1 ? '마지막 장' : `${i}. ${name(pick[i - 1].p)}`; f.append(cap); set.append(f); });
-document.getElementById('cap').innerHTML = `<b>같이 올릴 글 초안 (자동)</b>${wkend} 주말 밤 구름·달빛으로 골라 본 별 보기 좋은 곳
-
-${pick.map((s, i) => `${i + 1}. ${name(s.p)} (${area(s.p)}) — ${s.best.wd}요일 밤 ${sky(s.best.cloud)}`).join('\n')}
-
-다른 곳은 gonogo.kr 에서 확인할 수 있어요.
-#은하수 #별사진 #별보러가자 #천체사진`;
 </script></body></html>
