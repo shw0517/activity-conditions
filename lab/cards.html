@@ -1,185 +1,227 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>시안 · 주간 카드뉴스</title>
+<title>시안 · 카드뉴스</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="/vendor/phosphor/style.css">
 <style>
-:root{color-scheme:dark}body{margin:0;background:#070b10;color:#e8eef2;font:15px/1.6 Pretendard Variable,system-ui,sans-serif}
+:root{color-scheme:dark}body{margin:0;background:#070b10;color:#e8eef2;font:15px/1.6 "Pretendard Variable",system-ui,sans-serif}
 main{max-width:1180px;margin:0 auto;padding:0 16px 60px}.lab{background:#f5a524;color:#1b1300;font-size:13px;font-weight:700;padding:6px 16px;margin:0 -16px 16px}
 h1{font-size:20px;margin:8px 0 4px}p.d{color:#a9b6c1;margin:0 0 16px;font-size:14px}
-.set{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
-figure{margin:0}canvas{width:100%;height:auto;border-radius:14px;display:block;box-shadow:0 10px 30px rgb(0 0 0/.5)}figcaption{font-size:13px;color:#a9b6c1;margin:8px 2px 0}
-.cap{margin-top:22px;padding:16px;border-radius:14px;background:#111a22;border:1px solid #22303b;white-space:pre-wrap;font-size:14px}
-.cap b{display:block;color:#35d0c4;margin-bottom:6px}
+.set{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+figure{margin:0}canvas{width:100%;height:auto;border-radius:10px;display:block}figcaption{font-size:12px;color:#8fa1ae;margin:6px 2px 0}
+.cap{margin-top:22px;padding:16px;border-radius:14px;background:#111a22;border:1px solid #22303b;white-space:pre-wrap;font-size:14px}.cap b{display:block;color:#35d0c4;margin-bottom:6px}
 </style></head><body><main>
-<div class="lab">시안 · 매주 자동으로 만들어지는 카드 4장 (인스타·스레드 공용, 1080×1350) — 지금 예보로 실제 계산</div>
-<h1>이번 주말 갈까 말까 · 카드뉴스 시안</h1>
-<p class="d">① 표지 ② 종목별 판정 ③ 하늘 시뮬레이션(은하수·달·구름) ④ 안내. 사진 없이 GONOGO 계산만으로 그림. 장소·종목은 바꿀 수 있어요.</p>
-<div class="set">
-  <figure><canvas id="c1" width="1080" height="1350"></canvas><figcaption>① 표지 — 이번 주말 한눈에</figcaption></figure>
-  <figure><canvas id="c2" width="1080" height="1350"></canvas><figcaption>② 서핑 판정 — 양양 죽도 7일</figcaption></figure>
-  <figure><canvas id="c3" width="1080" height="1350"></canvas><figcaption>③ 하늘 시뮬레이션 — 미시령 옛길 토요일 밤</figcaption></figure>
-  <figure><canvas id="c4" width="1080" height="1350"></canvas><figcaption>④ 안내 — 댓글로 장소 받기</figcaption></figure>
-  <figure><canvas id="c3b" width="1080" height="1350"></canvas><figcaption>③ 예시 — 은하수 철(5월)이면 이렇게 나와요</figcaption></figure>
-</div>
-<div class="cap" id="cap"></div>
+<div class="lab">시안 · 사진 중심 카드뉴스 (인스타·스레드 공용 1080×1350) — 이번 주말 실제 예보로 장소를 골라 자동으로 만듦</div>
+<p class="d">후보 장소들의 이번 주말 예보를 계산해서 좋은 순으로 4곳을 고르고, 장소 사진 위에 제목만 얹었어요. 사진이 그 장소가 아니라 근처 풍경이면 아래에 '근처 풍경'이라고 적어요.</p>
+<div class="set" id="set"></div>
+<div class="cap" id="cap">계산 중…</div>
 </main>
 <script src="/vendor/astronomy.browser.min.js"></script>
 <script type="module">
-import { LV_COLOR, ICON, loadPlace, week } from './lab.js';
+import { loadPlace, week } from './lab.js';
 import { fetchConditions } from '../js/sources/openmeteo.js';
 import { derive } from '../js/engine/engine.js';
-import { nightSummary, gcPos, moonPos, galacticToHorizon, sunAlt } from '../js/engine/astro.js';
+import { nightSummary } from '../js/engine/astro.js';
 
 const FONT = '"Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif';
-await document.fonts.load(`800 40px ${FONT}`).catch(() => {}); await document.fonts.load('40px Phosphor').catch(() => {});
-const css = await fetch('/vendor/phosphor/style.css').then(r => r.text());
-const glyph = n => { const m = css.match(new RegExp(`\\.ph-${n}:before\\s*\\{\\s*content:\\s*"\\\\([0-9a-f]+)"`)); return m ? String.fromCodePoint(parseInt(m[1], 16)) : ''; };
-const BG = '#0b1117', FG = '#e8eef2', FG2 = '#a9b6c1', FG3 = '#6f8190', AC = '#35d0c4';
-const WORD = ['적합', '가능', '주의', '비권장'];
-const ctx = id => { const c = document.getElementById(id), x = c.getContext('2d'); x.fillStyle = BG; x.fillRect(0, 0, 1080, 1350); return x; };
-const T = (x, s, X, Y, { size = 40, w = 700, color = FG, align = 'left', base = 'alphabetic' } = {}) => { x.font = `${w} ${size}px ${FONT}`; x.fillStyle = color; x.textAlign = align; x.textBaseline = base; x.fillText(s, X, Y); };
-const rr = (x, X, Y, W, H, r) => { x.beginPath(); x.roundRect(X, Y, W, H, r); };
-function brand(x, n) {
-  x.fillStyle = AC; x.beginPath(); x.arc(78, 92, 13, 0, 7); x.fill(); x.strokeStyle = FG; x.lineWidth = 4; x.beginPath(); x.arc(118, 92, 11.5, 0, 7); x.stroke();
-  T(x, 'GONOGO', 146, 104, { size: 34, w: 800 }); T(x, `${n} / 4`, 1010, 104, { size: 28, w: 600, color: FG3, align: 'right' });
-  T(x, 'gonogo.kr', 70, 1290, { size: 30, w: 700, color: AC });
-}
+await Promise.all([800, 600, 500].map(w => document.fonts.load(`${w} 40px ${FONT}`).catch(() => {})));
+const WD = '일월화수목금토';
+const SEA = ['jungmun-saekdal', 'hamdeok-jeju', 'gwakji-jeju', 'iho-jeju', 'surfyy-beach', 'namae-yangyang', 'yonghan-pohang', 'mallipo-taean', 'dadaepo-busan'];
+const STAR = ['misiryeong-old-road', 'cheongoksan', 'hwahak-tunnel-park', 'jeongnyeongchi', 'unyeo-beach', 'hambaeksan-bonghwadae', 'yuchae-plaza-pyoseon', 'hyeongjebong-hadong'];
+const LV = ['조건 좋음', '무난', '주의', '비추천'];
 
-// 이번 주말(토·일) 찾기
-const SPOTS = [['jukdo-yangyang', 'surf', '서핑'], ['misiryeong-old-road', 'astrophoto', '은하수'], ['munseom', 'diving', '프리다이빙'], ['daecheongbong', 'hike', '등산'], ['yangbangsan', 'paraglide', '패러글라이딩']];
-const W = await Promise.all(SPOTS.map(async ([id, act, nm]) => { const { p } = await loadPlace(id); const w = await week(p, act); return { p, nm, act, ...w }; }));
-const days = W[0].days, iSat = days.findIndex(d => d.wd === '토'), iSun = days.findIndex(d => d.wd === '일');
-const wk = [iSat, iSun].filter(i => i >= 0);
-const dl = i => days[i].label === '오늘' ? '오늘' : days[i].label;
-
-// ① 표지
-{
-  const x = ctx('c1'); brand(x, 1);
-  const g = x.createRadialGradient(900, 260, 40, 900, 260, 700); g.addColorStop(0, 'rgba(53,208,196,.20)'); g.addColorStop(1, 'rgba(53,208,196,0)'); x.fillStyle = g; x.fillRect(0, 0, 1080, 1350);
-  T(x, '이번 주말', 70, 270, { size: 96, w: 850 }); T(x, '갈까 말까', 70, 380, { size: 96, w: 850, color: AC });
-  T(x, `${wk.map(i => `${dl(i)}(${days[i].wd})`).join(' · ')} 예보로 판정`, 74, 450, { size: 34, w: 500, color: FG2 });
-  let y = 560;
-  wk.forEach((i, k) => T(x, days[i].wd, 820 + k * 120, y - 20, { size: 30, w: 700, color: FG3, align: 'center' }));
-  W.forEach(s => {
-    y += 120; x.fillStyle = 'rgba(255,255,255,.04)'; rr(x, 60, y - 82, 960, 104, 22); x.fill();
-    T(x, s.nm, 96, y - 38, { size: 26, w: 600, color: FG3 });
-    let nm = s.p.name.replace(/\s*\(.*?\)/g, ''); x.font = `800 40px ${FONT}`; while (x.measureText(nm).width > 560) nm = nm.slice(0, -2) + '…';
-    T(x, nm, 96, y + 4, { size: 40, w: 800 });
-    wk.forEach((i, k) => { const d = s.days[i], col = LV_COLOR[d.level], cx = 820 + k * 120;
-      x.fillStyle = col + '30'; rr(x, cx - 50, y - 66, 100, 76, 18); x.fill(); x.strokeStyle = col; x.lineWidth = 3; x.stroke();
-      T(x, WORD[d.level], cx, y - 18, { size: 28, w: 800, color: col, align: 'center' }); });
+// 이번 주 토·일: 판정(종목 기준) + 밤 구름·달
+async function info(id, act) {
+  const { p, m } = await loadPlace(id), w = await week(p, act), data = derive(await fetchConditions(p)), off = data.offset * 1000;
+  const days = w.days.filter(d => d.wd === '토' || d.wd === '일').map(d => {
+    const [mm, dd] = d.label === '오늘' ? [new Date(Date.now() + off).getUTCMonth() + 1, new Date(Date.now() + off).getUTCDate()] : d.label.split('/').map(Number);
+    const day = Date.UTC(new Date(Date.now() + off).getUTCFullYear(), mm - 1, dd);
+    const from = day + 21 * 3600e3 - off, to = from + 6 * 3600e3;
+    const cl = data.times.map((t, i) => [t, data.v.cloud[i]]).filter(([t, c]) => t >= from && t <= to && c != null).map(x => x[1]);
+    const ns = nightSummary(day + 12 * 3600e3 - off, p.lat, p.lon);
+    return { wd: d.wd, md: `${mm}월 ${dd}일`, level: d.level, cloud: cl.length ? Math.round(cl.reduce((a, b) => a + b, 0) / cl.length) : null, moon: Math.round(ns.illum * 100) };
   });
-  T(x, '초록일수록 갈 만해요. 넘겨서 자세히 →', 70, 1230, { size: 30, w: 500, color: FG2 });
+  const photos = (m.photos || []).filter(x => x.url && !/SA/.test(x.license || ''));
+  return { p, m, photos, days };
 }
+const sky = c => (c == null ? '' : c < 25 ? '맑음' : c < 55 ? '구름 조금' : c < 80 ? '구름 많음' : '흐림');
+const moonTxt = m => (m < 15 ? '달빛 거의 없음' : m < 50 ? '달빛 약함' : '달빛 밝음');
 
-// ② 서핑 7일
-{
-  const s = W[0], x = ctx('c2'); brand(x, 2);
-  T(x, s.nm + ' · 이번 주 7일', 70, 220, { size: 32, w: 600, color: AC });
-  T(x, s.p.name.replace(/\s*\(.*?\)/g, ''), 70, 300, { size: 78, w: 850 });
-  T(x, [s.p.area, s.p.region].filter(Boolean).join(' · '), 72, 360, { size: 32, w: 500, color: FG2 });
-  s.days.forEach((d, n) => {
-    const Y = 430 + n * 112, col = LV_COLOR[d.level], wkend = d.wd === '토' || d.wd === '일';
-    x.fillStyle = wkend ? 'rgba(53,208,196,.07)' : 'rgba(255,255,255,.03)'; rr(x, 60, Y, 960, 96, 20); x.fill();
-    x.fillStyle = col; rr(x, 60, Y, 12, 96, 6); x.fill();
-    T(x, `${d.label}`, 110, Y + 60, { size: 36, w: 800 }); T(x, d.wd, 250, Y + 60, { size: 32, w: 600, color: wkend ? AC : FG3 });
-    if (d.wx) { x.font = `50px Phosphor`; x.fillStyle = FG; x.textAlign = 'left'; x.fillText(glyph(ICON[d.wx.kind]), 380, Y + 66);
-      T(x, `${d.wx.tmax}° / ${d.wx.tmin}°`, 470, Y + 60, { size: 32, w: 600, color: FG2 }); }
-    T(x, d.word, 990, Y + 60, { size: 36, w: 800, color: col, align: 'right' });
-  });
-  T(x, '판정은 파도·주기·바람을 서핑 기준으로 본 거예요', 70, 1236, { size: 26, w: 500, color: FG3 });
+const img = src => new Promise((res, rej) => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => res(i); i.onerror = rej; i.src = src; });
+async function firstPhoto(photos, used) {   // 불러와지는 첫 사진(같은 사진 두 번 안 씀)
+  for (const ph of photos) { if (used.has(ph.url)) continue; try { const im = await img(ph.url.startsWith('http') ? ph.url : '/' + ph.url); used.add(ph.url); return { ph, im }; } catch { /* 다음 */ } }
+  return null;
 }
-
-// ③ 하늘 시뮬레이션: 토요일 밤 미시령 옛길
-const SKY = await (async () => {
-  const s = W[1], p = s.p, data = derive(await fetchConditions(p));
-  const di = iSat >= 0 ? iSat : 0, d = s.days[di];
-  // 그날 현지 정오(대략) → 밤 요약
-  const dd = (() => { const now = new Date(Date.now() + data.offset * 1000); const base = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), 12) - data.offset * 1000; return base + di * 864e5; })();
-  const ns = nightSummary(dd, p.lat, p.lon);
-  const a = ns.dusk || dd + 8 * 3600e3, b = ns.dawn || dd + 18 * 3600e3;
-  // 어두운 동안 은하수 중심이 가장 높은 때(안 뜨면 자정 무렵)
-  let best = (a + b) / 2, bestAlt = -99;
-  for (let t = a; t <= b; t += 15 * 60e3) { const g = gcPos(t, p.lat, p.lon).altitude; if (g > bestAlt) { bestAlt = g; best = t; } }
-  const show = bestAlt > 3 ? best : (a + b) / 2;
-  let ci = 0, dm = 1e15; data.times.forEach((t, i) => { const m = Math.abs(t - show); if (m < dm) { dm = m; ci = i; } });
-  return { p, data, ns, show, gc: gcPos(show, p.lat, p.lon), moon: moonPos(show, p.lat, p.lon), cloud: data.v.cloud[ci], day: d };
-})();
-function drawSky(id, { p, ns, show, gc, moon, cloud, day, data, note }) {
-  const x = ctx(id); brand(x, 3);
-  const hm = ms => { if (ms == null) return '–'; const z = new Date(ms + data.offset * 1000); return `${String(z.getUTCHours()).padStart(2, '0')}:${String(z.getUTCMinutes()).padStart(2, '0')}`; };
-  T(x, note || `은하수 · ${day.label}(${day.wd}) 밤`, 70, 220, { size: 32, w: 600, color: AC });
-  T(x, p.name.replace(/\s*\(.*?\)/g, ''), 70, 296, { size: 70, w: 850 });
-  // 하늘 그림: 동(왼) — 남(가운데) — 서(오른), 고도 0~70°
-  const X0 = 60, Y0 = 360, PW = 960, PH = 520, AZ0 = 60, AZ1 = 300, ALT1 = 75;
-  const px = az => X0 + (az - AZ0) / (AZ1 - AZ0) * PW, py = alt => Y0 + PH - alt / ALT1 * PH;
-  x.save(); rr(x, X0, Y0, PW, PH + 60, 24); x.clip();
-  const sky = x.createLinearGradient(0, Y0, 0, Y0 + PH); sky.addColorStop(0, '#03060c'); sky.addColorStop(1, '#0d1a2a'); x.fillStyle = sky; x.fillRect(X0, Y0, PW, PH + 60);
-  let sd = 7; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
-  for (let i = 0; i < 420; i++) { x.fillStyle = `rgba(255,255,255,${.25 + rnd() * .6})`; const r = rnd() * 1.8 + .4; x.beginPath(); x.arc(X0 + rnd() * PW, Y0 + rnd() * PH, r, 0, 7); x.fill(); }
-  // 은하수 띠
-  x.lineCap = 'round';
-  for (const [wd, al] of [[90, .05], [56, .08], [28, .14]]) {
-    x.strokeStyle = `rgba(200,215,255,${al})`; x.lineWidth = wd; x.beginPath(); let on = false;
-    for (let l = 0; l <= 360; l += 2) { const h = galacticToHorizon(l, 0, show, p.lat, p.lon); const ok = h.altitude > -8 && h.azimuth > AZ0 - 20 && h.azimuth < AZ1 + 20;
-      if (ok) { on ? x.lineTo(px(h.azimuth), py(h.altitude)) : x.moveTo(px(h.azimuth), py(h.altitude)); on = true; } else on = false; }
-    x.stroke();
+function cover(x, im, focus = '50% 50%') {
+  const [fx, fy] = (focus || '50% 50%').split(' ').map(v => parseFloat(v) / 100), k = Math.max(1080 / im.width, 1350 / im.height), w = im.width * k, h = im.height * k;
+  x.drawImage(im, (1080 - w) * fx, (1350 - h) * fy, w, h);
+}
+function wrap(x, text, maxW) {
+  const out = [];
+  for (const para of text.split('\n')) {
+    let line = '';
+    for (const w of para.split(' ')) { const t = line ? line + ' ' + w : w; if (x.measureText(t).width > maxW && line) { out.push(line); line = w; } else line = t; }
+    out.push(line);
   }
-  // 땅
-  x.fillStyle = '#05080b'; x.beginPath(); x.moveTo(X0, py(0));
-  for (let az = AZ0; az <= AZ1; az += 4) x.lineTo(px(az), py(1.5 + Math.sin(az / 9) * 1.2 + Math.sin(az / 3.1) * .6 + (az > 120 && az < 160 ? 4 : 0)));
-  x.lineTo(X0 + PW, Y0 + PH + 60); x.lineTo(X0, Y0 + PH + 60); x.fill();
-  x.restore();
-  [[90, '동'], [135, '남동'], [180, '남'], [225, '남서'], [270, '서']].forEach(([az, n]) => T(x, n, px(az), Y0 + PH + 46, { size: 28, w: 700, color: FG2, align: 'center' }));
-  [20, 40, 60].forEach(a => { x.strokeStyle = 'rgba(255,255,255,.08)'; x.lineWidth = 1; x.beginPath(); x.moveTo(X0, py(a)); x.lineTo(X0 + PW, py(a)); x.stroke(); T(x, `${a}°`, X0 + 12, py(a) - 8, { size: 20, w: 500, color: FG3 }); });
-  // 은하수 중심
-  if (gc.altitude > 0 && gc.azimuth > AZ0 && gc.azimuth < AZ1) {
-    const cx = px(gc.azimuth), cy = py(gc.altitude), g = x.createRadialGradient(cx, cy, 2, cx, cy, 70); g.addColorStop(0, 'rgba(255,236,200,.9)'); g.addColorStop(1, 'rgba(255,236,200,0)');
-    x.fillStyle = g; x.beginPath(); x.arc(cx, cy, 70, 0, 7); x.fill(); T(x, '은하수 중심', cx, cy - 60, { size: 26, w: 700, color: '#ffe9c4', align: 'center' });
+  return out;
+}
+function card({ im, ph, label, title, sub, dim = 0 }) {
+  const c = document.createElement('canvas'); c.width = 1080; c.height = 1350; const x = c.getContext('2d');
+  x.fillStyle = '#0b1117'; x.fillRect(0, 0, 1080, 1350);
+  if (im) cover(x, im, ph.focus);
+  if (dim) { x.fillStyle = `rgba(0,0,0,${dim})`; x.fillRect(0, 0, 1080, 1350); }
+  const g = x.createLinearGradient(0, 560, 0, 1350); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(.55, 'rgba(0,0,0,.55)'); g.addColorStop(1, 'rgba(0,0,0,.86)'); x.fillStyle = g; x.fillRect(0, 560, 1080, 790);
+  const t = x.createLinearGradient(0, 0, 0, 220); t.addColorStop(0, 'rgba(0,0,0,.35)'); t.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = t; x.fillRect(0, 0, 1080, 220);
+  x.fillStyle = '#fff'; x.beginPath(); x.arc(76, 80, 9, 0, 7); x.fill(); x.strokeStyle = '#fff'; x.lineWidth = 3; x.beginPath(); x.arc(102, 80, 8, 0, 7); x.stroke();
+  x.font = `700 26px ${FONT}`; x.textBaseline = 'middle'; x.fillText('GONOGO', 122, 81);
+  x.textBaseline = 'alphabetic'; x.shadowColor = 'rgba(0,0,0,.35)'; x.shadowBlur = 16;
+  x.font = `800 76px ${FONT}`; const lines = wrap(x, title, 920);
+  x.font = `500 32px ${FONT}`; const subs = sub ? wrap(x, sub, 920) : [];
+  let y = 1262 - subs.length * 46 - (subs.length ? 26 : 0) - (lines.length - 1) * 94;
+  x.font = `600 30px ${FONT}`; x.fillStyle = 'rgba(255,255,255,.82)'; x.fillText(label, 72, y - 100);
+  x.font = `800 76px ${FONT}`; x.fillStyle = '#fff'; lines.forEach((l, i) => x.fillText(l, 70, y + i * 94 - 4));
+  y += (lines.length - 1) * 94 + 30;
+  x.font = `500 32px ${FONT}`; x.fillStyle = 'rgba(255,255,255,.78)'; subs.forEach((l, i) => x.fillText(l, 72, y + 46 * (i + 1)));
+  x.shadowBlur = 0;
+  if (ph) { const near = /^같은/.test(ph.caption || '') ? '근처 풍경 · ' : ''; const cr = `${near}사진 ${[ph.author, ph.license].filter(Boolean).join(' · ')}`.replace(/\s+/g, ' ').slice(0, 72);
+    x.font = `400 18px ${FONT}`; x.fillStyle = 'rgba(255,255,255,.55)'; x.textAlign = 'right'; x.fillText(cr, 1040, 1328); x.textAlign = 'left'; }
+  return c;
+}
+const area = p => p.area || '';
+const name = p => p.name.replace(/\s*\(.*?\)/g, '');
+const hook = m => (m.highlights || []).map(h => h.t).find(t => t && t.length < 34 && !/^\[/.test(t)) || '';
+
+async function makeSet({ heading, ids, act, rank, cover: coverTitle, coverSub, line, endTitle, endSub, coverFrom, tags }) {
+  const used = new Set();
+  const all = (await Promise.all(ids.map(id => info(id, act).catch(() => null)))).filter(x => x && x.photos.length && x.days.length);
+  all.sort(rank);
+  const pick = [];
+  for (const s of all) { if (pick.length === 4) break; const f = await firstPhoto(s.photos, used); if (f) pick.push({ ...s, ...f }); }
+  const md = all[0].days.map(d => d.md).join('~').replace(/월 (\d+)일~(\d+)월 /, '월 $1~');
+  let cv = null;
+  if (coverFrom) { const s = all.find(z => z.p.id === coverFrom) || (await info(coverFrom, act)); cv = await firstPhoto(s.photos, new Set()); }
+  if (!cv) for (const z of all.filter(z => !pick.includes(z))) { cv = await firstPhoto(z.photos, used); if (cv) break; }   // 표지는 안쪽 카드와 다른 사진
+  cv ||= { im: pick[0].im, ph: pick[0].ph };
+  const cards = [card({ ...cv, label: `${md} 주말`, title: coverTitle, sub: coverSub })];
+  for (const s of pick) cards.push(card({ im: s.im, ph: s.ph, label: area(s.p), title: name(s.p), sub: `${hook(s.m) ? hook(s.m) + '\n' : ''}${line(s)}` }));
+  const rest = all.filter(z => !pick.includes(z)); let end = null;
+  for (const s of rest) { end = await firstPhoto(s.photos, used); if (end) break; }
+  end ||= { im: pick[pick.length - 1].im, ph: pick[pick.length - 1].ph };
+  cards.push(card({ ...end, dim: .3, label: 'gonogo.kr', title: endTitle, sub: endSub }));
+  const sec = document.createElement('section'); sec.innerHTML = `<h1 style="margin-top:22px">${heading}</h1>`;
+  const grid = document.createElement('div'); grid.className = 'set';
+  cards.forEach((c, i) => { const f = document.createElement('figure'); f.append(c); const cap = document.createElement('figcaption'); cap.textContent = i === 0 ? '표지' : i === cards.length - 1 ? '마지막 장' : `${i}. ${name(pick[i - 1].p)}`; f.append(cap); grid.append(f); });
+  const capt = document.createElement('div'); capt.className = 'cap';
+  capt.innerHTML = `<b>같이 올릴 글 초안 (자동)</b>${coverTitle.replace('\n', ' ')} (${md})\n\n${pick.map((s, i) => `${i + 1}. ${name(s.p)} (${area(s.p)}) — ${line(s)}`).join('\n')}\n\n다른 곳은 gonogo.kr 에서 확인할 수 있어요.\n${tags}`;
+  sec.append(grid, capt); document.getElementById('set').before(sec);
+}
+const best = s => s.days.slice().sort((a, b) => a.level - b.level)[0];
+await makeSet({
+  heading: '① 바다 · 이번 주말 서핑하기 좋은 바다', ids: SEA, act: 'surf',
+  rank: (a, b) => best(a).level - best(b).level,
+  cover: '이번 주말\n서핑하기 좋은 바다', coverSub: '파도·바람 예보를 서핑 기준으로 보고 골랐어요',
+  line: s => s.days.map(d => `${d.wd}요일 ${LV[d.level]}`).join(' · '),
+  endTitle: '가려는 바다의\n이번 주 파도', endSub: '장소를 고르면 7일 동안의 파도·바람을 보고\n갈 만한 날을 알려 드려요', tags: '#서핑 #서핑여행 #양양서핑 #제주서핑',
+});
+await makeSet({
+  heading: '② 별 · 이번 주말 별 보러 가기 좋은 곳', ids: STAR, act: 'astrophoto', coverFrom: 'misiryeong-old-road',
+  rank: (a, b) => Math.min(...a.days.map(d => d.cloud ?? 100)) - Math.min(...b.days.map(d => d.cloud ?? 100)),
+  cover: '이번 주말\n별 보러 가기 좋은 곳', coverSub: '주말 밤 구름과 달빛을 기준으로 골랐어요',
+  line: s => { const d = s.days.slice().sort((a, b) => (a.cloud ?? 100) - (b.cloud ?? 100))[0]; return `${d.wd}요일 밤 ${sky(d.cloud)} · ${moonTxt(d.moon)}`; },
+  endTitle: '가려는 곳의\n이번 주 밤하늘', endSub: '장소를 고르면 7일 동안의 구름·달빛을 보고\n갈 만한 밤을 알려 드려요', tags: '#은하수 #별사진 #별보러가자 #천체사진',
+});
+document.getElementById('set').remove(); document.getElementById('cap').remove();
+</script>
+<script type="module">
+import { loadPlace, week } from './lab.js';
+import { fetchConditions } from '../js/sources/openmeteo.js';
+import { derive } from '../js/engine/engine.js';
+import { nightSummary } from '../js/engine/astro.js';
+
+const FONT = '"Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif';
+await Promise.all([800, 600, 500].map(w => document.fonts.load(`${w} 40px ${FONT}`).catch(() => {})));
+const CANDS = ['misiryeong-old-road', 'cheongoksan', 'hwahak-tunnel-park', 'jeongnyeongchi', 'unyeo-beach', 'hyeongjebong-hadong', 'hambaeksan-bonghwadae', 'yuchae-plaza-pyoseon'];
+const WD = '일월화수목금토';
+
+// 이번 주 토·일 밤(21시~다음 날 3시) 평균 구름과 달
+async function nightOf(id) {
+  const { p, m } = await loadPlace(id), data = derive(await fetchConditions(p)), off = data.offset * 1000;
+  const now = new Date(Date.now() + off), nights = [];
+  for (let k = 0; k < 7; k++) {
+    const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + k));
+    if (d.getUTCDay() !== 6 && d.getUTCDay() !== 0) continue;
+    const from = d.getTime() + 21 * 3600e3 - off, to = from + 6 * 3600e3;
+    const cl = data.times.map((t, i) => [t, data.v.cloud[i]]).filter(([t, c]) => t >= from && t <= to && c != null).map(x => x[1]);
+    if (!cl.length) continue;
+    const ns = nightSummary(d.getTime() + 12 * 3600e3 - off, p.lat, p.lon);
+    nights.push({ wd: WD[d.getUTCDay()], md: `${d.getUTCMonth() + 1}월 ${d.getUTCDate()}일`, cloud: Math.round(cl.reduce((a, b) => a + b, 0) / cl.length), moon: Math.round(ns.illum * 100) });
   }
-  // 달
-  const ill = Math.round(ns.illum * 100);
-  if (moon.altitude > 0 && moon.azimuth > AZ0 && moon.azimuth < AZ1) { const cx = px(moon.azimuth), cy = py(moon.altitude); x.fillStyle = '#f4f1e6'; x.beginPath(); x.arc(cx, cy, 22, 0, 7); x.fill(); T(x, `달 ${ill}%`, cx, cy - 34, { size: 24, w: 700, align: 'center' }); }
-  T(x, `${hm(show)} 기준 하늘`, X0 + PW - 18, Y0 + 40, { size: 24, w: 600, color: FG2, align: 'right' });
-  // 정보 줄
-  const rows = [
-    ['moon-stars', '완전히 어두운 시간', `${hm(ns.dusk)} ~ ${hm(ns.dawn)}`],
-    ['moon', '달', moon.altitude > 0 ? `떠 있음 · 밝기 ${ill}%` : `지평선 아래 · 밝기 ${ill}%`],
-    ['sparkle', '은하수 중심', gc.altitude > 0 ? `고도 ${Math.round(gc.altitude)}° · ${['북', '북동', '동', '남동', '남', '남서', '서', '북서'][Math.round(gc.azimuth / 45) % 8]}쪽` : '이 계절엔 밤에 안 떠요(겨울 은하수만)'],
-    ['cloud', '구름', cloud == null ? '그날 예보로 채워져요' : `${Math.round(cloud)}%`],
-  ];
-  rows.forEach(([ic, k, v], n) => { const Y = 1000 + n * 62; x.font = '34px Phosphor'; x.fillStyle = AC; x.textAlign = 'left'; x.fillText(glyph(ic) || glyph('star'), 70, Y); T(x, k, 120, Y, { size: 30, w: 600, color: FG2 }); T(x, v, 1010, Y, { size: 30, w: 800, align: 'right' }); });
-  const col = LV_COLOR[day.level ?? 1];
-  if (day.level != null) T(x, `판정: ${WORD[day.level]}`, 1010, 1290, { size: 34, w: 850, color: col, align: 'right' });
+  const photo = (m.photos || []).find(x => x.url && !/SA/.test(x.license || ''));
+  const best = nights.slice().sort((a, b) => a.cloud - b.cloud)[0];
+  return { p, m, photo, nights, best };
 }
+const list = (await Promise.all(CANDS.map(id => nightOf(id).catch(() => null)))).filter(x => x && x.photo && x.best);
+list.sort((a, b) => a.best.cloud - b.best.cloud);
+const pick = list.slice(0, 4);
+const sky = c => (c < 25 ? '맑음' : c < 55 ? '구름 조금' : c < 80 ? '구름 많음' : '흐림');
+const moonTxt = m => (m < 15 ? '달빛 거의 없음' : m < 50 ? '달빛 약함' : '달빛 밝음');
 
-drawSky('c3', SKY);
-// 예시: 은하수 철(5월 그믐 무렵 토요일)이면 이렇게 보인다
-{
-  const p = SKY.p, dd = Date.UTC(2027, 4, 8, 3);   // 2027-05-08 12:00 KST 무렵
-  const ns = nightSummary(dd, p.lat, p.lon), a = ns.dusk, b = ns.dawn;
-  let best = (a + b) / 2, bestAlt = -99;
-  for (let t = a; t <= b; t += 15 * 60e3) { const g = gcPos(t, p.lat, p.lon).altitude; if (g > bestAlt) { bestAlt = g; best = t; } }
-  drawSky('c3b', { p, ns, show: best, gc: gcPos(best, p.lat, p.lon), moon: moonPos(best, p.lat, p.lon), cloud: null, day: { level: null }, data: SKY.data, note: '은하수 · (예시) 2027년 5월 8일(토) 밤' });
+const img = src => new Promise((res, rej) => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => res(i); i.onerror = rej; i.src = src; });
+function cover(x, im, focus = '50% 50%') {
+  const [fx, fy] = (focus || '50% 50%').split(' ').map(v => parseFloat(v) / 100), k = Math.max(1080 / im.width, 1350 / im.height), w = im.width * k, h = im.height * k;
+  x.drawImage(im, (1080 - w) * fx, (1350 - h) * fy, w, h);
 }
-// ④ 안내
-{
-  const x = ctx('c4'); brand(x, 4);
-  const im = new Image(); im.src = '/og/home-ko.jpg'; await im.decode().catch(() => {});
-  try { x.drawImage(im, 610, 0, 590, 630, 290, 515, 500, 534); } catch { /* */ }
-  T(x, '내가 갈 곳도', 70, 250, { size: 84, w: 850 }); T(x, '봐 드려요', 70, 350, { size: 84, w: 850, color: AC });
-  T(x, '댓글로 장소와 날짜를 남겨 주세요.', 72, 430, { size: 34, w: 500, color: FG2 }); T(x, '바다든 산이든 하늘이든 판정해 드릴게요.', 72, 478, { size: 34, w: 500, color: FG2 });
-  T(x, '577곳 · 11가지 액티비티 · 로그인 없이', 70, 1100, { size: 32, w: 700 });
-  T(x, '판정은 예보 기반 참고용이에요. 안전 판단은 현장에서.', 70, 1160, { size: 24, w: 500, color: FG3 });
+function wrap(x, text, maxW) {   // 낱말(띄어쓰기) 단위로 줄바꿈, \n 은 강제 줄바꿈
+  const out = [];
+  for (const para of text.split('\n')) {
+    let line = '';
+    for (const w of para.split(' ')) { const t = line ? line + ' ' + w : w; if (x.measureText(t).width > maxW && line) { out.push(line); line = w; } else line = t; }
+    out.push(line);
+  }
+  return out;
 }
+async function card({ photo, label, title, sub, credit, dim = 0 }) {
+  const c = document.createElement('canvas'); c.width = 1080; c.height = 1350; const x = c.getContext('2d');
+  x.fillStyle = '#0b1117'; x.fillRect(0, 0, 1080, 1350);
+  try { cover(x, await img(photo.url), photo.focus); } catch { /* 사진 못 그리면 바탕만 */ }
+  if (dim) { x.fillStyle = `rgba(0,0,0,${dim})`; x.fillRect(0, 0, 1080, 1350); }
+  const g = x.createLinearGradient(0, 560, 0, 1350); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(.55, 'rgba(0,0,0,.55)'); g.addColorStop(1, 'rgba(0,0,0,.86)'); x.fillStyle = g; x.fillRect(0, 560, 1080, 790);
+  const t = x.createLinearGradient(0, 0, 0, 220); t.addColorStop(0, 'rgba(0,0,0,.35)'); t.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = t; x.fillRect(0, 0, 1080, 220);
+  // 작은 브랜드 표시
+  x.fillStyle = '#fff'; x.beginPath(); x.arc(76, 80, 9, 0, 7); x.fill(); x.strokeStyle = '#fff'; x.lineWidth = 3; x.beginPath(); x.arc(102, 80, 8, 0, 7); x.stroke();
+  x.font = `700 26px ${FONT}`; x.textBaseline = 'middle'; x.fillText('GONOGO', 122, 81);
+  // 제목(아래에서부터 쌓기)
+  x.textBaseline = 'alphabetic'; x.shadowColor = 'rgba(0,0,0,.35)'; x.shadowBlur = 16;
+  x.font = `800 76px ${FONT}`; const lines = wrap(x, title, 920);
+  x.font = `500 32px ${FONT}`; const subs = sub ? wrap(x, sub, 920) : [];
+  let y = 1270 - subs.length * 46 - (subs.length ? 26 : 0) - (lines.length - 1) * 94;
+  x.font = `600 30px ${FONT}`; x.fillStyle = 'rgba(255,255,255,.82)'; x.fillText(label, 72, y - 100);
+  x.font = `800 76px ${FONT}`; x.fillStyle = '#fff'; lines.forEach((l, i) => x.fillText(l, 70, y + i * 94 - 4));
+  y += (lines.length - 1) * 94 + 30;
+  x.font = `500 32px ${FONT}`; x.fillStyle = 'rgba(255,255,255,.78)'; subs.forEach((l, i) => x.fillText(l, 72, y + 46 * (i + 1)));
+  x.shadowBlur = 0;
+  if (credit) { x.font = `400 18px ${FONT}`; x.fillStyle = 'rgba(255,255,255,.55)'; x.textAlign = 'right'; x.fillText(credit, 1040, 1328); x.textAlign = 'left'; }
+  return c;
+}
+const credit = ph => `사진 ${[ph.author, ph.license].filter(Boolean).join(' · ')}`.replace(/\s+/g, ' ').slice(0, 70);
+const area = p => [p.area].filter(Boolean).join(' ');
+const name = p => p.name.replace(/\s*\(.*?\)/g, '');
+const hook = m => (m.highlights || []).map(h => h.t).find(t => t && t.length < 40) || '';
+const wkend = pick[0]?.nights.map(n => n.md).join('~').replace(/월 (\d+)일~(\d+)월 /, '월 $1~') || '';
 
-// 글 초안(스레드·인스타 공용)
-const line = s => `${s.nm} ${s.p.name.replace(/\s*\(.*?\)/g, '')}: ${wk.map(i => `${s.days[i].wd} ${WORD[s.days[i].level]}`).join(', ')}`;
-document.getElementById('cap').innerHTML = `<b>같이 올릴 글 초안 (자동)</b>이번 주말 갈까 말까 돌려봤음
-${W.map(line).join('\n')}
-은하수는 ${SKY.gc.altitude > 0 ? `토요일 밤 은하수 중심 고도 ${Math.round(SKY.gc.altitude)}°` : '이 계절엔 은하수 중심이 밤에 안 떠서 겨울 은하수만'} · 구름 ${Math.round(SKY.cloud ?? 0)}%
+const cards = [];
+cards.push(await card({ photo: pick[0].photo, label: `${wkend} 주말`, title: '이번 주말\n별 보러 가기 좋은 곳', sub: '주말 밤 구름과 달빛을 기준으로 4곳을 골랐어요', credit: credit(pick[0].photo) }));
+for (const s of pick) {
+  const n = s.best, h = hook(s.m);
+  cards.push(await card({ photo: s.photo, label: area(s.p), title: name(s.p), sub: `${h ? h + '\n' : ''}${n.wd}요일 밤 ${sky(n.cloud)} · ${moonTxt(n.moon)}`, credit: credit(s.photo) }));
+}
+const last = list.find(s => !pick.includes(s)) || pick[pick.length - 1];
+cards.push(await card({ photo: last.photo, dim: .25, label: 'gonogo.kr', title: '가려는 곳의\n이번 주 하늘', sub: '장소를 고르면 7일 동안의 구름·달·바람을 보고\n갈 만한 날을 알려 드려요', credit: credit(last.photo) }));
+const set = document.getElementById('set');
+cards.forEach((c, i) => { const f = document.createElement('figure'); f.append(c); const cap = document.createElement('figcaption'); cap.textContent = i === 0 ? '표지' : i === cards.length - 1 ? '마지막 장' : `${i}. ${name(pick[i - 1].p)}`; f.append(cap); set.append(f); });
+document.getElementById('cap').innerHTML = `<b>같이 올릴 글 초안 (자동)</b>${wkend} 주말 밤 구름·달빛으로 골라 본 별 보기 좋은 곳
 
-이번 주말 어디 가는지 댓글 주셈. 갈 만한지 봐드림
-gonogo.kr/?s=threads`;
+${pick.map((s, i) => `${i + 1}. ${name(s.p)} (${area(s.p)}) — ${s.best.wd}요일 밤 ${sky(s.best.cloud)}`).join('\n')}
+
+다른 곳은 gonogo.kr 에서 확인할 수 있어요.
+#은하수 #별사진 #별보러가자 #천체사진`;
 </script></body></html>
