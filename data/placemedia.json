@@ -1,33 +1,4 @@
 {
- "jeju-munseom": {
-  "highlights": [
-   {
-    "t": "연산호(수지맨드라미) 대규모 군락 · 천연기념물 지정 해역",
-    "src": "https://www.yna.co.kr/view/AKR20190821126500056"
-   },
-   {
-    "t": "화산암 수직 직벽을 따라 내려가는 다이빙",
-    "src": "https://divetokorea.com/sites/site-jeju-munseom"
-   },
-   {
-    "t": "자리돔·전갱이 떼의 군무",
-    "src": "https://www.yna.co.kr/view/AKR20190821126500056"
-   },
-   {
-    "t": "흰동가리(니모)와 큰산호말미잘 공생",
-    "src": "https://brunch.co.kr/@greendodari/23"
-   },
-   {
-    "t": "새끼섬 쪽 수중 안내 로프가 있어 따라 내려가기 쉬움",
-    "src": "https://brunch.co.kr/@greendodari/23"
-   }
-  ],
-  "season": {
-   "t": "가을(9~10월) 시야 가장 좋음 · 수온 여름 약 25°C, 겨울 약 15°C",
-   "src": "https://divetokorea.com/sites/site-jeju-munseom"
-  },
-  "photos": []
- },
  "munseom": {
   "highlights": [
    {
@@ -332,62 +303,6 @@
    "수직 드롭오프 벽"
   ]
  },
- "anbandegi": {
-  "highlights": [
-   {
-    "t": "해발 약 1,100m 고원 · 빛공해가 적은 은하수 명소",
-    "src": "https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=72ab38bd-1e4d-414a-b843-3873c4203f82"
-   },
-   {
-    "t": "끝없는 고랭지 배추밭과 능선 위 풍력발전기",
-    "src": "https://bf.gn.go.kr/home/kor/M118973891/tourist/place/edit.do?act=detail&idx=cb00d1a0008a85e71a41b8741facbffe874b200743aaa1c3b892b919b8ce9504"
-   },
-   {
-    "t": "멍에전망대·일출전망대에서 별 보기",
-    "src": "https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=780b1047-0232-415e-89d2-d7707f87325c"
-   },
-   {
-    "t": "8월 초록 배추밭 · 8월 초중순 운해",
-    "src": "https://www.artsnculture.com/news/articleView.html?idxno=5004"
-   }
-  ],
-  "season": {
-   "t": "은하수 4~8월 (4월 새벽 2~3시 → 7~8월 해 진 뒤) · 보름 전후는 피하기",
-   "src": "https://www.joongang.co.kr/article/22810683"
-  },
-  "photos": [
-   {
-    "url": "img/places/anbandegi-1.jpg",
-    "page": "https://pixabay.com/photos/anbandegi-gangneung-korea-4959758/",
-    "author": "YHBae",
-    "license": "Pixabay Content License",
-    "licenseUrl": "https://pixabay.com/service/license-summary/",
-    "caption": "해 질 녘 안반데기 배추밭과 풍력발전기(겨울)",
-    "focus": "65% 50%",
-    "src": "pixabay"
-   },
-   {
-    "url": "img/places/anbandegi-2.jpg",
-    "page": "https://pixabay.com/photos/anbandegi-gangneung-fog-2431163/",
-    "author": "02kim_",
-    "license": "Pixabay Content License",
-    "licenseUrl": "https://pixabay.com/service/license-summary/",
-    "caption": "안개 낀 아침 안반데기",
-    "focus": "50% 60%",
-    "src": "pixabay"
-   },
-   {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/20200711_162940_items_places_in_south_korea_IMG_3402.jpg/960px-20200711_162940_items_places_in_south_korea_IMG_3402.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "page": "https://commons.wikimedia.org/wiki/File:20200711_162940_items_places_in_south_korea_IMG_3402.jpg",
-    "author": "Choi Kwang-mo",
-    "license": "CC0",
-    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "caption": "안반데기 고랭지 배추밭과 풍력발전기(7월, 흐린 날)",
-    "km": 0.4,
-    "focus": "50% 50%"
-   }
-  ]
- },
  "misiryeong-old-road": {
   "highlights": [
    {
@@ -459,16 +374,6 @@
   },
   "photos": [
    {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Gangwon_coast.JPG/960px-Gangwon_coast.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "page": "https://commons.wikimedia.org/wiki/File:Gangwon_coast.JPG",
-    "author": "EasyKL",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "caption": "인구·죽도 해변 일대(죽도 옆)",
-    "km": 0.6,
-    "focus": "50% 50%"
-   },
-   {
     "url": "img/places/jukdo-yangyang-k1.jpg",
     "page": "https://tong.visitkorea.or.kr/cms2/website/73/2775373.jpg",
     "author": "한국관광공사 포토코리아-강원지사 모먼트스튜디오",
@@ -477,6 +382,16 @@
     "caption": "죽도해수욕장",
     "focus": "50% 50%",
     "src": "kto"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Gangwon_coast.JPG/960px-Gangwon_coast.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Gangwon_coast.JPG",
+    "author": "EasyKL",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "caption": "인구·죽도 해변 일대(죽도 옆)",
+    "km": 0.6,
+    "focus": "50% 50%"
    },
    {
     "url": "img/places/jukdo-yangyang-k2.jpg",
@@ -511,6 +426,26 @@
    {
     "url": "img/places/jukdo-yangyang-k5.jpg",
     "page": "https://tong.visitkorea.or.kr/cms2/website/74/2775374.jpg",
+    "author": "한국관광공사 포토코리아-강원지사 모먼트스튜디오",
+    "license": "공공누리 제1유형",
+    "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+    "caption": "죽도해수욕장",
+    "focus": "50% 50%",
+    "src": "kto"
+   },
+   {
+    "url": "img/places/jukdo-yangyang-k6.jpg",
+    "page": "https://tong.visitkorea.or.kr/cms2/website/64/2775364.jpg",
+    "author": "한국관광공사 포토코리아-강원지사 모먼트스튜디오",
+    "license": "공공누리 제1유형",
+    "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+    "caption": "죽도해수욕장",
+    "focus": "50% 50%",
+    "src": "kto"
+   },
+   {
+    "url": "img/places/jukdo-yangyang-k7.jpg",
+    "page": "https://tong.visitkorea.or.kr/cms2/website/59/2775359.jpg",
     "author": "한국관광공사 포토코리아-강원지사 모먼트스튜디오",
     "license": "공공누리 제1유형",
     "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
@@ -581,36 +516,6 @@
     "focus": "50% 50%"
    },
    {
-    "url": "img/places/yangbangsan-k1.jpg",
-    "page": "https://tong.visitkorea.or.kr/cms2/website/32/3097432.jpg",
-    "author": "한국관광공사 포토코리아-신민선",
-    "license": "공공누리 제1유형",
-    "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
-    "caption": "양방산 전망대",
-    "focus": "50% 50%",
-    "src": "kto"
-   },
-   {
-    "url": "img/places/yangbangsan-k2.jpg",
-    "page": "https://tong.visitkorea.or.kr/cms2/website/34/3097434.jpg",
-    "author": "한국관광공사 포토코리아-신민선",
-    "license": "공공누리 제1유형",
-    "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
-    "caption": "양방산 전망대",
-    "focus": "50% 50%",
-    "src": "kto"
-   },
-   {
-    "url": "img/places/yangbangsan-k3.jpg",
-    "page": "https://tong.visitkorea.or.kr/cms2/website/39/4185039.jpg",
-    "author": "한국관광공사 포토코리아-권윤재",
-    "license": "공공누리 제1유형",
-    "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
-    "caption": "가을빛이 머무는 시간",
-    "focus": "50% 50%",
-    "src": "kto"
-   },
-   {
     "url": "img/places/yangbangsan-k4.jpg",
     "page": "https://tong.visitkorea.or.kr/cms2/website/03/2761803.jpg",
     "author": "한국관광공사 포토코리아-김대형",
@@ -627,6 +532,36 @@
     "license": "공공누리 제1유형",
     "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
     "caption": "아름다운 비행",
+    "focus": "50% 50%",
+    "src": "kto"
+   },
+   {
+    "url": "img/places/yangbangsan-k6.jpg",
+    "page": "https://tong.visitkorea.or.kr/cms2/website/28/3097428.jpg",
+    "author": "한국관광공사 포토코리아-신민선",
+    "license": "공공누리 제1유형",
+    "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+    "caption": "양방산 전망대",
+    "focus": "50% 50%",
+    "src": "kto"
+   },
+   {
+    "url": "img/places/yangbangsan-k1.jpg",
+    "page": "https://tong.visitkorea.or.kr/cms2/website/32/3097432.jpg",
+    "author": "한국관광공사 포토코리아-신민선",
+    "license": "공공누리 제1유형",
+    "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+    "caption": "양방산 전망대",
+    "focus": "50% 50%",
+    "src": "kto"
+   },
+   {
+    "url": "img/places/yangbangsan-k2.jpg",
+    "page": "https://tong.visitkorea.or.kr/cms2/website/34/3097434.jpg",
+    "author": "한국관광공사 포토코리아-신민선",
+    "license": "공공누리 제1유형",
+    "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+    "caption": "양방산 전망대",
     "focus": "50% 50%",
     "src": "kto"
    }
@@ -3102,6 +3037,16 @@
   },
   "photos": [
    {
+    "url": "img/places/songjeong-busan-k1.jpg",
+    "page": "https://tong.visitkorea.or.kr/cms2/website/68/2928068.jpg",
+    "author": "한국관광공사 포토코리아-부산관광공사",
+    "license": "공공누리 제1유형",
+    "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+    "caption": "부산 송정해수욕장",
+    "focus": "50% 50%",
+    "src": "kto"
+   },
+   {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Songjeong_at_the_beach_04.jpg/960px-Songjeong_at_the_beach_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "page": "https://commons.wikimedia.org/wiki/File:Songjeong_at_the_beach_04.jpg",
     "author": "Sgroey",
@@ -3140,16 +3085,6 @@
     "caption": "흐린 날 송정해수욕장 파도",
     "km": 0.2,
     "focus": "50% 55%"
-   },
-   {
-    "url": "img/places/songjeong-busan-k1.jpg",
-    "page": "https://tong.visitkorea.or.kr/cms2/website/68/2928068.jpg",
-    "author": "한국관광공사 포토코리아-부산관광공사",
-    "license": "공공누리 제1유형",
-    "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
-    "caption": "부산 송정해수욕장",
-    "focus": "50% 50%",
-    "src": "kto"
    }
   ],
   "tags": [
@@ -5641,6 +5576,16 @@
     "src": "kto"
    },
    {
+    "url": "img/places/hwangmaesan-k7.jpg",
+    "page": "https://tong.visitkorea.or.kr/cms2/website/25/3415125.jpg",
+    "author": "한국관광공사 포토코리아-백문규",
+    "license": "공공누리 제1유형",
+    "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+    "caption": "철쭉을 물든 아침의 빛",
+    "focus": "50% 50%",
+    "src": "kto"
+   },
+   {
     "url": "img/places/hwangmaesan-k2.jpg",
     "page": "https://tong.visitkorea.or.kr/cms2/website/79/3567279.jpg",
     "author": "한국관광공사 포토코리아-윤종구",
@@ -5790,8 +5735,8 @@
     "focus": "50% 60%"
    },
    {
-    "url": "img/places/woljeong-jeju-k1.jpg",
-    "page": "https://tong.visitkorea.or.kr/cms2/website/23/3364923.jpg",
+    "url": "img/places/woljeong-jeju-k2.jpg",
+    "page": "https://tong.visitkorea.or.kr/cms2/website/15/3364915.jpg",
     "author": "한국관광공사 포토코리아-이정수",
     "license": "공공누리 제1유형",
     "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
@@ -5800,8 +5745,18 @@
     "src": "kto"
    },
    {
-    "url": "img/places/woljeong-jeju-k2.jpg",
-    "page": "https://tong.visitkorea.or.kr/cms2/website/15/3364915.jpg",
+    "url": "img/places/woljeong-jeju-k6.jpg",
+    "page": "https://tong.visitkorea.or.kr/cms2/website/93/3364893.jpg",
+    "author": "한국관광공사 포토코리아-이정수",
+    "license": "공공누리 제1유형",
+    "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+    "caption": "월정리해수욕장",
+    "focus": "50% 50%",
+    "src": "kto"
+   },
+   {
+    "url": "img/places/woljeong-jeju-k7.jpg",
+    "page": "https://tong.visitkorea.or.kr/cms2/website/62/3364862.jpg",
     "author": "한국관광공사 포토코리아-이정수",
     "license": "공공누리 제1유형",
     "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
@@ -5820,18 +5775,8 @@
     "src": "kto"
    },
    {
-    "url": "img/places/woljeong-jeju-k4.jpg",
-    "page": "https://tong.visitkorea.or.kr/cms2/website/03/3364903.jpg",
-    "author": "한국관광공사 포토코리아-이정수",
-    "license": "공공누리 제1유형",
-    "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
-    "caption": "월정리해수욕장",
-    "focus": "50% 50%",
-    "src": "kto"
-   },
-   {
-    "url": "img/places/woljeong-jeju-k5.jpg",
-    "page": "https://tong.visitkorea.or.kr/cms2/website/80/3364880.jpg",
+    "url": "img/places/woljeong-jeju-k8.jpg",
+    "page": "https://tong.visitkorea.or.kr/cms2/website/12/3364912.jpg",
     "author": "한국관광공사 포토코리아-이정수",
     "license": "공공누리 제1유형",
     "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
@@ -7899,6 +7844,16 @@
   ],
   "photos": [
    {
+    "url": "img/places/dadaepo-busan-k6.jpg",
+    "page": "https://tong.visitkorea.or.kr/cms2/website/37/3415137.jpg",
+    "author": "한국관광공사 포토코리아-황윤철",
+    "license": "공공누리 제1유형",
+    "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+    "caption": "힐링 서프",
+    "focus": "50% 50%",
+    "src": "kto"
+   },
+   {
     "url": "img/places/dadaepo-busan-1.jpg",
     "page": "https://pixabay.com/photos/dadaepo-beach-busan-sea-ocean-beach-2826171/",
     "author": "dc20462",
@@ -7917,6 +7872,16 @@
     "caption": "다대포 해변의 일몰",
     "focus": "50% 55%",
     "src": "pixabay"
+   },
+   {
+    "url": "img/places/dadaepo-busan-k7.jpg",
+    "page": "https://tong.visitkorea.or.kr/cms/resource_photo/37/3415137_image2_1.jpg",
+    "author": "한국관광공사 포토코리아-황윤철",
+    "license": "공공누리 제1유형",
+    "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+    "caption": "힐링 서프",
+    "focus": "50% 50%",
+    "src": "kto"
    },
    {
     "url": "img/places/dadaepo-busan-k1.jpg",
@@ -7951,16 +7916,6 @@
    {
     "url": "img/places/dadaepo-busan-k4.jpg",
     "page": "https://tong.visitkorea.or.kr/cms2/website/58/3458558.jpg",
-    "author": "한국관광공사 포토코리아-이병현",
-    "license": "공공누리 제1유형",
-    "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
-    "caption": "다대포해수욕장",
-    "focus": "50% 50%",
-    "src": "kto"
-   },
-   {
-    "url": "img/places/dadaepo-busan-k5.jpg",
-    "page": "https://tong.visitkorea.or.kr/cms2/website/57/3458557.jpg",
     "author": "한국관광공사 포토코리아-이병현",
     "license": "공공누리 제1유형",
     "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
@@ -8524,6 +8479,16 @@
    {
     "url": "img/places/manhangjae-k4.jpg",
     "page": "https://tong.visitkorea.or.kr/cms2/website/19/3583019.JPG",
+    "author": "한국관광공사 포토코리아-손명권",
+    "license": "공공누리 제1유형",
+    "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+    "caption": "만항재 야생화 탐방로",
+    "focus": "50% 50%",
+    "src": "kto"
+   },
+   {
+    "url": "img/places/manhangjae-k5.jpg",
+    "page": "https://tong.visitkorea.or.kr/cms2/website/99/3582999.JPG",
     "author": "한국관광공사 포토코리아-손명권",
     "license": "공공누리 제1유형",
     "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
@@ -17394,7 +17359,20 @@
   ]
  },
  "yangpyeong-yumyeongsan": {
-  "highlights": [],
+  "highlights": [
+   {
+    "t": "정상에서 북한강·청평호와 용문산·화악산·명지산이 조망됨",
+    "src": "https://ko.wikipedia.org/wiki/유명산"
+   },
+   {
+    "t": "1989년 개장한 한국 최초의 자연휴양림이 있는 산",
+    "src": "https://ko.wikipedia.org/wiki/유명산"
+   },
+   {
+    "t": "산림청 선정 '한국 100대 명산' 중 하나(약 862m)",
+    "src": "https://ko.wikipedia.org/wiki/유명산"
+   }
+  ],
   "photos": [
    {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Peak_of_Yumyeong_Mountain.JPG/960px-Peak_of_Yumyeong_Mountain.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -17696,6 +17674,46 @@
    {
     "url": "img/places/cheorwon-labor-party-k3.jpg",
     "page": "https://tong.visitkorea.or.kr/cms2/website/77/4062477.jpg",
+    "author": "한국관광공사 포토코리아-황성훈",
+    "license": "공공누리 제1유형",
+    "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+    "caption": "철원 노동당사",
+    "focus": "50% 50%",
+    "src": "kto"
+   },
+   {
+    "url": "img/places/cheorwon-labor-party-k4.jpg",
+    "page": "https://tong.visitkorea.or.kr/cms2/website/83/4062483.jpg",
+    "author": "한국관광공사 포토코리아-황성훈",
+    "license": "공공누리 제1유형",
+    "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+    "caption": "철원 노동당사",
+    "focus": "50% 50%",
+    "src": "kto"
+   },
+   {
+    "url": "img/places/cheorwon-labor-party-k5.jpg",
+    "page": "https://tong.visitkorea.or.kr/cms2/website/84/4062484.jpg",
+    "author": "한국관광공사 포토코리아-황성훈",
+    "license": "공공누리 제1유형",
+    "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+    "caption": "철원 노동당사",
+    "focus": "50% 50%",
+    "src": "kto"
+   },
+   {
+    "url": "img/places/cheorwon-labor-party-k6.jpg",
+    "page": "https://tong.visitkorea.or.kr/cms2/website/85/4062485.jpg",
+    "author": "한국관광공사 포토코리아-황성훈",
+    "license": "공공누리 제1유형",
+    "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+    "caption": "철원 노동당사",
+    "focus": "50% 50%",
+    "src": "kto"
+   },
+   {
+    "url": "img/places/cheorwon-labor-party-k7.jpg",
+    "page": "https://tong.visitkorea.or.kr/cms2/website/86/4062486.jpg",
     "author": "한국관광공사 포토코리아-황성훈",
     "license": "공공누리 제1유형",
     "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
@@ -18063,6 +18081,16 @@
   "highlights": [],
   "photos": [
    {
+    "url": "img/places/biyangdo-camp-k1.jpg",
+    "page": "https://tong.visitkorea.or.kr/cms2/website/91/2705591.jpg",
+    "author": "한국관광공사 포토코리아-라이브스튜디오",
+    "license": "공공누리 제1유형",
+    "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+    "caption": "백패킹",
+    "focus": "50% 50%",
+    "src": "kto"
+   },
+   {
     "url": "https://upload.wikimedia.org/wikipedia/commons/4/49/Udo_by_jeon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     "page": "https://commons.wikimedia.org/wiki/File:Udo_by_jeon.jpg",
     "author": "Libjbr",
@@ -18071,6 +18099,36 @@
     "caption": "인근 우도 풍경(이곳에서 약 1.6km)",
     "km": 1.6,
     "focus": "50% 50%"
+   },
+   {
+    "url": "img/places/biyangdo-camp-k2.jpg",
+    "page": "https://tong.visitkorea.or.kr/cms2/website/92/2705592.jpg",
+    "author": "한국관광공사 포토코리아-라이브스튜디오",
+    "license": "공공누리 제1유형",
+    "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+    "caption": "백패킹",
+    "focus": "50% 50%",
+    "src": "kto"
+   },
+   {
+    "url": "img/places/biyangdo-camp-k3.jpg",
+    "page": "https://tong.visitkorea.or.kr/cms2/website/90/2705590.jpg",
+    "author": "한국관광공사 포토코리아-라이브스튜디오",
+    "license": "공공누리 제1유형",
+    "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+    "caption": "백패킹",
+    "focus": "50% 50%",
+    "src": "kto"
+   },
+   {
+    "url": "img/places/biyangdo-camp-k4.jpg",
+    "page": "https://tong.visitkorea.or.kr/cms2/website/84/2705584.jpg",
+    "author": "한국관광공사 포토코리아-라이브스튜디오",
+    "license": "공공누리 제1유형",
+    "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+    "caption": "백패킹",
+    "focus": "50% 50%",
+    "src": "kto"
    }
   ]
  },
@@ -18154,6 +18212,36 @@
     "src": "kto"
    },
    {
+    "url": "img/places/jo-gyeongcheol-k4.jpg",
+    "page": "https://tong.visitkorea.or.kr/cms2/website/53/3099253.jpg",
+    "author": "한국관광공사 포토코리아-천준교",
+    "license": "공공누리 제1유형",
+    "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+    "caption": "화천조경철천문대",
+    "focus": "50% 50%",
+    "src": "kto"
+   },
+   {
+    "url": "img/places/jo-gyeongcheol-k5.jpg",
+    "page": "https://tong.visitkorea.or.kr/cms2/website/48/3099248.jpg",
+    "author": "한국관광공사 포토코리아-천준교",
+    "license": "공공누리 제1유형",
+    "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+    "caption": "화천조경철천문대",
+    "focus": "50% 50%",
+    "src": "kto"
+   },
+   {
+    "url": "img/places/jo-gyeongcheol-k6.jpg",
+    "page": "https://tong.visitkorea.or.kr/cms2/website/50/3099250.jpg",
+    "author": "한국관광공사 포토코리아-천준교",
+    "license": "공공누리 제1유형",
+    "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+    "caption": "화천조경철천문대",
+    "focus": "50% 50%",
+    "src": "kto"
+   },
+   {
     "url": "img/places/jo-gyeongcheol-k2.jpg",
     "page": "https://tong.visitkorea.or.kr/cms2/website/31/3099231.jpg",
     "author": "한국관광공사 포토코리아-천준교",
@@ -18166,6 +18254,16 @@
    {
     "url": "img/places/jo-gyeongcheol-k3.jpg",
     "page": "https://tong.visitkorea.or.kr/cms2/website/33/3099233.jpg",
+    "author": "한국관광공사 포토코리아-천준교",
+    "license": "공공누리 제1유형",
+    "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+    "caption": "화천조경철천문대",
+    "focus": "50% 50%",
+    "src": "kto"
+   },
+   {
+    "url": "img/places/jo-gyeongcheol-k7.jpg",
+    "page": "https://tong.visitkorea.or.kr/cms2/website/29/3099229.jpg",
     "author": "한국관광공사 포토코리아-천준교",
     "license": "공공누리 제1유형",
     "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
@@ -18288,8 +18386,8 @@
     "src": "unsplash"
    },
    {
-    "url": "img/places/jangseungpo-geoje-k1.jpg",
-    "page": "https://tong.visitkorea.or.kr/cms2/website/64/1249164.jpg",
+    "url": "img/places/jangseungpo-geoje-k2.jpg",
+    "page": "https://tong.visitkorea.or.kr/cms2/website/47/1249147.jpg",
     "author": "한국관광공사 포토코리아-한국관광공사 김지호",
     "license": "공공누리 제1유형",
     "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
@@ -18298,8 +18396,8 @@
     "src": "kto"
    },
    {
-    "url": "img/places/jangseungpo-geoje-k2.jpg",
-    "page": "https://tong.visitkorea.or.kr/cms2/website/47/1249147.jpg",
+    "url": "img/places/jangseungpo-geoje-k1.jpg",
+    "page": "https://tong.visitkorea.or.kr/cms2/website/64/1249164.jpg",
     "author": "한국관광공사 포토코리아-한국관광공사 김지호",
     "license": "공공누리 제1유형",
     "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
@@ -18982,6 +19080,16 @@
     "license": "공공누리 제1유형",
     "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
     "caption": "적상산 전망대",
+    "focus": "50% 50%",
+    "src": "kto"
+   },
+   {
+    "url": "img/places/jeoksangsan-muju-k4.jpg",
+    "page": "https://tong.visitkorea.or.kr/cms2/website/32/4069932.jpg",
+    "author": "한국관광공사 포토코리아-조영권",
+    "license": "공공누리 제1유형",
+    "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+    "caption": "적상산",
     "focus": "50% 50%",
     "src": "kto"
    },
@@ -23041,48 +23149,6 @@
    "고래상어·만타 목격"
   ]
  },
- "hon-mun-nha-trang": {
-  "highlights": [
-   {
-    "t": "2022년 6월부터 카인호아성이 혼문 해양보호구역 스쿠버·수영 투어를 중단(산호 회복 목적), 2024년 6월 기사까지도 혼문 다이빙 중단 상태로 서술, 현재 재개 여부는 미확인",
-    "src": "https://dtinews.dantri.com.vn/print/20240614210452070.htm"
-   },
-   {
-    "t": "중단 사유: 2015년 이후 산호 피복 감소(북동 54→32%, 남동 50%+→11%, 남서 8%)와 폭풍·불법 어업·준설·폐수",
-    "src": "https://e.vnexpress.net/news/travel/nha-trang-suspends-scuba-tours-to-protect-coral-reefs-4478950.html"
-   },
-   {
-    "t": "2023년 8월 보도: 1년 중단 뒤 산호 피복 74.5%로 회복, 관리위가 재개 제안(해양연구소 점검 결과가 좋을 때 일부 구역만)",
-    "src": "https://e.vnexpress.net/news/news/environment/nha-trang-wants-diving-back-after-coral-recovery-4644322.html"
-   },
-   {
-    "t": "혼문 중단 후 혼롬이 붐벼 2024년 나짱만 4곳(혼루아 북부 등)에서 1년 시범 다이빙 허용",
-    "src": "https://dtinews.dantri.com.vn/print/20240614210452070.htm"
-   }
-  ],
-  "photos": [
-   {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Hon_Mun_island_%28H%C3%B2n_Mun%29%2C_Cam_Ranh%2C_Nha_Trang%2C_Vi%E1%BB%87t_Nam_20140518_105634_%28taken_with_Samsung_Galaxy_Note_3%29.jpg/960px-Hon_Mun_island_%28H%C3%B2n_Mun%29%2C_Cam_Ranh%2C_Nha_Trang%2C_Vi%E1%BB%87t_Nam_20140518_105634_%28taken_with_Samsung_Galaxy_Note_3%29.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Hon_Mun_island_(H%C3%B2n_Mun),_Cam_Ranh,_Nha_Trang,_Vi%E1%BB%87t_Nam_20140518_105634_(taken_with_Samsung_Galaxy_Note_3).jpg",
-    "author": "Nguyen Hung Vu",
-    "license": "CC BY 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-    "caption": "혼문섬 해변 (1.4km)",
-    "km": 1.4,
-    "focus": "50% 50%"
-   },
-   {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Panorama_of_V%E1%BB%8Bnh_Nha_Trang_coastline.jpg/960px-Panorama_of_V%E1%BB%8Bnh_Nha_Trang_coastline.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Panorama_of_V%E1%BB%8Bnh_Nha_Trang_coastline.jpg",
-    "author": "Tony24986",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "caption": "나짱 만 해안 풍경 (1.4km)",
-    "km": 1.4,
-    "focus": "50% 50%"
-   }
-  ]
- },
  "south-ari-atoll": {
   "highlights": [
    {
@@ -23581,48 +23647,6 @@
    "수중 동굴 카테드랄"
   ]
  },
- "green-island-diving": {
-  "highlights": [
-   {
-    "t": "시야 40~50m 투명한 물('유리물')",
-    "src": "https://www.taiwan.net.tw/m1.aspx?sNo=0042282"
-   },
-   {
-    "t": "해안 다이빙 포인트 10곳 이상, 보트 다이빙 포인트 20곳 이상",
-    "src": "https://www.taiwan.net.tw/m1.aspx?sNo=0042282"
-   },
-   {
-    "t": "산호 피복률이 높고 약 1,000년 된 것으로 알려진 미공산호가 있음",
-    "src": "https://www.taiwan.net.tw/m1.aspx?sNo=0042282"
-   },
-   {
-    "t": "플랑크톤이 풍부해 물고기 종류가 다양, 스노클링·조간대 관찰도 가능",
-    "src": "https://www.taiwan.net.tw/m1.aspx?sNo=0042282"
-   }
-  ],
-  "photos": [
-   {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/%E7%B6%A0%E5%B3%B6%E8%A7%80%E9%9F%B3%E6%B4%9E_Guanyin_Cave%2C_Green_Island_-_panoramio.jpg/960px-%E7%B6%A0%E5%B3%B6%E8%A7%80%E9%9F%B3%E6%B4%9E_Guanyin_Cave%2C_Green_Island_-_panoramio.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:%E7%B6%A0%E5%B3%B6%E8%A7%80%E9%9F%B3%E6%B4%9E_Guanyin_Cave,_Green_Island_-_panoramio.jpg",
-    "author": "lienyuan lee",
-    "license": "CC BY 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-    "caption": "뤼다오 관음동 (0.25km)",
-    "km": 0.2,
-    "focus": "50% 50%"
-   },
-   {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Little_Great_Wall_%28Green_Island%2C_Taiwan%29.jpg/960px-Little_Great_Wall_%28Green_Island%2C_Taiwan%29.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Little_Great_Wall_(Green_Island,_Taiwan).jpg",
-    "author": "Yuriy kosygin",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "caption": "뤼다오 소장성 (1.6km)",
-    "km": 1.6,
-    "focus": "50% 50%"
-   }
-  ]
- },
  "iriomote-darksky": {
   "highlights": [
    {
@@ -24025,6 +24049,16 @@
   },
   "photos": [
    {
+    "url": "img/places/goseong-ayajin-k3.jpg",
+    "page": "https://tong.visitkorea.or.kr/cms2/website/90/3565890.jpg",
+    "author": "한국관광공사 포토코리아-황성훈",
+    "license": "공공누리 제1유형",
+    "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+    "caption": "아야진해수욕장",
+    "focus": "50% 50%",
+    "src": "kto"
+   },
+   {
     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Molenfeuer_in_%EC%A0%95%EA%B0%84%EB%A6%AC-Cheonggall_07.jpg/960px-Molenfeuer_in_%EC%A0%95%EA%B0%84%EB%A6%AC-Cheonggall_07.jpg",
     "page": "https://commons.wikimedia.org/wiki/File:Molenfeuer_in_%EC%A0%95%EA%B0%84%EB%A6%AC-Cheonggall_07.jpg",
     "author": "Buckowitz, Jan-Michael",
@@ -24033,6 +24067,16 @@
     "caption": "고성 청간 방파제 벽화 (0.4km)",
     "km": 0.4,
     "focus": "50% 50%"
+   },
+   {
+    "url": "img/places/goseong-ayajin-k5.jpg",
+    "page": "https://tong.visitkorea.or.kr/cms2/website/88/3565888.jpg",
+    "author": "한국관광공사 포토코리아-황성훈",
+    "license": "공공누리 제1유형",
+    "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+    "caption": "아야진해수욕장",
+    "focus": "50% 50%",
+    "src": "kto"
    },
    {
     "url": "img/places/goseong-ayajin-k1.jpg",
@@ -24055,28 +24099,8 @@
     "src": "kto"
    },
    {
-    "url": "img/places/goseong-ayajin-k3.jpg",
-    "page": "https://tong.visitkorea.or.kr/cms2/website/90/3565890.jpg",
-    "author": "한국관광공사 포토코리아-황성훈",
-    "license": "공공누리 제1유형",
-    "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
-    "caption": "아야진해수욕장",
-    "focus": "50% 50%",
-    "src": "kto"
-   },
-   {
     "url": "img/places/goseong-ayajin-k4.jpg",
     "page": "https://tong.visitkorea.or.kr/cms2/website/89/3565889.jpg",
-    "author": "한국관광공사 포토코리아-황성훈",
-    "license": "공공누리 제1유형",
-    "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
-    "caption": "아야진해수욕장",
-    "focus": "50% 50%",
-    "src": "kto"
-   },
-   {
-    "url": "img/places/goseong-ayajin-k5.jpg",
-    "page": "https://tong.visitkorea.or.kr/cms2/website/88/3565888.jpg",
     "author": "한국관광공사 포토코리아-황성훈",
     "license": "공공누리 제1유형",
     "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
@@ -24418,34 +24442,6 @@
   "tags": [
    "대진·망상 서핑 명소",
    "서핑 교육장"
-  ]
- },
- "yangyang-ingu-dongsan": {
-  "highlights": [
-   {
-    "t": "양양군 안내: 죽도 거점(동산항·죽도해변·인구해변) 중 동산해변은 맑은 물, 인구해변은 철조망 없이 탁 트여 해안도로와 맞닿음",
-    "src": "https://tour.yangyang.go.kr/pub/funsurfing.do"
-   },
-   {
-    "t": "옆 죽도해변은 2009년부터 서핑스쿨이 자리 잡은 서핑 성지, 수심 얕아 초보에 적합하고 사계절 파도·겨울 서핑으로 유명",
-    "src": "https://tour.yangyang.go.kr/pub/funsurfing.do"
-   },
-   {
-    "t": "서핑지가 주거지와 가까워 저녁 시간 소음 자제 필요",
-    "src": "https://tour.yangyang.go.kr/pub/funsurfing.do"
-   }
-  ],
-  "photos": [
-   {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Gangwon_coast.JPG/960px-Gangwon_coast.JPG",
-    "page": "https://commons.wikimedia.org/wiki/File:Gangwon_coast.JPG",
-    "author": "EasyKL",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "caption": "양양 인구해변",
-    "km": 0.2,
-    "focus": "50% 50%"
-   }
   ]
  },
  "yangyang-wonpo": {
@@ -24807,6 +24803,66 @@
   ],
   "photos": [
    {
+    "url": "img/places/gangneung-anbandeogi-k2.jpg",
+    "page": "https://tong.visitkorea.or.kr/cms2/website/58/2775758.jpg",
+    "author": "한국관광공사 포토코리아-강원지사 모먼트스튜디오",
+    "license": "공공누리 제1유형",
+    "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+    "caption": "안반데기",
+    "focus": "50% 50%",
+    "src": "kto"
+   },
+   {
+    "url": "img/places/anbandegi-1.jpg",
+    "page": "https://pixabay.com/photos/anbandegi-gangneung-korea-4959758/",
+    "author": "YHBae",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "해 질 녘 안반데기 배추밭과 풍력발전기(겨울)",
+    "focus": "65% 50%",
+    "src": "pixabay"
+   },
+   {
+    "url": "img/places/anbandegi-2.jpg",
+    "page": "https://pixabay.com/photos/anbandegi-gangneung-fog-2431163/",
+    "author": "02kim_",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "안개 낀 아침 안반데기",
+    "focus": "50% 60%",
+    "src": "pixabay"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/20200711_162940_items_places_in_south_korea_IMG_3402.jpg/960px-20200711_162940_items_places_in_south_korea_IMG_3402.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:20200711_162940_items_places_in_south_korea_IMG_3402.jpg",
+    "author": "Choi Kwang-mo",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "caption": "안반데기 고랭지 배추밭과 풍력발전기(7월, 흐린 날)",
+    "km": 0.4,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "img/places/gangneung-anbandeogi-k3.jpg",
+    "page": "https://tong.visitkorea.or.kr/cms2/website/26/2775726.jpg",
+    "author": "한국관광공사 포토코리아-강원지사 모먼트스튜디오",
+    "license": "공공누리 제1유형",
+    "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+    "caption": "안반데기",
+    "focus": "50% 50%",
+    "src": "kto"
+   },
+   {
+    "url": "img/places/gangneung-anbandeogi-k4.jpg",
+    "page": "https://tong.visitkorea.or.kr/cms2/website/53/2775753.jpg",
+    "author": "한국관광공사 포토코리아-강원지사 모먼트스튜디오",
+    "license": "공공누리 제1유형",
+    "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+    "caption": "안반데기",
+    "focus": "50% 50%",
+    "src": "kto"
+   },
+   {
     "url": "img/places/gangneung-anbandeogi-k1.jpg",
     "page": "https://tong.visitkorea.or.kr/cms2/website/27/1964027.jpg",
     "author": "한국관광공사 포토코리아-한국관광공사 김지호",
@@ -24971,6 +25027,16 @@
   ],
   "photos": [
    {
+    "url": "img/places/taean-baeksajang-deureuni-k2.jpg",
+    "page": "https://tong.visitkorea.or.kr/cms2/website/44/2531044.jpg",
+    "author": "한국관광공사 포토코리아-한국관광공사 김지호",
+    "license": "공공누리 제1유형",
+    "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+    "caption": "백사장포구",
+    "focus": "50% 50%",
+    "src": "kto"
+   },
+   {
     "url": "https://images.unsplash.com/photo-1665072251156-55cb82b30749?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMDk2NTUwfDB8MXxzZWFyY2h8N3x8VGFlYW58ZW58MHwwfHx8MTc5NjI3NzQzNXww&ixlib=rb-4.1.0&q=80&w=1080",
     "page": "https://unsplash.com/photos/a-dock-with-rocks-and-a-body-of-water-with-a-structure-in-the-distance-XMGwVAVqK90",
     "author": "Photos of Korea",
@@ -25009,16 +25075,6 @@
    {
     "url": "img/places/taean-baeksajang-deureuni-k1.jpg",
     "page": "https://tong.visitkorea.or.kr/cms2/website/40/2531040.jpg",
-    "author": "한국관광공사 포토코리아-한국관광공사 김지호",
-    "license": "공공누리 제1유형",
-    "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
-    "caption": "백사장포구",
-    "focus": "50% 50%",
-    "src": "kto"
-   },
-   {
-    "url": "img/places/taean-baeksajang-deureuni-k2.jpg",
-    "page": "https://tong.visitkorea.or.kr/cms2/website/44/2531044.jpg",
     "author": "한국관광공사 포토코리아-한국관광공사 김지호",
     "license": "공공누리 제1유형",
     "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
@@ -25463,34 +25519,6 @@
    "열대림 조망"
   ]
  },
- "gajisan-miryang": {
-  "highlights": [
-   {
-    "t": "영남알프스 최고봉(경남신문 기사 기준 해발 1,240m), 가지산~능동산~재약산 사자봉으로 이어지는 일자형 능선",
-    "src": "https://knnews.co.kr/news/articleView.php?idxno=309009"
-   },
-   {
-    "t": "가을 늦은 시기 능선을 따라 억새평원이 끝없이 펼쳐지고 새벽 언양 들판에 안개가 피어오름",
-    "src": "https://knnews.co.kr/news/articleView.php?idxno=309009"
-   },
-   {
-    "t": "구름 거의 없는 날 가지산에서 은하수를 촬영해 타임랩스로 올린 사진가 사례(2024-06 게시)",
-    "src": "https://community.samsung.com/kr/conversations/%EA%B0%A4%EB%9F%AC%EB%A6%AC/%EB%B0%80%EC%96%91-%EA%B0%80%EC%A7%80%EC%82%B0-%EC%9D%80%ED%95%98%EC%88%98/r1_27787039"
-   }
-  ],
-  "photos": [
-   {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Eoreumgol_ice_valley.jpg/960px-Eoreumgol_ice_valley.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Eoreumgol_ice_valley.jpg",
-    "author": "Visually",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "caption": "영남알프스 밀양 얼음골 (5.5km, 같은 산군)",
-    "km": 5.5,
-    "focus": "50% 50%"
-   }
-  ]
- },
  "green-island": {
   "highlights": [
    {
@@ -25533,6 +25561,26 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "caption": "뤼다오 장군암 (1.4km)",
     "km": 1.4,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/%E7%B6%A0%E5%B3%B6%E8%A7%80%E9%9F%B3%E6%B4%9E_Guanyin_Cave%2C_Green_Island_-_panoramio.jpg/960px-%E7%B6%A0%E5%B3%B6%E8%A7%80%E9%9F%B3%E6%B4%9E_Guanyin_Cave%2C_Green_Island_-_panoramio.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:%E7%B6%A0%E5%B3%B6%E8%A7%80%E9%9F%B3%E6%B4%9E_Guanyin_Cave,_Green_Island_-_panoramio.jpg",
+    "author": "lienyuan lee",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "caption": "뤼다오 관음동 (0.25km)",
+    "km": 0.2,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Little_Great_Wall_%28Green_Island%2C_Taiwan%29.jpg/960px-Little_Great_Wall_%28Green_Island%2C_Taiwan%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Little_Great_Wall_(Green_Island,_Taiwan).jpg",
+    "author": "Yuriy kosygin",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "뤼다오 소장성 (1.6km)",
+    "km": 1.6,
     "focus": "50% 50%"
    }
   ],
@@ -25667,41 +25715,6 @@
    "갯민숭달팽이 풍부",
    "피그미해마",
    "미믹·블루링 문어"
-  ]
- },
- "raja-ampat-misool": {
-  "highlights": [
-   {
-    "t": "해양공원 입장료(Marine Park Fee/PIN) US$100, 12개월 유효 · 리조트·홈스테이가 대행하는 경우가 많아 사전 확인(12세 미만 면제)",
-    "src": "https://www.diveplanit.com/indonesia/raja-ampat"
-   },
-   {
-    "t": "미솔 동·남쪽은 라자암팟 2대 다이빙 지역 중 하나 · 월(wall)과 선반형 산호초, 만타, 갯민숭달팽이",
-    "src": "https://www.diveplanit.com/indonesia/raja-ampat"
-   },
-   {
-    "t": "산호·어류 종 다양성이 기록을 깰 정도로 알려진 생물다양성, 여러 해양보호구역 지정",
-    "src": "https://www.diveplanit.com/indonesia/raja-ampat"
-   },
-   {
-    "t": "만타 샌디(Manta Sandy)는 만타 청소 스테이션, 30마리 이상 무리도 방문",
-    "src": "https://www.diveplanit.com/indonesia/raja-ampat"
-   }
-  ],
-  "season": {
-   "t": "연중 다이빙 가능 · 6월 중순~9월 바람 강할 수 있고 10~11월이 보통 가장 잔잔 · 수온 28~30°C",
-   "src": "https://www.diveplanit.com/indonesia/raja-ampat"
-  },
-  "photos": [
-   {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Kipas_laut_di_Misool%2C_RajaAmpat.jpg/960px-Kipas_laut_di_Misool%2C_RajaAmpat.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Kipas_laut_di_Misool,_RajaAmpat.jpg",
-    "author": "Rizalubun",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "caption": "미솔의 부채산호(고르고니언)",
-    "focus": "50% 50%"
-   }
   ]
  },
  "komodo-batu-bolong": {
@@ -25886,7 +25899,28 @@
     "src": "https://news.tuoitre.vn/damaged-corals-in-vietnams-nha-trang-bay-show-recovery-thanks-to-protection-measures-10378547.htm"
    }
   ],
-  "photos": []
+  "photos": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Hon_Mun_island_%28H%C3%B2n_Mun%29%2C_Cam_Ranh%2C_Nha_Trang%2C_Vi%E1%BB%87t_Nam_20140518_105634_%28taken_with_Samsung_Galaxy_Note_3%29.jpg/960px-Hon_Mun_island_%28H%C3%B2n_Mun%29%2C_Cam_Ranh%2C_Nha_Trang%2C_Vi%E1%BB%87t_Nam_20140518_105634_%28taken_with_Samsung_Galaxy_Note_3%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Hon_Mun_island_(H%C3%B2n_Mun),_Cam_Ranh,_Nha_Trang,_Vi%E1%BB%87t_Nam_20140518_105634_(taken_with_Samsung_Galaxy_Note_3).jpg",
+    "author": "Nguyen Hung Vu",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "caption": "혼문섬 해변 (1.4km)",
+    "km": 1.4,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Panorama_of_V%E1%BB%8Bnh_Nha_Trang_coastline.jpg/960px-Panorama_of_V%E1%BB%8Bnh_Nha_Trang_coastline.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Panorama_of_V%E1%BB%8Bnh_Nha_Trang_coastline.jpg",
+    "author": "Tony24986",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "나짱 만 해안 풍경 (1.4km)",
+    "km": 1.4,
+    "focus": "50% 50%"
+   }
+  ]
  },
  "saipan-grotto": {
   "highlights": [
@@ -25987,110 +26021,6 @@
    "부두 다이빙"
   ]
  },
- "byeonsan": {
-  "highlights": [
-   {
-    "t": "1988년 국립공원으로 승격된 약 157km² 규모, 내륙 산지와 해안이 한 공원에 결합",
-    "src": "https://ko.wikipedia.org/wiki/변산반도_국립공원"
-   },
-   {
-    "t": "직소폭포·선계폭포 등 폭포와 낙조대·적벽강·변산해수욕장 명소",
-    "src": "https://ko.wikipedia.org/wiki/변산반도_국립공원"
-   },
-   {
-    "t": "채석강·적벽강 일원은 중생대 백악기 격포리층의 대표 지질명소",
-    "src": "https://ko.wikipedia.org/wiki/변산반도_국립공원"
-   }
-  ],
-  "photos": [
-   {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/%EB%B3%80%EC%82%B0%EB%B0%98%EB%8F%84_%EB%93%B1%EC%82%B0%EB%A1%9C.jpg/960px-%EB%B3%80%EC%82%B0%EB%B0%98%EB%8F%84_%EB%93%B1%EC%82%B0%EB%A1%9C.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:%EB%B3%80%EC%82%B0%EB%B0%98%EB%8F%84_%EB%93%B1%EC%82%B0%EB%A1%9C.jpg",
-    "author": "권주헌",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "caption": "변산반도 직소폭포 가는 등산로 (6.4km, 같은 반도)",
-    "km": 6.4,
-    "focus": "50% 50%"
-   },
-   {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/A_Buan_Beach_-_panoramio.jpg/960px-A_Buan_Beach_-_panoramio.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:A_Buan_Beach_-_panoramio.jpg",
-    "author": "dokaspar",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "caption": "부안 해변 (3km)",
-    "km": 3.0,
-    "focus": "50% 50%"
-   }
-  ]
- },
- "yumyeongsan": {
-  "highlights": [
-   {
-    "t": "정상에서 북한강·청평호와 용문산·화악산·명지산이 조망됨",
-    "src": "https://ko.wikipedia.org/wiki/유명산"
-   },
-   {
-    "t": "1989년 개장한 한국 최초의 자연휴양림이 있는 산",
-    "src": "https://ko.wikipedia.org/wiki/유명산"
-   },
-   {
-    "t": "산림청 선정 '한국 100대 명산' 중 하나(약 862m)",
-    "src": "https://ko.wikipedia.org/wiki/유명산"
-   }
-  ],
-  "photos": [
-   {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Peak_of_Yumyeong_Mountain.JPG/960px-Peak_of_Yumyeong_Mountain.JPG",
-    "page": "https://commons.wikimedia.org/wiki/File:Peak_of_Yumyeong_Mountain.JPG",
-    "author": "G43",
-    "license": "CC BY 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-    "caption": "유명산 정상",
-    "km": 0.3,
-    "focus": "50% 50%"
-   }
-  ]
- },
- "seonginbong": {
-  "highlights": [
-   {
-    "t": "울릉도 최고봉(약 986.7m), 섬 중앙의 성층화산",
-    "src": "https://ko.wikipedia.org/wiki/성인봉"
-   },
-   {
-    "t": "등산로는 도동·천부 기점 두 갈래가 대표적",
-    "src": "https://ko.wikipedia.org/wiki/성인봉"
-   },
-   {
-    "t": "아주 맑은 날 정상에서 독도가 보일 수 있음",
-    "src": "https://ko.wikipedia.org/wiki/성인봉"
-   }
-  ],
-  "photos": [
-   {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Forest_Path%2C_Ulleungdo_Island_-_panoramio.jpg/960px-Forest_Path%2C_Ulleungdo_Island_-_panoramio.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Forest_Path,_Ulleungdo_Island_-_panoramio.jpg",
-    "author": "Raki_Man",
-    "license": "CC BY 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-    "caption": "울릉도 숲길 (3.8km, 같은 섬)",
-    "km": 3.8,
-    "focus": "50% 50%"
-   },
-   {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Ulleungdo%2C_Ulleung-gun%2C_South_Korea_%2811177344706%29.jpg/960px-Ulleungdo%2C_Ulleung-gun%2C_South_Korea_%2811177344706%29.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Ulleungdo,_Ulleung-gun,_South_Korea_(11177344706).jpg",
-    "author": "Domenico Convertini from Zurich, Schweiz",
-    "license": "CC BY-SA 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-    "caption": "울릉도 폭포 (0.8km)",
-    "km": 0.8,
-    "focus": "50% 50%"
-   }
-  ]
- },
  "ingu-yangyang": {
   "highlights": [
    {
@@ -26178,16 +26108,6 @@
   ],
   "photos": [
    {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/%EC%B2%AD%EA%B0%84%EC%A0%952016.jpg/960px-%EC%B2%AD%EA%B0%84%EC%A0%952016.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:%EC%B2%AD%EA%B0%84%EC%A0%952016.jpg",
-    "author": "Cuhullin",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "caption": "고성 청간정 (6km, 같은 고성군 해안)",
-    "km": 6.0,
-    "focus": "50% 50%"
-   },
-   {
     "url": "img/places/sampo-goseong-k1.jpg",
     "page": "https://tong.visitkorea.or.kr/cms2/website/09/2774409.jpg",
     "author": "한국관광공사 포토코리아-강원지사 모먼트스튜디오",
@@ -26196,6 +26116,16 @@
     "caption": "삼포해수욕장",
     "focus": "50% 50%",
     "src": "kto"
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/%EC%B2%AD%EA%B0%84%EC%A0%952016.jpg/960px-%EC%B2%AD%EA%B0%84%EC%A0%952016.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:%EC%B2%AD%EA%B0%84%EC%A0%952016.jpg",
+    "author": "Cuhullin",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "고성 청간정 (6km, 같은 고성군 해안)",
+    "km": 6.0,
+    "focus": "50% 50%"
    },
    {
     "url": "img/places/sampo-goseong-k2.jpg",
@@ -26320,16 +26250,6 @@
   },
   "photos": [
    {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Aerial_View_of_Oedo.jpg/960px-Aerial_View_of_Oedo.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Aerial_View_of_Oedo.jpg",
-    "author": "NabinMewahang",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "caption": "거제 외도 항공 사진 (4.4km, 같은 거제도)",
-    "km": 4.4,
-    "focus": "50% 50%"
-   },
-   {
     "url": "img/places/gujora-geoje-k1.jpg",
     "page": "https://tong.visitkorea.or.kr/cms2/website/17/1249117.jpg",
     "author": "한국관광공사 포토코리아-한국관광공사 김지호",
@@ -26338,6 +26258,16 @@
     "caption": "구조라항",
     "focus": "50% 50%",
     "src": "kto"
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Aerial_View_of_Oedo.jpg/960px-Aerial_View_of_Oedo.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Aerial_View_of_Oedo.jpg",
+    "author": "NabinMewahang",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "거제 외도 항공 사진 (4.4km, 같은 거제도)",
+    "km": 4.4,
+    "focus": "50% 50%"
    },
    {
     "url": "img/places/gujora-geoje-k2.jpg",
@@ -26381,6 +26311,16 @@
   },
   "photos": [
    {
+    "url": "img/places/mijo-namhae-k1.jpg",
+    "page": "https://tong.visitkorea.or.kr/cms2/website/05/1576605.jpg",
+    "author": "한국관광공사 포토코리아-한국관광공사 박성근",
+    "license": "공공누리 제1유형",
+    "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+    "caption": "미조항",
+    "focus": "50% 50%",
+    "src": "kto"
+   },
+   {
     "url": "https://images.unsplash.com/photo-1697983586877-1ae4e3656f6b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMDk2NTUwfDB8MXxzZWFyY2h8MXx8TmFtaGFlfGVufDB8MHx8fDE3OTYyNzc0NjB8MA&ixlib=rb-4.1.0&q=80&w=1080",
     "page": "https://unsplash.com/photos/a-large-body-of-water-surrounded-by-a-lush-green-hillside-EVtsYVN6r7U",
     "author": "rawkkim",
@@ -26403,16 +26343,6 @@
     "km": 18.8,
     "focus": "50% 50%",
     "src": "unsplash"
-   },
-   {
-    "url": "img/places/mijo-namhae-k1.jpg",
-    "page": "https://tong.visitkorea.or.kr/cms2/website/05/1576605.jpg",
-    "author": "한국관광공사 포토코리아-한국관광공사 박성근",
-    "license": "공공누리 제1유형",
-    "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
-    "caption": "미조항",
-    "focus": "50% 50%",
-    "src": "kto"
    },
    {
     "url": "img/places/mijo-namhae-k2.jpg",
@@ -26593,52 +26523,6 @@
    "월출산 기암절벽",
    "구름다리 길",
    "무장애 데크 야영"
-  ]
- },
- "green-island-shilang": {
-  "highlights": [
-   {
-    "t": "스랑(Shilang) 만은 산호초로 둘러싸여 연·경산호 200종 이상 · 쿠로시오 영향으로 대백사보다 파도가 비교적 안정, 초보자용",
-    "src": "https://www.twosevenths.com/en/outdoors/diving-top10/"
-   },
-   {
-    "t": "수심 약 20m에 1,200년 넘은 것으로 추정되는 자이언트 머시룸 코랄",
-    "src": "https://www.twosevenths.com/en/outdoors/diving-top10/"
-   },
-   {
-    "t": "수심 약 11m의 스랑 해저 우체통",
-    "src": "https://taiwanoutdoors.com/diving/diving-guide-taiwan/"
-   },
-   {
-    "t": "합법 업체·강사 동반, 혼자 다이빙 금지, 어패류 채취·산호 훼손 금지, 다이빙 깃발 게시",
-    "src": "https://www.eastcoast-nsa.gov.tw/en/travel/waters/diving"
-   }
-  ],
-  "season": {
-   "t": "5~10월 수온 가장 따뜻(약 29°C) · 비수기엔 강한 북동풍으로 동·북쪽 포인트 다수 부적합, 겨울 강풍 주의",
-   "src": "https://taiwanoutdoors.com/diving/diving-guide-taiwan/"
-  },
-  "photos": [
-   {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Green_Island_%E7%B6%A0%E5%B3%B6_-_panoramio_%281%29.jpg/960px-Green_Island_%E7%B6%A0%E5%B3%B6_-_panoramio_%281%29.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Green_Island_%E7%B6%A0%E5%B3%B6_-_panoramio_(1).jpg",
-    "author": "lienyuan lee",
-    "license": "CC BY 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-    "caption": "뤼다오 풍경 (0.4km)",
-    "km": 0.4,
-    "focus": "50% 50%"
-   },
-   {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/General_Rock_%28Green_Island%2C_Taiwan%29.jpg/960px-General_Rock_%28Green_Island%2C_Taiwan%29.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:General_Rock_(Green_Island,_Taiwan).jpg",
-    "author": "Yuriy kosygin",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "caption": "뤼다오 장군암 (1.4km)",
-    "km": 1.4,
-    "focus": "50% 50%"
-   }
   ]
  },
  "samcheok-jangho": {
@@ -26876,6 +26760,16 @@
  "iho-jeju": {
   "photos": [
    {
+    "url": "img/places/iho-jeju-k5.jpg",
+    "page": "https://tong.visitkorea.or.kr/cms2/website/04/2785404.jpg",
+    "author": "한국관광공사 포토코리아-한국관광공사 이범수",
+    "license": "공공누리 제1유형",
+    "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+    "caption": "이호테우해변",
+    "focus": "50% 50%",
+    "src": "kto"
+   },
+   {
     "url": "https://images.unsplash.com/photo-1688544969956-a887beadb9d2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMDk2NTUwfDB8MXxzZWFyY2h8MXx8SmVqdSUyMGlzbGFuZCUyMGNvYXN0fGVufDB8MHx8fDE3OTYyNzczNDR8MA&ixlib=rb-4.1.0&q=80&w=1080",
     "page": "https://unsplash.com/photos/a-group-of-people-riding-surfboards-on-top-of-a-body-of-water-L3TZp0-jOfs",
     "author": "Red Shuheart",
@@ -26900,6 +26794,26 @@
     "src": "unsplash"
    },
    {
+    "url": "img/places/iho-jeju-k6.jpg",
+    "page": "https://tong.visitkorea.or.kr/cms2/website/21/2785421.jpg",
+    "author": "한국관광공사 포토코리아-한국관광공사 이범수",
+    "license": "공공누리 제1유형",
+    "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+    "caption": "이호테우해변",
+    "focus": "50% 50%",
+    "src": "kto"
+   },
+   {
+    "url": "img/places/iho-jeju-k7.jpg",
+    "page": "https://tong.visitkorea.or.kr/cms2/website/93/2785393.jpg",
+    "author": "한국관광공사 포토코리아-한국관광공사 이범수",
+    "license": "공공누리 제1유형",
+    "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+    "caption": "이호테우해변",
+    "focus": "50% 50%",
+    "src": "kto"
+   },
+   {
     "url": "img/places/iho-jeju-k1.jpg",
     "page": "https://tong.visitkorea.or.kr/cms2/website/34/2514434.jpg",
     "author": "한국관광공사 포토코리아-한국관광공사 김지호",
@@ -26922,16 +26836,6 @@
    {
     "url": "img/places/iho-jeju-k3.jpg",
     "page": "https://tong.visitkorea.or.kr/cms2/website/36/2514436.jpg",
-    "author": "한국관광공사 포토코리아-한국관광공사 김지호",
-    "license": "공공누리 제1유형",
-    "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
-    "caption": "이호테우해변",
-    "focus": "50% 50%",
-    "src": "kto"
-   },
-   {
-    "url": "img/places/iho-jeju-k4.jpg",
-    "page": "https://tong.visitkorea.or.kr/cms2/website/35/2514435.jpg",
     "author": "한국관광공사 포토코리아-한국관광공사 김지호",
     "license": "공공누리 제1유형",
     "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
@@ -27008,6 +26912,16 @@
     "km": 4.6,
     "focus": "50% 55%",
     "src": "commons"
+   },
+   {
+    "url": "img/places/yeongwol-bongraesan-k1.jpg",
+    "page": "https://tong.visitkorea.or.kr/cms2/website/24/2802024.jpeg",
+    "author": "한국관광공사 포토코리아-강원지사",
+    "license": "공공누리 제1유형",
+    "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+    "caption": "별마로천문대",
+    "focus": "50% 50%",
+    "src": "kto"
    }
   ]
  },
@@ -27258,6 +27172,16 @@
  "gonghyeonjin-goseong": {
   "photos": [
    {
+    "url": "img/places/gonghyeonjin-goseong-k4.jpg",
+    "page": "https://tong.visitkorea.or.kr/cms2/website/18/1842518.jpg",
+    "author": "한국관광공사 포토코리아-한국관광공사 이범수 ",
+    "license": "공공누리 제1유형",
+    "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+    "caption": "공현진해수욕장",
+    "focus": "50% 50%",
+    "src": "kto"
+   },
+   {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/%EC%B2%AD%EA%B0%84%EC%A0%952016.jpg/1280px-%EC%B2%AD%EA%B0%84%EC%A0%952016.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "page": "https://commons.wikimedia.org/wiki/File:청간정2016.jpg",
     "author": "Cuhullin",
@@ -27267,6 +27191,36 @@
     "km": 11.5,
     "focus": "50% 50%",
     "src": "commons"
+   },
+   {
+    "url": "img/places/gonghyeonjin-goseong-k5.jpg",
+    "page": "https://tong.visitkorea.or.kr/cms2/website/19/1842519.jpg",
+    "author": "한국관광공사 포토코리아-한국관광공사 이범수 ",
+    "license": "공공누리 제1유형",
+    "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+    "caption": "공현진해수욕장",
+    "focus": "50% 50%",
+    "src": "kto"
+   },
+   {
+    "url": "img/places/gonghyeonjin-goseong-k7.jpg",
+    "page": "https://tong.visitkorea.or.kr/cms2/website/89/1538489.jpg",
+    "author": "한국관광공사 포토코리아-한국관광공사 김지호",
+    "license": "공공누리 제1유형",
+    "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+    "caption": "공현진해수욕장",
+    "focus": "50% 50%",
+    "src": "kto"
+   },
+   {
+    "url": "img/places/gonghyeonjin-goseong-k8.jpg",
+    "page": "https://tong.visitkorea.or.kr/cms2/website/63/1538463.jpg",
+    "author": "한국관광공사 포토코리아-한국관광공사 김지호",
+    "license": "공공누리 제1유형",
+    "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+    "caption": "공현진해수욕장",
+    "focus": "50% 50%",
+    "src": "kto"
    },
    {
     "url": "img/places/gonghyeonjin-goseong-k1.jpg",
@@ -27292,36 +27246,6 @@
     "url": "img/places/gonghyeonjin-goseong-k3.jpg",
     "page": "https://tong.visitkorea.or.kr/cms2/website/91/2617291.jpg",
     "author": "한국관광공사 포토코리아-테마상품팀 IR 스튜디오",
-    "license": "공공누리 제1유형",
-    "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
-    "caption": "공현진해수욕장",
-    "focus": "50% 50%",
-    "src": "kto"
-   },
-   {
-    "url": "img/places/gonghyeonjin-goseong-k4.jpg",
-    "page": "https://tong.visitkorea.or.kr/cms2/website/18/1842518.jpg",
-    "author": "한국관광공사 포토코리아-한국관광공사 이범수 ",
-    "license": "공공누리 제1유형",
-    "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
-    "caption": "공현진해수욕장",
-    "focus": "50% 50%",
-    "src": "kto"
-   },
-   {
-    "url": "img/places/gonghyeonjin-goseong-k5.jpg",
-    "page": "https://tong.visitkorea.or.kr/cms2/website/19/1842519.jpg",
-    "author": "한국관광공사 포토코리아-한국관광공사 이범수 ",
-    "license": "공공누리 제1유형",
-    "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
-    "caption": "공현진해수욕장",
-    "focus": "50% 50%",
-    "src": "kto"
-   },
-   {
-    "url": "img/places/gonghyeonjin-goseong-k6.jpg",
-    "page": "https://tong.visitkorea.or.kr/cms2/website/17/1842517.jpg",
-    "author": "한국관광공사 포토코리아-한국관광공사 이범수 ",
     "license": "공공누리 제1유형",
     "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
     "caption": "공현진해수욕장",
@@ -27377,8 +27301,8 @@
     "src": "kto"
    },
    {
-    "url": "img/places/bieunghang-k3.jpg",
-    "page": "https://tong.visitkorea.or.kr/cms2/website/39/2814039.jpg",
+    "url": "img/places/bieunghang-k4.jpg",
+    "page": "https://tong.visitkorea.or.kr/cms2/website/40/2814040.jpg",
     "author": "한국관광공사 포토코리아-한국관광공사 송재근",
     "license": "공공누리 제1유형",
     "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
@@ -27387,8 +27311,8 @@
     "src": "kto"
    },
    {
-    "url": "img/places/bieunghang-k4.jpg",
-    "page": "https://tong.visitkorea.or.kr/cms2/website/40/2814040.jpg",
+    "url": "img/places/bieunghang-k3.jpg",
+    "page": "https://tong.visitkorea.or.kr/cms2/website/39/2814039.jpg",
     "author": "한국관광공사 포토코리아-한국관광공사 송재근",
     "license": "공공누리 제1유형",
     "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
