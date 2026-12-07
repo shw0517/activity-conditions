@@ -34,15 +34,26 @@ function sendDur() {
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') sendDur(); else if (!shown) shown = Date.now(); });
 addEventListener('pagehide', sendDur);
 // 페이지 한 번 열림: first = 'pv'(앱) 또는 'spv'(장소 소개 페이지)
+// 사람 기준으로 세려고: 같은 창(탭)에서 새로고침·다시 들어온 건 한 번만, 화면이 2초 넘게 보였을 때만 센다(링크 검사기 거르기)
+function whenSeen(ms, cb) {
+  let acc = 0, t0 = document.visibilityState === 'visible' ? Date.now() : 0, done = false;
+  const tick = () => { if (done) return; const now = Date.now(); if (t0) { acc += now - t0; t0 = now; } if (acc >= ms) { done = true; clearInterval(iv); cb(); } };
+  const iv = setInterval(tick, 400);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') t0 = Date.now(); else { tick(); t0 = 0; } });
+}
 export function pageHit(first, extra = []) {
-  const k = [first];
-  try {
-    if (localStorage.getItem('ac:seen') !== today()) { localStorage.setItem('ac:seen', today()); k.push('uv'); }
-    if (!localStorage.getItem('ac:first')) { localStorage.setItem('ac:first', '1'); k.push('new'); }
-  } catch { /* */ }
-  k.push(`lang:${window.__lang || document.documentElement.lang.slice(0, 2) || 'ko'}`, refKey(), ...srcKey());
-  hit(k.slice(0, 8));
-  if (extra.length) hit(extra);
+  whenSeen(2000, () => {
+    let once = true; try { const k = 'ac:hit:' + first; if (sessionStorage.getItem(k)) once = false; else sessionStorage.setItem(k, '1'); } catch { /* */ }
+    const k = [];
+    if (once) k.push(first);
+    try {
+      if (localStorage.getItem('ac:seen') !== today()) { localStorage.setItem('ac:seen', today()); k.push('uv'); }
+      if (!localStorage.getItem('ac:first')) { localStorage.setItem('ac:first', '1'); k.push('new'); }
+    } catch { /* */ }
+    if (once) k.push(`lang:${window.__lang || document.documentElement.lang.slice(0, 2) || 'ko'}`, refKey(), ...srcKey());
+    if (k.length) hit(k.slice(0, 8));
+    if (extra.length) hit(extra);
+  });
 }
 // 장소 카드를 연 횟수(+ 그때 종목): 같은 장소는 한 번 열린 동안 한 번만
 const opened = new Set();

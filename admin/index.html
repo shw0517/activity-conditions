@@ -153,12 +153,12 @@ function drawSummary() {
   const dev = sumBy(w, 'dev'), devSum = dev.reduce((a, [, n]) => a + n, 0);
   const fact = (ic, k, v) => `<li><i class="ph ph-${ic}"></i><span>${k}</span><div>${v}</div></li>`;
   $('#sumbody').innerHTML = `<div class="sum4">
-      ${big('오늘 방문', nf(views(td)), delta(views(td), views(yd), '어제'))}
-      ${big('어제 방문', nf(views(yd)), `<span class="d">방문 기기 ${nf(yd.uv)}</span>`)}
-      ${big('최근 7일 방문', nf(views(w)), delta(views(w), views(pw), '그 전 7일'))}
-      ${big('전체 누적 방문', nf(views(all)), `<span class="d">${FIRST}부터</span>`)}
+      ${big('오늘 방문자', nf(td.uv), delta(td.uv || 0, yd.uv || 0, '어제') + ` <span class="d">· 페이지 ${nf(views(td))}번</span>`)}
+      ${big('어제 방문자', nf(yd.uv), `<span class="d">페이지 ${nf(views(yd))}번</span>`)}
+      ${big('최근 7일 방문자', nf(w.uv), delta(w.uv || 0, pw.uv || 0, '그 전 7일'))}
+      ${big('전체 누적 방문자', nf(all.uv), `<span class="d">${FIRST}부터 · 하루 기준</span>`)}
     </div>
-    <div class="card" style="margin-top:14px"><div class="chart" id="sumchart"><p class="ttl">최근 30일 방문</p><svg></svg><div class="tip"></div></div></div>
+    <div class="card" style="margin-top:14px"><div class="chart" id="sumchart"><p class="ttl">최근 30일 방문자</p><svg></svg><div class="tip"></div></div></div>
     <div class="grid2">
       <div class="card"><ul class="facts">
         ${fact('signpost', '어떻게 들어왔나 (7일)', tkSum ? tk.map(([k, n]) => `${esc(k)} ${pc(n, tkSum)}%`).join(' · ') : '아직 없음')}
@@ -177,15 +177,15 @@ function drawSummary() {
         ${fact('magnifying-glass', '검색어', `<span class="links"><a href="https://search.google.com/search-console" target="_blank" rel="noopener"><i class="ph ph-google-logo"></i>구글 서치콘솔</a><a href="https://searchadvisor.naver.com/console/board" target="_blank" rel="noopener">네이버 서치어드바이저</a></span><div class="d">검색어는 구글·네이버가 사이트에 넘겨주지 않아 여기서만 볼 수 있어요</div>`)}
       </ul></div>
     </div>`;
-  chart('#sumchart', series(29, 0, views), series(59, 30, views).map(x => x[1]));
+  chart('#sumchart', series(29, 0, t => t.uv || 0), series(59, 30, t => t.uv || 0).map(x => x[1]));
 }
 
 // ── 통계
 const RANGES = { today: [0, 0, '어제'], yesterday: [1, 1, '그제'], 7: [6, 0, '그 전 7일'], 28: [27, 0, '그 전 28일'], 90: [89, 0, '그 전 90일'], all: [null, 0, ''] };
-let RANGE = '28', METRIC = 'views';
+let RANGE = '28', METRIC = 'uv';
 const METRICS = [
-  ['views', '방문', t => views(t)],
-  ['uv', '방문 기기', t => t.uv || 0],
+  ['uv', '방문자', t => t.uv || 0],
+  ['views', '페이지 열림', t => views(t)],
   ['new', '처음 온 기기', t => t.new || 0],
   ['dur', '평균 머문 시간', t => (t.dn ? t.dsec / t.dn : 0), secs],
   ['place', '장소 카드 열림', t => t.place || 0],
@@ -218,7 +218,7 @@ function drawStats() {
       ${L('share', '공유 버튼', [['링크 공유', cur['share:link'] || 0], ['판정 카드 이미지', cur['share:card'] || 0]].filter(r => r[1]))}
       <div class="card list"><h3>같이 만들기<span>전체</span></h3>${[['확인 안 한 제보', CNT.tips?.open], ['전체 제보', CNT.tips?.n], ['신고 받은 글', CNT.reported?.n], ['숨긴 글', CNT.hidden?.n], ...Object.entries(BOARD).map(([k, n]) => [`${n} 글`, b2[k]])].map(([k, n]) => `<div class="row"><span>${k}</span><em>${nf(n)}</em></div>`).join('')}</div>
     </div>
-    <p class="note">IP·쿠키·위치 없이 하루 합계 숫자만 셉니다(나라·폰/PC도 합계만). 검색 로봇은 빼고 셉니다. '방문 기기'는 같은 브라우저가 하루에 여러 번 와도 한 번으로 셉니다. 스레드 등에 올리는 링크 끝에 <code>?s=threads</code> 처럼 꼬리표를 붙이면 '공유 링크 꼬리표'에 따로 잡혀요.</p>`;
+    <p class="note">IP·쿠키·위치 없이 하루 합계 숫자만 셉니다(나라·폰/PC도 합계만). 검색 로봇은 빼고 셉니다. '방문자'는 같은 기기가 하루에 여러 번 와도 한 명으로 셉니다(여러 날 온 사람은 날마다 한 명). 같은 창에서 새로고침한 건 페이지 열림에도 한 번만, 화면이 2초 넘게 보였을 때만 셉니다. 스레드 등에 올리는 링크 끝에 <code>?s=threads</code> 처럼 꼬리표를 붙이면 '공유 링크 꼬리표'에 따로 잡혀요.</p>`;
   document.querySelectorAll('#statbody .tile').forEach(t => t.onclick = () => { METRIC = t.dataset.m; drawStats(); });
   const m = METRICS.find(x => x[0] === METRIC);
   if (single) {
