@@ -1816,6 +1816,7 @@ html.i18n-wait #app { visibility: hidden; }
 .dock-fab { position: fixed; right: 12px; bottom: calc(74px + env(safe-area-inset-bottom)); z-index: 45; display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 14px 0 12px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent); background: var(--surface); color: var(--fg); font: inherit; font-size: var(--fs-sm); font-weight: 700; box-shadow: var(--shadow); cursor: pointer; }
 .dock-fab .ph { font-size: 20px; color: var(--accent); }
 .dock-fab[hidden], .dock-win[hidden] { display: none; }
+.dock-fab.mini { width: 44px; padding: 0; justify-content: center; } .dock-fab.mini span { display: none; }
 .dock-win { position: fixed; z-index: 60; left: 8px; right: 8px; bottom: calc(70px + env(safe-area-inset-bottom)); height: min(72vh, 640px); display: grid; grid-template-rows: auto 1fr; border-radius: 18px; background: var(--bg); border: 1px solid var(--line-strong); box-shadow: 0 18px 48px rgb(0 0 0 / .4); overflow: hidden; animation: rise .2s var(--ease) both; }
 .dock-win.full { left: 0; right: 0; top: 0; bottom: 0; height: auto; border-radius: 0; z-index: 100; }
 .dock-h { display: flex; align-items: center; gap: 4px; padding: 10px 8px 10px 14px; border-bottom: 1px solid var(--line); background: var(--surface); }

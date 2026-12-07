@@ -1,7 +1,7 @@
 // 오른쪽 아래 '커뮤니티' 채팅창: 단추를 누르면 게시판이 작은 창으로 뜬다(글 목록 한 줄씩 → 눌러서 글 보기).
 // 접기 · 전체 화면 · 같이 만들기 탭으로 가기. 창 아래 줄에 제보하기·글쓰기.
 // 같이 만들기 탭·장소 카드·상세 화면에서는 단추를 숨긴다.
-import { renderTogether, openWrite } from './together.js?v=20261207180330';
+import { renderTogether, openWrite } from './together.js?v=20261207180515';
 
 export function mountDock(icon) {
   const fab = document.createElement('button');
@@ -36,7 +36,7 @@ export function mountDock(icon) {
   function place() {
     if (fab.hidden) return;
     const fr = fab.getBoundingClientRect(), L = fr.left - 8, R = fr.right + 8;
-    const els = [...document.querySelectorAll('.h2-ctl, .tabbar, .maplibregl-ctrl-bottom-right')];
+    const els = [...document.querySelectorAll('.h2-ctl, .tabbar, .maplibregl-ctrl-bottom-right, .h2-sheet')];
     const tops = els.filter(el => el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden').map(el => el.getBoundingClientRect())
       .filter(r => r.width && r.height && r.top > innerHeight * 0.5 && r.left < R && r.right > L).map(r => r.top);
     const top = tops.length ? Math.min(...tops) : innerHeight - 6;
@@ -46,10 +46,13 @@ export function mountDock(icon) {
   }
   function sync() {
     const onTogether = /^#\/together/.test(location.hash);
-    // 장소 카드·상세 화면에서는 판정 칸을 가리므로 단추를 숨긴다(창은 열려 있으면 그대로)
+    // 장소 카드·상세 화면: PC는 그대로(카드는 왼쪽), 폰은 아이콘만 작게. 폰에서 카드를 크게 펼쳤을 때만 숨긴다(판정 칸을 가리지 않게)
     const busy = /^#\/(?:map\/p|detail|place)\//.test(location.hash) || !!document.querySelector('.hs-head')?.offsetParent;
+    const narrow = innerWidth < 760, sh = document.querySelector('.h2-sheet');
+    const tall = narrow && sh && sh.getClientRects().length && sh.getBoundingClientRect().top < innerHeight * 0.5;
     if (onTogether && !win.hidden) hide();
-    fab.hidden = onTogether || busy || !win.hidden;
+    fab.hidden = onTogether || !win.hidden || !!tall;
+    fab.classList.toggle('mini', busy && narrow);
     place();
   }
   addEventListener('hashchange', () => setTimeout(sync, 80));
