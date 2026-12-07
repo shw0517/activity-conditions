@@ -1796,3 +1796,6 @@ html.i18n-wait #app { visibility: hidden; }
 .tg-rules { text-align: center; font-size: 12px; margin: 22px 0 0; } .tg-rules a { color: var(--fg-3); }
 .tg-doc h2 { font-size: 17px; margin: 6px 0; } .tg-doc ul { padding-left: 18px; line-height: 1.7; color: var(--fg-2); }
 .tg-file input { position: absolute; width: 1px; height: 1px; opacity: 0; } .tg-file { position: relative; padding: 8px 12px; border: 1px dashed var(--line-strong); border-radius: 10px; width: fit-content; }
+/* 같이 만들기: 상자 안 여백 */
+.tg-hero.panel, .tg-form.panel, .tg-doc.panel { padding: 18px 18px 16px; }
+@media (min-width: 760px) { .tg-hero.panel, .tg-form.panel, .tg-doc.panel { padding: 22px 24px 20px; } }
