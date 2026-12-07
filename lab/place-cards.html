@@ -26,7 +26,7 @@ const P = (url, author, focus) => ({ url, author, focus });
 const WM = (f, a, l, focus) => P('img/cards/' + f, `${a} · Wikimedia Commons · ${l}`, focus);
 const SETS = [
   // 겨울 2편. 메시지: 별은 겨울이 잘 보인다(맑은 밤이 많음). 다만 산 위라 길이 막히는 날이 있다
-  { key: 'jo-winter-stars', spot: 'jo-gyeongcheol', act: 'astrophoto', place: '화천 조경철천문대', actName: '겨울 별', name: '조경철천문대 · 겨울 별', grade: 'night',
+  { key: 'jo-winter-stars', dir: '인스타 게시물/03 조경철천문대 · 별보기·천체사진 (겨울)', spot: 'jo-gyeongcheol', act: 'astrophoto', place: '화천 조경철천문대', actName: '겨울 별', name: '조경철천문대 · 겨울 별', grade: 'night',
     map: { t: '화천 조경철천문대', d: '강원 화천 · 광덕산 정상, 해발 1,010m', ll: [127.4341, 38.1187], z: 5.9 },
     info: { ph: P('img/cards/kto-jo-dome3.jpg', 'ⓒ한국관광공사 포토코리아-천준교', '50% 50%'), title: '가기 전에\n알아 두면 좋은 것', foot: '운영: 조경철천문대 누리집(2026년 12월) · 별 시각: 천문대 좌표 계산 · 기온: 2020~2025년 겨울 평균', rows: [
       { k: '운영 시간', v: '낮 2시 ~ 밤 10시', c: '가기 전 누리집 \'도로통제\' 글을 확인합니다.' },
@@ -45,7 +45,7 @@ const SETS = [
     ],
     end: { ph: P('img/cards/kto-jo-dome2.jpg', 'ⓒ한국관광공사 포토코리아-천준교', '50% 50%'), title: '가는 날\n길과 하늘부터 확인합니다.', sub: '겨울은 맑은 밤이 많지만 길이 얼기도 합니다.\n구름과 도로 통제를 함께 봅니다.', cta: '가는 날 구름·달빛은' } },
   // 겨울 3편. 메시지: 눈 덮인 백록담. 다만 정상 코스는 예약제·특보 통제
-  { key: 'hallasan-winter', spot: 'hallasan', act: 'hike', place: '한라산 백록담', actName: '겨울 산행', name: '한라산 · 겨울 산행', grade: 'sea',
+  { key: 'hallasan-winter', dir: '인스타 게시물/04 한라산 · 등산 (겨울)', spot: 'hallasan', act: 'hike', place: '한라산 백록담', actName: '겨울 산행', name: '한라산 · 겨울 산행', grade: 'sea',
     map: { t: '한라산 백록담', d: '제주 · 성판악·관음사 코스로 정상에 갑니다.', ll: [126.5292, 33.3617], z: 5.5, c: [127.4, 34.9] },
     info: { ph: P('img/places/hallasan-1.jpg', 'cubism · Pixabay', '50% 50%'), title: '가기 전에\n알아 두면 좋은 것', foot: '탐방: 한라산탐방예약시스템 안내(2026년 12월) · 기온: 2020~2025년 겨울 평균(Open-Meteo)', rows: [
       { k: '정상 코스 예약', v: '성판악 · 관음사', c: '매달 첫 업무일 오전 9시에 다음 달 예약이 열립니다.' },
@@ -64,7 +64,7 @@ const SETS = [
     ],
     end: { ph: WM('wm-hal-baengnokdam.jpg', 'Sadopaul', 'CC BY 4.0', '50% 40%'), title: '예약하고,\n하늘 보고 오릅니다.', sub: '정상 코스는 예약이 먼저입니다.\n가는 날 눈·바람 통제도 확인합니다.', cta: '가는 날 기온·바람은' } },
   // 보류(2026-12-08): 가을판으로 다시 만들 것(메시지 '시야 좋은 가을', 표지는 수중 다이빙 사진). 아래는 겨울 시안 그대로
-  { key: 'munseom-winter-dive', spot: 'munseom', act: 'scuba', place: '서귀포 문섬', actName: '겨울 다이빙', name: '서귀포 문섬 · 겨울 다이빙', grade: 'sea',
+  { key: 'munseom-winter-dive', dir: '보류 (다시 만들 것)/서귀포 문섬 · 다이빙·스쿠버 (겨울 시안, 가을판으로 다시)', spot: 'munseom', act: 'scuba', place: '서귀포 문섬', actName: '겨울 다이빙', name: '서귀포 문섬 · 겨울 다이빙', grade: 'sea',
     map: { t: '서귀포 문섬', d: '제주 서귀포 · 항구 앞바다의 무인도', ll: [126.5659, 33.2263], z: 5.5, c: [127.4, 34.9] },
     info: { ph: P('img/cards/wm-beomseom-boat.jpg', 'Alex Brown · Wikimedia Commons · CC BY 2.0', '50% 50%'), title: '가기 전에\n알아 두면 좋은 것', foot: '수온: 2022~2025년 평균(Open-Meteo Marine) · 갈 만한 날: 지난 5년 기록', rows: [
       { k: '한겨울 물 온도 (1~3월)', v: '15~17°C', c: '두꺼운 슈트에 후드·장갑까지 챙깁니다.' },
@@ -83,7 +83,7 @@ const SETS = [
     ],
     end: { ph: P('img/cards/wm-munseom-nightdive.jpg', 'Jong Moon Choi (Park 외 2020, PeerJ) · CC BY 4.0', '55% 50%'), title: '가는 날\n바다부터 확인합니다.', sub: '겨울 바다도 날마다 다릅니다.\n물 온도에 맞는 슈트를 챙깁니다.', cta: '가는 날 파도·바람은' } },
   // 겨울 첫 편. 메시지: 곤돌라로 닿는 눈꽃 산. 다만 상고대는 날을 골라 핀다
-  { key: 'deogyusan-winter', spot: 'deogyusan-hyangjeok', act: 'hike', place: '덕유산 향적봉', actName: '겨울 산행', name: '덕유산 · 겨울 산행', grade: 'sea',
+  { key: 'deogyusan-winter', dir: '인스타 게시물/01 덕유산 · 등산 (겨울, 12-07 올림)', spot: 'deogyusan-hyangjeok', act: 'hike', place: '덕유산 향적봉', actName: '겨울 산행', name: '덕유산 · 겨울 산행', grade: 'sea',
     info: { ph: P('img/cards/kto-deog-summit.jpg', 'ⓒ한국관광공사 포토코리아-한국관광공사 이범수', '50% 50%'), title: '가기 전에\n알아 두면 좋은 것', foot: '곤돌라: 무주덕유산리조트 안내(2026년 12월) · 기온: 2020~2025년 겨울 평균(Open-Meteo)', rows: [
       { k: '곤돌라', v: '해발 1,520m 설천봉까지', c: '정상 향적봉(1,614m)까지는 걸어서 20분' },
       { k: '10~2월 주말·공휴일 곤돌라', v: '예약제', c: '탑승일 14일 전 오후 5시부터 · 평일은 현장 발권' },
@@ -103,7 +103,7 @@ const SETS = [
     ],
     end: { ph: WM('wm-deog-night.jpg', 'Mg shin', 'CC BY-SA 3.0', '50% 50%'), title: '상고대는\n날을 골라 핍니다', sub: '영하로 춥고 안개 낀 날 잘 생깁니다.\n가는 날 기온·바람은 미리 확인합니다.', cta: '가는 날 기온·바람은' } },
   // 겨울판. 메시지: 겨울이 파도 철. 대신 물이 차가우니 슈트를 맞춰 간다
-  { key: 'jukdo-winter', spot: 'jukdo-yangyang', act: 'surf', place: '양양 죽도해변', actName: '겨울 서핑', name: '양양 죽도해변 · 겨울 서핑', grade: 'sea',
+  { key: 'jukdo-winter', dir: '인스타 게시물/02 양양 죽도 · 서핑 (겨울)', spot: 'jukdo-yangyang', act: 'surf', place: '양양 죽도해변', actName: '겨울 서핑', name: '양양 죽도해변 · 겨울 서핑', grade: 'sea',
     info: { ph: P('img/cards/kto-jukdo-waves.jpg', 'ⓒ한국관광공사 포토코리아-강원지사 모먼트스튜디오', '50% 50%'), title: '가기 전에\n알아 두면 좋은 것', foot: '수온: 2022~2025년 평균(Open-Meteo Marine) · 기온: 2021~2025년 평균', rows: [
       { k: '12월 물 온도', v: '평균 13°C', c: '4mm 슈트에 부츠까지 챙깁니다.' },
       { k: '1~3월 물 온도', v: '6~10°C', c: '5mm 슈트에 후드·장갑·부츠까지' },
@@ -121,7 +121,7 @@ const SETS = [
     ],
     end: { ph: P('img/cards/kto-jukdo-pano2.jpg', 'ⓒ한국관광공사 포토코리아-한국관광공사 김지호', '50% 50%'), title: '가는 날\n파도부터 확인합니다.', sub: '겨울엔 파도가 큰 날도 많습니다.\n물 온도에 맞는 슈트를 챙깁니다.', cta: '가는 날 파도·바람은' } },
   // 메시지: 차로 닿는 은하수 명소. 다만 철과 날이 맞아야 보인다 (장소 → 전환 → 시기 → 행동)
-  { key: 'misiryeong-milkyway', spot: 'misiryeong-old-road', act: 'astrophoto', place: '미시령 옛길', actName: '은하수 촬영', name: '미시령 옛길 · 은하수', grade: 'night',
+  { key: 'misiryeong-milkyway', dir: '인스타 게시물/05 미시령 옛길 · 은하수 촬영 (3~4월 예정)', spot: 'misiryeong-old-road', act: 'astrophoto', place: '미시령 옛길', actName: '은하수 촬영', name: '미시령 옛길 · 은하수', grade: 'night',
     week: P('img/places/misiryeong-old-road-1.jpg', 'coffeeNwaffle · Pixabay', '50% 50%'),
     info: { ph: P('img/places/misiryeong-old-road-1.jpg', 'coffeeNwaffle · Pixabay', '50% 50%'), title: '가기 전에\n알아 두면 좋은 것', foot: '별 시각: 미시령 좌표 계산 · 기온: 2021~2025년 평균(Open-Meteo)', rows: [
       { k: '은하수 철', v: '5~8월', c: '은하수 가운데 밝은 부분이 남쪽 하늘에 섭니다' },
@@ -140,7 +140,7 @@ const SETS = [
     ],
     end: { ph: P('img/cards/pb-ulsan-mw-v1.jpg', 'coffeeNwaffle · Pixabay', '50% 40%'), title: '5~8월, 달 없는\n맑은 밤에 갑니다', sub: '장마철인 6~7월엔 맑은 밤이 적습니다.\n가는 날 구름과 달은 미리 확인합니다.', cta: '가는 날 구름·달빛은' } },
   // 메시지: 처음 서핑하기 좋은 바다. 다만 파도는 날마다 다르니 날을 골라야 한다
-  { key: 'jukdo-surf', spot: 'jukdo-yangyang', act: 'surf', place: '양양 죽도해변', actName: '서핑', name: '양양 죽도해변 · 서핑', grade: 'sea',
+  { key: 'jukdo-surf', dir: '인스타 게시물/06 양양 죽도 · 서핑 입문 (늦봄 예정)', spot: 'jukdo-yangyang', act: 'surf', place: '양양 죽도해변', actName: '서핑', name: '양양 죽도해변 · 서핑', grade: 'sea',
     week: P('img/cards/kto-jukdo-waves.jpg', 'ⓒ한국관광공사 포토코리아-강원지사 모먼트스튜디오', '50% 50%'),
     info: { ph: P('img/cards/kto-jukdo-waves.jpg', 'ⓒ한국관광공사 포토코리아-강원지사 모먼트스튜디오', '50% 50%'), title: '가기 전에\n알아 두면 좋은 것', foot: '수온: 2022~2025년 평균(Open-Meteo Marine) · 기온: 2021~2025년 평균', rows: [
       { k: '한겨울 물 온도 (1~3월)', v: '6~10°C', c: '5mm 슈트에 후드·장갑·부츠까지' },
@@ -342,7 +342,7 @@ for (const s of SETS.filter(z => !ONLY.length || ONLY.includes(z.key))) {
   if (s.map) { try { cards.push(await mapCard(s)); } catch (e) { console.warn('지도 장 실패', e); } }
   try { cards.push(await infoCard(s)); } catch (e) { console.warn('정보 장 실패', e); }
   cards.push(await endCard(s.end));
-  for (const [i, c] of cards.entries()) await save(c, `${s.key}/${String(i + 1).padStart(2, '0')}.jpg`);
+  for (const [i, c] of cards.entries()) await save(c, `${s.dir || s.key}/${String(i + 1).padStart(2, '0')}.jpg`)   // 폴더 이름: 순번 · 장소 · 분야 (상태);
   const sec = document.createElement('section'); sec.innerHTML = `<h1>${s.name} · ${cards.length}장</h1>`;
   const grid = document.createElement('div'); grid.className = 'set';
   cards.forEach((c, i) => { const f = document.createElement('figure'); f.append(c); const cap = document.createElement('figcaption'); cap.textContent = i === 0 ? '표지' : i === cards.length - 1 ? '마지막 장' : `${i + 1}`; f.append(cap); const a = document.createElement('a'); a.textContent = '받기'; a.download = `${s.key}-${String(i + 1).padStart(2, '0')}.jpg`; a.href = '#'; a.onclick = e => { e.preventDefault(); c.toBlob(b => { a.href = URL.createObjectURL(b); a.onclick = null; a.click(); }, 'image/jpeg', .93); }; cap.append(' · ', a); grid.append(f); });
