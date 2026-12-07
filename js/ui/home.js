@@ -1,16 +1,16 @@
 // 첫 화면: 지구본에서 장소를 고르고(찍기·지명·주소·좌표) → 확대 전환 → 판정 카드 → 자세히 보기.
 // 지도 스타일은 하나(positron)를 쓰고 다크는 색만 바꾼다(라이트·다크에서 글씨 배치가 같다).
-import { placeHit } from '../stats.js?v=20261207235457';
-import { dayWx, wxCell } from '../engine/wx.js?v=20261207235457';
-import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261207235457';
-import { skillInfo } from '../engine/skill.js?v=20261207235457';
-import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261207235457';
-import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261207235457';
-import { mediaOf, photoStrip, wirePhotos } from './placemedia.js?v=20261207235457';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261207235457';
-import { startTour } from './tour.js?v=20261207235457';
-import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261207235457';
-import { metaPills, statusBanner, noJudge, areaPolygon, navLinks } from './pointmeta.js?v=20261207235457';
+import { placeHit } from '../stats.js?v=20261208000942';
+import { dayWx, wxCell } from '../engine/wx.js?v=20261208000942';
+import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261208000942';
+import { skillInfo } from '../engine/skill.js?v=20261208000942';
+import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261208000942';
+import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261208000942';
+import { mediaOf, photoStrip, wirePhotos } from './placemedia.js?v=20261208000942';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261208000942';
+import { startTour } from './tour.js?v=20261208000942';
+import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261208000942';
+import { metaPills, statusBanner, noJudge, areaPolygon, navLinks } from './pointmeta.js?v=20261208000942';
 
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
@@ -499,20 +499,24 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
         ${near.length ? `<p class="hs-lbl">가까운 ${esc(act.short)} 장소</p><div class="hs-near">${near.map((o, k) => `<button data-near="${k}">${esc(o.x.name)}<small>${Math.round(o.d)}km</small></button>`).join('')}</div>` : ''}`;
       box.querySelectorAll('[data-near]').forEach(b => b.onclick = () => go(near[+b.dataset.near].x));
     } else {
-      const { h, days, data, best } = r, L = local(h.ms, data.offset), k = keyItem(h), ag = agreement(data, h.i, ['astrophoto', 'skydive', 'aviation', 'paraglide', 'camping'].includes(act.id));
+      const { h, days, data, best } = r, L = local(h.ms, data.offset), hdIdx = days.slice(0, 7).findIndex(x => x.label.m === L.m && x.label.d === L.d), hdDay = hdIdx === 0 ? '오늘' : hdIdx === 1 ? '내일' : `${L.m}/${L.d}`, k = keyItem(h), ag = agreement(data, h.i, ['astrophoto', 'skydive', 'aviation', 'paraglide', 'camping'].includes(act.id));
       const gates = h.gates.map((g, n) => { const skip = h.blockedAt >= 0 && n > h.blockedAt; const w = g.items.length ? g.items.reduce((a, b) => (b.level > a.level || (b.level === a.level && b.lim && !a.lim) ? b : a)) : null;
         return `<li data-lv="${skip ? '' : g.level}"><span class="gn">${esc(g.name)}</span><span class="gv">${w ? `${esc(w.label)} <b>${esc(fmtIt(w))}</b>` : '-'}</span><span class="gs">${skip ? '참고' : ['통과', '참고', '주의', '막힘'][g.level]}</span>${w && !skip ? gauge(w) : ''}</li>`; }).join('');
       box.innerHTML = `${head(p)}
         ${r.check?.note ? `<p class="hs-note">${ico('info')}<span>${r.check.note}</span></p>` : ''}
-        <div class="hs-v" data-lv="${h.level}"><b>${esc(r.check?.note ? `날씨 ${['좋음', '괜찮음', '주의', '나쁨'][h.level]}` : act.verdicts[h.level])}</b><span>${L.m}/${L.d} ${String(L.h).padStart(2, '0')}:00 기준</span></div>
+        <div class="hs-v" data-lv="${h.level}"><b>${esc(r.check?.note ? `날씨 ${['좋음', '괜찮음', '주의', '나쁨'][h.level]}` : act.verdicts[h.level])}</b><span>${hdDay} ${String(L.h).padStart(2, '0')}:00 기준</span></div>
         ${k ? `<p class="hs-key">${esc(k.label)} <b>${esc(fmtIt(k))}</b> <span>· ${esc(limText(k, act))}</span></p>` : ''}
-        <div class="hs-days">${days.slice(0, 7).map((d, n) => `<span data-lv="${d.best.level}" class="${n >= 3 ? 'far' : ''}${tripDays(getTrip()).has(n) ? ' trip' : ''}"><small>${n === 0 ? '오늘' : `${d.label.m}/${d.label.d}`}</small>${wxCell(dayWx(data, d.label.key), ico)}<i></i><b>${esc(act.verdicts[d.best.level].split(' ')[1])}</b></span>`).join('')}</div>
+        <div class="hs-days">${days.slice(0, 7).map((d, n) => `<button type="button" data-hday="${n}" data-lv="${d.best.level}" class="${n >= 3 ? 'far' : ''}${tripDays(getTrip()).has(n) ? ' trip' : ''}${n === hdIdx ? ' cur' : ''}" aria-label="${n === 0 ? '오늘' : `${d.label.m}/${d.label.d}`} 자세히 보기"><small>${n === 0 ? '오늘' : n === 1 ? '내일' : `${d.label.m}/${d.label.d}`}</small>${wxCell(dayWx(data, d.label.key), ico)}<i></i><b>${esc(act.verdicts[d.best.level].split(' ')[1])}</b></button>`).join('')}</div>
         <div class="hs-more">
           <ul class="hs-gates">${gates}</ul>
           <p class="hs-best">${best.level >= 3 ? '오늘은 계속 좋지 않습니다.' : `오늘 최적 <b>${hhmm(best.from, data.offset)}–${hhmm(best.to, data.offset)}</b> · ${esc(act.verdicts[best.level])}`}</p>
           ${ag ? `<p class="hs-trust" data-lv="${ag.level}">${ico(ag.level ? 'git-fork' : 'check-circle')} ${esc(ag.word)} <small>${esc(ag.names)} · ${esc(ag.text)}</small></p>` : ''}
         </div>
         <div class="hs-acts">${onCompare ? `<button class="hs-cmp" data-cmp>${ico('plus-square')}비교에 담기</button>` : ''}<a class="hs-go" href="#/detail/${encodeURIComponent(p.id)}/${act.id}" data-detail>자세히 보기 ${ico('arrow-right')}</a></div>`;
+      box.querySelectorAll('[data-hday]').forEach(b => b.onclick = () => {   // 날짜 칸 → 그 날로 상세
+        try { sessionStorage.setItem(`ac:detailday:${p.id}:${act.id}`, JSON.stringify({ di: +b.dataset.hday })); localStorage.setItem('ac:easy', '1'); } catch { /* */ }
+        expandTo(`#/detail/${encodeURIComponent(p.id)}/${act.id}`);
+      });
       box.querySelector('[data-detail]').onclick = e => { e.preventDefault(); try { localStorage.setItem('ac:easy', '1'); } catch { /* */ } expandTo(`#/detail/${encodeURIComponent(p.id)}/${act.id}`); };
       box.querySelector('[data-cmp]')?.addEventListener('click', () => onCompare({ p, act, r }));
     }

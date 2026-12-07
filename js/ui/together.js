@@ -111,6 +111,17 @@ function openForm(main, { kind, board, icon }) {
     <div class="tg-ts"></div>
     <div class="tg-row"><button type="button" class="linkish" data-cancel>닫기</button><button class="tg-btn primary" type="submit">${tip ? '보내기' : '올리기'}</button></div>
     <p class="tg-msg" role="status"></p>`;
+  // 붙일 장소: 장소 화면에서 열었으면 그 장소. 아니면 '다녀왔어요'에서만 마지막에 본 장소를 제안. 칩으로 보여 주고 지울 수 있게.
+  const hashPlace = (location.hash.match(/#\/(?:map\/p|detail|place)\/([^/?]+)/) || [])[1];
+  let place = hashPlace ? decodeURIComponent(hashPlace) : (!tip && board === 'trip' ? (sessionStorage.getItem('ac:lastPlace') || '') : '');
+  const pname = place && window.__placeName?.(place);
+  if (!pname) place = '';
+  if (place) {
+    const chip = document.createElement('p'); chip.className = 'tg-place';
+    chip.innerHTML = `${icon('map-pin-line')}<span>붙일 장소: <b>${esc(pname)}</b></span><button type="button" class="linkish" aria-label="장소 빼기">${icon('x')}</button>`;
+    chip.querySelector('button').onclick = () => { place = ''; chip.remove(); };
+    f.querySelector('textarea').after(chip);
+  }
   const hero = main.querySelector('.tg-hero'); if (hero) hero.after(f); else main.prepend(f);
   f.scrollIntoView?.({ block: 'start' });
   f.querySelector('textarea').focus();
@@ -125,8 +136,7 @@ function openForm(main, { kind, board, icon }) {
     try {
       const token = await tsToken(f.querySelector('.tg-ts'));
       const imgs = []; for (const x of [...file.files].slice(0, tip ? 6 : 1)) imgs.push(await upload(x));
-      const hashPlace = (location.hash.match(/#\/(?:map\/p|detail|place)\/([^/?]+)/) || [])[1];
-      const payload = { body: f.body.value, imgs, token, dev: devId(), lang: window.__lang || 'ko', place: hashPlace ? decodeURIComponent(hashPlace) : (sessionStorage.getItem('ac:lastPlace') || '') };
+      const payload = { body: f.body.value, imgs, token, dev: devId(), lang: window.__lang || 'ko', place };
       if (tip) payload.contact = f.contact.value; else Object.assign(payload, { board, nick: f.nick.value, pw: f.pw.value });
       const r = await fetch(tip ? '/api/tip' : '/api/posts', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload) });
       const j = await r.json().catch(() => ({}));

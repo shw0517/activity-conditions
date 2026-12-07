@@ -940,7 +940,10 @@ body.is-home #app { max-width: none; }
 .hs-key { margin: 2px 0 10px; font-size: var(--fs-md); line-height: 1.5; }
 .hs-key b { font: 600 16px var(--num); } .hs-key span { color: var(--fg-2); font-size: var(--fs-sm); }
 .hs-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
-.hs-days span { display: grid; gap: 3px; justify-items: center; padding: 6px 1px; border-radius: 7px; background: color-mix(in srgb, var(--c) 13%, transparent); border: 1px solid color-mix(in srgb, var(--c) 28%, transparent); }
+.hs-days button { font: inherit; color: inherit; cursor: pointer; }
+.hs-days button.cur { outline: 2px solid var(--c); outline-offset: -1px; }
+.hs-days button:active { transform: scale(.97); }
+.hs-days :is(span, button) { display: grid; gap: 3px; justify-items: center; padding: 6px 1px; border-radius: 7px; background: color-mix(in srgb, var(--c) 13%, transparent); border: 1px solid color-mix(in srgb, var(--c) 28%, transparent); }
 .hs-days small { font: 500 10px var(--num); color: var(--fg-3); }
 .hs-days i { width: 80%; height: 3px; background: var(--c); border-radius: 2px; transform: scaleX(0); transform-origin: left; transition: transform .8s var(--ease); }
 .h2-body.in .hs-days i { transform: scaleX(1); }
@@ -1276,6 +1279,7 @@ main > * { animation: none; }
 .dr > .pm-hero { order: 1; } .dr > .pt-note { order: 2; } .dr > .rules { order: 3; }
 @media (min-width: 1100px) {
   #app:has(.dgrid) { max-width: 1280px; }
+  #app:has(.mapwrap.home) { max-width: 1600px; }   /* 레이어 지도: 큰 화면에서 840px 칸에 갇히지 않게 */
   .dgrid { grid-template-columns: minmax(360px, 420px) minmax(0, 1fr); align-items: start; gap: 22px; }
   .dl, .dr { display: grid; gap: 16px; min-width: 0; align-content: start; }
   .dl { position: sticky; top: 64px; max-height: calc(100dvh - 76px); overflow-y: auto; overscroll-behavior: contain; padding-bottom: 8px; scrollbar-width: thin; scrollbar-color: transparent transparent; transition: scrollbar-color .2s; }
@@ -1663,7 +1667,7 @@ button, a, [role="tab"], [role="radio"], .day, .hr { touch-action: manipulation;
 .trip-line[data-b="near"], .trip-line[data-b="na"] { border-style: dashed; }
 .trip-line[data-b="near"] span { color: var(--accent); } .trip-line[data-b="na"] span { color: var(--fg-2); }
 .days-cap { margin: 8px 0 4px; font-size: 11px; color: var(--fg-3); font-weight: 700; letter-spacing: .02em; }
-.hs-days span.trip { outline: 2px solid var(--accent); outline-offset: 1px; }
+.hs-days :is(span, button).trip { outline: 2px solid var(--accent); outline-offset: 1px; }
 /* 종목 칩 줄 맨 앞: 전체 선택 ↔ 전체 해제 */
 .h2-acts .all-btn { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 5px; padding: 8px 12px; font-size: var(--fs-sm); font-weight: 650; border-radius: 999px; background: transparent; border: 1px dashed var(--line-strong); color: var(--fg-2); }
 .h2-acts .all-btn .ph { font-size: 15px; }
@@ -1794,6 +1798,9 @@ html.i18n-wait #app { visibility: hidden; }
 .tg-file { display: inline-flex; align-items: center; gap: 6px; color: var(--fg-2); font-size: var(--fs-sm); cursor: pointer; }
 .tg-file input { font-size: 13px; }
 .tg-consent { font-size: 13px; color: var(--fg-2); line-height: 1.5; }
+.tg-place { display: flex; align-items: center; gap: 6px; margin: 0; font-size: var(--fs-sm); color: var(--fg-2); }
+.tg-place b { color: var(--fg); }
+.tg-place .linkish { margin-left: auto; padding: 4px; }
 .tg-more summary { cursor: pointer; color: var(--fg-2); font-size: var(--fs-sm); } .tg-more input { margin-top: 6px; }
 .tg-row { display: flex; justify-content: space-between; align-items: center; }
 .tg-note, .tg-msg { margin: 0; font-size: 13px; color: var(--fg-3); }
