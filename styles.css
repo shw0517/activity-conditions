@@ -1827,3 +1827,13 @@ html.i18n-wait #app { visibility: hidden; }
   .dock-fab { right: 20px; }
   .dock-win:not(.full) { left: auto; right: 20px; bottom: 20px; width: 400px; height: min(78vh, 640px); }
 }
+/* 같이 만들기: 소개글 두 줄로 접기, 긴 글 더 보기, 게시판 칸 가로 넘김 */
+.tg-hero p.tg-intro { margin: 0 0 2px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.tg-hero p.tg-intro.open { display: block; }
+.tg-morebtn { display: block; margin: 0 0 12px; padding: 2px 0; font-size: 13px; color: var(--accent); }
+.tg-post .tg-morebtn { margin: -4px 0 8px; }
+.tg-body.clamp { max-height: 9.6em; overflow: hidden; -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); }
+.tg-tabs { overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; margin-left: -2px; padding: 0 2px; }
+.tg-tabs::-webkit-scrollbar { display: none; }
+.tg-tabs a { flex: none; white-space: nowrap; }
+.tg-title { display: block; font-size: var(--fs-md); margin-bottom: 4px; color: var(--fg); }

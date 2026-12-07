@@ -1,5 +1,5 @@
 import { json, bad, now, iphOf, tagOf, pwHash, turnstileOk, rateOk, isAdmin, clean } from '../../_lib.js';
-const BOARDS = ['notice', 'feedback'];   // 자유게시판은 글이 꾸준히 오면 연다
+const BOARDS = ['notice', 'free', 'trip', 'feedback'];   // 공지·자유·다녀왔어요·오류피드백
 
 // 글 목록: 숨김 아닌 것 최신 50개
 export async function onRequestGet({ request, env }) {
@@ -14,7 +14,7 @@ export async function onRequestGet({ request, env }) {
 export async function onRequestPost({ request, env }) {
   if (!env.DB) return bad('not ready', 503);
   const b = await request.json().catch(() => ({}));
-  const board = BOARDS.includes(b.board) ? b.board : 'feedback';
+  const board = BOARDS.includes(b.board) ? b.board : 'free';
   const admin = isAdmin(request, env);
   if (board === 'notice' && !admin) return bad('공지는 운영자만 쓸 수 있어요', 403);
   const body = clean(b.body, 4000); if (!body) return bad('내용을 적어 주세요');

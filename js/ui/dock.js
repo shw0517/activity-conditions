@@ -1,6 +1,6 @@
 // 오른쪽 아래 '커뮤니티' 채팅창: 동그란 단추를 누르면 게시판(같이 만들기와 같은 내용)이 작은 창으로 뜬다.
 // 접기 · 전체 화면 · 같이 만들기 탭으로 가기. 같이 만들기 탭·장소 카드·상세 화면에서는 숨긴다.
-import { renderTogether } from './together.js?v=20261207122045';
+import { renderTogether } from './together.js?v=20261207125735';
 
 export function mountDock(icon) {
   const fab = document.createElement('button');
@@ -15,7 +15,7 @@ export function mountDock(icon) {
     <div class="dock-b"></div>`;
   document.body.append(fab, win);
   const body = win.querySelector('.dock-b');
-  let board = 'feedback';
+  let board = 'free';
   const show = () => { renderTogether(body, { icon, board }); win.hidden = false; fab.hidden = true; };
   const hide = () => { win.hidden = true; win.classList.remove('full'); sync(); };
   fab.onclick = show;
@@ -25,7 +25,7 @@ export function mountDock(icon) {
   // 창 안의 게시판 탭은 창 안에서 바꾼다(화면 이동 없이)
   body.addEventListener('click', e => {
     const a = e.target.closest('.tg-tabs a'); if (!a) return;
-    e.preventDefault(); board = (a.getAttribute('href').match(/together\/(\w+)/) || [])[1] || 'feedback'; renderTogether(body, { icon, board });
+    e.preventDefault(); board = (a.getAttribute('href').match(/together\/(\w+)/) || [])[1] || 'free'; renderTogether(body, { icon, board });
   });
   // 자리: 지도 화면은 아래 종목 줄 위, 다른 화면은 아래 메뉴 위
   function place() {
