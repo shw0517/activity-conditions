@@ -1,0 +1,18 @@
+name: kto-photos
+on:
+  workflow_dispatch:
+    inputs:
+      keywords: { description: '검색어(쉼표로)', required: true }
+permissions: { contents: write }
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 사진 찾기
+        env: { KEY: '${{ secrets.DATA_GO_KR_KEY }}' }
+        run: python3 .github/scripts/kto_photos.py "${{ github.event.inputs.keywords }}"
+      - name: 저장
+        run: |
+          git config user.name "gonogo-bot"; git config user.email "actions@users.noreply.github.com"
+          git add data/kto && git commit -m "관광공사 사진 목록 갱신" && git pull --rebase && git push || echo "변경 없음"
