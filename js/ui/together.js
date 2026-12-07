@@ -68,7 +68,7 @@ function showPost(main, p, board, icon) {
   const box = main.querySelector('.tg-list'), id = p.id, lines = String(p.body || '').split('\n');
   const t = titleOf(p), rest = lines.slice(lines.indexOf(t) + 1).join('\n').replace(/^\n+/, '');
   box.innerHTML = `<article class="tg-post" lang="${esc(p.lang || '')}">
-      <button type="button" class="linkish tg-back">${icon('arrow-left')}목록</button>
+      <button type="button" class="tg-back">${icon('arrow-left')}목록으로</button>
       <h3 class="tg-title" data-noi18n>${esc(t)}</h3>
       <header><b>${esc(p.nick || '손님')}</b>${p.verified ? icon('seal-check') : ''}<small>#${esc(p.tag || '')}</small><time>${ago(p.created)}</time></header>
       ${p.place ? `<a class="tg-place" href="#/map/p/${encodeURIComponent(p.place)}">${icon('map-pin')}${esc(p.placeName || p.place)}</a>` : ''}

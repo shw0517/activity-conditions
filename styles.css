@@ -1861,3 +1861,28 @@ html.i18n-wait #app { visibility: hidden; }
 .tg-compact .tg-post h3.tg-title { font-size: 15.5px; }
 .tg-compact .tg-form.panel { padding: 14px; }
 @media (min-width: 760px) { .dock-win:not(.full) { bottom: var(--dock-bottom, 20px); } }
+/* 커뮤니티 창: 게시판 칸은 위에 붙어 있게(내려도 다른 게시판으로 나갈 수 있게), 글 보기의 '목록'은 눈에 띄는 단추로 */
+.tg-compact .tg-tabs { position: sticky; top: -12px; z-index: 2; margin: -12px -12px 8px; padding: 12px 12px 8px; background: var(--bg); }
+.tg-back { padding: 6px 12px 6px 10px; border: 1px solid var(--line-strong); border-radius: 999px; color: var(--fg); background: var(--surface-2); font-weight: 600; }
+.tg-back:hover { border-color: var(--accent); }
+.dock-b { scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+/* 게시판 칸이 눌려 높이 0이 되던 것(grid 안 overflow 요소) → 창 안은 블록 흐름으로 */
+.tg-tabs { flex-shrink: 0; min-height: max-content; }
+.dock-b { display: block; padding-top: 0; }
+.dock-b > * + * { margin-top: 10px; }
+.tg-compact .tg-tabs { top: 0; margin: 0 -12px 0; padding: 12px 12px 8px; }
+/* 같이 만들기 화면 전체를 한 단계 작게 */
+.tg-hero.panel { padding: 14px 16px 12px; }
+@media (min-width: 760px) { .tg-hero.panel { padding: 16px 20px 14px; } }
+.tg-open { font-size: 12.5px; margin: 0 0 6px; }
+.tg-hero p.tg-intro { font-size: 13.5px; line-height: 1.6; }
+.tg-morebtn { font-size: 12.5px; margin: 2px 0 10px; }
+.tg-cta .tg-btn, .dock-f .tg-btn { padding: 8px 14px; font-size: 13px; }
+.tg-tabs { margin: 12px 0 8px; }
+.tg-tabs a { padding: 6px 12px; font-size: 13px; }
+.tg-tabs a .ph { font-size: 15px; }
+.tg-empty { padding: 18px 0; font-size: 13.5px; }
+.tg-rules { margin: 14px 0 0; }
+.tg-t { font-size: 13.5px; }
+.tg-body { font-size: 14px; }
+.tg-post h3.tg-title { font-size: 16px; }
