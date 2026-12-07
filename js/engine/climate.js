@@ -2,7 +2,7 @@
 // 장소·종목마다 반달(24칸) "갈 만했던 날 비율(0~100)". 2021~2025 날씨(+바다 장소는 파고) 기준의 대략값.
 let P = null;
 const V = (document.querySelector('script[type=module]')?.src.match(/v=(\d+)/) || [])[1] || '';
-export const loadClimate = () => (P ||= fetch(`data/climate.json?v=${V}`).then(r => (r.ok ? r.json() : {})).catch(() => ({})));
+export const loadClimate = () => (P ||= fetch(`/data/climate.json?v=${V}`).then(r => (r.ok ? r.json() : {})).catch(() => ({})));
 // 종목 자료: 그 종목이 없으면 같은 계열(matchActs)에서 찾는다
 export async function climOf(id, act) {
   const c = (await loadClimate())[id]; if (!c) return null;
@@ -30,7 +30,7 @@ export const md = s => { const d = new Date(s + 'T00:00'); return `${d.getMonth(
 export const tripLabel = t => (t.to && t.to !== t.from ? `${md(t.from)}~${md(t.to)}` : md(t.from));
 // 달별 평균 수온(바다 장소만, 정보용 · 판정에 안 씀): data/sst.json
 let Q = null;
-export const sstOf = async id => (await (Q ||= fetch(`data/sst.json?v=${V}`).then(r => (r.ok ? r.json() : {})).catch(() => ({}))))[id] || null;
+export const sstOf = async id => (await (Q ||= fetch(`/data/sst.json?v=${V}`).then(r => (r.ok ? r.json() : {})).catch(() => ({}))))[id] || null;
 // 여행 날짜 한 줄(카드·상세 공통). 멀면 지난 기록, 이번 주 안이면 예보 칸을 보라고, 지난 날짜면 없음.
 // c: climOf 결과(없으면 '계산 중'), t: getTrip()
 export function tripLine(c, t) {

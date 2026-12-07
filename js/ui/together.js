@@ -29,7 +29,7 @@ async function tsToken(box) {
 
 export function renderTogether(main, { icon, board = 'feedback' }) {
   main.innerHTML = `
-    <section class="tg-hero panel"><p>${esc(INTRO)}</p>
+    <section class="tg-hero panel"><p class="tg-open">${icon('lock-open')}누구나 로그인 없이 바로 쓸 수 있어요</p><p>${esc(INTRO)}</p>
       <div class="tg-cta"><button class="tg-btn primary" data-tip>${icon('paper-plane-tilt')}제보하기</button><button class="tg-btn" data-write>${icon('pencil-simple-line')}글쓰기</button></div></section>
     <nav class="tg-tabs" role="tablist">${BOARDS.map(([id, n, ic]) => `<a role="tab" href="#/together/${id}" class="${id === board ? 'on' : ''}" aria-selected="${id === board}">${icon(ic)}${n}</a>`).join('')}</nav>
     <div class="tg-list" aria-live="polite"><p class="tg-empty">불러오는 중…</p></div>
@@ -98,7 +98,7 @@ function openForm(main, { kind, board, icon }) {
       const hashPlace = (location.hash.match(/#\/(?:map\/p|detail|place)\/([^/?]+)/) || [])[1];
       const payload = { body: f.body.value, imgs, token, dev: devId(), lang: window.__lang || 'ko', place: hashPlace ? decodeURIComponent(hashPlace) : (sessionStorage.getItem('ac:lastPlace') || '') };
       if (tip) payload.contact = f.contact.value; else Object.assign(payload, { board, nick: f.nick.value, pw: f.pw.value });
-      const r = await fetch(tip ? 'api/tip' : 'api/posts', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload) });
+      const r = await fetch(tip ? '/api/tip' : '/api/posts', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload) });
       const j = await r.json().catch(() => ({}));
       if (!r.ok) throw new Error(j.error || '보내지 못했습니다');
       msg.textContent = tip ? '고맙습니다! 운영자에게 전달됐어요.' : '올렸어요.';

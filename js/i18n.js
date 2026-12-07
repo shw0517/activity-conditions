@@ -92,7 +92,7 @@
   const V = (document.querySelector('script[src*="i18n.js"]')?.src.match(/v=(\d+)/) || [])[1] || '';
   const done = () => { root.classList.remove('i18n-wait'); };
   setTimeout(done, 5000);
-  fetch(`data/i18n/${L}.json?v=${V}`).then(r => r.json()).then(d => {
+  fetch(`/data/i18n/${L}.json?v=${V}`).then(r => r.json()).then(d => {
     Object.assign(X, d.x || {}); for (const p of d.p || []) P.push(compile(p));
     ready = true; walk(root);
     const meta = (sel, attr = 'content') => { const e = document.querySelector(sel); if (e) e.setAttribute(attr, tr(e.getAttribute(attr))); };

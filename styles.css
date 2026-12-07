@@ -1307,7 +1307,7 @@ main > * { animation: none; }
 @keyframes gl-spin { from { background-position-x: 0; } to { background-position-x: -56px; } }
 @media (prefers-reduced-motion: reduce) { .h2-reset .gl { animation: none; } }
 .h2:not([data-state="globe"]) .h2-reset { display: inline-flex; }
-@media (min-width: 760px) { .h2-reset, .h2.zoomed .h2-reset { top: 62px; right: 16px; left: auto; } .h2[data-state="place"] .h2-reset { top: 16px; right: 16px; } }
+@media (min-width: 760px) { .h2-reset, .h2.zoomed .h2-reset { top: 62px; right: 16px; left: auto; } .h2[data-state="place"] .h2-reset { top: 68px; right: 16px; } }
 /* 카드: 크게 펼쳐 스크롤해도 머리(이름·뒤로)는 위에 붙어 있어 잡고 내릴 수 있게 */
 .h2-sheet .hs-head { position: sticky; top: 0; z-index: 3; background: inherit; margin: 0 -16px; padding-left: 16px; padding-right: 16px; }
 :root:not([data-theme="light"]) .h2-sheet .hs-head, :root[data-theme="dark"] .h2-sheet .hs-head { background: rgb(18, 27, 39); }
@@ -1799,3 +1799,31 @@ html.i18n-wait #app { visibility: hidden; }
 /* 같이 만들기: 상자 안 여백 */
 .tg-hero.panel, .tg-form.panel, .tg-doc.panel { padding: 18px 18px 16px; }
 @media (min-width: 760px) { .tg-hero.panel, .tg-form.panel, .tg-doc.panel { padding: 22px 24px 20px; } }
+
+/* 공유 고르기 메뉴(링크 / 판정 카드 이미지) */
+.share-menu { position: fixed; z-index: 95; display: grid; min-width: 190px; padding: 6px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line-strong); box-shadow: var(--shadow); animation: rise .18s var(--ease) both; }
+.share-menu button { display: flex; align-items: center; gap: 10px; padding: 11px 12px; border: 0; border-radius: 10px; background: none; color: var(--fg); font: inherit; font-size: var(--fs-sm); font-weight: 600; text-align: left; cursor: pointer; }
+.share-menu button:hover { background: color-mix(in srgb, var(--fg) 8%, transparent); }
+.share-menu .ph { font-size: 18px; color: var(--accent); }
+
+/* 오른쪽 아래 커뮤니티 채팅창 */
+.tg-open { display: flex; align-items: center; gap: 6px; margin: 0 0 8px; color: var(--accent); font-weight: 650; font-size: var(--fs-sm); }
+.dock-b .tg-open { display: none; }
+.dock-fab { position: fixed; right: 12px; bottom: calc(74px + env(safe-area-inset-bottom)); z-index: 45; display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 14px 0 12px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent); background: var(--surface); color: var(--fg); font: inherit; font-size: var(--fs-sm); font-weight: 700; box-shadow: var(--shadow); cursor: pointer; }
+.dock-fab .ph { font-size: 20px; color: var(--accent); }
+.dock-fab[hidden], .dock-win[hidden] { display: none; }
+.dock-win { position: fixed; z-index: 60; left: 8px; right: 8px; bottom: calc(70px + env(safe-area-inset-bottom)); height: min(72vh, 640px); display: grid; grid-template-rows: auto 1fr; border-radius: 18px; background: var(--bg); border: 1px solid var(--line-strong); box-shadow: 0 18px 48px rgb(0 0 0 / .4); overflow: hidden; animation: rise .2s var(--ease) both; }
+.dock-win.full { left: 0; right: 0; top: 0; bottom: 0; height: auto; border-radius: 0; z-index: 100; }
+.dock-h { display: flex; align-items: center; gap: 4px; padding: 10px 8px 10px 14px; border-bottom: 1px solid var(--line); background: var(--surface); }
+.dock-h > div { flex: 1; min-width: 0; display: grid; }
+.dock-h b { display: flex; align-items: center; gap: 6px; font-size: var(--fs-md); }
+.dock-h b .ph { color: var(--accent); }
+.dock-h small { display: flex; align-items: center; gap: 4px; color: var(--fg-2); font-size: var(--fs-xs); }
+.dock-h button, .dock-h a { display: grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: 10px; background: none; color: var(--fg-2); font-size: 20px; cursor: pointer; }
+.dock-h button:hover, .dock-h a:hover { background: var(--surface-2); color: var(--fg); }
+.dock-b { overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 12px; display: grid; gap: 12px; align-content: start; }
+.dock-win.full .dock-b { padding: 16px max(16px, calc((100% - 720px) / 2)); }
+@media (min-width: 760px) {
+  .dock-fab { right: 20px; }
+  .dock-win:not(.full) { left: auto; right: 20px; bottom: 20px; width: 400px; height: min(78vh, 640px); }
+}
