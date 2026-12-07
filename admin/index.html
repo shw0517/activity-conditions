@@ -1,53 +1,207 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>GONOGO 운영</title>
+<title>GONOGO 스튜디오</title>
+<link rel="stylesheet" href="/vendor/phosphor/style.css">
 <style>
-:root{color-scheme:light dark;--bg:#0b1117;--fg:#e8eef2;--fg2:#a9b6c1;--ac:#35d0c4;--line:#22303b;--card:#111a22}
-@media (prefers-color-scheme:light){:root{--bg:#f4f6f5;--fg:#13202a;--fg2:#4d5d69;--ac:#0f8f86;--line:#d5dde2;--card:#fff}}
-body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 system-ui,-apple-system,'Apple SD Gothic Neo',sans-serif}
-main{max-width:860px;margin:0 auto;padding:20px 16px 60px}h1{font-size:22px}h2{font-size:17px;margin:26px 0 8px}
-.item{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px;margin:8px 0}.item.done,.item.hidden{opacity:.55}
-.meta{color:var(--fg2);font-size:13px}.body{white-space:pre-wrap;word-break:break-word;margin:6px 0}
-button{border:1px solid var(--line);background:transparent;color:var(--fg);border-radius:8px;padding:5px 10px;margin-right:6px;cursor:pointer}
-textarea{width:100%;box-sizing:border-box;min-height:110px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--fg);padding:10px;font:inherit}
-img{max-width:180px;max-height:140px;border-radius:8px;margin:4px 6px 0 0;vertical-align:top}a{color:var(--ac)}
-</style></head><body><main>
-<h1>GONOGO 운영</h1>
-<p class="meta">이 페이지는 Cloudflare Access로 잠겨 있어 운영자만 열 수 있어요.</p>
-<h2>공지·업데이트 쓰기</h2>
-<textarea id="nb" placeholder="바뀐 점, 반영한 제보 등"></textarea><p><button id="ns">올리기</button> <span id="nm" class="meta"></span></p>
-<h2>제보함</h2><div id="tips" class="meta">불러오는 중…</div>
-<h2>게시판 글(숨김 포함)</h2><div id="posts" class="meta">불러오는 중…</div>
+:root{color-scheme:light dark;--bg:#0b1117;--fg:#e8eef2;--fg2:#a9b6c1;--fg3:#6f8190;--ac:#35d0c4;--ac2:rgba(53,208,196,.16);--line:#1f2b35;--card:#111a22;--up:#2bd39a;--down:#ef5b5b}
+@media (prefers-color-scheme:light){:root{--bg:#f4f6f5;--fg:#13202a;--fg2:#4d5d69;--fg3:#7d8b95;--ac:#0f8f86;--ac2:rgba(15,143,134,.12);--line:#dde4e8;--card:#fff;--up:#108a5e;--down:#c73b3b}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.55 system-ui,-apple-system,'Apple SD Gothic Neo',sans-serif}
+a{color:var(--ac)}button{font:inherit;cursor:pointer}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:18px;padding:0 20px;height:56px;background:var(--bg);border-bottom:1px solid var(--line)}
+header b{font-size:16px;letter-spacing:.02em}header b small{font-weight:500;color:var(--fg3);margin-left:6px}
+nav{display:flex;gap:2px;height:100%}nav button{border:0;background:none;color:var(--fg3);padding:0 12px;border-bottom:2px solid transparent;height:100%;white-space:nowrap}
+nav button.on{color:var(--fg);border-bottom-color:var(--ac);font-weight:650}nav button i{margin-right:4px}
+.badge{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--down);color:#fff;font-size:11px;margin-left:4px}.badge[hidden]{display:none}
+main{max-width:1100px;margin:0 auto;padding:20px 20px 60px}section[hidden]{display:none}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px}.top h2{margin:0;font-size:20px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}.seg button{border:0;background:none;color:var(--fg2);padding:6px 12px}.seg button.on{background:var(--ac2);color:var(--fg);font-weight:650}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-bottom:1px solid var(--line)}
+.tile{border:0;background:none;color:inherit;text-align:left;padding:16px 18px;border-bottom:3px solid transparent;border-right:1px solid var(--line)}
+.tile:last-child{border-right:0}.tile.on{border-bottom-color:var(--ac);background:var(--ac2)}
+.tile small{display:block;color:var(--fg2);font-size:12.5px}.tile b{display:block;font-size:26px;line-height:1.25;margin:2px 0;font-variant-numeric:tabular-nums}
+.d{font-size:12px;color:var(--fg3)}.d.up{color:var(--up)}.d.down{color:var(--down)}
+.chart{position:relative;padding:14px 18px 10px}.chart svg{display:block;width:100%;height:260px;overflow:visible}
+.tip{position:absolute;pointer-events:none;background:var(--fg);color:var(--bg);border-radius:8px;padding:6px 9px;font-size:12px;white-space:nowrap;transform:translate(-50%,-110%);opacity:0;transition:opacity .1s}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--fg3);padding:0 18px 12px}.legend i{display:inline-block;width:14px;height:2px;background:var(--ac);vertical-align:middle;margin-right:5px}.legend i.prev{background:none;border-top:2px dashed var(--fg3)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;margin-top:14px}
+.list{padding:14px 18px}.list h3{margin:0 0 10px;font-size:14px;display:flex;justify-content:space-between}.list h3 span{color:var(--fg3);font-weight:500;font-size:12px}
+.row{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:6px 0;position:relative}
+.row .bar{position:absolute;left:0;top:3px;bottom:3px;background:var(--ac2);border-radius:6px;z-index:0}.row>span{position:relative;z-index:1;padding-left:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.row>em{position:relative;font-style:normal;font-variant-numeric:tabular-nums;color:var(--fg2);padding-right:4px}
+.empty{color:var(--fg3);padding:10px 0}
+.note{color:var(--fg3);font-size:12px;margin:14px 2px 0}
+.item{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px 14px;margin:8px 0}.item.done,.item.hidden{opacity:.55}
+.meta{color:var(--fg2);font-size:12.5px}.body{white-space:pre-wrap;word-break:break-word;margin:6px 0}
+.btn{border:1px solid var(--line);background:transparent;color:var(--fg);border-radius:8px;padding:5px 10px;margin-right:6px}
+.btn.primary{background:var(--ac);border-color:var(--ac);color:#04161a;font-weight:700}
+textarea{width:100%;min-height:200px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--fg);padding:12px;font:inherit}
+img{max-width:180px;max-height:140px;border-radius:8px;margin:4px 6px 0 0;vertical-align:top}
+.err{padding:30px;text-align:center;color:var(--fg2)}
+@media (max-width:640px){header{gap:8px;padding:0 12px;overflow-x:auto}header b small{display:none}main{padding:14px 12px 50px}.tile b{font-size:21px}.chart svg{height:200px}.grid2{grid-template-columns:1fr}}
+</style></head><body>
+<header><b>GONOGO<small>스튜디오</small></b>
+  <nav><button data-tab="stats" class="on"><i class="ph ph-chart-line-up"></i>통계</button><button data-tab="tips"><i class="ph ph-tray"></i>제보함<span class="badge" id="tipn" hidden></span></button><button data-tab="posts"><i class="ph ph-chats-circle"></i>게시판</button><button data-tab="write"><i class="ph ph-megaphone-simple"></i>공지 쓰기</button></nav></header>
+<main>
+<section id="stats">
+  <div class="top"><h2>통계</h2><div class="seg" id="range"><button data-d="7">7일</button><button data-d="28" class="on">28일</button><button data-d="90">90일</button><button data-d="365">1년</button></div></div>
+  <div class="card"><div class="tiles" id="tiles"></div><div class="chart" id="chart"><svg></svg><div class="tip"></div></div><div class="legend"><span><i></i>이번 기간</span><span><i class="prev"></i>지난 기간</span></div></div>
+  <div class="grid2">
+    <div class="card list" id="l-place"></div><div class="card list" id="l-ref"></div>
+    <div class="card list" id="l-sp"></div><div class="card list" id="l-lang"></div>
+    <div class="card list" id="l-comm"></div>
+  </div>
+  <p class="note">IP·쿠키·위치 없이 하루 합계 숫자만 셉니다. 검색 로봇은 빼고 셉니다. '방문 기기'는 같은 브라우저가 하루에 여러 번 와도 한 번으로 셉니다.</p>
+</section>
+<section id="tips" hidden><div class="top"><h2>제보함</h2></div><div id="tipl" class="meta">불러오는 중…</div></section>
+<section id="posts" hidden><div class="top"><h2>게시판 글 <small class="meta">(숨김 포함)</small></h2></div><div id="postl" class="meta">불러오는 중…</div></section>
+<section id="write" hidden><div class="top"><h2>공지·업데이트 쓰기</h2></div>
+  <p class="meta">첫 줄이 목록 제목이 됩니다. 예: [v0.7] 바뀐 점 한 줄 요약</p>
+  <textarea id="nb" placeholder="[v0.7] 제목&#10;&#10;▸ 분야&#10;· 바뀐 점"></textarea><p><button class="btn primary" id="ns">올리기</button> <span id="nm" class="meta"></span></p></section>
 </main>
 <script>
 const $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const when = t => new Date(t).toLocaleString('ko-KR');
-const api = (p, o) => fetch('/api/admin/' + p, o).then(r => r.ok ? r.json() : r.text().then(t => { throw new Error(t); }));
-async function load() {
+const DEMO = new URLSearchParams(location.search).has('demo');
+const api = (p, o) => fetch('/api/admin/' + p, o).then(r => r.ok ? r.json() : r.text().then(t => { throw new Error(t || r.status); }));
+const nf = n => Math.round(n).toLocaleString('ko-KR');
+const BOARD = { notice: '공지·업데이트', free: '자유게시판', trip: '다녀왔어요', feedback: '오류·피드백' };
+const LANG = { ko: '한국어', en: 'English', ja: '日本語', zh: '中文', es: 'Español' };
+let NAMES = {}, LAST = null;
+fetch('/data/spots.json').then(r => r.json()).then(S => { NAMES = Object.fromEntries(S.map(s => [s.id, s.name])); if (LAST) drawLists(LAST); }).catch(() => {});
+
+// ── 탭
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('nav button').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('main > section').forEach(s => s.hidden = s.id !== b.dataset.tab);
+});
+
+// ── 통계
+const DAY = d => new Date(Date.now() + 9 * 3600e3 - d * 864e5).toISOString().slice(0, 10);
+const METRICS = [
+  ['views', '방문', r => (r.pv || 0) + (r.spv || 0)],
+  ['uv', '방문 기기', r => r.uv || 0],
+  ['place', '장소 카드 열림', r => r.place || 0],
+  ['spv', '검색 페이지 방문', r => r.spv || 0],
+  ['go', '검색 → 지구본', r => r.go || 0],
+];
+let RANGE = 28, METRIC = 'views';
+function demoData(days) {
+  const rows = [], ids = ['jukdo-yangyang', 'kurodake-daisetsu', 'anbandegi', 'moalboal', 'woljeong', 'jeju-hamdeok'], refs = ['google.com', 'naver.com', 'threads.net', 'direct', 'instagram.com'];
+  for (let i = days * 2 - 1; i >= 0; i--) {
+    const day = DAY(i), base = 40 + (days * 2 - i) * 1.4 + Math.sin(i / 2) * 12 + Math.random() * 10;
+    rows.push({ day, k: 'pv', n: Math.round(base) }, { day, k: 'spv', n: Math.round(base * .4) }, { day, k: 'uv', n: Math.round(base * .7) });
+    ids.forEach((id, j) => rows.push({ day, k: 'place:' + id, n: Math.round(base / (j + 2)) }, { day, k: 'sp:' + id, n: Math.round(base / (j + 4)) }, { day, k: 'go:' + id, n: Math.round(base / (j + 20)) }));
+    refs.forEach((r, j) => rows.push({ day, k: 'ref:' + r, n: Math.round(base / (j + 1.5)) }));
+    ['ko', 'en', 'ja', 'zh', 'es'].forEach((l, j) => rows.push({ day, k: 'lang:' + l, n: Math.round(base / (j * 3 + 1)) }));
+  }
+  return { days, rows, cnt: { boards: [{ board: 'notice', n: 6 }, { board: 'free', n: 3 }], tips: { n: 2, open: 1 }, hidden: { n: 0 }, reported: { n: 0 }, recent: { n: 4 }, tipsRecent: { n: 2 } } };
+}
+async function loadStats() {
+  let d;
+  try { d = DEMO ? demoData(RANGE) : await api('stats?days=' + RANGE); }
+  catch (e) { $('#tiles').innerHTML = `<p class="err">불러오지 못했어요: ${esc(e.message)}</p>`; return; }
+  LAST = d; draw(d);
+}
+// 하루별로 묶기: place·go 는 장소별 숫자를 합친 값도 같이
+function byDay(d) {
+  const m = {};
+  for (let i = d.days * 2 - 1; i >= 0; i--) m[DAY(i)] = {};
+  for (const { day, k, n } of d.rows) { const o = m[day] || (m[day] = {}); o[k] = (o[k] || 0) + n; const g = k.split(':')[0]; if (k.includes(':') && (g === 'place' || g === 'go')) o[g] = (o[g] || 0) + n; }
+  const days = Object.keys(m).sort();
+  return { cur: days.slice(-d.days).map(x => [x, m[x]]), prev: days.slice(-d.days * 2, -d.days).map(x => [x, m[x]]) };
+}
+function draw(d) {
+  const { cur, prev } = byDay(d);
+  const sum = (arr, f) => arr.reduce((a, [, r]) => a + f(r), 0);
+  $('#tiles').innerHTML = METRICS.map(([id, name, f]) => {
+    const a = sum(cur, f), b = sum(prev, f), pct = b ? Math.round((a - b) / b * 100) : null;
+    const sp = sum(cur, METRICS[3][2]), extra = id === 'go' ? ` <span class="d">· ${sp ? Math.round(a / sp * 100) : 0}% 이동</span>` : '';
+    return `<button class="tile ${id === METRIC ? 'on' : ''}" data-m="${id}"><small>${name}</small><b>${nf(a)}</b><span class="d ${pct > 0 ? 'up' : pct < 0 ? 'down' : ''}">${pct == null ? '지난 기간 기록 없음' : `${pct > 0 ? '▲' : pct < 0 ? '▼' : ''} ${Math.abs(pct)}% 지난 ${d.days}일 대비`}</span>${extra}</button>`;
+  }).join('');
+  document.querySelectorAll('.tile').forEach(t => t.onclick = () => { METRIC = t.dataset.m; draw(d); });
+  const f = METRICS.find(x => x[0] === METRIC)[2];
+  chart(cur.map(([day, r]) => [day, f(r)]), prev.map(([, r]) => f(r)));
+  drawLists(d);
+}
+function chart(pts, prev) {
+  const svg = $('#chart svg'), W = svg.clientWidth || 800, H = svg.clientHeight || 260, L = 40, R = 8, T = 10, B = 26;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const max = Math.max(4, ...pts.map(p => p[1]), ...prev) * 1.12, n = pts.length;
+  const x = i => L + (n === 1 ? (W - L - R) / 2 : i * (W - L - R) / (n - 1)), y = v => T + (H - T - B) * (1 - v / max);
+  const step = Math.pow(10, Math.floor(Math.log10(max / 4))), tick = Math.max(1, Math.ceil(max / 4 / step) * step);
+  let g = '';
+  for (let v = 0; v <= max; v += tick) g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="var(--fg3)">${nf(v)}</text>`;
+  const every = Math.ceil(n / 7);
+  pts.forEach(([day], i) => { if ((n - 1 - i) % every === 0) g += `<text x="${x(i)}" y="${H - 6}" text-anchor="middle" font-size="11" fill="var(--fg3)">${+day.slice(5, 7)}/${+day.slice(8)}</text>`; });
+  const line = arr => arr.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join('');
+  const cur = pts.map(p => p[1]);
+  g += `<path d="${line(cur)}L${x(n - 1)},${y(0)}L${x(0)},${y(0)}Z" fill="var(--ac2)"/>`;
+  if (prev.length === n) g += `<path d="${line(prev)}" fill="none" stroke="var(--fg3)" stroke-width="1.5" stroke-dasharray="4 4"/>`;
+  g += `<path d="${line(cur)}" fill="none" stroke="var(--ac)" stroke-width="2.2" stroke-linejoin="round"/>`;
+  g += `<line id="hl" y1="${T}" y2="${H - B}" stroke="var(--fg3)" opacity="0"/><circle id="hd" r="4.5" fill="var(--ac)" stroke="var(--card)" stroke-width="2" opacity="0"/>`;
+  svg.innerHTML = g;
+  const tip = $('#chart .tip'), hl = svg.querySelector('#hl'), hd = svg.querySelector('#hd');
+  const at = cx => { const r = svg.getBoundingClientRect(); return Math.max(0, Math.min(n - 1, Math.round(((cx - r.left) * W / r.width - L) / ((W - L - R) / Math.max(1, n - 1))))); };
+  const show = cx => {
+    const i = at(cx), r = svg.getBoundingClientRect();
+    hl.setAttribute('x1', x(i)); hl.setAttribute('x2', x(i)); hl.setAttribute('opacity', .5); hd.setAttribute('cx', x(i)); hd.setAttribute('cy', y(cur[i])); hd.setAttribute('opacity', 1);
+    tip.innerHTML = `<b>${+pts[i][0].slice(5, 7)}/${+pts[i][0].slice(8)}</b> ${nf(cur[i])} <span style="opacity:.6">· 지난 기간 ${nf(prev[i] || 0)}</span>`;
+    tip.style.left = `${18 + x(i) * r.width / W}px`; tip.style.top = `${14 + y(cur[i]) * r.height / H}px`; tip.style.opacity = 1;
+  };
+  svg.onmousemove = e => show(e.clientX); svg.ontouchstart = svg.ontouchmove = e => show(e.touches[0].clientX);
+  svg.onmouseleave = () => { tip.style.opacity = 0; hl.setAttribute('opacity', 0); hd.setAttribute('opacity', 0); };
+}
+function topN(d, prefix, label) {
+  const { cur } = byDay(d), t = {};
+  for (const [, r] of cur) for (const k in r) if (k.startsWith(prefix + ':')) { const id = k.slice(prefix.length + 1); t[id] = (t[id] || 0) + r[k]; }
+  return Object.entries(t).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([k, n]) => [label ? label(k) : k, n]);
+}
+function list(el, title, sub, rows) {
+  const max = Math.max(1, ...rows.map(r => r[1]));
+  $(el).innerHTML = `<h3>${title}<span>${sub}</span></h3>` + (rows.length ? rows.map(([k, n]) => `<div class="row"><div class="bar" style="width:${Math.max(2, n / max * 100)}%"></div><span title="${esc(k)}">${esc(k)}</span><em>${nf(n)}</em></div>`).join('') : '<p class="empty">아직 숫자가 없어요</p>');
+}
+function drawLists(d) {
+  const sub = `지난 ${d.days}일`;
+  list('#l-place', '많이 본 장소', sub + ' · 카드 열림', topN(d, 'place', k => NAMES[k] || k));
+  list('#l-ref', '들어온 곳', sub, topN(d, 'ref', k => k === 'direct' ? '직접 입력·북마크' : k));
+  list('#l-sp', '검색으로 들어온 장소 페이지', sub, topN(d, 'sp', k => NAMES[k] || k));
+  list('#l-lang', '언어', sub, topN(d, 'lang', k => LANG[k] || k));
+  const c = d.cnt || {}, b = Object.fromEntries((c.boards || []).map(x => [x.board, x.n]));
+  $('#l-comm').innerHTML = `<h3>같이 만들기<span>새 글·새 제보는 ${sub}</span></h3>` +
+    [['새 글', c.recent?.n], ['새 제보', c.tipsRecent?.n], ['확인 안 한 제보', c.tips?.open], ['신고 받은 글', c.reported?.n], ['숨긴 글', c.hidden?.n], ...Object.entries(BOARD).map(([k, n]) => [`${n} 글 수`, b[k]])]
+      .map(([k, n]) => `<div class="row"><span>${k}</span><em>${nf(n || 0)}</em></div>`).join('');
+  $('#tipn').hidden = !c.tips?.open; $('#tipn').textContent = c.tips?.open || '';
+}
+$('#range').onclick = e => { const b = e.target.closest('button'); if (!b) return; RANGE = +b.dataset.d; document.querySelectorAll('#range button').forEach(x => x.classList.toggle('on', x === b)); loadStats(); };
+addEventListener('resize', () => LAST && draw(LAST));
+
+// ── 제보함·게시판
+async function loadLists() {
+  if (DEMO) { $('#tipl').textContent = $('#postl').textContent = '(시험 모드)'; return; }
   try {
     const { tips } = await api('tips');
-    $('#tips').innerHTML = tips.length ? tips.map(t => `<div class="item ${t.done ? 'done' : ''}"><div class="meta">#${t.id} · ${when(t.created)} · ${esc(t.lang)}${t.place ? ` · <a href="/#/map/p/${encodeURIComponent(t.place)}" target="_blank">${esc(t.place)}</a>` : ''}${t.contact ? ` · 연락처: ${esc(t.contact)}` : ''}</div>
+    $('#tipl').innerHTML = tips.length ? tips.map(t => `<div class="item ${t.done ? 'done' : ''}"><div class="meta">#${t.id} · ${when(t.created)} · ${esc(t.lang)}${t.place ? ` · <a href="/#/map/p/${encodeURIComponent(t.place)}" target="_blank">${esc(NAMES[t.place] || t.place)}</a>` : ''}${t.contact ? ` · 연락처: ${esc(t.contact)}` : ''}</div>
       <div class="body">${esc(t.body)}</div>${JSON.parse(t.imgs || '[]').map(k => `<a href="/api/admin/orig/${k}" target="_blank" title="원본(위치 포함)"><img src="/api/img/${k}" alt=""></a>`).join('')}
-      <p>${t.done ? '처리함' : `<button data-done="${t.id}">처리함으로</button>`}</p></div>`).join('') : '아직 제보가 없어요.';
+      <p>${t.done ? '<span class="meta">처리함</span>' : `<button class="btn" data-done="${t.id}">처리함으로</button>`}</p></div>`).join('') : '아직 제보가 없어요.';
     const { posts } = await api('posts');
-    $('#posts').innerHTML = posts.length ? posts.map(p => `<div class="item ${p.hidden ? 'hidden' : ''}"><div class="meta">#${p.id} · ${p.board} · ${esc(p.nick || '손님')}#${esc(p.tag || '')} · ${when(p.created)}${p.hidden ? (p.hidden === 2 ? ' · 링크 많아 대기' : ' · 숨김') : ''}${p.reports ? ` · 신고 ${p.reports}` : ''}</div>
+    $('#postl').innerHTML = posts.length ? posts.map(p => `<div class="item ${p.hidden ? 'hidden' : ''}"><div class="meta">#${p.id} · ${BOARD[p.board] || p.board} · ${esc(p.nick || '손님')}#${esc(p.tag || '')} · ${when(p.created)}${p.hidden ? (p.hidden === 2 ? ' · 링크 많아 대기' : ' · 숨김') : ''}${p.reports ? ` · 신고 ${p.reports}` : ''}</div>
       <div class="body">${esc(p.body)}</div>${p.img ? `<a href="/api/admin/orig/${p.img}" target="_blank" title="원본(위치 포함)"><img src="/api/img/${p.img}" alt=""></a>` : ''}
-      <p>${p.hidden ? `<button data-show="${p.id}">보이기</button>` : `<button data-hide="${p.id}">숨기기</button>`}<button data-del="${p.id}">지우기</button></p></div>`).join('') : '아직 글이 없어요.';
-  } catch (e) { $('#tips').textContent = $('#posts').textContent = '불러오지 못했어요: ' + e.message; }
+      <p>${p.hidden ? `<button class="btn" data-show="${p.id}">보이기</button>` : `<button class="btn" data-hide="${p.id}">숨기기</button>`}<button class="btn" data-del="${p.id}">지우기</button></p></div>`).join('') : '아직 글이 없어요.';
+  } catch (e) { $('#tipl').textContent = $('#postl').textContent = '불러오지 못했어요: ' + e.message; }
 }
 document.addEventListener('click', async e => {
-  const t = e.target, d = t.dataset;
+  const d = e.target.dataset || {};
   if (d.done) await api(`tips/${d.done}/done`, { method: 'POST' });
   else if (d.hide) await api(`posts/${d.hide}/hide`, { method: 'POST' });
   else if (d.show) await api(`posts/${d.show}/show`, { method: 'POST' });
   else if (d.del) { if (!confirm('지울까요? 되돌릴 수 없어요.')) return; await api(`posts/${d.del}/delete`, { method: 'POST' }); }
   else return;
-  load();
+  loadLists(); loadStats();
 });
 $('#ns').onclick = async () => {
   const body = $('#nb').value.trim(); if (!body) return;
-  try { await api('notice', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ body }) }); $('#nb').value = ''; $('#nm').textContent = '올렸어요'; load(); }
+  try { await api('notice', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ body }) }); $('#nb').value = ''; $('#nm').textContent = '올렸어요'; }
   catch (e) { $('#nm').textContent = '실패: ' + e.message; }
 };
-load();
+loadStats(); loadLists();
 </script></body></html>

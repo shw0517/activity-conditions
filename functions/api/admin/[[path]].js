@@ -3,6 +3,7 @@ import { json, bad, isAdmin } from '../../_lib.js';
 //  GET  tips            제보 목록        POST tips/:id/done   제보 처리 표시
 //  GET  posts           숨김 포함 글     POST posts/:id/hide|show|delete
 //  GET  orig/:key       원본 사진(위치 정보 포함)
+//  GET  stats?days=28    방문 통계(하루 합계) + 같이 만들기 숫자
 export async function onRequest({ request, env, params }) {
   if (!isAdmin(request, env)) return bad('forbidden', 403);
   if (!env.DB) return bad('not ready', 503);
@@ -20,6 +21,21 @@ export async function onRequest({ request, env, params }) {
     if (!body?.trim()) return bad('내용');
     await env.DB.prepare('INSERT INTO posts (board, nick, tag, verified, body, lang, place, created) VALUES (?,?,?,?,?,?,?,?)').bind('notice', 'GONOGO', 'admin', 1, body.trim().slice(0, 8000), 'ko', place || null, Date.now()).run();
     return json({ ok: true });
+  }
+  if (m === 'GET' && a === 'stats') {   // 통계: 기간의 2배(지난 기간 비교용) 하루 합계 + 같이 만들기 숫자
+    const days = Math.min(400, Math.max(1, +new URL(request.url).searchParams.get('days') || 28));
+    const from = new Date(Date.now() + 9 * 3600e3 - (days * 2 - 1) * 864e5).toISOString().slice(0, 10);
+    let rows = [];
+    try { rows = (await env.DB.prepare('SELECT day, k, n FROM stats WHERE day >= ? ORDER BY day').bind(from).all()).results; } catch { /* 아직 통계 표 없음 */ }
+    const one = async q => (await env.DB.prepare(q).first()) || {};
+    const boards = (await env.DB.prepare('SELECT board, COUNT(*) AS n FROM posts WHERE hidden = 0 GROUP BY board').all()).results;
+    const cnt = {
+      boards, tips: await one('SELECT COUNT(*) AS n, SUM(done = 0) AS open FROM tips'),
+      hidden: await one('SELECT COUNT(*) AS n FROM posts WHERE hidden > 0'), reported: await one('SELECT COUNT(*) AS n FROM posts WHERE reports > 0'),
+      recent: await one(`SELECT COUNT(*) AS n FROM posts WHERE created >= ${Date.now() - days * 864e5}`),
+      tipsRecent: await one(`SELECT COUNT(*) AS n FROM tips WHERE created >= ${Date.now() - days * 864e5}`),
+    };
+    return json({ days, rows, cnt });
   }
   if (m === 'GET' && a === 'orig' && env.IMG) {
     const o = await env.IMG.get(`orig/${String(b).replace(/[^a-f0-9-]/gi, '')}`);
