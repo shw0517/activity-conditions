@@ -33,8 +33,8 @@ async function tsToken(box) {
 // compact: 오른쪽 아래 커뮤니티 창용(소개글 없이, 제보·글쓰기 단추는 창 아래 줄에)
 export function renderTogether(main, { icon, board = 'free', compact = false }) {
   main.innerHTML = `
-    ${compact ? '' : `<section class="tg-hero panel"><p class="tg-open">${icon('lock-open')}누구나 로그인 없이 바로 쓸 수 있어요</p><p class="tg-intro">${esc(INTRO)}</p><button type="button" class="linkish tg-morebtn" data-more aria-expanded="false">더 보기</button>
-      <div class="tg-cta"><button class="tg-btn primary" data-tip>${icon('paper-plane-tilt')}제보하기</button><button class="tg-btn" data-write>${icon('pencil-simple-line')}글쓰기</button></div></section>`}
+    ${compact ? '' : `<section class="tg-hero"><div class="tg-hl"><p class="tg-open">${icon('lock-open')}누구나 로그인 없이 바로 쓸 수 있어요</p><p class="tg-intro">${esc(INTRO)}</p><button type="button" class="linkish tg-morebtn" data-more aria-expanded="false">더 보기</button></div>
+      <div class="tg-cta"><button class="tg-btn" data-tip>${icon('paper-plane-tilt')}제보하기</button><button class="tg-btn primary" data-write>${icon('pencil-simple-line')}글쓰기</button></div></section>`}
     <nav class="tg-tabs" role="tablist">${BOARDS.map(([id, n, ic]) => `<a role="tab" href="#/together/${id}" class="${id === board ? 'on' : ''}" aria-selected="${id === board}">${icon(ic)}${n}</a>`).join('')}</nav>
     <div class="tg-list" aria-live="polite"><p class="tg-empty">불러오는 중…</p></div>
     <p class="tg-rules"><a href="#/together/rules">이용 규칙 · 개인정보 처리방침</a></p>`;
