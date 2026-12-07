@@ -64,7 +64,8 @@ img{max-width:180px;max-height:140px;border-radius:8px;margin:4px 6px 0 0;vertic
 const $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const when = t => new Date(t).toLocaleString('ko-KR');
 const DEMO = new URLSearchParams(location.search).has('demo');
-const api = (p, o) => fetch('/api/admin/' + p, o).then(r => r.ok ? r.json() : r.text().then(t => { const e = new Error(t || r.status); e.status = r.status; throw e; }));
+const VIEWK = (location.hash.match(/k=([\w-]+)/) || [])[1] || '';
+const api = (p, o = {}) => fetch('/api/admin/' + p, { ...o, headers: { ...(o.headers || {}), ...(VIEWK ? { 'x-view': VIEWK } : {}) } }).then(r => r.ok ? r.json() : r.text().then(t => { const e = new Error(t || r.status); e.status = r.status; throw e; }));
 const nf = n => Math.round(n || 0).toLocaleString('ko-KR');
 const pc = (a, b) => (b ? Math.round(a / b * 100) : 0);
 const secs = s => !s ? '–' : s < 60 ? `${Math.round(s)}초` : `${Math.floor(s / 60)}분 ${Math.round(s % 60)}초`;
