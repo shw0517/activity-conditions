@@ -12,12 +12,20 @@ figure{margin:0}canvas{width:100%;height:auto;border-radius:10px;display:block}f
 <div class="lab">시안 · 장소 한 편 카드뉴스 (1080×1350) — 사진: 한국관광공사 포토코리아(공공누리 1유형) · Pixabay · 보정: 바다 쨍하게/밤하늘 약하게 (?grade=0 이면 예전 보정)</div>
 <div id="out">만드는 중…</div>
 </main>
+<link rel="stylesheet" href="/vendor/phosphor/style.css">
+<script src="/vendor/astronomy.browser.min.js"></script>
 <script type="module">
+import { fetchConditions } from '/js/sources/openmeteo.js';
+import { derive, buildDays } from '/js/engine/engine.js';
+import { activityById } from '/js/activities/index.js';
+import { dayWx } from '/js/engine/wx.js';
 const FONT = '"Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif';
 await Promise.all([800, 700, 600, 500].map(w => document.fonts.load(`${w} 40px ${FONT}`).catch(() => {})));
+await document.fonts.load('40px Phosphor').catch(() => {});
 const P = (url, author, focus) => ({ url, author, focus });
 const SETS = [
-  { name: '미시령 옛길 · 은하수', grade: 'night', tags: '#미시령옛길 #울산바위 #은하수 #은하수촬영 #별사진 #설악산',
+  { key: 'misiryeong-milkyway', spot: 'misiryeong-old-road', act: 'astrophoto', place: '미시령 옛길', actName: '은하수 촬영', name: '미시령 옛길 · 은하수', grade: 'night',
+    week: P('img/places/misiryeong-old-road-1.jpg', 'coffeeNwaffle · Pixabay', '50% 50%'), tags: '#미시령옛길 #울산바위 #은하수 #은하수촬영 #별사진 #설악산',
     cover: { ph: P('img/cards/pb-ulsan-mw-v1.jpg', 'coffeeNwaffle · Pixabay', '50% 60%'), label: '강원 고성·인제 · 미시령 옛길', title: '울산바위 위로\n은하수가 흐르는 길', sub: '차로 닿는 은하수 촬영지' },
     slides: [
       [P('img/places/misiryeong-old-road-1.jpg', 'coffeeNwaffle · Pixabay', '45% 55%'), '6월엔 새벽 2~3시, 은하수가 바위 위로 곧게 서요'],
@@ -28,7 +36,8 @@ const SETS = [
       [P('img/cards/kto-ulsan-dawn.jpg', 'ⓒ한국관광공사 포토코리아-허윤경', '50% 50%'), '가까운 북설악 성인대의 아침'],
     ],
     end: { ph: P('img/cards/pb-ulsan-mw-v1.jpg', 'coffeeNwaffle · Pixabay', '50% 40%'), title: '은하수는 5~8월,\n울산바위 위를 지나요', sub: '은하수 중심이 바위 위를 지나는 계절.\n가는 날 구름과 달빛부터 확인하세요.', cta: '가는 날 구름·달빛 확인하기' } },
-  { name: '양양 죽도해변 · 서핑', grade: 'sea', tags: '#양양서핑 #죽도해변 #서핑입문 #양리단길 #서핑여행',
+  { key: 'jukdo-surf', spot: 'jukdo-yangyang', act: 'surf', place: '양양 죽도해변', actName: '서핑', name: '양양 죽도해변 · 서핑', grade: 'sea',
+    week: P('img/cards/kto-jukdo-waves.jpg', 'ⓒ한국관광공사 포토코리아-강원지사 모먼트스튜디오', '50% 50%'), tags: '#양양서핑 #죽도해변 #서핑입문 #양리단길 #서핑여행',
     cover: { ph: P('img/cards/kto-jukdo-aerial.jpg', 'ⓒ한국관광공사 포토코리아-강원지사 모먼트스튜디오', '50% 50%'), label: '강원 양양 · 죽도해변', title: '서핑 처음이라면,\n양양 죽도해변', sub: '수심이 얕고 바닥이 모래인 입문 해변' },
     slides: [
       [P('img/cards/kto-jukdo-pano.jpg', 'ⓒ한국관광공사 포토코리아-한국관광공사 김지호', '55% 50%'), '죽도정·죽도전망대에 오르면 해변이 한눈에'],
@@ -96,19 +105,76 @@ async function endCard(d) {
   x.font = `500 24px ${FONT}`; x.fillStyle = 'rgba(255,255,255,.6)'; x.fillText('저장해 두고, 가기 전에 한 번 더', 540, 1232);
   x.textAlign = 'left'; credit(x, d.ph.author); return c;
 }
+// 이번 주 판정 장: 만드는 순간의 예보로 계산(장소 소개 페이지와 같은 엔진). 사진은 흐리고 어둡게 깔고 목록만 담백하게
+const LV = ['#2bd39a', '#9bd35a', '#f5a524', '#ef5b5b'], WORD = ['적합', '가능', '주의', '비권장'];
+const WXK = { sun: '맑음', part: '구름 조금', cloud: '흐림', fog: '안개', rain: '비', snow: '눈', storm: '뇌우' };
+async function spotOf(id) {
+  const h = await (await fetch(`/p/${id}/`)).text();
+  return JSON.parse(new DOMParser().parseFromString(h, 'text/html').getElementById('spot').textContent);
+}
+async function weekCard(s) {
+  const c = document.createElement('canvas'); c.width = 1080; c.height = 1350; const x = c.getContext('2d'); x.fillStyle = '#0b1117'; x.fillRect(0, 0, 1080, 1350);
+  try { const im = await img(s.week.url); x.filter = 'blur(10px) brightness(.8)'; const k = Math.max(1160 / im.width, 1430 / im.height); x.drawImage(im, 540 - im.width * k / 2, 675 - im.height * k / 2, im.width * k, im.height * k); x.filter = 'none'; } catch { /* */ }
+  x.fillStyle = 'rgba(5,9,14,.66)'; x.fillRect(0, 0, 1080, 1350);
+  mark(x, 67, 81, .85);
+  const p = await spotOf(s.spot), data = derive(await fetchConditions(p));
+  const list = buildDays(activityById(s.act), data, { ...p, sea: data.sea }).slice(0, 7);
+  const f = list[0].label, l = list[list.length - 1].label;
+  x.font = `600 30px ${FONT}`; x.fillStyle = 'rgba(255,255,255,.75)'; x.fillText(`이번 주 · ${f.m}월 ${f.d}일 – ${l.m}월 ${l.d}일`, 72, 232);
+  x.font = `800 72px ${FONT}`; x.fillStyle = '#fff'; x.fillText(s.place, 68, 326);
+  x.font = `500 34px ${FONT}`; x.fillStyle = 'rgba(255,255,255,.8)'; x.fillText(`${s.actName} 판정`, 72, 384);
+  let y = 500;
+  list.forEach((d, i) => {
+    const dt = new Date(Date.UTC(d.label.y, d.label.m - 1, d.label.d)), wd = dt.toLocaleDateString('ko', { weekday: 'short', timeZone: 'UTC' }), wx = dayWx(data, d.label.key), lv = d.best.level;
+    x.fillStyle = 'rgba(255,255,255,.14)'; if (i) x.fillRect(72, y - 62, 936, 1);
+    x.font = `600 38px ${FONT}`; x.fillStyle = '#fff'; x.fillText(`${d.label.m}/${d.label.d}`, 72, y);
+    x.font = `500 34px ${FONT}`; x.fillStyle = 'rgba(255,255,255,.65)'; x.fillText(wd, 210, y);
+    if (wx) { x.fillStyle = 'rgba(255,255,255,.8)'; x.fillText(`${WXK[wx.kind] || ''}  ${wx.tmax}° / ${wx.tmin}°`, 300, y); }
+    x.fillStyle = LV[lv]; x.beginPath(); x.arc(830, y - 12, 10, 0, 7); x.fill();
+    x.font = `700 38px ${FONT}`; x.textAlign = 'right'; x.fillText(WORD[lv], 1008, y); x.textAlign = 'left';
+    y += 96;
+  });
+  x.font = `500 26px ${FONT}`; x.fillStyle = 'rgba(255,255,255,.6)'; x.fillText('예보라서 매일 바뀌어요. 가기 전 최신 판정은 gonogo.kr', 72, 1250);
+  credit(x, s.week.author); return c;
+}
+// 내보내기: ?save=1 이면 만든 그림을 이 컴퓨터의 받는 곳(127.0.0.1:4199)으로 보낸다(개발용)
+const SAVE = new URLSearchParams(location.search).get('save') === '1';
+const save = (c, name) => SAVE ? new Promise(r => c.toBlob(b => fetch(`http://127.0.0.1:4199/save?name=${encodeURIComponent(name)}`, { method: 'POST', body: b }).then(r, r), 'image/jpeg', .93)) : null;
 const out = document.getElementById('out'); out.textContent = '';
 const OLD = new URLSearchParams(location.search).get('grade') === '0';
 for (const s of SETS) {
   GRADE = OLD ? GRADES.old : GRADES[s.grade];
   const cards = [await coverCard(s.cover)];
   for (const [ph, line] of s.slides) cards.push(await photoCard(ph, line));
+  try { cards.push(await weekCard(s)); } catch (e) { console.warn('판정 장 실패', e); }
   cards.push(await endCard(s.end));
+  for (const [i, c] of cards.entries()) await save(c, `${s.key}/${String(i + 1).padStart(2, '0')}.jpg`);
   const sec = document.createElement('section'); sec.innerHTML = `<h1>${s.name} · ${cards.length}장</h1>`;
   const grid = document.createElement('div'); grid.className = 'set';
-  cards.forEach((c, i) => { const f = document.createElement('figure'); f.append(c); const cap = document.createElement('figcaption'); cap.textContent = i === 0 ? '표지' : i === cards.length - 1 ? '마지막 장' : `${i + 1}`; f.append(cap); grid.append(f); });
+  cards.forEach((c, i) => { const f = document.createElement('figure'); f.append(c); const cap = document.createElement('figcaption'); cap.textContent = i === 0 ? '표지' : i === cards.length - 1 ? '마지막 장' : `${i + 1}`; f.append(cap); const a = document.createElement('a'); a.textContent = '받기'; a.download = `${s.key}-${String(i + 1).padStart(2, '0')}.jpg`; a.href = '#'; a.onclick = e => { e.preventDefault(); c.toBlob(b => { a.href = URL.createObjectURL(b); a.onclick = null; a.click(); }, 'image/jpeg', .93); }; cap.append(' · ', a); grid.append(f); });
   const capt = document.createElement('div'); capt.className = 'cap';
   const credits = [s.cover.ph, ...s.slides.map(z => z[0]), s.end.ph].map(p => p.author).filter((a, i, arr) => arr.indexOf(a) === i).join(', ');
   capt.innerHTML = `<b>같이 올릴 글 초안</b>${s.cover.title.replace('\n', ' ')}\n\n${s.slides.map(z => '· ' + z[1]).join('\n')}\n\n${s.end.title.replace('\n', ' ')} ${s.end.sub.replace(/\n/g, ' ')}\n가는 날 날씨는 gonogo.kr 에서 확인할 수 있어요.\n\n📸 ${credits}\n${s.tags}`;
   sec.append(grid, capt); out.append(sec);
 }
+// 채널 꾸미기: 프로필 사진(원으로 잘림)·하이라이트 커버
+function sq(bg = '#0b1117') { const c = document.createElement('canvas'); c.width = c.height = 1080; const x = c.getContext('2d'); x.fillStyle = bg; x.fillRect(0, 0, 1080, 1080); return [c, x]; }
+const TEAL = '#35d0c4';
+function dots(x, cx, cy, r, fill = TEAL, ring = '#fff') {   // ● ○ : 가도 됨 / 안 됨
+  x.fillStyle = fill; x.beginPath(); x.arc(cx - r * 1.25, cy, r, 0, 7); x.fill();
+  x.strokeStyle = ring; x.lineWidth = r * .32; x.beginPath(); x.arc(cx + r * 1.25, cy, r * .84, 0, 7); x.stroke();
+}
+const brand = [];
+{ const [c, x] = sq(); dots(x, 540, 540, 150); brand.push([c, '프로필 A (점 두 개)', 'brand/profile-a.jpg']); }
+{ const [c, x] = sq(); dots(x, 540, 470, 92); x.font = `800 150px ${FONT}`; x.fillStyle = '#fff'; x.textAlign = 'center'; x.fillText('GONOGO', 540, 720); brand.push([c, '프로필 B (점 + 글자)', 'brand/profile-b.jpg']); }
+{ const [c, x] = sq('#ffffff'); dots(x, 540, 540, 150, '#0e7f78', '#0b1117'); brand.push([c, '프로필 C (밝은 바탕)', 'brand/profile-c.jpg']); }
+for (const [cp, name, file] of [['\ue58e', '별·은하수', 'star'], ['\ue6de', '서핑', 'surf'], ['\ue72a', '다이빙', 'dive'], ['\ue7ae', '산', 'mountain'], ['\ue8ba', '캠핑', 'camp']]) {
+  const [c, x] = sq(); x.font = '420px Phosphor'; x.fillStyle = TEAL; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(cp, 540, 540);
+  brand.push([c, `하이라이트 · ${name}`, `brand/highlight-${file}.jpg`]);
+}
+const bs = document.createElement('section'); bs.innerHTML = '<h1>채널 꾸미기 · 프로필·하이라이트 커버</h1>';
+const bg = document.createElement('div'); bg.className = 'set';
+for (const [c, label, file] of brand) { const f = document.createElement('figure'); c.style.borderRadius = '50%'; f.append(c); const cap = document.createElement('figcaption'); cap.textContent = label; f.append(cap); bg.append(f); await save(c, file); }
+bs.append(bg); out.append(bs);
+if (SAVE) fetch('http://127.0.0.1:4199/save?name=done.txt', { method: 'POST', body: 'ok' });
 </script></body></html>
