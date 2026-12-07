@@ -9,7 +9,8 @@ def call(path, **p):
     except Exception as e: print(path, 'ERR', str(e)[:80]); return []
     items = ((d.get('response') or {}).get('body') or {}).get('items') or {}
     items = items.get('item') if isinstance(items, dict) else []
-    return items if isinstance(items, list) else [items]
+    items = items if isinstance(items, list) else [items]
+    return [x for x in items if isinstance(x, dict)]
 for kw in [k.strip() for k in sys.argv[1].split(',') if k.strip()]:
     res = []
     for it in call('PhotoGalleryService1/gallerySearchList1', keyword=kw, arrange='A'):
