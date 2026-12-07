@@ -23,7 +23,44 @@ const FONT = '"Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic
 await Promise.all([800, 700, 600, 500].map(w => document.fonts.load(`${w} 40px ${FONT}`).catch(() => {})));
 await document.fonts.load('40px Phosphor').catch(() => {});
 const P = (url, author, focus) => ({ url, author, focus });
+const WM = (f, a, l, focus) => P('img/cards/' + f, `${a} · Wikimedia Commons · ${l}`, focus);
 const SETS = [
+  // 겨울 첫 편. 메시지: 곤돌라로 닿는 눈꽃 산. 다만 상고대는 날을 골라 핀다
+  { key: 'deogyusan-winter', spot: 'deogyusan-hyangjeok', act: 'hike', place: '덕유산 향적봉', actName: '겨울 산행', name: '덕유산 · 겨울 산행', grade: 'sea',
+    info: { ph: P('img/cards/kto-deog-summit.jpg', 'ⓒ한국관광공사 포토코리아-한국관광공사 이범수', '50% 50%'), title: '가기 전에\n알아 두면 좋은 것', foot: '곤돌라: 무주덕유산리조트 안내(2026년 12월) · 기온: 2020~2025년 겨울 평균(Open-Meteo)', rows: [
+      { k: '곤돌라', v: '해발 1,520m 설천봉까지', c: '정상 향적봉(1,614m)까지는 걸어서 20분' },
+      { k: '10~2월 주말·공휴일 곤돌라', v: '예약제', c: '탑승일 14일 전 오후 5시부터 · 평일은 현장 발권' },
+      { k: '한겨울 정상 낮 기온 (12~2월)', v: '영하 5~7°C', c: '바람 때문에 체감은 영하 10~12°C까지 내려갑니다' },
+      { k: '챙길 것', v: '아이젠 · 방풍 겉옷 · 장갑', c: '눈이 많이 오면 입산을 막는 날도 있습니다' },
+    ] },
+    tags: '#덕유산 #향적봉 #덕유산곤돌라 #상고대 #겨울산행',
+    cover: { ph: WM('wm-deog-rime.jpg', 'Jung-Ho Um', 'CC BY-SA 3.0', '30% 50%'), label: '전북 무주 · 덕유산 향적봉', title: '곤돌라 타고 가는\n눈꽃 산, 덕유산', sub: '정상까지 걸어서 20분' },
+    slides: [
+      [P('img/cards/kto-deog-gondola.jpg', 'ⓒ한국관광공사 포토코리아-한국관광공사 이범수', '62% 50%'), '곤돌라를 타면 해발 1,520m 설천봉까지 올라갑니다'],
+      [P('img/cards/kto-deog-hikers.jpg', 'ⓒ한국관광공사 포토코리아-한국관광공사 김지호', '50% 50%'), '정상 향적봉까지는 눈길을 20분 걷습니다'],
+      [WM('wm-deog-ridge.jpg', 'Mg shin', 'CC BY-SA 3.0', '35% 50%'), '정상에 서면 눈 덮인 능선이 발아래로 펼쳐집니다'],
+      [WM('wm-deog-rimetrees.jpg', 'Marcella Astrid', 'CC BY-SA 3.0', '50% 50%'), '춥고 습한 날엔 나뭇가지마다 상고대가 핍니다'],
+      [WM('wm-deog-ranges.jpg', 'Yoo Chung', 'CC BY-SA 2.5', '50% 50%'), '다만 상고대는 날마다 피지 않습니다'],
+      [WM('wm-spikes.jpg', 'HopsonRoad', 'CC BY-SA 4.0', '40% 50%'), '눈 쌓인 길에선 아이젠을 꼭 챙깁니다'],
+    ],
+    end: { ph: WM('wm-deog-night.jpg', 'Mg shin', 'CC BY-SA 3.0', '50% 50%'), title: '상고대는\n날을 골라 핍니다', sub: '영하로 춥고 안개 낀 날 잘 생깁니다.\n가는 날 기온·바람은 미리 확인합니다.', cta: '가는 날 기온·바람은' } },
+  // 겨울판. 메시지: 겨울이 파도 철. 대신 물이 차가우니 슈트를 맞춰 간다
+  { key: 'jukdo-winter', spot: 'jukdo-yangyang', act: 'surf', place: '양양 죽도해변', actName: '겨울 서핑', name: '양양 죽도해변 · 겨울 서핑', grade: 'sea',
+    info: { ph: P('img/cards/kto-jukdo-waves.jpg', 'ⓒ한국관광공사 포토코리아-강원지사 모먼트스튜디오', '50% 50%'), title: '가기 전에\n알아 두면 좋은 것', foot: '수온: 2022~2025년 평균(Open-Meteo Marine) · 기온: 2021~2025년 평균', rows: [
+      { k: '12월 물 온도', v: '평균 13°C', c: '4mm 슈트에 부츠까지 챙깁니다' },
+      { k: '1~3월 물 온도', v: '6~10°C', c: '5mm 슈트에 후드·장갑·부츠까지' },
+      { k: '파도 좋은 철', v: '가을부터 봄까지', c: '6~8월엔 잔잔한 날이 많습니다' },
+      { k: '한겨울 바닷가 기온', v: '영하 5°C ~ 영상 4°C', c: '물에서 나오면 걸칠 두꺼운 겉옷을 챙깁니다' },
+    ] },
+    tags: '#양양서핑 #죽도해변 #겨울서핑 #양양 #서핑',
+    cover: { ph: P('img/cards/kto-jukdo-aerial.jpg', 'ⓒ한국관광공사 포토코리아-강원지사 모먼트스튜디오', '50% 50%'), label: '강원 양양 · 죽도해변', title: '겨울이 파도 철,\n양양 죽도', sub: '물은 차갑고, 파도는 좋은 바다' },
+    slides: [
+      [P('img/cards/kto-jukdo-pano.jpg', 'ⓒ한국관광공사 포토코리아-한국관광공사 김지호', '55% 50%'), '여름엔 잔잔해서, 처음 서 보는 사람이 많은 바다입니다'],
+      [P('img/cards/kto-jukdo-waves.jpg', 'ⓒ한국관광공사 포토코리아-강원지사 모먼트스튜디오', '50% 50%'), '가을부터 봄까지는 파도가 자주 들어옵니다'],
+      [P('img/cards/kto-jukdo-board.jpg', 'ⓒ한국관광공사 포토코리아-강원지사 모먼트스튜디오', '35% 50%'), '해변 바로 뒤에 서핑 가게와 쉴 곳이 모여 있습니다'],
+      [P('img/cards/kto-jukdo-water.jpg', 'ⓒ한국관광공사 포토코리아-강원지사 모먼트스튜디오', '50% 50%'), '다만 한겨울 바닷물은 10°C 밑으로 내려갑니다'],
+    ],
+    end: { ph: P('img/cards/kto-jukdo-pano2.jpg', 'ⓒ한국관광공사 포토코리아-한국관광공사 김지호', '50% 50%'), title: '가는 날\n파도부터 확인합니다', sub: '겨울엔 파도가 큰 날도 많습니다.\n물 온도에 맞는 슈트를 챙깁니다.', cta: '가는 날 파도·바람은' } },
   // 메시지: 차로 닿는 은하수 명소. 다만 철과 날이 맞아야 보인다 (장소 → 전환 → 시기 → 행동)
   { key: 'misiryeong-milkyway', spot: 'misiryeong-old-road', act: 'astrophoto', place: '미시령 옛길', actName: '은하수 촬영', name: '미시령 옛길 · 은하수', grade: 'night',
     week: P('img/places/misiryeong-old-road-1.jpg', 'coffeeNwaffle · Pixabay', '50% 50%'),
