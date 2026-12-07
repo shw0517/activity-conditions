@@ -1,37 +1,37 @@
 // 화면 흐름: 앱 이름 → 장소(지도)로 볼까/활동으로 볼까 → 상세(판정 → 시간 프로필 → 관문별 근거 → 그림)
 // 앱 화면 글은 정보 전달용이다: 결론은 "~입니다"체, 근거는 개조식.
-import { PLACES, placeById, pointId, loadSpots } from './places.js?v=20261207112009';
-import { ACTIVITIES, activityById } from './activities/index.js?v=20261207112009';
-import { fetchConditions, SOURCE_CREDIT, AIR_CREDIT } from './sources/openmeteo.js?v=20261207112009';
-import { derive, buildDays, nextSummary, bestWindow, summarize, LEVELS, local, hhmm, agreement, farLabel } from './engine/engine.js?v=20261207112009';
-import { SKILLS, skillOf, setSkill, skillInfo, criteriaRows } from './engine/skill.js?v=20261207112009';
-import { lineChart, lineChartFull, compass, tideChart, skyChart, nightFacts, nightFull } from './ui/graphics.js?v=20261207112009';
-import { mountMap, latestCloudTime, baseSwitch, ACT_COLOR } from './ui/map.js?v=20261207112009';
-import { buildField, waveWord, MIN_ZOOM } from './ui/quickmaps.js?v=20261207112009';
-import { openViewer } from './ui/viewer.js?v=20261207112009';
-import { sectionsOf } from './activities/hub.js?v=20261207112009';
-import { GUIDES } from './activities/guides.js?v=20261207112009';
-import { diagram } from './ui/diagrams.js?v=20261207112009';
-import { motionPanel, startMotion } from './ui/motion.js?v=20261207112009';
-import { mountHome, judgeFrom } from './ui/home.js?v=20261207112009';
-import { startTour } from './ui/tour.js?v=20261207112009';
-import { metaPills, statusBanner, noJudge, navLinks } from './ui/pointmeta.js?v=20261207112009';
-import { climOf, getTrip, tripLine } from './engine/climate.js?v=20261207112009';
-import { mediaOf, heroHtml, wirePhotos, tagsHtml } from './ui/placemedia.js?v=20261207112009';
-import { EASY_ALL, EASY_PILOT, easyCard } from './ui/easy.js?v=20261207112009';
-import { droneGuideHtml, wireDroneGuide } from './ui/droneguide.js?v=20261207112009';
-import { pointCheck, SITE, forcedNote } from './engine/spotcheck.js?v=20261207112009';
-import { dayWx, wxCell, wxTiles } from './engine/wx.js?v=20261207112009';
-import { renderTogether, renderRules } from './ui/together.js?v=20261207112009';
-import { gearArt } from './ui/gearart.js?v=20261207112009';
-import { typesOf, myGear, saveGear, overdue, spec } from './gear.js?v=20261207112009';
-import { renderTools, wireTools, TOOLS } from './ui/tools.js?v=20261207112009';
-import { moonPos, gcPos, sunAlt, moonIllum, sunTimes } from './engine/astro.js?v=20261207112009';
+import { PLACES, placeById, pointId, loadSpots } from './places.js?v=20261207112104';
+import { ACTIVITIES, activityById } from './activities/index.js?v=20261207112104';
+import { fetchConditions, SOURCE_CREDIT, AIR_CREDIT } from './sources/openmeteo.js?v=20261207112104';
+import { derive, buildDays, nextSummary, bestWindow, summarize, LEVELS, local, hhmm, agreement, farLabel } from './engine/engine.js?v=20261207112104';
+import { SKILLS, skillOf, setSkill, skillInfo, criteriaRows } from './engine/skill.js?v=20261207112104';
+import { lineChart, lineChartFull, compass, tideChart, skyChart, nightFacts, nightFull } from './ui/graphics.js?v=20261207112104';
+import { mountMap, latestCloudTime, baseSwitch, ACT_COLOR } from './ui/map.js?v=20261207112104';
+import { buildField, waveWord, MIN_ZOOM } from './ui/quickmaps.js?v=20261207112104';
+import { openViewer } from './ui/viewer.js?v=20261207112104';
+import { sectionsOf } from './activities/hub.js?v=20261207112104';
+import { GUIDES } from './activities/guides.js?v=20261207112104';
+import { diagram } from './ui/diagrams.js?v=20261207112104';
+import { motionPanel, startMotion } from './ui/motion.js?v=20261207112104';
+import { mountHome, judgeFrom } from './ui/home.js?v=20261207112104';
+import { startTour } from './ui/tour.js?v=20261207112104';
+import { metaPills, statusBanner, noJudge, navLinks } from './ui/pointmeta.js?v=20261207112104';
+import { climOf, getTrip, tripLine } from './engine/climate.js?v=20261207112104';
+import { mediaOf, heroHtml, wirePhotos, tagsHtml } from './ui/placemedia.js?v=20261207112104';
+import { EASY_ALL, EASY_PILOT, easyCard } from './ui/easy.js?v=20261207112104';
+import { droneGuideHtml, wireDroneGuide } from './ui/droneguide.js?v=20261207112104';
+import { pointCheck, SITE, forcedNote } from './engine/spotcheck.js?v=20261207112104';
+import { dayWx, wxCell, wxTiles } from './engine/wx.js?v=20261207112104';
+import { renderTogether, renderRules } from './ui/together.js?v=20261207112104';
+import { gearArt } from './ui/gearart.js?v=20261207112104';
+import { typesOf, myGear, saveGear, overdue, spec } from './gear.js?v=20261207112104';
+import { renderTools, wireTools, TOOLS } from './ui/tools.js?v=20261207112104';
+import { moonPos, gcPos, sunAlt, moonIllum, sunTimes } from './engine/astro.js?v=20261207112104';
 
 const APP_NAME = 'GONOGO';
 // 로고: 꽉 찬 점 = 갈까(GO), 빈 원 = 말까(NO GO). 색은 CSS(--logo-go/--logo-no)로 라이트·다크 따로
 export const LOGO = `<svg class="logo-mk" viewBox="0 0 96 48" aria-hidden="true"><circle cx="24" cy="24" r="17" fill="var(--logo-go)"/><circle cx="70" cy="24" r="13.5" fill="none" stroke="var(--logo-no)" stroke-width="5"/></svg>`;
-const BUILD = '20261207112009';   // tools/stamp.py 가 올릴 때마다 바꾼다
+const BUILD = '20261207112104';   // tools/stamp.py 가 올릴 때마다 바꾼다
 
 const $app = document.getElementById('app');
 const FRESH_MIN = 60;
@@ -1533,7 +1533,7 @@ async function mountDetail(root, p, a) {
       </div>
       <p class="note">선택한 시간의 하늘입니다. 지평선 아래 흙빛 부분은 땅에 가려 보이지 않는 하늘입니다. 카메라 보기는 휴대폰에서 방향 센서와 카메라 허락이 필요하며, 나침반 오차로 몇 도 어긋날 수 있습니다. 별 배경: NASA/GSFC Scientific Visualization Studio, Gaia DR2: ESA/Gaia/DPAC.</p>`;
     const wrap = skyEl.querySelector('.skywrap'), box = skyEl.querySelector('.sky3d');
-    import('./ui/sky3d.js?v=20261207112009').then(m => m.mountSky(box, { lat: p.lat, lon: p.lon, ms: curMs }))
+    import('./ui/sky3d.js?v=20261207112104').then(m => m.mountSky(box, { lat: p.lat, lon: p.lon, ms: curMs }))
       .then(c => { box.querySelector('.skel')?.remove(); skyCtl = c; c.setTime(curMs); })
       .catch(() => { skyFailed = true; skyEl.remove(); skyEl = null; render(); });
     const modeBtns = skyEl.querySelectorAll('[data-mode]');

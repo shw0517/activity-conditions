@@ -1,15 +1,15 @@
 // 첫 화면: 지구본에서 장소를 고르고(찍기·지명·주소·좌표) → 확대 전환 → 판정 카드 → 자세히 보기.
 // 지도 스타일은 하나(positron)를 쓰고 다크는 색만 바꾼다(라이트·다크에서 글씨 배치가 같다).
-import { dayWx, wxCell } from '../engine/wx.js?v=20261207112009';
-import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261207112009';
-import { skillInfo } from '../engine/skill.js?v=20261207112009';
-import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261207112009';
-import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261207112009';
-import { mediaOf, photoStrip, wirePhotos } from './placemedia.js?v=20261207112009';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261207112009';
-import { startTour } from './tour.js?v=20261207112009';
-import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261207112009';
-import { metaPills, statusBanner, noJudge, areaPolygon, navLinks } from './pointmeta.js?v=20261207112009';
+import { dayWx, wxCell } from '../engine/wx.js?v=20261207112104';
+import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261207112104';
+import { skillInfo } from '../engine/skill.js?v=20261207112104';
+import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261207112104';
+import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261207112104';
+import { mediaOf, photoStrip, wirePhotos } from './placemedia.js?v=20261207112104';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261207112104';
+import { startTour } from './tour.js?v=20261207112104';
+import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261207112104';
+import { metaPills, statusBanner, noJudge, areaPolygon, navLinks } from './pointmeta.js?v=20261207112104';
 
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
@@ -223,7 +223,9 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     if (innerWidth >= 760) { const ct = Math.max(300, t + (lg.offsetHeight || 31) + 12); app.style.setProperty('--ctl-top', `${ct}px`); app.style.setProperty('--ctl-origin', `0 ${h.offsetTop - ct}px`); }
   };
   // 설명 줄은 무조건 한 줄, 제목 폭을 넘지 않게(넘으면 글씨를 줄인다). 윗줄도 같은 크기
-  const fitLede = () => { const l = $('.h2-hero .lede'), t = $('.h2-hero h1'), e = $('.h2-hero .eyebrow'); if (!l || !t || app.classList.contains('zoomed')) return;   // 확대 중엔 묶음이 축소돼 있어 재지 않는다 l.style.fontSize = e.style.fontSize = t.style.fontSize = t.style.maxWidth = '';
+  let fitBusy = false;
+  const fitLede = () => { if (fitBusy) return; fitBusy = true; try { fitLede0(); } finally { fitBusy = false; } };
+  const fitLede0 = () => { const l = $('.h2-hero .lede'), t = $('.h2-hero h1'), e = $('.h2-hero .eyebrow'); if (!l || !t || app.classList.contains('zoomed')) return;   // 확대 중엔 묶음이 축소돼 있어 재지 않는다 l.style.fontSize = e.style.fontSize = t.style.fontSize = t.style.maxWidth = '';
     const w = el => { const r = document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect().width; };
     // 제목도 한 줄: 오른쪽 단추(광해 지도 등)와 같은 높이에 걸치면 그 앞까지만 쓰고, 넘치면 글씨를 줄인다(언어마다 길이가 달라서)
     const tr0 = t.getBoundingClientRect(), lr0 = l.getBoundingClientRect(); let room = (app.getBoundingClientRect().right) - tr0.left - 12;

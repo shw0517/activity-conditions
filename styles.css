@@ -1218,7 +1218,7 @@ main > * { animation: none; }
 /* 지구본 확대 중: 제목 접기 + 지구본으로 단추 */
 .h2-reset { position: absolute; z-index: 6; right: 12px; top: calc(118px + env(safe-area-inset-top)); display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; border-radius: 999px; background: var(--glass); border: 1px solid var(--line-strong); color: var(--fg); font-size: var(--fs-sm); backdrop-filter: blur(12px); animation: rise .3s var(--ease) both; }
 .h2-reset .ph { color: var(--accent); font-size: 16px; }
-.h2-hero h1, .h2-hero .lede, .h2-hero .eyebrow { transition: font-size .35s var(--ease), opacity .3s, padding .3s; }
+.h2-hero h1, .h2-hero .lede, .h2-hero .eyebrow { transition: opacity .3s; }   /* 글씨 크기는 애니메이션 없이(크기 맞추기가 커졌다 작아졌다로 보이던 것) */
 @media (min-width: 760px) { .h2-reset { top: 78px; right: auto; left: 40px; } .h2.zoomed .h2-reset { top: 150px; } }
 .h2:not([data-state="globe"]) .h2-reset { display: none; }
 /* 사진: 16:9로 자르되 사진마다 중심점, 그늘은 사진 바닥까지 끊김 없이 */
