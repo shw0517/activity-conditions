@@ -27,7 +27,7 @@ const SETS = [
   // 메시지: 차로 닿는 은하수 명소. 다만 철과 날이 맞아야 보인다 (장소 → 전환 → 시기 → 행동)
   { key: 'misiryeong-milkyway', spot: 'misiryeong-old-road', act: 'astrophoto', place: '미시령 옛길', actName: '은하수 촬영', name: '미시령 옛길 · 은하수', grade: 'night',
     week: P('img/places/misiryeong-old-road-1.jpg', 'coffeeNwaffle · Pixabay', '50% 50%'),
-    month: { ph: P('img/places/misiryeong-old-road-1.jpg', 'coffeeNwaffle · Pixabay', '50% 50%'), title: '은하수 철에는\n맑은 밤이 드뭅니다', sub: '별 사진 찍을 만했던 밤의 비율 · 지난 5년', band: [5, 8], bandLabel: '은하수 철', hl: [5, 6, 7, 8] },
+    month: { ph: P('img/places/misiryeong-old-road-1.jpg', 'coffeeNwaffle · Pixabay', '50% 50%'), title: '은하수 철에는\n맑은 밤이 드뭅니다', sub: '한 달 중 별 사진 찍을 만했던 밤 · 지난 5년 평균', hl: [5, 6, 7, 8], note: '5~8월이 은하수 철입니다' },
     tags: '#미시령옛길 #울산바위 #은하수 #은하수촬영 #별사진',
     cover: { ph: P('img/cards/pb-ulsan-mw-v1.jpg', 'coffeeNwaffle · Pixabay', '50% 60%'), label: '강원 고성·인제 · 미시령 옛길', title: '울산바위 위로\n은하수가 흐르는 길', sub: '차로 닿는 은하수 촬영지' },
     slides: [
@@ -41,7 +41,7 @@ const SETS = [
   // 메시지: 처음 서핑하기 좋은 바다. 다만 파도는 날마다 다르니 날을 골라야 한다
   { key: 'jukdo-surf', spot: 'jukdo-yangyang', act: 'surf', place: '양양 죽도해변', actName: '서핑', name: '양양 죽도해변 · 서핑', grade: 'sea',
     week: P('img/cards/kto-jukdo-waves.jpg', 'ⓒ한국관광공사 포토코리아-강원지사 모먼트스튜디오', '50% 50%'),
-    month: { ph: P('img/cards/kto-jukdo-waves.jpg', 'ⓒ한국관광공사 포토코리아-강원지사 모먼트스튜디오', '50% 50%'), title: '1월은 열흘에 엿새,\n7월은 이틀', sub: '서핑할 만했던 날의 비율 · 지난 5년', band: null, hl: [1, 7] },
+    month: { ph: P('img/cards/kto-jukdo-waves.jpg', 'ⓒ한국관광공사 포토코리아-강원지사 모먼트스튜디오', '50% 50%'), title: '1월은 19일,\n7월은 7일', sub: '한 달 중 서핑할 만했던 날 · 지난 5년 평균', hl: [1, 7] },
     tags: '#양양서핑 #죽도해변 #서핑입문 #양리단길 #서핑여행',
     cover: { ph: P('img/cards/kto-jukdo-aerial.jpg', 'ⓒ한국관광공사 포토코리아-강원지사 모먼트스튜디오', '50% 50%'), label: '강원 양양 · 죽도해변', title: '서핑 처음이라면,\n양양 죽도', sub: '얕고, 바닥이 모래인 바다' },
     slides: [
@@ -145,8 +145,8 @@ async function weekCard(s) {
 let CLIM = null;
 async function monthCard(s) {
   const m = s.month, c = document.createElement('canvas'); c.width = 1080; c.height = 1350; const x = c.getContext('2d'); x.fillStyle = '#0b1117'; x.fillRect(0, 0, 1080, 1350);
-  try { const im = await img(m.ph.url); x.filter = 'blur(10px) brightness(.8)'; const k = Math.max(1160 / im.width, 1430 / im.height); x.drawImage(im, 540 - im.width * k / 2, 675 - im.height * k / 2, im.width * k, im.height * k); x.filter = 'none'; } catch { /* */ }
-  x.fillStyle = 'rgba(5,9,14,.66)'; x.fillRect(0, 0, 1080, 1350);
+  try { photo(x, await img(m.ph.url), m.ph.focus); } catch { /* */ }
+  x.fillStyle = 'rgba(0,0,0,.72)'; x.fillRect(0, 0, 1080, 1350);
   mark(x, 67, 81, .85);
   CLIM ||= await (await fetch('/data/climate.json')).json();
   const bins = CLIM[s.spot].a[s.act], mm = [...Array(12)].map((_, i) => { const v = bins.slice(i * 2, i * 2 + 2).filter(v => v != null); return v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length) : 0; });
@@ -154,17 +154,20 @@ async function monthCard(s) {
   x.font = `800 80px ${FONT}`; x.fillStyle = '#fff'; m.title.split('\n').forEach((l, i) => x.fillText(l, 66, 330 + i * 96));
   const top = 330 + (m.title.split('\n').length - 1) * 96;
   x.font = `600 36px ${FONT}`; x.fillStyle = 'rgba(255,255,255,.75)'; x.fillText(m.sub, 72, top + 72);
-  // 12달 네모 칸(4×3): 칸마다 달·비율. 비율이 높을수록 칸이 진한 청록, 짚는 달(hl)은 테두리
-  const X0 = 72, Y0 = top + 150, gap = 18, cw = (936 - gap * 3) / 4, ch = 176;
+  // 12달 표(4×3): 칸 채우기·테두리 없이 글자와 가는 선만. 짚는 달만 흰색, 나머지는 흐리게. 비율 대신 '한 달 중 며칠'
+  const DAYS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+  const X0 = 72, Y0 = top + 170, cw = 936 / 4, rh = 170;
+  for (let r = 0; r <= 3; r++) { x.fillStyle = 'rgba(255,255,255,.28)'; x.fillRect(X0, Y0 + r * rh, 936, 2); }
   mm.forEach((v, i) => {
-    const on = m.hl.includes(i + 1), cx = X0 + (i % 4) * (cw + gap), cy = Y0 + Math.floor(i / 4) * (ch + gap);
-    x.fillStyle = `rgba(53,208,196,${(0.06 + v / 100 * 0.5).toFixed(3)})`; x.beginPath(); x.roundRect(cx, cy, cw, ch, 18); x.fill();
-    if (on) { x.strokeStyle = '#35d0c4'; x.lineWidth = 5; x.beginPath(); x.roundRect(cx + 2.5, cy + 2.5, cw - 5, ch - 5, 16); x.stroke(); }
-    x.font = `700 30px ${FONT}`; x.fillStyle = on ? '#fff' : 'rgba(255,255,255,.7)'; x.fillText(`${i + 1}월`, cx + 24, cy + 50);
-    if (on && m.bandLabel) { x.font = `700 22px ${FONT}`; x.fillStyle = '#35d0c4'; x.textAlign = 'right'; x.fillText(m.bandLabel, cx + cw - 22, cy + 48); x.textAlign = 'left'; }
-    x.font = `800 ${on ? 64 : 56}px ${FONT}`; x.fillStyle = on ? '#fff' : 'rgba(255,255,255,.85)'; x.fillText(`${v}%`, cx + 22, cy + ch - 34);
+    const on = m.hl.includes(i + 1), cx = X0 + (i % 4) * cw, cy = Y0 + Math.floor(i / 4) * rh, d = Math.round(v / 100 * DAYS[i]);
+    x.globalAlpha = on ? 1 : .42;
+    x.font = `600 30px ${FONT}`; x.fillStyle = '#fff'; x.fillText(`${i + 1}월`, cx, cy + 52);
+    x.font = `800 76px ${FONT}`; x.fillText(`${d}`, cx, cy + 140);
+    const w = x.measureText(`${d}`).width; x.font = `700 36px ${FONT}`; x.fillText('일', cx + w + 6, cy + 140);
+    x.globalAlpha = 1;
   });
-  x.font = `600 30px ${FONT}`; x.fillStyle = 'rgba(255,255,255,.65)'; x.fillText('지난 5년 기록입니다. 예보가 아닙니다.', 72, 1270);
+  if (m.note) { x.font = `600 30px ${FONT}`; x.fillStyle = 'rgba(255,255,255,.8)'; x.fillText(m.note, X0, Y0 + 3 * rh + 56); }
+  x.font = `600 30px ${FONT}`; x.fillStyle = 'rgba(255,255,255,.65)'; x.fillText('지난 기록입니다. 예보가 아닙니다.', 72, 1270);
   credit(x, m.ph.author); return c;
 }
 // 내보내기: ?save=1 이면 만든 그림을 이 컴퓨터의 받는 곳(127.0.0.1:4199)으로 보낸다(개발용)
