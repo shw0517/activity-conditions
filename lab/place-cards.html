@@ -33,6 +33,7 @@ const SETS = [
       { k: '한겨울 정상 낮 기온 (12~2월)', v: '영하 5~7°C', c: '바람 때문에 체감은 영하 10~12°C까지 내려갑니다' },
       { k: '챙길 것', v: '아이젠 · 방풍 겉옷 · 장갑', c: '눈이 많이 오면 입산을 막는 날도 있습니다' },
     ] },
+    map: { t: '덕유산 향적봉', d: '전북 무주 · 곤돌라는 무주덕유산리조트에서 탑니다', ll: [127.7465, 35.86], z: 5.9 },
     tags: '#덕유산 #향적봉 #덕유산곤돌라 #상고대 #겨울산행',
     cover: { ph: WM('wm-deog-rime.jpg', 'Jung-Ho Um', 'CC BY-SA 3.0', '30% 50%'), label: '전북 무주 · 덕유산 향적봉', title: '곤돌라 타고 가는\n눈꽃 산, 덕유산', sub: '정상까지 걸어서 20분' },
     slides: [
@@ -52,6 +53,7 @@ const SETS = [
       { k: '파도 좋은 철', v: '가을부터 봄까지', c: '6~8월엔 잔잔한 날이 많습니다' },
       { k: '한겨울 바닷가 기온', v: '영하 5°C ~ 영상 4°C', c: '물에서 나오면 걸칠 두꺼운 겉옷을 챙깁니다' },
     ] },
+    map: { t: '양양 죽도해변', d: '강원 양양 · 동해안 해변입니다', ll: [128.7596, 37.9756], z: 5.9 },
     tags: '#양양서핑 #죽도해변 #겨울서핑 #양양 #서핑',
     cover: { ph: P('img/cards/kto-jukdo-aerial.jpg', 'ⓒ한국관광공사 포토코리아-강원지사 모먼트스튜디오', '50% 50%'), label: '강원 양양 · 죽도해변', title: '겨울이 파도 철,\n양양 죽도', sub: '물은 차갑고, 파도는 좋은 바다' },
     slides: [
@@ -149,6 +151,25 @@ async function photoCard(ph, line, n, total) {
     t.forEach((l, i) => x.fillText(l, 68, tBase + i * 88));
   }
   x.shadowBlur = 0; credit(x, ph.author); return c;
+}
+// 지도 장: OpenFreeMap(OSM) 어두운 지도 + 장소 점. 지도 출처를 카드에 적는다
+async function loadML() { if (window.maplibregl) return; const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.css'; document.head.append(css); await new Promise((r, j) => { const sc = document.createElement('script'); sc.src = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.js'; sc.onload = r; sc.onerror = j; document.head.append(sc); }); }
+async function mapCard(s) {
+  const m = s.map; await loadML();
+  const el = document.createElement('div'); el.style.cssText = 'position:fixed;left:-3000px;top:0;width:540px;height:675px'; document.body.append(el);
+  const map = new maplibregl.Map({ container: el, style: 'https://tiles.openfreemap.org/styles/dark', center: [m.ll[0] + .15, m.ll[1] - .9], zoom: m.z, interactive: false, attributionControl: false, pixelRatio: 2, canvasContextAttributes: { preserveDrawingBuffer: true }, localIdeographFontFamily: '"Apple SD Gothic Neo", sans-serif' });
+  await new Promise(r => map.once('idle', r)); await new Promise(r => setTimeout(r, 400));
+  const c = document.createElement('canvas'); c.width = 1080; c.height = 1350; const x = c.getContext('2d');
+  x.drawImage(map.getCanvas(), 0, 0, 1080, 1350);
+  const q = map.project(m.ll), p = { x: q.x * 2, y: q.y * 2 }; map.remove(); el.remove();
+  const g = x.createLinearGradient(0, 820, 0, 1350); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(.5, 'rgba(0,0,0,.6)'); g.addColorStop(1, 'rgba(0,0,0,.85)'); x.fillStyle = g; x.fillRect(0, 820, 1080, 530);
+  x.fillStyle = 'rgba(53,208,196,.22)'; x.beginPath(); x.arc(p.x, p.y, 46, 0, 7); x.fill();
+  x.fillStyle = '#35d0c4'; x.beginPath(); x.arc(p.x, p.y, 18, 0, 7); x.fill(); x.strokeStyle = '#fff'; x.lineWidth = 5; x.stroke();
+  mark(x, 67, 81, .85);
+  x.shadowColor = 'rgba(0,0,0,.5)'; x.shadowBlur = 16;
+  x.font = `600 38px ${FONT}`; x.fillStyle = 'rgba(255,255,255,.9)'; x.fillText(m.d, 72, 1210);
+  x.font = `800 72px ${FONT}`; x.fillStyle = '#fff'; x.fillText(m.t, 68, 1132);
+  x.shadowBlur = 0; x.font = `400 20px ${FONT}`; x.fillStyle = 'rgba(255,255,255,.55)'; x.textAlign = 'right'; x.fillText('지도 © OpenStreetMap contributors · OpenFreeMap', 1040, 1328); x.textAlign = 'left'; return c;
 }
 async function endCard(d) {
   const [c, x] = await base(d.ph);
@@ -255,6 +276,7 @@ for (const s of SETS) {
   GRADE = OLD ? GRADES.old : GRADES[s.grade];
   const cards = [await coverCard(s.cover)];
   for (const [ph, line] of s.slides) cards.push(await photoCard(ph, line));
+  if (s.map) { try { cards.push(await mapCard(s)); } catch (e) { console.warn('지도 장 실패', e); } }
   try { cards.push(await infoCard(s)); } catch (e) { console.warn('정보 장 실패', e); }
   cards.push(await endCard(s.end));
   for (const [i, c] of cards.entries()) await save(c, `${s.key}/${String(i + 1).padStart(2, '0')}.jpg`);
