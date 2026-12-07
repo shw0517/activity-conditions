@@ -36,12 +36,12 @@ const SETS = [
     tags: '#덕유산 #향적봉 #덕유산곤돌라 #상고대 #겨울산행',
     cover: { ph: WM('wm-deog-rime.jpg', 'Jung-Ho Um', 'CC BY-SA 3.0', '30% 50%'), label: '전북 무주 · 덕유산 향적봉', title: '곤돌라 타고 가는\n눈꽃 산, 덕유산', sub: '정상까지 걸어서 20분' },
     slides: [
-      [P('img/cards/kto-deog-gondola.jpg', 'ⓒ한국관광공사 포토코리아-한국관광공사 이범수', '62% 50%'), '곤돌라를 타면 해발 1,520m 설천봉까지 올라갑니다'],
-      [P('img/cards/kto-deog-hikers.jpg', 'ⓒ한국관광공사 포토코리아-한국관광공사 김지호', '50% 50%'), '정상 향적봉까지는 눈길을 20분 걷습니다'],
-      [WM('wm-deog-ridge.jpg', 'Mg shin', 'CC BY-SA 3.0', '35% 50%'), '정상에 서면 눈 덮인 능선이 발아래로 펼쳐집니다'],
-      [WM('wm-deog-rimetrees.jpg', 'Marcella Astrid', 'CC BY-SA 3.0', '50% 50%'), '춥고 습한 날엔 나뭇가지마다 상고대가 핍니다'],
-      [WM('wm-deog-ranges.jpg', 'Yoo Chung', 'CC BY-SA 2.5', '50% 50%'), '다만 상고대는 날마다 피지 않습니다'],
-      [WM('wm-spikes.jpg', 'HopsonRoad', 'CC BY-SA 4.0', '40% 50%'), '눈 쌓인 길에선 아이젠을 꼭 챙깁니다'],
+      [P('img/cards/kto-deog-gondola.jpg', 'ⓒ한국관광공사 포토코리아-한국관광공사 이범수', '62% 50%'), { t: '곤돌라로 해발 1,520m까지', d: '산 아래 리조트에서 설천봉까지 한 번에 올라갑니다.\n걷지 않고도 정상 바로 아래에 닿는 셈입니다.' }],
+      [P('img/cards/kto-deog-hikers.jpg', 'ⓒ한국관광공사 포토코리아-한국관광공사 김지호', '50% 50%'), { t: '정상까지는 눈길 20분', d: '설천봉에서 향적봉까지는 0.6km 거리입니다.\n길이 험하지 않아 천천히 걸어도 됩니다.' }],
+      [WM('wm-deog-ridge.jpg', 'Mg shin', 'CC BY-SA 3.0', '35% 50%'), { t: '향적봉 1,614m', d: '덕유산에서 가장 높은 봉우리입니다.\n맑은 날엔 눈 덮인 능선이 발아래로 펼쳐집니다.' }],
+      [WM('wm-deog-rimetrees.jpg', 'Marcella Astrid', 'CC BY-SA 3.0', '50% 50%'), { t: '운이 좋으면, 상고대까지', d: '춥고 습한 날엔 안개가 나뭇가지에 얼어붙어\n가지마다 하얗게 핍니다.' }],
+      [WM('wm-deog-ranges.jpg', 'Yoo Chung', 'CC BY-SA 2.5', '50% 50%'), { t: '다만 매일 피지는 않습니다', d: '포근하거나 건조한 날엔 가지가 그대로 드러납니다.\n같은 산도 가는 날에 따라 다릅니다.' }],
+      [WM('wm-spikes.jpg', 'HopsonRoad', 'CC BY-SA 4.0', '40% 50%'), { t: '아이젠은 꼭', d: '설천봉에서 내리면 바로 눈길이 시작됩니다.\n방풍 겉옷과 장갑도 함께 챙깁니다.' }],
     ],
     end: { ph: WM('wm-deog-night.jpg', 'Mg shin', 'CC BY-SA 3.0', '50% 50%'), title: '상고대는\n날을 골라 핍니다', sub: '영하로 춥고 안개 낀 날 잘 생깁니다.\n가는 날 기온·바람은 미리 확인합니다.', cta: '가는 날 기온·바람은' } },
   // 겨울판. 메시지: 겨울이 파도 철. 대신 물이 차가우니 슈트를 맞춰 간다
@@ -55,10 +55,10 @@ const SETS = [
     tags: '#양양서핑 #죽도해변 #겨울서핑 #양양 #서핑',
     cover: { ph: P('img/cards/kto-jukdo-aerial.jpg', 'ⓒ한국관광공사 포토코리아-강원지사 모먼트스튜디오', '50% 50%'), label: '강원 양양 · 죽도해변', title: '겨울이 파도 철,\n양양 죽도', sub: '물은 차갑고, 파도는 좋은 바다' },
     slides: [
-      [P('img/cards/kto-jukdo-pano.jpg', 'ⓒ한국관광공사 포토코리아-한국관광공사 김지호', '55% 50%'), '여름엔 잔잔해서, 처음 서 보는 사람이 많은 바다입니다'],
-      [P('img/cards/kto-jukdo-waves.jpg', 'ⓒ한국관광공사 포토코리아-강원지사 모먼트스튜디오', '50% 50%'), '가을부터 봄까지는 파도가 자주 들어옵니다'],
-      [P('img/cards/kto-jukdo-board.jpg', 'ⓒ한국관광공사 포토코리아-강원지사 모먼트스튜디오', '35% 50%'), '해변 바로 뒤에 서핑 가게와 쉴 곳이 모여 있습니다'],
-      [P('img/cards/kto-jukdo-water.jpg', 'ⓒ한국관광공사 포토코리아-강원지사 모먼트스튜디오', '50% 50%'), '다만 한겨울 바닷물은 10°C 밑으로 내려갑니다'],
+      [P('img/cards/kto-jukdo-pano.jpg', 'ⓒ한국관광공사 포토코리아-한국관광공사 김지호', '55% 50%'), { t: '양양 죽도해변', d: '얕고 바닥이 모래인 바다입니다.\n여름엔 잔잔해서 처음 서 보는 사람이 많습니다.' }],
+      [P('img/cards/kto-jukdo-waves.jpg', 'ⓒ한국관광공사 포토코리아-강원지사 모먼트스튜디오', '50% 50%'), { t: '가을부터는 파도 철', d: '가을부터 봄까지 파도가 자주 들어옵니다.\n여름보다 파도 타기 좋은 날이 많습니다.' }],
+      [P('img/cards/kto-jukdo-board.jpg', 'ⓒ한국관광공사 포토코리아-강원지사 모먼트스튜디오', '35% 50%'), { t: '해변 바로 뒤에', d: '서핑 가게와 쉴 곳이 해변 뒤로 모여 있습니다.' }],
+      [P('img/cards/kto-jukdo-water.jpg', 'ⓒ한국관광공사 포토코리아-강원지사 모먼트스튜디오', '50% 50%'), { t: '다만 물은 차갑습니다', d: '한겨울 바닷물은 10°C 밑으로 내려갑니다.\n슈트 두께를 물 온도에 맞춰 골라야 합니다.' }],
     ],
     end: { ph: P('img/cards/kto-jukdo-pano2.jpg', 'ⓒ한국관광공사 포토코리아-한국관광공사 김지호', '50% 50%'), title: '가는 날\n파도부터 확인합니다', sub: '겨울엔 파도가 큰 날도 많습니다.\n물 온도에 맞는 슈트를 챙깁니다.', cta: '가는 날 파도·바람은' } },
   // 메시지: 차로 닿는 은하수 명소. 다만 철과 날이 맞아야 보인다 (장소 → 전환 → 시기 → 행동)
@@ -135,10 +135,19 @@ async function coverCard(d) {
 }
 async function photoCard(ph, line, n, total) {
   const [c, x] = await base(ph);
-  const g = x.createLinearGradient(0, 700, 0, 1350); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(.45, 'rgba(0,0,0,.55)'); g.addColorStop(1, 'rgba(0,0,0,.85)'); x.fillStyle = g; x.fillRect(0, 700, 1080, 650);
+  const g = x.createLinearGradient(0, 640, 0, 1350); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(.45, 'rgba(0,0,0,.58)'); g.addColorStop(1, 'rgba(0,0,0,.88)'); x.fillStyle = g; x.fillRect(0, 640, 1080, 710);
   mark(x, 67, 81, .85);
-  x.shadowColor = 'rgba(0,0,0,.5)'; x.shadowBlur = 16; x.font = `700 56px ${FONT}`; x.fillStyle = '#fff';
-  wrap(x, line, 930).forEach((l, i, a) => x.fillText(l, 70, 1130 - (a.length - 1 - i) * 76));
+  x.shadowColor = 'rgba(0,0,0,.5)'; x.shadowBlur = 16; x.fillStyle = '#fff';
+  if (typeof line === 'string') {   // 예전 방식: 한 줄
+    x.font = `700 56px ${FONT}`; wrap(x, line, 930).forEach((l, i, a) => x.fillText(l, 70, 1130 - (a.length - 1 - i) * 76));
+  } else {                          // 제목 + 설명(레퍼런스: 큰 제목 아래 작은 설명 두 줄)
+    x.font = `600 38px ${FONT}`; const d = line.d ? wrap(x, line.d, 940) : [];
+    const dTop = 1210 - (d.length - 1) * 58;
+    x.fillStyle = 'rgba(255,255,255,.9)'; d.forEach((l, i) => x.fillText(l, 72, dTop + i * 58));
+    x.font = `800 72px ${FONT}`; x.fillStyle = '#fff'; const t = wrap(x, line.t, 940);
+    const tBase = (d.length ? dTop - 78 : 1180) - (t.length - 1) * 88;
+    t.forEach((l, i) => x.fillText(l, 68, tBase + i * 88));
+  }
   x.shadowBlur = 0; credit(x, ph.author); return c;
 }
 async function endCard(d) {
@@ -254,7 +263,7 @@ for (const s of SETS) {
   cards.forEach((c, i) => { const f = document.createElement('figure'); f.append(c); const cap = document.createElement('figcaption'); cap.textContent = i === 0 ? '표지' : i === cards.length - 1 ? '마지막 장' : `${i + 1}`; f.append(cap); const a = document.createElement('a'); a.textContent = '받기'; a.download = `${s.key}-${String(i + 1).padStart(2, '0')}.jpg`; a.href = '#'; a.onclick = e => { e.preventDefault(); c.toBlob(b => { a.href = URL.createObjectURL(b); a.onclick = null; a.click(); }, 'image/jpeg', .93); }; cap.append(' · ', a); grid.append(f); });
   const capt = document.createElement('div'); capt.className = 'cap';
   const credits = [s.cover.ph, ...s.slides.map(z => z[0]), s.end.ph].map(p => p.author).filter((a, i, arr) => arr.indexOf(a) === i).join(', ');
-  capt.innerHTML = `<b>같이 올릴 글 초안</b>${s.cover.title.replace('\n', ' ')}\n\n${s.slides.map(z => '· ' + z[1]).join('\n')}\n\n${s.end.title.replace('\n', ' ')} ${s.end.sub.replace(/\n/g, ' ')}\n가는 날 날씨는 gonogo.kr 에서 확인할 수 있어요.\n\n📸 ${credits}\n${s.tags}`;
+  capt.innerHTML = `<b>같이 올릴 글 초안</b>${s.cover.title.replace('\n', ' ')}\n\n${s.slides.map(z => '· ' + (typeof z[1] === 'string' ? z[1] : z[1].t + ' — ' + z[1].d.replace(/\n/g, ' '))).join('\n')}\n\n${s.end.title.replace('\n', ' ')} ${s.end.sub.replace(/\n/g, ' ')}\n가는 날 날씨는 gonogo.kr 에서 확인할 수 있어요.\n\n📸 ${credits}\n${s.tags}`;
   sec.append(grid, capt); out.append(sec);
 }
 // 채널 꾸미기: 프로필 사진(원으로 잘림)·하이라이트 커버
