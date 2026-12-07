@@ -167,7 +167,7 @@ function drawSummary() {
         ${fact('timer', '평균 머문 시간', `${secs(w.dn ? w.dsec / w.dn : 0)} <span class="d">7일</span>`)}
         ${fact('device-mobile', '폰으로 본 비율', devSum ? `${pc((dev.find(x => x[0] === 'mobile') || [, 0])[1], devSum)}%` : '아직 없음')}
         ${fact('user-plus', '처음 온 사람', w.uv ? `${pc(w.new, w.uv)}% <span class="d">방문 기기 중</span>` : '아직 없음')}
-        ${fact('arrow-square-in', '검색 페이지 → 지구본', w.spv ? `${pc(w.go, w.spv)}% <span class="d">${nf(w.go)} / ${nf(w.spv)}</span>` : '아직 없음')}
+        ${fact('arrow-square-in', '검색 페이지 → 지구본', w.spv ? `${pc(w.go || 0, w.spv)}% <span class="d">${nf(w.go || 0)} / ${nf(w.spv)}</span>` : '아직 없음')}
       </ul></div>
       <div class="card"><ul class="facts">
         ${fact('tray', '확인 안 한 제보', `<a href="#" data-go="tips">${nf(CNT.tips?.open)}건</a>`)}
