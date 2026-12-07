@@ -25,7 +25,7 @@
   const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const compile = ([ko, t]) => {
     const parts = ko.split(/\{(\d+)\}/), order = []; let re = '^';
-    parts.forEach((s, k) => { if (k % 2) { re += '([\\s\\S]+?)'; order.push(+s); } else re += esc(s); });
+    parts.forEach((s, k) => { if (k % 2) { re += '([\\s\\S]*?)'; order.push(+s); } else re += esc(s); });   // 빈 값도 허용({0}{1} 처럼 붙은 자리)
     return { re: new RegExp(re + '$'), order, t };
   };
   const WD = '일월화수목금토';
@@ -56,6 +56,10 @@
     if (out == null && /[.!?] \S/.test(k)) {   // 여러 문장을 이어 붙인 설명: 문장마다
       const parts = k.split(/(?<=[.!?])\s+(?=\S)/).map(x => tr(x, false));
       if (parts.length > 1 && parts.every(x => !HANG.test(x))) out = parts.join(' ');
+    }
+    if (out == null) {   // 'Asahidake 2 타임랩스 보기'처럼 외국어 이름 + 한국어 꼬리(또는 반대)
+      const m = k.match(/^(.*[^\s가-힣·,()])\s+([가-힣][\s\S]*)$/) || k.match(/^([가-힣][\s\S]*?)\s+([^\s가-힣][^가-힣]*)$/);
+      if (m) { const a2 = tr(m[1], false), b2 = tr(m[2], false); if (!HANG.test(a2 + b2)) out = `${a2} ${b2}`; }
     }
     if (out == null && / · |, /.test(k)) {   // '구름 99% · 보통' 처럼 이어 붙인 글은 조각마다
       const sep = k.includes(' · ') ? ' · ' : ', ', parts = k.split(sep).map(x => tr(x, false));

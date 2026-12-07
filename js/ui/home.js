@@ -1,15 +1,15 @@
 // 첫 화면: 지구본에서 장소를 고르고(찍기·지명·주소·좌표) → 확대 전환 → 판정 카드 → 자세히 보기.
 // 지도 스타일은 하나(positron)를 쓰고 다크는 색만 바꾼다(라이트·다크에서 글씨 배치가 같다).
-import { dayWx, wxCell } from '../engine/wx.js?v=20261207012750';
-import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261207012750';
-import { skillInfo } from '../engine/skill.js?v=20261207012750';
-import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261207012750';
-import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261207012750';
-import { mediaOf, photoStrip, wirePhotos } from './placemedia.js?v=20261207012750';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261207012750';
-import { startTour } from './tour.js?v=20261207012750';
-import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261207012750';
-import { metaPills, statusBanner, noJudge, areaPolygon, navLinks } from './pointmeta.js?v=20261207012750';
+import { dayWx, wxCell } from '../engine/wx.js?v=20261207110501';
+import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261207110501';
+import { skillInfo } from '../engine/skill.js?v=20261207110501';
+import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261207110501';
+import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261207110501';
+import { mediaOf, photoStrip, wirePhotos } from './placemedia.js?v=20261207110501';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261207110501';
+import { startTour } from './tour.js?v=20261207110501';
+import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261207110501';
+import { metaPills, statusBanner, noJudge, areaPolygon, navLinks } from './pointmeta.js?v=20261207110501';
 
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
@@ -223,10 +223,26 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     if (innerWidth >= 760) { const ct = Math.max(300, t + (lg.offsetHeight || 31) + 12); app.style.setProperty('--ctl-top', `${ct}px`); app.style.setProperty('--ctl-origin', `0 ${h.offsetTop - ct}px`); }
   };
   // 설명 줄은 무조건 한 줄, 제목 폭을 넘지 않게(넘으면 글씨를 줄인다). 윗줄도 같은 크기
-  const fitLede = () => { const l = $('.h2-hero .lede'), t = $('.h2-hero h1'), e = $('.h2-hero .eyebrow'); if (!l || !t) return; l.style.fontSize = e.style.fontSize = '';
+  const fitLede = () => { const l = $('.h2-hero .lede'), t = $('.h2-hero h1'), e = $('.h2-hero .eyebrow'); if (!l || !t) return; l.style.fontSize = e.style.fontSize = t.style.fontSize = '';
     const w = el => { const r = document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect().width; };
-    const k = w(t) / w(l); if (k < 1) { const f = `${Math.floor(parseFloat(getComputedStyle(l).fontSize) * k * 10) / 10}px`; l.style.fontSize = e.style.fontSize = f; } };
+    // 제목도 한 줄: 오른쪽 단추(광해 지도 등)와 같은 높이에 걸치면 그 앞까지만 쓰고, 넘치면 글씨를 줄인다(언어마다 길이가 달라서)
+    const tr0 = t.getBoundingClientRect(), lr0 = l.getBoundingClientRect(); let room = (app.getBoundingClientRect().right) - tr0.left - 12;
+    // 제목~설명 줄 높이에 걸친 오른쪽 단추들 앞까지가 쓸 수 있는 폭
+    app.querySelectorAll('.h2-night, .h2-top, .h2-reset:not([hidden]), .h2-locate').forEach(b => { const r = b.getBoundingClientRect(); if (r.width && r.bottom > tr0.top + 4 && r.top < lr0.bottom - 2 && r.left > tr0.left) room = Math.min(room, r.left - tr0.left - 10); });
+    const tw = w(t); if (tw > room && room > 80) t.style.fontSize = `${Math.max(16, Math.floor(parseFloat(getComputedStyle(t).fontSize) * room / tw))}px`;
+    l.style.whiteSpace = l.style.maxWidth = '';
+    const lim = Math.min(w(t), room), k = lim / w(l);
+    if (k < 1) {   // 한 줄로 줄이되 12px 아래로는 안 줄인다. 그래도 길면(긴 언어) 두 줄로 접는다
+      const f0 = parseFloat(getComputedStyle(l).fontSize), f = Math.max(12, Math.floor(f0 * k * 10) / 10);
+      l.style.fontSize = e.style.fontSize = `${f}px`;
+      if (f === 12 && w(l) > lim + 1) { l.style.whiteSpace = 'normal'; l.style.maxWidth = `${Math.round(room)}px`; }
+    } };
   addEventListener('resize', fitLede); document.fonts?.ready.then(fitLede); requestAnimationFrame(fitLede);
+  addEventListener('i18n-ready', () => setTimeout(() => { fitLede(); placeLegend(); }, 30));   // 번역이 글을 바꾼 뒤 다시 맞춤
+  // 제목·설명 글이 바뀌면(번역 등) 다시 맞추고, 단추 자리가 늦게 잡히는 경우를 위해 몇 번 더
+  new MutationObserver(() => requestAnimationFrame(fitLede)).observe($('.h2-hero'), { subtree: true, childList: true, characterData: true });
+  [400, 1200, 3000].forEach(ms => setTimeout(fitLede, ms));
+  if (window.ResizeObserver) { const ro = new ResizeObserver(() => requestAnimationFrame(fitLede)); [$('.h2-night'), $('.h2-hero .lede'), $('.h2-top')].forEach(x => x && ro.observe(x)); }
   addEventListener('resize', placeLegend); document.fonts?.ready.then(placeLegend); if (window.ResizeObserver) new ResizeObserver(() => placeLegend()).observe($('.h2-hero'));
   let nightPick = null;   // null = 종목에 따라 저절로, true/false = 사용자가 고름
   const autoNight = () => acts.length === 1 && acts[0].id === 'astrophoto';
@@ -369,12 +385,14 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     near.forEach((o, k) => mediaOf(o.x.id).then(m => { const ph = m?.photos?.[0], b = el.querySelector(`[data-k="${k}"]`); if (!ph || !b) return; b.classList.add('has-ph'); b.insertAdjacentHTML('afterbegin', `<img src="${esc(ph.url)}" alt="">`); popup?.setMaxWidth?.('320px'); }));
     popup.on('close', () => pauseSpin());
     // 지명: 한국어 → 영어 → 현지 이름 순. 한글·로마자가 아닌 글자(한자·태국어 등)면 영어 이름을 쓴다. 나라는 한국어로.
-    const readable = t => !!t && /^[\p{Script=Hangul}\p{Script=Latin}\d\s.,'’()·&/-]+$/u.test(t);
+    // 다국어판: 그 언어 지명을 먼저 받는다(일본어·중국어판은 한자·가나도 읽을 수 있는 글자로 본다)
+    const GL = window.__lang && window.__lang !== 'ko' ? window.__lang : 'ko';
+    const readable = t => !!t && (GL === 'ja' ? /^[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Latin}\d\s.,'’()·&/ー-]+$/u : GL === 'zh' ? /^[\p{Script=Han}\p{Script=Latin}\d\s.,'’()·&/-]+$/u : GL === 'ko' ? /^[\p{Script=Hangul}\p{Script=Latin}\d\s.,'’()·&/-]+$/u : /^[\p{Script=Latin}\d\s.,'’()·&/-]+$/u).test(t);
     const nameEl = el.querySelector('[data-n]'), subEl = el.querySelector('[data-c]');
     const setName = (n, sub) => { if (!el.isConnected) return; nameEl.classList.remove('wait'); nameEl.textContent = n; if (sub) subEl.textContent = sub; };
-    fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=10&accept-language=ko&namedetails=1&lat=${p0.lat}&lon=${p0.lon}`).then(r => r.json()).then(r => {
+    fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=10&accept-language=${GL === 'zh' ? 'zh-CN' : GL}&namedetails=1&lat=${p0.lat}&lon=${p0.lon}`).then(r => r.json()).then(r => {
       const A = r.address || {}, nd = r.namedetails || {};
-      const n = [nd['name:ko'], A.city, A.county, A.town, A.village, nd['name:en'], A.state, A.region, r.name].find(readable) || nd['name:en'];
+      const n = [nd[`name:${GL}`], A.city, A.county, A.town, A.village, nd['name:en'], A.state, A.region, r.name].find(readable) || nd['name:en'];
       const country = readable(A.country) ? A.country : '';
       if (!n) { setName(country ? `${country} 앞바다·외딴 곳` : '이름 없는 지점'); p0.name = '고른 지점'; return; }
       setName(`${n} 근처`, [readable(A.state) && A.state !== n ? A.state : '', country].filter(Boolean).join(' · '));
@@ -649,7 +667,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     const c = coordOf(s); if (c) { res.hidden = true; return go(c); }
     list([], '주소 찾는 중… (OpenStreetMap)');
     // OSM 주소 검색은 입력 중 자동 검색이 금지라 엔터 때 한 번만 부른다
-    const r = await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&accept-language=ko&q=${encodeURIComponent(s)}`).then(r => r.json()).catch(() => []);
+    const r = await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&accept-language=${window.__lang && window.__lang !== 'ko' ? (window.__lang === 'zh' ? 'zh-CN' : window.__lang) : 'ko'}&q=${encodeURIComponent(s)}`).then(r => r.json()).catch(() => []);
     const n = await names(s);
     list([...r.map(x => ({ kind: 'addr', name: x.display_name.split(',')[0], sub: x.display_name.split(',').slice(1, 4).join(',').trim(), lat: +x.lat, lon: +x.lon })), ...n], '주소·지명 © OpenStreetMap');
   };

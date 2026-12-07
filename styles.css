@@ -1178,7 +1178,7 @@ main > * { animation: none; }
 .h2-night.on .ph { color: #c9b8ff; }
 .h2:not([data-state="globe"]) .h2-night { opacity: 0; pointer-events: none; }
 @media (min-width: 760px) { .h2-night { top: 62px; right: 300px; } }
-@media (max-width: 759px) { .h2-hero .lede { max-width: calc(100% - 112px); } }
+
 
 /* 장소 사진·볼거리 */
 .pm-strip { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 10px -2px 4px; padding: 0 2px; scroll-snap-type: x mandatory; }
@@ -1724,7 +1724,7 @@ button, a, [role="tab"], [role="radio"], .day, .hr { touch-action: manipulation;
 }
 /* 첫 화면 위 줄('01 어디로 갈까요?')은 아래 설명 줄과 같은 크기(PC·모바일 모두 설명 줄을 따라감) */
 .h2-hero .eyebrow, .h2-hero .eyebrow span { font-size: var(--fs-md); line-height: 1.5; }
-.h2-hero .lede { white-space: nowrap; max-width: none !important; }
+.h2-hero .lede { white-space: nowrap; max-width: none; }
 /* 날짜 칸 안 기본 날씨: 날짜 > 하늘 아이콘 > 최고/최저 > 색 막대 > 판정 (카드·쉽게 보기 공통) */
 .hs-days .wx, .ez-days .wx { display: grid; place-items: center; height: 18px; font-style: normal; color: var(--fg-2); }
 .hs-days .wx i, .ez-days .wx i { width: auto; height: auto; background: none; border-radius: 0; transform: none; transition: none; font-size: 17px; }
@@ -1763,3 +1763,6 @@ html.i18n-wait #app { visibility: hidden; }
 .hs-t > .hs-share { position: absolute; top: 14px; right: 30px; width: 30px; height: 30px; margin: 0; border: 0; background: none; color: var(--fg-2); }
 .hs-t > .hs-share .ph { font-size: 20px; }
 .mp.chk { color: var(--fg-2); border-color: var(--line-strong); }
+/* 다국어: 광해 지도 단추 글씨가 길면(스페인어 등) 줄여서 말줄임 */
+.h2-night span { max-width: 30vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (min-width: 760px) { .h2-night span { max-width: 220px; } }
