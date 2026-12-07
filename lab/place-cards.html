@@ -9,7 +9,7 @@ h1{font-size:20px;margin:26px 0 8px}.set{display:grid;grid-template-columns:repe
 figure{margin:0}canvas{width:100%;height:auto;border-radius:10px;display:block}figcaption{font-size:12px;color:#8fa1ae;margin:6px 2px 0}
 .cap{margin-top:16px;padding:16px;border-radius:14px;background:#111a22;border:1px solid #22303b;white-space:pre-wrap;font-size:14px}.cap b{display:block;color:#35d0c4;margin-bottom:6px}
 </style></head><body><main>
-<div class="lab">시안 · 장소 한 편 카드뉴스 (1080×1350) — 사진: 한국관광공사 포토코리아(공공누리 1유형) · Pixabay, 같은 보정</div>
+<div class="lab">시안 · 장소 한 편 카드뉴스 (1080×1350) — 사진: 한국관광공사 포토코리아(공공누리 1유형) · Pixabay · 보정: 바다 쨍하게/밤하늘 약하게 (?grade=0 이면 예전 보정)</div>
 <div id="out">만드는 중…</div>
 </main>
 <script type="module">
@@ -17,7 +17,7 @@ const FONT = '"Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic
 await Promise.all([800, 700, 600, 500].map(w => document.fonts.load(`${w} 40px ${FONT}`).catch(() => {})));
 const P = (url, author, focus) => ({ url, author, focus });
 const SETS = [
-  { name: '미시령 옛길 · 은하수', tags: '#미시령옛길 #울산바위 #은하수 #은하수촬영 #별사진 #설악산',
+  { name: '미시령 옛길 · 은하수', grade: 'night', tags: '#미시령옛길 #울산바위 #은하수 #은하수촬영 #별사진 #설악산',
     cover: { ph: P('img/cards/pb-ulsan-mw-v1.jpg', 'coffeeNwaffle · Pixabay', '50% 60%'), label: '강원 고성·인제 · 미시령 옛길', title: '울산바위 위로\n은하수가 흐르는 길', sub: '차로 닿는 은하수 촬영지' },
     slides: [
       [P('img/places/misiryeong-old-road-1.jpg', 'coffeeNwaffle · Pixabay', '45% 55%'), '6월엔 새벽 2~3시, 은하수가 바위 위로 곧게 서요'],
@@ -28,7 +28,7 @@ const SETS = [
       [P('img/cards/kto-ulsan-dawn.jpg', 'ⓒ한국관광공사 포토코리아-허윤경', '50% 50%'), '가까운 북설악 성인대의 아침'],
     ],
     end: { ph: P('img/cards/pb-ulsan-mw-v1.jpg', 'coffeeNwaffle · Pixabay', '50% 40%'), title: '은하수는 5~8월,\n울산바위 위를 지나요', sub: '은하수 중심이 바위 위를 지나는 계절.\n가는 날 구름과 달빛부터 확인하세요.', cta: '가는 날 구름·달빛 확인하기' } },
-  { name: '양양 죽도해변 · 서핑', tags: '#양양서핑 #죽도해변 #서핑입문 #양리단길 #서핑여행',
+  { name: '양양 죽도해변 · 서핑', grade: 'sea', tags: '#양양서핑 #죽도해변 #서핑입문 #양리단길 #서핑여행',
     cover: { ph: P('img/cards/kto-jukdo-aerial.jpg', 'ⓒ한국관광공사 포토코리아-강원지사 모먼트스튜디오', '50% 50%'), label: '강원 양양 · 죽도해변', title: '서핑 처음이라면,\n양양 죽도해변', sub: '수심이 얕고 바닥이 모래인 입문 해변' },
     slides: [
       [P('img/cards/kto-jukdo-pano.jpg', 'ⓒ한국관광공사 포토코리아-한국관광공사 김지호', '55% 50%'), '죽도정·죽도전망대에 오르면 해변이 한눈에'],
@@ -39,9 +39,14 @@ const SETS = [
     end: { ph: P('img/cards/kto-jukdo-pano2.jpg', 'ⓒ한국관광공사 포토코리아-한국관광공사 김지호', '50% 50%'), title: '파도는 가을부터\n높고 자주 들어와요', sub: '9~10월부터 북동 너울이 들어와요.\n지난 5년엔 11월·1월에 좋은 날이 많았어요.', cta: '가는 날 파도·바람 확인하기' } },
 ];
 const img = src => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src.startsWith('http') ? src : '/' + src; });
+// 보정: 세트마다(바다는 쨍하게, 밤하늘은 조금만). ?grade=0 이면 예전(채도 낮춘) 보정
+const GRADES = { old: { f: 'contrast(1.08) saturate(0.88) brightness(0.95)', ov: 0 }, sea: { f: 'contrast(1.12) saturate(1.25) brightness(1.03)', ov: .16 }, night: { f: 'contrast(1.12) saturate(1.12) brightness(1.0)', ov: .12 } };
+let GRADE = GRADES.old;
 function photo(x, im, focus) {
-  const [fx, fy] = (focus || '50% 50%').split(' ').map(v => parseFloat(v) / 100), k = Math.max(1080 / im.width, 1350 / im.height), w = im.width * k, h = im.height * k;
-  x.filter = 'contrast(1.08) saturate(0.88) brightness(0.95)'; x.drawImage(im, (1080 - w) * fx, (1350 - h) * fy, w, h); x.filter = 'none';
+  const [fx, fy] = (focus || '50% 50%').split(' ').map(v => parseFloat(v) / 100), k = Math.max(1080 / im.width, 1350 / im.height), w = im.width * k, h = im.height * k, X = (1080 - w) * fx, Y = (1350 - h) * fy;
+  x.filter = GRADE.f; x.drawImage(im, X, Y, w, h);
+  if (GRADE.ov) { x.globalCompositeOperation = 'overlay'; x.globalAlpha = GRADE.ov; x.drawImage(im, X, Y, w, h); x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1; }   // 입체감(오버레이 한 겹)
+  x.filter = 'none';
   const v = x.createRadialGradient(540, 640, 320, 540, 640, 900); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.32)'); x.fillStyle = v; x.fillRect(0, 0, 1080, 1350);
 }
 function wrap(x, t, maxW) { const out = []; for (const p of t.split('\n')) { let l = ''; for (const w of p.split(' ')) { const s = l ? l + ' ' + w : w; if (x.measureText(s).width > maxW && l) { out.push(l); l = w; } else l = s; } out.push(l); } return out; }
@@ -92,7 +97,9 @@ async function endCard(d) {
   x.textAlign = 'left'; credit(x, d.ph.author); return c;
 }
 const out = document.getElementById('out'); out.textContent = '';
+const OLD = new URLSearchParams(location.search).get('grade') === '0';
 for (const s of SETS) {
+  GRADE = OLD ? GRADES.old : GRADES[s.grade];
   const cards = [await coverCard(s.cover)];
   for (const [ph, line] of s.slides) cards.push(await photoCard(ph, line));
   cards.push(await endCard(s.end));
