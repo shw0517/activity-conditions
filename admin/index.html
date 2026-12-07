@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>GONOGO 운영</title>
+<style>
+:root{color-scheme:light dark;--bg:#0b1117;--fg:#e8eef2;--fg2:#a9b6c1;--ac:#35d0c4;--line:#22303b;--card:#111a22}
+@media (prefers-color-scheme:light){:root{--bg:#f4f6f5;--fg:#13202a;--fg2:#4d5d69;--ac:#0f8f86;--line:#d5dde2;--card:#fff}}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 system-ui,-apple-system,'Apple SD Gothic Neo',sans-serif}
+main{max-width:860px;margin:0 auto;padding:20px 16px 60px}h1{font-size:22px}h2{font-size:17px;margin:26px 0 8px}
+.item{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px;margin:8px 0}.item.done,.item.hidden{opacity:.55}
+.meta{color:var(--fg2);font-size:13px}.body{white-space:pre-wrap;word-break:break-word;margin:6px 0}
+button{border:1px solid var(--line);background:transparent;color:var(--fg);border-radius:8px;padding:5px 10px;margin-right:6px;cursor:pointer}
+textarea{width:100%;box-sizing:border-box;min-height:110px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--fg);padding:10px;font:inherit}
+img{max-width:180px;max-height:140px;border-radius:8px;margin:4px 6px 0 0;vertical-align:top}a{color:var(--ac)}
+</style></head><body><main>
+<h1>GONOGO 운영</h1>
+<p class="meta">이 페이지는 Cloudflare Access로 잠겨 있어 운영자만 열 수 있어요.</p>
+<h2>공지·업데이트 쓰기</h2>
+<textarea id="nb" placeholder="바뀐 점, 반영한 제보 등"></textarea><p><button id="ns">올리기</button> <span id="nm" class="meta"></span></p>
+<h2>제보함</h2><div id="tips" class="meta">불러오는 중…</div>
+<h2>게시판 글(숨김 포함)</h2><div id="posts" class="meta">불러오는 중…</div>
+</main>
+<script>
+const $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const when = t => new Date(t).toLocaleString('ko-KR');
+const api = (p, o) => fetch('/api/admin/' + p, o).then(r => r.ok ? r.json() : r.text().then(t => { throw new Error(t); }));
+async function load() {
+  try {
+    const { tips } = await api('tips');
+    $('#tips').innerHTML = tips.length ? tips.map(t => `<div class="item ${t.done ? 'done' : ''}"><div class="meta">#${t.id} · ${when(t.created)} · ${esc(t.lang)}${t.place ? ` · <a href="/#/map/p/${encodeURIComponent(t.place)}" target="_blank">${esc(t.place)}</a>` : ''}${t.contact ? ` · 연락처: ${esc(t.contact)}` : ''}</div>
+      <div class="body">${esc(t.body)}</div>${JSON.parse(t.imgs || '[]').map(k => `<a href="/api/admin/orig/${k}" target="_blank" title="원본(위치 포함)"><img src="/api/img/${k}" alt=""></a>`).join('')}
+      <p>${t.done ? '처리함' : `<button data-done="${t.id}">처리함으로</button>`}</p></div>`).join('') : '아직 제보가 없어요.';
+    const { posts } = await api('posts');
+    $('#posts').innerHTML = posts.length ? posts.map(p => `<div class="item ${p.hidden ? 'hidden' : ''}"><div class="meta">#${p.id} · ${p.board} · ${esc(p.nick || '손님')}#${esc(p.tag || '')} · ${when(p.created)}${p.hidden ? (p.hidden === 2 ? ' · 링크 많아 대기' : ' · 숨김') : ''}${p.reports ? ` · 신고 ${p.reports}` : ''}</div>
+      <div class="body">${esc(p.body)}</div>${p.img ? `<a href="/api/admin/orig/${p.img}" target="_blank" title="원본(위치 포함)"><img src="/api/img/${p.img}" alt=""></a>` : ''}
+      <p>${p.hidden ? `<button data-show="${p.id}">보이기</button>` : `<button data-hide="${p.id}">숨기기</button>`}<button data-del="${p.id}">지우기</button></p></div>`).join('') : '아직 글이 없어요.';
+  } catch (e) { $('#tips').textContent = $('#posts').textContent = '불러오지 못했어요: ' + e.message; }
+}
+document.addEventListener('click', async e => {
+  const t = e.target, d = t.dataset;
+  if (d.done) await api(`tips/${d.done}/done`, { method: 'POST' });
+  else if (d.hide) await api(`posts/${d.hide}/hide`, { method: 'POST' });
+  else if (d.show) await api(`posts/${d.show}/show`, { method: 'POST' });
+  else if (d.del) { if (!confirm('지울까요? 되돌릴 수 없어요.')) return; await api(`posts/${d.del}/delete`, { method: 'POST' }); }
+  else return;
+  load();
+});
+$('#ns').onclick = async () => {
+  const body = $('#nb').value.trim(); if (!body) return;
+  try { await api('notice', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ body }) }); $('#nb').value = ''; $('#nm').textContent = '올렸어요'; load(); }
+  catch (e) { $('#nm').textContent = '실패: ' + e.message; }
+};
+load();
+</script></body></html>

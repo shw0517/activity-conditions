@@ -1,0 +1,124 @@
+// '같이 만들기' 화면: 공지·업데이트(운영자) · 오류·피드백 게시판 · 제보하기(운영자에게만 감).
+// 글쓰기는 본문 하나만 필수. 닉네임·비밀번호·사진은 원하는 사람만. 서버는 Cloudflare Pages Functions(/api/*) + D1 + R2.
+// 서버가 아직 준비 안 됐으면(설정 전) '준비 중'으로 보인다.
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const BOARDS = [['notice', '공지·업데이트', 'megaphone-simple'], ['feedback', '오류·피드백', 'chat-circle-dots']];
+const INTRO = 'GONOGO는 여러분과 같이 채워가는 지도입니다. 나만의 혹은 내가 아는 포인트, 틀린 정보, 아이디어 어떤 것이든 편하게 공유해주시면 감사하겠습니다. 정보로 모은 포인트마다 사진이 부족합니다. 직접 찍은 사진을 보내주시면 그 장소에 성함(닉네임)과 함께 게시하겠습니다.';
+const ago = t => { const m = Math.round((Date.now() - t) / 60000); return m < 1 ? '방금' : m < 60 ? `${m}분 전` : m < 1440 ? `${Math.round(m / 60)}시간 전` : `${Math.round(m / 1440)}일 전`; };
+// 기기 표시용 무작위 번호(브라우저에 저장). 서버는 이걸 그대로 믿지 않고 자기 쪽 값과 섞어 짧은 표시를 만든다
+const devId = () => { try { let d = localStorage.getItem('ac:dev'); if (!d) { d = crypto.randomUUID(); localStorage.setItem('ac:dev', d); } return d; } catch { return ''; } };
+
+// 사진: 폰에서 줄이고(긴 변 1600px) 위치 정보 없는 사본을 만든다. 원본(위치 포함)은 운영자만 보는 곳으로 따로 보낸다
+async function shrink(file) {
+  const img = await createImageBitmap(file);
+  const k = Math.min(1, 1600 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+  c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+  return new Promise(r => c.toBlob(r, 'image/jpeg', 0.85));
+}
+async function upload(file) {
+  const fd = new FormData(); fd.append('orig', file); fd.append('pub', await shrink(file), 'photo.jpg');
+  const r = await fetch('/api/upload', { method: 'POST', body: fd }); if (!r.ok) throw new Error(await r.text()); return (await r.json()).key;
+}
+let tsLoaded = null;
+let SITEKEY = '';
+const turnstile = () => (tsLoaded ||= fetch('/api/config').then(r => r.json()).catch(() => ({})).then(c => new Promise(res => { SITEKEY = c.sitekey || ''; if (!SITEKEY) return res(null); const s = document.createElement('script'); s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'; s.onload = () => res(window.turnstile); s.onerror = () => res(null); document.head.appendChild(s); })));
+async function tsToken(box) {
+  const ts = await turnstile(); if (!ts) return '';
+  return new Promise(res => { const id = ts.render(box, { sitekey: SITEKEY, size: 'flexible', appearance: 'interaction-only', callback: t => res(t), 'error-callback': () => res('') }); box.dataset.tsid = id; });
+}
+
+export function renderTogether(main, { icon, board = 'feedback' }) {
+  main.innerHTML = `
+    <section class="tg-hero panel"><p>${esc(INTRO)}</p>
+      <div class="tg-cta"><button class="tg-btn primary" data-tip>${icon('paper-plane-tilt')}제보하기</button><button class="tg-btn" data-write>${icon('pencil-simple-line')}글쓰기</button></div></section>
+    <nav class="tg-tabs" role="tablist">${BOARDS.map(([id, n, ic]) => `<a role="tab" href="#/together/${id}" class="${id === board ? 'on' : ''}" aria-selected="${id === board}">${icon(ic)}${n}</a>`).join('')}</nav>
+    <div class="tg-list" aria-live="polite"><p class="tg-empty">불러오는 중…</p></div>
+    <p class="tg-rules"><a href="#/together/rules">이용 규칙 · 개인정보 처리방침</a></p>`;
+  main.querySelector('[data-tip]').onclick = () => openForm(main, { kind: 'tip', icon });
+  main.querySelector('[data-write]').onclick = () => openForm(main, { kind: 'post', board: board === 'notice' ? 'feedback' : board, icon });
+  load(main, board, icon);
+}
+
+async function load(main, board, icon) {
+  const box = main.querySelector('.tg-list');
+  let data;
+  try { const r = await fetch(`/api/posts?board=${board}`); if (!r.ok) throw 0; data = await r.json(); }
+  catch { box.innerHTML = '<p class="tg-empty">게시판을 준비하고 있습니다. 제보는 조금만 기다려 주세요.</p>'; return; }
+  const posts = data.posts || [];
+  if (!posts.length) { box.innerHTML = board === 'notice' ? '<p class="tg-empty">아직 공지가 없습니다.</p>' : '<p class="tg-empty">첫 의견을 남겨 주세요. 한 줄이면 충분합니다.</p>'; return; }
+  box.innerHTML = posts.map(p => `<article class="tg-post" data-id="${p.id}" lang="${esc(p.lang || '')}">
+      <header><b>${esc(p.nick || '손님')}</b>${p.verified ? icon('seal-check') : ''}<small>#${esc(p.tag || '')}</small><time>${ago(p.created)}</time></header>
+      ${p.place ? `<a class="tg-place" href="#/map/p/${encodeURIComponent(p.place)}">${icon('map-pin')}${esc(p.placeName || p.place)}</a>` : ''}
+      <p class="tg-body" data-noi18n>${esc(p.body)}</p>
+      ${p.img ? `<img class="tg-img" src="/api/img/${encodeURIComponent(p.img)}" alt="" loading="lazy">` : ''}
+      <footer>${(p.lang || 'ko') !== (window.__lang || 'ko') ? `<button class="linkish" data-tr>${icon('translate')}번역 보기</button>` : ''}<button class="linkish" data-rep>신고</button>${p.hasPw ? '<button class="linkish" data-del>지우기</button>' : ''}</footer>
+    </article>`).join('');
+  box.querySelectorAll('.tg-post').forEach(el => {
+    const id = el.dataset.id, body = el.querySelector('.tg-body');
+    el.querySelector('[data-tr]')?.addEventListener('click', async e => {
+      const b = e.currentTarget; b.disabled = true;
+      try { const r = await fetch(`/api/translate?id=${id}&lang=${window.__lang || 'ko'}`); const j = await r.json(); body.textContent = j.text; b.remove(); } catch { b.disabled = false; }
+    });
+    el.querySelector('[data-rep]').onclick = async e => { e.currentTarget.disabled = true; await fetch(`/api/posts/${id}/report`, { method: 'POST' }).catch(() => {}); e.currentTarget.textContent = '신고됨'; };
+    el.querySelector('[data-del]')?.addEventListener('click', async () => {
+      const pw = prompt('글 비밀번호'); if (!pw) return;
+      const r = await fetch(`/api/posts/${id}/delete`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ pw }) });
+      if (r.ok) el.remove(); else alert('비밀번호가 맞지 않습니다.');
+    });
+  });
+}
+
+function openForm(main, { kind, board, icon }) {
+  main.querySelector('.tg-form')?.remove();
+  const tip = kind === 'tip';
+  const f = document.createElement('form'); f.className = 'tg-form panel';
+  f.innerHTML = `<h2>${tip ? '제보하기' : '글쓰기'}</h2>
+    ${tip ? '<p class="tg-note">운영자에게만 전달되고 게시판에는 올라가지 않습니다.</p>' : ''}
+    <textarea name="body" rows="5" required maxlength="4000" placeholder="${tip ? '하고 싶은 말을 편하게 적어 주세요' : '편하게 한 줄 남겨 주세요'}"></textarea>
+    <label class="tg-file">${icon('image')}<span>사진 ${tip ? '(여러 장 가능)' : '(선택)'}</span><input type="file" name="photo" accept="image/*" ${tip ? 'multiple' : ''}></label>
+    <label class="tg-consent" hidden><input type="checkbox" name="consent"> 제가 찍은 사진이고, GONOGO에 이름과 함께 게시하는 데 동의해요. 언제든 내려달라고 할 수 있어요.</label>
+    <details class="tg-more"><summary>${tip ? '답장 받을 연락처 (선택)' : '닉네임·비밀번호 (선택)'}</summary>
+      ${tip ? '<input name="contact" maxlength="120" placeholder="이메일 등. 비워 두어도 됩니다">' : '<input name="nick" maxlength="20" placeholder="닉네임 (비우면 손님)"><input name="pw" type="password" maxlength="40" placeholder="비밀번호 (글 지우기·닉네임 지키기용)">'}</details>
+    <div class="tg-ts"></div>
+    <div class="tg-row"><button type="button" class="linkish" data-cancel>닫기</button><button class="tg-btn primary" type="submit">${tip ? '보내기' : '올리기'}</button></div>
+    <p class="tg-msg" role="status"></p>`;
+  main.querySelector('.tg-hero').after(f);
+  f.querySelector('textarea').focus();
+  const file = f.querySelector('[name=photo]'), consent = f.querySelector('.tg-consent');
+  file.onchange = () => { consent.hidden = !file.files.length; f.querySelector('.tg-file span').textContent = file.files.length ? `사진 ${file.files.length}장` : `사진 ${tip ? '(여러 장 가능)' : '(선택)'}`; };
+  f.querySelector('[data-cancel]').onclick = () => f.remove();
+  f.onsubmit = async e => {
+    e.preventDefault();
+    const msg = f.querySelector('.tg-msg'), btn = f.querySelector('[type=submit]');
+    if (file.files.length && !f.consent.checked) { msg.textContent = '사진을 올리려면 동의에 체크해 주세요.'; return; }
+    btn.disabled = true; msg.textContent = '보내는 중…';
+    try {
+      const token = await tsToken(f.querySelector('.tg-ts'));
+      const imgs = []; for (const x of [...file.files].slice(0, tip ? 6 : 1)) imgs.push(await upload(x));
+      const hashPlace = (location.hash.match(/#\/(?:map\/p|detail|place)\/([^/?]+)/) || [])[1];
+      const payload = { body: f.body.value, imgs, token, dev: devId(), lang: window.__lang || 'ko', place: hashPlace ? decodeURIComponent(hashPlace) : (sessionStorage.getItem('ac:lastPlace') || '') };
+      if (tip) payload.contact = f.contact.value; else Object.assign(payload, { board, nick: f.nick.value, pw: f.pw.value });
+      const r = await fetch(tip ? 'api/tip' : 'api/posts', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(j.error || '보내지 못했습니다');
+      msg.textContent = tip ? '고맙습니다! 운영자에게 전달됐어요.' : '올렸어요.';
+      setTimeout(() => { f.remove(); if (!tip) location.hash = `#/together/${board}`; }, 900);
+      if (!tip) setTimeout(() => window.dispatchEvent(new HashChangeEvent('hashchange')), 950);
+    } catch (err) { msg.textContent = err.message || '보내지 못했습니다'; btn.disabled = false; }
+  };
+}
+
+export function renderRules(main) {
+  main.innerHTML = `<section class="panel tg-doc">
+    <h2>이용 규칙</h2>
+    <ul><li>글은 쓴 사람이 책임집니다. 광고·욕설·남을 해치는 글은 지웁니다.</li>
+    <li>신고가 들어온 글은 먼저 숨기고 운영자가 확인합니다.</li>
+    <li>사진은 직접 찍은 것만 올려 주세요. 저작권은 찍은 분에게 있고, GONOGO는 사이트에 보여 주는 권리만 받습니다. 내려달라고 하시면 바로 내립니다.</li>
+    <li>다른 사람 얼굴이 알아볼 수 있게 나온 사진은 올리지 않거나 흐리게 처리합니다.</li>
+    <li>기록과 의견은 그날 그 사람의 경험입니다. 오늘 상황은 다를 수 있으니 안전 판단의 단독 근거로 쓰지 마십시오.</li></ul>
+    <h2>개인정보 처리방침</h2>
+    <ul><li>회원 가입이 없고 이메일·전화번호를 받지 않습니다. 제보의 연락처 칸은 적은 경우에만 답장에 씁니다.</li>
+    <li>도배·광고를 막으려고 접속 주소(IP)를 알아볼 수 없게 바꾼 값과 기기 표시 값을 30일 동안 보관합니다.</li>
+    <li>사진의 위치 정보는 공개하지 않습니다. 원본은 운영자만 보며 장소 정보를 고치는 데에만 씁니다.</li>
+    <li>글·사진을 내려 달라는 요청은 제보하기로 보내 주시면 바로 처리합니다.</li></ul></section>`;
+}

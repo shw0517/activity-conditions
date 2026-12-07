@@ -399,7 +399,7 @@ figcaption { padding-right: 32px; }
 .photo figcaption a { text-decoration: underline; }
 .hero .photo img { max-height: 220px; border-radius: var(--r-card); }
 .pager { display: flex; justify-content: space-between; }
-.tabbar { grid-template-columns: repeat(3, 1fr); }
+.tabbar { grid-template-columns: repeat(4, 1fr); }
 .list-link { display: flex; align-items: center; gap: 12px; padding: 14px 16px; }
 .list-link > .ph:first-child { font-size: 24px; color: var(--accent); }
 .list-link span { flex: 1; } .list-link b { display: block; } .list-link small { color: var(--fg-3); font-size: var(--fs-sm); }
@@ -1766,3 +1766,33 @@ html.i18n-wait #app { visibility: hidden; }
 /* 다국어: 광해 지도 단추 글씨가 길면(스페인어 등) 줄여서 말줄임 */
 .h2-night span { max-width: 30vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 @media (min-width: 760px) { .h2-night span { max-width: 220px; } }
+/* 같이 만들기(커뮤니티) */
+.tg-hero p { margin: 0 0 14px; line-height: 1.7; color: var(--fg-2); }
+.tg-cta { display: flex; gap: 8px; flex-wrap: wrap; }
+.tg-btn { display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--fg); font-weight: 650; font-size: var(--fs-sm); }
+.tg-btn.primary { background: var(--accent); border-color: var(--accent); color: #04161a; }
+.tg-tabs { display: flex; gap: 6px; margin: 16px 0 10px; }
+.tg-tabs a { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); color: var(--fg-2); font-size: var(--fs-sm); text-decoration: none; }
+.tg-tabs a.on { border-color: var(--accent); color: var(--fg); font-weight: 650; }
+.tg-list { display: grid; gap: 10px; }
+.tg-empty { color: var(--fg-3); text-align: center; padding: 28px 0; }
+.tg-post { padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); }
+.tg-post header { display: flex; align-items: baseline; gap: 6px; font-size: var(--fs-sm); }
+.tg-post header small { color: var(--fg-3); } .tg-post header time { margin-left: auto; color: var(--fg-3); font-size: 12px; }
+.tg-post header .ph { color: var(--accent); align-self: center; }
+.tg-body { margin: 8px 0; white-space: pre-wrap; word-break: break-word; line-height: 1.6; }
+.tg-img { width: 100%; max-height: 360px; object-fit: cover; border-radius: 10px; }
+.tg-place { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--accent); text-decoration: none; }
+.tg-post footer { display: flex; gap: 12px; font-size: 12px; color: var(--fg-3); }
+.tg-form { margin-top: 12px; display: grid; gap: 10px; }
+.tg-form h2 { margin: 0; font-size: 18px; }
+.tg-form textarea, .tg-form input:not([type=checkbox]):not([type=file]) { width: 100%; box-sizing: border-box; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--bg); color: var(--fg); font: inherit; font-size: 16px; }
+.tg-file { display: inline-flex; align-items: center; gap: 6px; color: var(--fg-2); font-size: var(--fs-sm); cursor: pointer; }
+.tg-file input { font-size: 13px; }
+.tg-consent { font-size: 13px; color: var(--fg-2); line-height: 1.5; }
+.tg-more summary { cursor: pointer; color: var(--fg-2); font-size: var(--fs-sm); } .tg-more input { margin-top: 6px; }
+.tg-row { display: flex; justify-content: space-between; align-items: center; }
+.tg-note, .tg-msg { margin: 0; font-size: 13px; color: var(--fg-3); }
+.tg-rules { text-align: center; font-size: 12px; margin: 22px 0 0; } .tg-rules a { color: var(--fg-3); }
+.tg-doc h2 { font-size: 17px; margin: 6px 0; } .tg-doc ul { padding-left: 18px; line-height: 1.7; color: var(--fg-2); }
+.tg-file input { position: absolute; width: 1px; height: 1px; opacity: 0; } .tg-file { position: relative; padding: 8px 12px; border: 1px dashed var(--line-strong); border-radius: 10px; width: fit-content; }
