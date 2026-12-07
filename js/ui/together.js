@@ -54,7 +54,7 @@ async function load(main, board, icon) {
   box.innerHTML = posts.map(p => `<article class="tg-post" data-id="${p.id}" lang="${esc(p.lang || '')}">
       <header><b>${esc(p.nick || '손님')}</b>${p.verified ? icon('seal-check') : ''}<small>#${esc(p.tag || '')}</small><time>${ago(p.created)}</time></header>
       ${p.place ? `<a class="tg-place" href="#/map/p/${encodeURIComponent(p.place)}">${icon('map-pin')}${esc(p.placeName || p.place)}</a>` : ''}
-      <p class="tg-body" data-noi18n>${board === 'notice' && p.body.includes('\n') ? `<b class="tg-title">${esc(p.body.split('\n')[0])}</b>\n${esc(p.body.split('\n').slice(1).join('\n').replace(/^\n+/, ''))}` : esc(p.body)}</p>
+      <p class="tg-body" data-noi18n>${board === 'notice' && p.body.includes('\n') ? `<b class="tg-title">${esc(p.body.split('\n')[0])}</b>${esc(p.body.split('\n').slice(1).join('\n').replace(/^\n+/, ''))}` : esc(p.body)}</p>
       ${p.img ? `<img class="tg-img" src="/api/img/${encodeURIComponent(p.img)}" alt="" loading="lazy">` : ''}
       <footer>${(p.lang || 'ko') !== (window.__lang || 'ko') ? `<button class="linkish" data-tr>${icon('translate')}번역 보기</button>` : ''}<button class="linkish" data-rep>신고</button>${p.hasPw ? '<button class="linkish" data-del>지우기</button>' : ''}</footer>
     </article>`).join('');
