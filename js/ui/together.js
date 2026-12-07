@@ -30,20 +30,25 @@ async function tsToken(box) {
   return new Promise(res => { const id = ts.render(box, { sitekey: SITEKEY, size: 'flexible', appearance: 'interaction-only', callback: t => res(t), 'error-callback': () => res('') }); box.dataset.tsid = id; });
 }
 
-export function renderTogether(main, { icon, board = 'free' }) {
+// compact: 오른쪽 아래 커뮤니티 창용(소개글 없이, 제보·글쓰기 단추는 창 아래 줄에)
+export function renderTogether(main, { icon, board = 'free', compact = false }) {
   main.innerHTML = `
-    <section class="tg-hero panel"><p class="tg-open">${icon('lock-open')}누구나 로그인 없이 바로 쓸 수 있어요</p><p class="tg-intro">${esc(INTRO)}</p><button type="button" class="linkish tg-morebtn" data-more aria-expanded="false">더 보기</button>
-      <div class="tg-cta"><button class="tg-btn primary" data-tip>${icon('paper-plane-tilt')}제보하기</button><button class="tg-btn" data-write>${icon('pencil-simple-line')}글쓰기</button></div></section>
+    ${compact ? '' : `<section class="tg-hero panel"><p class="tg-open">${icon('lock-open')}누구나 로그인 없이 바로 쓸 수 있어요</p><p class="tg-intro">${esc(INTRO)}</p><button type="button" class="linkish tg-morebtn" data-more aria-expanded="false">더 보기</button>
+      <div class="tg-cta"><button class="tg-btn primary" data-tip>${icon('paper-plane-tilt')}제보하기</button><button class="tg-btn" data-write>${icon('pencil-simple-line')}글쓰기</button></div></section>`}
     <nav class="tg-tabs" role="tablist">${BOARDS.map(([id, n, ic]) => `<a role="tab" href="#/together/${id}" class="${id === board ? 'on' : ''}" aria-selected="${id === board}">${icon(ic)}${n}</a>`).join('')}</nav>
     <div class="tg-list" aria-live="polite"><p class="tg-empty">불러오는 중…</p></div>
     <p class="tg-rules"><a href="#/together/rules">이용 규칙 · 개인정보 처리방침</a></p>`;
+  main.classList.toggle('tg-compact', compact);
   const intro = main.querySelector('.tg-intro'), more = main.querySelector('[data-more]');
-  more.onclick = () => { const o = intro.classList.toggle('open'); more.textContent = o ? '접기' : '더 보기'; more.setAttribute('aria-expanded', o); };
-  main.querySelector('[data-tip]').onclick = () => openForm(main, { kind: 'tip', icon });
-  main.querySelector('[data-write]').onclick = () => openForm(main, { kind: 'post', board: board === 'notice' ? 'free' : board, icon });
+  if (more) more.onclick = () => { const o = intro.classList.toggle('open'); more.textContent = o ? '접기' : '더 보기'; more.setAttribute('aria-expanded', o); };
+  main.querySelector('[data-tip]')?.addEventListener('click', () => openWrite(main, { kind: 'tip', board, icon }));
+  main.querySelector('[data-write]')?.addEventListener('click', () => openWrite(main, { kind: 'post', board, icon }));
   load(main, board, icon);
 }
+export const openWrite = (main, { kind, board, icon }) => openForm(main, { kind, board: board === 'notice' ? 'free' : board, icon });
 
+// 글 제목: 첫 줄(길면 말줄임은 CSS가)
+const titleOf = p => String(p.body || '').split('\n').find(x => x.trim()) || '';
 async function load(main, board, icon) {
   const box = main.querySelector('.tg-list');
   let data;
@@ -51,27 +56,38 @@ async function load(main, board, icon) {
   catch { box.innerHTML = '<p class="tg-empty">게시판을 준비하고 있습니다. 제보는 조금만 기다려 주세요.</p>'; return; }
   const posts = data.posts || [];
   if (!posts.length) { box.innerHTML = `<p class="tg-empty">${EMPTY[board] || EMPTY.free}</p>`; return; }
-  box.innerHTML = posts.map(p => `<article class="tg-post" data-id="${p.id}" lang="${esc(p.lang || '')}">
+  // 목록: 한 줄씩(제목 · 쓴 사람 · 시간). 누르면 글 보기
+  box.innerHTML = `<ul class="tg-rows">${posts.map((p, i) => `<li><button type="button" class="tg-rowbtn" data-i="${i}">
+      <span class="tg-t" data-noi18n>${esc(titleOf(p))}</span>
+      <span class="tg-m">${p.img ? icon('image') : ''}${p.place ? icon('map-pin') : ''}<b>${esc(p.nick || '손님')}</b>${p.verified ? icon('seal-check') : ''}<time>${ago(p.created)}</time></span></button></li>`).join('')}</ul>`;
+  box.querySelectorAll('.tg-rowbtn').forEach(b => { b.onclick = () => showPost(main, posts[+b.dataset.i], board, icon); });
+}
+
+// 글 하나 보기: 목록 자리에 펼친다(뒤로 → 목록)
+function showPost(main, p, board, icon) {
+  const box = main.querySelector('.tg-list'), id = p.id, lines = String(p.body || '').split('\n');
+  const t = titleOf(p), rest = lines.slice(lines.indexOf(t) + 1).join('\n').replace(/^\n+/, '');
+  box.innerHTML = `<article class="tg-post" lang="${esc(p.lang || '')}">
+      <button type="button" class="linkish tg-back">${icon('arrow-left')}목록</button>
+      <h3 class="tg-title" data-noi18n>${esc(t)}</h3>
       <header><b>${esc(p.nick || '손님')}</b>${p.verified ? icon('seal-check') : ''}<small>#${esc(p.tag || '')}</small><time>${ago(p.created)}</time></header>
       ${p.place ? `<a class="tg-place" href="#/map/p/${encodeURIComponent(p.place)}">${icon('map-pin')}${esc(p.placeName || p.place)}</a>` : ''}
-      <p class="tg-body" data-noi18n>${board === 'notice' && p.body.includes('\n') ? `<b class="tg-title">${esc(p.body.split('\n')[0])}</b>${esc(p.body.split('\n').slice(1).join('\n').replace(/^\n+/, ''))}` : esc(p.body)}</p>
+      ${rest ? `<p class="tg-body" data-noi18n>${esc(rest)}</p>` : ''}
       ${p.img ? `<img class="tg-img" src="/api/img/${encodeURIComponent(p.img)}" alt="" loading="lazy">` : ''}
-      <footer>${(p.lang || 'ko') !== (window.__lang || 'ko') ? `<button class="linkish" data-tr>${icon('translate')}번역 보기</button>` : ''}<button class="linkish" data-rep>신고</button>${p.hasPw ? '<button class="linkish" data-del>지우기</button>' : ''}</footer>
-    </article>`).join('');
-  box.querySelectorAll('.tg-post').forEach(el => {
-    const id = el.dataset.id, body = el.querySelector('.tg-body');
-    if (body.scrollHeight > 190) { body.classList.add('clamp'); const b = document.createElement('button'); b.type = 'button'; b.className = 'linkish tg-morebtn'; b.textContent = '더 보기';
-      b.onclick = () => { const o = body.classList.toggle('clamp'); b.textContent = o ? '더 보기' : '접기'; }; body.after(b); }
-    el.querySelector('[data-tr]')?.addEventListener('click', async e => {
-      const b = e.currentTarget; b.disabled = true;
-      try { const r = await fetch(`/api/translate?id=${id}&lang=${window.__lang || 'ko'}`); const j = await r.json(); body.textContent = j.text; b.remove(); } catch { b.disabled = false; }
-    });
-    el.querySelector('[data-rep]').onclick = async e => { e.currentTarget.disabled = true; await fetch(`/api/posts/${id}/report`, { method: 'POST' }).catch(() => {}); e.currentTarget.textContent = '신고됨'; };
-    el.querySelector('[data-del]')?.addEventListener('click', async () => {
-      const pw = prompt('글 비밀번호'); if (!pw) return;
-      const r = await fetch(`/api/posts/${id}/delete`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ pw }) });
-      if (r.ok) el.remove(); else alert('비밀번호가 맞지 않습니다.');
-    });
+      <footer>${(p.lang || 'ko') !== (window.__lang || 'ko') ? `<button class="linkish" data-tr>${icon('translate')}번역 보기</button>` : ''}${board !== 'notice' ? '<button class="linkish" data-rep>신고</button>' : ''}${p.hasPw ? '<button class="linkish" data-del>지우기</button>' : ''}</footer>
+    </article>`;
+  (main.closest('.dock-b') || box).scrollIntoView?.({ block: 'start' });
+  const el = box.firstElementChild;
+  el.querySelector('.tg-back').onclick = () => load(main, board, icon);
+  el.querySelector('[data-tr]')?.addEventListener('click', async e => {
+    const b = e.currentTarget; b.disabled = true;
+    try { const r = await fetch(`/api/translate?id=${id}&lang=${window.__lang || 'ko'}`); const j = await r.json(); const [h, ...more] = String(j.text || '').split('\n'); el.querySelector('.tg-title').textContent = h; const bd = el.querySelector('.tg-body'); if (bd) bd.textContent = more.join('\n').replace(/^\n+/, ''); b.remove(); } catch { b.disabled = false; }
+  });
+  el.querySelector('[data-rep]')?.addEventListener('click', async e => { e.currentTarget.disabled = true; await fetch(`/api/posts/${id}/report`, { method: 'POST' }).catch(() => {}); e.currentTarget.textContent = '신고됨'; });
+  el.querySelector('[data-del]')?.addEventListener('click', async () => {
+    const pw = prompt('글 비밀번호'); if (!pw) return;
+    const r = await fetch(`/api/posts/${id}/delete`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ pw }) });
+    if (r.ok) load(main, board, icon); else alert('비밀번호가 맞지 않습니다.');
   });
 }
 
@@ -89,7 +105,8 @@ function openForm(main, { kind, board, icon }) {
     <div class="tg-ts"></div>
     <div class="tg-row"><button type="button" class="linkish" data-cancel>닫기</button><button class="tg-btn primary" type="submit">${tip ? '보내기' : '올리기'}</button></div>
     <p class="tg-msg" role="status"></p>`;
-  main.querySelector('.tg-hero').after(f);
+  const hero = main.querySelector('.tg-hero'); if (hero) hero.after(f); else main.prepend(f);
+  f.scrollIntoView?.({ block: 'start' });
   f.querySelector('textarea').focus();
   const file = f.querySelector('[name=photo]'), consent = f.querySelector('.tg-consent');
   file.onchange = () => { consent.hidden = !file.files.length; f.querySelector('.tg-file span').textContent = file.files.length ? `사진 ${file.files.length}장` : `사진 ${tip ? '(여러 장 가능)' : '(선택)'}`; };

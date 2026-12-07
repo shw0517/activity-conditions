@@ -1,6 +1,7 @@
-// 오른쪽 아래 '커뮤니티' 채팅창: 동그란 단추를 누르면 게시판(같이 만들기와 같은 내용)이 작은 창으로 뜬다.
-// 접기 · 전체 화면 · 같이 만들기 탭으로 가기. 같이 만들기 탭·장소 카드·상세 화면에서는 숨긴다.
-import { renderTogether } from './together.js?v=20261207130340';
+// 오른쪽 아래 '커뮤니티' 채팅창: 단추를 누르면 게시판이 작은 창으로 뜬다(글 목록 한 줄씩 → 눌러서 글 보기).
+// 접기 · 전체 화면 · 같이 만들기 탭으로 가기. 창 아래 줄에 제보하기·글쓰기.
+// 같이 만들기 탭·장소 카드·상세 화면에서는 단추를 숨긴다.
+import { renderTogether, openWrite } from './together.js?v=20261207131219';
 
 export function mountDock(icon) {
   const fab = document.createElement('button');
@@ -12,28 +13,36 @@ export function mountDock(icon) {
       <button type="button" data-full aria-label="전체 화면" title="전체 화면">${icon('arrows-out-simple')}</button>
       <a href="#/together" data-go aria-label="같이 만들기에서 열기" title="같이 만들기에서 열기">${icon('arrow-square-out')}</a>
       <button type="button" data-close aria-label="접기" title="접기">${icon('caret-down')}</button></header>
-    <div class="dock-b"></div>`;
+    <div class="dock-b"></div>
+    <footer class="dock-f"><button type="button" class="tg-btn" data-tip>${icon('paper-plane-tilt')}제보하기</button><button type="button" class="tg-btn primary" data-write>${icon('pencil-simple-line')}글쓰기</button></footer>`;
   document.body.append(fab, win);
   const body = win.querySelector('.dock-b');
   let board = 'free';
-  const show = () => { renderTogether(body, { icon, board }); win.hidden = false; fab.hidden = true; };
+  const draw = () => renderTogether(body, { icon, board, compact: true });
+  const show = () => { draw(); win.hidden = false; fab.hidden = true; };
   const hide = () => { win.hidden = true; win.classList.remove('full'); sync(); };
   fab.onclick = show;
   win.querySelector('[data-close]').onclick = hide;
   win.querySelector('[data-full]').onclick = () => { const f = win.classList.toggle('full'); win.querySelector('[data-full]').innerHTML = icon(f ? 'arrows-in-simple' : 'arrows-out-simple'); };
   win.querySelector('[data-go]').onclick = () => hide();
+  win.querySelector('[data-tip]').onclick = () => openWrite(body, { kind: 'tip', board, icon });
+  win.querySelector('[data-write]').onclick = () => openWrite(body, { kind: 'post', board, icon });
   // 창 안의 게시판 탭은 창 안에서 바꾼다(화면 이동 없이)
   body.addEventListener('click', e => {
     const a = e.target.closest('.tg-tabs a'); if (!a) return;
-    e.preventDefault(); board = (a.getAttribute('href').match(/together\/(\w+)/) || [])[1] || 'free'; renderTogether(body, { icon, board });
+    e.preventDefault(); board = (a.getAttribute('href').match(/together\/(\w+)/) || [])[1] || 'free'; draw();
   });
-  // 자리: 지도 화면은 아래 종목 줄 위, 다른 화면은 아래 메뉴 위
+  // 자리: 단추와 가로로 겹치는 아래쪽 요소(폰 지도 종목 줄·아래 메뉴·지도 출처 단추) 바로 위
   function place() {
     if (fab.hidden) return;
-    const ctl = document.querySelector('.h2-ctl'), tab = document.querySelector('.tabbar');
-    const tops = [ctl, tab].filter(el => el && el.getClientRects().length && getComputedStyle(el).visibility !== "hidden").map(el => el.getBoundingClientRect().top).filter(t => t > innerHeight * 0.4);
-    const top = tops.length ? Math.min(...tops) : innerHeight;
-    fab.style.bottom = `${Math.round(innerHeight - top + 10)}px`;
+    const fr = fab.getBoundingClientRect(), L = fr.left - 8, R = fr.right + 8;
+    const els = [...document.querySelectorAll('.h2-ctl, .tabbar, .maplibregl-ctrl-bottom-right')];
+    const tops = els.filter(el => el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden').map(el => el.getBoundingClientRect())
+      .filter(r => r.width && r.height && r.top > innerHeight * 0.5 && r.left < R && r.right > L).map(r => r.top);
+    const top = tops.length ? Math.min(...tops) : innerHeight - 6;
+    const b = `${Math.round(innerHeight - top + 10)}px`;
+    if (fab.style.bottom !== b) fab.style.bottom = b;
+    win.style.setProperty('--dock-bottom', b);
   }
   function sync() {
     const onTogether = /^#\/together/.test(location.hash);

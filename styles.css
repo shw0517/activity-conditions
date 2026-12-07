@@ -1837,3 +1837,27 @@ html.i18n-wait #app { visibility: hidden; }
 .tg-tabs::-webkit-scrollbar { display: none; }
 .tg-tabs a { flex: none; white-space: nowrap; }
 .tg-title { display: block; font-size: var(--fs-md); margin-bottom: 4px; color: var(--fg); }
+/* 게시판 목록: 한 줄씩(제목 / 쓴 사람·시간), 누르면 글 보기 */
+.tg-rows { list-style: none; margin: 0; padding: 0 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); }
+.tg-rows li + li { border-top: 1px solid var(--line); }
+.tg-rowbtn { width: 100%; display: grid; gap: 3px; padding: 11px 0; border: 0; background: none; color: var(--fg); font: inherit; text-align: left; cursor: pointer; }
+.tg-rowbtn:hover .tg-t { color: var(--accent); }
+.tg-t { font-size: var(--fs-sm); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tg-m { display: flex; align-items: center; gap: 5px; font-size: 12px; color: var(--fg-3); }
+.tg-m b { font-weight: 500; color: var(--fg-2); } .tg-m .ph { font-size: 13px; } .tg-m time { margin-left: 2px; }
+.tg-back { display: inline-flex; align-items: center; gap: 4px; margin: 0 0 8px; text-decoration: none; font-size: 13px; }
+.tg-post h3.tg-title { display: block; margin: 0 0 6px; font-size: 17px; line-height: 1.4; color: var(--fg); }
+/* 커뮤니티 창: 작게, 아래 줄에 제보·글쓰기 */
+.dock-win { grid-template-rows: auto 1fr auto; }
+.dock-f { display: flex; gap: 8px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--surface); }
+.dock-f .tg-btn { flex: 1; justify-content: center; padding: 9px 12px; }
+.tg-compact .tg-tabs { margin: 0 0 8px; gap: 4px; }
+.tg-compact .tg-tabs a { padding: 6px 10px; font-size: 12.5px; gap: 4px; }
+.tg-compact .tg-tabs a .ph { font-size: 14px; }
+.tg-compact .tg-rows { padding: 0 12px; }
+.tg-compact .tg-empty { padding: 18px 0; font-size: 13px; }
+.tg-compact .tg-rules { margin: 10px 0 0; }
+.tg-compact .tg-body { font-size: 14px; }
+.tg-compact .tg-post h3.tg-title { font-size: 15.5px; }
+.tg-compact .tg-form.panel { padding: 14px; }
+@media (min-width: 760px) { .dock-win:not(.full) { bottom: var(--dock-bottom, 20px); } }
