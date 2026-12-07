@@ -1,16 +1,16 @@
 // 첫 화면: 지구본에서 장소를 고르고(찍기·지명·주소·좌표) → 확대 전환 → 판정 카드 → 자세히 보기.
 // 지도 스타일은 하나(positron)를 쓰고 다크는 색만 바꾼다(라이트·다크에서 글씨 배치가 같다).
-import { placeHit } from '../stats.js?v=20261208000942';
-import { dayWx, wxCell } from '../engine/wx.js?v=20261208000942';
-import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261208000942';
-import { skillInfo } from '../engine/skill.js?v=20261208000942';
-import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261208000942';
-import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261208000942';
-import { mediaOf, photoStrip, wirePhotos } from './placemedia.js?v=20261208000942';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261208000942';
-import { startTour } from './tour.js?v=20261208000942';
-import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261208000942';
-import { metaPills, statusBanner, noJudge, areaPolygon, navLinks } from './pointmeta.js?v=20261208000942';
+import { placeHit, placeTime, searchHit } from '../stats.js?v=20261208013740';
+import { dayWx, wxCell } from '../engine/wx.js?v=20261208013740';
+import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261208013740';
+import { skillInfo } from '../engine/skill.js?v=20261208013740';
+import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261208013740';
+import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261208013740';
+import { mediaOf, photoStrip, wirePhotos } from './placemedia.js?v=20261208013740';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261208013740';
+import { startTour } from './tour.js?v=20261208013740';
+import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261208013740';
+import { metaPills, statusBanner, noJudge, areaPolygon, navLinks } from './pointmeta.js?v=20261208013740';
 
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
@@ -459,6 +459,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
   function back() { if (history.state?.home) history.back(); else { history.replaceState(null, '', '#/map'); toGlobe(); } }
   // 장소를 닫아도 지금 보던 확대 상태는 그대로(줌아웃 안 함). 처음 지구본은 구석 지구본 단추로.
   function toGlobe() {
+    placeTime(null);   // 장소별 머문 시간: 지구본으로 돌아가면 끝
     req++; chosen = null; state = 'globe'; app.dataset.state = 'globe'; marker?.remove(); popup?.remove(); setStage(0, { pad: false });
     if (reduce()) map.jumpTo({ pitch: 0, bearing: 0, padding: homePad() }); else map.easeTo({ pitch: 0, bearing: 0, padding: homePad(), duration: 700, easing: easeIO });
     map.once('moveend', () => { map.fire('zoomend'); spinning = !reduce(); spin(); });
@@ -679,6 +680,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     // 등록 장소는 지금 켠 종목과 상관없이 전부 찾는다(종목은 작게 표시)
     const loc = places.filter(p => hay(p).includes(s.toLowerCase())).sort((a, b) => fitsAny(b) - fitsAny(a)).slice(0, 4).map(p => ({ kind: 'spot', name: p.name, sub: [[p.area, p.region].filter(Boolean).join(' · '), (p.acts || []).map(id => activityById(id)?.short).filter(Boolean).join('·')].filter(Boolean).join(' · '), place: p }));
     list(loc, '지명 찾는 중…');
+    searchHit(s, loc.length > 0);   // 사이트 안 검색어(등록 장소가 없으면 '없던 검색어')
     tq = setTimeout(async () => { const n = await names(s); if (q.value.trim() === s) list([...loc, ...n], '지명 © OpenStreetMap (Photon)'); }, 280);
   };
   $('.h2-search').onsubmit = async e => {

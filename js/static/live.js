@@ -1,10 +1,10 @@
 // 검색용 장소 페이지(site/p/<id>/)의 '이번 주 판정' 칸: 들어올 때마다 예보로 새로 계산한다.
 // 페이지가 <script id="spot" type="application/json"> 에 장소 자료를, <section id="live" data-*> 에 언어별 글을 넣어 둔다.
-import { fetchConditions } from '../sources/openmeteo.js?v=20261208000942';
-import { derive, buildDays } from '../engine/engine.js?v=20261208000942';
-import { activityById } from '../activities/index.js?v=20261208000942';
-import { pageHit, hit } from '../stats.js?v=20261208000942';
-import { dayWx } from '../engine/wx.js?v=20261208000942';
+import { fetchConditions } from '../sources/openmeteo.js?v=20261208013740';
+import { derive, buildDays } from '../engine/engine.js?v=20261208013740';
+import { activityById } from '../activities/index.js?v=20261208013740';
+import { pageHit, hit, placeTime } from '../stats.js?v=20261208013740';
+import { dayWx } from '../engine/wx.js?v=20261208013740';
 
 const ICON = { sun: 'sun', part: 'cloud-sun', cloud: 'cloud', fog: 'cloud-fog', rain: 'cloud-rain', snow: 'cloud-snow', storm: 'cloud-lightning' };
 const LV = ['#2bd39a', '#9bd35a', '#f5a524', '#ef5b5b'];
@@ -34,4 +34,5 @@ async function draw(actId) {
 box.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (b) draw(b.dataset.act); });
 draw(box.querySelector('[data-act][aria-pressed="true"]')?.dataset.act || p.acts[0]);
 pageHit('spv', [`sp:${p.id}`]);
+placeTime(p.id);   // 장소 소개 페이지에서 머문 시간
 go.addEventListener('click', () => hit([`go:${p.id}`]));

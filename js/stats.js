@@ -61,13 +61,46 @@ export function pageHit(first, extra = []) {
       if (!localStorage.getItem('ac:first')) { localStorage.setItem('ac:first', '1'); k.push('new'); }
     } catch { /* */ }
     if (once) k.push(`lang:${window.__lang || document.documentElement.lang.slice(0, 2) || 'ko'}`, refKey(), ...srcKey());
-    if (k.length) hit(k.slice(0, 8));
+    try { if (!sessionStorage.getItem('ac:land')) { sessionStorage.setItem('ac:land', '1'); k.push(`land:${landKey(first, extra)}`); } } catch { /* */ }
+    if (k.length) hit(k.slice(0, 9));
     if (extra.length) hit(extra);
   });
 }
+
+// 처음 도착한 곳: 장소 소개 페이지는 그 장소, 앱은 주소(#/...)로 장소·화면 이름
+function landKey(first, extra) {
+  const sp = (extra || []).find(x => x.startsWith('sp:')); if (sp) return 'p:' + sp.slice(3);
+  const h = decodeURIComponent(location.hash || '');
+  const m = h.match(/^#\/(?:map\/p|detail|place)\/([^/?]+)/); if (m) return 'a:' + m[1].toLowerCase().slice(0, 70);
+  const r = (h.match(/^#\/([a-z-]+)/) || [])[1]; return 'r:' + (r || 'home');
+}
+// 사이트 안 검색어: 입력을 멈추고 1.5초 지나면 한 번(같은 말은 한 창에서 한 번). 등록 장소가 하나도 안 걸리면 '없던 검색어'로도 센다
+const asked = new Set(); let qT;
+const qClean = t => String(t || '').toLowerCase().normalize('NFC').replace(/\s+/g, ' ').trim().slice(0, 30);
+export function searchHit(term, foundSpots) {
+  clearTimeout(qT);
+  const t = qClean(term); if (t.length < 2 || /^-?\d/.test(t)) return;   // 한 글자·좌표는 빼기
+  qT = setTimeout(() => { if (asked.has(t)) return; asked.add(t); hit([`q:${t}`, ...(foundSpots ? [] : [`qn:${t}`])]); }, 1500);
+}
+// 장소별 머문 시간: 장소를 연 뒤 화면이 보이던 시간을, 다른 장소로 가거나 떠날 때 한 번 보낸다
+let pdId = null, pdT = 0, pdAcc = 0;
+function pdFlush() {
+  if (!pdId) return; if (pdT) { pdAcc += Date.now() - pdT; pdT = 0; }
+  const sec = Math.round(pdAcc / 1000), id = pdId; pdId = null; pdAcc = 0;
+  if (sec >= 2) hit([`pdur:${id}`], { s: Math.min(sec, 1800) });
+}
+export function placeTime(id) {
+  if (id === pdId) return; pdFlush();
+  if (!id || String(id).startsWith('pt:')) return;
+  pdId = String(id).toLowerCase(); pdAcc = 0; pdT = document.visibilityState === 'visible' ? Date.now() : 0;
+}
+document.addEventListener('visibilitychange', () => { if (!pdId) return; if (document.visibilityState === 'hidden') pdFlush(); else pdT = Date.now(); });
+addEventListener('pagehide', pdFlush);
 // 장소 카드를 연 횟수(+ 그때 종목): 같은 장소는 한 번 열린 동안 한 번만
 const opened = new Set();
 export function placeHit(id, act) {
-  if (!id || String(id).startsWith('pt:') || opened.has(id)) return;
+  if (!id || String(id).startsWith('pt:')) return;
+  if (opened.has(id)) { placeTime(id); return; }
   opened.add(id); hit([`place:${id}`, ...(act ? [`act:${act}`] : [])]);
+  placeTime(id);
 }

@@ -1928,3 +1928,6 @@ html.i18n-wait #app { visibility: hidden; }
 .tg-post { border: 0; background: none; padding: 12px 2px; border-radius: 0; }
 .tg-empty { padding: 28px 0; }
 .tg-compact .tg-tabs { padding-top: 8px; }
+
+.foot .nostat-note { font-size: 11px; opacity: .7; }
+.foot .nostat-note a { color: inherit; }

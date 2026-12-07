@@ -76,7 +76,8 @@ const DUR = [['lt10', '10초 미만'], ['lt30', '10~30초'], ['lt60', '30초~1�
 let REGION = null; try { REGION = new Intl.DisplayNames(['ko'], { type: 'region' }); } catch { /* */ }
 const country = c => { try { return REGION?.of(c.toUpperCase()) || c.toUpperCase(); } catch { return c.toUpperCase(); } };
 let NAMES = {};
-const named = fetch('/data/spots.json').then(r => r.json()).then(S => { NAMES = Object.fromEntries(S.map(s => [s.id, s.name])); }).catch(() => {});
+let CHECKED = {};
+const named = fetch('/data/spots.json').then(r => r.json()).then(S => { S = Array.isArray(S) ? S : S.spots || []; NAMES = { anbandegi: '강릉 안반데기', 'jeju-munseom': '제주 서귀포 문섬', 'jeju-hwasun': '제주 화순 금모래', moalboal: '세부 모알보알', balicasag: '보홀 발리카삭', tulamben: '발리 툴람벤', kohtao: '꼬따오', ...Object.fromEntries(S.map(s => [s.id, s.name])) }; CHECKED = Object.fromEntries(S.filter(s => s.checked).map(s => [s.id, s.checked])); }).catch(() => {});
 const ACTN = { diving: '프리다이빙', scuba: '스쿠버', astrophoto: '별 사진', surf: '서핑', drone: '드론', camping: '캠핑', hike: '등산', fishing: '낚시', paraglide: '패러글라이딩', skydive: '스카이다이빙', aviation: '경비행기' };
 
 // 들어온 곳 종류
@@ -111,6 +112,9 @@ function demoRows() {
     DUR.forEach(([b], j) => R('dur:' + b, base * [.25, .2, .18, .2, .12, .05][j]));
     ['surf', 'astrophoto', 'diving', 'hike'].forEach((a, j) => R('act:' + a, base / (j + 2)));
     R('src:threads', base * .1); R('share:link', base * .05); R('share:card', base * .03);
+    [['울릉도', .06], ['제주 문섬', .04], ['속초 다이빙', .03]].forEach(([q, f]) => R('q:' + q, base * f)); R('qn:울릉도', base * .05); R('qn:거문도 낚시', base * .02);
+    ids.forEach((id, j) => { R('land:a:' + id, base / (j + 6)); R('pdn:' + id, base / (j + 5)); R('pdsec:' + id, base / (j + 5) * (40 + j * 15)); }); R('land:r:home', base * .3); R('land:p:munseom', base * .1);
+    R('nf', base * .02); R('nfp:/community', base * .01); R('nfp:/old-page', base * .01);
     for (let h = 0; h < 24; h++) R('hr:' + String(h).padStart(2, '0'), base / 24 * (0.4 + Math.sin((h - 6) / 24 * Math.PI * 2) * .5 + .6));
   }
   return { rows, cnt: { boards: [{ board: 'notice', n: 6 }, { board: 'free', n: 3 }], tips: { n: 2, open: 1 }, hidden: { n: 0 }, reported: { n: 0 }, recent: { n: 4 }, tipsRecent: { n: 2 } } };
@@ -192,6 +196,13 @@ const METRICS = [
   ['spv', '검색 페이지 방문', t => t.spv || 0],
   ['go', '검색 → 지구본', t => t.go || 0],
 ];
+const landName = k => { const [t, ...r] = k.split(':'), id = r.join(':'); return t === 'r' ? ({ home: '첫 화면(지도)', together: '같이 만들기', map: '지도', acts: '활동', world: '나라별' }[id] || `화면: ${id}`) : `${NAMES[id] || id}${t === 'p' ? ' (소개 페이지)' : ''}`; };
+// 점검 우선순위: 이 기간 카드 열림 × 확인일부터 지난 날. 위에서부터 다시 확인
+function checkPriority(t) {
+  const today = Date.parse(DAY(0)), rows = [];
+  for (const [id, n] of sumBy(t, 'place')) { const c = CHECKED[id]; if (!c) continue; const days = Math.max(0, Math.round((today - Date.parse(c)) / 864e5)); rows.push([`${NAMES[id] || id} · 확인 ${c} (${days}일 전) · 열림 ${n}`, n * Math.max(1, days)]); }
+  return rows.sort((a, b) => b[1] - a[1]);
+}
 function drawStats() {
   let [a, b, prevLabel] = RANGES[RANGE];
   if (a == null) a = Math.max(0, Math.round((Date.parse(DAY(0)) - Date.parse(FIRST)) / 864e5));
@@ -199,7 +210,7 @@ function drawStats() {
   const tiles = METRICS.map(([id, name, f, fmt]) => `<button class="tile ${id === METRIC ? 'on' : ''}" data-m="${id}"><small>${name}</small><b>${(fmt || nf)(f(cur))}</b>${prev ? delta(f(cur), f(prev), prevLabel) : '<span class="d">전체 기간</span>'}${id === 'go' && cur.spv ? ` <span class="d">· ${pc(cur.go, cur.spv)}% 이동</span>` : ''}</button>`).join('');
   const sub = RANGE === 'today' ? '오늘' : RANGE === 'yesterday' ? '어제' : RANGE === 'all' ? '전체' : `최근 ${span}일`;
   const L = (id, title, rows, fmt) => { const max = Math.max(1, ...rows.map(r => r[1])), tot = rows.reduce((s, r) => s + r[1], 0);
-    return `<div class="card list"><h3>${title}<span>${sub}</span></h3>${rows.length ? rows.slice(0, 10).map(([k, n]) => `<div class="row"><div class="bar" style="width:${Math.max(2, n / max * 100)}%"></div><span title="${esc(k)}">${esc(k)}</span><em>${(fmt || nf)(n)}<small>${pc(n, tot)}%</small></em></div>`).join('') : '<p class="empty">아직 숫자가 없어요</p>'}</div>`; };
+    return `<div class="card list"><h3>${title}<span>${sub}</span></h3>${rows.length ? rows.slice(0, 10).map(([k, n]) => `<div class="row"><div class="bar" style="width:${Math.max(2, n / max * 100)}%"></div><span title="${esc(k)}">${esc(k)}</span>${fmt === 'none' ? '' : `<em>${(fmt || nf)(n)}${fmt === secs ? '' : `<small>${pc(n, tot)}%</small>`}</em>`}</div>`).join('') : '<p class="empty">아직 숫자가 없어요</p>'}</div>`; };
   const b2 = Object.fromEntries((CNT.boards || []).map(x => [x.board, x.n]));
   $('#statbody').innerHTML = `<div class="card"><div class="tiles">${tiles}</div>
       <div class="chart" id="statchart"><p class="ttl">${single ? '시간대별 방문 (한국 시간)' : '날짜별'}</p><svg></svg><div class="tip"></div></div>
@@ -216,6 +227,13 @@ function drawStats() {
       ${L('cc', '나라', sumBy(cur, 'cc').map(([k, n]) => [country(k), n]))}
       ${L('lang', '언어', sumBy(cur, 'lang').map(([k, n]) => [LANG[k] || k, n]))}
       ${L('share', '공유 버튼', [['링크 공유', cur['share:link'] || 0], ['판정 카드 이미지', cur['share:card'] || 0]].filter(r => r[1]))}
+      ${L('qn', '찾았는데 등록 장소가 없던 검색어 (추가할 장소 후보)', sumBy(cur, 'qn'))}
+      ${L('q', '사이트 안 검색어', sumBy(cur, 'q'))}
+      ${L('land', '처음 도착한 곳', sumBy(cur, 'land').map(([k, n]) => [landName(k), n]))}
+      ${L('pd', '장소별 평균 머문 시간', sumBy(cur, 'pdn').filter(([, n]) => n >= 1).map(([id, n]) => [NAMES[id] || id, (cur['pdsec:' + id] || 0) / n]).sort((x, y) => y[1] - x[1]), secs)}
+      ${L('hr', '시간대 (한국 시간, 페이지 열림)', Array.from({ length: 24 }, (_, h) => [`${h}시`, cur['hr:' + String(h).padStart(2, '0')] || 0]).filter(r => r[1]).sort((x, y) => y[1] - x[1]))}
+      ${L('nfp', `없는 주소로 온 횟수 (404 · 합계 ${nf(cur.nf || 0)})`, sumBy(cur, 'nfp'))}
+      ${L('chk', '점검 우선순위 (많이 보는데 확인한 지 오래된 곳)', checkPriority(cur), 'none')}
       <div class="card list"><h3>같이 만들기<span>전체</span></h3>${[['확인 안 한 제보', CNT.tips?.open], ['전체 제보', CNT.tips?.n], ['신고 받은 글', CNT.reported?.n], ['숨긴 글', CNT.hidden?.n], ...Object.entries(BOARD).map(([k, n]) => [`${n} 글`, b2[k]])].map(([k, n]) => `<div class="row"><span>${k}</span><em>${nf(n)}</em></div>`).join('')}</div>
     </div>
     <p class="note">IP·쿠키·위치 없이 하루 합계 숫자만 셉니다(나라·폰/PC도 합계만). 검색 로봇은 빼고 셉니다. '방문자'는 같은 기기가 하루에 여러 번 와도 한 명으로 셉니다(여러 날 온 사람은 날마다 한 명). 같은 창에서 새로고침한 건 페이지 열림에도 한 번만, 화면이 2초 넘게 보였을 때만 셉니다. 스레드 등에 올리는 링크 끝에 <code>?s=threads</code> 처럼 꼬리표를 붙이면 '공유 링크 꼬리표'에 따로 잡혀요.</p>`;
