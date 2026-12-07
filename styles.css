@@ -1681,14 +1681,18 @@ button, a, [role="tab"], [role="radio"], .day, .hr { touch-action: manipulation;
 .hs-acts { display: flex; align-items: stretch; } .hs-acts .hs-go { flex: 1 1 auto; } .hs-acts .hs-cmp { flex: 0 0 auto; }
 .hs-acts:has(> .hs-nav:only-child) .hs-nav summary { padding: 10px 16px; }
 /* 길찾기 자리: 카드는 별 아래 오른쪽, 상세는 표식 줄 오른쪽 끝 */
-.hs-t > .hs-nav { position: absolute; right: -4px; top: 58px; }
+/* 길찾기: 주소 줄(sub) 오른쪽 같은 줄에 흐름대로 둔다(절대 위치면 아래 종목 줄과 겹침) */
+.hs-t:has(> .hs-nav) { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 8px; align-items: end; }
+.hs-t:has(> .hs-nav) > * { grid-column: 1 / -1; }
+.hs-t:has(> .hs-nav) > .sub { grid-column: 1; }
+.hs-t > .hs-nav { position: relative; grid-column: 2; margin: 6px -4px 0 0; }
 .hs-t > .hs-nav summary, .d-meta .hs-nav summary { padding: 6px 12px; height: auto; font-size: 12.5px; border-radius: 999px; gap: 4px; }
 .hs-t > .hs-nav > div { bottom: auto; top: calc(100% + 6px); left: auto; right: 0; }
 .d-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .d-meta .hs-nav { margin-left: 4px; }
 .d-meta .hs-nav > div { bottom: auto; top: calc(100% + 6px); left: 0; right: auto; }
 .hs-nav summary .ph { font-size: 14px; color: var(--accent); }
-.hs-t:has(> .hs-nav) .hs-tags { margin-right: 88px; }   /* 길찾기 단추와 알약이 겹치지 않게 */
+
 /* 내 위치 단추: 지구본 단추 바로 아래 */
 .h2-locate { position: absolute; z-index: 6; right: 12px; top: calc(190px + env(safe-area-inset-top)); width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: var(--glass); border: 1px solid var(--line-strong); color: var(--fg); backdrop-filter: blur(12px); }
 .h2-locate .ph { font-size: 20px; }

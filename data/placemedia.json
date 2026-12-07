@@ -27385,5 +27385,151 @@
     "src": "kto"
    }
   ]
+ },
+ "anbandegi": {
+  "highlights": [
+   {
+    "t": "해발 약 1,100m 고원 · 빛공해가 적은 은하수 명소",
+    "src": "https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=72ab38bd-1e4d-414a-b843-3873c4203f82"
+   },
+   {
+    "t": "끝없는 고랭지 배추밭과 능선 위 풍력발전기",
+    "src": "https://bf.gn.go.kr/home/kor/M118973891/tourist/place/edit.do?act=detail&idx=cb00d1a0008a85e71a41b8741facbffe874b200743aaa1c3b892b919b8ce9504"
+   },
+   {
+    "t": "멍에전망대·일출전망대에서 별 보기",
+    "src": "https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=780b1047-0232-415e-89d2-d7707f87325c"
+   },
+   {
+    "t": "8월 초록 배추밭 · 8월 초중순 운해",
+    "src": "https://www.artsnculture.com/news/articleView.html?idxno=5004"
+   }
+  ],
+  "season": {
+   "t": "은하수 4~8월 (4월 새벽 2~3시 → 7~8월 해 진 뒤) · 보름 전후는 피하기",
+   "src": "https://www.joongang.co.kr/article/22810683"
+  },
+  "photos": [
+   {
+    "url": "img/places/gangneung-anbandeogi-k2.jpg",
+    "page": "https://tong.visitkorea.or.kr/cms2/website/58/2775758.jpg",
+    "author": "한국관광공사 포토코리아-강원지사 모먼트스튜디오",
+    "license": "공공누리 제1유형",
+    "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+    "caption": "안반데기",
+    "focus": "50% 50%",
+    "src": "kto"
+   },
+   {
+    "url": "img/places/anbandegi-1.jpg",
+    "page": "https://pixabay.com/photos/anbandegi-gangneung-korea-4959758/",
+    "author": "YHBae",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "해 질 녘 안반데기 배추밭과 풍력발전기(겨울)",
+    "focus": "65% 50%",
+    "src": "pixabay"
+   },
+   {
+    "url": "img/places/anbandegi-2.jpg",
+    "page": "https://pixabay.com/photos/anbandegi-gangneung-fog-2431163/",
+    "author": "02kim_",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "안개 낀 아침 안반데기",
+    "focus": "50% 60%",
+    "src": "pixabay"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/20200711_162940_items_places_in_south_korea_IMG_3402.jpg/960px-20200711_162940_items_places_in_south_korea_IMG_3402.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:20200711_162940_items_places_in_south_korea_IMG_3402.jpg",
+    "author": "Choi Kwang-mo",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "caption": "안반데기 고랭지 배추밭과 풍력발전기(7월, 흐린 날)",
+    "km": 0.4,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "img/places/gangneung-anbandeogi-k3.jpg",
+    "page": "https://tong.visitkorea.or.kr/cms2/website/26/2775726.jpg",
+    "author": "한국관광공사 포토코리아-강원지사 모먼트스튜디오",
+    "license": "공공누리 제1유형",
+    "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+    "caption": "안반데기",
+    "focus": "50% 50%",
+    "src": "kto"
+   },
+   {
+    "url": "img/places/gangneung-anbandeogi-k4.jpg",
+    "page": "https://tong.visitkorea.or.kr/cms2/website/53/2775753.jpg",
+    "author": "한국관광공사 포토코리아-강원지사 모먼트스튜디오",
+    "license": "공공누리 제1유형",
+    "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+    "caption": "안반데기",
+    "focus": "50% 50%",
+    "src": "kto"
+   },
+   {
+    "url": "img/places/gangneung-anbandeogi-k1.jpg",
+    "page": "https://tong.visitkorea.or.kr/cms2/website/27/1964027.jpg",
+    "author": "한국관광공사 포토코리아-한국관광공사 김지호",
+    "license": "공공누리 제1유형",
+    "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+    "caption": "안반데기",
+    "focus": "50% 50%",
+    "src": "kto"
+   }
+  ]
+ },
+ "jeju-munseom": {
+  "highlights": [
+   {
+    "t": "연산호(수지맨드라미) 대규모 군락 · 천연기념물 지정 해역",
+    "src": "https://www.yna.co.kr/view/AKR20190821126500056"
+   },
+   {
+    "t": "화산암 수직 직벽을 따라 내려가는 다이빙",
+    "src": "https://divetokorea.com/sites/site-jeju-munseom"
+   },
+   {
+    "t": "자리돔·전갱이 떼의 군무",
+    "src": "https://www.yna.co.kr/view/AKR20190821126500056"
+   },
+   {
+    "t": "흰동가리(니모)와 큰산호말미잘 공생",
+    "src": "https://brunch.co.kr/@greendodari/23"
+   },
+   {
+    "t": "새끼섬 쪽 수중 안내 로프가 있어 따라 내려가기 쉬움",
+    "src": "https://brunch.co.kr/@greendodari/23"
+   }
+  ],
+  "season": {
+   "t": "가을(9~10월) 시야 가장 좋음 · 수온 여름 약 25°C, 겨울 약 15°C",
+   "src": "https://divetokorea.com/sites/site-jeju-munseom"
+  },
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Beomseom_Island.jpg/960px-Beomseom_Island.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Beomseom_Island.jpg",
+    "author": "Alex Brown from Cambridge, United Kingdom",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "caption": "같은 서귀포 앞바다 범섬 쪽을 본 유람선 위 풍경(촬영 위치는 이곳에서 약 0.8km)",
+    "km": 0.8,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Nomura_jellyfish_2009_Korea_a.jpg/960px-Nomura_jellyfish_2009_Korea_a.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Nomura_jellyfish_2009_Korea_a.jpg",
+    "author": "Janne Hellsten (nurpax) from Helsinki, Finland",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "caption": "문섬 새끼섬 앞 수중에서 찍은 노무라입깃해파리(2009년, 해파리가 몰린 해의 모습)",
+    "km": 2.3,
+    "focus": "50% 50%"
+   }
+  ]
  }
 }
