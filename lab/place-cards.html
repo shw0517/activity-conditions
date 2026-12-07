@@ -27,7 +27,12 @@ const SETS = [
   // 메시지: 차로 닿는 은하수 명소. 다만 철과 날이 맞아야 보인다 (장소 → 전환 → 시기 → 행동)
   { key: 'misiryeong-milkyway', spot: 'misiryeong-old-road', act: 'astrophoto', place: '미시령 옛길', actName: '은하수 촬영', name: '미시령 옛길 · 은하수', grade: 'night',
     week: P('img/places/misiryeong-old-road-1.jpg', 'coffeeNwaffle · Pixabay', '50% 50%'),
-    month: { ph: P('img/places/misiryeong-old-road-1.jpg', 'coffeeNwaffle · Pixabay', '50% 50%'), title: '은하수 철에는\n맑은 밤이 드뭅니다', sub: '■ 한 칸 = 별 찍기 좋았던 밤 하루 · 지난 5년 평균', pair: [[1, '1월'], [7, '7월 · 은하수 철']] },
+    info: { ph: P('img/places/misiryeong-old-road-1.jpg', 'coffeeNwaffle · Pixabay', '50% 50%'), title: '가기 전에\n알아 두면 좋은 것', foot: '별 시각: 미시령 좌표 계산 · 기온: 2021~2025년 평균(Open-Meteo)', rows: [
+      { k: '은하수 철', v: '5~8월', c: '은하수 가운데 밝은 부분이 남쪽 하늘에 섭니다' },
+      { k: '가장 높이 서는 시각', v: '5월 새벽 3시 · 6월 새벽 1시\n7월 밤 11시 · 8월 밤 9시', c: '달마다 두 시간쯤 빨라집니다' },
+      { k: '한여름 밤 고개 기온', v: '15~20°C', c: '5월 밤은 10°C 안팎이라 두꺼운 겉옷을 챙깁니다' },
+      { k: '달', v: '그믐 앞뒤 일주일', c: '달이 밝으면 은하수가 묻힙니다' },
+    ] },
     tags: '#미시령옛길 #울산바위 #은하수 #은하수촬영 #별사진',
     cover: { ph: P('img/cards/pb-ulsan-mw-v1.jpg', 'coffeeNwaffle · Pixabay', '50% 60%'), label: '강원 고성·인제 · 미시령 옛길', title: '울산바위 위로\n은하수가 흐르는 길', sub: '차로 닿는 은하수 촬영지' },
     slides: [
@@ -37,11 +42,16 @@ const SETS = [
       [P('img/cards/kto-ulsan-snow.jpg', 'ⓒ한국관광공사 포토코리아-차선자', '50% 50%'), '겨울에는 눈을 덮어씁니다'],
       [P('img/cards/kto-ulsan-cloud.jpg', 'ⓒ한국관광공사 포토코리아-신윤철', '70% 50%'), '하지만 구름이 걸리면, 바위도 별도 보이지 않습니다'],
     ],
-    end: { ph: P('img/cards/pb-ulsan-mw-v1.jpg', 'coffeeNwaffle · Pixabay', '50% 40%'), title: '그래서\n날이 중요합니다', sub: '은하수는 5~8월.\n그중 맑은 밤을 골라 가야 합니다.', cta: '가는 날 구름·달빛은' } },
+    end: { ph: P('img/cards/pb-ulsan-mw-v1.jpg', 'coffeeNwaffle · Pixabay', '50% 40%'), title: '5~8월, 달 없는\n맑은 밤에 갑니다', sub: '장마철인 6~7월엔 맑은 밤이 적습니다.\n가는 날 구름과 달은 미리 확인합니다.', cta: '가는 날 구름·달빛은' } },
   // 메시지: 처음 서핑하기 좋은 바다. 다만 파도는 날마다 다르니 날을 골라야 한다
   { key: 'jukdo-surf', spot: 'jukdo-yangyang', act: 'surf', place: '양양 죽도해변', actName: '서핑', name: '양양 죽도해변 · 서핑', grade: 'sea',
     week: P('img/cards/kto-jukdo-waves.jpg', 'ⓒ한국관광공사 포토코리아-강원지사 모먼트스튜디오', '50% 50%'),
-    month: { ph: P('img/cards/kto-jukdo-waves.jpg', 'ⓒ한국관광공사 포토코리아-강원지사 모먼트스튜디오', '50% 50%'), title: '여름에는\n파도 좋은 날이 적습니다', sub: '■ 한 칸 = 서핑할 만했던 날 하루 · 지난 5년 평균', pair: [[1, '1월'], [7, '7월']] },
+    info: { ph: P('img/cards/kto-jukdo-waves.jpg', 'ⓒ한국관광공사 포토코리아-강원지사 모먼트스튜디오', '50% 50%'), title: '가기 전에\n알아 두면 좋은 것', foot: '수온: 2022~2025년 평균(Open-Meteo Marine) · 기온: 2021~2025년 평균', rows: [
+      { k: '한겨울 물 온도 (1~3월)', v: '6~10°C', c: '5mm 슈트에 후드·장갑·부츠까지' },
+      { k: '한여름 물 온도 (7~9월)', v: '24~26°C', c: '1~2mm 얇은 슈트면 됩니다' },
+      { k: '파도 좋은 철', v: '가을부터 봄까지', c: '6~8월엔 잔잔한 날이 많습니다' },
+      { k: '한겨울 바닷가 기온', v: '-5~4°C', c: '물에서 나오면 걸칠 두꺼운 겉옷을 챙깁니다' },
+    ] },
     tags: '#양양서핑 #죽도해변 #서핑입문 #양리단길 #서핑여행',
     cover: { ph: P('img/cards/kto-jukdo-aerial.jpg', 'ⓒ한국관광공사 포토코리아-강원지사 모먼트스튜디오', '50% 50%'), label: '강원 양양 · 죽도해변', title: '서핑 처음이라면,\n양양 죽도', sub: '얕고, 바닥이 모래인 바다' },
     slides: [
@@ -50,7 +60,7 @@ const SETS = [
       [P('img/cards/kto-jukdo-waves.jpg', 'ⓒ한국관광공사 포토코리아-강원지사 모먼트스튜디오', '50% 50%'), '다만 같은 바다도, 파도는 날마다 다릅니다'],
       [P('img/cards/kto-jukdo-water.jpg', 'ⓒ한국관광공사 포토코리아-강원지사 모먼트스튜디오', '50% 50%'), '여름에는 파도 없이 잔잔한 날이 많습니다'],
     ],
-    end: { ph: P('img/cards/kto-jukdo-pano2.jpg', 'ⓒ한국관광공사 포토코리아-한국관광공사 김지호', '50% 50%'), title: '가는 날,\n파도부터 봐야 합니다', sub: '철이 맞아도 그날 파도가 없으면\n보드만 들고 오게 됩니다.', cta: '가는 날 파도·바람은' } },
+    end: { ph: P('img/cards/kto-jukdo-pano2.jpg', 'ⓒ한국관광공사 포토코리아-한국관광공사 김지호', '50% 50%'), title: '가는 날\n파도부터 확인합니다', sub: '같은 바다도 날마다 다릅니다.\n물 온도에 맞는 슈트도 챙깁니다.', cta: '가는 날 파도·바람은' } },
 ];
 const img = src => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src.startsWith('http') ? src : '/' + src; });
 // 보정: 세트마다(바다는 쨍하게, 밤하늘은 조금만). ?grade=0 이면 예전(채도 낮춘) 보정
@@ -169,6 +179,27 @@ async function monthCard(s) {
   x.font = `600 30px ${FONT}`; x.fillStyle = 'rgba(255,255,255,.65)'; x.fillText('지난 기록입니다. 예보가 아닙니다.', 72, 1270);
   credit(x, m.ph.author); return c;
 }
+// 정보 장: 가기 전에 알아 두면 좋은 것 3~4줄(항목 · 값 · 한 줄 결론). 글자와 가는 선만
+async function infoCard(s) {
+  const m = s.info, c = document.createElement('canvas'); c.width = 1080; c.height = 1350; const x = c.getContext('2d'); x.fillStyle = '#0b1117'; x.fillRect(0, 0, 1080, 1350);
+  try { photo(x, await img(m.ph.url), m.ph.focus); } catch { /* */ }
+  x.fillStyle = 'rgba(0,0,0,.74)'; x.fillRect(0, 0, 1080, 1350);
+  mark(x, 67, 81, .85);
+  x.font = `600 36px ${FONT}`; x.fillStyle = 'rgba(255,255,255,.8)'; x.fillText(s.place, 72, 232);
+  x.font = `800 80px ${FONT}`; x.fillStyle = '#fff'; m.title.split('\n').forEach((l, i) => x.fillText(l, 66, 330 + i * 96));
+  let y = 330 + (m.title.split('\n').length - 1) * 96 + 56;
+  for (const r of m.rows) {
+    x.fillStyle = 'rgba(255,255,255,.28)'; x.fillRect(72, y, 936, 2);
+    x.font = `600 28px ${FONT}`; x.fillStyle = 'rgba(255,255,255,.6)'; x.fillText(r.k, 72, y + 42);
+    const vl = r.v.split('\n'), vs = vl.length > 1 ? 44 : 54;
+    x.font = `800 ${vs}px ${FONT}`; x.fillStyle = '#fff'; vl.forEach((l, i) => x.fillText(l, 72, y + 42 + vs + 6 + i * (vs + 8)));
+    const vy = y + 42 + vs + 6 + (vl.length - 1) * (vs + 8);
+    x.font = `600 30px ${FONT}`; x.fillStyle = 'rgba(255,255,255,.82)'; x.fillText(r.c, 72, vy + 44);
+    y = vy + 44 + 28;
+  }
+  x.font = `500 22px ${FONT}`; x.fillStyle = 'rgba(255,255,255,.5)'; x.fillText(m.foot, 72, 1290);
+  credit(x, m.ph.author); return c;
+}
 // 내보내기: ?save=1 이면 만든 그림을 이 컴퓨터의 받는 곳(127.0.0.1:4199)으로 보낸다(개발용)
 const SAVE = new URLSearchParams(location.search).get('save') === '1';
 const save = (c, name) => SAVE ? new Promise(r => c.toBlob(b => fetch(`http://127.0.0.1:4199/save?name=${encodeURIComponent(name)}`, { method: 'POST', body: b }).then(r, r), 'image/jpeg', .93)) : null;
@@ -178,7 +209,7 @@ for (const s of SETS) {
   GRADE = OLD ? GRADES.old : GRADES[s.grade];
   const cards = [await coverCard(s.cover)];
   for (const [ph, line] of s.slides) cards.push(await photoCard(ph, line));
-  try { cards.push(await monthCard(s)); } catch (e) { console.warn('달별 장 실패', e); }
+  try { cards.push(await infoCard(s)); } catch (e) { console.warn('정보 장 실패', e); }
   cards.push(await endCard(s.end));
   for (const [i, c] of cards.entries()) await save(c, `${s.key}/${String(i + 1).padStart(2, '0')}.jpg`);
   const sec = document.createElement('section'); sec.innerHTML = `<h1>${s.name} · ${cards.length}장</h1>`;
