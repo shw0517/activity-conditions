@@ -1,0 +1,19 @@
+# 캐시: 주소에 버전 꼬리(?v=)가 붙는 파일은 오래, 자주 바뀌는 자료는 짧게
+/js/*
+  Cache-Control: public, max-age=2592000, immutable
+/styles.css
+  Cache-Control: public, max-age=2592000, immutable
+/vendor/*
+  Cache-Control: public, max-age=2592000
+/img/*
+  Cache-Control: public, max-age=604800
+/og/*
+  Cache-Control: public, max-age=604800
+/data/*
+  Cache-Control: public, max-age=300
+/admin/*
+  Cache-Control: no-store
+  X-Robots-Tag: noindex
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
