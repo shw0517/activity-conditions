@@ -1,6 +1,6 @@
 // 오른쪽 아래 '커뮤니티' 채팅창: 동그란 단추를 누르면 게시판(같이 만들기와 같은 내용)이 작은 창으로 뜬다.
 // 접기 · 전체 화면 · 같이 만들기 탭으로 가기. 같이 만들기 탭·장소 카드·상세 화면에서는 숨긴다.
-import { renderTogether } from './together.js?v=20261207121908';
+import { renderTogether } from './together.js?v=20261207122045';
 
 export function mountDock(icon) {
   const fab = document.createElement('button');
