@@ -64,7 +64,7 @@ const mark = (x, cx, cy, s = 1, center = false) => {
   x.fillStyle = '#fff'; x.beginPath(); x.arc(x0 + 9 * s, cy, 9 * s, 0, 7); x.fill(); x.strokeStyle = '#fff'; x.lineWidth = 3 * s; x.beginPath(); x.arc(x0 + 35 * s, cy, 8 * s, 0, 7); x.stroke();
   x.textBaseline = 'middle'; x.textAlign = 'left'; x.fillText('GONOGO', x0 + 52 * s, cy + 1); x.textBaseline = 'alphabetic';
 };
-const credit = (x, a) => { x.font = `400 18px ${FONT}`; x.fillStyle = 'rgba(255,255,255,.55)'; x.textAlign = 'right'; x.fillText(`사진 ${a}`, 1040, 1328); x.textAlign = 'left'; };
+const credit = (x, a) => { x.font = `400 20px ${FONT}`; x.fillStyle = 'rgba(255,255,255,.55)'; x.textAlign = 'right'; x.fillText(`사진 ${a}`, 1040, 1328); x.textAlign = 'left'; };
 async function base(ph) {
   const c = document.createElement('canvas'); c.width = 1080; c.height = 1350; const x = c.getContext('2d'); x.fillStyle = '#0b1117'; x.fillRect(0, 0, 1080, 1350);
   try { photo(x, await img(ph.url), ph.focus); } catch { /* */ }
@@ -74,35 +74,35 @@ async function coverCard(d) {
   const [c, x] = await base(d.ph);
   const g = x.createLinearGradient(0, 560, 0, 1350); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(.55, 'rgba(0,0,0,.55)'); g.addColorStop(1, 'rgba(0,0,0,.86)'); x.fillStyle = g; x.fillRect(0, 560, 1080, 790);
   mark(x, 67, 81);
-  x.shadowColor = 'rgba(0,0,0,.35)'; x.shadowBlur = 16; x.font = `800 82px ${FONT}`; const lines = wrap(x, d.title, 940);
-  let y = 1180 - (lines.length - 1) * 100;
-  x.font = `600 30px ${FONT}`; x.fillStyle = 'rgba(255,255,255,.85)'; x.fillText(d.label, 72, y - 104);
-  x.font = `800 82px ${FONT}`; x.fillStyle = '#fff'; lines.forEach((l, i) => x.fillText(l, 68, y + i * 100));
-  x.font = `500 32px ${FONT}`; x.fillStyle = 'rgba(255,255,255,.8)'; x.fillText(d.sub, 72, y + (lines.length - 1) * 100 + 70);
+  x.shadowColor = 'rgba(0,0,0,.35)'; x.shadowBlur = 16; x.font = `800 96px ${FONT}`; const lines = wrap(x, d.title, 950);
+  let y = 1160 - (lines.length - 1) * 114;
+  x.font = `600 38px ${FONT}`; x.fillStyle = 'rgba(255,255,255,.88)'; x.fillText(d.label, 72, y - 118);
+  x.font = `800 96px ${FONT}`; x.fillStyle = '#fff'; lines.forEach((l, i) => x.fillText(l, 66, y + i * 114));
+  x.font = `600 42px ${FONT}`; x.fillStyle = 'rgba(255,255,255,.88)'; x.fillText(d.sub, 72, y + (lines.length - 1) * 114 + 84);
   x.shadowBlur = 0; credit(x, d.ph.author); return c;
 }
 async function photoCard(ph, line, n, total) {
   const [c, x] = await base(ph);
-  const g = x.createLinearGradient(0, 1000, 0, 1350); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.75)'); x.fillStyle = g; x.fillRect(0, 1000, 1080, 350);
+  const g = x.createLinearGradient(0, 820, 0, 1350); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(.5, 'rgba(0,0,0,.5)'); g.addColorStop(1, 'rgba(0,0,0,.85)'); x.fillStyle = g; x.fillRect(0, 820, 1080, 530);
   mark(x, 67, 81, .85);
-  x.shadowColor = 'rgba(0,0,0,.45)'; x.shadowBlur = 14; x.font = `600 36px ${FONT}`; x.fillStyle = '#fff';
-  wrap(x, line, 940).forEach((l, i, a) => x.fillText(l, 70, 1262 - (a.length - 1 - i) * 50));
+  x.shadowColor = 'rgba(0,0,0,.5)'; x.shadowBlur = 16; x.font = `700 56px ${FONT}`; x.fillStyle = '#fff';
+  wrap(x, line, 930).forEach((l, i, a) => x.fillText(l, 70, 1240 - (a.length - 1 - i) * 76));
   x.shadowBlur = 0; credit(x, ph.author); return c;
 }
 async function endCard(d) {
   const [c, x] = await base(d.ph);
   x.fillStyle = 'rgba(5,9,14,.62)'; x.fillRect(0, 0, 1080, 1350);
   mark(x, 540, 300, 1.6, true);
-  x.textAlign = 'center'; x.font = `800 74px ${FONT}`; x.fillStyle = '#fff';
-  const t = wrap(x, d.title, 920); t.forEach((l, i) => x.fillText(l, 540, 520 + i * 96));
-  let y = 520 + (t.length - 1) * 96 + 92;
-  x.font = `500 34px ${FONT}`; x.fillStyle = 'rgba(255,255,255,.82)'; wrap(x, d.sub, 900).forEach((l, i) => x.fillText(l, 540, y + i * 52));
+  x.textAlign = 'center'; x.font = `800 84px ${FONT}`; x.fillStyle = '#fff';
+  const t = wrap(x, d.title, 940); t.forEach((l, i) => x.fillText(l, 540, 500 + i * 106));
+  let y = 500 + (t.length - 1) * 106 + 100;
+  x.font = `600 42px ${FONT}`; x.fillStyle = 'rgba(255,255,255,.88)'; wrap(x, d.sub, 940).forEach((l, i) => x.fillText(l, 540, y + i * 62));
   // 버튼 모양
-  const bw = 640, bh = 104, bx = 540 - bw / 2, by = 1010;
+  const bw = 720, bh = 112, bx = 540 - bw / 2, by = 1000;
   x.fillStyle = '#fff'; x.beginPath(); x.roundRect(bx, by, bw, bh, 52); x.fill();
-  x.fillStyle = '#0b1117'; x.font = `700 34px ${FONT}`; x.fillText(d.cta, 540, by + 66);
-  x.font = `600 30px ${FONT}`; x.fillStyle = '#35d0c4'; x.fillText('gonogo.kr', 540, by + bh + 62);
-  x.font = `500 24px ${FONT}`; x.fillStyle = 'rgba(255,255,255,.6)'; x.fillText('저장해 두고, 가기 전에 한 번 더', 540, 1232);
+  x.fillStyle = '#0b1117'; x.font = `700 40px ${FONT}`; x.fillText(d.cta, 540, by + 67);
+  x.font = `700 38px ${FONT}`; x.fillStyle = '#35d0c4'; x.fillText('gonogo.kr', 540, by + bh + 66);
+  x.font = `600 32px ${FONT}`; x.fillStyle = 'rgba(255,255,255,.7)'; x.fillText('저장해 두고, 가기 전에 한 번 더', 540, 1236);
   x.textAlign = 'left'; credit(x, d.ph.author); return c;
 }
 // 이번 주 판정 장: 만드는 순간의 예보로 계산(장소 소개 페이지와 같은 엔진). 사진은 흐리고 어둡게 깔고 목록만 담백하게
@@ -120,21 +120,21 @@ async function weekCard(s) {
   const p = await spotOf(s.spot), data = derive(await fetchConditions(p));
   const list = buildDays(activityById(s.act), data, { ...p, sea: data.sea }).slice(0, 7);
   const f = list[0].label, l = list[list.length - 1].label;
-  x.font = `600 30px ${FONT}`; x.fillStyle = 'rgba(255,255,255,.75)'; x.fillText(`이번 주 · ${f.m}월 ${f.d}일 – ${l.m}월 ${l.d}일`, 72, 232);
-  x.font = `800 72px ${FONT}`; x.fillStyle = '#fff'; x.fillText(s.place, 68, 326);
-  x.font = `500 34px ${FONT}`; x.fillStyle = 'rgba(255,255,255,.8)'; x.fillText(`${s.actName} 판정`, 72, 384);
-  let y = 500;
+  x.font = `600 36px ${FONT}`; x.fillStyle = 'rgba(255,255,255,.8)'; x.fillText(`이번 주 · ${f.m}월 ${f.d}일 – ${l.m}월 ${l.d}일`, 72, 232);
+  x.font = `800 84px ${FONT}`; x.fillStyle = '#fff'; x.fillText(s.place, 66, 330);
+  x.font = `600 42px ${FONT}`; x.fillStyle = 'rgba(255,255,255,.85)'; x.fillText(`${s.actName} 판정`, 72, 396);
+  let y = 520;
   list.forEach((d, i) => {
     const dt = new Date(Date.UTC(d.label.y, d.label.m - 1, d.label.d)), wd = dt.toLocaleDateString('ko', { weekday: 'short', timeZone: 'UTC' }), wx = dayWx(data, d.label.key), lv = d.best.level;
     x.fillStyle = 'rgba(255,255,255,.14)'; if (i) x.fillRect(72, y - 62, 936, 1);
-    x.font = `600 38px ${FONT}`; x.fillStyle = '#fff'; x.fillText(`${d.label.m}/${d.label.d}`, 72, y);
-    x.font = `500 34px ${FONT}`; x.fillStyle = 'rgba(255,255,255,.65)'; x.fillText(wd, 210, y);
-    if (wx) { x.fillStyle = 'rgba(255,255,255,.8)'; x.fillText(`${WXK[wx.kind] || ''}  ${wx.tmax}° / ${wx.tmin}°`, 300, y); }
-    x.fillStyle = LV[lv]; x.beginPath(); x.arc(830, y - 12, 10, 0, 7); x.fill();
-    x.font = `700 38px ${FONT}`; x.textAlign = 'right'; x.fillText(WORD[lv], 1008, y); x.textAlign = 'left';
-    y += 96;
+    x.font = `700 46px ${FONT}`; x.fillStyle = '#fff'; x.fillText(`${d.label.m}/${d.label.d}`, 72, y);
+    x.font = `600 40px ${FONT}`; x.fillStyle = 'rgba(255,255,255,.7)'; x.fillText(wd, 226, y);
+    if (wx) { x.fillStyle = 'rgba(255,255,255,.85)'; x.fillText(`${WXK[wx.kind] || ''}  ${wx.tmax}°`, 320, y); }
+    x.fillStyle = LV[lv]; x.beginPath(); x.arc(790, y - 15, 13, 0, 7); x.fill();
+    x.font = `800 46px ${FONT}`; x.textAlign = 'right'; x.fillText(WORD[lv], 1008, y); x.textAlign = 'left';
+    y += 100;
   });
-  x.font = `500 26px ${FONT}`; x.fillStyle = 'rgba(255,255,255,.6)'; x.fillText('예보라서 매일 바뀌어요. 가기 전 최신 판정은 gonogo.kr', 72, 1250);
+  x.font = `600 32px ${FONT}`; x.fillStyle = 'rgba(255,255,255,.7)'; x.fillText('예보라서 매일 바뀌어요. 가기 전 최신 판정은 gonogo.kr', 72, 1250);
   credit(x, s.week.author); return c;
 }
 // 내보내기: ?save=1 이면 만든 그림을 이 컴퓨터의 받는 곳(127.0.0.1:4199)으로 보낸다(개발용)
