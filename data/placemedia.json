@@ -2070,16 +2070,6 @@
   ],
   "photos": [
    {
-    "url": "img/places/tekapo-2.jpg",
-    "page": "https://pixabay.com/photos/church-lake-building-architecture-2464899/",
-    "author": "TheDigitalArtist",
-    "license": "Pixabay Content License",
-    "licenseUrl": "https://pixabay.com/service/license-summary/",
-    "caption": "해 질 녘 테카포 호숫가 교회",
-    "focus": "50% 60%",
-    "src": "pixabay"
-   },
-   {
     "url": "img/places/tekapo-1.jpg",
     "page": "https://pixabay.com/photos/new-zealand-lake-tekapo-3897604/",
     "author": "igorelick",
@@ -2087,6 +2077,16 @@
     "licenseUrl": "https://pixabay.com/service/license-summary/",
     "caption": "선한 목자의 교회 위 은하수",
     "focus": "50% 45%",
+    "src": "pixabay"
+   },
+   {
+    "url": "img/places/tekapo-2.jpg",
+    "page": "https://pixabay.com/photos/church-lake-building-architecture-2464899/",
+    "author": "TheDigitalArtist",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "해 질 녘 테카포 호숫가 교회",
+    "focus": "50% 60%",
     "src": "pixabay"
    },
    {
@@ -2304,6 +2304,16 @@
   ],
   "photos": [
    {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/The_Rising_Milky_Way_over_Uluru.jpg/960px-The_Rising_Milky_Way_over_Uluru.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:The_Rising_Milky_Way_over_Uluru.jpg",
+    "author": "Eddie Yip",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "caption": "울루루 위로 떠오르는 은하수",
+    "km": 3.3,
+    "focus": "50% 55%"
+   },
+   {
     "url": "img/places/uluru-1.jpg",
     "page": "https://pixabay.com/photos/uluru-australia-monolith-2058380/",
     "author": "Walkerssk",
@@ -2344,16 +2354,6 @@
     "caption": "해 진 뒤 별이 뜬 울루루",
     "focus": "50% 70%",
     "src": "unsplash"
-   },
-   {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/The_Rising_Milky_Way_over_Uluru.jpg/960px-The_Rising_Milky_Way_over_Uluru.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "page": "https://commons.wikimedia.org/wiki/File:The_Rising_Milky_Way_over_Uluru.jpg",
-    "author": "Eddie Yip",
-    "license": "CC BY-SA 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-    "caption": "울루루 위로 떠오르는 은하수",
-    "km": 3.3,
-    "focus": "50% 55%"
    }
   ],
   "tags": [
@@ -2383,6 +2383,15 @@
   ],
   "photos": [
    {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Bryce_Canyon_National_Park_under_that_stars.jpg/960px-Bryce_Canyon_National_Park_under_that_stars.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Bryce_Canyon_National_Park_under_that_stars.jpg",
+    "author": "AnthonyTPope",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "나바호 트레일 후두 위 은하수",
+    "focus": "50% 50%"
+   },
+   {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/BryceCanyon-Amphiteatre1.jpg/960px-BryceCanyon-Amphiteatre1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "page": "https://commons.wikimedia.org/wiki/File:BryceCanyon-Amphiteatre1.jpg",
     "author": "Jean-Christophe BENOIST",
@@ -2399,15 +2408,6 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
     "caption": "브라이스 포인트에서 본 후두 숲",
     "km": 3.9,
-    "focus": "50% 50%"
-   },
-   {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Bryce_Canyon_National_Park_under_that_stars.jpg/960px-Bryce_Canyon_National_Park_under_that_stars.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "page": "https://commons.wikimedia.org/wiki/File:Bryce_Canyon_National_Park_under_that_stars.jpg",
-    "author": "AnthonyTPope",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "caption": "나바호 트레일 후두 위 은하수",
     "focus": "50% 50%"
    },
    {
@@ -4987,16 +4987,6 @@
   },
   "photos": [
    {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Marko_Several_Lakes_In_McKenzie_Basin.jpg/960px-Marko_Several_Lakes_In_McKenzie_Basin.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "page": "https://commons.wikimedia.org/wiki/File:Marko_Several_Lakes_In_McKenzie_Basin.jpg",
-    "author": "Mark Oliver Dittrich. Released into public domain on his behalf.",
-    "license": "Public domain",
-    "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Licensing",
-    "caption": "마운트존에서 본 테카포 호수와 알렉산드리나 호수",
-    "km": 0.1,
-    "focus": "50% 55%"
-   },
-   {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Milky_way_%288322292662%29.jpg/960px-Milky_way_%288322292662%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "page": "https://commons.wikimedia.org/wiki/File:Milky_way_(8322292662).jpg",
     "author": "paul (dex) bica from toronto, canada",
@@ -5005,6 +4995,16 @@
     "caption": "마운트존 천문대 부근의 은하수",
     "km": 0.2,
     "focus": "50% 45%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Marko_Several_Lakes_In_McKenzie_Basin.jpg/960px-Marko_Several_Lakes_In_McKenzie_Basin.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Marko_Several_Lakes_In_McKenzie_Basin.jpg",
+    "author": "Mark Oliver Dittrich. Released into public domain on his behalf.",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Licensing",
+    "caption": "마운트존에서 본 테카포 호수와 알렉산드리나 호수",
+    "km": 0.1,
+    "focus": "50% 55%"
    },
    {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Mount_john_nz_trig_point.jpg/960px-Mount_john_nz_trig_point.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -5433,6 +5433,16 @@
   },
   "photos": [
    {
+    "url": "img/places/hehuanshan-1.jpg",
+    "page": "https://pixabay.com/photos/taiwan-hehuan-mountain-galaxy-2551481/",
+    "author": "tingyaoh",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "src": "pixabay",
+    "caption": "허환산에서 본 은하수",
+    "focus": "50% 45%"
+   },
+   {
     "url": "img/places/hehuanshan-3.jpg",
     "page": "https://pixabay.com/photos/hehuan-mountain-sunrise-astral-2724156/",
     "author": "oscarjeng",
@@ -5450,16 +5460,6 @@
     "licenseUrl": "https://pixabay.com/service/license-summary/",
     "src": "pixabay",
     "caption": "허환산의 은하수와 밤 풍경",
-    "focus": "50% 45%"
-   },
-   {
-    "url": "img/places/hehuanshan-1.jpg",
-    "page": "https://pixabay.com/photos/taiwan-hehuan-mountain-galaxy-2551481/",
-    "author": "tingyaoh",
-    "license": "Pixabay Content License",
-    "licenseUrl": "https://pixabay.com/service/license-summary/",
-    "src": "pixabay",
-    "caption": "허환산에서 본 은하수",
     "focus": "50% 45%"
    }
   ],
@@ -8533,16 +8533,6 @@
  "cheongoksan": {
   "photos": [
    {
-    "url": "img/places/cheongoksan-2.jpg",
-    "page": "https://pixabay.com/photos/shas-daisy-cheongoksan-flower-7264937/",
-    "author": "jubilee62",
-    "license": "Pixabay Content License",
-    "licenseUrl": "https://pixabay.com/service/license-summary/",
-    "caption": "청옥산 풍력발전기와 들꽃",
-    "focus": "50% 55%",
-    "src": "pixabay"
-   },
-   {
     "url": "img/places/cheongoksan-1.jpg",
     "page": "https://pixabay.com/photos/milky-way-cheongoksan-night-view-9671791/",
     "author": "ronniesong",
@@ -8550,6 +8540,16 @@
     "licenseUrl": "https://pixabay.com/service/license-summary/",
     "caption": "청옥산 하늘의 은하수",
     "focus": "50% 50%",
+    "src": "pixabay"
+   },
+   {
+    "url": "img/places/cheongoksan-2.jpg",
+    "page": "https://pixabay.com/photos/shas-daisy-cheongoksan-flower-7264937/",
+    "author": "jubilee62",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "caption": "청옥산 풍력발전기와 들꽃",
+    "focus": "50% 55%",
     "src": "pixabay"
    }
   ]
@@ -13350,6 +13350,16 @@
   ],
   "photos": [
    {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Casa_Grande_Night_Clouds_-_Flickr_-_Gregory_%22Slobirdr%22_Smith.jpg/960px-Casa_Grande_Night_Clouds_-_Flickr_-_Gregory_%22Slobirdr%22_Smith.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Casa_Grande_Night_Clouds_-_Flickr_-_Gregory_%22Slobirdr%22_Smith.jpg",
+    "author": "Gregory \"Slobirdr\" Smith",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "caption": "같은 치소스 베이슨 카사 그란데 봉우리 위 밤하늘(이곳에서 약 0.1km)",
+    "km": 0.1,
+    "focus": "50% 60%"
+   },
+   {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Bbnp_the_window.jpg/960px-Bbnp_the_window.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "page": "https://commons.wikimedia.org/wiki/File:Bbnp_the_window.jpg",
     "author": "Lutz Fischer",
@@ -13368,16 +13378,6 @@
     "caption": "같은 치소스 베이슨의 초록 산 능선과 구름(이곳에서 약 0.1km)",
     "km": 0.1,
     "focus": "50% 50%"
-   },
-   {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Casa_Grande_Night_Clouds_-_Flickr_-_Gregory_%22Slobirdr%22_Smith.jpg/960px-Casa_Grande_Night_Clouds_-_Flickr_-_Gregory_%22Slobirdr%22_Smith.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "page": "https://commons.wikimedia.org/wiki/File:Casa_Grande_Night_Clouds_-_Flickr_-_Gregory_%22Slobirdr%22_Smith.jpg",
-    "author": "Gregory \"Slobirdr\" Smith",
-    "license": "CC BY-SA 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-    "caption": "같은 치소스 베이슨 카사 그란데 봉우리 위 밤하늘(이곳에서 약 0.1km)",
-    "km": 0.1,
-    "focus": "50% 60%"
    }
   ],
   "tags": [
