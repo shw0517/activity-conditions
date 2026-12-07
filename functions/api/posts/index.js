@@ -6,7 +6,9 @@ export async function onRequestGet({ request, env }) {
   if (!env.DB) return bad('not ready', 503);
   const board = new URL(request.url).searchParams.get('board');
   if (!BOARDS.includes(board)) return bad('board');
-  const { results } = await env.DB.prepare('SELECT id, nick, tag, verified, body, lang, place, img, created, pw IS NOT NULL AS hasPw FROM posts WHERE board=? AND hidden=0 ORDER BY created DESC LIMIT 50').bind(board).all();
+  // 보는 사람 언어로 이미 번역해 둔 게 있으면 같이(tr)
+  const lang = (new URL(request.url).searchParams.get('lang') || '').slice(0, 5);
+  const { results } = await env.DB.prepare('SELECT p.id, p.nick, p.tag, p.verified, p.body, p.lang, p.place, p.img, p.created, p.pw IS NOT NULL AS hasPw, t.text AS tr FROM posts p LEFT JOIN tr t ON t.post = p.id AND t.lang = ? WHERE p.board=? AND p.hidden=0 ORDER BY p.created DESC LIMIT 50').bind(lang, board).all();
   return json({ posts: results.map(p => ({ ...p, verified: !!p.verified, hasPw: !!p.hasPw })) });
 }
 

@@ -48,25 +48,29 @@ export function renderTogether(main, { icon, board = 'free', compact = false }) 
 export const openWrite = (main, { kind, board, icon }) => openForm(main, { kind, board: board === 'notice' ? 'free' : board, icon });
 
 // 글 제목: 첫 줄(길면 말줄임은 CSS가)
-const titleOf = p => String(p.body || '').split('\n').find(x => x.trim()) || '';
+const firstLine = t => String(t || '').split('\n').find(x => x.trim()) || '';
+const titleOf = p => firstLine(p.body);
+// 보는 사람 언어와 글 언어가 다르고 번역해 둔 게 있으면 번역을 먼저 보여 준다(원문 보기로 되돌림)
+const shown = p => (p.tr && (p.lang || 'ko') !== (window.__lang || 'ko') ? p.tr : p.body);
 async function load(main, board, icon) {
   const box = main.querySelector('.tg-list');
   let data;
-  try { const r = await fetch(`/api/posts?board=${board}`); if (!r.ok) throw 0; data = await r.json(); }
+  try { const r = await fetch(`/api/posts?board=${board}&lang=${window.__lang || 'ko'}`); if (!r.ok) throw 0; data = await r.json(); }
   catch { box.innerHTML = '<p class="tg-empty">게시판을 준비하고 있습니다. 제보는 조금만 기다려 주세요.</p>'; return; }
   const posts = data.posts || [];
   if (!posts.length) { box.innerHTML = `<p class="tg-empty">${EMPTY[board] || EMPTY.free}</p>`; return; }
   // 목록: 한 줄씩(제목 · 쓴 사람 · 시간). 누르면 글 보기
   box.innerHTML = `<ul class="tg-rows">${posts.map((p, i) => `<li><button type="button" class="tg-rowbtn" data-i="${i}">
-      <span class="tg-t" data-noi18n>${esc(titleOf(p))}</span>
+      <span class="tg-t" data-noi18n>${esc(firstLine(shown(p)))}</span>
       <span class="tg-m">${p.img ? icon('image') : ''}${p.place ? icon('map-pin') : ''}<b>${esc(p.nick || '손님')}</b>${p.verified ? icon('seal-check') : ''}<time>${ago(p.created)}</time></span></button></li>`).join('')}</ul>`;
   box.querySelectorAll('.tg-rowbtn').forEach(b => { b.onclick = () => showPost(main, posts[+b.dataset.i], board, icon); });
 }
 
 // 글 하나 보기: 목록 자리에 펼친다(뒤로 → 목록)
 function showPost(main, p, board, icon) {
-  const box = main.querySelector('.tg-list'), id = p.id, lines = String(p.body || '').split('\n');
-  const t = titleOf(p), rest = lines.slice(lines.indexOf(t) + 1).join('\n').replace(/^\n+/, '');
+  const box = main.querySelector('.tg-list'), id = p.id;
+  const split = text => { const lines = String(text || '').split('\n'), t = firstLine(text); return [t, lines.slice(lines.indexOf(t) + 1).join('\n').replace(/^\n+/, '')]; };
+  const isTr = shown(p) !== p.body, [t, rest] = split(shown(p));
   box.innerHTML = `<article class="tg-post" lang="${esc(p.lang || '')}">
       <button type="button" class="tg-back">${icon('arrow-left')}목록으로</button>
       <h3 class="tg-title" data-noi18n>${esc(t)}</h3>
@@ -74,14 +78,16 @@ function showPost(main, p, board, icon) {
       ${p.place ? `<a class="tg-place" href="#/map/p/${encodeURIComponent(p.place)}">${icon('map-pin')}${esc(p.placeName || p.place)}</a>` : ''}
       ${rest ? `<p class="tg-body" data-noi18n>${esc(rest)}</p>` : ''}
       ${p.img ? `<img class="tg-img" src="/api/img/${encodeURIComponent(p.img)}" alt="" loading="lazy">` : ''}
-      <footer>${(p.lang || 'ko') !== (window.__lang || 'ko') ? `<button class="linkish" data-tr>${icon('translate')}번역 보기</button>` : ''}${board !== 'notice' ? '<button class="linkish" data-rep>신고</button>' : ''}${p.hasPw ? '<button class="linkish" data-del>지우기</button>' : ''}</footer>
+      <footer>${isTr ? `<button class="linkish" data-orig>${icon('translate')}원문 보기</button>` : (p.lang || 'ko') !== (window.__lang || 'ko') ? `<button class="linkish" data-tr>${icon('translate')}번역 보기</button>` : ''}${board !== 'notice' ? '<button class="linkish" data-rep>신고</button>' : ''}${p.hasPw ? '<button class="linkish" data-del>지우기</button>' : ''}</footer>
     </article>`;
   (main.closest('.dock-b') || box).scrollIntoView?.({ block: 'start' });
   const el = box.firstElementChild;
   el.querySelector('.tg-back').onclick = () => load(main, board, icon);
+  const put = text => { const [h, r] = split(text); el.querySelector('.tg-title').textContent = h; const bd = el.querySelector('.tg-body'); if (bd) bd.textContent = r; };
+  el.querySelector('[data-orig]')?.addEventListener('click', e => { const b = e.currentTarget, o = b.dataset.on !== '1'; put(o ? p.body : p.tr); b.dataset.on = o ? '1' : ''; b.lastChild.textContent = o ? '번역 보기' : '원문 보기'; });
   el.querySelector('[data-tr]')?.addEventListener('click', async e => {
     const b = e.currentTarget; b.disabled = true;
-    try { const r = await fetch(`/api/translate?id=${id}&lang=${window.__lang || 'ko'}`); const j = await r.json(); const [h, ...more] = String(j.text || '').split('\n'); el.querySelector('.tg-title').textContent = h; const bd = el.querySelector('.tg-body'); if (bd) bd.textContent = more.join('\n').replace(/^\n+/, ''); b.remove(); } catch { b.disabled = false; }
+    try { const r = await fetch(`/api/translate?id=${id}&lang=${window.__lang || 'ko'}`); if (!r.ok) throw 0; const j = await r.json(); put(j.text); b.remove(); } catch { b.disabled = false; b.lastChild.textContent = '번역을 준비하고 있어요'; }
   });
   el.querySelector('[data-rep]')?.addEventListener('click', async e => { e.currentTarget.disabled = true; await fetch(`/api/posts/${id}/report`, { method: 'POST' }).catch(() => {}); e.currentTarget.textContent = '신고됨'; });
   el.querySelector('[data-del]')?.addEventListener('click', async () => {
