@@ -4,6 +4,16 @@ const today = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10)
 const local = /^(localhost|127\.|\[::1\])|\.localhost$/.test(location.hostname);
 // 운영자 기기 빼기: 스튜디오의 '이 기기 통계에서 빼기' 또는 주소에 ?nostat=1 (?nostat=0 이면 다시 셈)
 const off = (() => { try { const q = new URLSearchParams(location.search).get('nostat'); if (q != null) localStorage.setItem('ac:nostat', q === '0' ? '0' : '1'); return localStorage.getItem('ac:nostat') === '1'; } catch { return false; } })();
+// ?nostat=1 / ?nostat=0 로 열었을 때 바뀐 걸 눈으로 알 수 있게 잠깐 알림
+try {
+  const q = new URLSearchParams(location.search).get('nostat');
+  if (q != null) addEventListener('load', () => setTimeout(() => {
+    const t = document.createElement('div');
+    t.textContent = q === '0' ? '이 기기도 다시 통계에 셉니다' : '이 기기는 통계에서 빠졌습니다';
+    t.style.cssText = 'position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:9999;background:rgba(20,28,36,.92);color:#fff;padding:10px 16px;border-radius:999px;font:600 14px system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.25)';
+    document.body.append(t); setTimeout(() => t.remove(), 3500);
+  }, 600));
+} catch { /* */ }
 export function hit(keys, extra) {
   if (local || off || !keys.length) return;
   const body = JSON.stringify({ k: keys, ...extra });
