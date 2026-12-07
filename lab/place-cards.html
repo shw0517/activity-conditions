@@ -72,10 +72,10 @@ async function base(ph) {
 }
 async function coverCard(d) {
   const [c, x] = await base(d.ph);
-  const g = x.createLinearGradient(0, 560, 0, 1350); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(.55, 'rgba(0,0,0,.55)'); g.addColorStop(1, 'rgba(0,0,0,.86)'); x.fillStyle = g; x.fillRect(0, 560, 1080, 790);
+  const g = x.createLinearGradient(0, 480, 0, 1350); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(.55, 'rgba(0,0,0,.55)'); g.addColorStop(1, 'rgba(0,0,0,.86)'); x.fillStyle = g; x.fillRect(0, 480, 1080, 870);
   mark(x, 67, 81);
   x.shadowColor = 'rgba(0,0,0,.35)'; x.shadowBlur = 16; x.font = `800 96px ${FONT}`; const lines = wrap(x, d.title, 950);
-  let y = 1160 - (lines.length - 1) * 114;
+  let y = 1050 - (lines.length - 1) * 114;
   x.font = `600 38px ${FONT}`; x.fillStyle = 'rgba(255,255,255,.88)'; x.fillText(d.label, 72, y - 118);
   x.font = `800 96px ${FONT}`; x.fillStyle = '#fff'; lines.forEach((l, i) => x.fillText(l, 66, y + i * 114));
   x.font = `600 42px ${FONT}`; x.fillStyle = 'rgba(255,255,255,.88)'; x.fillText(d.sub, 72, y + (lines.length - 1) * 114 + 84);
@@ -83,10 +83,10 @@ async function coverCard(d) {
 }
 async function photoCard(ph, line, n, total) {
   const [c, x] = await base(ph);
-  const g = x.createLinearGradient(0, 820, 0, 1350); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(.5, 'rgba(0,0,0,.5)'); g.addColorStop(1, 'rgba(0,0,0,.85)'); x.fillStyle = g; x.fillRect(0, 820, 1080, 530);
+  const g = x.createLinearGradient(0, 700, 0, 1350); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(.45, 'rgba(0,0,0,.55)'); g.addColorStop(1, 'rgba(0,0,0,.85)'); x.fillStyle = g; x.fillRect(0, 700, 1080, 650);
   mark(x, 67, 81, .85);
   x.shadowColor = 'rgba(0,0,0,.5)'; x.shadowBlur = 16; x.font = `700 56px ${FONT}`; x.fillStyle = '#fff';
-  wrap(x, line, 930).forEach((l, i, a) => x.fillText(l, 70, 1240 - (a.length - 1 - i) * 76));
+  wrap(x, line, 930).forEach((l, i, a) => x.fillText(l, 70, 1130 - (a.length - 1 - i) * 76));
   x.shadowBlur = 0; credit(x, ph.author); return c;
 }
 async function endCard(d) {
