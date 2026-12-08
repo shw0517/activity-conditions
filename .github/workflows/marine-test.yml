@@ -1,0 +1,59 @@
+# 시험용(손으로만 실행): Copernicus Marine 바다 자료를 몇 곳에 채워 보고 숫자를 찍는다. 운영(wx.yml)에 넣기 전 확인.
+name: marine-test
+on:
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: '시험할 장소 id(쉼표)'
+        required: false
+        default: 'moalboal,jeju-munseom,maldives-fish-head,pipeline-oahu,nazare-praia-do-norte'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      COPERNICUSMARINE_SERVICE_USERNAME: ${{ secrets.CMEMS_USERNAME }}
+      COPERNICUSMARINE_SERVICE_PASSWORD: ${{ secrets.CMEMS_PASSWORD }}
+      WX_OUT: ${{ runner.temp }}/wxout
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install copernicusmarine xarray pandas numpy
+      - name: 시험 자료 준비
+        run: |
+          python - <<'PY'
+          import json, os, time, re
+          out = os.environ['WX_OUT']; os.makedirs(f'{out}/fc', exist_ok=True)
+          ids = '${{ github.event.inputs.ids }}'.split(',')
+          S = {s['id']: s for s in json.load(open('data/spots.json'))}
+          base = {'moalboal': (9.948, 123.366), 'jeju-munseom': (33.227, 126.568)}
+          places = []
+          for i in ids:
+              s = S.get(i)
+              lat, lon = (s['lat'], s['lon']) if s else base.get(i, (None, None))
+              if lat is None: continue
+              places.append({'id': i, 'lat': lat, 'lon': lon, 'sea': True})
+          h0 = int(time.time() // 3600 * 3600 * 1000)
+          T = [h0 + k * 3600000 for k in range(-24, 24 * 7)]
+          for p in places: json.dump({'times': T, 'v': {}}, open(f"{out}/fc/{p['id']}.json", 'w'))
+          json.dump(places, open(f'{out}/places.json', 'w')); print(places)
+          PY
+      - name: 바다 자료 채우기
+        run: WX_MARINE_ONLY='${{ github.event.inputs.ids }}' python .github/wx/marine.py
+      - name: 숫자 찍기
+        run: |
+          python - <<'PY'
+          import json, os, glob, time
+          out = os.environ['WX_OUT']; now = time.time() * 1000
+          for f in sorted(glob.glob(f'{out}/fc/*.json')):
+              d = json.load(open(f)); T = d['times']; v = d['v']
+              idx = [i for i, t in enumerate(T) if t >= now][:1] + [i for i, t in enumerate(T) if t >= now + 48 * 3600e3][:1]
+              print(os.path.basename(f), d.get('marine'))
+              for i in idx: print('  ', time.strftime('%m-%d %H시 UTC', time.gmtime(T[i] / 1000)), {k: v[k][i] for k in v})
+              print('   빈 칸 수', {k: sum(x is None for x in v[k]) for k in v}, '/', len(T))
+          PY
