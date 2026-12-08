@@ -2,14 +2,14 @@
 // 서버(/api/wx, functions/api/wx.js)가 6시간마다 만든 값을 읽는다. 돌려주는 모양은 openmeteo.js 와 같다.
 // 바다(파도·수온·조석)와 대기질(미세먼지)은 아직 Open-Meteo 그대로다(4단계에서 바꾼다).
 // 아직 사이트에 끼우지 않았다. 바꾸는 법은 sources/index.js 참고.
-import { fetchConditions as fetchOpenMeteo } from './openmeteo.js?v=20261208170658';
+import { fetchConditions as fetchOpenMeteo } from './openmeteo.js?v=20261208180308';
 
 export const SOURCE_CREDIT = {
   text: 'Weather: ECMWF open data (CC BY 4.0, processed by GONOGO) · DWD ICON · NOAA GFS · 기상청 단기예보(공공누리 제1유형)',
   url: 'https://www.ecmwf.int/en/forecasts/datasets/open-data',
 };
-export const AIR_CREDIT = { text: 'Air quality: Copernicus Atmosphere Monitoring Service (CAMS) via Open-Meteo', url: 'https://open-meteo.com/en/docs/air-quality-api' };
-export const MARINE_CREDIT = { text: 'Marine data by Open-Meteo.com', url: 'https://open-meteo.com/' };
+export const AIR_CREDIT = { text: 'Air quality: Copernicus Atmosphere Monitoring Service (CAMS)', url: 'https://atmosphere.copernicus.eu/' };
+export const MARINE_CREDIT = { text: 'Marine: Copernicus Marine Service (E.U. Copernicus Marine Service Information)', url: 'https://marine.copernicus.eu/' };
 
 const API = '/api/wx';
 const MARINE = [
@@ -68,11 +68,23 @@ export async function fetchConditions(place) {
   const base = `latitude=${place.lat}&longitude=${place.lon}&timezone=auto&forecast_days=7&past_days=2`;
   const mUrl = `https://marine-api.open-meteo.com/v1/marine?${base}&cell_selection=sea&hourly=${MARINE.join(',')}`;
   const aUrl = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${place.lat}&longitude=${place.lon}&timezone=auto&forecast_days=5&hourly=pm10,pm2_5,aerosol_optical_depth`;
+  // 등록 장소는 서버가 붙여 준 바다(Copernicus Marine)·대기질(CAMS)을 쓰고, 없을 때만 Open-Meteo 로
+  const own = (x, max) => x?.times?.length && x.v && x.times[x.times.length - 1] > Date.now() + max;
+  const ownM = own(w.marine, 48 * 3600e3), ownA = own(w.air, 24 * 3600e3);
   const [m, aq] = await Promise.all([
-    place.sea === false ? Promise.resolve(null) : getJSON(mUrl).catch(() => null),
-    getJSON(aUrl).catch(() => null),
+    place.sea === false || ownM ? Promise.resolve(null) : getJSON(mUrl).catch(() => null),
+    ownA ? Promise.resolve(null) : getJSON(aUrl).catch(() => null),
   ]);
   const times = w.times, v = { ...w.v };
+  const alignOwn = (src, keys, step) => {   // 서버 값(UTC ms 칸) → 날씨 시간 칸. 3시간 값은 가까운 칸으로
+    const idx = new Map(src.times.map((t, i) => [t, i]));
+    for (const k of keys) {
+      const a = src.v[k]; if (!a) continue;
+      v[k] = times.map(ms => { let i = idx.get(ms); if (i === undefined && step > 1) { for (let d = 1; d < step && i === undefined; d++) i = idx.get(ms - d * 3600e3) ?? idx.get(ms + d * 3600e3); } return i === undefined || a[i] == null ? null : a[i]; });
+    }
+  };
+  if (ownM) alignOwn(w.marine, ['wave', 'waveDir', 'wavePeriod', 'swell', 'swellDir', 'swellPeriod', 'sst', 'current', 'currentDir', 'tide'], 1);
+  if (ownA) alignOwn(w.air, ['pm10', 'pm25', 'aod'], 3);
   const align = (src, keyMap, conv) => {
     if (!src?.hourly) return;
     const idx = new Map(src.hourly.time.map((t, i) => [parseLocal(t, src.utc_offset_seconds), i]));
@@ -90,6 +102,6 @@ export async function fetchConditions(place) {
     sea, times, offset: w.timezone ? w.offset : (tzSrc?.utc_offset_seconds ?? w.offset), timezone: w.timezone || tzSrc?.timezone || 'UTC',
     fetchedAt: Date.now(), source: w.source,
     grid: { lat: w.grid?.lat, lon: w.grid?.lon, seaLat: m?.latitude, seaLon: m?.longitude },
-    v, models: w.models || [], air: !!aq?.hourly, elevation: w.elevation, run: w.run, kma: w.kma,
+    v, models: w.models || [], air: ownA || !!aq?.hourly, elevation: w.elevation, run: w.run, kma: w.kma, marineSrc: ownM ? 'cmems' : m ? 'open-meteo' : null, airSrc: ownA ? 'cams' : aq ? 'open-meteo' : null,
   };
 }

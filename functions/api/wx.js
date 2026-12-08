@@ -67,9 +67,13 @@ export async function onRequestGet({ request, env, waitUntil }) {
   const id = q.get('id');
   if (id) {
     if (!/^[a-z0-9-]{1,80}$/.test(id)) return out({ error: 'id' }, 400);
-    const o = await env.GRID.get(`fc/${id}.json`);
+    const [o, sea] = await Promise.all([env.GRID.get(`fc/${id}.json`), env.GRID.get(`sea/${id}.json`)]);
     if (!o) return out({ error: 'not found' }, 404);
-    return out(await o.text(), 200, 900);
+    if (!sea) return out(await o.text(), 200, 900);
+    // 하루 한 번 만든 바다(Copernicus Marine)·대기질(CAMS) 값을 붙여 준다(sea-air 작업)
+    const body = await o.json(), s = await sea.json().catch(() => null);
+    if (s) { body.marine = s.marine || null; body.air = s.air || null; body.seaMade = s.made; }
+    return out(JSON.stringify(body), 200, 900);
   }
 
   const lat = Number(q.get('lat')), lon = Number(q.get('lon'));

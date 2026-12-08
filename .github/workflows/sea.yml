@@ -1,0 +1,49 @@
+# 하루 한 번: 바다(Copernicus Marine — 파도·너울·수온·조류 포함 해류·조석 포함 해수면)와 대기질(CAMS — PM10·PM2.5·AOD)을
+# 등록 장소마다 받아 R2(gonogo-grid) sea/<id>.json 에 올린다. 사이트 /api/wx?id= 가 날씨에 붙여 준다. Open-Meteo 바다·대기질 API 를 대신.
+# 시각: CAMS 00시 예보는 그날 10시(UTC)쯤, CMEMS 예보는 매일 12시(UTC) 전후에 올라온다 → 12:40 UTC(한국 21:40)에 돈다.
+# 비밀값: CMEMS_USERNAME, CMEMS_PASSWORD, ADS_API_KEY, R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY
+name: sea-air
+on:
+  schedule:
+    - cron: '40 12 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: sea-air
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      COPERNICUSMARINE_SERVICE_USERNAME: ${{ secrets.CMEMS_USERNAME }}
+      COPERNICUSMARINE_SERVICE_PASSWORD: ${{ secrets.CMEMS_PASSWORD }}
+      ADS_API_KEY: ${{ secrets.ADS_API_KEY }}
+      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+      R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      R2_BUCKET: gonogo-grid
+      WX_OUT: /tmp/wxout
+      WX_CACHE: /tmp/wxcache
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r .github/wx/requirements.txt copernicusmarine xarray pandas netCDF4 "cdsapi>=0.7.4"
+      - name: 등록 장소 목록
+        run: cd .github/wx && python places.py
+      - name: 바다(Copernicus Marine)
+        continue-on-error: true
+        run: cd .github/wx && python marine.py
+      - name: 대기질(CAMS)
+        continue-on-error: true
+        run: cd .github/wx && python air.py
+      - name: R2 에 올리기
+        run: cd .github/wx && python sea_upload.py
+      - name: 요약
+        if: always()
+        run: |
+          { echo '### 바다·대기질'; echo '```'; cat $WX_OUT/marine_report.json 2>/dev/null; echo; cat $WX_OUT/air_report.json 2>/dev/null; echo; cat $WX_OUT/sea_report.json 2>/dev/null; echo; echo '```'; } >> "$GITHUB_STEP_SUMMARY"

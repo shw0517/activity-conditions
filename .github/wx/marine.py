@@ -10,7 +10,8 @@ Open-Meteo 바다 API 를 대신한다(상업 이용 가능: Copernicus Marine �
 장소 좌표가 육지 칸(해안)이면 주변 ±4칸(약 35km) 안에서 값이 있는 가장 가까운 바다 칸을 쓴다(거리 기록).
 시간: 3시간 값은 1시간으로 직선 보간(방향은 가까운 시각 값), fc 의 times(UTC ms)에 맞춘다.
 환경: COPERNICUSMARINE_SERVICE_USERNAME / COPERNICUSMARINE_SERVICE_PASSWORD (GitHub 비밀값 CMEMS_USERNAME / CMEMS_PASSWORD)
-사용: python marine.py   (WX_OUT 에 places.json, fc/*.json 이 있어야 함) / WX_MARINE_ONLY=id,id 시험용
+사용: python marine.py   (WX_OUT/places.json 필요) → WX_OUT/marine.json {times:[UTC ms, 1시간], places:{id:{wave,...}}, cellKm:{id:km}}
+     WX_MARINE_ONLY=id,id 시험용
 """
 import json, math, os, sys, time
 import numpy as np
@@ -85,12 +86,14 @@ def main():
     t_start = time.time()
     places = json.load(open(os.path.join(OUT, "places.json")))
     only = set(filter(None, os.environ.get("WX_MARINE_ONLY", "").split(",")))
-    sea = [p for p in places if p.get("sea") and os.path.exists(os.path.join(OUT, "fc", f"{p['id']}.json")) and (not only or p["id"] in only)]
+    sea = [p for p in places if p.get("sea") and (not only or p["id"] in only)]
     rep = {"places": len(sea), "written": 0, "noSea": [], "far": [], "errors": []}
     if not sea:
         log("marine: no sea places"); json.dump(rep, open(os.path.join(OUT, "marine_report.json"), "w")); return
     now = pd.Timestamp.utcnow().floor("h").tz_localize(None)
     t0, t1 = (now - pd.Timedelta(hours=48)).isoformat(), (now + pd.Timedelta(days=8)).isoformat()
+    T = [int((now + pd.Timedelta(hours=h)).value // 10**6) for h in range(-48, 24 * 8 + 1)]   # 공통 시간 칸(UTC ms, 1시간)
+    RES = {"times": T, "places": {}, "cellKm": {}}
     # 장소를 넓은 상자 몇 개로 묶어 연다(전 지구를 한 번에 열면 너무 큼): 위도·경도 20° 상자
     boxes = {}
     for p in sea: boxes.setdefault((math.floor(p["lat"] / 20), math.floor(p["lon"] / 20)), []).append(p)
@@ -122,7 +125,7 @@ def main():
         for p in group:
             g = got.get(p["id"], {})
             if not any(g.values()): rep["noSea"].append(p["id"]); continue
-            fp = os.path.join(OUT, "fc", f"{p['id']}.json"); fc = json.load(open(fp)); T = fc["times"]
+            fc = {"v": {}}
             dist = None
             for ds_id, val in g.items():
                 if not val: continue
@@ -133,9 +136,10 @@ def main():
                 u, v = fc["v"].pop("_uo"), fc["v"].pop("_vo")
                 fc["v"]["current"] = [None if a is None or b is None else round(math.hypot(a, b), 2) for a, b in zip(u, v)]
                 fc["v"]["currentDir"] = [None if a is None or b is None else round((math.degrees(math.atan2(a, b)) + 360) % 360) for a, b in zip(u, v)]   # 흘러가는 쪽(해양 관례)
-            fc["marine"] = {"source": "Copernicus Marine (CMEMS) global analysis & forecast", "cellKm": round(dist or 0, 1)}
+            RES["places"][p["id"]] = fc["v"]; RES["cellKm"][p["id"]] = round(dist or 0, 1)
             if dist and dist > 15: rep["far"].append([p["id"], round(dist, 1)])
-            json.dump(fc, open(fp, "w"), separators=(",", ":")); rep["written"] += 1
+            rep["written"] += 1
+    json.dump(RES, open(os.path.join(OUT, "marine.json"), "w"), separators=(",", ":"))
     rep["sec"] = round(time.time() - t_start)
     json.dump(rep, open(os.path.join(OUT, "marine_report.json"), "w"))
     log("marine", json.dumps(rep, ensure_ascii=False)[:1500])
