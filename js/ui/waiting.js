@@ -2,9 +2,9 @@
 //  - 같이 만들기 › 사진을 기다리는 곳 페이지(#/together/photos): 활동별로 걸러 보기, 줄마다 [보기] [사진 보내기]
 //  - 커뮤니티 창·같이 만들기 첫 화면: 3곳만 가볍게(전부 보기 →)
 //  - 메뉴 '같이 만들기'에 숫자 배지, 지도 '점 N곳' 옆에 'N곳 사진을 기다려요'
-import { PLACES } from '../places.js?v=20261208192135';
-import { loadMedia } from './placemedia.js?v=20261208192135';
-import { ACTIVITIES } from '../activities/index.js?v=20261208192135';
+import { PLACES } from '../places.js?v=20261209023437';
+import { loadMedia } from './placemedia.js?v=20261209023437';
+import { ACTIVITIES } from '../activities/index.js?v=20261209023437';
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 let W = null;

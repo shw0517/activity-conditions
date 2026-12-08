@@ -1,16 +1,16 @@
 // 첫 화면: 지구본에서 장소를 고르고(찍기·지명·주소·좌표) → 확대 전환 → 판정 카드 → 자세히 보기.
 // 지도 스타일은 하나(positron)를 쓰고 다크는 색만 바꾼다(라이트·다크에서 글씨 배치가 같다).
-import { placeHit, placeTime, searchHit } from '../stats.js?v=20261208192135';
-import { dayWx, wxCell } from '../engine/wx.js?v=20261208192135';
-import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261208192135';
-import { skillInfo } from '../engine/skill.js?v=20261208192135';
-import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261208192135';
-import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261208192135';
-import { mediaOf, photoStrip, wirePhotos, askHtml, wireAsk } from './placemedia.js?v=20261208192135';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261208192135';
-import { startTour } from './tour.js?v=20261208192135';
-import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261208192135';
-import { metaPills, statusBanner, noJudge, areaPolygon, navLinks } from './pointmeta.js?v=20261208192135';
+import { placeHit, placeTime, searchHit } from '../stats.js?v=20261209023437';
+import { dayWx, wxCell } from '../engine/wx.js?v=20261209023437';
+import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261209023437';
+import { skillInfo } from '../engine/skill.js?v=20261209023437';
+import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261209023437';
+import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261209023437';
+import { mediaOf, photoStrip, wirePhotos, askHtml, wireAsk } from './placemedia.js?v=20261209023437';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261209023437';
+import { startTour } from './tour.js?v=20261209023437';
+import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261209023437';
+import { metaPills, statusBanner, noJudge, areaPolygon, navLinks } from './pointmeta.js?v=20261209023437';
 
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
@@ -663,8 +663,21 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
   window.visualViewport?.addEventListener('resize', fitRes); window.visualViewport?.addEventListener('scroll', fitRes);
   const list = (items, note = '') => {
     res.hidden = false; requestAnimationFrame(fitRes);
-    res.innerHTML = (items.length ? items.map((it, k) => `<li><button type="button" data-k="${k}">${ico(it.kind === 'spot' ? 'star-four' : it.kind === 'coord' ? 'crosshair' : it.kind === 'addr' ? 'house-line' : 'map-pin')}<span><b>${esc(it.name)}</b><small>${esc(it.sub)}</small></span><em>${{ spot: '등록 장소', addr: '주소', coord: '좌표', name: '지명' }[it.kind]}</em></button></li>`).join('') : '<li class="none">찾지 못했습니다. 엔터를 누르면 주소로도 찾아봅니다.</li>') + (note ? `<li class="note">${note}</li>` : '');
-    res.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { const it = items[+b.dataset.k]; res.hidden = true; q.value = ''; q.blur(); go(it.place || { lat: it.lat, lon: it.lon, name: it.name, area: it.sub }); });
+    res.innerHTML = (items.length ? items.map((it, k) => `<li><button type="button" data-k="${k}">${ico(it.kind === 'spot' ? 'star-four' : it.kind === 'region' ? 'globe-hemisphere-east' : it.kind === 'coord' ? 'crosshair' : it.kind === 'addr' ? 'house-line' : 'map-pin')}<span><b>${esc(it.name)}</b><small>${esc(it.sub)}</small></span><em>${{ spot: '등록 장소', region: '지역', addr: '주소', coord: '좌표', name: '지명' }[it.kind]}</em></button></li>`).join('') : '<li class="none">찾지 못했습니다. 엔터를 누르면 주소로도 찾아봅니다.</li>') + (note ? `<li class="note">${note}</li>` : '');
+    res.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { const it = items[+b.dataset.k]; res.hidden = true; q.value = ''; q.blur();
+      if (it.kind === 'region') {   // 나라·지역: 그 포인트들이 지도에 다 보이게
+        const la = it.places.map(p => p.lat), lo = it.places.map(p => p.lon);
+        if (state !== 'globe') { history.replaceState(null, '', '#/map'); toGlobe?.(); }
+        setTimeout(() => { if (!map) return; spinning = false; clearTimeout(idleT);   // 지구본 회전이 이동을 덮어쓰지 않게
+          // fitBounds 는 왼쪽 패널 여백(padding)까지 빼고 계산해 오히려 멀어진다 → 보이는 칸 넓이로 직접 계산해 그쪽 가운데로
+          const pd = map.getPadding(), el = map.getContainer(), aw = Math.max(220, el.clientWidth - (pd.left || 0) - (pd.right || 0) - 80), ah = Math.max(220, el.clientHeight - (pd.top || 0) - (pd.bottom || 0) - 80);
+          const lonSpan = Math.max(0.5, Math.max(...lo) - Math.min(...lo)), latSpan = Math.max(0.5, Math.max(...la) - Math.min(...la));
+          const z = Math.max(2.5, Math.min(7, Math.log2(Math.min(aw * 360 / (512 * lonSpan), ah * 170 / (512 * latSpan)))));
+          map.flyTo({ center: [(Math.max(...lo) + Math.min(...lo)) / 2, (Math.max(...la) + Math.min(...la)) / 2], zoom: z, pitch: 0, bearing: 0, duration: reduce() ? 0 : 1600, essential: true });
+          map.once('moveend', () => pauseSpin()); }, 60);
+        return;
+      }
+      go(it.place || { lat: it.lat, lon: it.lon, name: it.name, area: it.sub }); });
   };
   async function names(s) {
     const c = map?.getCenter() || { lat: 36, lng: 127 };
@@ -675,11 +688,17 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
       .sort((a, b) => PLACE.test(b.P.osm_value) - PLACE.test(a.P.osm_value)).slice(0, 4)
       .map(({ f, P }) => ({ kind: 'name', name: P.name, sub: [P.county, P.state, P.country].filter(Boolean).join(' · '), lat: f.geometry.coordinates[1], lon: f.geometry.coordinates[0] }));
   }
+  // 등록 장소 찾기 + 나라·지역 이름이면 '○○ 포인트 N곳 · 지도에서 모두 보기'를 맨 위에
+  const spotItems = s => {
+    const low = s.toLowerCase(), inReg = places.filter(p => (p.region || '').toLowerCase().includes(low));
+    const reg = inReg.length >= 3 ? [{ kind: 'region', name: `${s} 포인트 ${inReg.length}곳`, sub: '지도에서 모두 보기', places: inReg }] : [];
+    return [...reg, ...(places.filter(p => hay(p).includes(s.toLowerCase())).sort((a, b) => fitsAny(b) - fitsAny(a)).slice(0, reg.length ? 5 : 4).map(p => ({ kind: 'spot', name: p.name, sub: [[p.area, p.region].filter(Boolean).join(' · '), (p.acts || []).map(id => activityById(id)?.short).filter(Boolean).join('·')].filter(Boolean).join(' · '), place: p })))];
+  };
   q.oninput = () => {
     clearTimeout(tq); const s = q.value.trim(); if (!s) { res.hidden = true; return; }
     const c = coordOf(s); if (c) return list([{ kind: 'coord', name: `${c.lat}, ${c.lon}`, sub: '이 좌표로 이동', ...c }]);
     // 등록 장소는 지금 켠 종목과 상관없이 전부 찾는다(종목은 작게 표시)
-    const loc = places.filter(p => hay(p).includes(s.toLowerCase())).sort((a, b) => fitsAny(b) - fitsAny(a)).slice(0, 4).map(p => ({ kind: 'spot', name: p.name, sub: [[p.area, p.region].filter(Boolean).join(' · '), (p.acts || []).map(id => activityById(id)?.short).filter(Boolean).join('·')].filter(Boolean).join(' · '), place: p }));
+    const loc = spotItems(s);
     list(loc, '지명 찾는 중…');
     searchHit(s, loc.length > 0);   // 사이트 안 검색어(등록 장소가 없으면 '없던 검색어')
     tq = setTimeout(async () => { const n = await names(s); if (q.value.trim() === s) list([...loc, ...n], '지명 © OpenStreetMap (Photon)'); }, 280);
@@ -687,11 +706,15 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
   $('.h2-search').onsubmit = async e => {
     e.preventDefault(); const s = q.value.trim(); if (!s) return;
     const c = coordOf(s); if (c) { res.hidden = true; return go(c); }
-    list([], '주소 찾는 중… (OpenStreetMap)');
-    // OSM 주소 검색은 입력 중 자동 검색이 금지라 엔터 때 한 번만 부른다
-    const r = await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&accept-language=${window.__lang && window.__lang !== 'ko' ? (window.__lang === 'zh' ? 'zh-CN' : window.__lang) : 'ko'}&q=${encodeURIComponent(s)}`).then(r => r.json()).catch(() => []);
-    const n = await names(s);
-    list([...r.map(x => ({ kind: 'addr', name: x.display_name.split(',')[0], sub: x.display_name.split(',').slice(1, 4).join(',').trim(), lat: +x.lat, lon: +x.lon })), ...n], '주소·지명 © OpenStreetMap');
+    const loc = spotItems(s);
+    list(loc, '주소 찾는 중… (OpenStreetMap)');   // 등록 장소 결과는 지우지 않는다(엔터 치면 사라져 '찾지 못했다'로 보이던 문제)
+    // OSM 주소 검색은 입력 중 자동 검색이 금지라 엔터 때 한 번만 부른다. 6초 안에 답이 없으면 포기
+    const ac = new AbortController(), to = setTimeout(() => ac.abort(), 6000);
+    const r = await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&accept-language=${window.__lang && window.__lang !== 'ko' ? (window.__lang === 'zh' ? 'zh-CN' : window.__lang) : 'ko'}&q=${encodeURIComponent(s)}`, { signal: ac.signal }).then(r => r.json()).catch(() => []);
+    clearTimeout(to);
+    const n = await Promise.race([names(s), new Promise(ok => setTimeout(() => ok([]), 5000))]);
+    if (q.value.trim() !== s) return;
+    list([...loc, ...(Array.isArray(r) ? r : []).map(x => ({ kind: 'addr', name: x.display_name.split(',')[0], sub: x.display_name.split(',').slice(1, 4).join(',').trim(), lat: +x.lat, lon: +x.lon })), ...n], '주소·지명 © OpenStreetMap');
   };
   root.addEventListener('click', e => { if (!e.target.closest('.h2-search')) res.hidden = true; });
 

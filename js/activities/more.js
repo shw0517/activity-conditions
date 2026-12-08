@@ -1,10 +1,10 @@
 // 준비 중이던 8종목의 관문식 판정. 기준값은 처음 잡은 값(초기값)이고, 종목 경험자 기준으로 고친다.
 // 법·규정 판단은 하지 않는다. 규정이 걸리는 부분은 "확인 필요"로만 알린다.
-import { sunAlt } from '../engine/astro.js?v=20261208192135';
-import { dirName } from './diving.js?v=20261208192135';
-import { spec } from '../gear.js?v=20261208192135';
-import { th } from '../engine/skill.js?v=20261208192135';
-import { suitAdvice, waterFeel, shoreWind, tideTalk } from '../engine/sea.js?v=20261208192135';
+import { sunAlt } from '../engine/astro.js?v=20261209023437';
+import { dirName } from './diving.js?v=20261209023437';
+import { spec } from '../gear.js?v=20261209023437';
+import { th } from '../engine/skill.js?v=20261209023437';
+import { suitAdvice, waterFeel, shoreWind, tideTalk } from '../engine/sea.js?v=20261209023437';
 
 const f0 = x => (x == null ? '-' : Math.round(x));
 const f1 = x => (x == null ? '-' : x.toFixed(1));
