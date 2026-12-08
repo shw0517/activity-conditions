@@ -1,0 +1,32 @@
+# 시험용(손으로만 실행): CAMS 대기질(PM10·PM2.5·AOD)을 ADS 에서 받아 몇 곳 숫자를 찍는다. 운영에 넣기 전 확인.
+name: air-test
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      ADS_API_KEY: ${{ secrets.ADS_API_KEY }}
+      WX_OUT: /tmp/wxout
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install "cdsapi>=0.7.4" xarray netCDF4 numpy
+      - name: CAMS 받기
+        run: python .github/wx/air.py
+      - name: 숫자 찍기
+        run: |
+          python - <<'PY'
+          import json, os, time
+          d = json.load(open(os.environ['WX_OUT'] + '/air.json')); T = d['times']
+          print('run', d['run'], 'steps', len(T), time.strftime('%m-%d %H시', time.gmtime(T[0] / 1000)), '→', time.strftime('%m-%d %H시', time.gmtime(T[-1] / 1000)))
+          for i in ['anbandegi', 'jo-gyeongcheol', 'moalboal', 'big-bend-chisos-dark-sky', 'everest-base-camp', 'skydive-dubai-desert']:
+              o = d['places'].get(i)
+              if o: print(i, {k: o[k][:6] for k in o})
+          PY
