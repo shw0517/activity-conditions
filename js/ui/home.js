@@ -1,16 +1,17 @@
 // 첫 화면: 지구본에서 장소를 고르고(찍기·지명·주소·좌표) → 확대 전환 → 판정 카드 → 자세히 보기.
 // 지도 스타일은 하나(positron)를 쓰고 다크는 색만 바꾼다(라이트·다크에서 글씨 배치가 같다).
-import { placeHit, placeTime, searchHit } from '../stats.js?v=20261209023437';
-import { dayWx, wxCell } from '../engine/wx.js?v=20261209023437';
-import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261209023437';
-import { skillInfo } from '../engine/skill.js?v=20261209023437';
-import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261209023437';
-import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261209023437';
-import { mediaOf, photoStrip, wirePhotos, askHtml, wireAsk } from './placemedia.js?v=20261209023437';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261209023437';
-import { startTour } from './tour.js?v=20261209023437';
-import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261209023437';
-import { metaPills, statusBanner, noJudge, areaPolygon, navLinks } from './pointmeta.js?v=20261209023437';
+import { placeHit, placeTime, searchHit } from '../stats.js?v=20261209045402';
+import { notifyHtml, wireNotify } from './notify.js?v=20261209045402';
+import { dayWx, wxCell } from '../engine/wx.js?v=20261209045402';
+import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261209045402';
+import { skillInfo } from '../engine/skill.js?v=20261209045402';
+import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261209045402';
+import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261209045402';
+import { mediaOf, photoStrip, wirePhotos, askHtml, wireAsk } from './placemedia.js?v=20261209045402';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261209045402';
+import { startTour } from './tour.js?v=20261209045402';
+import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261209045402';
+import { metaPills, statusBanner, noJudge, areaPolygon, navLinks } from './pointmeta.js?v=20261209045402';
 
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
@@ -514,7 +515,8 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
           <p class="hs-best">${best.level >= 3 ? '오늘은 계속 좋지 않습니다.' : `오늘 최적 <b>${hhmm(best.from, data.offset)}–${hhmm(best.to, data.offset)}</b> · ${esc(act.verdicts[best.level])}`}</p>
           ${ag ? `<p class="hs-trust" data-lv="${ag.level}">${ico(ag.level ? 'git-fork' : 'check-circle')} ${esc(ag.word)} <small>${esc(ag.names)} · ${esc(ag.text)}</small></p>` : ''}
         </div>
-        <div class="hs-acts">${onCompare ? `<button class="hs-cmp" data-cmp>${ico('plus-square')}비교에 담기</button>` : ''}<a class="hs-go" href="#/detail/${encodeURIComponent(p.id)}/${act.id}" data-detail>자세히 보기 ${ico('arrow-right')}</a></div>`;
+        <div class="hs-acts">${onCompare ? `<button class="hs-cmp" data-cmp>${ico('plus-square')}비교에 담기</button>` : ''}<a class="hs-go" href="#/detail/${encodeURIComponent(p.id)}/${act.id}" data-detail>자세히 보기 ${ico('arrow-right')}</a></div>${notifyHtml(p)}`;
+      wireNotify(box, p);
       box.querySelectorAll('[data-hday]').forEach(b => b.onclick = () => {   // 날짜 칸 → 그 날로 상세
         try { sessionStorage.setItem(`ac:detailday:${p.id}:${act.id}`, JSON.stringify({ di: +b.dataset.hday })); localStorage.setItem('ac:easy', '1'); } catch { /* */ }
         expandTo(`#/detail/${encodeURIComponent(p.id)}/${act.id}`);

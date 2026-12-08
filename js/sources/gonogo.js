@@ -2,7 +2,7 @@
 // 서버(/api/wx, functions/api/wx.js)가 6시간마다 만든 값을 읽는다. 돌려주는 모양은 openmeteo.js 와 같다.
 // 바다(파도·수온·조석)와 대기질(미세먼지)은 아직 Open-Meteo 그대로다(4단계에서 바꾼다).
 // 아직 사이트에 끼우지 않았다. 바꾸는 법은 sources/index.js 참고.
-import { fetchConditions as fetchOpenMeteo } from './openmeteo.js?v=20261209023437';
+import { fetchConditions as fetchOpenMeteo } from './openmeteo.js?v=20261209045402';
 
 export const SOURCE_CREDIT = {
   text: 'Weather: ECMWF open data (CC BY 4.0, processed by GONOGO) · DWD ICON · NOAA GFS · 기상청 단기예보(공공누리 제1유형)',

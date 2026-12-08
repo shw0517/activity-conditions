@@ -234,6 +234,7 @@ function drawStats() {
       ${L('cc', '나라', sumBy(cur, 'cc').map(([k, n]) => [country(k), n]))}
       ${L('lang', '언어', sumBy(cur, 'lang').map(([k, n]) => [LANG[k] || k, n]))}
       ${L('share', '공유 버튼', [['링크 공유', cur['share:link'] || 0], ['판정 카드 이미지', cur['share:card'] || 0]].filter(r => r[1]))}
+      ${L('want', `알림 받고 싶다고 누른 장소 (Pro 수요) · 누른 기기 ${nf(cur.wantdev || 0)} / 방문자 ${nf(cur.uv || 0)}${cur.uv ? ` (${pc(cur.wantdev || 0, cur.uv)}%)` : ''}`, sumBy(cur, 'want').map(([k, n]) => [NAMES[k] || k, n]))}
       ${L('qn', '찾았는데 등록 장소가 없던 검색어 (추가할 장소 후보)', sumBy(cur, 'qn'))}
       ${L('q', '사이트 안 검색어', sumBy(cur, 'q'))}
       ${L('land', '처음 도착한 곳', sumBy(cur, 'land').map(([k, n]) => [landName(k), n]))}
@@ -266,7 +267,7 @@ async function loadVisits(from, to, multi) {
   if (seq !== VSEQ || !$('#vtbody')) return;
   if (!v.length) { box.innerHTML = '<p class="empty">아직 기록이 없어요. 이 기능은 12월 9일부터 쌓여요.</p>'; return; }
   const tm = t => { const d = new Date(t + 9 * 3600e3).toISOString(); return (multi ? `${+d.slice(5, 7)}/${+d.slice(8, 10)} ` : '') + d.slice(11, 16); };
-  const pl = x => (x || '').split('|').filter(Boolean).map(id => esc(NAMES[id] || id)).join(', ');
+  const pl = x => (x || '').split('|').filter(Boolean).map(id => id.startsWith('want:') ? `<b>🔔${esc(NAMES[id.slice(5)] || id.slice(5))}</b>` : esc(NAMES[id] || id)).join(', ');
   box.innerHTML = `<table class="vt"><thead><tr><th>시각</th><th>어디서</th><th>기기·브라우저</th><th>처음 연 곳</th><th>들어온 곳</th><th>페이지</th><th>본 장소</th><th>검색어</th><th>머문 시간</th></tr></thead><tbody>${v.map(r => {
     const bot = DC.test(r.net || '');
     return `<tr class="${bot ? 'bot' : ''}"><td>${tm(r.t0)}${r.host && /getgonogo/.test(r.host) ? '<span class="tag">해외 주소</span>' : ''}</td>

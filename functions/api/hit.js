@@ -6,7 +6,7 @@ import { json, bad } from '../_lib.js';
 //   place:<id> act:<종목> sp:<id> go:<id> share:link|card dur:구간
 //   land:p|a|r:<곳>(처음 도착) q:/qn:<검색어> pdur:<id>(+s 장소별 머문 시간) nf·nfp:<주소>(없는 페이지)
 // 서버가 더하는 값(페이지 열림일 때만): hr:시(한국 시간) dev:mobile|tablet|desktop cc:나라(Cloudflare 가 알려 주는 두 글자)
-const OK = /^(pv|uv|spv|new|nf|lang:[a-z]{2}|ref:[a-z0-9.-]{1,60}|src:[a-z0-9_-]{1,30}|(place|sp|go|pdur):[a-z0-9._-]{1,80}|act:[a-z]{2,20}|share:(link|card)|dur:(lt10|lt30|lt60|lt180|lt600|gte600)|land:[par]:[a-z0-9._-]{1,72}|nfp:[a-z0-9/._%-]{1,60})$/;
+const OK = /^(pv|uv|spv|new|nf|lang:[a-z]{2}|ref:[a-z0-9.-]{1,60}|src:[a-z0-9_-]{1,30}|wantdev|(place|sp|go|pdur|want):[a-z0-9._-]{1,80}|act:[a-z]{2,20}|share:(link|card)|dur:(lt10|lt30|lt60|lt180|lt600|gte600)|land:[par]:[a-z0-9._-]{1,72}|nfp:[a-z0-9/._%-]{1,60})$/;
 // 사이트 안 검색어(q:) · 등록 장소가 안 걸린 검색어(qn:): 글자·숫자·공백만, 30자까지
 const QOK = /^(q|qn):[\p{L}\p{N} ._-]{1,30}$/u;
 const BOT = /bot|crawl|spider|slurp|bing|yandex|baidu|duckduck|facebookexternal|preview|headless|lighthouse|curl|wget|python|axios/i;
@@ -68,6 +68,7 @@ async function visit(env, request, ua, v, keys, s) {
     else if (t === 'src' && !r.src) r.src = val;
     else if (t === 'land' && !r.land) r.land = val;
     else if (t === 'place' || t === 'sp') r.places = add(r.places, val, 15);
+    else if (t === 'want') r.places = add(r.places, 'want:' + val, 15);
     else if (t === 'q') r.qs = add(r.qs, val, 12);
   }
   if (s > 0 && keys.some(k => k.startsWith('dur:'))) r.dur = Math.min(36000, (r.dur || 0) + Math.min(s, 3600));
