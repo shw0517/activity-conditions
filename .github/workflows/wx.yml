@@ -5,7 +5,10 @@
 name: weather-grid
 on:
   schedule:
+    # GitHub 는 예약 실행을 가끔 통째로 건너뛴다(12-08 09·15시 둘 다 안 돎). 같은 실행이면 build.py 가 바로 건너뛰므로 예비 시각을 둘 더 둔다.
     - cron: '10 3,9,15,21 * * *'
+    - cron: '47 4,10,16,22 * * *'
+    - cron: '23 6,12,18,0 * * *'
   workflow_dispatch:
     inputs:
       run:

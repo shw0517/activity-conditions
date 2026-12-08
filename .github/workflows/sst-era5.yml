@@ -1,0 +1,28 @@
+# 한 번씩 손으로 돌린다: ERA5 월평균으로 바다 장소 달별 수온(지난 5년)을 다시 계산해 결과 파일(sst.json)을 남긴다.
+# 결과는 Actions 산출물로 받아 site/data/sst.json 에 넣는다(gh run download). 비밀값: CDS_API_KEY
+name: sst-era5
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      CDS_API_KEY: ${{ secrets.CDS_API_KEY }}
+      WX_OUT: /tmp/wxout
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install "cdsapi>=0.7.4" xarray netCDF4 numpy
+      - run: python .github/wx/sst_era5.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sst
+          path: |
+            /tmp/wxout/sst.json
+            /tmp/wxout/sst_report.json
