@@ -99,10 +99,29 @@ const report = {
   abroad: agg(ok.filter(r => !r.kr)), abroad72h: agg(ok.filter(r => !r.kr), 'first72h'),
   rows: res, sec: Math.round((Date.now() - t0) / 1000),
 };
+// 계산 검사(같은 모델끼리): 우리가 ECMWF 원자료로 계산한 값 vs Open-Meteo 가 같은 ECMWF 로 낸 값. 모델이 같으니 거의 같아야 하고,
+// 크게 다르면 모델 차이가 아니라 우리 계산(격자 고르기·단위·누적 강수 빼기·시간대) 문제다. 기상청을 덮어쓰지 않은 해외 장소만.
+const SM = { ifs025: { n: 0 }, ifs: { n: 0 } }, smAdd = (g, k, d) => { const x = (SM[g][k] ||= { n: 0, sum: 0, max: 0 }); x.n++; x.sum += d; x.max = Math.max(x.max, d); };
+for (const p of sample.filter(q => !isKr(q)).slice(0, 20)) {
+  const ours = JSON.parse(fs.readFileSync(path.join(OUT, 'fc', `${p.id}.json`), 'utf8')), oi = new Map(ours.times.map((t, i) => [t, i]));
+  const base = `latitude=${p.lat}&longitude=${p.lon}&timezone=GMT&forecast_days=6&wind_speed_unit=ms`;
+  for (const [g, model, pairs] of [['ifs025', 'ecmwf_ifs025', [['wind_speed_10m', 'm_wind_ecmwf_ifs025'], ['precipitation', 'm_rain_ecmwf_ifs025'], ['cloud_cover', 'm_cloud_ecmwf_ifs025']]],
+                                   ['ifs', 'ecmwf_ifs', [['temperature_2m', 'temp'], ['wind_speed_10m', 'wind'], ['cloud_cover', 'cloud'], ['precipitation', 'rain']]]]) {
+    const w = await getJSON(`https://api.open-meteo.com/v1/forecast?${base}&models=${model}&hourly=${pairs.map(x => x[0]).join(',')}`); await sleep(400);
+    if (!w?.hourly) continue; SM[g].n++;
+    w.hourly.time.forEach((t, j) => {
+      const tm = isoMs(t), i = oi.get(tm); if (i == null || tm < now) return;
+      for (const [ok, mine] of pairs) { const a = ours.v[mine]?.[i], b = w.hourly[ok][j]; if (a != null && b != null) smAdd(g, ok, Math.abs(a - b)); }
+    });
+  }
+}
+const sameModel = Object.fromEntries(Object.entries(SM).map(([g, o]) => [g, { places: o.n, ...Object.fromEntries(Object.entries(o).filter(([k]) => k !== 'n').map(([k, x]) => [k, { n: x.n, mae: +(x.sum / x.n).toFixed(3), max: +x.max.toFixed(2) }])) }]));
+console.log('\nsameModel', JSON.stringify(sameModel));
 // 항목별: 변수 평균 오차(한국·해외)와 활동별 일치율 — 어디서 어긋나는지 보려고
 const meanMae = rows => Object.fromEntries(['temp', 'wind', 'gust', 'rain', 'cloud', 'pop', 'rh', 'vis'].map(k => { const v = rows.map(r => r.mae?.[k]).filter(x => x != null); return [k, v.length ? +(v.reduce((a, b) => a + b, 0) / v.length).toFixed(2) : null]; }));
 const byAct = {};
 for (const r of ok) for (const [a, x] of Object.entries(r.acts || {})) { const b = (byAct[a] ||= { n: 0, s: 0 }); if (x.all.n) { b.n += x.all.n; b.s += x.all.same * x.all.n / 100; } }
+report.sameModel = sameModel;
 report.detail = { maeKr: meanMae(ok.filter(r => r.kr)), maeAbroad: meanMae(ok.filter(r => !r.kr)), acts: Object.fromEntries(Object.entries(byAct).map(([a, b]) => [a, { n: b.n, same: b.n ? +(100 * b.s / b.n).toFixed(1) : null }])) };
 console.log('\ndetail', JSON.stringify(report.detail));
 if (process.env.WX_CACHE && report.run) { const vd = path.join(process.env.WX_CACHE, 'verify'); fs.mkdirSync(vd, { recursive: true }); fs.writeFileSync(path.join(vd, `${report.run}.json`), JSON.stringify({ run: report.run, made: now, places: SNAP })); }
