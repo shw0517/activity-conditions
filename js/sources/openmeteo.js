@@ -66,17 +66,19 @@ export async function fetchConditions(place) {
   const own = reg ? await fetch(`/api/wx?id=${encodeURIComponent(place.id)}`).then(r => (r.ok ? r.json() : null)).catch(() => null) : null;
   const fresh = (x, ahead) => x?.times?.length && x.v && x.times[x.times.length - 1] > Date.now() + ahead;
   const ownM = fresh(own?.marine, 48 * 3600e3) ? own.marine : null, ownA = fresh(own?.air, 24 * 3600e3) ? own.air : null;
-  const [w, m, aq, ens] = await Promise.all([
-    getJSON(wUrl),
+  const [w0, m, aq, ens] = await Promise.all([
+    getJSON(wUrl).catch(e => { if (own?.times?.length) return null; throw e; }),   // 실패해도 우리 서버 날씨가 있으면 그걸로
     place.sea === false || ownM ? Promise.resolve(null) : getJSON(mUrl).catch(() => null),
     ownA ? Promise.resolve(null) : getJSON(aUrl).catch(() => null),
     getJSON(eUrl).catch(() => null),
   ]);
 
+  // Open-Meteo 날씨가 안 오면(한도·장애) GONOGO 서버 날씨(ECMWF·GFS·ICON + 한국은 기상청)로 대신 보여 준다
+  const w = w0 || { utc_offset_seconds: own.offset, timezone: own.timezone || 'UTC', latitude: own.grid?.lat, longitude: own.grid?.lon, elevation: own.elevation, fallback: true };
   const offset = w.utc_offset_seconds;
-  const times = w.hourly.time.map(t => parseLocal(t, offset));
+  const times = w0 ? w.hourly.time.map(t => parseLocal(t, offset)) : own.times;
   const v = {};
-  for (const k of WEATHER) v[RENAME[k]] = w.hourly[k];
+  if (w0) { for (const k of WEATHER) v[RENAME[k]] = w.hourly[k]; } else Object.assign(v, own.v);
 
   if (m && m.hourly) {
     // 바다 자료를 날씨 시간축에 맞춘다
@@ -102,8 +104,8 @@ export async function fetchConditions(place) {
   };
   if (ownM) alignOwn(ownM, ['wave', 'waveDir', 'wavePeriod', 'swell', 'swellDir', 'swellPeriod', 'sst', 'current', 'currentDir', 'tide'], 1);
   if (ownA) alignOwn(ownA, ['pm10', 'pm25', 'aod'], 3);
-  const models = [];
-  for (const [id, name] of MODELS) {
+  const models = w0 ? [] : (own.models || []);
+  for (const [id, name] of (w0 ? MODELS : [])) {
     if (!ens?.hourly?.[`wind_speed_10m_${id}`]) continue;
     align(ens, [[`wind_speed_10m_${id}`, `m_wind_${id}`], [`precipitation_${id}`, `m_rain_${id}`], [`cloud_cover_${id}`, `m_cloud_${id}`]]);
     if (v[`m_wind_${id}`]?.some(x => x != null)) models.push({ id, name });
@@ -111,7 +113,7 @@ export async function fetchConditions(place) {
   // 바다 값이 하나도 없으면 육지다(지도에서 찍은 지점은 이걸로 가린다)
   const sea = !!(v.wave && v.wave.some(x => x != null));
   return {
-    sea, times, offset, timezone: w.timezone, fetchedAt: Date.now(), source: 'Open-Meteo',
+    sea, times, offset, timezone: w.timezone, fetchedAt: Date.now(), source: w0 ? 'Open-Meteo' : (own.source || 'GONOGO'),
     grid: { lat: w.latitude, lon: w.longitude, seaLat: m?.latitude, seaLon: m?.longitude },
     v, models, air: !!ownA || !!aq?.hourly, elevation: w.elevation, marineSrc: ownM ? 'cmems' : m?.hourly ? 'open-meteo' : null, airSrc: ownA ? 'cams' : aq?.hourly ? 'open-meteo' : null,
   };
