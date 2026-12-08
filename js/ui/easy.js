@@ -2,8 +2,8 @@
 // 맨 위에 "그래서 뭘 하면 되나" 한 줄, 판정을 가른 까닭, 숫자를 몸이 아는 말로 바꾼 것, 챙길 것, 처음이라면, 낱말 풀이.
 // 11종목 모두. 체험 종목(스카이다이빙·패러글라이딩·경비행기)은 업체가 진행 여부를 정한다는 관점으로 쓴다.
 // 기준 숫자는 js/activities/*.js 판정 기준과 맞춘 보수적인 어림이다. 법적 판단은 하지 않는다.
-import { suitAdvice, waterFeel } from '../engine/sea.js?v=20261208051342';
-import { moonPos, moonIllum } from '../engine/astro.js?v=20261208051342';
+import { suitAdvice, waterFeel } from '../engine/sea.js?v=20261208122920';
+import { moonPos, moonIllum } from '../engine/astro.js?v=20261208122920';
 export const EASY_PILOT = new Set(['bunaken']);   // 예전 시범(호환용)
 export const EASY_ALL = true;                     // 이제 모든 장소·종목에 쉽게 보기
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));

@@ -1931,3 +1931,6 @@ html.i18n-wait #app { visibility: hidden; }
 
 .foot .nostat-note { font-size: 11px; opacity: .7; }
 .foot .nostat-note a { color: inherit; }
+/* 제목·좌표 줄이 공유·별 단추 밑으로 들어가던 문제(긴 이름): 단추 둘 자리(오른쪽 64px)를 비운다 */
+/* 단추는 grid 칸 기준으로 붙어서 실제로는 오른쪽 끝에서 약 107px 안쪽부터 시작한다(재어 본 값). 34px(기존) + 78px 비움 */
+.hs-t:has(> .hs-share) > h2, .hs-t:has(> .hs-share) > .eyebrow { padding-right: 78px; }
