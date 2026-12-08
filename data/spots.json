@@ -1357,7 +1357,7 @@
  {
   "id": "mauna-kea",
   "name": "마우나케아",
-  "region": "미국",
+  "region": "미국(하와이)",
   "area": "하와이",
   "lat": 19.8206,
   "lon": -155.4681,
@@ -4432,7 +4432,7 @@
    "North Shore Oahu",
    "오아후 스카이다이빙"
   ],
-  "region": "미국",
+  "region": "미국(하와이)",
   "area": "하와이 오아후",
   "lat": 21.57944,
   "lon": -158.19722,
@@ -11409,7 +11409,7 @@
    "John Rodgers Airfield",
    "Kalaeloa Airport"
   ],
-  "region": "미국",
+  "region": "미국(하와이)",
   "area": "하와이 오아후 카폴레이",
   "lat": 21.30904,
   "lon": -158.07173,
@@ -11660,7 +11660,7 @@
    "Haleakalā National Park",
    "Haleakala summit stargazing"
   ],
-  "region": "미국",
+  "region": "미국(하와이)",
   "area": "하와이 마우이",
   "lat": 20.71511,
   "lon": -156.24981,
@@ -16081,7 +16081,7 @@
    "Nāpali Coast",
    "Ha'ena State Park"
   ],
-  "region": "미국",
+  "region": "미국(하와이)",
   "area": "하와이 카우아이",
   "lat": 22.2217,
   "lon": -159.5788,
@@ -23623,7 +23623,7 @@
    "Saipan tandem skydive",
    "Skydive Marianas"
   ],
-  "region": "북마리아나제도(사이판)",
+  "region": "북마리아나(사이판)",
   "area": "사이판 국제공항 (I Fadang)",
   "lat": 15.10549,
   "lon": 145.7294,
@@ -23670,7 +23670,7 @@
    "Secret Beach",
    "오비얀 비치"
   ],
-  "region": "북마리아나제도(사이판)",
+  "region": "북마리아나(사이판)",
   "area": "사이판 남부",
   "lat": 15.09,
   "lon": 145.71,
@@ -23717,7 +23717,7 @@
    "Spotlight",
    "반자이 절벽"
   ],
-  "region": "북마리아나제도(사이판)",
+  "region": "북마리아나(사이판)",
   "area": "사이판 북부 마르피",
   "lat": 15.28806,
   "lon": 145.81611,
@@ -23760,7 +23760,7 @@
    "Wing Beach",
    "윙비치"
   ],
-  "region": "북마리아나제도(사이판)",
+  "region": "북마리아나(사이판)",
   "area": "사이판 북서부",
   "lat": 15.22335,
   "lon": 145.79715,
@@ -23805,7 +23805,7 @@
    "Forbidden Island",
    "포비든 아일랜드"
   ],
-  "region": "북마리아나제도(사이판)",
+  "region": "북마리아나(사이판)",
   "area": "사이판 동쪽 해안",
   "lat": 15.14606,
   "lon": 145.79083,
@@ -23838,7 +23838,7 @@
    "Tinian Grotto",
    "티니안 그로토"
   ],
-  "region": "북마리아나제도(티니안)",
+  "region": "북마리아나(티니안)",
   "area": "티니안 서해안",
   "lat": 14.9655,
   "lon": 145.615,
@@ -23877,7 +23877,7 @@
    "Lēʻahi",
    "Leahi Summit Trail"
   ],
-  "region": "미국",
+  "region": "미국(하와이)",
   "area": "하와이 오아후 호놀룰루",
   "lat": 21.25972,
   "lon": -157.81175,
@@ -23930,7 +23930,7 @@
    "Kīlauea Iki Overlook",
    "Hawaii Volcanoes NP"
   ],
-  "region": "미국",
+  "region": "미국(하와이)",
   "area": "하와이섬 하와이 볼케이노 국립공원",
   "lat": 19.4139,
   "lon": -155.246,
@@ -23972,7 +23972,7 @@
    "Keoneheʻeheʻe Trail",
    "Haleakala Crater Hike"
   ],
-  "region": "미국",
+  "region": "미국(하와이)",
   "area": "하와이 마우이 할레아칼라 국립공원",
   "lat": 20.71458,
   "lon": -156.25021,
@@ -24016,7 +24016,7 @@
    "Makako Bay",
    "Kona Manta Ray Night Dive"
   ],
-  "region": "미국",
+  "region": "미국(하와이)",
   "area": "하와이섬 코나 (코나 공항 북쪽 해상)",
   "lat": 19.7554,
   "lon": -156.05466,
@@ -24059,7 +24059,7 @@
    "Kahe Point Beach Park",
    "Kahe Point"
   ],
-  "region": "미국",
+  "region": "미국(하와이)",
   "area": "하와이 오아후 카폴레이(서부 해안)",
   "lat": 21.35372,
   "lon": -158.12959,
@@ -24099,7 +24099,7 @@
    "Pupukea Marine Life Conservation District",
    "Three Tables"
   ],
-  "region": "미국",
+  "region": "미국(하와이)",
   "area": "하와이 오아후 노스쇼어 푸푸케아",
   "lat": 21.65132,
   "lon": -158.06237,
@@ -24149,7 +24149,7 @@
    "The Eddie",
    "Eddie Aikau Big Wave Invitational"
   ],
-  "region": "미국",
+  "region": "미국(하와이)",
   "area": "하와이 오아후 노스쇼어",
   "lat": 21.6403,
   "lon": -158.06378,
@@ -24193,7 +24193,7 @@
    "Hawaii Paragliding",
    "Crazy Man's Launch"
   ],
-  "region": "미국",
+  "region": "미국(하와이)",
   "area": "하와이 오아후 와이마날로·마카푸우",
   "lat": 21.3118,
   "lon": -157.66,
@@ -24234,7 +24234,7 @@
    "Echos Launch",
    "Ferns Launch"
   ],
-  "region": "미국",
+  "region": "미국(하와이)",
   "area": "하와이 마우이 쿨라",
   "lat": 20.7305,
   "lon": -156.3318,
@@ -24279,7 +24279,7 @@
    "Kōkeʻe State Park",
    "Waimea Canyon"
   ],
-  "region": "미국",
+  "region": "미국(하와이)",
   "area": "하와이 카우아이 와이메아·코케에",
   "lat": 22.1275,
   "lon": -159.641,
@@ -25209,7 +25209,7 @@
    "구례 지리산 패러글라이딩",
    "사성암 활공장"
   ],
-  "region": "대한민국",
+  "region": "한국",
   "area": "전라남도 구례군 문척면",
   "lat": 35.1786,
   "lon": 127.4933,
@@ -25240,7 +25240,7 @@
    "Gunsan Oseongsan paragliding",
    "오성산 활공장"
   ],
-  "region": "대한민국",
+  "region": "한국",
   "area": "전북특별자치도 군산시 성산면",
   "lat": 35.98,
   "lon": 126.67,
@@ -25278,7 +25278,7 @@
    "Jeju Gunsan paragliding",
    "군산오름 활공장"
   ],
-  "region": "대한민국",
+  "region": "한국",
   "area": "제주특별자치도 서귀포시 안덕면 창천리",
   "lat": 33.23168,
   "lon": 126.37412,
@@ -25315,7 +25315,7 @@
    "Jeju Miaksan paragliding",
    "미악산·솔오름 활공장"
   ],
-  "region": "대한민국",
+  "region": "한국",
   "area": "제주특별자치도 서귀포시 동홍동",
   "lat": 33.29,
   "lon": 126.57,
@@ -25351,7 +25351,7 @@
    "Mongsanpo Auto Camping",
    "몽산포 오토캠핑장"
   ],
-  "region": "대한민국",
+  "region": "한국",
   "area": "충청남도 태안군 남면",
   "lat": 36.685,
   "lon": 126.335,
@@ -25394,7 +25394,7 @@
    "Gugyedeung Campsite",
    "완도 구계등 야영장"
   ],
-  "region": "대한민국",
+  "region": "한국",
   "area": "전라남도 완도군 완도읍 정도리",
   "lat": 34.336,
   "lon": 126.715,
@@ -25436,7 +25436,7 @@
    "Baemsagol Campsite",
    "뱀사골힐링야영장"
   ],
-  "region": "대한민국",
+  "region": "한국",
   "area": "전북특별자치도 남원시 산내면",
   "lat": 35.31,
   "lon": 127.59,
@@ -25473,7 +25473,7 @@
    "UA 38 ULJU",
    "울주 초경량비행장치 비행구역"
   ],
-  "region": "대한민국",
+  "region": "한국",
   "area": "울산광역시 울주군 삼동면 하잠리",
   "lat": 35.5,
   "lon": 129.07,
@@ -25515,7 +25515,7 @@
    "Altreu Airfield drone zone",
    "옛 알뜨르비행장 UA"
   ],
-  "region": "대한민국",
+  "region": "한국",
   "area": "제주특별자치도 서귀포시 대정읍 모슬포",
   "lat": 33.19409,
   "lon": 126.2714,
@@ -25559,7 +25559,7 @@
    "엘에스에이항공",
    "문에어"
   ],
-  "region": "대한민국",
+  "region": "한국",
   "area": "경기도 여주시 금사면",
   "lat": 37.39,
   "lon": 127.57,
@@ -25598,7 +25598,7 @@
    "Wando rock fishing",
    "완도 신지 갯바위낚시"
   ],
-  "region": "대한민국",
+  "region": "한국",
   "area": "전라남도 완도군",
   "lat": 34.31637,
   "lon": 126.75771,
@@ -25636,7 +25636,7 @@
    "Yeosu Dolsando fishing",
    "돌산 방죽포·계동 갯바위"
   ],
-  "region": "대한민국",
+  "region": "한국",
   "area": "전라남도 여수시 돌산읍",
   "lat": 34.64483,
   "lon": 127.79518,

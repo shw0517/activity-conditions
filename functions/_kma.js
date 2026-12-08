@@ -25,6 +25,9 @@ export function toGrid(lat, lon) {
 // 남한 둘레(독도·마라도 포함) 안이고 격자 범위(149x253) 안이면 기상청 자료를 쓴다
 export function inKorea(lat, lon) {
   if (!(lat >= 32.9 && lat <= 38.7 && lon >= 124.4 && lon <= 132.0)) return false;
+  // 네모 칸 안의 일본(규슈·쓰시마·이키·혼슈 서쪽)은 뺀다. 기상청 격자 밖이라 -999(자료 없음)가 와서 값이 망가졌다(12-08, 아소·구주·히라오다이)
+  // 울릉도·독도(북위 37°대, 동경 130.8~131.9°)는 위도가 높아 그대로 한국
+  if ((lat < 35.0 && lon > 129.15) || (lat < 36.5 && lon > 130.0)) return false;
   const { nx, ny } = toGrid(lat, lon);
   return nx >= 1 && nx <= 149 && ny >= 1 && ny <= 253;
 }
@@ -82,7 +85,7 @@ export function parseVilage(items) {
   const hours = new Map();
   for (const t of ts) {
     if (t > end) break;
-    const x = byT.get(t), num = k => (x[k] == null || x[k] === '' ? null : Number(x[k]));
+    const x = byT.get(t), num = k => { if (x[k] == null || x[k] === '') return null; const n = Number(x[k]); return !isFinite(n) || n <= -900 || n >= 900 ? null : n; };   // -999·900 이상 = 기상청 '자료 없음'
     hours.set(t, {
       TMP: num('TMP'), REH: num('REH'), WSD: num('WSD'), VEC: num('VEC'), POP: num('POP'),
       PTY: num('PTY'), SKY: num('SKY'), PCP: parseAmount(x.PCP), SNO: parseAmount(x.SNO),
