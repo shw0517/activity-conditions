@@ -66,7 +66,13 @@ jobs:
       - name: Open-Meteo 와 판정 비교
         if: steps.build.outputs.skip != 'true'
         continue-on-error: true
+        env:
+          WX_CMP_N: '80'
         run: node .github/wx/compare.mjs
+      - name: 실제 관측(공항 METAR)으로 채점
+        if: steps.build.outputs.skip != 'true'
+        continue-on-error: true
+        run: node .github/wx/verify.mjs
       - name: R2 에 올리기
         if: steps.build.outputs.skip != 'true'
         run: python .github/wx/upload.py
@@ -80,6 +86,8 @@ jobs:
             cat "$WX_OUT/places_report.json" 2>/dev/null; echo
             cat "$WX_OUT/upload_report.json" 2>/dev/null; echo
             python -c "import json,os,glob;r=json.load(open(glob.glob(os.path.join(os.environ['WX_OUT'],'cmp','*.json'))[0]));print(json.dumps({k:r[k] for k in ('overall','overall72h','korea','korea72h','abroad','abroad72h','places','errors')},ensure_ascii=False))" || true
+            python -c "import json,os,glob;r=json.load(open(glob.glob(os.path.join(os.environ['WX_OUT'],'cmp','*.json'))[0]));print(json.dumps(r.get('detail'),ensure_ascii=False))" || true
+            cat "$WX_OUT/verify_summary.json" 2>/dev/null; echo
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
       - name: 과거 칸 보관(다음 실행용)

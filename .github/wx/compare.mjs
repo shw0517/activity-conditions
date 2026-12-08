@@ -38,7 +38,7 @@ const head = places.slice(0, 7), rest = places.slice(7);
 const sample = [...head, ...pickEvery(rest.filter(isKr), Math.ceil((N - head.length) / 2)), ...pickEvery(rest.filter(p => !isKr(p)), Math.floor((N - head.length) / 2))];
 
 const now = Date.now(), end = now + DAYS * 864e5, end72 = now + 3 * 864e5;
-const res = [];
+const res = [], SNAP = [];   // SNAP: 실제 관측(공항 METAR)과 나중에 채점할 예보(verify.mjs)
 for (const p of sample) {
   const ours = JSON.parse(fs.readFileSync(path.join(OUT, 'fc', `${p.id}.json`), 'utf8'));
   const base = `latitude=${p.lat}&longitude=${p.lon}&timezone=auto&forecast_days=7&past_days=2`;
@@ -79,6 +79,8 @@ for (const p of sample) {
     acts[a] = { all: tally(end), first72h: tally(end72) };
   }
   const diff = k => { const d = []; times.forEach((t, i) => { if (t < now || t > end) return; const a = ou.v[k][i], b = om.v[k][i]; if (a != null && b != null) d.push(Math.abs(a - b)); }); return d.length ? +(d.reduce((s, x) => s + x, 0) / d.length).toFixed(2) : null; };
+  const pick = v => { const o = {}; for (const k of ['temp', 'wind', 'gust', 'vis', 'cloud', 'rain', 'pop']) o[k] = times.map((t, i) => (t >= now && t <= end72 ? v[k]?.[i] ?? null : null)); return o; };
+  SNAP.push({ id: p.id, lat: p.lat, lon: p.lon, kr: isKr(p), times, ours: pick(ou.v), om: pick(om.v) });
   res.push({ id: p.id, region: p.region, kr: isKr(p), kma: !!ours.kma, acts, mae: Object.fromEntries(['temp', 'wind', 'gust', 'rain', 'cloud', 'pop', 'rh', 'vis'].map(k => [k, diff(k)])) });
   process.stdout.write('.');
 }
@@ -97,6 +99,13 @@ const report = {
   abroad: agg(ok.filter(r => !r.kr)), abroad72h: agg(ok.filter(r => !r.kr), 'first72h'),
   rows: res, sec: Math.round((Date.now() - t0) / 1000),
 };
+// 항목별: 변수 평균 오차(한국·해외)와 활동별 일치율 — 어디서 어긋나는지 보려고
+const meanMae = rows => Object.fromEntries(['temp', 'wind', 'gust', 'rain', 'cloud', 'pop', 'rh', 'vis'].map(k => { const v = rows.map(r => r.mae?.[k]).filter(x => x != null); return [k, v.length ? +(v.reduce((a, b) => a + b, 0) / v.length).toFixed(2) : null]; }));
+const byAct = {};
+for (const r of ok) for (const [a, x] of Object.entries(r.acts || {})) { const b = (byAct[a] ||= { n: 0, s: 0 }); if (x.all.n) { b.n += x.all.n; b.s += x.all.same * x.all.n / 100; } }
+report.detail = { maeKr: meanMae(ok.filter(r => r.kr)), maeAbroad: meanMae(ok.filter(r => !r.kr)), acts: Object.fromEntries(Object.entries(byAct).map(([a, b]) => [a, { n: b.n, same: b.n ? +(100 * b.s / b.n).toFixed(1) : null }])) };
+console.log('\ndetail', JSON.stringify(report.detail));
+if (process.env.WX_CACHE && report.run) { const vd = path.join(process.env.WX_CACHE, 'verify'); fs.mkdirSync(vd, { recursive: true }); fs.writeFileSync(path.join(vd, `${report.run}.json`), JSON.stringify({ run: report.run, made: now, places: SNAP })); }
 fs.mkdirSync(path.join(OUT, 'cmp'), { recursive: true });
 fs.writeFileSync(path.join(OUT, 'cmp', `${report.run}.json`), JSON.stringify(report));
 console.log('\ncompare', JSON.stringify({ overall: report.overall, overall72h: report.overall72h, korea: report.korea, korea72h: report.korea72h, abroad: report.abroad, sec: report.sec }));
