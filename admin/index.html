@@ -42,6 +42,9 @@ textarea{width:100%;min-height:200px;border-radius:12px;border:1px solid var(--l
 img{max-width:180px;max-height:140px;border-radius:8px;margin:4px 6px 0 0;vertical-align:top}
 .lock{padding:40px 20px;text-align:center;color:var(--fg2)}.lock i{font-size:40px;color:var(--ac)}.lock b{display:block;color:var(--fg);font-size:16px;margin:8px 0 4px}
 @media (max-width:640px){header{gap:8px;padding:0 12px}header b small{display:none}main{padding:14px 12px 50px}.tile b{font-size:20px}.big b{font-size:24px}.chart svg{height:200px}.grid2{grid-template-columns:1fr}.facts li{flex-wrap:wrap}.facts li span{min-width:0;width:100%}}
+.visits{grid-column:1/-1;margin-top:14px;padding:14px 16px}.visits h3{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 10px;font-size:15px}.visits h3 span{font-size:12px;color:var(--fg2);font-weight:400}
+.vt-wrap{overflow-x:auto}.vt{border-collapse:collapse;width:100%;font-size:12.5px;min-width:900px}.vt th,.vt td{text-align:left;padding:7px 8px;border-top:1px solid var(--line);vertical-align:top}
+.vt th{color:var(--fg2);font-weight:500;border-top:0;white-space:nowrap}.vt td small{display:block;color:var(--fg2);font-size:11px}.vt tr.bot td{opacity:.55}.vt .tag{display:inline-block;font-size:10.5px;padding:1px 6px;border-radius:999px;border:1px solid var(--line);margin-left:4px;color:var(--fg2)}.vt .tag.warn{border-color:#d98a3a;color:#d98a3a}
 </style></head><body>
 <header><b>GONOGO<small>스튜디오</small></b><button id="nostat" class="btn" style="margin:0 0 0 auto;order:3;white-space:nowrap" title="내 폰·PC 방문은 통계에서 빼기"></button>
   <nav><button data-tab="sum" class="on"><i class="ph ph-gauge"></i>요약</button><button data-tab="stats"><i class="ph ph-chart-line-up"></i>통계</button><button data-tab="tips"><i class="ph ph-tray"></i>제보함<span class="badge" id="tipn" hidden></span></button><button data-tab="photos"><i class="ph ph-camera-plus"></i>사진 승인<span class="badge" id="phn" hidden></span></button><button data-tab="posts"><i class="ph ph-chats-circle"></i>게시판</button><button data-tab="write"><i class="ph ph-megaphone-simple"></i>공지 쓰기</button></nav></header>
@@ -240,14 +243,38 @@ function drawStats() {
       ${L('chk', '점검 우선순위 (많이 보는데 확인한 지 오래된 곳)', checkPriority(cur), 'none')}
       <div class="card list"><h3>같이 만들기<span>전체</span></h3>${[['확인 안 한 제보', CNT.tips?.open], ['전체 제보', CNT.tips?.n], ['신고 받은 글', CNT.reported?.n], ['숨긴 글', CNT.hidden?.n], ...Object.entries(BOARD).map(([k, n]) => [`${n} 글`, b2[k]])].map(([k, n]) => `<div class="row"><span>${k}</span><em>${nf(n)}</em></div>`).join('')}</div>
     </div>
-    <p class="note">IP·쿠키·위치 없이 하루 합계 숫자만 셉니다(나라·폰/PC도 합계만). 검색 로봇은 빼고 셉니다. '방문자'는 같은 기기가 하루에 여러 번 와도 한 명으로 셉니다(여러 날 온 사람은 날마다 한 명). 같은 창에서 새로고침한 건 페이지 열림에도 한 번만, 화면이 2초 넘게 보였을 때만 셉니다. 스레드 등에 올리는 링크 끝에 <code>?s=threads</code> 처럼 꼬리표를 붙이면 '공유 링크 꼬리표'에 따로 잡혀요.</p>`;
+    <div class="card visits"><h3>방문 기록 <small style="font-weight:400;color:var(--fg2)">한 줄 = 방문 한 번(창 하나)</small><span>${sub} · 최근 것부터 300줄</span></h3><div class="vt-wrap" id="vtbody"><p class="empty">불러오는 중…</p></div></div>
+    <p class="note">합계 숫자는 IP·쿠키 없이 셉니다. 방문 기록은 IP 없이 나라·도시·통신망 이름·기기·브라우저 종류·본 장소·검색어만 남기고 30일 뒤 지웁니다. 통신망이 클라우드 회사(아마존·구글·MS 등)면 '로봇 의심'으로 흐리게 보여요. 검색 로봇은 빼고 셉니다. '방문자'는 같은 기기가 하루에 여러 번 와도 한 명으로 셉니다(여러 날 온 사람은 날마다 한 명). 같은 창에서 새로고침한 건 페이지 열림에도 한 번만, 화면이 2초 넘게 보였을 때만 셉니다. 스레드 등에 올리는 링크 끝에 <code>?s=threads</code> 처럼 꼬리표를 붙이면 '공유 링크 꼬리표'에 따로 잡혀요.</p>`;
   document.querySelectorAll('#statbody .tile').forEach(t => t.onclick = () => { METRIC = t.dataset.m; drawStats(); });
+  loadVisits(DAY(a), DAY(b), !single);
   const m = METRICS.find(x => x[0] === METRIC);
   if (single) {
     const hr = t => Array.from({ length: 24 }, (_, h) => t['hr:' + String(h).padStart(2, '0')] || 0);
     chart('#statchart', hr(cur).map((n, h) => [`${h}시`, n]), prev ? hr(prev) : [], { label: x => x });
   } else chart('#statchart', series(a, b, m[2]), prev ? series(a + span, b + span, m[2]).map(x => x[1]) : [], { fmt: m[3] });
   $('#tipn').hidden = !CNT.tips?.open; $('#tipn').textContent = CNT.tips?.open || '';
+}
+// ── 방문 기록(한 줄 = 방문 한 번)
+const APPN = { kakao: '카카오톡 앱 안', instagram: '인스타 앱 안', threads: '스레드 앱 안', facebook: '페이스북 앱 안', naver: '네이버 앱 안', line: '라인 앱 안', daum: '다음 앱 안', samsung: '삼성 인터넷', whale: '웨일', edge: 'Edge', chrome: 'Chrome', firefox: 'Firefox', safari: 'Safari', other: '기타 브라우저' };
+const OSN = { ios: '아이폰·아이패드', android: '안드로이드', mac: 'Mac', windows: 'Windows', linux: '리눅스', chromeos: '크롬북', other: '?' };
+const DC = /amazon|aws|google|microsoft|azure|digitalocean|ovh|hetzner|alibaba|tencent|oracle|linode|akamai|cloudflare|vultr|choopa|m247|leaseweb|contabo|scaleway|datacamp|hostinger|huawei|baidu|ucloud|zenlayer|cogent|hurricane|psychz|colocrossing|quadranet/i;
+let VSEQ = 0;
+async function loadVisits(from, to, multi) {
+  const box = $('#vtbody'), seq = ++VSEQ; if (!box) return;
+  let v = [];
+  try { v = DEMO ? [] : (await api(`visits?from=${from}&to=${to}`)).visits || []; } catch (e) { if (seq === VSEQ) box.innerHTML = `<p class="empty">불러오지 못했어요 ${esc(e.message)}</p>`; return; }
+  if (seq !== VSEQ || !$('#vtbody')) return;
+  if (!v.length) { box.innerHTML = '<p class="empty">아직 기록이 없어요. 이 기능은 12월 9일부터 쌓여요.</p>'; return; }
+  const tm = t => { const d = new Date(t + 9 * 3600e3).toISOString(); return (multi ? `${+d.slice(5, 7)}/${+d.slice(8, 10)} ` : '') + d.slice(11, 16); };
+  const pl = x => (x || '').split('|').filter(Boolean).map(id => esc(NAMES[id] || id)).join(', ');
+  box.innerHTML = `<table class="vt"><thead><tr><th>시각</th><th>어디서</th><th>기기·브라우저</th><th>처음 연 곳</th><th>들어온 곳</th><th>페이지</th><th>본 장소</th><th>검색어</th><th>머문 시간</th></tr></thead><tbody>${v.map(r => {
+    const bot = DC.test(r.net || '');
+    return `<tr class="${bot ? 'bot' : ''}"><td>${tm(r.t0)}${r.host && /getgonogo/.test(r.host) ? '<span class="tag">해외 주소</span>' : ''}</td>
+      <td>${esc(r.cc ? country(r.cc) : '?')}${r.city ? ` · ${esc(r.city)}` : ''}<small>${esc(r.net || '')}${bot ? ' <span class="tag warn">로봇 의심</span>' : ''}</small></td>
+      <td>${esc(OSN[r.os] || r.os || '')}<small>${esc(APPN[r.app] || r.app || '')}${r.lang && r.lang !== 'ko' ? ` · ${esc(LANG[r.lang] || r.lang)}` : ''}</small></td>
+      <td>${r.land ? esc(landName(r.land)) : '–'}</td>
+      <td>${r.ref && r.ref !== 'direct' ? esc(r.ref) : '직접'}${r.src ? `<small>?s=${esc(r.src)}</small>` : ''}</td>
+      <td>${r.pages || 0}</td><td>${pl(r.places) || '–'}</td><td>${esc((r.qs || '').split('|').filter(Boolean).join(', ')) || '–'}</td><td>${secs(r.dur)}</td></tr>`; }).join('')}</tbody></table>`;
 }
 $('#range').onclick = e => { const b = e.target.closest('button'); if (!b) return; RANGE = b.dataset.r; document.querySelectorAll('#range button').forEach(x => x.classList.toggle('on', x === b)); drawStats(); };
 

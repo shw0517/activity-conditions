@@ -14,9 +14,11 @@ try {
     document.body.append(t); setTimeout(() => t.remove(), 3500);
   }, 600));
 } catch { /* */ }
+// 방문 번호: 이 창(탭)에서만 쓰는 무작위 번호. 한 방문의 신호를 한 줄로 묶는 데만 쓰고, 창을 닫으면 사라진다.
+const VID = (() => { try { let v = sessionStorage.getItem('ac:vid'); if (!v) { v = [...crypto.getRandomValues(new Uint8Array(6))].map(b => b.toString(16).padStart(2, '0')).join(''); sessionStorage.setItem('ac:vid', v); } return v; } catch { return ''; } })();
 export function hit(keys, extra) {
   if (local || off || !keys.length) return;
-  const body = JSON.stringify({ k: keys, ...extra });
+  const body = JSON.stringify({ k: keys, ...extra, ...(VID ? { v: VID } : {}) });
   try { if (navigator.sendBeacon?.('/api/hit', new Blob([body], { type: 'text/plain' }))) return; } catch { /* */ }
   try { fetch('/api/hit', { method: 'POST', body, keepalive: true }).catch(() => {}); } catch { /* */ }
 }

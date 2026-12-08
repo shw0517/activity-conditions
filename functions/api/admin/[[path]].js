@@ -6,10 +6,11 @@ import { ensurePhotos } from '../../_photos.js';
 //  GET  orig/:key       원본 사진(위치 정보 포함)
 //  GET  photos?status=pending|ok|no   이용자 사진   POST photos/:id/ok|lead|no|back (승인·대표로 승인·거절·되돌리기, body {caption})
 //  GET  stats?days=28    방문 통계(하루 합계) + 같이 만들기 숫자
+//  GET  visits?from=YYYY-MM-DD&to=YYYY-MM-DD   방문 한 줄 기록(최근 것부터 300줄)
 export async function onRequest({ request, env, params }) {
   // 임시: 잠금 설정 전까지 통계만 보는 열쇠(주소 # 뒤에 붙여 씀, 해시만 여기). 잠금 설정 후 지운다
   const VIEW = '82e0500e7ff94d827113edd4429f502474732dcf2b8e31cac1096b6234615929', view = request.headers.get('x-view') || '';
-  const viewOk = view && (params.path || [])[0] === 'stats' && request.method === 'GET' && [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(view)))].map(b => b.toString(16).padStart(2, '0')).join('') === VIEW;
+  const viewOk = view && ['stats', 'visits'].includes((params.path || [])[0]) && request.method === 'GET' && [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(view)))].map(b => b.toString(16).padStart(2, '0')).join('') === VIEW;
   if (!viewOk && !isAdmin(request, env)) return bad('forbidden', 403);
   if (!env.DB) return bad('not ready', 503);
   const [a, b, c] = params.path || [], m = request.method;
@@ -26,6 +27,13 @@ export async function onRequest({ request, env, params }) {
     if (!body?.trim()) return bad('내용');
     await env.DB.prepare('INSERT INTO posts (board, nick, tag, verified, body, lang, place, created) VALUES (?,?,?,?,?,?,?,?)').bind('notice', 'GONOGO', 'admin', 1, body.trim().slice(0, 8000), 'ko', place || null, Date.now()).run();
     return json({ ok: true });
+  }
+  if (m === 'GET' && a === 'visits') {
+    const q = new URL(request.url).searchParams, ok = d => /^\d{4}-\d{2}-\d{2}$/.test(d || '');
+    const to = ok(q.get('to')) ? q.get('to') : '9999-12-31', from = ok(q.get('from')) ? q.get('from') : '0000-01-01';
+    let rows = [];
+    try { rows = (await env.DB.prepare('SELECT * FROM visits WHERE day >= ? AND day <= ? ORDER BY t0 DESC LIMIT 300').bind(from, to).all()).results; } catch { /* 아직 표 없음 */ }
+    return json({ visits: rows });
   }
   if (m === 'GET' && a === 'stats') {   // 통계: 기간의 2배(지난 기간 비교용) 하루 합계 + 같이 만들기 숫자
     const q = new URL(request.url).searchParams, days = Math.min(4000, Math.max(1, +q.get('days') || 28));
