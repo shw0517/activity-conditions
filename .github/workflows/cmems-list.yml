@@ -1,0 +1,31 @@
+# 시험용(손으로만): Copernicus Marine 목록에서 해수면 높이(조석 포함) 자료 이름 찾기
+name: cmems-list
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install copernicusmarine
+      - run: |
+          python - <<'PY'
+          import copernicusmarine as cm
+          for pid in ['GLOBAL_ANALYSISFORECAST_PHY_001_024', 'GLOBAL_ANALYSISFORECAST_WAV_001_027']:
+              cat = cm.describe(product_id=pid)
+              for prod in cat.products:
+                  print('##', prod.product_id, '|', prod.title)
+                  for d in prod.datasets:
+                      vs = set()
+                      for ver in d.versions:
+                          for part in ver.parts:
+                              for s in part.services:
+                                  for v in (s.variables or []):
+                                      vs.add(f"{v.short_name}({(v.standard_name or '')[:40]})")
+                      print(' -', d.dataset_id, '|', d.dataset_name, '|', ' '.join(sorted(vs))[:600])
+          PY
