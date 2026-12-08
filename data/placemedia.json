@@ -122,6 +122,26 @@
     "focus": "45% 40%"
    },
    {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/161123656/large.jpg",
+    "page": "https://www.inaturalist.org/observations/96943616",
+    "author": "Bernard DUPONT",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "푸른 연산호",
+    "km": 0.8,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/728816390/large.jpg",
+    "page": "https://www.inaturalist.org/observations/397371474",
+    "author": "no rights reserved",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "caption": "해면 앞 노랑 나비고기",
+    "km": 1.1,
+    "focus": "50% 50%"
+   },
+   {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Chelonia_mydas_%288491998714%29.jpg/960px-Chelonia_mydas_%288491998714%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "page": "https://commons.wikimedia.org/wiki/File:Chelonia_mydas_(8491998714).jpg",
     "author": "Christian Gloor from Wakatobi Dive Resort, Indonesia",
@@ -267,6 +287,16 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "caption": "페스카도르섬 바위와 에메랄드빛 바다의 스노클러",
+    "km": 6.8,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/60498546/large.jpg",
+    "page": "https://www.inaturalist.org/observations/38096277",
+    "author": "Kai Squires",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "산호 위 푸른 멍게류 (이 일대, 약 6.8km)",
     "km": 6.8,
     "focus": "50% 50%"
    },
@@ -460,6 +490,16 @@
     "licenseUrl": "https://unsplash.com/license",
     "caption": "발리카삭에서 다이빙하는 다이버",
     "focus": "55% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/468548003/large.jpg",
+    "page": "https://www.inaturalist.org/observations/260865163",
+    "author": "Pierre Pericard",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "산호 위 바다거북 (이 일대, 약 10.1km)",
+    "km": 10.1,
+    "focus": "50% 50%"
    },
    {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Amblyglyphidodon_aureus_485729240.jpg/960px-Amblyglyphidodon_aureus_485729240.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -1102,6 +1142,26 @@
     "focus": "50% 50%"
    },
    {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/466660591/large.jpeg",
+    "page": "https://www.inaturalist.org/observations/259913283",
+    "author": "陳德範（Chen",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "청록빛 물속 흑기흉상어 (이 일대, 약 11.6km)",
+    "km": 11.6,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/688399420/large.jpg",
+    "page": "https://www.inaturalist.org/observations/376504081",
+    "author": "Daniel Eisenhauer",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "푸른 물속 바다거북 (이 일대, 약 6.9km)",
+    "km": 6.9,
+    "focus": "50% 50%"
+   },
+   {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Manta_in_action_with_fish_German_Channel_Palau_%2812672762863%29.jpg/960px-Manta_in_action_with_fish_German_Channel_Palau_%2812672762863%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "page": "https://commons.wikimedia.org/wiki/File:Manta_in_action_with_fish_German_Channel_Palau_(12672762863).jpg",
     "author": "amanderson2",
@@ -1289,6 +1349,15 @@
     "focus": "50% 50%"
    },
    {
+    "url": "https://images.pexels.com/photos/37126193/pexels-photo-37126193/free-photo-of-underwater-cave-divers-in-dahab-egypt.jpeg",
+    "page": "https://www.pexels.com/photo/underwater-cave-divers-in-dahab-egypt-37126193/",
+    "author": "Mido Makasardi",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "caption": "빛이 들어오는 수중 아치와 다이버 실루엣 (이 일대)",
+    "focus": "50% 50%"
+   },
+   {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Free_divers_at_the_Blue_Hole.jpg/960px-Free_divers_at_the_Blue_Hole.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "page": "https://commons.wikimedia.org/wiki/File:Free_divers_at_the_Blue_Hole.jpg",
     "author": "Tim Sheerman-Chase",
@@ -1392,6 +1461,16 @@
    "src": "https://neptunescubadiving.com/blog/diving-in-indonesia"
   },
   "photos": [
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/285105013/large.jpeg",
+    "page": "https://www.inaturalist.org/observations/164755832",
+    "author": "Rachel Crane",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "붉은 부채산호 위 피그미해마 (이 일대, 약 13.2km)",
+    "km": 13.2,
+    "focus": "50% 50%"
+   },
    {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Magnificent_Sea_Anemone%2C_USAT_Liberty_Wreck%2C_Tulamben%2C_Bali%2C_Indonesia_imported_from_iNaturalist_photo_428500231.jpg/960px-Magnificent_Sea_Anemone%2C_USAT_Liberty_Wreck%2C_Tulamben%2C_Bali%2C_Indonesia_imported_from_iNaturalist_photo_428500231.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "page": "https://commons.wikimedia.org/wiki/File:Magnificent_Sea_Anemone,_USAT_Liberty_Wreck,_Tulamben,_Bali,_Indonesia_imported_from_iNaturalist_photo_428500231.jpg",
@@ -1542,6 +1621,16 @@
   },
   "photos": [
    {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/63318137/large.jpeg",
+    "page": "https://www.inaturalist.org/observations/39881006",
+    "author": "Jacek Pietruszewski",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "푸른 물속 바다거북 (이 일대, 약 9.7km)",
+    "km": 9.7,
+    "focus": "50% 50%"
+   },
+   {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Gili_Underwater_Sculpture_%2849615256547%29.jpg/960px-Gili_Underwater_Sculpture_%2849615256547%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "page": "https://commons.wikimedia.org/wiki/File:Gili_Underwater_Sculpture_(49615256547).jpg",
     "author": "Enrico Strocchi from Forlì, Italy",
@@ -1558,6 +1647,16 @@
     "licenseUrl": "https://unsplash.com/license",
     "caption": "길리 트라왕안 산호초 위 바다거북",
     "focus": "50% 45%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/225507573/large.jpeg",
+    "page": "https://www.inaturalist.org/observations/132433788",
+    "author": "River Ahlquist",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "푸른 물속 헤엄치는 바다거북 (이 일대, 약 4.3km)",
+    "km": 4.3,
+    "focus": "50% 50%"
    },
    {
     "url": "https://images.unsplash.com/photo-1581773683195-b36cada8b4d2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMDk2NTUwfDB8MXxzZWFyY2h8M3x8R2lsaSUyMFRyYXdhbmdhbiUyMHR1cnRsZXxlbnwwfHx8fDE3OTYxODg4OTl8MA&ixlib=rb-4.1.0&q=80&w=1080",
@@ -1848,6 +1947,16 @@
    }
   ],
   "photos": [
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/178139393/large.jpg",
+    "page": "https://www.inaturalist.org/observations/106083439",
+    "author": "Pauline Walsh Jacobson",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "다이버 곁 포테이토 코드",
+    "km": 0.1,
+    "focus": "50% 50%"
+   },
    {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Potato_Cod_-_Epinephelus_tukula.jpg/960px-Potato_Cod_-_Epinephelus_tukula.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "page": "https://commons.wikimedia.org/wiki/File:Potato_Cod_-_Epinephelus_tukula.jpg",
@@ -2271,6 +2380,16 @@
     "focus": "50% 50%"
    },
    {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/596403955/large.jpg",
+    "page": "https://www.inaturalist.org/observations/329058866",
+    "author": "Ben Costamagna",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "푸른 물속 주황 말미잘 (이 일대, 약 10.3km)",
+    "km": 10.3,
+    "focus": "50% 50%"
+   },
+   {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Blacktip_reef_shark_%28Carcharhinus_melanopterus%29_%2840676234613%29.jpg/960px-Blacktip_reef_shark_%28Carcharhinus_melanopterus%29_%2840676234613%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "page": "https://commons.wikimedia.org/wiki/File:Blacktip_reef_shark_(Carcharhinus_melanopterus)_(40676234613).jpg",
     "author": "Rickard Zerpe",
@@ -2399,6 +2518,16 @@
     "caption": "투바타하 모래섬 위를 나는 바닷새 떼",
     "km": 0.0,
     "focus": "50% 55%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/758912347/large.jpg",
+    "page": "https://www.inaturalist.org/observations/412440606",
+    "author": "no rights reserved",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "caption": "산호초 위 백상아리류 암초상어 (이 일대, 약 13.8km)",
+    "km": 13.8,
+    "focus": "50% 50%"
    },
    {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Tubbataha_Park_Ranger_Station.jpg/960px-Tubbataha_Park_Ranger_Station.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -5053,6 +5182,36 @@
     "focus": "50% 50%"
    },
    {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/466660591/large.jpeg",
+    "page": "https://www.inaturalist.org/observations/259913283",
+    "author": "陳德範（Chen",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "청록빛 물속 흑기흉상어 (이 일대, 약 10.4km)",
+    "km": 10.4,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/688399420/large.jpg",
+    "page": "https://www.inaturalist.org/observations/376504081",
+    "author": "Daniel Eisenhauer",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "푸른 물속 바다거북 (이 일대, 약 4.3km)",
+    "km": 4.3,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/489118420/large.jpeg",
+    "page": "https://www.inaturalist.org/observations/271892920",
+    "author": "陳德範（Chen",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "다이버 곁 나폴레옹 놀래기 (이 일대, 약 3.6km)",
+    "km": 3.6,
+    "focus": "50% 50%"
+   },
+   {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Manta_in_action_with_fish_German_Channel_Palau_%2812672762863%29.jpg/960px-Manta_in_action_with_fish_German_Channel_Palau_%2812672762863%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "page": "https://commons.wikimedia.org/wiki/File:Manta_in_action_with_fish_German_Channel_Palau_(12672762863).jpg",
     "author": "amanderson2",
@@ -6155,6 +6314,15 @@
  "surfyy-beach": {
   "photos": [
    {
+    "url": "https://images.pexels.com/photos/15540808/pexels-photo-15540808.jpeg",
+    "page": "https://www.pexels.com/photo/surfer-on-wave-15540808/",
+    "author": "정규송 Nui MALAMA",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "caption": "물보라 일으키며 파도를 가르는 서퍼 (이 일대)",
+    "focus": "50% 50%"
+   },
+   {
     "url": "img/places/surfyy-beach-1.jpg",
     "page": "https://pixabay.com/photos/seagull-break-hajodae-beach-beach-3472240/",
     "author": "JONGKIM",
@@ -6231,6 +6399,16 @@
     "focus": "50% 50%"
    },
    {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/129402851/large.jpeg",
+    "page": "https://www.inaturalist.org/observations/79036371",
+    "author": "Eric Crandall",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "산호 위 푸른 갯민숭달팽이 (이 일대, 약 5.2km)",
+    "km": 5.2,
+    "focus": "50% 50%"
+   },
+   {
     "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/31354951/large.jpg",
     "page": "https://www.inaturalist.org/observations/20308027",
     "author": "Georgina Jones",
@@ -6302,6 +6480,16 @@
    "src": "https://nusapenida.org/bali-nusa-penida-diving-guide"
   },
   "photos": [
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/60816634/large.jpg",
+    "page": "https://www.inaturalist.org/observations/38281130",
+    "author": "Kai Squires",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "푸른 바다 속 개복치 (이 일대, 약 12.3km)",
+    "km": 12.3,
+    "focus": "50% 50%"
+   },
    {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/The_Red_You_Don_T_See_%28220480685%29.jpeg/960px-The_Red_You_Don_T_See_%28220480685%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "page": "https://commons.wikimedia.org/wiki/File:The_Red_You_Don_T_See_(220480685).jpeg",
@@ -6750,6 +6938,16 @@
   },
   "photos": [
    {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/325725761/large.jpeg",
+    "page": "https://www.inaturalist.org/observations/186391029",
+    "author": "Petr Knotek",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "산호 사이 푸른 대합",
+    "km": 0.9,
+    "focus": "50% 50%"
+   },
+   {
     "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/338354132/large.png",
     "page": "https://www.inaturalist.org/observations/192705815",
     "author": "Sockrosma",
@@ -6767,6 +6965,16 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
     "caption": "푸른 물과 산호 배경의 화려한 줄무늬 물고기",
     "km": 0.9,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/250912581/large.jpg",
+    "page": "https://www.inaturalist.org/observations/146001991",
+    "author": "Sockrosma",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "청록빛 물속 바다거북",
+    "km": 1.7,
     "focus": "50% 50%"
    },
    {
@@ -6960,6 +7168,15 @@
    "src": "https://ishigaki-tours.com/en/column/manta"
   },
   "photos": [
+   {
+    "url": "https://live.staticflickr.com/150/392109708_fdd59d23c6_z.jpg",
+    "page": "https://www.flickr.com/photos/chicatan/392109708/",
+    "author": "Chica",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "caption": "푸른 물속 산호 위를 지나는 만타 가오리 (이 일대)",
+    "focus": "50% 50%"
+   },
    {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Kabiraishi-zaki.jpg/960px-Kabiraishi-zaki.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "page": "https://commons.wikimedia.org/wiki/File:Kabiraishi-zaki.jpg",
@@ -7191,6 +7408,26 @@
     "focus": "50% 50%"
    },
    {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/251136089/large.jpg",
+    "page": "https://www.inaturalist.org/observations/146115528",
+    "author": "Donald Davesne",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "산호 위 푸른 대합 (이 일대, 약 11.4km)",
+    "km": 11.4,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/249083569/large.jpg",
+    "page": "https://www.inaturalist.org/observations/145048710",
+    "author": "Donald Davesne",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "푸른 물속 나비고기와 노랑 도미 떼 (이 일대, 약 8.8km)",
+    "km": 8.8,
+    "focus": "50% 50%"
+   },
+   {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Orientalischer_S%C3%BC%C3%9Flippfisch.jpg/960px-Orientalischer_S%C3%BC%C3%9Flippfisch.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "page": "https://commons.wikimedia.org/wiki/File:Orientalischer_S%C3%BC%C3%9Flippfisch.jpg",
     "author": "Morningdew",
@@ -7294,6 +7531,16 @@
    "src": "https://en.wikipedia.org/wiki/Molokini"
   },
   "photos": [
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/60935840/large.jpeg",
+    "page": "https://www.inaturalist.org/observations/38349339",
+    "author": "Matthew Zarzeka",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "푸른 물속의 하와이 몽크바다표범",
+    "km": 2.1,
+    "focus": "50% 50%"
+   },
    {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Snorkeling_at_Molokini_Crater%2C_Maui.jpg/960px-Snorkeling_at_Molokini_Crater%2C_Maui.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "page": "https://commons.wikimedia.org/wiki/File:Snorkeling_at_Molokini_Crater,_Maui.jpg",
@@ -7432,6 +7679,16 @@
   },
   "photos": [
    {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/607779708/large.jpg",
+    "page": "https://www.inaturalist.org/observations/334656813",
+    "author": "nbasargin",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "푸른 물속 바 잭 떼",
+    "km": 0.9,
+    "focus": "50% 50%"
+   },
+   {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Loggerhead_turtle_in_cozumel.jpg/960px-Loggerhead_turtle_in_cozumel.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "page": "https://commons.wikimedia.org/wiki/File:Loggerhead_turtle_in_cozumel.jpg",
     "author": "Sand Dollar Sports",
@@ -7448,6 +7705,46 @@
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
     "km": 1.3,
     "caption": "산호와 해면 사이를 헤엄치는 트럼펫피시의 컬러풀한 리프 풍경",
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/249214732/large.jpg",
+    "page": "https://www.inaturalist.org/observations/145114415",
+    "author": "Pauline Walsh Jacobson",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "푸른 물속 바라쿠다 (이 일대, 약 14.2km)",
+    "km": 14.2,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/245392288/large.jpg",
+    "page": "https://www.inaturalist.org/observations/143097907",
+    "author": "Pauline Walsh Jacobson",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "바위 틈 퀸앤젤피시",
+    "km": 2.2,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/430514870/large.jpeg",
+    "page": "https://www.inaturalist.org/observations/241551803",
+    "author": "no rights reserved",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "caption": "산호 위 흰줄 그런트 (이 일대, 약 3.1km)",
+    "km": 3.1,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/245713821/large.jpg",
+    "page": "https://www.inaturalist.org/observations/143283174",
+    "author": "Pauline Walsh Jacobson",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "리프 위 주황 해면",
+    "km": 2.8,
     "focus": "50% 50%"
    },
    {
@@ -7558,6 +7855,16 @@
   },
   "photos": [
    {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/574410177/large.jpg",
+    "page": "https://www.inaturalist.org/observations/317861720",
+    "author": "Micha Baum",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "caption": "맑은 청록빛 물속 앵무고기",
+    "km": 0.5,
+    "focus": "50% 50%"
+   },
+   {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Tortuga_carey_%28Eretmochelys_imbricata%29%2C_parque_nacional_Ras_Muhammad%2C_Egipto%2C_2022-03-28%2C_DD_56.jpg/960px-Tortuga_carey_%28Eretmochelys_imbricata%29%2C_parque_nacional_Ras_Muhammad%2C_Egipto%2C_2022-03-28%2C_DD_56.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "page": "https://commons.wikimedia.org/wiki/File:Tortuga_carey_(Eretmochelys_imbricata),_parque_nacional_Ras_Muhammad,_Egipto,_2022-03-28,_DD_56.jpg",
     "author": "Diego Delso",
@@ -7573,6 +7880,16 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "caption": "푸른 바다를 배경으로 한 커다란 부채산호",
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/198938935/large.jpg",
+    "page": "https://www.inaturalist.org/observations/117777533",
+    "author": "Pål A. Olsvik",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "말미잘 속 홍해 흰동가리",
+    "km": 0.2,
     "focus": "50% 50%"
    },
    {
@@ -7722,6 +8039,16 @@
   },
   "photos": [
    {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/290979191/large.jpg",
+    "page": "https://www.inaturalist.org/observations/167938777",
+    "author": "Pauline Walsh Jacobson",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "말미잘 속 반가이 카디널피시 떼 (이 일대, 약 10.8km)",
+    "km": 10.8,
+    "focus": "50% 50%"
+   },
+   {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Juvenile_circular_spadefishes_-_Platax_orbicularis_-_%2817140251000%29.jpg/960px-Juvenile_circular_spadefishes_-_Platax_orbicularis_-_%2817140251000%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "page": "https://commons.wikimedia.org/wiki/File:Juvenile_circular_spadefishes_-_Platax_orbicularis_-_(17140251000).jpg",
     "author": "Christian Gloor from Wakatobi Dive Resort, Indonesia",
@@ -7738,6 +8065,15 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
     "km": 1.6,
     "caption": "푸른 점이 선명한 화려한 갯민숭달팽이",
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://images.pexels.com/photos/4670825/pexels-photo-4670825.jpeg",
+    "page": "https://www.pexels.com/photo/colorful-sea-slug-4670825/",
+    "author": "Thomas Bannenberg",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "caption": "화려한 갯민숭달팽이 접사 (이 일대)",
     "focus": "50% 50%"
    },
    {
@@ -7988,6 +8324,16 @@
     "license": "CC BY 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
     "caption": "맑은 얕은 바다를 헤엄치는 어린 블랙팁 리프상어 (이 일대)",
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/565596895/large.jpg",
+    "page": "https://www.inaturalist.org/observations/313215706",
+    "author": "no rights reserved",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "caption": "맑은 물속 헤엄치는 푸른바다거북 (이 일대, 약 8.3km)",
+    "km": 8.3,
     "focus": "50% 50%"
    },
    {
@@ -9071,6 +9417,15 @@
   ],
   "photos": [
    {
+    "url": "https://live.staticflickr.com/5442/9076385353_d3ff50695c_b.jpg",
+    "page": "https://www.flickr.com/photos/97711620@N06/9076385353/",
+    "author": "Quincy Dein",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "caption": "분화구 실루엣 위로 뚜렷한 은하수",
+    "focus": "50% 50%"
+   },
+   {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Haleakala_Crater_%281%29.jpg/960px-Haleakala_Crater_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "page": "https://commons.wikimedia.org/wiki/File:Haleakala_Crater_(1).jpg",
     "author": "Abhinaba Basu from Redmond, United States",
@@ -9279,6 +9634,16 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "caption": "아포섬 해안 앞 맑은 물속 산호와 절벽의 수면 분할 장면 (이 일대)",
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/46722468/large.jpeg",
+    "page": "https://www.inaturalist.org/observations/29921049",
+    "author": "Dan Schofield",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "모래 위 플램보이언트 갑오징어 (이 일대, 약 7.3km)",
+    "km": 7.3,
     "focus": "50% 50%"
    },
    {
@@ -9916,6 +10281,15 @@
   },
   "photos": [
    {
+    "url": "https://images.pexels.com/photos/6835502/pexels-photo-6835502.jpeg",
+    "page": "https://www.pexels.com/photo/photo-of-a-man-surfing-at-the-beach-6835502/",
+    "author": "Jeffrey Brandjes",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "caption": "황금빛 햇살 속 푸른 파도를 타는 서퍼 (이 일대)",
+    "focus": "50% 50%"
+   },
+   {
     "url": "img/places/hossegor-1.jpg",
     "page": "https://pixabay.com/photos/beach-hossegor-france-sea-dunes-118625/",
     "author": "makunin",
@@ -10141,6 +10515,15 @@
    "src": "https://access.visitkorea.or.kr/ms/detail.do?cotId=3f48edaf-3f7d-4549-a01d-95e15878b2d6"
   },
   "photos": [
+   {
+    "url": "https://live.staticflickr.com/65535/50693767731_44a2276317_b.jpg",
+    "page": "https://www.flickr.com/photos/191259245@N02/50693767731/",
+    "author": "Bikepacking Adventure",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "caption": "농가 뒤로 솟은 바위 봉우리 (이 일대)",
+    "focus": "50% 50%"
+   },
    {
     "url": "https://tong.visitkorea.or.kr/cms2/website/84/1014284.jpg",
     "page": "https://tong.visitkorea.or.kr/cms2/website/84/1014284.jpg",
@@ -16641,6 +17024,15 @@
   ],
   "photos": [
    {
+    "url": "https://images.unsplash.com/photo-1591352188490-21c42042f3a2",
+    "page": "https://unsplash.com/photos/60eaqth6phQ",
+    "author": "Adrian Juráček",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "caption": "청록빛 바다에서 작은 파도를 타는 서퍼 (이 일대)",
+    "focus": "50% 50%"
+   },
+   {
     "url": "img/places/malibu-surfrider-beach-1.jpg",
     "page": "https://pixabay.com/photos/sunset-ocean-pacific-california-4703208/",
     "author": "BlossomadventuresLA",
@@ -16752,6 +17144,16 @@
    }
   ],
   "photos": [
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/197131621/large.jpeg",
+    "page": "https://www.inaturalist.org/observations/116766946",
+    "author": "John Matthew Erickson",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "붉은 산호 곁의 바다거북 (이 일대, 약 9.4km)",
+    "km": 9.4,
+    "focus": "50% 50%"
+   },
    {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Mulloidichthys_martinicus_364318102.jpg/960px-Mulloidichthys_martinicus_364318102.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "page": "https://commons.wikimedia.org/wiki/File:Mulloidichthys_martinicus_364318102.jpg",
@@ -16874,6 +17276,16 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
     "km": 1.9,
     "caption": "다이버 주변에 카리브 암초상어 떼가 몰려든 샤크 다이빙 장면",
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/331693509/large.jpeg",
+    "page": "https://www.inaturalist.org/observations/189358189",
+    "author": "R Vasconcellos",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "짙푸른 물속의 카리브 암초상어 (이 일대, 약 13.6km)",
+    "km": 13.6,
     "focus": "50% 50%"
    },
    {
@@ -17457,7 +17869,18 @@
    "t": "7~10월 서늘한 건기가 최적 · 수온 1~5월 20~26도, 6~12월 16~20도",
    "src": "https://happygringo.com/blog/gordon-rocks-galapagos-diving/"
   },
-  "photos": [],
+  "photos": [
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/428457513/large.jpg",
+    "page": "https://www.inaturalist.org/observations/240485754",
+    "author": "Georgina Jones",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "caption": "바위 곁의 붉은 크레올피시 (이 일대, 약 11.7km)",
+    "km": 11.7,
+    "focus": "50% 50%"
+   }
+  ],
   "tags": [
    "망치머리상어 무리",
    "세탁기 같은 강한 조류"
@@ -18208,6 +18631,15 @@
    "src": "https://sayulitalife.com/surf"
   },
   "photos": [
+   {
+    "url": "https://live.staticflickr.com/4030/4644054088_f32194d693_b.jpg",
+    "page": "https://www.flickr.com/photos/mickou/4644054088/",
+    "author": "Thomassin Mickaël (mickou)",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "caption": "노을빛 바다에서 파도를 타는 서퍼들 (이 일대)",
+    "focus": "50% 50%"
+   },
    {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Pacific_Breakers_%2817108239530%29.jpg/960px-Pacific_Breakers_%2817108239530%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "page": "https://commons.wikimedia.org/wiki/File:Pacific_Breakers_(17108239530).jpg",
@@ -19039,6 +19471,26 @@
     "focus": "50% 50%"
    },
    {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/7779112/large.jpg",
+    "page": "https://www.inaturalist.org/observations/6198619",
+    "author": "Julien Renoult",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "푸른 물속의 살레마 떼 (이 일대, 약 14.9km)",
+    "km": 14.9,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/600449447/large.jpg",
+    "page": "https://www.inaturalist.org/observations/331044405",
+    "author": "Chris Kirby-Lambert",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "짙푸른 물속의 블랙팁 상어 (이 일대, 약 12.4km)",
+    "km": 12.4,
+    "focus": "50% 50%"
+   },
+   {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Phataria_unifascialis_270968645.jpg/960px-Phataria_unifascialis_270968645.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "page": "https://commons.wikimedia.org/wiki/File:Phataria_unifascialis_270968645.jpg",
     "author": "Daniel Velasco Cedeño",
@@ -19698,6 +20150,15 @@
     "caption": "같은 토피노 콕스 베이 해변과 먼 섬 능선(이곳에서 약 3km)",
     "km": 3.1,
     "focus": "50% 50%"
+   },
+   {
+    "url": "https://images.unsplash.com/photo-1755620136967-48debdb5db53",
+    "page": "https://unsplash.com/photos/L5hVeIXolqE",
+    "author": "Shana Van Roosbroek",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "caption": "안개 속 바위섬 앞을 걸어가는 서퍼 (이 일대)",
+    "focus": "50% 50%"
    }
   ],
   "tags": [
@@ -20092,7 +20553,18 @@
    "t": "네우켄 낚시 시즌은 대부분 하천에서 11월 1일~다음 해 5월 1일(저수지 등 일부는 10월 31일까지 개방)",
    "src": "https://turismo.neuquen.gob.ar/wp-content/uploads/2026/06/Folleto_Pesca_Digital-2026.pdf"
   },
-  "photos": [],
+  "photos": [
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/464618600/large.jpeg",
+    "page": "https://www.inaturalist.org/observations/258899691",
+    "author": "Mark",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "강가 풀밭과 물 위의 홍학·물새가 보이는 하천 풍경",
+    "km": 1.1,
+    "focus": "50% 50%"
+   }
+  ],
   "tags": [
    "무지개송어",
    "브라운송어",
@@ -21014,6 +21486,15 @@
   },
   "photos": [
    {
+    "url": "https://live.staticflickr.com/8180/7990986814_138b8553fa_b.jpg",
+    "page": "https://www.flickr.com/photos/nicholas_t/7990986814/",
+    "author": "Nicholas_T",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "caption": "숲 위로 세로로 솟은 선명한 은하수 (이 일대)",
+    "focus": "50% 50%"
+   },
+   {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Flickr_-_Nicholas_T_-_Sky_Rift.jpg/960px-Flickr_-_Nicholas_T_-_Sky_Rift.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "page": "https://commons.wikimedia.org/wiki/File:Flickr_-_Nicholas_T_-_Sky_Rift.jpg",
     "author": "Nicholas A. Tonelli from Pennsylvania, USA",
@@ -21729,6 +22210,15 @@
   },
   "photos": [
    {
+    "url": "https://images.pexels.com/photos/15206852/pexels-photo-15206852.jpeg",
+    "page": "https://www.pexels.com/photo/a-starry-night-sky-15206852/",
+    "author": "Alexander Rondón",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "caption": "소금사막 위로 아치처럼 걸린 은하수 파노라마 (이 일대)",
+    "focus": "50% 50%"
+   },
+   {
     "url": "img/places/isla-incahuasi-uyuni-1.jpg",
     "page": "https://pixabay.com/photos/bolivia-uyuni-salt-lake-1802043/",
     "author": "otsuka88",
@@ -21772,6 +22262,16 @@
    }
   ],
   "photos": [
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/473029/large.jpg",
+    "page": "https://www.inaturalist.org/observations/378668",
+    "author": "Kristiina Hurme",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "푸른 물속의 상어 (이 일대, 약 5.5km)",
+    "km": 5.5,
+    "focus": "50% 50%"
+   },
    {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Corales_Old_Providence_McBean_Lagoon.JPG/960px-Corales_Old_Providence_McBean_Lagoon.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "page": "https://commons.wikimedia.org/wiki/File:Corales_Old_Providence_McBean_Lagoon.JPG",
@@ -22094,6 +22594,16 @@
   ],
   "photos": [
    {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/383434944/large.jpg",
+    "page": "https://www.inaturalist.org/observations/216786650",
+    "author": "Pauline Walsh Jacobson",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "푸른 물속 뇌산호와 다이버 (이 일대, 약 6.5km)",
+    "km": 6.5,
+    "focus": "50% 50%"
+   },
+   {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Snorkeling_Bari_Reef%2C_Bonaire_%2812840799335%29.jpg/960px-Snorkeling_Bari_Reef%2C_Bonaire_%2812840799335%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "page": "https://commons.wikimedia.org/wiki/File:Snorkeling_Bari_Reef,_Bonaire_(12840799335).jpg",
     "author": "SNORKELINGDIVES.COM",
@@ -22109,6 +22619,16 @@
     "license": "CC BY 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
     "caption": "엘크혼 산호 위로 몰려든 노란 그런트 떼와 맑은 물",
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/693041474/large.jpg",
+    "page": "https://www.inaturalist.org/observations/378909337",
+    "author": "Gregor Bailar",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "푸른 물속의 스태그혼 산호 (이 일대, 약 4.0km)",
+    "km": 4.0,
     "focus": "50% 50%"
    },
    {
@@ -23304,6 +23824,15 @@
   },
   "photos": [
    {
+    "url": "https://images.pexels.com/photos/21794739/pexels-photo-21794739.jpeg",
+    "page": "https://www.pexels.com/photo/tents-in-mountains-with-view-of-the-fitz-roy-mountain-peak-21794739/",
+    "author": "Marina Zvada",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "caption": "별 박힌 밤하늘과 피츠로이 아래 두 텐트 (이 일대)",
+    "focus": "50% 50%"
+   },
+   {
     "url": "img/places/de-agostini-camp-1.jpg",
     "page": "https://pixabay.com/photos/argentina-south-america-patagonia-3072262/",
     "author": "magicaltravelling",
@@ -23431,6 +23960,16 @@
    "src": "https://www.360meridianos.com/mergulho-em-fernando-de-noronha/"
   },
   "photos": [
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/380126080/large.jpg",
+    "page": "https://www.inaturalist.org/observations/215026638",
+    "author": "R Vasconcellos",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "해저 위를 지나는 갈라파고스 상어 (이 일대, 약 7.7km)",
+    "km": 7.7,
+    "focus": "50% 50%"
+   },
    {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Parque_Nacional_Marinho_de_Fernando_de_Noronha_-_Jo%C3%A3o_Paulo_Marques_DAndretta_12.jpg/960px-Parque_Nacional_Marinho_de_Fernando_de_Noronha_-_Jo%C3%A3o_Paulo_Marques_DAndretta_12.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "page": "https://commons.wikimedia.org/wiki/File:Parque_Nacional_Marinho_de_Fernando_de_Noronha_-_Jo%C3%A3o_Paulo_Marques_DAndretta_12.jpg",
@@ -23813,6 +24352,16 @@
     "km": 0.8,
     "caption": "어두운 바다 속 킹 엔젤피시",
     "focus": "50% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/14133695/large.jpeg",
+    "page": "https://www.inaturalist.org/observations/10225554",
+    "author": "desertnaturalist",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "바위 곁의 푸른 놀래기",
+    "km": 0.6,
+    "focus": "50% 50%"
    }
   ],
   "tags": [
@@ -24168,6 +24717,16 @@
   },
   "photos": [
    {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/728422830/large.jpg",
+    "page": "https://www.inaturalist.org/observations/397168574",
+    "author": "Peggy Newman",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "바위 위 푸른 대합 (이 일대, 약 10.3km)",
+    "km": 10.3,
+    "focus": "50% 50%"
+   },
+   {
     "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/594815066/large.jpg",
     "page": "https://www.inaturalist.org/observations/328272185",
     "author": "Borja Fierro-Leva",
@@ -24397,6 +24956,26 @@
     "focus": "50% 50%"
    },
    {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/427481351/large.jpg",
+    "page": "https://www.inaturalist.org/observations/239976552",
+    "author": "Ioannis Magouras",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "푸른 물속 물고기 떼 (이 일대, 약 11.7km)",
+    "km": 11.7,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/427410412/large.jpg",
+    "page": "https://www.inaturalist.org/observations/239939032",
+    "author": "Ioannis Magouras",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "말미잘 속 토마토 흰동가리 (이 일대, 약 11.4km)",
+    "km": 11.4,
+    "focus": "50% 50%"
+   },
+   {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Obi-iwa_2016-11-28_%2832408881284%29.jpg/960px-Obi-iwa_2016-11-28_%2832408881284%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "page": "https://commons.wikimedia.org/wiki/File:Obi-iwa_2016-11-28_(32408881284).jpg",
     "author": "yuichi hayakawa from tokyo, japan",
@@ -24463,6 +25042,26 @@
     "license": "CC BY 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
     "caption": "구멍 뚫린 수중 동굴과 다이버 (이 일대)",
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/427481351/large.jpg",
+    "page": "https://www.inaturalist.org/observations/239976552",
+    "author": "Ioannis Magouras",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "푸른 물속 물고기 떼 (이 일대, 약 13.2km)",
+    "km": 13.2,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/427410412/large.jpg",
+    "page": "https://www.inaturalist.org/observations/239939032",
+    "author": "Ioannis Magouras",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "말미잘 속 토마토 흰동가리 (이 일대, 약 12.8km)",
+    "km": 12.8,
     "focus": "50% 50%"
    }
   ],
@@ -24894,7 +25493,38 @@
    "t": "연중 다이빙 가능 · 12~5월은 시야가 좋은 편이고, 6~11월은 플랑크톤이 늘어 시야가 다소 떨어지지만 여전히 괜찮다",
    "src": "https://amaldives.com/activities/diving/maaya-thila-diving"
   },
-  "photos": [],
+  "photos": [
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/485085707/large.jpeg",
+    "page": "https://www.inaturalist.org/observations/269772740",
+    "author": "Jan Ebr &amp; Ivana Ebrová",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "바닥 위 줄무늬 놀래기 (이 일대, 약 10.8km)",
+    "km": 10.8,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/179308248/large.jpeg",
+    "page": "https://www.inaturalist.org/observations/106705235",
+    "author": "John Hepburn",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "산호 위 줄무늬 자리돔 (이 일대, 약 14.8km)",
+    "km": 14.8,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/484927784/large.jpeg",
+    "page": "https://www.inaturalist.org/observations/269689385",
+    "author": "Jan Ebr &amp; Ivana Ebrová",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "산호 위 자리돔 (이 일대, 약 10.8km)",
+    "km": 10.8,
+    "focus": "50% 50%"
+   }
+  ],
   "tags": [
    "화이트팁 리프상어",
    "최고의 나이트 다이브",
@@ -24922,6 +25552,15 @@
    "src": "https://www.skydive.com.au/locations/cairns/"
   },
   "photos": [
+   {
+    "url": "https://live.staticflickr.com/3743/8760292213_501dea0d6d_b.jpg",
+    "page": "https://www.flickr.com/photos/oliveroldham/8760292213/",
+    "author": "oliveroldham",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "caption": "구름 위 노을 하늘에서 프리폴하는 스카이다이버 실루엣 (이 일대)",
+    "focus": "50% 50%"
+   },
    {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Cairns_airport_aerial_view.jpg/960px-Cairns_airport_aerial_view.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "page": "https://commons.wikimedia.org/wiki/File:Cairns_airport_aerial_view.jpg",
@@ -24954,7 +25593,16 @@
     "src": "https://www.thaiskyadventures.com/"
    }
   ],
-  "photos": [],
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/U.S._Marines_in_bilateral_jump_training_with_a_Royal_Thai_Marine_Corps.jpg/960px-U.S._Marines_in_bilateral_jump_training_with_a_Royal_Thai_Marine_Corps.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:U.S._Marines_in_bilateral_jump_training_with_a_Royal_Thai_Marine_Corps.jpg",
+    "author": "U.S. Department of Defense Current Photos",
+    "license": "Public domain",
+    "caption": "태국 해병대와 미 해병대가 수송기 후방 램프에서 뛰어내리는 합동 강하 훈련 장면 (이 일대)",
+    "focus": "50% 50%"
+   }
+  ],
   "tags": [
    "파타야 해안 전망",
    "자유낙하 체험",
@@ -25029,6 +25677,15 @@
   },
   "photos": [
    {
+    "url": "https://images.pexels.com/photos/7904726/pexels-photo-7904726.jpeg",
+    "page": "https://www.pexels.com/photo/grayscale-photo-of-a-person-surfing-on-the-ocean-7904726/",
+    "author": "Jimmy Bolt",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "caption": "흑백으로 파도 위에서 에어 기술을 하는 서퍼 (이 일대)",
+    "focus": "50% 50%"
+   },
+   {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Aoshima_Beach_-_panoramio.jpg/960px-Aoshima_Beach_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "page": "https://commons.wikimedia.org/wiki/File:Aoshima_Beach_-_panoramio.jpg",
     "author": "abu_9495",
@@ -25037,6 +25694,15 @@
     "caption": "같은 미야자키 해안 아오시마 해변(이곳에서 3.1km)",
     "km": 3.1,
     "focus": "50% 55%"
+   },
+   {
+    "url": "https://images.pexels.com/photos/29435131/pexels-photo-29435131/free-photo-of-surfer-riding-a-wave-in-miyazaki-japan.jpeg",
+    "page": "https://www.pexels.com/photo/surfer-riding-a-wave-in-miyazaki-japan-29435131/",
+    "author": "Jimmy Bolt",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "caption": "말려 올라가는 갈색 배럴 파도 (이 일대)",
+    "focus": "50% 50%"
    }
   ],
   "tags": [
@@ -25691,6 +26357,16 @@
   },
   "photos": [
    {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/32218187/large.jpg",
+    "page": "https://www.inaturalist.org/observations/20881273",
+    "author": "Georgina Jones",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "caption": "산호 위 푸른 갯민숭달팽이 (이 일대, 약 10.6km)",
+    "km": 10.6,
+    "focus": "50% 50%"
+   },
+   {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Puerto_Galera_underwater_%287%29.jpg/960px-Puerto_Galera_underwater_%287%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "page": "https://commons.wikimedia.org/wiki/File:Puerto_Galera_underwater_(7).jpg",
     "author": "Firth McEachern",
@@ -25706,6 +26382,16 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "caption": "갯고사리와 물고기 떼가 있는 산호초 (이 일대)",
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/32254800/large.jpg",
+    "page": "https://www.inaturalist.org/observations/20901527",
+    "author": "Georgina Jones",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "caption": "모래 위 푸른 갯민숭달팽이 (이 일대, 약 9.9km)",
+    "km": 9.9,
     "focus": "50% 50%"
    },
    {
@@ -25881,6 +26567,26 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
     "caption": "산호초 위를 도는 제비활치 떼 (이 일대, 약 13.6km)",
     "km": 13.6,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/1897249/large.JPG",
+    "page": "https://www.inaturalist.org/observations/1531346",
+    "author": "Ria Qorina Lubis",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "말미잘 속 분홍 새우",
+    "km": 4.6,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/161123656/large.jpg",
+    "page": "https://www.inaturalist.org/observations/96943616",
+    "author": "Bernard DUPONT",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "푸른 연산호 (이 일대, 약 11.0km)",
+    "km": 11.0,
     "focus": "50% 50%"
    },
    {
@@ -27137,6 +27843,15 @@
   },
   "photos": [
    {
+    "url": "https://live.staticflickr.com/1393/3165966448_6c67f2f77e_b.jpg",
+    "page": "https://www.flickr.com/photos/rengber/3165966448/",
+    "author": "Robert Engberg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "caption": "푸른 타우포 호수 위를 낙하하는 탠덤 스카이다이버 (이 일대)",
+    "focus": "50% 50%"
+   },
+   {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Mount_Tauhara_from_Lake_Taupo.jpg/960px-Mount_Tauhara_from_Lake_Taupo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "page": "https://commons.wikimedia.org/wiki/File:Mount_Tauhara_from_Lake_Taupo.jpg",
     "author": "Pseudopanax at en.wikipedia",
@@ -27155,6 +27870,15 @@
     "caption": "타우포 호수(이곳에서 4.7km)",
     "km": 4.7,
     "focus": "50% 55%"
+   },
+   {
+    "url": "https://live.staticflickr.com/1116/3165976862_4ffd069d8e_b.jpg",
+    "page": "https://www.flickr.com/photos/rengber/3165976862/",
+    "author": "Robert Engberg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "caption": "호숫가 해안선 위 캐노피 개방 직전 탠덤 낙하 (이 일대)",
+    "focus": "50% 50%"
    }
   ],
   "tags": [
@@ -27783,6 +28507,16 @@
     "license": "CC BY 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
     "caption": "분홍 소프트코랄과 다이버 (이 일대)",
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/296086844/large.jpg",
+    "page": "https://www.inaturalist.org/observations/170691008",
+    "author": "Pauline Walsh Jacobson",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "컬러풀한 산호 군락 (이 일대, 약 6.3km)",
+    "km": 6.3,
     "focus": "50% 50%"
    },
    {
@@ -31714,6 +32448,15 @@
   ],
   "photos": [
    {
+    "url": "https://live.staticflickr.com/2521/3881005380_c6c7a620ca_w.jpg",
+    "page": "https://www.flickr.com/photos/surfglassy/3881005380/",
+    "author": "surfglassy",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "caption": "에메랄드빛 배럴 안의 서퍼 (이 일대)",
+    "focus": "50% 50%"
+   },
+   {
     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Izaro_Island_-_Mundaka%2C_Spain_-_July_19%2C_2024_01.jpg/960px-Izaro_Island_-_Mundaka%2C_Spain_-_July_19%2C_2024_01.jpg",
     "page": "https://commons.wikimedia.org/wiki/File:Izaro_Island_-_Mundaka,_Spain_-_July_19,_2024_01.jpg",
     "author": "Giorgio Galeotti",
@@ -31731,6 +32474,15 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "caption": "문다카 항구",
     "km": 0.1,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://live.staticflickr.com/2424/3983866757_850413d4c3_b.jpg",
+    "page": "https://www.flickr.com/photos/surfglassy/3983866757/",
+    "author": "surfglassy",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "caption": "큰 파도 립에서 방향 전환하는 서퍼 (이 일대)",
     "focus": "50% 50%"
    }
   ],
@@ -31912,6 +32664,15 @@
    "src": "https://visitlofoten.com/en/summer/surfing"
   },
   "photos": [
+   {
+    "url": "https://images.pexels.com/photos/16301303/pexels-photo-16301303.jpeg",
+    "page": "https://www.pexels.com/photo/surfer-on-wave-16301303/",
+    "author": "stein egil liland",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "caption": "초록빛 파도를 타는 서퍼 (이 일대)",
+    "focus": "50% 50%"
+   },
    {
     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Mountain_view_at_Unstadsj%C3%B8veien_road_in_Vestv%C3%A5g%C3%B8y%2C_Nordland%2C_Norway%2C_2022_June.jpg/960px-Mountain_view_at_Unstadsj%C3%B8veien_road_in_Vestv%C3%A5g%C3%B8y%2C_Nordland%2C_Norway%2C_2022_June.jpg",
     "page": "https://commons.wikimedia.org/wiki/File:Mountain_view_at_Unstadsj%C3%B8veien_road_in_Vestv%C3%A5g%C3%B8y,_Nordland,_Norway,_2022_June.jpg",
@@ -32289,6 +33050,16 @@
     "focus": "50% 50%"
    },
    {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/701122855/large.jpg",
+    "page": "https://www.inaturalist.org/observations/383094703",
+    "author": "Vsevolod Rudyi",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "가지산호와 노란 말미잘 군락",
+    "km": 1.9,
+    "focus": "50% 50%"
+   },
+   {
     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Puesta_de_sol_islas_medas.jpg/960px-Puesta_de_sol_islas_medas.jpg",
     "page": "https://commons.wikimedia.org/wiki/File:Puesta_de_sol_islas_medas.jpg",
     "author": "Almayael",
@@ -32499,6 +33270,16 @@
    }
   ],
   "photos": [
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/533929010/large.jpg",
+    "page": "https://www.inaturalist.org/observations/296521941",
+    "author": "Ben Jobson",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "푸른 모래 바닥의 정원장어 군락 (이 일대, 약 4.2km)",
+    "km": 4.2,
+    "focus": "50% 50%"
+   },
    {
     "url": "https://upload.wikimedia.org/wikipedia/commons/5/54/Underwater_internal_reflection.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     "page": "https://commons.wikimedia.org/wiki/File:Underwater_internal_reflection.jpg",
@@ -35193,6 +35974,15 @@
   },
   "photos": [
    {
+    "url": "https://images.pexels.com/photos/4709535/pexels-photo-4709535.jpeg",
+    "page": "https://www.pexels.com/photo/man-surfing-on-sea-waves-4709535/",
+    "author": "Timothy Parrant",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "caption": "속이 비치는 큰 파도를 타는 서퍼 (이 일대)",
+    "focus": "50% 50%"
+   },
+   {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Imswinne_surfeus_did_lon.jpg/960px-Imswinne_surfeus_did_lon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "page": "https://commons.wikimedia.org/wiki/File:Imswinne_surfeus_did_lon.jpg",
     "author": "Lucyin",
@@ -35403,6 +36193,15 @@
   },
   "photos": [
    {
+    "url": "https://images.pexels.com/photos/17977781/pexels-photo-17977781.jpeg",
+    "page": "https://www.pexels.com/photo/person-with-parachute-falling-near-seashore-17977781/",
+    "author": "Nicolas Torpos",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "caption": "푸른 바다 위 분홍 캐노피 패러글라이더 (이 일대)",
+    "focus": "50% 50%"
+   },
+   {
     "url": "https://upload.wikimedia.org/wikipedia/commons/9/90/Saint-Leu-parapente.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     "page": "https://commons.wikimedia.org/wiki/File:Saint-Leu-parapente.jpg",
     "author": "No machine-readable author provided. Thierry Caro assumed (based on copyright cl",
@@ -35526,6 +36325,16 @@
   },
   "photos": [
    {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/100517811/large.jpg",
+    "page": "https://www.inaturalist.org/observations/62707812",
+    "author": "Georgina Jones",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "caption": "암초 위 줄무늬 갯민숭달팽이",
+    "km": 1.2,
+    "focus": "50% 50%"
+   },
+   {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Oceanic_black-tip_shark_at_the_Aliwal_shoal_2025.jpg/960px-Oceanic_black-tip_shark_at_the_Aliwal_shoal_2025.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "page": "https://commons.wikimedia.org/wiki/File:Oceanic_black-tip_shark_at_the_Aliwal_shoal_2025.jpg",
     "author": "Borut Furlan",
@@ -35541,6 +36350,16 @@
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "caption": "암초 위의 선명한 엠퍼러 엔젤피시",
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/100530100/large.jpg",
+    "page": "https://www.inaturalist.org/observations/62714880",
+    "author": "Georgina Jones",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "caption": "난파선 옆 할리퀸 골디",
+    "km": 1.2,
     "focus": "50% 50%"
    },
    {
@@ -35628,6 +36447,16 @@
   },
   "photos": [
    {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/15700719/large.jpg",
+    "page": "https://www.inaturalist.org/observations/11109505",
+    "author": "Georgina Jones",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "caption": "산호초 위를 도는 물고기 떼와 다이버",
+    "km": 1.4,
+    "focus": "50% 50%"
+   },
+   {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Longfin_Bannerfish%2C_Six_Mile_Reef%2C_Sodwana_Bay%2C_St_Lucia%2C_South_Africa_imported_from_iNaturalist_photo_134093771.jpg/960px-Longfin_Bannerfish%2C_Six_Mile_Reef%2C_Sodwana_Bay%2C_St_Lucia%2C_South_Africa_imported_from_iNaturalist_photo_134093771.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "page": "https://commons.wikimedia.org/wiki/File:Longfin_Bannerfish,_Six_Mile_Reef,_Sodwana_Bay,_St_Lucia,_South_Africa_imported_from_iNaturalist_photo_134093771.jpg",
     "author": "(c) jeyre, some rights reserved (CC BY)",
@@ -35643,6 +36472,16 @@
     "license": "CC BY 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
     "caption": "푸른 물속 노란 염소고기 떼",
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/451247390/large.jpg",
+    "page": "https://www.inaturalist.org/observations/252116525",
+    "author": "Georgina Jones",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "caption": "푸른 물속 노란 도미 떼",
+    "km": 0.9,
     "focus": "50% 50%"
    },
    {
@@ -36538,6 +37377,16 @@
     "focus": "50% 50%"
    },
    {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/259398810/large.jpg",
+    "page": "https://www.inaturalist.org/observations/150436959",
+    "author": "Emanuele Santarelli",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "caption": "산호 위의 파란 블루탱",
+    "km": 1.0,
+    "focus": "50% 50%"
+   },
+   {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Nudibranch_%28208664941%29.jpeg/960px-Nudibranch_%28208664941%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "page": "https://commons.wikimedia.org/wiki/File:Nudibranch_(208664941).jpeg",
     "author": "Nand Kapadia",
@@ -37091,7 +37940,38 @@
    "t": "10월 둘째 주경~5월 초 주 시즌 · 비는 거의 연중 가능",
    "src": "https://www.theflyshop.com/travel/saltwater/alphonse.html"
   },
-  "photos": [],
+  "photos": [
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/666309903/large.jpg",
+    "page": "https://www.inaturalist.org/observations/364970341",
+    "author": "Lisa_James",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "산호 위의 푸른 대왕조개",
+    "km": 1.4,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/666309002/large.jpg",
+    "page": "https://www.inaturalist.org/observations/364970292",
+    "author": "Lisa_James",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "산호 위의 대왕조개",
+    "km": 1.4,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/666309136/large.jpg",
+    "page": "https://www.inaturalist.org/observations/364970298",
+    "author": "Lisa_James",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "산호 위의 나비고기",
+    "km": 1.4,
+    "focus": "50% 50%"
+   }
+  ],
   "tags": [
    "본피시 플라이낚시",
    "자이언트 트레발리",
@@ -37493,6 +38373,16 @@
   },
   "photos": [
    {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/560162277/large.jpg",
+    "page": "https://www.inaturalist.org/observations/310374894",
+    "author": "no rights reserved",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "caption": "산호 곁의 선명한 리갈엔젤피시 (이 일대, 약 10.7km)",
+    "km": 10.7,
+    "focus": "50% 50%"
+   },
+   {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Oceanic_whitetip_shark_at_Elphinstone_Reef.jpg/960px-Oceanic_whitetip_shark_at_Elphinstone_Reef.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "page": "https://commons.wikimedia.org/wiki/File:Oceanic_whitetip_shark_at_Elphinstone_Reef.jpg",
     "author": "Alexander Vasenin",
@@ -37661,6 +38551,26 @@
     "focus": "50% 50%"
    },
    {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/701750984/large.jpg",
+    "page": "https://www.inaturalist.org/observations/383413756",
+    "author": "Selim Türeli",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "푸른 물속의 흰동가리상어",
+    "km": 0.8,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/448435875/large.jpg",
+    "page": "https://www.inaturalist.org/observations/250704958",
+    "author": "Ben Costamagna",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "산호 위의 나비고기",
+    "km": 1.9,
+    "focus": "50% 50%"
+   },
+   {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Shipwreck_Aida_%281911%29_front_2015-05-02_12-53-58_Brothers-5843.jpg/960px-Shipwreck_Aida_%281911%29_front_2015-05-02_12-53-58_Brothers-5843.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "page": "https://commons.wikimedia.org/wiki/File:Shipwreck_Aida_(1911)_front_2015-05-02_12-53-58_Brothers-5843.jpg",
     "author": "W.Strickling",
@@ -37746,6 +38656,16 @@
    "src": "https://en.wikipedia.org/wiki/Daedalus_Reef"
   },
   "photos": [
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/755877263/large.jpg",
+    "page": "https://www.inaturalist.org/observations/410935856",
+    "author": "Tony Gilbert",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "caption": "산호벽 곁의 유리고기 떼",
+    "km": 1.6,
+    "focus": "50% 50%"
+   },
    {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Divers_galore_on_a_sheer_wall_at_Daedalus_Reef%2C_Red_Sea%2C_Egypt.jpeg/500px-Divers_galore_on_a_sheer_wall_at_Daedalus_Reef%2C_Red_Sea%2C_Egypt.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "page": "https://commons.wikimedia.org/wiki/File:Divers_galore_on_a_sheer_wall_at_Daedalus_Reef,_Red_Sea,_Egypt.jpeg",
@@ -38410,6 +39330,15 @@
   },
   "photos": [
    {
+    "url": "https://images.pexels.com/photos/10303342/pexels-photo-10303342.jpeg",
+    "page": "https://www.pexels.com/photo/yellow-edged-moray-eel-on-coral-reef-10303342/",
+    "author": "Nirav Shah",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "caption": "산호 틈의 큰 곰치 (이 일대)",
+    "focus": "50% 50%"
+   },
+   {
     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Watamu_Beach%2C_Kenya_01.jpg/960px-Watamu_Beach%2C_Kenya_01.jpg",
     "page": "https://commons.wikimedia.org/wiki/File:Watamu_Beach,_Kenya_01.jpg",
     "author": "Jenny Kellett",
@@ -39061,6 +39990,16 @@
     "focus": "50% 50%"
    },
    {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/322401708/large.jpg",
+    "page": "https://www.inaturalist.org/observations/184674744",
+    "author": "portioid",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "산호 위 롱핀 반너피시",
+    "km": 6.6,
+    "focus": "50% 50%"
+   },
+   {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Diving_Ko_Tao%2C_Thailand_1765.jpg/960px-Diving_Ko_Tao%2C_Thailand_1765.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "page": "https://commons.wikimedia.org/wiki/File:Diving_Ko_Tao,_Thailand_1765.jpg",
     "author": "Amada44",
@@ -39157,6 +40096,26 @@
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
     "caption": "남아리 환초 부근에서 관찰된 고래상어 (iNaturalist, 5.4km)",
     "km": 5.4,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/188279522/large.jpg",
+    "page": "https://www.inaturalist.org/observations/111529412",
+    "author": "Emanuele Santarelli",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "caption": "맑은 얕은 물속 줄무늬 서전피시 (이 일대, 약 8.8km)",
+    "km": 8.8,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/188280971/large.jpg",
+    "page": "https://www.inaturalist.org/observations/111529455",
+    "author": "Emanuele Santarelli",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "caption": "맑은 물속 물고기 떼 (이 일대, 약 8.7km)",
+    "km": 8.7,
     "focus": "50% 50%"
    },
    {
@@ -39293,6 +40252,16 @@
   },
   "photos": [
    {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/148710340/large.jpg",
+    "page": "https://www.inaturalist.org/observations/90013799",
+    "author": "Jennie Pistevos",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "얕은 맑은 물속 블랙팁 리프상어 (이 일대, 약 14.3km)",
+    "km": 14.3,
+    "focus": "50% 50%"
+   },
+   {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Capture_d%E2%80%99%C3%A9cran_2017-12-29_%C3%A0_16.10.39.jpg/960px-Capture_d%E2%80%99%C3%A9cran_2017-12-29_%C3%A0_16.10.39.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "page": "https://commons.wikimedia.org/wiki/File:Capture_d%E2%80%99%C3%A9cran_2017-12-29_%C3%A0_16.10.39.jpg",
     "author": "Pacificbluefilm",
@@ -39309,6 +40278,16 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
     "caption": "산호 위를 헤엄치는 롱노즈 앵무고기",
     "km": 0.4,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/301740274/large.jpeg",
+    "page": "https://www.inaturalist.org/observations/173855643",
+    "author": "Debra Baker",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "푸른 물속 회색 리프상어 (이 일대, 약 9.9km)",
+    "km": 9.9,
     "focus": "50% 50%"
    },
    {
@@ -39440,6 +40419,36 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
     "caption": "물고기 떼 사이로 헤엄치는 상어들",
     "km": 3.9,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/587865313/large.jpg",
+    "page": "https://www.inaturalist.org/observations/324760221",
+    "author": "Jay Brasher",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "푸른 물속의 뱀상어 (이 일대, 약 8.1km)",
+    "km": 8.1,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/259721927/large.jpg",
+    "page": "https://www.inaturalist.org/observations/150602913",
+    "author": "Pauline Walsh Jacobson",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "산호 틈의 푸른 리본장어 (이 일대, 약 8.7km)",
+    "km": 8.7,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/259165654/large.jpg",
+    "page": "https://www.inaturalist.org/observations/150314214",
+    "author": "Pauline Walsh Jacobson",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "산호 틈 리본장어 (이 일대, 약 9.5km)",
+    "km": 9.5,
     "focus": "50% 50%"
    },
    {
@@ -39624,6 +40633,26 @@
     "focus": "50% 50%"
    },
    {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/65399447/large.jpg",
+    "page": "https://www.inaturalist.org/observations/41236730",
+    "author": "Kai Squires",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "푸른 물속 마주 선 앵무조개 한 쌍 (이 일대, 약 10.7km)",
+    "km": 10.7,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/65398062/large.jpg",
+    "page": "https://www.inaturalist.org/observations/41236672",
+    "author": "Kai Squires",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "모래 바닥 위 앵무조개 (이 일대, 약 13.6km)",
+    "km": 13.6,
+    "focus": "50% 50%"
+   },
+   {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Shallow_water_reefs_in_Rock_Islands%2C_Palau_%289757367255%29.jpg/960px-Shallow_water_reefs_in_Rock_Islands%2C_Palau_%289757367255%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "page": "https://commons.wikimedia.org/wiki/File:Shallow_water_reefs_in_Rock_Islands,_Palau_(9757367255).jpg",
     "author": "Matt Kieffer from London, United Kingdom",
@@ -39759,6 +40788,16 @@
     "focus": "50% 50%"
    },
    {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/715645527/large.jpg",
+    "page": "https://www.inaturalist.org/observations/390615099",
+    "author": "Jonathan Curley",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "산호 위 노란 폭스페이스 (이 일대, 약 9.7km)",
+    "km": 9.7,
+    "focus": "50% 50%"
+   },
+   {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Agincourt_Reef%2C_Great_Barrier_Reef%2C_Queensland_%28483792%29_%289443555526%29.jpg/960px-Agincourt_Reef%2C_Great_Barrier_Reef%2C_Queensland_%28483792%29_%289443555526%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "page": "https://commons.wikimedia.org/wiki/File:Agincourt_Reef,_Great_Barrier_Reef,_Queensland_(483792)_(9443555526).jpg",
     "author": "Robert Linsdell from St. Andrews, Canada",
@@ -39853,6 +40892,15 @@
   ],
   "photos": [
    {
+    "url": "https://images.unsplash.com/photo-1680157689659-749501d3ffa5",
+    "page": "https://unsplash.com/photos/m6Y4rK8WBtQ",
+    "author": "Kathleen Banks",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "caption": "곶 아래 에메랄드빛 바다에서 파도를 기다리는 서퍼들 (이 일대)",
+    "focus": "50% 50%"
+   },
+   {
     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Sunset_at_Cape_Byron.jpg/960px-Sunset_at_Cape_Byron.jpg",
     "page": "https://commons.wikimedia.org/wiki/File:Sunset_at_Cape_Byron.jpg",
     "author": "LukeDgrover",
@@ -39902,6 +40950,16 @@
    "src": "https://nusapenida.org/explore-nusa-penida/bali-nusa-penida-diving-guide/"
   },
   "photos": [
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/60816634/large.jpg",
+    "page": "https://www.inaturalist.org/observations/38281130",
+    "author": "Kai Squires",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "푸른 물속 대형 개복치 (이 일대, 약 6.2km)",
+    "km": 6.2,
+    "focus": "50% 50%"
+   },
    {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Nusa_042_%2814194133779%29.jpg/960px-Nusa_042_%2814194133779%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "page": "https://commons.wikimedia.org/wiki/File:Nusa_042_(14194133779).jpg",
@@ -40016,6 +41074,46 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
     "caption": "푸른 바다 속 바위 벽 옆을 헤엄치는 바다거북 (이 일대, 약 3.0km)",
     "km": 3.0,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/52582768/large.jpeg",
+    "page": "https://www.inaturalist.org/observations/33477047",
+    "author": "Dan Schofield",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "푸른 물속 푸른바다거북 (이 일대, 약 6.9km)",
+    "km": 6.9,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/501056329/large.jpg",
+    "page": "https://www.inaturalist.org/observations/279040896",
+    "author": "Tom Heijnen",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "산호 옆 트리거피시와 물고기",
+    "km": 2.6,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/728816390/large.jpg",
+    "page": "https://www.inaturalist.org/observations/397371474",
+    "author": "no rights reserved",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "caption": "해면 앞 라쿤 나비고기",
+    "km": 2.8,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/310394377/large.jpg",
+    "page": "https://www.inaturalist.org/observations/178382854",
+    "author": "Pauline Walsh Jacobson",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "산호 위 갯민숭달팽이",
+    "km": 2.6,
     "focus": "50% 50%"
    },
    {
@@ -40161,6 +41259,36 @@
     "license": "CC BY 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
     "caption": "맑은 물속 다양한 뇌산호 군락 (이 일대)",
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/60498546/large.jpg",
+    "page": "https://www.inaturalist.org/observations/38096277",
+    "author": "Kai Squires",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "산호 위 푸른 멍게",
+    "km": 3.4,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/42069703/large.jpeg",
+    "page": "https://www.inaturalist.org/observations/27064108",
+    "author": "Dan Schofield",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "붉은 촉수가 펼쳐진 파일클램",
+    "km": 1.2,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/617417958/large.jpg",
+    "page": "https://www.inaturalist.org/observations/339403088",
+    "author": "Abraham Yuen",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "다이버 옆 푸른 불가사리 (이 일대, 약 6.2km)",
+    "km": 6.2,
     "focus": "50% 50%"
    },
    {
@@ -41118,6 +42246,15 @@
     "caption": "협재 해변 투명한 바다",
     "km": 0.3,
     "focus": "50% 50%"
+   },
+   {
+    "url": "https://live.staticflickr.com/65535/51165706000_debb1885c1_b.jpg",
+    "page": "https://www.flickr.com/photos/192730404@N08/51165706000/",
+    "author": "A Fun Couple",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "caption": "터키석빛 얕은 물이 펼쳐진 협재 해변 전경",
+    "focus": "50% 50%"
    }
   ],
   "tags": [
@@ -41466,6 +42603,15 @@
   ],
   "photos": [
    {
+    "url": "https://images.pexels.com/photos/10997909/pexels-photo-10997909.jpeg",
+    "page": "https://www.pexels.com/photo/surfer-on-wave-10997909/",
+    "author": "정규송 Nui MALAMA (같은 양양 연작, 작가명 개별 확인 못 함)",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "caption": "파도 립에서 방향 전환하는 서퍼 (이 일대)",
+    "focus": "50% 50%"
+   },
+   {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/2020-03-22_13.37.45_%EC%86%8C%EB%8F%8C%ED%95%B4%EB%B3%80.jpg/960px-2020-03-22_13.37.45_%EC%86%8C%EB%8F%8C%ED%95%B4%EB%B3%80.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "page": "https://commons.wikimedia.org/wiki/File:2020-03-22_13.37.45_%EC%86%8C%EB%8F%8C%ED%95%B4%EB%B3%80.jpg",
     "author": "Choikwangmo9",
@@ -41801,6 +42947,15 @@
    }
   ],
   "photos": [
+   {
+    "url": "https://images.pexels.com/photos/11337347/pexels-photo-11337347.jpeg",
+    "page": "https://www.pexels.com/photo/a-man-riding-red-parachute-11337347/",
+    "author": "정규송 Nui MALAMA",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "caption": "파란 하늘 높이 빨간 캐노피로 나는 탠덤 패러글라이더 (이 일대)",
+    "focus": "50% 50%"
+   },
    {
     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Korea-Danyang-Dodamsambong_3087-07.JPG/960px-Korea-Danyang-Dodamsambong_3087-07.JPG",
     "page": "https://commons.wikimedia.org/wiki/File:Korea-Danyang-Dodamsambong_3087-07.JPG",
@@ -42930,6 +44085,16 @@
   },
   "photos": [
    {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/119917548/large.jpeg",
+    "page": "https://www.inaturalist.org/observations/73451662",
+    "author": "Dan Schofield",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "산호 위 화려한 갯민숭달팽이 (이 일대, 약 4.4km)",
+    "km": 4.4,
+    "focus": "50% 50%"
+   },
+   {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Spotted_unicornfish_green_island.jpg/960px-Spotted_unicornfish_green_island.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "page": "https://commons.wikimedia.org/wiki/File:Spotted_unicornfish_green_island.jpg",
     "author": "Divervincent",
@@ -42945,6 +44110,16 @@
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "caption": "산호초 위를 헤엄치는 한 쌍의 블루스파인 유니콘피시",
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/121482896/large.jpeg",
+    "page": "https://www.inaturalist.org/observations/74337559",
+    "author": "Dan Schofield",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "산호 위 푸른 멍게류",
+    "km": 2.0,
     "focus": "50% 50%"
    },
    {
@@ -43038,6 +44213,16 @@
    "src": "https://www.twosevenths.com/en/outdoors/diving-top10/"
   },
   "photos": [
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/620834687/large.jpg",
+    "page": "https://www.inaturalist.org/observations/341082041",
+    "author": "Jay Paroline",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "산호 위 화려한 갯민숭달팽이",
+    "km": 2.2,
+    "focus": "50% 50%"
+   },
    {
     "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/454327386/large.jpeg",
     "page": "https://www.inaturalist.org/observations/253707279",
@@ -43340,6 +44525,16 @@
   ],
   "photos": [
    {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/468075320/large.jpg",
+    "page": "https://www.inaturalist.org/observations/260625313",
+    "author": "R Vasconcellos",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "산호초 위 타이탄 트리거피시 (이 일대, 약 11.3km)",
+    "km": 11.3,
+    "focus": "50% 50%"
+   },
+   {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Green_sea_turtle_at_Batu_Bolong.JPG/960px-Green_sea_turtle_at_Batu_Bolong.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "page": "https://commons.wikimedia.org/wiki/File:Green_sea_turtle_at_Batu_Bolong.JPG",
     "author": "Alexander Vasenin",
@@ -43477,6 +44672,16 @@
   ],
   "photos": [
    {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/285105013/large.jpeg",
+    "page": "https://www.inaturalist.org/observations/164755832",
+    "author": "Rachel Crane",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "붉은 부채산호 위 피그미 해마",
+    "km": 1.9,
+    "focus": "50% 50%"
+   },
+   {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Amed_sea.jpg/960px-Amed_sea.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "page": "https://commons.wikimedia.org/wiki/File:Amed_sea.jpg",
     "author": "Artem Markovsky",
@@ -43493,6 +44698,16 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
     "km": 2.2,
     "caption": "선명한 푸른·노란 줄무늬의 청줄돔류 서전피쉬",
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/429996346/large.jpg",
+    "page": "https://www.inaturalist.org/observations/241280830",
+    "author": "Bernard DUPONT",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "산호 위 푸른점복어",
+    "km": 2.3,
     "focus": "50% 50%"
    },
    {
@@ -44002,6 +45217,15 @@
    "src": "https://tour.yangyang.go.kr/pub/funsurfing.do"
   },
   "photos": [
+   {
+    "url": "https://images.pexels.com/photos/10997909/pexels-photo-10997909.jpeg",
+    "page": "https://www.pexels.com/photo/surfer-on-wave-10997909/",
+    "author": "정규송 Nui MALAMA",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "caption": "물보라 속 기술을 쓰는 서퍼 (이 일대)",
+    "focus": "50% 50%"
+   },
    {
     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Gangwon_coast.JPG/960px-Gangwon_coast.JPG",
     "page": "https://commons.wikimedia.org/wiki/File:Gangwon_coast.JPG",
@@ -44919,6 +46143,15 @@
  "namae-yangyang": {
   "photos": [
    {
+    "url": "https://images.pexels.com/photos/11750646/pexels-photo-11750646.jpeg",
+    "page": "https://www.pexels.com/photo/wave-in-sea-11750646/",
+    "author": "정규송 Nui MALAMA",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "caption": "역광에 빛나는 큰 파도 위 서퍼 (이 일대)",
+    "focus": "50% 50%"
+   },
+   {
     "url": "https://images.unsplash.com/photo-1661697773752-4824ae28ff13?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMDk2NTUwfDB8MXxzZWFyY2h8M3x8WWFuZ3lhbmclMjBiZWFjaCUyMEtvcmVhfGVufDB8MHx8fDE3OTYyNzg4OTh8MA&ixlib=rb-4.1.0&q=80&w=1080",
     "page": "https://unsplash.com/photos/a-sunset-over-a-body-of-water-sOQGfC7CZE4",
     "author": "Minku Kang",
@@ -45635,7 +46868,19 @@
    }
   ]
  },
- "warrumbungle-national-park": {},
+ "warrumbungle-national-park": {
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Night_at_Dows_Camp.jpg/960px-Night_at_Dows_Camp.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Night_at_Dows_Camp.jpg",
+    "author": "43MZrinyiII",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "와룸범블 다우스 캠프의 나무 사이로 별이 보이는 텐트 야영 밤 풍경",
+    "focus": "50% 50%"
+   }
+  ]
+ },
  "achi-heavens-sonohara-stars": {},
  "julian-rocks-byron-bay": {
   "photos": [
@@ -45669,6 +46914,16 @@
     "license": "CC BY-SA 3.0",
     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
     "caption": "동굴 속 물고기 떼와 상어 실루엣",
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/12616835/large.jpeg",
+    "page": "https://www.inaturalist.org/observations/9303957",
+    "author": "Christopher Mark",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "푸른 물속의 줄무늬 물고기 떼 (이 일대, 약 4.2km)",
+    "km": 4.2,
     "focus": "50% 50%"
    }
   ]
@@ -45707,9 +46962,49 @@
    }
   ]
  },
- "ss-yongala-townsville": {},
+ "ss-yongala-townsville": {
+  "photos": [
+   {
+    "url": "https://live.staticflickr.com/8275/28793448130_047a6152f3_b.jpg",
+    "page": "https://www.flickr.com/photos/geodav52/28793448130/",
+    "author": "Geoffrey Rhodes",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "caption": "푸른 물속 트레발리 한 마리",
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://live.staticflickr.com/8279/29003135901_f776c563eb_b.jpg",
+    "page": "https://www.flickr.com/photos/geodav52/29003135901/",
+    "author": "Geoffrey Rhodes",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "caption": "난파선 아래 쉬는 상어와 작은 물고기들",
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://live.staticflickr.com/8042/29046977356_64d7ce2263_b.jpg",
+    "page": "https://www.flickr.com/photos/geodav52/29046977356/",
+    "author": "Geoffrey Rhodes",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "caption": "푸른 물속 다이버들이 손짓하는 장면",
+    "focus": "50% 50%"
+   }
+  ]
+ },
  "nusa-lembongan-area": {
   "photos": [
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/60816634/large.jpg",
+    "page": "https://www.inaturalist.org/observations/38281130",
+    "author": "Kai Squires",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "푸른 물속의 개복치 (이 일대, 약 6.1km)",
+    "km": 6.1,
+    "focus": "50% 50%"
+   },
    {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Nusa_Lembongan_Reef.jpg/960px-Nusa_Lembongan_Reef.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "page": "https://commons.wikimedia.org/wiki/File:Nusa_Lembongan_Reef.jpg",
@@ -45726,6 +47021,26 @@
     "license": "CC BY 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
     "caption": "누사렘봉안 앞바다에서 만난 개복치(몰라몰라)",
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/465877519/large.jpeg",
+    "page": "https://www.inaturalist.org/observations/259519679",
+    "author": "no rights reserved",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "caption": "어두운 배경의 노란 상자복어",
+    "km": 2.0,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/761628593/large.jpg",
+    "page": "https://www.inaturalist.org/observations/413787834",
+    "author": "Graham Cleaver",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "맑은 푸른 물속의 흰줄 자리돔 (이 일대, 약 3.0km)",
+    "km": 3.0,
     "focus": "50% 50%"
    },
    {
@@ -45760,11 +47075,31 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
     "caption": "길리 수중 조각상과 열대어가 있는 푸른 바닷속 (이 일대)",
     "focus": "50% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/63318137/large.jpeg",
+    "page": "https://www.inaturalist.org/observations/39881006",
+    "author": "Jacek Pietruszewski",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "푸른 물속의 바다거북 (이 일대, 약 8.3km)",
+    "km": 8.3,
+    "focus": "50% 50%"
    }
   ]
  },
  "gili-air-area": {
   "photos": [
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/63318137/large.jpeg",
+    "page": "https://www.inaturalist.org/observations/39881006",
+    "author": "Jacek Pietruszewski",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "푸른 물속의 바다거북 (이 일대, 약 7.6km)",
+    "km": 7.6,
+    "focus": "50% 50%"
+   },
    {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Six_banded_angelfish.jpg/960px-Six_banded_angelfish.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "page": "https://commons.wikimedia.org/wiki/File:Six_banded_angelfish.jpg",
@@ -45813,19 +47148,198 @@
    }
   ]
  },
- "el-cabron-arinaga-gran-canaria": {},
- "saipan-obyan-beach": {},
- "saipan-banzai-cliff-dive": {},
- "saipan-wing-beach-dive": {},
- "saipan-forbidden-island-dive": {},
- "tinian-grotto-dive": {},
- "kona-garden-eel-cove-manta": {},
- "izu-mikomoto": {},
- "electric-beach-kahe-point": {},
+ "el-cabron-arinaga-gran-canaria": {
+  "photos": [
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/347357842/large.jpeg",
+    "page": "https://www.inaturalist.org/observations/197248279",
+    "author": "Michael Bommerer",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "푸른 물속을 헤엄치는 가다랑어 떼 (이 일대, 약 8.4km)",
+    "km": 8.4,
+    "focus": "50% 50%"
+   }
+  ]
+ },
+ "saipan-obyan-beach": {
+  "photos": [
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/244858807/large.jpg",
+    "page": "https://www.inaturalist.org/observations/142784913",
+    "author": "fletchermoore",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "푸른 물속 산호 위 놀래기 (이 일대, 약 8.6km)",
+    "km": 8.6,
+    "focus": "50% 50%"
+   }
+  ]
+ },
+ "saipan-banzai-cliff-dive": {
+  "photos": [
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/422807797/large.jpeg",
+    "page": "https://www.inaturalist.org/observations/237561916",
+    "author": "fletchermoore",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "푸른 물속 산호 위의 타이탄 쥐치 (이 일대, 약 3.3km)",
+    "km": 3.3,
+    "focus": "50% 50%"
+   }
+  ]
+ },
+ "saipan-wing-beach-dive": {
+  "photos": [
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/422807797/large.jpeg",
+    "page": "https://www.inaturalist.org/observations/237561916",
+    "author": "fletchermoore",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "푸른 물속 산호 위의 타이탄 쥐치 (이 일대, 약 4.8km)",
+    "km": 4.8,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/244858807/large.jpg",
+    "page": "https://www.inaturalist.org/observations/142784913",
+    "author": "fletchermoore",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "푸른 물속 산호 위 놀래기 (이 일대, 약 8.9km)",
+    "km": 8.9,
+    "focus": "50% 50%"
+   }
+  ]
+ },
+ "saipan-forbidden-island-dive": {
+  "photos": [
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/422807797/large.jpeg",
+    "page": "https://www.inaturalist.org/observations/237561916",
+    "author": "fletchermoore",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "푸른 물속 산호 위의 타이탄 쥐치 (이 일대, 약 13.0km)",
+    "km": 13.0,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/244858807/large.jpg",
+    "page": "https://www.inaturalist.org/observations/142784913",
+    "author": "fletchermoore",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "푸른 물속 산호 위 놀래기 (이 일대, 약 4.2km)",
+    "km": 4.2,
+    "focus": "50% 50%"
+   }
+  ]
+ },
+ "tinian-grotto-dive": {
+  "photos": [
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/409099341/large.jpeg",
+    "page": "https://www.inaturalist.org/observations/230400151",
+    "author": "fletchermoore",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "맑은 푸른 물속의 주황줄무늬 쥐치",
+    "km": 3.0,
+    "focus": "50% 50%"
+   }
+  ]
+ },
+ "kona-garden-eel-cove-manta": {
+  "photos": [
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/343594696/large.jpg",
+    "page": "https://www.inaturalist.org/observations/195326761",
+    "author": "cello caruso-turiello",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "어두운 푸른 물속의 회색산호상어 (이 일대, 약 3.5km)",
+    "km": 3.5,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/415088053/large.jpg",
+    "page": "https://www.inaturalist.org/observations/233561903",
+    "author": "cello caruso-turiello",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "바위 위 노란 갯민숭달팽이 (이 일대, 약 5.8km)",
+    "km": 5.8,
+    "focus": "50% 50%"
+   }
+  ]
+ },
+ "izu-mikomoto": {
+  "photos": [
+   {
+    "url": "https://live.staticflickr.com/4118/4904987208_5b54f77351_b.jpg",
+    "page": "https://www.flickr.com/photos/40507965@N03/4904987208/",
+    "author": "40507965@N03",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "caption": "푸른 물속 귀상어",
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/552351181/large.jpg",
+    "page": "https://www.inaturalist.org/observations/306300592",
+    "author": "ippanjin",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "바위 위의 곰치와 푸른 물 (이 일대, 약 11.3km)",
+    "km": 11.3,
+    "focus": "50% 50%"
+   }
+  ]
+ },
+ "electric-beach-kahe-point": {
+  "photos": [
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/445958288/large.jpeg",
+    "page": "https://www.inaturalist.org/observations/249470163",
+    "author": "Robin White",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "산호 바위 틈의 곰치",
+    "km": 0.6,
+    "focus": "50% 50%"
+   }
+  ]
+ },
  "sharks-cove-pupukea": {},
- "izu-iop": {},
+ "izu-iop": {
+  "photos": [
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/173716089/large.jpeg",
+    "page": "https://www.inaturalist.org/observations/103748723",
+    "author": "Bernard_22",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "말미잘 속의 흰동가리 (이 일대, 약 10.6km)",
+    "km": 10.6,
+    "focus": "50% 50%"
+   }
+  ]
+ },
  "miyako-yabiji": {
   "photos": [
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/427481351/large.jpg",
+    "page": "https://www.inaturalist.org/observations/239976552",
+    "author": "Ioannis Magouras",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "푸른 물속의 줄무늬 물고기 떼 (이 일대, 약 13.6km)",
+    "km": 13.6,
+    "focus": "50% 50%"
+   },
    {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Yabishi1.jpg/960px-Yabishi1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "page": "https://commons.wikimedia.org/wiki/File:Yabishi1.jpg",
@@ -45843,10 +47357,73 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
     "caption": "야비지 산호 위를 헤엄치는 열대어와 맑은 얕은 물",
     "focus": "50% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/427410412/large.jpg",
+    "page": "https://www.inaturalist.org/observations/239939032",
+    "author": "Ioannis Magouras",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "말미잘 속 붉은 흰동가리 (이 일대, 약 14.8km)",
+    "km": 14.8,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/427468131/large.jpg",
+    "page": "https://www.inaturalist.org/observations/239969335",
+    "author": "Ioannis Magouras",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "산호 앞 앵무고기 근접 사진 (이 일대, 약 14.6km)",
+    "km": 14.6,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/427477601/large.jpg",
+    "page": "https://www.inaturalist.org/observations/239974581",
+    "author": "Ioannis Magouras",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "푸른 산호초 위의 쥐치류 (이 일대, 약 13.7km)",
+    "km": 13.7,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/427260392/large.jpg",
+    "page": "https://www.inaturalist.org/observations/239863394",
+    "author": "Ioannis Magouras",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "청록빛 맑은 물속의 가늘고 긴 물고기 (이 일대, 약 14.7km)",
+    "km": 14.7,
+    "focus": "50% 50%"
    }
   ]
  },
- "izu-kumomi-ushitsuki": {},
+ "izu-kumomi-ushitsuki": {
+  "photos": [
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/107132875/large.jpeg",
+    "page": "https://www.inaturalist.org/observations/66454717",
+    "author": "kfa",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "붉은 해조 사이의 아귀류 (이 일대, 약 13.5km)",
+    "km": 13.5,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/552351181/large.jpg",
+    "page": "https://www.inaturalist.org/observations/306300592",
+    "author": "ippanjin",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "푸른 물속 바위 위 곰치 (이 일대, 약 10.5km)",
+    "km": 10.5,
+    "focus": "50% 50%"
+   }
+  ]
+ },
  "kushimoto-wakayama": {
   "photos": [
    {
@@ -45861,7 +47438,40 @@
    }
   ]
  },
- "maldives-fish-head": {},
+ "maldives-fish-head": {
+  "photos": [
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/420766227/large.jpeg",
+    "page": "https://www.inaturalist.org/observations/236505943",
+    "author": "no rights reserved",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "caption": "푸른 물속 리갈 엔젤피시 (이 일대, 약 8.8km)",
+    "km": 8.8,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/419190072/large.jpeg",
+    "page": "https://www.inaturalist.org/observations/235686517",
+    "author": "no rights reserved",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "caption": "산호 위 엠페러엔젤피시 (이 일대, 약 8.9km)",
+    "km": 8.9,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/419189500/large.jpeg",
+    "page": "https://www.inaturalist.org/observations/235686283",
+    "author": "no rights reserved",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "caption": "산호 위 파우더블루탱 (이 일대, 약 8.9km)",
+    "km": 8.9,
+    "focus": "50% 50%"
+   }
+  ]
+ },
  "onna-manza-dreamhole": {
   "photos": [
    {
@@ -45920,9 +47530,118 @@
    }
   ]
  },
- "maldives-victory-wreck": {},
- "maldives-south-male-maafushi-guraidhoo": {},
- "maldives-rasdhoo-madivaru": {},
+ "maldives-victory-wreck": {
+  "photos": [
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/487134179/large.jpeg",
+    "page": "https://www.inaturalist.org/observations/270849488",
+    "author": "Jan Ebr &amp; Ivana Ebrová",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "푸른 물속 가시복어 (이 일대, 약 4.6km)",
+    "km": 4.6,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/264527526/large.jpeg",
+    "page": "https://www.inaturalist.org/observations/153176043",
+    "author": "no rights reserved",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "caption": "맑고 얕은 물속 나비고기 (이 일대, 약 13.4km)",
+    "km": 13.4,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/264517429/large.jpeg",
+    "page": "https://www.inaturalist.org/observations/153170454",
+    "author": "no rights reserved",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "caption": "산호 틈의 쏠배감펭 (이 일대, 약 13.4km)",
+    "km": 13.4,
+    "focus": "50% 50%"
+   }
+  ]
+ },
+ "maldives-south-male-maafushi-guraidhoo": {
+  "photos": [
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/623203085/large.jpg",
+    "page": "https://www.inaturalist.org/observations/342243727",
+    "author": "Полина Полежанкина",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "하얀 모래 섬과 푸른 바다 (이 일대, 약 6.0km)",
+    "km": 6.0,
+    "focus": "50% 50%"
+   }
+  ]
+ },
+ "maldives-rasdhoo-madivaru": {
+  "photos": [
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/229382420/large.jpg",
+    "page": "https://www.inaturalist.org/observations/134590123",
+    "author": "Daniel Benák",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "짙푸른 물속의 만타 두 마리 (이 일대, 약 14.1km)",
+    "km": 14.1,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/229421961/large.jpg",
+    "page": "https://www.inaturalist.org/observations/134590229",
+    "author": "Daniel Benák",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "푸른 물속의 회색산호상어 (이 일대, 약 12.0km)",
+    "km": 12.0,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/229385754/large.jpg",
+    "page": "https://www.inaturalist.org/observations/134590177",
+    "author": "Daniel Benák",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "맑은 모래 바닥 위의 바다거북 (이 일대, 약 12.3km)",
+    "km": 12.3,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/229388164/large.jpg",
+    "page": "https://www.inaturalist.org/observations/134590194",
+    "author": "Daniel Benák",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "푸른 물속의 참치 한 마리 (이 일대, 약 14.0km)",
+    "km": 14.0,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/482463743/large.jpeg",
+    "page": "https://www.inaturalist.org/observations/268426953",
+    "author": "Jan Ebr &amp; Ivana Ebrová",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "암초 위를 지나는 블랙팁리프상어 (이 일대, 약 6.0km)",
+    "km": 6.0,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/229382183/large.jpg",
+    "page": "https://www.inaturalist.org/observations/134590122",
+    "author": "Daniel Benák",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "바위 위에서 쉬는 너스상어 (이 일대, 약 8.0km)",
+    "km": 8.0,
+    "focus": "50% 50%"
+   }
+  ]
+ },
  "maldives-fotteyo-kandu": {
   "photos": [
    {
@@ -46004,7 +47723,40 @@
    }
   ]
  },
- "cabilao-bohol": {},
+ "cabilao-bohol": {
+  "photos": [
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/597040750/large.jpg",
+    "page": "https://www.inaturalist.org/observations/329376276",
+    "author": "Nicola Crockford",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "해조 사이의 노란 나비고기",
+    "km": 2.4,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/596249245/large.jpg",
+    "page": "https://www.inaturalist.org/observations/328981904",
+    "author": "Nicola Crockford",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "바위 위의 쏠배감펭",
+    "km": 2.4,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/597649261/large.jpg",
+    "page": "https://www.inaturalist.org/observations/329677840",
+    "author": "Nicola Crockford",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "산호 근처 청소놀래기",
+    "km": 2.4,
+    "focus": "50% 50%"
+   }
+  ]
+ },
  "barracuda-lake-coron": {
   "photos": [
    {
@@ -46093,13 +47845,130 @@
    }
   ]
  },
- "boracay-yapak": {},
+ "boracay-yapak": {
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Yapak_Beach_-_panoramio_%283%29.jpg/960px-Yapak_Beach_-_panoramio_%283%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Yapak_Beach_-_panoramio_(3).jpg",
+    "author": "yuichiro anazawa",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "caption": "맑은 청록빛 얕은 바다",
+    "km": 0.4,
+    "focus": "50% 50%"
+   }
+  ]
+ },
  "subic-bay-wrecks": {},
- "lanyu": {},
- "verde-island-passage": {},
- "kenting-wanlitong": {},
- "longdong-bay": {},
- "chumphon-pinnacle-koh-tao": {},
+ "lanyu": {
+  "photos": [
+   {
+    "url": "https://live.staticflickr.com/505/18784562209_f332e3a97a_z.jpg",
+    "page": "https://www.flickr.com/photos/changyisheng/18784562209/",
+    "author": "changyisheng",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "caption": "푸른 물속 다이버와 물고기들 (이 일대)",
+    "focus": "50% 50%"
+   }
+  ]
+ },
+ "verde-island-passage": {
+  "photos": [
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/528503858/large.jpg",
+    "page": "https://www.inaturalist.org/observations/293653984",
+    "author": "Pierre Pericard",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "말미잘 속 토마토 흰동가리 (이 일대, 약 11.7km)",
+    "km": 11.7,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/32218187/large.jpg",
+    "page": "https://www.inaturalist.org/observations/20881273",
+    "author": "Georgina Jones",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "caption": "산호 위 푸른 갯민숭달팽이 (이 일대, 약 4.3km)",
+    "km": 4.3,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/32254800/large.jpg",
+    "page": "https://www.inaturalist.org/observations/20901527",
+    "author": "Georgina Jones",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "caption": "산호 위 푸른 갯민숭달팽이 (이 일대, 약 5.7km)",
+    "km": 5.7,
+    "focus": "50% 50%"
+   }
+  ]
+ },
+ "kenting-wanlitong": {
+  "photos": [
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/89226392/large.jpeg",
+    "page": "https://www.inaturalist.org/observations/56011050",
+    "author": "呂一起(Lyu yi-chi)",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "산호초 위의 붉은 대왕조개 (이 일대, 약 5.1km)",
+    "km": 5.1,
+    "focus": "50% 50%"
+   }
+  ]
+ },
+ "longdong-bay": {
+  "photos": [
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/525590825/large.jpg",
+    "page": "https://www.inaturalist.org/observations/292088874",
+    "author": "呂一起(Lyu yi-chi)",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "산호 위의 블레니와 푸른 자리돔 (이 일대, 약 8.9km)",
+    "km": 8.9,
+    "focus": "50% 50%"
+   }
+  ]
+ },
+ "chumphon-pinnacle-koh-tao": {
+  "photos": [
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/48126075/large.jpeg",
+    "page": "https://www.inaturalist.org/observations/30791054",
+    "author": "Dan Schofield",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "푸른 물속의 고래상어와 빨판상어 (이 일대, 약 6.4km)",
+    "km": 6.4,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/326869137/large.jpg",
+    "page": "https://www.inaturalist.org/observations/186971824",
+    "author": "portioid",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "산호 앞의 푸른 줄무늬 엔젤피시 (이 일대, 약 5.6km)",
+    "km": 5.6,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/325947071/large.jpg",
+    "page": "https://www.inaturalist.org/observations/186504542",
+    "author": "portioid",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "선명한 붉은 눈의 블랙팁 그루퍼 (이 일대, 약 4.1km)",
+    "km": 4.1,
+    "focus": "50% 50%"
+   }
+  ]
+ },
  "koh-haa-lanta": {
   "photos": [
    {
@@ -46113,9 +47982,52 @@
    }
   ]
  },
- "green-rock-koh-tao": {},
+ "green-rock-koh-tao": {
+  "photos": [
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/48126075/large.jpeg",
+    "page": "https://www.inaturalist.org/observations/30791054",
+    "author": "Dan Schofield",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "푸른 물속의 고래상어와 빨판상어 (이 일대, 약 10.1km)",
+    "km": 10.1,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/326869137/large.jpg",
+    "page": "https://www.inaturalist.org/observations/186971824",
+    "author": "portioid",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "산호 앞의 푸른 줄무늬 엔젤피시",
+    "km": 2.1,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/325947071/large.jpg",
+    "page": "https://www.inaturalist.org/observations/186504542",
+    "author": "portioid",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "선명한 붉은 눈의 블랙팁 그루퍼",
+    "km": 0.4,
+    "focus": "50% 50%"
+   }
+  ]
+ },
  "koh-bida-phi-phi": {
   "photos": [
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/249083569/large.jpg",
+    "page": "https://www.inaturalist.org/observations/145048710",
+    "author": "Donald Davesne",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "푸른 물속의 물고기 떼와 나비고기",
+    "km": 0.1,
+    "focus": "50% 50%"
+   },
    {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Thailand%2C_Phi-Phi%2C_Fish_-_panoramio.jpg/960px-Thailand%2C_Phi-Phi%2C_Fish_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "page": "https://commons.wikimedia.org/wiki/File:Thailand,_Phi-Phi,_Fish_-_panoramio.jpg",
@@ -46124,6 +48036,26 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
     "caption": "청록빛 물속의 물고기 떼 (이 일대, 약 8.2km)",
     "km": 8.2,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/251136089/large.jpg",
+    "page": "https://www.inaturalist.org/observations/146115528",
+    "author": "Donald Davesne",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "산호 위의 푸른 대왕조개 (이 일대, 약 4.7km)",
+    "km": 4.7,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/771399220/large.jpg",
+    "page": "https://www.inaturalist.org/observations/418665530",
+    "author": "Claudio Sbaraglia",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "산호 비탈 위의 바다거북 (이 일대, 약 8.6km)",
+    "km": 8.6,
     "focus": "50% 50%"
    }
   ]
@@ -46185,6 +48117,16 @@
  "koh-bon-koh-tachai": {
   "photos": [
    {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/352264318/large.jpg",
+    "page": "https://www.inaturalist.org/observations/199726991",
+    "author": "nbasargin",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "푸른 물속의 노랑촉수 떼 (이 일대, 약 11.6km)",
+    "km": 11.6,
+    "focus": "50% 50%"
+   },
+   {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/%E0%B8%AB%E0%B8%B2%E0%B8%94%E0%B8%97%E0%B8%A3%E0%B8%B2%E0%B8%A2%E0%B8%82%E0%B8%B2%E0%B8%A7_%E0%B9%80%E0%B8%81%E0%B8%B2%E0%B8%B0%E0%B8%95%E0%B8%B2%E0%B8%8A%E0%B8%B1%E0%B8%A2_%E0%B8%AD%E0%B8%B8%E0%B8%97%E0%B8%A2%E0%B8%B2%E0%B8%99%E0%B9%81%E0%B8%AB%E0%B9%88%E0%B8%87%E0%B8%8A%E0%B8%B2%E0%B8%95%E0%B8%B4%E0%B8%AB%E0%B8%A1%E0%B8%B9%E0%B9%88%E0%B9%80%E0%B8%81%E0%B8%B2%E0%B8%B0%E0%B8%AA%E0%B8%B4%E0%B8%A1%E0%B8%B4%E0%B8%A5%E0%B8%B1%E0%B8%99_%E0%B8%88%E0%B8%B1%E0%B8%87%E0%B8%AB%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%B1%E0%B8%87%E0%B8%87%E0%B8%B2_%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B9%80%E0%B8%97%E0%B8%A8%E0%B9%84%E0%B8%97%E0%B8%A2.jpg/960px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "page": "https://commons.wikimedia.org/wiki/File:%E0%B8%AB%E0%B8%B2%E0%B8%94%E0%B8%97%E0%B8%A3%E0%B8%B2%E0%B8%A2%E0%B8%82%E0%B8%B2%E0%B8%A7_%E0%B9%80%E0%B8%81%E0%B8%B2%E0%B8%B0%E0%B8%95%E0%B8%B2%E0%B8%8A%E0%B8%B1%E0%B8%A2_%E0%B8%AD%E0%B8%B8%E0%B8%97%E0%B8%A2%E0%B8%B2%E0%B8%99%E0%B9%81%E0%B8%AB%E0%B9%88%E0%B8%87%E0%B8%8A%E0%B8%B2%E0%B8%95%E0%B8%B4%E0%B8%AB%E0%B8%A1%E0%B8%B9%E0%B9%88%E0%B9%80%E0%B8%81%E0%B8%B2%E0%B8%B0%E0%B8%AA%E0%B8%B4%E0%B8%A1%E0%B8%B4%E0%B8%A5%E0%B8%B1%E0%B8%99_%E0%B8%88%E0%B8%B1%E0%B8%87%E0%B8%AB%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%B1%E0%B8%87%E0%B8%87%E0%B8%B2_%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B9%80%E0%B8%97%E0%B8%A8%E0%B9%84%E0%B8%97%E0%B8%A2.jpg",
     "author": "Pakpoomphoto",
@@ -46195,10 +48137,91 @@
    }
   ]
  },
- "con-dao-diving-area": {},
- "phu-quoc-an-thoi-diving": {},
- "cham-islands-diving": {},
- "nha-trang-bay-hon-mot-diving": {},
+ "con-dao-diving-area": {
+  "photos": [
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/61377038/large.jpeg",
+    "page": "https://www.inaturalist.org/observations/38604630",
+    "author": "My-Lan Le",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "산호 위의 푸른 대왕조개 (이 일대, 약 10.2km)",
+    "km": 10.2,
+    "focus": "50% 50%"
+   }
+  ]
+ },
+ "phu-quoc-an-thoi-diving": {
+  "photos": [
+   {
+    "url": "https://images.pexels.com/photos/4778882/pexels-photo-4778882.jpeg",
+    "page": "https://www.pexels.com/photo/photograph-of-a-person-swimming-on-a-sea-with-rocks-4778882/",
+    "author": "Louis Tran",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "caption": "맑은 청록빛 산호 위에서 스노클링하는 사람 (이 일대)",
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Qu%E1%BA%A7n_%C4%91%E1%BA%A3o_An_Th%E1%BB%9Bi_n%E1%BA%B1m_v%E1%BB%81_ph%C3%ADa_nam_%C4%91%E1%BA%A3o_Ph%C3%BA_Qu%E1%BB%91c_-_panoramio.jpg/960px-Qu%E1%BA%A7n_%C4%91%E1%BA%A3o_An_Th%E1%BB%9Bi_n%E1%BA%B1m_v%E1%BB%81_ph%C3%ADa_nam_%C4%91%E1%BA%A3o_Ph%C3%BA_Qu%E1%BB%91c_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Qu%E1%BA%A7n_%C4%91%E1%BA%A3o_An_Th%E1%BB%9Bi_n%E1%BA%B1m_v%E1%BB%81_ph%C3%ADa_nam_%C4%91%E1%BA%A3o_Ph%C3%BA_Qu%E1%BB%91c_-_panoramio.jpg",
+    "author": "Tuderna",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "caption": "야자수 낀 해변과 맑은 바다 (이 일대, 약 2.6km)",
+    "km": 2.6,
+    "focus": "50% 50%"
+   }
+  ]
+ },
+ "cham-islands-diving": {
+  "photos": [
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/30105475/large.jpeg",
+    "page": "https://www.inaturalist.org/observations/19559381",
+    "author": "Julien Renoult",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "청록빛 물속 나비고기",
+    "km": 0.7,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/30105343/large.jpeg",
+    "page": "https://www.inaturalist.org/observations/19559379",
+    "author": "Julien Renoult",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "푸른 물속 바위 주변 물고기",
+    "km": 0.7,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/30105833/large.jpeg",
+    "page": "https://www.inaturalist.org/observations/19559393",
+    "author": "Julien Renoult",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "청록빛 말미잘 속 흰동가리",
+    "km": 0.7,
+    "focus": "50% 50%"
+   }
+  ]
+ },
+ "nha-trang-bay-hon-mot-diving": {
+  "photos": [
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/29041076/large.jpg",
+    "page": "https://www.inaturalist.org/observations/18943462",
+    "author": "Vsevolod Rudyi",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "산호 위 나비고기",
+    "km": 2.1,
+    "focus": "50% 50%"
+   }
+  ]
+ },
  "miyako-maou-no-kyuden": {
   "photos": [
    {
@@ -46209,11 +48232,92 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
     "caption": "시모지섬 마오노 궁전 수중 동굴로 쏟아지는 푸른 빛줄기",
     "focus": "50% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/427481351/large.jpg",
+    "page": "https://www.inaturalist.org/observations/239976552",
+    "author": "Ioannis Magouras",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "푸른 물속의 줄무늬 물고기 떼 (이 일대, 약 12.6km)",
+    "km": 12.6,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/427266313/large.jpg",
+    "page": "https://www.inaturalist.org/observations/239866393",
+    "author": "Ioannis Magouras",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "붉은 산호 위의 붉은 바리류 (이 일대, 약 10.3km)",
+    "km": 10.3,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/427410412/large.jpg",
+    "page": "https://www.inaturalist.org/observations/239939032",
+    "author": "Ioannis Magouras",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "말미잘 속 붉은 흰동가리 (이 일대, 약 12.2km)",
+    "km": 12.2,
+    "focus": "50% 50%"
    }
   ]
  },
- "bells-beach-vic": {},
- "desert-point-lombok": {},
+ "bells-beach-vic": {
+  "photos": [
+   {
+    "url": "https://live.staticflickr.com/2486/4038726433_4cbfa05527_b.jpg",
+    "page": "https://www.flickr.com/photos/surfglassy/4038726433/",
+    "author": "surfglassy",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "caption": "푸른 파도 면을 타는 서퍼",
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://live.staticflickr.com/3094/2357215856_01dc1c6c4c_b.jpg",
+    "page": "https://www.flickr.com/photos/aribakker/2357215856/",
+    "author": "Ari Bakker",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "caption": "큰 파도 위에서 라이딩하는 서퍼",
+    "focus": "50% 50%"
+   }
+  ]
+ },
+ "desert-point-lombok": {
+  "photos": [
+   {
+    "url": "https://live.staticflickr.com/4226/34552991753_42389b1321_b.jpg",
+    "page": "https://www.flickr.com/photos/156015048@N08/34552991753/",
+    "author": "Mike Sutherland",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "caption": "말려 올라가는 파도 위 서퍼들",
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://live.staticflickr.com/4227/35232886531_e32b288f94_b.jpg",
+    "page": "https://www.flickr.com/photos/156015048@N08/35232886531/",
+    "author": "Mike Sutherland",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "caption": "푸른 파도 위 서퍼",
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://live.staticflickr.com/4259/35362785745_a6407f0663_b.jpg",
+    "page": "https://www.flickr.com/photos/156015048@N08/35362785745/",
+    "author": "Mike Sutherland",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "caption": "파도 면을 타는 서퍼",
+    "focus": "50% 50%"
+   }
+  ]
+ },
  "oslob-tanawan-whaleshark": {
   "photos": [
    {
@@ -46224,6 +48328,46 @@
     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
     "caption": "오슬롭 탄아완에서 고래상어 여러 마리가 헤엄치는 바닷속 장면",
     "focus": "50% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/290575043/large.jpg",
+    "page": "https://www.inaturalist.org/observations/167718092",
+    "author": "Dirk Froebel",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "푸른 물속의 고래상어 (이 일대, 약 6.8km)",
+    "km": 6.8,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/60433616/large.jpg",
+    "page": "https://www.inaturalist.org/observations/38059640",
+    "author": "Kai Squires",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "푸른 물속의 고래상어 근접 (이 일대, 약 13.8km)",
+    "km": 13.8,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/290574994/large.jpg",
+    "page": "https://www.inaturalist.org/observations/167718089",
+    "author": "Dirk Froebel",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "푸른 물속의 고래상어와 작은 물고기 (이 일대, 약 6.0km)",
+    "km": 6.0,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/341000319/large.jpeg",
+    "page": "https://www.inaturalist.org/observations/194053717",
+    "author": "Alexander C. Evans",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "수면 아래의 고래상어",
+    "km": 2.0,
+    "focus": "50% 50%"
    }
   ]
  },
@@ -46232,12 +48376,30 @@
  "supertubos-peniche": {
   "photos": [
    {
+    "url": "https://images.pexels.com/photos/40491357/pexels-photo-40491357.jpeg",
+    "page": "https://www.pexels.com/photo/dynamic-surfing-action-at-peniche-waves-40491357/",
+    "author": "Léa Claisse",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "caption": "파도 립에서 물보라를 일으키는 서퍼 (이 일대)",
+    "focus": "50% 50%"
+   },
+   {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Surfer_in_Supertubos.JPG/960px-Surfer_in_Supertubos.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "page": "https://commons.wikimedia.org/wiki/File:Surfer_in_Supertubos.JPG",
     "author": "Jpjorge",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "caption": "일몰 무렵 수페르투보스 해변을 걷는 서퍼",
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://images.pexels.com/photos/40491361/pexels-photo-40491361.jpeg",
+    "page": "https://www.pexels.com/photo/dynamic-surfing-action-in-peniche-portugal-40491361/",
+    "author": "Léa Claisse",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "caption": "힘차게 턴을 하는 서퍼 (이 일대)",
     "focus": "50% 50%"
    }
   ]
@@ -46356,7 +48518,28 @@
    }
   ]
  },
- "maruki-kamogawa": {},
+ "maruki-kamogawa": {
+  "photos": [
+   {
+    "url": "https://live.staticflickr.com/48/117906472_ed757ae03c_b.jpg",
+    "page": "https://www.flickr.com/photos/kooks2006/117906472/",
+    "author": "Tsuyoshi Uda",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "caption": "푸른 파도 위 서퍼 (이 일대)",
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://live.staticflickr.com/19/117906470_d01c2bddb0_b.jpg",
+    "page": "https://www.flickr.com/photos/kooks2006/117906470/",
+    "author": "Tsuyoshi Uda",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "caption": "부서지는 파도를 타는 서퍼 (이 일대)",
+    "focus": "50% 50%"
+   }
+  ]
+ },
  "taito-isumi-chiba": {},
  "maldives-thulusdhoo-cokes": {},
  "maldives-himmafushi-jailbreaks": {},
@@ -46422,8 +48605,44 @@
    }
   ]
  },
- "wushih-waiao-yilan": {},
- "dulan-taitung-surf": {},
+ "wushih-waiao-yilan": {
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/%E5%A4%96%E6%BE%B3%E6%B5%B7%E6%B0%B4%E6%B5%B4%E5%A0%B4_Waiao_Beach_-_panoramio_%281%29.jpg/960px-%E5%A4%96%E6%BE%B3%E6%B5%B7%E6%B0%B4%E6%B5%B4%E5%A0%B4_Waiao_Beach_-_panoramio_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:%E5%A4%96%E6%BE%B3%E6%B5%B7%E6%B0%B4%E6%B5%B4%E5%A0%B4_Waiao_Beach_-_panoramio_(1).jpg",
+    "author": "lienyuan lee",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "caption": "파도 위 서퍼 여럿",
+    "km": 0.5,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/%E5%A4%96%E6%BE%B3%E6%B5%B7%E6%B0%B4%E6%B5%B4%E5%A0%B4_Waiao_Beach_-_panoramio.jpg/960px-%E5%A4%96%E6%BE%B3%E6%B5%B7%E6%B0%B4%E6%B5%B4%E5%A0%B4_Waiao_Beach_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:%E5%A4%96%E6%BE%B3%E6%B5%B7%E6%B0%B4%E6%B5%B4%E5%A0%B4_Waiao_Beach_-_panoramio.jpg",
+    "author": "lienyuan lee",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "caption": "파도 타는 서퍼들",
+    "km": 0.4,
+    "focus": "50% 50%"
+   }
+  ]
+ },
+ "dulan-taitung-surf": {
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Dulan_-_panoramio_%287%29.jpg/960px-Dulan_-_panoramio_%287%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Dulan_-_panoramio_(7).jpg",
+    "author": "AwOiSoAk KaOsIoWa",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "caption": "노을 속 해변 파도",
+    "km": 0.2,
+    "focus": "50% 50%"
+   }
+  ]
+ },
  "danang-non-nuoc-surf": {},
  "danang-nam-o-surf": {},
  "skydive-airlie-beach": {},
@@ -46642,7 +48861,19 @@
    }
   ]
  },
- "batur-sunrise-trek-kintamani": {},
+ "batur-sunrise-trek-kintamani": {
+  "photos": [
+   {
+    "url": "https://images.unsplash.com/photo-1783523148835-3073ab9382c4",
+    "page": "https://unsplash.com/photos/tCAntr27Np8",
+    "author": "Tashya Anindita",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "caption": "구름바다 위로 해가 뜨는 걸 바라보는 두 사람 실루엣",
+    "focus": "50% 50%"
+   }
+  ]
+ },
  "rinjani-national-park": {
   "photos": [
    {
@@ -46889,7 +49120,20 @@
    }
   ]
  },
- "lauterbrunnen-skydive": {},
+ "lauterbrunnen-skydive": {
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Switzerland-03203_-_Catch_Me........_%2823160046593%29.jpg/960px-Switzerland-03203_-_Catch_Me........_%2823160046593%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Switzerland-03203_-_Catch_Me........_(23160046593).jpg",
+    "author": "Dennis G. Jarvis",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "caption": "초원 위 낙하하는 노란 낙하산 (이 일대, 약 11.0km)",
+    "km": 11.0,
+    "focus": "50% 50%"
+   }
+  ]
+ },
  "segla-senja": {
   "photos": [
    {
@@ -46969,7 +49213,29 @@
    }
   ]
  },
- "guam-mount-lamlam": {},
+ "guam-mount-lamlam": {
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Eastern_View_from_Summit_of_Mt._Lamlam_Guam_%2812693840114%29.jpg/960px-Eastern_View_from_Summit_of_Mt._Lamlam_Guam_%2812693840114%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Eastern_View_from_Summit_of_Mt._Lamlam_Guam_(12693840114).jpg",
+    "author": "amanderson2",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "caption": "람람산 정상에서 본 동쪽 바다와 초원",
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Mount_Lamlam.jpg/960px-Mount_Lamlam.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Mount_Lamlam.jpg",
+    "author": "LittleT889",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "람람산 초록 산비탈과 구름",
+    "km": 0.8,
+    "focus": "50% 50%"
+   }
+  ]
+ },
  "saipan-skydive-airport": {},
  "kilauea-iki-trail": {
   "photos": [
@@ -47078,6 +49344,15 @@
  "diamond-head-leahi": {
   "photos": [
    {
+    "url": "https://images.pexels.com/photos/28134944/pexels-photo-28134944.jpeg",
+    "page": "https://www.pexels.com/photo/the-view-from-the-top-of-a-mountain-overlooking-the-ocean-28134944/",
+    "author": "Stephen Leonardi",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "caption": "능선 길과 전망대, 와이키키 해안 조망 (이 일대)",
+    "focus": "50% 50%"
+   },
+   {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Diamond_Head_Summit_Panorama_%281%29.jpg/960px-Diamond_Head_Summit_Panorama_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "page": "https://commons.wikimedia.org/wiki/File:Diamond_Head_Summit_Panorama_(1).jpg",
     "author": "Daniel Ramirez from Honolulu, USA",
@@ -47095,6 +49370,15 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
     "caption": "구름 낀 하늘 아래 분화구 능선과 호놀룰루가 보이는 정상 파노라마",
     "km": 0.0,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://images.pexels.com/photos/28408686/pexels-photo-28408686.jpeg",
+    "page": "https://www.pexels.com/photo/scenic-view-of-honolulu-from-diamond-head-28408686/",
+    "author": "Stephen Leonardi",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "caption": "풀 덮인 능선 위 전망대와 호놀룰루 (이 일대)",
     "focus": "50% 50%"
    },
    {
@@ -47121,6 +49405,15 @@
  },
  "makapuu-paragliding-oahu": {
   "photos": [
+   {
+    "url": "https://images.pexels.com/photos/15794806/pexels-photo-15794806.jpeg",
+    "page": "https://www.pexels.com/photo/view-from-the-makapuu-lookout-on-the-makapuu-peninsula-in-oahu-hawaii-15794806/",
+    "author": "Cyrill",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "caption": "짙푸른 바다와 해안 절벽이 보이는 마카푸우 전망 (이 일대)",
+    "focus": "50% 50%"
+   },
    {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Makapu%CA%BBu_Point_Hawaii.JPG/960px-Makapu%CA%BBu_Point_Hawaii.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "page": "https://commons.wikimedia.org/wiki/File:Makapu%CA%BBu_Point_Hawaii.JPG",
@@ -47295,7 +49588,20 @@
    }
   ]
  },
- "hakuba-happo-paraglide": {},
+ "hakuba-happo-paraglide": {
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/%E5%85%AB%E6%96%B9%E5%B0%BE%E6%A0%B9_-_panoramio_-_%E3%81%8F%E3%82%8D%E3%81%B5%E3%81%AD_%281%29.jpg/960px-%E5%85%AB%E6%96%B9%E5%B0%BE%E6%A0%B9_-_panoramio_-_%E3%81%8F%E3%82%8D%E3%81%B5%E3%81%AD_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:%E5%85%AB%E6%96%B9%E5%B0%BE%E6%A0%B9_-_panoramio_-_%E3%81%8F%E3%82%8D%E3%81%B5%E3%81%AD_(1).jpg",
+    "author": "くろふね",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "caption": "구름바다 위 능선을 걷는 등산객 (이 일대, 약 3.1km)",
+    "km": 3.1,
+    "focus": "50% 50%"
+   }
+  ]
+ },
  "hakuba-goryu-paraglide": {},
  "asahidake-sugatami": {
   "photos": [
@@ -47519,7 +49825,37 @@
    }
   ]
  },
- "hiraodai-paraglide": {},
+ "hiraodai-paraglide": {
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Hiraodai.jpg/960px-Hiraodai.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Hiraodai.jpg",
+    "author": "Si-take. at Japanese Wikipedia",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "caption": "초록 카르스트 고원 풍경",
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Hiraodai_panorama.jpg/960px-Hiraodai_panorama.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Hiraodai_panorama.jpg",
+    "author": "STA3816",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "caption": "카르스트 고원 파노라마",
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/The_Ogre%27s_Washboard_in_Hiraodai_Karst_Plateau.jpg/960px-The_Ogre%27s_Washboard_in_Hiraodai_Karst_Plateau.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:The_Ogre%27s_Washboard_in_Hiraodai_Karst_Plateau.jpg",
+    "author": "STA3816",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "caption": "석회암 바위 고원",
+    "focus": "50% 50%"
+   }
+  ]
+ },
  "fujimi-panorama-paraglide": {},
  "camp-mongsanpo": {
   "photos": [
@@ -47568,7 +49904,40 @@
    }
   ]
  },
- "wando-fishing": {},
+ "wando-fishing": {
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Wando%2C_South_Jeolla_Province%2C_South_Korea_%F0%9F%87%B0%F0%9F%87%B7_-_55344997507.jpg/960px-Wando%2C_South_Jeolla_Province%2C_South_Korea_%F0%9F%87%B0%F0%9F%87%B7_-_55344997507.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Wando,_South_Jeolla_Province,_South_Korea_%F0%9F%87%B0%F0%9F%87%B7_-_55344997507.jpg",
+    "author": "Sharon Hahn Darlin",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "caption": "석양 아래 항구 어선과 어시장",
+    "km": 0.1,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Wando%2C_South_Jeolla_Province%2C_South_Korea_%F0%9F%87%B0%F0%9F%87%B7.jpg/960px-Wando%2C_South_Jeolla_Province%2C_South_Korea_%F0%9F%87%B0%F0%9F%87%B7.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Wando,_South_Jeolla_Province,_South_Korea_%F0%9F%87%B0%F0%9F%87%B7.jpg",
+    "author": "Sharon Hahn Darlin",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "caption": "꽃 너머 석양 속 항구",
+    "km": 0.2,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Wando%2C_South_Jeolla_Province%2C_South_Korea_%F0%9F%87%B0%F0%9F%87%B7_-_55346143774.jpg/960px-Wando%2C_South_Jeolla_Province%2C_South_Korea_%F0%9F%87%B0%F0%9F%87%B7_-_55346143774.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Wando,_South_Jeolla_Province,_South_Korea_%F0%9F%87%B0%F0%9F%87%B7_-_55346143774.jpg",
+    "author": "Sharon Hahn Darlin",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "caption": "꽃길 너머 정박한 어선",
+    "km": 0.2,
+    "focus": "50% 50%"
+   }
+  ]
+ },
  "airfield-yeoju-ipo": {},
  "roys-peak-track": {
   "photos": [
@@ -47713,7 +50082,19 @@
    }
   ]
  },
- "white-horse-hill-campsite": {},
+ "white-horse-hill-campsite": {
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/White_Horse_Hill_Campsite%2C_Aoraki_-_Mount_Cook_National_Park%2C_New_Zealand.jpg/960px-White_Horse_Hill_Campsite%2C_Aoraki_-_Mount_Cook_National_Park%2C_New_Zealand.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:White_Horse_Hill_Campsite,_Aoraki_-_Mount_Cook_National_Park,_New_Zealand.jpg",
+    "author": "Michal Klajban",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "야영장 전경 항공 사진",
+    "focus": "50% 50%"
+   }
+  ]
+ },
  "skydive-abel-tasman": {},
  "abel-tasman-coast-track": {
   "photos": [
@@ -47908,7 +50289,30 @@
    }
   ]
  },
- "danang-son-tra-ban-co-peak": {},
+ "danang-son-tra-ban-co-peak": {
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/To%C3%A0n_c%E1%BA%A3nh_%C4%90%C3%A0_N%E1%BA%B5ng_t%E1%BB%AB_%C4%91%E1%BB%89nh_b%C3%A0n_c%E1%BB%9D_b%C3%A1n_%C4%91%E1%BA%A3o_S%C6%A1n_Tr%C3%A0.png/960px-To%C3%A0n_c%E1%BA%A3nh_%C4%90%C3%A0_N%E1%BA%B5ng_t%E1%BB%AB_%C4%91%E1%BB%89nh_b%C3%A0n_c%E1%BB%9D_b%C3%A1n_%C4%91%E1%BA%A3o_S%C6%A1n_Tr%C3%A0.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:To%C3%A0n_c%E1%BA%A3nh_%C4%90%C3%A0_N%E1%BA%B5ng_t%E1%BB%AB_%C4%91%E1%BB%89nh_b%C3%A0n_c%E1%BB%9D_b%C3%A1n_%C4%91%E1%BA%A3o_S%C6%A1n_Tr%C3%A0.png",
+    "author": "LuatgiaNguyenNgoc",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "반꼬봉에서 본 다낭 해안 전경",
+    "km": 1.4,
+    "focus": "50% 50%"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/2024-12-07_View_of_Da_Nang_1.jpg/960px-2024-12-07_View_of_Da_Nang_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:2024-12-07_View_of_Da_Nang_1.jpg",
+    "author": "Alexkom000",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "caption": "숲 너머 만과 도시 전경 (이 일대, 약 2.5km)",
+    "km": 2.5,
+    "focus": "50% 50%"
+   }
+  ]
+ },
  "sapa-muong-hoa-valley": {
   "photos": [
    {
