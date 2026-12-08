@@ -2,9 +2,9 @@
 //  - 같이 만들기 › 사진을 기다리는 곳 페이지(#/together/photos): 활동별로 걸러 보기, 줄마다 [보기] [사진 보내기]
 //  - 커뮤니티 창·같이 만들기 첫 화면: 3곳만 가볍게(전부 보기 →)
 //  - 메뉴 '같이 만들기'에 숫자 배지, 지도 '점 N곳' 옆에 'N곳 사진을 기다려요'
-import { PLACES } from '../places.js?v=20261208163115';
-import { loadMedia } from './placemedia.js?v=20261208163115';
-import { ACTIVITIES } from '../activities/index.js?v=20261208163115';
+import { PLACES } from '../places.js?v=20261208170658';
+import { loadMedia } from './placemedia.js?v=20261208170658';
+import { ACTIVITIES } from '../activities/index.js?v=20261208170658';
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 let W = null;
@@ -22,12 +22,12 @@ export async function markWaiting() {
 }
 
 // 짧은 목록(3곳): 무작위로 섞어 매번 다른 곳이 보이게
-export async function waitingTeaser(box, icon) {
+export async function waitingTeaser(box, icon, { compact = false } = {}) {
   const l = await waitingPlaces().catch(() => []);
   if (!l.length || !box.isConnected) return;
-  const pick = [...l].sort(() => Math.random() - 0.5).slice(0, 3);
-  box.innerHTML = `<div class="wt"><p class="wt-h">${icon('camera-plus')}<b>사진을 기다리는 곳</b><small>${l.length}곳</small><a href="#/together/photos">전부 보기</a></p>
-    <ul>${pick.map(p => `<li><a href="#/map/p/${encodeURIComponent(p.id)}/${p.acts[0]}"><b>${esc(p.name)}</b><small>${esc(actName(p.acts[0]))} · ${esc(p.region || '')}</small></a><button type="button" class="wt-send" data-send="${esc(p.id)}">${icon('camera-plus')}보내기</button></li>`).join('')}</ul></div>`;
+  const pick = [...l].sort(() => Math.random() - 0.5).slice(0, compact ? 2 : 3);
+  box.innerHTML = `<div class="wt${compact ? ' sm' : ''}"><p class="wt-h">${icon('camera-plus')}<b>사진을 기다리는 곳</b><small>${l.length}곳</small><a href="#/together/photos">전부 보기</a></p>
+    <ul>${pick.map(p => `<li><a href="#/map/p/${encodeURIComponent(p.id)}/${p.acts[0]}"><b>${esc(p.name)}</b><small>${esc(actName(p.acts[0]))} · ${esc(p.region || '')}</small></a><button type="button" class="wt-send" data-send="${esc(p.id)}" aria-label="${esc(p.name)} 사진 보내기">${icon('camera-plus')}<span>보내기</span></button></li>`).join('')}</ul></div>`;
   box.querySelectorAll('[data-send]').forEach(b => { b.onclick = () => window.__sendPhoto?.(b.dataset.send); });
 }
 

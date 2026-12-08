@@ -1969,3 +1969,15 @@ html.i18n-wait #app { visibility: hidden; }
 .tabbar a[href="#/together"]::after { content: var(--waiting, none); position: absolute; top: 2px; right: 50%; transform: translateX(22px); min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; background: var(--accent); color: #04161a; font: 700 10px/16px var(--num, inherit); text-align: center; }
 @media (min-width: 760px) { .tabbar a[href="#/together"]::after { top: 4px; right: 2px; transform: none; } }
 .tg-hero.wt-page p.tg-intro { display: block; -webkit-line-clamp: unset; line-clamp: unset; max-height: none; overflow: visible; white-space: normal; text-overflow: clip; }
+/* 사진을 기다리는 곳 미리 보기: 게시판을 가리지 않게 작게(한 줄씩, 작은 단추) */
+.wt { margin: 6px 0; padding: 6px 10px; }
+.wt-h { margin: 0 0 2px; font-size: 12px; gap: 5px; }
+.wt-h .ph { font-size: 14px; }
+.wt ul { gap: 0; }
+.wt li a { display: flex; align-items: baseline; gap: 6px; padding: 2px 0; }
+.wt li a b { font-size: 12.5px; font-weight: 600; }
+.wt li a small { font-size: 11px; white-space: nowrap; }
+.wt .wt-send { padding: 2px 8px; font-size: 11px; gap: 3px; border-width: 1px; }
+.wt .wt-send .ph { font-size: 12px; }
+.wt.sm .wt-send span { display: none; }   /* 커뮤니티 창: 아이콘만 */
+.wt.sm .wt-send { padding: 3px 6px; }
