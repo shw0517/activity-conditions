@@ -56,4 +56,7 @@ jobs:
               print(os.path.basename(f), d.get('marine'))
               for i in idx: print('  ', time.strftime('%m-%d %H시 UTC', time.gmtime(T[i] / 1000)), {k: v[k][i] for k in v})
               print('   빈 칸 수', {k: sum(x is None for x in v[k]) for k in v}, '/', len(T))
+              fut = [i for i, t in enumerate(T) if now <= t < now + 24 * 3600e3]
+              tide = [v['tide'][i] for i in fut if v.get('tide') and v['tide'][i] is not None]
+              if tide: print('   조위 24시간 폭', round(max(tide) - min(tide), 2), 'm', '시간별', [round(x, 2) for x in tide[::2]])
           PY

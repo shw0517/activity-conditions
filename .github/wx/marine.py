@@ -2,7 +2,7 @@
 Open-Meteo 바다 API 를 대신한다(상업 이용 가능: Copernicus Marine 서비스 약관, 출처 표시).
 
 자료(분석·예보, 매일 갱신, 약 10일 앞까지):
-- 파도: cmems_mod_glo_wav_anfc_0.083deg_PT3H-i  VHM0(유의파고) VMDR(평균 파향) VTPK(첨두 주기)
+- 파도: cmems_mod_glo_wav_anfc_0.083deg_PT3H-i  VHM0(유의파고) VMDR(평균 파향) VTM10(평균 주기, 판정에 씀) VTPK(첨두 주기)
         VHM0_SW1 VMDR_SW1 VTM01_SW1(제1 너울 파고·방향·주기)
 - 물리: cmems_mod_glo_phy_anfc_0.083deg_PT1H-m  thetao(표층 수온) uo vo(표층 해류) zos(해수면 높이)
 장소 좌표가 육지 칸(해안)이면 주변 ±4칸(약 35km) 안에서 값이 있는 가장 가까운 바다 칸을 쓴다(거리 기록).
@@ -16,7 +16,7 @@ import numpy as np
 OUT = os.environ.get("WX_OUT", os.path.join(os.path.dirname(__file__), "_out"))
 WAV = "cmems_mod_glo_wav_anfc_0.083deg_PT3H-i"
 PHY = "cmems_mod_glo_phy_anfc_0.083deg_PT1H-m"
-WAV_VARS = {"VHM0": "wave", "VMDR": "waveDir", "VTPK": "wavePeriod", "VHM0_SW1": "swell", "VMDR_SW1": "swellDir", "VTM01_SW1": "swellPeriod"}
+WAV_VARS = {"VHM0": "wave", "VMDR": "waveDir", "VTM10": "wavePeriod", "VTPK": "wavePeakPeriod", "VHM0_SW1": "swell", "VMDR_SW1": "swellDir", "VTM01_SW1": "swellPeriod"}
 PHY_VARS = {"thetao": "sst", "uo": "_uo", "vo": "_vo", "zos": "tide"}
 DIRS = {"waveDir", "swellDir"}
 
