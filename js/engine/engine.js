@@ -97,7 +97,11 @@ export function buildDays(activity, data, place) {
     days.get(key).hours.push(evaluateHour(activity, data, i, place));
   });
 
-  const todayKey = local(now, data.offset).key;
+  // 밤 종목은 새벽(끝나는 시각 전)이면 어젯밤이 아직 진행 중이다. 남은 시간이 3시간 이상이면 그 밤부터 보여 준다
+  // (새벽 4~5시처럼 1~2시간만 남았으면 오늘 밤부터: 남은 한두 시간이 첫 판정을 차지하면 '오늘 밤'이 '내일'로 밀려 더 헷갈렸다)
+  const nowL = local(now, data.offset);
+  let todayKey = nowL.key;
+  if (overnight && nowL.h < to) { const yk = local(now - 24 * 3600e3, data.offset).key, y = days.get(yk); if (y && y.hours.filter(h => h.ms + 3600e3 > now).length >= 3) todayKey = yk; }
   const list = [...days.values()];
   const start = Math.max(0, list.findIndex(d => d.key === todayKey));
   return list.slice(start).filter(d => d.hours.length >= 3).map(d => ({ ...d, best: bestWindow(d.hours) }));

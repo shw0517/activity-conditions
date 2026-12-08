@@ -1,17 +1,17 @@
 // 첫 화면: 지구본에서 장소를 고르고(찍기·지명·주소·좌표) → 확대 전환 → 판정 카드 → 자세히 보기.
 // 지도 스타일은 하나(positron)를 쓰고 다크는 색만 바꾼다(라이트·다크에서 글씨 배치가 같다).
-import { placeHit, placeTime, searchHit } from '../stats.js?v=20261209053143';
-import { notifyHtml, wireNotify } from './notify.js?v=20261209053143';
-import { dayWx, wxCell } from '../engine/wx.js?v=20261209053143';
-import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261209053143';
-import { skillInfo } from '../engine/skill.js?v=20261209053143';
-import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261209053143';
-import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261209053143';
-import { mediaOf, photoStrip, wirePhotos, askHtml, wireAsk } from './placemedia.js?v=20261209053143';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261209053143';
-import { startTour } from './tour.js?v=20261209053143';
-import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261209053143';
-import { metaPills, statusBanner, noJudge, areaPolygon, navLinks } from './pointmeta.js?v=20261209053143';
+import { placeHit, placeTime, searchHit } from '../stats.js?v=20261209053903';
+import { notifyHtml, wireNotify } from './notify.js?v=20261209053903';
+import { dayWx, wxCell } from '../engine/wx.js?v=20261209053903';
+import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261209053903';
+import { skillInfo } from '../engine/skill.js?v=20261209053903';
+import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261209053903';
+import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261209053903';
+import { mediaOf, photoStrip, wirePhotos, askHtml, wireAsk } from './placemedia.js?v=20261209053903';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261209053903';
+import { startTour } from './tour.js?v=20261209053903';
+import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261209053903';
+import { metaPills, statusBanner, noJudge, areaPolygon, navLinks } from './pointmeta.js?v=20261209053903';
 
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
@@ -84,8 +84,12 @@ export function judgeFrom(data, act, p, force = false) {
   const pl = { ...p, sea: data.sea }, days = buildDays(act, data, pl);
   if (!days.length) return { none: true, data };
   const day = days.find(d => d.hours.some(h => h.ms + 3600e3 > Date.now())) || days[0];
-  const ahead = day.hours.filter(h => h.ms + 3600e3 > Date.now()), h = ahead[0] || day.hours[0];
-  return { data, days, day, h, best: ahead.length ? bestWindow(ahead) : day.best, check };
+  // 기준 시각은 상세 화면과 같게: 앞으로 남은 시간 중 가장 좋은 구간의 시작. '지금' 값은 따로(now) 두고 다르면 한 줄로 알린다.
+  // (12-09: 지도 카드는 '지금 18시 부적합', 상세는 '19시 적합'으로 같은 장소 판정이 클릭 한 번에 뒤집혀 보였다)
+  const ahead = day.hours.filter(h => h.ms + 3600e3 > Date.now()), best = ahead.length ? bestWindow(ahead) : day.best;
+  const cur = ahead[0] && ahead[0].ms <= Date.now() ? ahead[0] : null;   // 지금 시각이 들어 있는 칸(밤 종목 낮 시간처럼 판정 구간 밖이면 없음)
+  const now = cur, h = day.hours.find(x => x.ms === best.from) || ahead[0] || day.hours[0];
+  return { data, days, day, h, now, best, check };
 }
 
 // 지구본 단추 그림: 실사 사진 대신, 지금 지구본과 같은 색(라이트/다크)으로 땅·바다만 칠한 작은 그림을 만든다(파일 7KB를 재료로 씀)
@@ -369,11 +373,11 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     map.on('mouseleave', 'spots', () => (map.getCanvas().style.cursor = ''));
   }).catch(e => { $('#h2map').innerHTML = `<p class="err" style="padding:24px">${esc(e.message)}</p>`; });
   // 저절로 도는 지구본: 이어 붙인 easeTo 대신 프레임마다 조금씩 돌린다(사용자 조작과 부딪치지 않게, 조작 중·움직이는 중엔 쉼)
-  let spinRaf = 0, spinLast = 0, userBusy = false;
+  let spinRaf = 0, spinLast = 0, userBusy = false, parked = false;   // parked: 다른 화면에 가 있는 동안(지구본은 살려 두고 쉼)
   function spin() {
-    if (spinRaf || destroyed) return;
+    if (spinRaf || destroyed || parked) return;
     const step = now => {
-      spinRaf = 0; if (destroyed || !map) return;
+      spinRaf = 0; if (destroyed || parked || !map) return;
       const dt = Math.min(0.05, (now - (spinLast || now)) / 1000); spinLast = now;
       if (spinning && state === 'globe' && !userBusy && !map.isMoving() && !popup?.isOpen() && map.getZoom() <= homeZ() + 0.5) { const c = map.getCenter(); map.setCenter([c.lng - 5 * dt, c.lat]); }
       if (spinning && state === 'globe') spinRaf = requestAnimationFrame(step); else spinLast = 0;
@@ -382,7 +386,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
   }
   function pauseSpin() { spinning = false; clearTimeout(idleT); idleT = setTimeout(() => { if (state === 'globe' && !reduce() && !popup?.isOpen() && !userBusy) { spinning = true; spin(); } else if (state === 'globe') pauseSpin(); }, 6000); }
   addEventListener('resize', onResize);
-  function onResize() { if (!map) return; map.setPadding(state === 'globe' ? homePad() : sheetPad()); }
+  function onResize() { if (!map || parked) return; map.setPadding(state === 'globe' ? homePad() : sheetPad()); }
 
   // ---------- 찍기: 지구본 상태에서는 확인 말풍선, 판정 상태에서는 바로 옮긴다 ----------
   function pick(p0, isSpot) {
@@ -508,6 +512,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
       box.innerHTML = `${head(p)}
         ${r.check?.note ? `<p class="hs-note">${ico('info')}<span>${r.check.note}</span></p>` : ''}
         <div class="hs-v" data-lv="${h.level}"><b>${esc(r.check?.note ? `날씨 ${['좋음', '괜찮음', '주의', '나쁨'][h.level]}` : act.verdicts[h.level])}</b><span>${hdDay} ${String(L.h).padStart(2, '0')}:00 기준</span></div>
+        ${r.now && r.now.ms !== h.ms && r.now.level !== h.level && !r.check?.note ? (() => { const n = local(r.now.ms, data.offset), nk = keyItem(r.now); return `<p class="hs-nowline" data-lv="${r.now.level}">지금(${String(n.h).padStart(2, '0')}:00)은 ${esc(act.verdicts[r.now.level])}${nk ? ` · ${esc(nk.label)} ${esc(fmtIt(nk))}` : ''}</p>`; })() : ''}
         ${k ? `<p class="hs-key">${esc(k.label)} <b>${esc(fmtIt(k))}</b> <span>· ${esc(limText(k, act))}</span></p>` : ''}
         <div class="hs-days">${days.slice(0, 7).map((d, n) => `<button type="button" data-hday="${n}" data-lv="${d.best.level}" class="${n >= 3 ? 'far' : ''}${tripDays(getTrip()).has(n) ? ' trip' : ''}${n === hdIdx ? ' cur' : ''}" aria-label="${n === 0 ? '오늘' : `${d.label.m}/${d.label.d}`} 자세히 보기"><small>${n === 0 ? '오늘' : n === 1 ? '내일' : `${d.label.m}/${d.label.d}`}</small>${wxCell(dayWx(data, d.label.key), ico)}<i></i><b>${esc(act.verdicts[d.best.level].split(' ')[1])}</b></button>`).join('')}</div>
         <div class="hs-more">
@@ -652,7 +657,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
   const endPtr = e => { if (drag && !drag.touch && e.pointerId === drag.id) dragEnd(); };
   addEventListener('pointerup', endPtr); addEventListener('pointercancel', endPtr);
   addEventListener('keydown', onKey);
-  function onKey(e) { if (e.key === 'Escape' && state === 'place') back(); }
+  function onKey(e) { if (parked) return; if (e.key === 'Escape' && state === 'place') back(); }
 
   // ---------- 찾기: 등록 장소 → 지명(Photon) → 엔터 때 주소(Nominatim) → 좌표 ----------
   const q = $('#h2q'), res = $('#h2res');
@@ -729,6 +734,9 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
       else if (state !== 'globe') toGlobe();
     },
     destroy() { destroyed = true; cancelAnimationFrame(spinRaf); removeEventListener('resize', onResize); removeEventListener('keydown', onKey); removeEventListener('pointerup', endPtr); removeEventListener('pointercancel', endPtr); removeEventListener('pointermove', movePtr); try { map?.remove(); } catch { /* */ } },
+    // 다른 화면으로 갈 때 지구본을 없애지 않고 쉬게 했다가, 돌아오면 그대로 다시 보여 준다(매번 새로 만들면 지구본이 늦게 그려져 버벅였다)
+    park() { parked = true; cancelAnimationFrame(spinRaf); spinRaf = 0; },
+    unpark() { parked = false; app.classList.remove('expanding'); if (!map) return; map.resize(); onResize(); if (spinning && state === 'globe') spin(); },
     get el() { return root; },
     reset() { resetGlobe(); },
   };
