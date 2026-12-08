@@ -1,41 +1,41 @@
 // 화면 흐름: 앱 이름 → 장소(지도)로 볼까/활동으로 볼까 → 상세(판정 → 시간 프로필 → 관문별 근거 → 그림)
 // 앱 화면 글은 정보 전달용이다: 결론은 "~입니다"체, 근거는 개조식.
-import { PLACES, placeById, pointId, loadSpots } from './places.js?v=20261209045402';
-import { ACTIVITIES, activityById } from './activities/index.js?v=20261209045402';
-import { fetchConditions, SOURCE_CREDIT, AIR_CREDIT } from './sources/openmeteo.js?v=20261209045402';
-import { derive, buildDays, nextSummary, bestWindow, summarize, LEVELS, local, hhmm, agreement, farLabel } from './engine/engine.js?v=20261209045402';
-import { SKILLS, skillOf, setSkill, skillInfo, criteriaRows } from './engine/skill.js?v=20261209045402';
-import { lineChart, lineChartFull, compass, tideChart, skyChart, nightFacts, nightFull } from './ui/graphics.js?v=20261209045402';
-import { mountMap, latestCloudTime, baseSwitch, ACT_COLOR } from './ui/map.js?v=20261209045402';
-import { buildField, waveWord, MIN_ZOOM } from './ui/quickmaps.js?v=20261209045402';
-import { openViewer } from './ui/viewer.js?v=20261209045402';
-import { sectionsOf } from './activities/hub.js?v=20261209045402';
-import { GUIDES } from './activities/guides.js?v=20261209045402';
-import { diagram } from './ui/diagrams.js?v=20261209045402';
-import { motionPanel, startMotion } from './ui/motion.js?v=20261209045402';
-import { mountHome, judgeFrom } from './ui/home.js?v=20261209045402';
-import { startTour } from './ui/tour.js?v=20261209045402';
-import { metaPills, statusBanner, noJudge, navLinks } from './ui/pointmeta.js?v=20261209045402';
-import { climOf, getTrip, tripLine } from './engine/climate.js?v=20261209045402';
-import { mediaOf, heroHtml, wirePhotos, tagsHtml, askHtml, wireAsk } from './ui/placemedia.js?v=20261209045402';
-import { EASY_ALL, EASY_PILOT, easyCard } from './ui/easy.js?v=20261209045402';
-import { droneGuideHtml, wireDroneGuide } from './ui/droneguide.js?v=20261209045402';
-import { pointCheck, SITE, forcedNote } from './engine/spotcheck.js?v=20261209045402';
-import { dayWx, wxCell, wxTiles } from './engine/wx.js?v=20261209045402';
-import { renderTogether, renderRules, BOARD_IDS } from './ui/together.js?v=20261209045402';
-import { renderWaiting, markWaiting } from './ui/waiting.js?v=20261209045402';
-import { pageHit, placeHit, hit } from './stats.js?v=20261209045402';
-import { notifyHtml, wireNotify } from './ui/notify.js?v=20261209045402';
-import { mountDock } from './ui/dock.js?v=20261209045402';
-import { gearArt } from './ui/gearart.js?v=20261209045402';
-import { typesOf, myGear, saveGear, overdue, spec } from './gear.js?v=20261209045402';
-import { renderTools, wireTools, TOOLS } from './ui/tools.js?v=20261209045402';
-import { moonPos, gcPos, sunAlt, moonIllum, sunTimes } from './engine/astro.js?v=20261209045402';
+import { PLACES, placeById, pointId, loadSpots } from './places.js?v=20261209052915';
+import { ACTIVITIES, activityById } from './activities/index.js?v=20261209052915';
+import { fetchConditions, SOURCE_CREDIT, AIR_CREDIT } from './sources/openmeteo.js?v=20261209052915';
+import { derive, buildDays, nextSummary, bestWindow, summarize, LEVELS, local, hhmm, agreement, farLabel } from './engine/engine.js?v=20261209052915';
+import { SKILLS, skillOf, setSkill, skillInfo, criteriaRows } from './engine/skill.js?v=20261209052915';
+import { lineChart, lineChartFull, compass, tideChart, skyChart, nightFacts, nightFull } from './ui/graphics.js?v=20261209052915';
+import { mountMap, latestCloudTime, baseSwitch, ACT_COLOR } from './ui/map.js?v=20261209052915';
+import { buildField, waveWord, MIN_ZOOM } from './ui/quickmaps.js?v=20261209052915';
+import { openViewer } from './ui/viewer.js?v=20261209052915';
+import { sectionsOf } from './activities/hub.js?v=20261209052915';
+import { GUIDES } from './activities/guides.js?v=20261209052915';
+import { diagram } from './ui/diagrams.js?v=20261209052915';
+import { motionPanel, startMotion } from './ui/motion.js?v=20261209052915';
+import { mountHome, judgeFrom } from './ui/home.js?v=20261209052915';
+import { startTour } from './ui/tour.js?v=20261209052915';
+import { metaPills, statusBanner, noJudge, navLinks } from './ui/pointmeta.js?v=20261209052915';
+import { climOf, getTrip, tripLine } from './engine/climate.js?v=20261209052915';
+import { mediaOf, heroHtml, wirePhotos, tagsHtml, askHtml, wireAsk } from './ui/placemedia.js?v=20261209052915';
+import { EASY_ALL, EASY_PILOT, easyCard } from './ui/easy.js?v=20261209052915';
+import { droneGuideHtml, wireDroneGuide } from './ui/droneguide.js?v=20261209052915';
+import { pointCheck, SITE, forcedNote } from './engine/spotcheck.js?v=20261209052915';
+import { dayWx, wxCell, wxTiles } from './engine/wx.js?v=20261209052915';
+import { renderTogether, renderRules, BOARD_IDS } from './ui/together.js?v=20261209052915';
+import { renderWaiting, markWaiting } from './ui/waiting.js?v=20261209052915';
+import { pageHit, placeHit, hit } from './stats.js?v=20261209052915';
+import { notifyHtml, wireNotify } from './ui/notify.js?v=20261209052915';
+import { mountDock } from './ui/dock.js?v=20261209052915';
+import { gearArt } from './ui/gearart.js?v=20261209052915';
+import { typesOf, myGear, saveGear, overdue, spec } from './gear.js?v=20261209052915';
+import { renderTools, wireTools, TOOLS } from './ui/tools.js?v=20261209052915';
+import { moonPos, gcPos, sunAlt, moonIllum, sunTimes } from './engine/astro.js?v=20261209052915';
 
 const APP_NAME = 'GONOGO';
 // 로고: 꽉 찬 점 = 갈까(GO), 빈 원 = 말까(NO GO). 색은 CSS(--logo-go/--logo-no)로 라이트·다크 따로
 export const LOGO = `<svg class="logo-mk" viewBox="0 0 96 48" aria-hidden="true"><circle cx="24" cy="24" r="17" fill="var(--logo-go)"/><circle cx="70" cy="24" r="13.5" fill="none" stroke="var(--logo-no)" stroke-width="5"/></svg>`;
-const BUILD = '20261209045402';   // tools/stamp.py 가 올릴 때마다 바꾼다
+const BUILD = '20261209052915';   // tools/stamp.py 가 올릴 때마다 바꾼다
 
 const $app = document.getElementById('app');
 const FRESH_MIN = 60;
@@ -264,7 +264,7 @@ document.addEventListener('click', async e => {
     const p = placeById(id); if (!p) return;
     const act = (location.hash.match(/#\/(?:map\/p|detail)\/[^/]+\/([a-z]+)/) || [])[1];
     toast('카드를 만드는 중…');
-    try { const { shareCard } = await import('./ui/sharecard.js?v=20261209045402'); const L = window.__lang || 'ko';
+    try { const { shareCard } = await import('./ui/sharecard.js?v=20261209052915'); const L = window.__lang || 'ko';
       const r = await shareCard(p, act, `${location.origin}${L === 'ko' ? '' : `/${L}`}/p/${id}/`); if (r === 'saved') toast('카드 이미지를 저장했어요'); }
     catch { toast('카드를 만들지 못했어요'); }
     return;
@@ -1377,7 +1377,7 @@ async function mountDetail(root, p, a) {
     hi = top.hi; const h = top.h;
     // PC(넓은 화면)는 두 칸: 왼쪽 = 판정·날짜·시간(고정), 오른쪽 = 사진·규정·근거·지도·그래프. 폰은 한 줄(순서는 CSS order).
     root.classList.toggle('no-judge', noJudge(p));   // 금지·폐업·중단: 판정 부분은 숨기고 정보만
-    host.innerHTML = `${p.status ? statusBanner(p.status) : ''}<div class="d-meta">${metaPills(p)}${navLinks(p)}</div><div class="dgrid"><div class="dl">${tagsHtml(media)}${getTrip() && !noJudge(p) ? '<div class="trip-slot" data-trip></div>' : ''}
+    host.innerHTML = `<div class="d-title"><h2>${esc(p.name)}</h2><small>${esc([a.name, p.area, p.region].filter(Boolean).join(' · '))}</small></div>${p.status ? statusBanner(p.status) : ''}<div class="d-meta">${metaPills(p)}${navLinks(p)}</div><div class="dgrid"><div class="dl">${tagsHtml(media)}${getTrip() && !noJudge(p) ? '<div class="trip-slot" data-trip></div>' : ''}
       ${pilot ? `<div class="ez-toggle" role="radiogroup" aria-label="보기 방식"><span class="ez-seg" data-on="${easy ? 'easy' : 'full'}"><i class="ez-knob" aria-hidden="true"></i><button role="radio" data-ez="1" aria-checked="${easy}" class="${easy ? 'on' : ''}">${icon('sparkle')}쉽게</button><button role="radio" data-ez="0" aria-checked="${!easy}" class="${!easy ? 'on' : ''}">${icon('list-checks')}자세히</button></span><small>${easy ? '처음이거나 체험이라면 이 보기로' : '판정 근거·숫자 전부'}</small></div>` : ''}
       ${top.html}
       ${easy ? easyCard(a, p, data, top, hhmm) : ''}
@@ -1431,6 +1431,8 @@ async function mountDetail(root, p, a) {
       requestAnimationFrame(() => { skyCtl?.resize(); mapCtl?.resize(); });
     };
     wirePhotos(host, media); wireAsk(host, p.id); wireNotify(host, p);
+    { const dt = host.querySelector('.d-title'), bt = document.querySelector('header.bar .title');
+      if (dt && bt && 'IntersectionObserver' in window) { root.__dtObs?.disconnect(); root.__dtObs = new IntersectionObserver(([e]) => bt.classList.toggle('ghost', e.isIntersecting), { rootMargin: '-60px 0px 0px 0px' }); root.__dtObs.observe(dt); } }
     // 날짜 줄 끝까지 넘기면 오른쪽 흐림을 없앤다
     { const dl = host.querySelector('.days'); if (dl) { const upd = () => dl.classList.toggle('at-end', dl.scrollLeft + dl.clientWidth >= dl.scrollWidth - 4); dl.addEventListener('scroll', upd, { passive: true }); requestAnimationFrame(upd); } }
     if (rendered) root.classList.add('settled');
@@ -1450,11 +1452,18 @@ async function mountDetail(root, p, a) {
     host.querySelectorAll('[data-skill]').forEach(b => b.onclick = () => { setSkill(a.id, b.dataset.skill); const keep = di; days = buildDays(a, data, pl); di = Math.min(keep, days.length - 1); render('.v-skill'); });
     host.querySelector('[data-crit]')?.addEventListener('click', () => { const c = host.querySelector('#crit'); if (!c) return; c.open = true; if (pane !== 'all' && pane !== 'why') { pane = 'why'; showPane(); } c.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
     host.querySelectorAll('[data-hr]').forEach(b => b.onclick = () => { hi = +b.dataset.hr; render('.profile .bars'); });
+    // 내 장비 칸에서 바로 넣기
+    host.querySelectorAll('[data-gadd]').forEach(f => {
+      const act = f.dataset.gadd, tt = typesOf(act).find(t => t.id === f.dataset.gtype), pre = (tt.presets || []).filter(x => x.specs && Object.keys(x.specs).length);
+      f.querySelectorAll('[data-gpre]').forEach(b => b.onclick = () => { const x = pre[+b.dataset.gpre]; f.gname.value = x.name; for (const [k, v] of Object.entries(x.specs)) if (f[k]) f[k].value = v; });
+      f.onsubmit = e => { e.preventDefault(); const specs = {}; tt.specs.forEach(([k]) => { if (f[k] && f[k].value !== '') specs[k] = +f[k].value; });
+        const l = myGear(act); l.unshift({ type: tt.id, name: f.gname.value.trim() || tt.name, specs }); saveGear(act, l); render(null); };
+    });
     // 그림마다 크게 보기
     wireShoot();
     wireDroneGuide(host);
     stopMo?.(); stopMo = startMotion(host, a, data, h, pl);
-    host.querySelectorAll('.figs .fig').forEach(f => {
+    host.querySelectorAll('.figs .fig:not(.gearcmp)').forEach(f => {
       const b = document.createElement('button'); b.className = 'icon-btn fig-zoom'; b.setAttribute('aria-label', '크게 보기'); b.innerHTML = icon('arrows-out');
       const title = f.querySelector('figcaption span')?.textContent || '그림';
       const spec = a.charts.find(c => c.key === f.dataset.chart);
@@ -1493,13 +1502,14 @@ async function mountDetail(root, p, a) {
   };
 
   // ----- 촬영 설정: 내 바디·렌즈로 노출 시간, 화각에 은하수 중심과 지평선이 같이 들어오는지 -----
-  let lensK = 0;
+  let lensK = 0, tryG = null, editG = false;   // tryG: 촬영 설정 칸에서 넣어 본 장비(저장 전), editG: 바꾸기 칸 열림
   function shootPanel(h) {
     const gear = myGear('astrophoto');
     const body = gear.find(g => g.type === 'camera'), lenses = gear.filter(g => g.type === 'lens'), tracker = gear.find(g => g.type === 'tracker');
     const lens = lenses[Math.min(lensK, lenses.length - 1)];
-    const mine = !!(body && lens);
-    const pitch = +body?.specs?.pitch_um || 5.9, crop = +body?.specs?.crop || 1, fl = +lens?.specs?.focal || 20, N = +lens?.specs?.aperture || 1.8;
+    const mine = !tryG && !!(body && lens), trying = !!tryG;
+    const pitch = trying ? tryG.pitch : +body?.specs?.pitch_um || 5.9, crop = trying ? tryG.crop : +body?.specs?.crop || 1, fl = trying ? tryG.fl : +lens?.specs?.focal || 20, N = trying ? tryG.N : +lens?.specs?.aperture || 1.8;
+    const who = mine ? '내 장비' : trying ? '넣어 본 장비' : '예시 장비';
     const npf = (35 * N + 30 * pitch) / fl, r500 = 500 / (fl * crop);
     const sensorW = 36 / crop, sensorH = 24 / crop;
     const fovW = 2 * Math.atan(sensorW / (2 * fl)) * 180 / Math.PI, fovH = 2 * Math.atan(sensorH / (2 * fl)) * 180 / Math.PI;
@@ -1518,13 +1528,25 @@ async function mountDetail(root, p, a) {
     const gearWhy = [
       N <= 2 ? `F${N}로 매우 밝아 ISO를 낮게 쓸 수 있습니다.` : N <= 2.8 ? `F${N}이면 은하수에 충분한 밝기입니다.` : N <= 4 ? `F${N}은 어두운 편이라 ISO 6400 이상이 필요하고 노이즈가 늘어납니다. 같은 구도로 여러 장 찍어 합치면 나아집니다.` : `F${N}은 너무 어둡습니다. F2.8보다 밝은 렌즈를 권합니다.`,
       eq <= 24 ? `풀프레임 환산 ${eq}mm라 은하수와 지평선을 넓게 담습니다.` : eq <= 35 ? `풀프레임 환산 ${eq}mm라 화면이 좁습니다. 세로로 찍거나 여러 장 이어 붙이면 됩니다.` : `풀프레임 환산 ${eq}mm는 너무 좁아 은하수 일부만 담깁니다. 24mm보다 넓은 렌즈를 권합니다.`,
-      crop >= 1.5 ? '크롭 센서는 풀프레임보다 노이즈가 많아 밝은 렌즈일수록 유리합니다.' : ''].filter(Boolean).join(' ');
+      crop >= 1.5 ? '크롭 센서는 풀프레임보다 노이즈가 많아 밝은 렌즈일수록 유리합니다.' : '',
+      N > 2 ? `F1.8 렌즈보다 빛이 약 ${Math.round((N / 1.8) ** 2)}분의 1입니다. 같은 설정으로 ${Math.round((N / 1.8) ** 2)}장쯤 찍어 겹치면(스태킹) 노이즈가 F1.8 한 장과 비슷해집니다.` : ''].filter(Boolean).join(' ');
     const tlI = Math.ceil(npf) + 2;
-    return `<div class="panel-h"><h2>촬영 설정</h2><small>${mine ? '내 장비 기준' : '예시 장비 기준'} · ${hhmm(h.ms, data.offset)}</small></div>
-      <div class="gear-verdict" data-lv="${gL}">${icon(['check-circle', 'warning-circle', 'x-circle'][gL])}<div><b>${mine ? '내 장비로 은하수 촬영' : '예시 장비로 은하수 촬영'}: ${gearWord}</b><p>${esc(gearWhy)}</p></div></div>
+    const CROPS = [[1, '풀프레임'], [1.5, 'APS-C(니콘·소니·후지)'], [1.6, 'APS-C(캐논)'], [2, '마이크로포서드'], [2.7, '1인치']];
+    const mp0 = trying ? tryG.mp : +body?.specs?.mp || Math.round(((36 / crop) / (pitch / 1000)) ** 2 / 1.5 / 1e6) || 24;
+    const editor = `<form class="gear-try" data-gtry ${editG ? '' : 'hidden'}>
+        <label>센서 <select name="crop">${CROPS.map(([c, n]) => `<option value="${c}" ${c === crop ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
+        <label>화소 수 <span><input name="mp" type="number" min="8" max="120" step="1" value="${mp0}"> MP</span></label>
+        <label>초점 거리 <span><input name="fl" type="number" min="8" max="600" step="any" value="${fl}"> mm</span></label>
+        <label>최대 조리개 <span>F <input name="N" type="number" min="0.95" max="22" step="any" value="${N}"></span></label>
+        <div class="gt-acts"><button type="submit" class="btn">이 장비로 보기</button><button type="button" class="btn ghost" data-gsave>내 장비로 저장</button>${trying ? '<button type="button" class="btn ghost" data-greset>처음 값으로</button>' : ''}</div>
+        <small class="hint">판정·노출·ISO·화각이 바로 바뀝니다. 저장하면 다른 장소에서도 이 장비로 봅니다(이 기기에만 저장).</small>
+      </form>`;
+    return `<div class="panel-h"><h2>촬영 설정</h2><small>${who} 기준 · ${hhmm(h.ms, data.offset)}</small></div>
+      <div class="gear-verdict" data-lv="${gL}">${icon(['check-circle', 'warning-circle', 'x-circle'][gL])}<div><b>${who}로 은하수 촬영: ${gearWord}</b><p>${esc(gearWhy)}</p></div></div>
       <div class="shoot">
         <div class="kit">${mine ? `<b>${esc(body.name)}</b>${lenses.length > 1 ? `<span class="chips-row wrap">${lenses.map((l, k) => `<button class="chipbtn ${l === lens ? 'on' : ''}" data-lens="${k}">${esc(l.name)}</button>`).join('')}</span>` : `<span>${esc(lens.name)}</span>`}`
-          : `<span>풀프레임 · ${fl}mm F${N} 예시입니다. <a href="#/activity/astrophoto/gear">내 바디와 렌즈를 넣으면</a> 그 값으로 바뀝니다.</span>`}</div>
+          : `<span>${esc(CROPS.find(c => c[0] === crop)?.[1] || `크롭 ${crop}`)} · ${fl}mm F${N} ${trying ? '(넣어 본 값, 저장 전)' : '예시입니다'}.</span>`}<button type="button" class="linkish gt-open" data-gedit>${icon('sliders-horizontal')}${editG ? '닫기' : mine ? '다른 장비로 보기' : '내 장비로 바꾸기'}</button></div>
+        ${editor}
         <dl class="tool-out">
           <div><dt>최대 노출(별이 점으로)</dt><dd>${Math.round(npf * 10) / 10}초</dd><small>NPF 규칙 · 느슨하게 보면 ${Math.round(r500 * 10) / 10}초(500 규칙)</small></div>
           <div><dt>조리개</dt><dd>F${N}</dd><small>최대 개방. 주변부 별이 늘어지면 한 단계 조입니다</small></div>
@@ -1556,6 +1578,21 @@ async function mountDetail(root, p, a) {
       const calc = () => { const n = Math.ceil(g('sec') * g('fps')), min = n * g('int') / 60, gb = n * g('mb') / 1024;
         out.innerHTML = `<b>${n}장</b> · 촬영 <b>${min >= 60 ? `${Math.floor(min / 60)}시간 ${Math.round(min % 60)}분` : `${Math.round(min)}분`}</b> · 메모리 <b>${gb.toFixed(1)}GB</b> 이상`; };
       tl.querySelectorAll('[data-tl]').forEach(el => el.oninput = calc); calc(); }
+    const redrawShoot = () => { const el = host.querySelector('#shoot'); if (el) { el.innerHTML = shootPanel(curHour || days[di].hours[hi]); wireShoot(); } };
+    host.querySelector('[data-gedit]')?.addEventListener('click', () => { editG = !editG; redrawShoot(); });
+    const gf = host.querySelector('[data-gtry]');
+    if (gf) {
+      const read = () => { const crop = +gf.crop.value || 1, mp = Math.max(8, +gf.mp.value || 24), fl = Math.max(8, +gf.fl.value || 20), N = Math.max(0.95, +gf.N.value || 1.8);
+        return { crop, mp, fl, N, pitch: Math.round((36 / crop) / Math.sqrt(mp * 1e6 * 1.5) * 1e4) / 10 }; };   // 화소 크기(㎛) = 센서 가로(mm) ÷ 가로 화소 수
+      gf.onsubmit = e => { e.preventDefault(); tryG = read(); redrawShoot(); };
+      gf.querySelector('[data-greset]')?.addEventListener('click', () => { tryG = null; redrawShoot(); });
+      gf.querySelector('[data-gsave]').onclick = () => {
+        const t = read(), cn = { 1: '풀프레임', 1.5: 'APS-C', 1.6: 'APS-C', 2: '마이크로포서드', 2.7: '1인치' }[t.crop] || `크롭 ${t.crop}`;
+        const l = myGear('astrophoto').filter(g => !(g.auto && (g.type === 'camera' || g.type === 'lens')));   // 여기서 저장한 것끼리는 덮어쓴다
+        l.unshift({ type: 'camera', name: `카메라(${cn} ${t.mp}MP)`, specs: { pitch_um: t.pitch, crop: t.crop, mp: t.mp }, auto: 1 }, { type: 'lens', name: `렌즈 ${t.fl}mm F${t.N}`, specs: { focal: t.fl, aperture: t.N }, auto: 1 });
+        saveGear('astrophoto', l); tryG = null; editG = false; lensK = 0; redrawShoot();
+      };
+    }
     host.querySelectorAll('[data-lens]').forEach(b => b.onclick = () => { lensK = +b.dataset.lens; const el = host.querySelector('#shoot'); if (el) { el.innerHTML = shootPanel(curHour || days[di].hours[hi]); wireShoot(); } });
   }
 
@@ -1581,7 +1618,7 @@ async function mountDetail(root, p, a) {
       </div>
       <p class="note">선택한 시간의 하늘입니다. 지평선 아래 흙빛 부분은 땅에 가려 보이지 않는 하늘입니다. 카메라 보기는 휴대폰에서 방향 센서와 카메라 허락이 필요하며, 나침반 오차로 몇 도 어긋날 수 있습니다. 별 배경: NASA/GSFC Scientific Visualization Studio, Gaia DR2: ESA/Gaia/DPAC.</p>`;
     const wrap = skyEl.querySelector('.skywrap'), box = skyEl.querySelector('.sky3d');
-    import('./ui/sky3d.js?v=20261209045402').then(m => m.mountSky(box, { lat: p.lat, lon: p.lon, ms: curMs }))
+    import('./ui/sky3d.js?v=20261209052915').then(m => m.mountSky(box, { lat: p.lat, lon: p.lon, ms: curMs }))
       .then(c => { box.querySelector('.skel')?.remove(); skyCtl = c; c.setTime(curMs); })
       .catch(() => { skyFailed = true; skyEl.remove(); skyEl = null; render(); });
     const modeBtns = skyEl.querySelectorAll('[data-mode]');
@@ -1745,9 +1782,20 @@ const gearPanel = (a, data, day, h) => {
     if (p_ && fl && N) { const npf = (35 * N.value + 30 * p_.value) / fl.value; rows = [row(`${esc(p_.name)} + ${esc(fl.name)}`, `최대 노출 ${f1(npf)}초`, `NPF 규칙 · F${N.value}, ${fl.value}mm. 장소 상세의 촬영 설정에서 은하수 위치와 화각까지 봅니다`)]; } else need = '카메라 바디와 렌즈'; }
   else if (a.id === 'paraglide') { const g = spec('paraglide', 'wing', 'glide'); if (g) rows = [row(esc(g.name), `활공비 ${g.value}`, `상층 바람 ${f1(v.wind850?.[i])}m/s에서 맞바람이면 실제로 가는 거리가 줄어듭니다`)]; else need = '글라이더'; }
   else return '';
+  if (a.id === 'astrophoto') return '';   // 별 사진은 '촬영 설정' 칸에서 장비를 바로 넣고 바꾼다
+  // 장비가 없으면 여기서 바로 넣는다(판정에 쓰는 숫자 칸만). 저장하면 이 칸이 비교로 바뀐다.
+  const TYPE = { drone: 'drone', aviation: 'aircraft', camping: 'bag', skydive: 'canopy', diving: 'suit', scuba: 'suit', surf: 'suit', paraglide: 'wing' }[a.id];
+  const tt = need && typesOf(a.id).find(t => t.id === TYPE);
+  const form = tt ? `<form class="gear-add" data-gadd="${a.id}" data-gtype="${tt.id}">
+      ${(tt.presets || []).filter(x => x.specs && Object.keys(x.specs).length).length ? `<div class="chips-row wrap">${tt.presets.filter(x => x.specs && Object.keys(x.specs).length).map((x, k) => `<button type="button" class="chipbtn" data-gpre="${k}">${esc(x.label)}</button>`).join('')}</div>` : ''}
+      <label>이름 <input name="gname" maxlength="40" placeholder="${esc(tt.name)}"></label>
+      ${tt.specs.filter(([k]) => ['wind_ms', 'xwind_kt', 'comfort_c', 'size_sqft', 'exit_lb', 'thick_mm', 'glide'].includes(k)).map(([k, n, u]) => `<label>${esc(n)} <span><input name="${k}" type="number" step="any" required> ${esc(u)}</span></label>`).join('')}
+      <button type="submit" class="btn">내 장비에 넣기</button>
+      <small class="hint">이 기기에만 저장합니다. 다른 사양은 <a href="#/activity/${a.id}/gear">내 장비</a>에서 더 넣을 수 있어요.</small>
+    </form>` : '';
   return `<figure class="fig panel gearcmp"><figcaption><span>내 장비 기준</span></figcaption>
     ${rows.length ? `<ul class="gc">${rows.join('')}</ul>` : ''}
-    ${need ? `<p class="muted" style="margin:6px 0 0"><a href="#/activity/${a.id}/gear">${need}${josa(need)} 내 장비에 넣으면</a> 지금 값과 비교해 드립니다.</p>` : ''}</figure>`;
+    ${need ? `<p class="muted" style="margin:6px 0 8px">${need}${josa(need)} 넣으면 지금 값과 비교해 드립니다.</p>${form}` : ''}</figure>`;
 };
 // 현재 조건: 고른 장소의 지금(또는 오늘 최적) 판정, 관문, 7일, 값 그래프. 지도에서 장소를 누르면 바뀐다.
 

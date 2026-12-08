@@ -1994,3 +1994,23 @@ html.i18n-wait #app { visibility: hidden; }
 .want.on { border-style: solid; border-color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, transparent); }
 .want.on i { color: var(--accent); }
 .dl > .want { margin: 0 0 14px; order: 6; }
+
+/* 상세: 장소 이름을 본문 왼쪽 위에(지도 카드에서 넘어와도 같은 자리에서 이름을 찾게). 본문 이름이 보이는 동안 위 막대 이름은 숨김 */
+.d-title { margin: 4px 0 10px; }
+.d-title h2 { margin: 0; font-size: clamp(22px, 2.4vw, 28px); line-height: 1.2; font-weight: 800; letter-spacing: -0.01em; }
+.d-title small { display: block; margin-top: 4px; color: var(--fg-3); font-size: var(--fs-sm); }
+header.bar .title { transition: opacity .2s; }
+header.bar .title.ghost { opacity: 0; pointer-events: none; }
+/* 촬영 설정: 장비 바꾸기 */
+.kit .gt-open { display: inline-flex; align-items: center; gap: 5px; margin-left: 8px; font-size: var(--fs-sm); color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer; }
+.gear-try, .gear-add { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px 14px; margin: 10px 0 4px; padding: 12px 14px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--surface-2); }
+.gear-try[hidden] { display: none; }
+.gear-try label, .gear-add label { display: grid; gap: 4px; font-size: var(--fs-xs); color: var(--fg-2); }
+.gear-try label span, .gear-add label span { display: flex; align-items: center; gap: 6px; color: var(--fg-3); }
+.gear-try input, .gear-try select, .gear-add input { width: 100%; min-width: 0; height: 38px; padding: 0 10px; border-radius: 9px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--fg); font: inherit; font-size: 15px; }
+.gear-try .gt-acts { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; }
+.gear-try .hint, .gear-add .hint { grid-column: 1 / -1; color: var(--fg-3); font-size: var(--fs-xs); }
+.gear-add .chips-row { grid-column: 1 / -1; }
+.gear-add .btn { align-self: end; height: 38px; }
+.gear-try .btn, .gear-add .btn { display: inline-flex; align-items: center; justify-content: center; height: 38px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--accent); background: var(--accent); color: var(--on-accent); font: inherit; font-size: var(--fs-sm); font-weight: 700; cursor: pointer; }
+.gear-try .btn.ghost { background: transparent; color: var(--fg); border-color: var(--line-strong); font-weight: 600; }
