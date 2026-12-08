@@ -16,7 +16,7 @@ jobs:
     env:
       COPERNICUSMARINE_SERVICE_USERNAME: ${{ secrets.CMEMS_USERNAME }}
       COPERNICUSMARINE_SERVICE_PASSWORD: ${{ secrets.CMEMS_PASSWORD }}
-      WX_OUT: ${{ runner.temp }}/wxout
+      WX_OUT: /tmp/wxout
       PYTHONUNBUFFERED: '1'
     steps:
       - uses: actions/checkout@v4
