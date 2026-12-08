@@ -47,7 +47,7 @@ export async function drawCard(p, actId) {
     x.fillStyle = col; x.font = `800 ${WORDS[L][lv].length > 5 ? 22 : 26}px ${FONT}`; x.fillText(WORDS[L][lv], X + W / 2, top + 252);
     x.textAlign = 'left';
   });
-  x.font = `600 28px ${FONT}`; x.fillStyle = '#35d0c4'; x.fillText(L === 'ko' ? 'gonogo.kr' : `gonogo.kr/${L}`, 60, 1305);
+  x.font = `600 28px ${FONT}`; x.fillStyle = '#35d0c4'; x.fillText(L === 'ko' ? 'gonogo.kr' : `getgonogo.com/${L}`, 60, 1305);
   x.textAlign = 'right'; x.font = `500 22px ${FONT}`; x.fillStyle = '#6f8190'; x.fillText(`${TXT.base[li]} ${new Date().toLocaleDateString(L)}`, 1020, 1305);
   if (ph?.author) { x.font = `400 18px ${FONT}`; x.fillStyle = 'rgba(255,255,255,.6)'; x.fillText(`${ph.author} · ${ph.license || ''}`, 1020, 90); }
   x.textAlign = 'left';
