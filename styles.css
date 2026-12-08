@@ -1968,4 +1968,4 @@ html.i18n-wait #app { visibility: hidden; }
 .tabbar a[href="#/together"] { position: relative; }
 .tabbar a[href="#/together"]::after { content: var(--waiting, none); position: absolute; top: 2px; right: 50%; transform: translateX(22px); min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; background: var(--accent); color: #04161a; font: 700 10px/16px var(--num, inherit); text-align: center; }
 @media (min-width: 760px) { .tabbar a[href="#/together"]::after { top: 4px; right: 2px; transform: none; } }
-.wt-page .tg-intro { display: block; -webkit-line-clamp: unset; line-clamp: unset; max-height: none; overflow: visible; white-space: normal; text-overflow: clip; }
+.tg-hero.wt-page p.tg-intro { display: block; -webkit-line-clamp: unset; line-clamp: unset; max-height: none; overflow: visible; white-space: normal; text-overflow: clip; }
