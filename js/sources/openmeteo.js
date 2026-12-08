@@ -30,7 +30,7 @@ const RENAME = {
   sea_level_height_msl: 'tide',
 };
 
-export const SOURCE_CREDIT = { text: 'Weather data by Open-Meteo.com · Marine: E.U. Copernicus Marine Service Information', url: 'https://open-meteo.com/' };
+export const SOURCE_CREDIT = { text: 'Weather data by Open-Meteo.com (CC BY 4.0) · Marine: E.U. Copernicus Marine Service Information', url: 'https://open-meteo.com/' };
 // 대기질(미세먼지·연무)은 CAMS 자료다. Open-Meteo 이용 조건: CAMS와 Open-Meteo를 함께 밝힌다.
 export const AIR_CREDIT = { text: 'Air quality: Copernicus Atmosphere Monitoring Service (CAMS)', url: 'https://atmosphere.copernicus.eu/' };
 // 예보 모델끼리 맞는지 비교(같은 시각에 모델마다 값이 얼마나 다른지)

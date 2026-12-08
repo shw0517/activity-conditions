@@ -664,6 +664,8 @@ input[type=number] { -moz-appearance: textfield; appearance: textfield; }
 .cam-play i { font-size: 64px; }
 /* 합친 날씨·환경 자료(접기) */
 .envp { padding: 0; }
+.wx-credit { margin: 6px 2px 0; font-size: 11px; color: var(--fg-3); overflow-wrap: anywhere; }
+.wx-credit a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .envp summary { list-style: none; display: flex; align-items: center; gap: 8px; padding: 14px 16px; cursor: pointer; flex-wrap: wrap; }
 .envp summary::-webkit-details-marker { display: none; }
 .envp summary small { color: var(--fg-3); font-size: var(--fs-xs); flex: 1; }

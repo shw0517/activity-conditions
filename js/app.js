@@ -163,6 +163,19 @@ function envPanel(data) {
   return `<details class="panel envp"><summary>${icon('table')}<b>이 장소 날씨·환경 자료</b><small>모든 종목에서 쓰는 값을 한데 모음 · ${hhmm(data.times[i], data.offset)} 기준</small>${icon('caret-down').replace('ph ', 'ph caret ')}</summary>
     <div class="env-wrap"><table class="envt"><thead><tr><th>항목</th><th>지금</th><th>오늘 범위</th></tr></thead>${groups}</table></div></details>`;
 }
+// 날씨 자료 출처(라이선스 조건: Open-Meteo·ECMWF는 CC BY 4.0, Copernicus는 출처 문구 의무). 접힌 칸 밖에 늘 보이게 둔다.
+// 이름·라이선스만 쓰고 한국어를 넣지 않는다(다국어 화면에서 번역 없이 그대로 보이게).
+function wxCredit(d) {
+  if (!d) return '';
+  const a = (href, t) => `<a href="${href}" target="_blank" rel="noopener">${t}</a>`, om = a('https://open-meteo.com/', 'Open-Meteo.com');
+  const parts = [];
+  if (d.source === 'Open-Meteo') parts.push(`Weather data by ${om} (${a('https://creativecommons.org/licenses/by/4.0/', 'CC BY 4.0')})`);
+  else parts.push(`Forecast: ${a('https://www.ecmwf.int/en/forecasts/datasets/open-data', 'ECMWF')} (CC BY 4.0), DWD ICON, NOAA GFS${/기상청|KMA/.test(d.source || '') ? `, ${a('https://www.data.go.kr/data/15084084/openapi.do', 'KMA')}` : ''}, processed by GONOGO`);
+  if (d.marineSrc === 'cmems') parts.push(`Marine: ${a('https://marine.copernicus.eu/', 'E.U. Copernicus Marine Service Information')}`);
+  if (d.airSrc === 'cams') parts.push(`Air: ${a('https://atmosphere.copernicus.eu/', 'Copernicus Atmosphere Monitoring Service')}`);
+  if (d.source !== 'Open-Meteo') parts.push(`Past records: ${om} (ERA5)`);
+  return `<p class="note wx-credit">${parts.join(' · ')}</p>`;
+}
 function wireEnv() { /* 접기는 details 기본 동작 */ }
 // 현장 영상: 유튜브 공개 라이브(data/livecams.json) 중 장소에서 가까운 것. 누르기 전에는 썸네일만(데이터 아끼기).
 let camsP;
@@ -344,7 +357,7 @@ function homeGlobe(pid, aid) {
   HOME?.destroy(); HOME = null;
   document.body.classList.add('is-home');
   $app.innerHTML = `<div id="home2"></div>${tabbarHtml('map')}`;
-  HOME = mountHome(document.getElementById('home2'), { loadPlace, places: PLACES, dark: isDark, fits, initial: place || aid ? { place, act: aid } : null, onCompare: addCompare, topRight: langBtn() + themeBtn(), envHtml: envPanel, fav: { is: isFav, toggle: toggleFav } });
+  HOME = mountHome(document.getElementById('home2'), { loadPlace, places: PLACES, dark: isDark, fits, initial: place || aid ? { place, act: aid } : null, onCompare: addCompare, topRight: langBtn() + themeBtn(), envHtml: d => envPanel(d) + wxCredit(d), fav: { is: isFav, toggle: toggleFav } });
   wireTheme();
 }
 // ---------- 비교 담기(최대 3곳, 같은 종목) ----------
