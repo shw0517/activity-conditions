@@ -4,7 +4,9 @@ Open-Meteo 바다 API 를 대신한다(상업 이용 가능: Copernicus Marine �
 자료(분석·예보, 매일 갱신, 약 10일 앞까지):
 - 파도: cmems_mod_glo_wav_anfc_0.083deg_PT3H-i  VHM0(유의파고) VMDR(평균 파향) VTM10(평균 주기, 판정에 씀) VTPK(첨두 주기)
         VHM0_SW1 VMDR_SW1 VTM01_SW1(제1 너울 파고·방향·주기)
-- 물리: cmems_mod_glo_phy_anfc_0.083deg_PT1H-m  thetao(표층 수온) uo vo(표층 해류) zos(해수면 높이)
+- 물리: cmems_mod_glo_phy_anfc_0.083deg_PT1H-m  thetao(표층 수온). 이 시간 자료의 zos 는 조석이 빠져 있어(하루 폭 수 cm) 쓰지 않는다
+- 해류: cmems_mod_glo_phy_anfc_merged-uv_PT1H-i(SMOC) utotal vtotal(조류 포함)
+- 조위: cmems_mod_glo_phy_anfc_0.083deg_PT15M-i zos(조석 포함 여부는 시험으로 확인)
 장소 좌표가 육지 칸(해안)이면 주변 ±4칸(약 35km) 안에서 값이 있는 가장 가까운 바다 칸을 쓴다(거리 기록).
 시간: 3시간 값은 1시간으로 직선 보간(방향은 가까운 시각 값), fc 의 times(UTC ms)에 맞춘다.
 환경: COPERNICUSMARINE_SERVICE_USERNAME / COPERNICUSMARINE_SERVICE_PASSWORD (GitHub 비밀값 CMEMS_USERNAME / CMEMS_PASSWORD)
@@ -16,8 +18,12 @@ import numpy as np
 OUT = os.environ.get("WX_OUT", os.path.join(os.path.dirname(__file__), "_out"))
 WAV = "cmems_mod_glo_wav_anfc_0.083deg_PT3H-i"
 PHY = "cmems_mod_glo_phy_anfc_0.083deg_PT1H-m"
+SMOC = "cmems_mod_glo_phy_anfc_merged-uv_PT1H-i"   # 해류: 조류·스토크스 포함 전체 해류(utotal/vtotal). Open-Meteo 도 이 자료
+SSH15 = "cmems_mod_glo_phy_anfc_0.083deg_PT15M-i"   # 조위: 15분 해수면 높이(조석 포함)
 WAV_VARS = {"VHM0": "wave", "VMDR": "waveDir", "VTM10": "wavePeriod", "VTPK": "wavePeakPeriod", "VHM0_SW1": "swell", "VMDR_SW1": "swellDir", "VTM01_SW1": "swellPeriod"}
-PHY_VARS = {"thetao": "sst", "uo": "_uo", "vo": "_vo", "zos": "tide"}
+PHY_VARS = {"thetao": "sst"}
+SMOC_VARS = {"utotal": "_uo", "vtotal": "_vo"}
+SSH_VARS = {"zos": "tide"}
 DIRS = {"waveDir", "swellDir"}
 
 
@@ -92,7 +98,7 @@ def main():
         lat0 = max(-80, min(p["lat"] for p in group) - 0.5); lat1 = min(90, max(p["lat"] for p in group) + 0.5)
         lon0 = max(-180, min(p["lon"] for p in group) - 0.5); lon1 = min(180, max(p["lon"] for p in group) + 0.5)
         got = {}
-        for ds_id, vmap in ((WAV, WAV_VARS), (PHY, PHY_VARS)):
+        for ds_id, vmap in ((WAV, WAV_VARS), (PHY, PHY_VARS), (SMOC, SMOC_VARS), (SSH15, SSH_VARS)):
             try:
                 ds = open_ds(cm, ds_id, list(vmap), t0, t1, lat0, lat1, lon0, lon1)
                 if "depth" in ds.dims: ds = ds.isel(depth=0)
