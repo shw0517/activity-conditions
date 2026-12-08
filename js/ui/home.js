@@ -1,16 +1,16 @@
 // 첫 화면: 지구본에서 장소를 고르고(찍기·지명·주소·좌표) → 확대 전환 → 판정 카드 → 자세히 보기.
 // 지도 스타일은 하나(positron)를 쓰고 다크는 색만 바꾼다(라이트·다크에서 글씨 배치가 같다).
-import { placeHit, placeTime, searchHit } from '../stats.js?v=20261208153417';
-import { dayWx, wxCell } from '../engine/wx.js?v=20261208153417';
-import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261208153417';
-import { skillInfo } from '../engine/skill.js?v=20261208153417';
-import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261208153417';
-import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261208153417';
-import { mediaOf, photoStrip, wirePhotos } from './placemedia.js?v=20261208153417';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261208153417';
-import { startTour } from './tour.js?v=20261208153417';
-import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261208153417';
-import { metaPills, statusBanner, noJudge, areaPolygon, navLinks } from './pointmeta.js?v=20261208153417';
+import { placeHit, placeTime, searchHit } from '../stats.js?v=20261208162827';
+import { dayWx, wxCell } from '../engine/wx.js?v=20261208162827';
+import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261208162827';
+import { skillInfo } from '../engine/skill.js?v=20261208162827';
+import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261208162827';
+import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261208162827';
+import { mediaOf, photoStrip, wirePhotos, askHtml, wireAsk } from './placemedia.js?v=20261208162827';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261208162827';
+import { startTour } from './tour.js?v=20261208162827';
+import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261208162827';
+import { metaPills, statusBanner, noJudge, areaPolygon, navLinks } from './pointmeta.js?v=20261208162827';
 
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
@@ -144,11 +144,12 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
   // 칩 줄이 옆으로 넘치면 넘친 쪽 끝만 은은하게 흐리게(뚝 잘려 보이지 않게)
   const actsFade = () => { const el = $('.h2-acts'); if (!el) return; const over = el.scrollWidth - el.clientWidth > 2; el.classList.toggle('fade-l', over && el.scrollLeft > 2); el.classList.toggle('fade-r', over && el.scrollLeft < el.scrollWidth - el.clientWidth - 2); };
   // ---------- 종목 ----------
+  addEventListener('gonogo:waiting', () => { if ($('.h2-acts')?.isConnected) drawActs(); });
   const drawActs = () => {
     const on = id => acts.some(a => a.id === id);
     const allOn = SHOW.every(id => on(id));
     $('.h2-acts').innerHTML = `<button type="button" class="all-btn" data-all aria-pressed="${allOn}" aria-label="${allOn ? '전체 해제' : '전체 선택'}" title="${allOn ? '전체 해제' : '전체 선택'}">${ico(allOn ? 'x-circle' : 'check-circle')}<span>${allOn ? '전체 해제' : '전체 선택'}</span></button>` + SHOW.map(id => activityById(id)).filter(Boolean).map(a => `<button data-act="${a.id}" class="${on(a.id) ? 'on' : ''}${a.id === act.id && acts.length > 1 ? ' main' : ''}" aria-pressed="${on(a.id)}" style="--ac:${ACT_COLOR[a.id] || 'var(--accent)'}">${on(a.id) ? '<i class="ad"></i>' : ''}${ico(a.icon)}${esc(a.short)}<small class="cnt" aria-label="장소 ${places.filter(p => fitsOne(a, p)).length}곳">${places.filter(p => fitsOne(a, p)).length}</small></button>`).join('')
-      + `<span class="h2-acts-hint"><b>점 ${places.filter(fitsAny).length}곳</b> · ${acts.length > 1 ? `${acts.length}개 함께 보기 · <i class="ad multi"></i>흰 점 = 여러 종목 되는 곳` : '여러 개 고를 수 있어요'}</span>`;
+      + `<span class="h2-acts-hint"><b>점 ${places.filter(fitsAny).length}곳</b>${(() => { const w = window.__waitIds ? places.filter(fitsAny).filter(p => window.__waitIds.has(p.id)).length : 0; return w ? ` · <a class="h2-wait" href="#/together/photos">${w}곳은 사진을 기다려요</a>` : ''; })()} · ${acts.length > 1 ? `${acts.length}개 함께 보기 · <i class="ad multi"></i>흰 점 = 여러 종목 되는 곳` : '여러 개 고를 수 있어요'}</span>`;
     // 전체 선택 ↔ 전체 해제(해제하면 지금 보던 대표 종목 하나만 남긴다 — 종목이 하나도 없으면 판정할 게 없어서)
     $('.h2-acts [data-all]').onclick = () => {
       acts = SHOW.every(id => on(id)) ? [act] : SHOW.map(id => activityById(id)).filter(Boolean);
@@ -551,7 +552,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     mediaOf(p.id).then(m => {
       // 기대 단어(세계 3대 다이빙 · 혹등고래 …): 출처 있는 특징 문장에서 뽑은 것만. 자세한 건 '자세히'에서
       const tg = m?.tags?.length && box.querySelector('.hs-t'); if (tg && !tg.querySelector('.hs-tags')) tg.insertAdjacentHTML('beforeend', `<p class="hs-tags">${m.tags.slice(0, 5).map(t => `<span>${esc(t)}</span>`).join('')}</p>`);
-      const el = box.querySelector('[data-ph]'); if (!el || !m?.photos?.length) return; el.innerHTML = photoStrip(m); wirePhotos(el, m); if (!wide() && stageNow >= 1) requestAnimationFrame(() => setStage(stageNow)); });
+      const el = box.querySelector('[data-ph]'); if (!el) return; const reg = p.id && !String(p.id).startsWith('pt:') && p.acts?.length; if (!m?.photos?.length && !reg) return; el.innerHTML = photoStrip(m) + (reg ? askHtml(m) : ''); wirePhotos(el, m); wireAsk(el, p.id); if (!wide() && stageNow >= 1) requestAnimationFrame(() => setStage(stageNow)); });
     requestAnimationFrame(() => requestAnimationFrame(() => $('.h2-body').classList.add('in')));
     if (!wide() && stageNow >= 1) requestAnimationFrame(() => setStage(stageNow));   // 내용이 바뀌면 같은 단계의 높이를 다시 맞춤
   }

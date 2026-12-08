@@ -44,7 +44,7 @@ img{max-width:180px;max-height:140px;border-radius:8px;margin:4px 6px 0 0;vertic
 @media (max-width:640px){header{gap:8px;padding:0 12px}header b small{display:none}main{padding:14px 12px 50px}.tile b{font-size:20px}.big b{font-size:24px}.chart svg{height:200px}.grid2{grid-template-columns:1fr}.facts li{flex-wrap:wrap}.facts li span{min-width:0;width:100%}}
 </style></head><body>
 <header><b>GONOGO<small>스튜디오</small></b><button id="nostat" class="btn" style="margin:0 0 0 auto;order:3;white-space:nowrap" title="내 폰·PC 방문은 통계에서 빼기"></button>
-  <nav><button data-tab="sum" class="on"><i class="ph ph-gauge"></i>요약</button><button data-tab="stats"><i class="ph ph-chart-line-up"></i>통계</button><button data-tab="tips"><i class="ph ph-tray"></i>제보함<span class="badge" id="tipn" hidden></span></button><button data-tab="posts"><i class="ph ph-chats-circle"></i>게시판</button><button data-tab="write"><i class="ph ph-megaphone-simple"></i>공지 쓰기</button></nav></header>
+  <nav><button data-tab="sum" class="on"><i class="ph ph-gauge"></i>요약</button><button data-tab="stats"><i class="ph ph-chart-line-up"></i>통계</button><button data-tab="tips"><i class="ph ph-tray"></i>제보함<span class="badge" id="tipn" hidden></span></button><button data-tab="photos"><i class="ph ph-camera-plus"></i>사진 승인<span class="badge" id="phn" hidden></span></button><button data-tab="posts"><i class="ph ph-chats-circle"></i>게시판</button><button data-tab="write"><i class="ph ph-megaphone-simple"></i>공지 쓰기</button></nav></header>
 <main>
 <section id="sum">
   <div class="top"><h2>요약</h2><span class="meta" id="sumwhen"></span></div>
@@ -55,6 +55,10 @@ img{max-width:180px;max-height:140px;border-radius:8px;margin:4px 6px 0 0;vertic
   <div id="statbody"><p class="meta">불러오는 중…</p></div>
 </section>
 <section id="tips" hidden><div class="top"><h2>제보함</h2></div><div id="tipl" class="meta">불러오는 중…</div></section>
+<section id="photos" hidden><div class="top"><h2>이용자 사진 승인 <small class="meta">승인하면 바로 그 포인트 갤러리에 이름과 함께 뜹니다(5분 안)</small></h2>
+  <div class="seg" id="phseg"><button data-st="pending" class="on">기다리는 사진</button><button data-st="ok">승인함</button><button data-st="no">거절함</button></div></div>
+  <p class="note" style="margin:0 0 10px">확인할 것: 직접 찍은 사진인지(워터마크·다른 사이트 사진 아닌지), 그 포인트가 맞는지(원본의 위치 정보), 얼굴이 알아볼 수 있게 나오지 않았는지.</p>
+  <div id="phl" class="meta">불러오는 중…</div></section>
 <section id="posts" hidden><div class="top"><h2>게시판 글 <small class="meta">(숨김 포함)</small></h2></div><div id="postl" class="meta">불러오는 중…</div></section>
 <section id="write" hidden><div class="top"><h2>공지·업데이트 쓰기</h2></div>
   <p class="meta">첫 줄이 목록 제목이 됩니다. 예: [v0.7] 바뀐 점 한 줄 요약</p>
@@ -277,6 +281,30 @@ function chart(sel, pts, prev, o = {}) {
 }
 addEventListener('resize', () => { if (ROWS.length) { drawSummary(); drawStats(); } });
 
+// ── 이용자 사진 승인
+let PHST = 'pending';
+async function loadPhotos() {
+  if (DEMO) { $('#phl').textContent = '(시험 모드)'; return; }
+  try {
+    const { photos } = await api(`photos?status=${PHST}`);
+    if (PHST === 'pending') { $('#phn').hidden = !photos.length; $('#phn').textContent = photos.length || ''; }
+    $('#phl').innerHTML = photos.length ? photos.map(x => `<div class="item"><div class="meta">#${x.id} · ${when(x.created)} · <a href="/#/map/p/${encodeURIComponent(x.place)}" target="_blank">${esc(NAMES[x.place] || x.place)}</a> · 이름: <b>${esc(x.credit || '방문자')}</b>${x.lead ? ' · <b>대표 사진</b>' : ''}</div>
+      <a href="/api/admin/orig/${x.key}" target="_blank" title="원본(위치 정보 포함)"><img src="/api/img/${x.key}" alt="" style="max-width:min(100%,520px);max-height:360px;border-radius:10px;display:block;margin:8px 0"></a>
+      <p><input data-cap="${x.id}" value="${esc(x.caption || '')}" placeholder="사진 설명(한 줄, 공개)" maxlength="80" style="width:min(100%,420px);padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:transparent;color:inherit"></p>
+      <p>${x.status === 'ok' ? `<button class="btn" data-ph="${x.id}" data-act="${x.lead ? 'ok' : 'lead'}">${x.lead ? '대표에서 내리기' : '대표 사진으로'}</button><button class="btn" data-ph="${x.id}" data-act="back">승인 취소</button>`
+        : x.status === 'no' ? `<button class="btn" data-ph="${x.id}" data-act="back">다시 보기</button>`
+        : `<button class="btn primary" data-ph="${x.id}" data-act="ok">갤러리에 추가</button><button class="btn" data-ph="${x.id}" data-act="lead">대표 사진으로 승인</button><button class="btn" data-ph="${x.id}" data-act="no">거절</button>`}</p></div>`).join('') : (PHST === 'pending' ? '기다리는 사진이 없어요.' : '없어요.');
+  } catch (e) { $('#phl').textContent = e.status === 403 ? '잠금 설정을 마치면 열려요.' : '불러오지 못했어요: ' + e.message; }
+}
+document.querySelectorAll('#phseg [data-st]').forEach(b => b.onclick = () => { PHST = b.dataset.st; document.querySelectorAll('#phseg button').forEach(x => x.classList.toggle('on', x === b)); loadPhotos(); });
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-ph]'); if (!b) return;
+  const cap = document.querySelector(`[data-cap="${b.dataset.ph}"]`)?.value || '';
+  if (b.dataset.act === 'no' && !confirm('거절할까요? (사진은 공개되지 않습니다)')) return;
+  try { await api(`photos/${b.dataset.ph}/${b.dataset.act}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ caption: cap }) }); } catch (err) { alert('실패: ' + err.message); }
+  loadPhotos();
+});
+
 // ── 제보함·게시판
 async function loadLists() {
   if (DEMO) { $('#tipl').textContent = $('#postl').textContent = '(시험 모드)'; return; }
@@ -310,5 +338,5 @@ const ns = () => { let on = false; try { on = localStorage.getItem('ac:nostat') 
 $('#nostat').onclick = () => { try { localStorage.setItem('ac:nostat', localStorage.getItem('ac:nostat') === '1' ? '0' : '1'); } catch { /* */ } ns(); };
 ns();
 addEventListener('hashchange', () => location.reload());
-loadAll(); loadLists();
+loadAll(); loadLists(); loadPhotos();
 </script></body></html>

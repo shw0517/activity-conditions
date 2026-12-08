@@ -2,7 +2,23 @@
 // 아무 데나 찍은 지점에는 사진을 띄우지 않는다(그곳 사진이 아니므로).
 const V = new URL(import.meta.url).searchParams.get('v') || '';
 let P;
-export const loadMedia = () => (P ||= fetch(`data/placemedia.json?v=${V}`).then(r => (r.ok ? r.json() : {})).catch(() => ({})));
+// 운영자가 승인한 이용자 사진(/api/photos)을 섞는다: 대표로 승인한 것은 맨 앞, 아니면 첫 사진 바로 뒤
+const userPhotos = () => fetch('/api/photos').then(r => (r.ok ? r.json() : { photos: [] })).then(j => j.photos || []).catch(() => []);
+export const loadMedia = () => (P ||= Promise.all([fetch(`data/placemedia.json?v=${V}`).then(r => (r.ok ? r.json() : {})).catch(() => ({})), userPhotos()]).then(([pm, up]) => {
+  const by = {}; for (const x of up) (by[x.place] ||= []).push(x);
+  for (const [pid, L] of Object.entries(by)) {
+    const e = (pm[pid] ||= {}), old = e.photos || [];
+    const conv = L.map(x => ({ url: `/api/img/${x.key}`, page: `/api/img/${x.key}`, author: x.credit || '방문자', license: 'GONOGO 이용자 사진', caption: x.caption || '', user: 1, lead: !!x.lead }));
+    const leads = conv.filter(x => x.lead), rest = conv.filter(x => !x.lead);
+    e.photos = leads.length ? [...leads, ...old, ...rest] : [...old.slice(0, 1), ...rest, ...old.slice(1)];
+  }
+  return pm;
+}));
+// 사진 보내기 권유: 사진이 없으면 빈 칸 대신 '첫 사진을 보내 주세요', 있으면 작게 '더 좋은 사진 있으세요?'(같이 채워 가는 지도)
+export const askHtml = m => (m?.photos?.length
+  ? `<button type="button" class="pm-ask-link" data-ask><i class="ph ph-camera-plus" aria-hidden="true"></i>더 좋은 사진 있으세요?</button>`
+  : `<div class="pm-ask"><i class="ph ph-camera-plus" aria-hidden="true"></i><p><b>아직 이 포인트 사진이 없습니다.</b><span>다녀오셨다면 첫 사진을 보내 주세요.</span></p><button type="button" class="pm-ask-btn" data-ask>사진 보내기</button></div>`);
+export function wireAsk(root, pid) { root.querySelectorAll('[data-ask]').forEach(b => { b.onclick = e => { e.stopPropagation(); window.__sendPhoto?.(pid); }; }); }
 export const mediaOf = async id => (id && !String(id).startsWith('pt:') ? (await loadMedia())[id] || null : null);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 // 출처 표기: Unsplash는 "작가 / Unsplash"(작가·사진 링크), 나머지는 작가 · 라이선스

@@ -1,7 +1,7 @@
 // 오른쪽 아래 '커뮤니티' 채팅창: 단추를 누르면 게시판이 작은 창으로 뜬다(글 목록 한 줄씩 → 눌러서 글 보기).
 // 접기 · 전체 화면 · 같이 만들기 탭으로 가기. 창 아래 줄에 제보하기·글쓰기.
 // 같이 만들기 탭·장소 카드·상세 화면에서는 단추를 숨긴다.
-import { renderTogether, openWrite } from './together.js?v=20261208153417';
+import { renderTogether, openWrite } from './together.js?v=20261208162827';
 
 export function mountDock(icon) {
   const fab = document.createElement('button');
@@ -26,6 +26,8 @@ export function mountDock(icon) {
   win.querySelector('[data-full]').onclick = () => { const f = win.classList.toggle('full'); win.querySelector('[data-full]').innerHTML = icon(f ? 'arrows-in-simple' : 'arrows-out-simple'); };
   win.querySelector('[data-go]').onclick = () => hide();
   win.querySelector('[data-tip]').onclick = () => openWrite(body, { kind: 'tip', board, icon });
+  // 장소 사진 칸·사진 기다리는 곳 목록에서: 창을 열고 그 장소가 붙은 '사진 보내기'를 바로 띄운다
+  window.__sendPhoto = place => { show(); openWrite(body, { kind: 'photo', board, icon, place }); };
   win.querySelector('[data-write]').onclick = () => openWrite(body, { kind: 'post', board, icon });
   // 창 안의 게시판 탭은 창 안에서 바꾼다(화면 이동 없이)
   body.addEventListener('click', e => {

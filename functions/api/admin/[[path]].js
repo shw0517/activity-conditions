@@ -1,8 +1,10 @@
 import { json, bad, isAdmin } from '../../_lib.js';
+import { ensurePhotos } from '../../_photos.js';
 // 운영자 전용(Cloudflare Access 로 /admin·/api/admin 을 잠그고, ADMIN_EMAIL 과 같은 메일만 통과)
 //  GET  tips            제보 목록        POST tips/:id/done   제보 처리 표시
 //  GET  posts           숨김 포함 글     POST posts/:id/hide|show|delete
 //  GET  orig/:key       원본 사진(위치 정보 포함)
+//  GET  photos?status=pending|ok|no   이용자 사진   POST photos/:id/ok|lead|no|back (승인·대표로 승인·거절·되돌리기, body {caption})
 //  GET  stats?days=28    방문 통계(하루 합계) + 같이 만들기 숫자
 export async function onRequest({ request, env, params }) {
   // 임시: 잠금 설정 전까지 통계만 보는 열쇠(주소 # 뒤에 붙여 씀, 해시만 여기). 잠금 설정 후 지운다
@@ -39,6 +41,17 @@ export async function onRequest({ request, env, params }) {
       tipsRecent: await one(`SELECT COUNT(*) AS n FROM tips WHERE created >= ${Date.now() - days * 864e5}`),
     };
     return json({ days, rows, cnt });
+  }
+  if (a === 'photos') {   // 이용자 사진 승인: ok = 갤러리에 추가, lead = 대표(첫 사진)로, no = 거절, back = 대기로 되돌림
+    await ensurePhotos(env);
+    if (m === 'GET') { const st = new URL(request.url).searchParams.get('status') || 'pending'; const { results } = await env.DB.prepare('SELECT * FROM photos WHERE status=? ORDER BY created DESC LIMIT 300').bind(st).all(); return json({ photos: results }); }
+    if (m === 'POST' && ['ok', 'lead', 'no', 'back'].includes(c)) {
+      const { caption } = await request.json().catch(() => ({}));
+      const st = c === 'no' ? 'no' : c === 'back' ? 'pending' : 'ok';
+      if (c === 'lead') { const row = await env.DB.prepare('SELECT place FROM photos WHERE id=?').bind(+b).first(); if (row) await env.DB.prepare('UPDATE photos SET lead=0 WHERE place=?').bind(row.place).run(); }
+      await env.DB.prepare('UPDATE photos SET status=?, lead=?, caption=COALESCE(?, caption) WHERE id=?').bind(st, c === 'lead' ? 1 : 0, caption?.trim() ? caption.trim().slice(0, 80) : null, +b).run();
+      return json({ ok: true });
+    }
   }
   if (m === 'GET' && a === 'orig' && env.IMG) {
     const o = await env.IMG.get(`orig/${String(b).replace(/[^a-f0-9-]/gi, '')}`);

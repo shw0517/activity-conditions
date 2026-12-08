@@ -1,6 +1,7 @@
 // '같이 만들기' 화면: 공지·업데이트(운영자) · 오류·피드백 게시판 · 제보하기(운영자에게만 감).
 // 글쓰기는 본문 하나만 필수. 닉네임·비밀번호·사진은 원하는 사람만. 서버는 Cloudflare Pages Functions(/api/*) + D1 + R2.
 // 서버가 아직 준비 안 됐으면(설정 전) '준비 중'으로 보인다.
+import { waitingTeaser } from './waiting.js?v=20261208162827';
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const BOARDS = [['notice', '공지·업데이트', 'megaphone-simple'], ['free', '자유게시판', 'chats-circle'], ['trip', '다녀왔어요', 'map-pin-line'], ['feedback', '오류·피드백', 'bug-beetle']];
 export const BOARD_IDS = BOARDS.map(b => b[0]);
@@ -35,6 +36,7 @@ export function renderTogether(main, { icon, board = 'free', compact = false }) 
   main.innerHTML = `
     ${compact ? '' : `<section class="tg-hero"><div class="tg-hl"><p class="tg-open">${icon('lock-open')}누구나 로그인 없이 바로 쓸 수 있어요</p><p class="tg-intro">${esc(INTRO)}</p><button type="button" class="linkish tg-morebtn" data-more aria-expanded="false">더 보기</button></div>
       <div class="tg-cta"><button class="tg-btn" data-tip>${icon('paper-plane-tilt')}제보하기</button><button class="tg-btn primary" data-write>${icon('pencil-simple-line')}글쓰기</button></div></section>`}
+    <div class="tg-wait"></div>
     <nav class="tg-tabs" role="tablist">${BOARDS.map(([id, n, ic]) => `<a role="tab" href="#/together/${id}" class="${id === board ? 'on' : ''}" aria-selected="${id === board}">${icon(ic)}${n}</a>`).join('')}</nav>
     <div class="tg-list" aria-live="polite"><p class="tg-empty">불러오는 중…</p></div>
     <p class="tg-rules"><a href="#/together/rules">이용 규칙 · 개인정보 처리방침</a></p>`;
@@ -44,8 +46,9 @@ export function renderTogether(main, { icon, board = 'free', compact = false }) 
   main.querySelector('[data-tip]')?.addEventListener('click', () => openWrite(main, { kind: 'tip', board, icon }));
   main.querySelector('[data-write]')?.addEventListener('click', () => openWrite(main, { kind: 'post', board, icon }));
   load(main, board, icon);
+  const wt = main.querySelector('.tg-wait'); if (wt) waitingTeaser(wt, icon);
 }
-export const openWrite = (main, { kind, board, icon }) => openForm(main, { kind, board: board === 'notice' ? 'free' : board, icon });
+export const openWrite = (main, { kind, board, icon, place }) => openForm(main, { kind, board: board === 'notice' ? 'free' : board, icon, place });
 
 // 글 제목: 첫 줄(길면 말줄임은 CSS가)
 const firstLine = t => String(t || '').split('\n').find(x => x.trim()) || '';
@@ -97,14 +100,15 @@ function showPost(main, p, board, icon) {
   });
 }
 
-function openForm(main, { kind, board, icon }) {
+function openForm(main, { kind, board, icon, place: givenPlace }) {
   main.querySelector('.tg-form')?.remove();
-  const tip = kind === 'tip';
+  const photoMode = kind === 'photo', tip = kind === 'tip' || photoMode;   // 사진 보내기 = 장소에 붙는 제보(승인되면 그 장소 갤러리에 이름과 함께)
   const f = document.createElement('form'); f.className = 'tg-form panel';
-  f.innerHTML = `<h2>${tip ? '제보하기' : `글쓰기 · ${(BOARDS.find(b => b[0] === board) || BOARDS[1])[1]}`}</h2>
-    ${tip ? '<p class="tg-note">운영자에게만 전달되고 게시판에는 올라가지 않습니다.</p>' : ''}
-    <textarea name="body" rows="5" required maxlength="4000" placeholder="${tip ? '하고 싶은 말을 편하게 적어 주세요' : HINT[board] || HINT.free}"></textarea>
-    <label class="tg-file">${icon('image')}<span>사진 ${tip ? '(여러 장 가능)' : '(선택)'}</span><input type="file" name="photo" accept="image/*" ${tip ? 'multiple' : ''}></label>
+  f.innerHTML = `<h2>${photoMode ? '사진 보내기' : tip ? '제보하기' : `글쓰기 · ${(BOARDS.find(b => b[0] === board) || BOARDS[1])[1]}`}</h2>
+    ${photoMode ? '<p class="tg-note">직접 찍은 사진을 보내 주시면 확인 후 이 포인트 사진으로 이름과 함께 실립니다.</p>' : tip ? '<p class="tg-note">운영자에게만 전달되고 게시판에는 올라가지 않습니다.</p>' : ''}
+    ${photoMode ? '' : `<textarea name="body" rows="5" required maxlength="4000" placeholder="${tip ? '하고 싶은 말을 편하게 적어 주세요' : HINT[board] || HINT.free}"></textarea>`}
+    <label class="tg-file${photoMode ? ' big' : ''}">${icon('image')}<span>${photoMode ? '사진 고르기 (여러 장 가능)' : `사진 ${tip ? '(여러 장 가능)' : '(선택)'}`}</span><input type="file" name="photo" accept="image/*" ${tip ? 'multiple' : ''}></label>
+    ${photoMode ? '<input name="credit" maxlength="30" placeholder="사진에 표시할 이름 (비우면 \'방문자\')"><input name="caption" maxlength="80" placeholder="어떤 장면인지 한 줄 (선택)">' : ''}
     <label class="tg-consent" hidden><input type="checkbox" name="consent"> 제가 찍은 사진이고, GONOGO에 이름과 함께 게시하는 데 동의해요. 언제든 내려달라고 할 수 있어요.</label>
     <details class="tg-more"><summary>${tip ? '답장 받을 연락처 (선택)' : '닉네임·비밀번호 (선택)'}</summary>
       ${tip ? '<input name="contact" maxlength="120" placeholder="이메일 등. 비워 두어도 됩니다">' : '<input name="nick" maxlength="20" placeholder="닉네임 (비우면 손님)"><input name="pw" type="password" maxlength="40" placeholder="비밀번호 (글 지우기·닉네임 지키기용)">'}</details>
@@ -113,35 +117,38 @@ function openForm(main, { kind, board, icon }) {
     <p class="tg-msg" role="status"></p>`;
   // 붙일 장소: 장소 화면에서 열었으면 그 장소. 아니면 '다녀왔어요'에서만 마지막에 본 장소를 제안. 칩으로 보여 주고 지울 수 있게.
   const hashPlace = (location.hash.match(/#\/(?:map\/p|detail|place)\/([^/?]+)/) || [])[1];
-  let place = hashPlace ? decodeURIComponent(hashPlace) : (!tip && board === 'trip' ? (sessionStorage.getItem('ac:lastPlace') || '') : '');
+  let place = givenPlace || (hashPlace ? decodeURIComponent(hashPlace) : (!tip && board === 'trip' ? (sessionStorage.getItem('ac:lastPlace') || '') : ''));
   const pname = place && window.__placeName?.(place);
   if (!pname) place = '';
   if (place) {
     const chip = document.createElement('p'); chip.className = 'tg-place';
     chip.innerHTML = `${icon('map-pin-line')}<span>붙일 장소: <b>${esc(pname)}</b></span><button type="button" class="linkish" aria-label="장소 빼기">${icon('x')}</button>`;
     chip.querySelector('button').onclick = () => { place = ''; chip.remove(); };
-    f.querySelector('textarea').after(chip);
+    (f.querySelector('textarea') || f.querySelector('h2')).after(chip);
   }
   const hero = main.querySelector('.tg-hero'); if (hero) hero.after(f); else main.prepend(f);
   f.scrollIntoView?.({ block: 'start' });
-  f.querySelector('textarea').focus();
+  f.querySelector('textarea')?.focus();
   const file = f.querySelector('[name=photo]'), consent = f.querySelector('.tg-consent');
   file.onchange = () => { consent.hidden = !file.files.length; f.querySelector('.tg-file span').textContent = file.files.length ? `사진 ${file.files.length}장` : `사진 ${tip ? '(여러 장 가능)' : '(선택)'}`; };
   f.querySelector('[data-cancel]').onclick = () => f.remove();
   f.onsubmit = async e => {
     e.preventDefault();
     const msg = f.querySelector('.tg-msg'), btn = f.querySelector('[type=submit]');
+    if (photoMode && !file.files.length) { msg.textContent = '보낼 사진을 골라 주세요.'; return; }
+    if (photoMode && !place) { msg.textContent = '어느 포인트 사진인지 알 수 없어요. 포인트 화면에서 다시 열어 주세요.'; return; }
     if (file.files.length && !f.consent.checked) { msg.textContent = '사진을 올리려면 동의에 체크해 주세요.'; return; }
     btn.disabled = true; msg.textContent = '보내는 중…';
     try {
       const token = await tsToken(f.querySelector('.tg-ts'));
       const imgs = []; for (const x of [...file.files].slice(0, tip ? 6 : 1)) imgs.push(await upload(x));
-      const payload = { body: f.body.value, imgs, token, dev: devId(), lang: window.__lang || 'ko', place };
+      const payload = { body: f.body?.value || (photoMode ? `[사진 보내기] ${f.caption.value || ''}`.trim() : ''), imgs, token, dev: devId(), lang: window.__lang || 'ko', place, consent: !!f.consent.checked };
+      if (photoMode) Object.assign(payload, { credit: f.credit.value, caption: f.caption.value });
       if (tip) payload.contact = f.contact.value; else Object.assign(payload, { board, nick: f.nick.value, pw: f.pw.value });
       const r = await fetch(tip ? '/api/tip' : '/api/posts', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload) });
       const j = await r.json().catch(() => ({}));
       if (!r.ok) throw new Error(j.error || '보내지 못했습니다');
-      msg.textContent = tip ? '고맙습니다! 운영자에게 전달됐어요.' : '올렸어요.';
+      msg.textContent = photoMode ? '고맙습니다! 확인 후 이 포인트 사진으로 실립니다.' : tip ? '고맙습니다! 운영자에게 전달됐어요.' : '올렸어요.';
       setTimeout(() => { f.remove(); if (!tip) location.hash = `#/together/${board}`; }, 900);
       if (!tip) setTimeout(() => window.dispatchEvent(new HashChangeEvent('hashchange')), 950);
     } catch (err) { msg.textContent = err.message || '보내지 못했습니다'; btn.disabled = false; }
