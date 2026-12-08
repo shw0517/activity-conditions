@@ -30,9 +30,9 @@ const RENAME = {
   sea_level_height_msl: 'tide',
 };
 
-export const SOURCE_CREDIT = { text: 'Weather data by Open-Meteo.com', url: 'https://open-meteo.com/' };
+export const SOURCE_CREDIT = { text: 'Weather data by Open-Meteo.com · Marine: E.U. Copernicus Marine Service Information', url: 'https://open-meteo.com/' };
 // 대기질(미세먼지·연무)은 CAMS 자료다. Open-Meteo 이용 조건: CAMS와 Open-Meteo를 함께 밝힌다.
-export const AIR_CREDIT = { text: 'Air quality: Copernicus Atmosphere Monitoring Service (CAMS) via Open-Meteo', url: 'https://open-meteo.com/en/docs/air-quality-api' };
+export const AIR_CREDIT = { text: 'Air quality: Copernicus Atmosphere Monitoring Service (CAMS)', url: 'https://atmosphere.copernicus.eu/' };
 // 예보 모델끼리 맞는지 비교(같은 시각에 모델마다 값이 얼마나 다른지)
 const MODELS = [['ecmwf_ifs025', 'ECMWF'], ['gfs_seamless', 'GFS'], ['icon_seamless', 'ICON']];
 
@@ -60,10 +60,16 @@ export async function fetchConditions(place) {
 
   const aUrl = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${place.lat}&longitude=${place.lon}&timezone=auto&forecast_days=5&hourly=pm10,pm2_5,aerosol_optical_depth`;
   const eUrl = `https://api.open-meteo.com/v1/forecast?${base}&wind_speed_unit=ms&hourly=wind_speed_10m,precipitation,cloud_cover&models=${MODELS.map(x => x[0]).join(',')}`;
+  // 등록 장소: 바다(Copernicus Marine)·대기질(CAMS)은 GONOGO 서버가 하루 한 번 받아 둔 값을 쓴다(같은 원자료, Open-Meteo 호출 줄이기).
+  // 날씨(기온·바람·비)는 실측 채점이 끝날 때까지 Open-Meteo 그대로.
+  const reg = !place.custom && place.id && !String(place.id).startsWith('pt:');
+  const own = reg ? await fetch(`/api/wx?id=${encodeURIComponent(place.id)}`).then(r => (r.ok ? r.json() : null)).catch(() => null) : null;
+  const fresh = (x, ahead) => x?.times?.length && x.v && x.times[x.times.length - 1] > Date.now() + ahead;
+  const ownM = fresh(own?.marine, 48 * 3600e3) ? own.marine : null, ownA = fresh(own?.air, 24 * 3600e3) ? own.air : null;
   const [w, m, aq, ens] = await Promise.all([
     getJSON(wUrl),
-    place.sea === false ? Promise.resolve(null) : getJSON(mUrl).catch(() => null),
-    getJSON(aUrl).catch(() => null),
+    place.sea === false || ownM ? Promise.resolve(null) : getJSON(mUrl).catch(() => null),
+    ownA ? Promise.resolve(null) : getJSON(aUrl).catch(() => null),
     getJSON(eUrl).catch(() => null),
   ]);
 
@@ -89,6 +95,13 @@ export async function fetchConditions(place) {
   const align = (src, keyMap) => { if (!src?.hourly) return; const idx = new Map(src.hourly.time.map((t, i) => [parseLocal(t, src.utc_offset_seconds), i]));
     for (const [k, name] of keyMap) { const a = src.hourly[k]; if (!a) continue; v[name] = times.map(ms => { const i = idx.get(ms); return i === undefined ? null : a[i]; }); } };
   align(aq, [['pm10', 'pm10'], ['pm2_5', 'pm25'], ['aerosol_optical_depth', 'aod']]);
+  const alignOwn = (src, keys, step) => {   // 서버 값(UTC ms 칸) → 날씨 시간 칸. 3시간 값은 가까운 칸으로
+    const idx = new Map(src.times.map((t, i) => [t, i]));
+    for (const k of keys) { const a = src.v[k]; if (!a) continue;
+      v[k] = times.map(ms => { let i = idx.get(ms); for (let d = 1; i === undefined && d < step; d++) i = idx.get(ms - d * 3600e3) ?? idx.get(ms + d * 3600e3); return i === undefined || a[i] == null ? null : a[i]; }); }
+  };
+  if (ownM) alignOwn(ownM, ['wave', 'waveDir', 'wavePeriod', 'swell', 'swellDir', 'swellPeriod', 'sst', 'current', 'currentDir', 'tide'], 1);
+  if (ownA) alignOwn(ownA, ['pm10', 'pm25', 'aod'], 3);
   const models = [];
   for (const [id, name] of MODELS) {
     if (!ens?.hourly?.[`wind_speed_10m_${id}`]) continue;
@@ -100,6 +113,6 @@ export async function fetchConditions(place) {
   return {
     sea, times, offset, timezone: w.timezone, fetchedAt: Date.now(), source: 'Open-Meteo',
     grid: { lat: w.latitude, lon: w.longitude, seaLat: m?.latitude, seaLon: m?.longitude },
-    v, models, air: !!aq?.hourly, elevation: w.elevation,
+    v, models, air: !!ownA || !!aq?.hourly, elevation: w.elevation, marineSrc: ownM ? 'cmems' : m?.hourly ? 'open-meteo' : null, airSrc: ownA ? 'cams' : aq?.hourly ? 'open-meteo' : null,
   };
 }
