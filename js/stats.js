@@ -3,7 +3,9 @@
 const today = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
 const local = /^(localhost|127\.|\[::1\])|\.localhost$/.test(location.hostname);
 // 운영자 기기 빼기: 스튜디오의 '이 기기 통계에서 빼기' 또는 주소에 ?nostat=1 (?nostat=0 이면 다시 셈)
-const off = (() => { try { const q = new URLSearchParams(location.search).get('nostat'); if (q != null) localStorage.setItem('ac:nostat', q === '0' ? '0' : '1'); return localStorage.getItem('ac:nostat') === '1'; } catch { return false; } })();
+try { const q = new URLSearchParams(location.search).get('nostat'); if (q != null) localStorage.setItem('ac:nostat', q === '0' ? '0' : '1'); } catch { /* */ }
+// 보낼 때마다 다시 읽는다: 이미 열려 있던 창도 스튜디오에서 '빼기'를 누른 순간부터 안 센다(전에는 창을 연 순간 값으로 굳어 있었다)
+const isOff = () => { try { return localStorage.getItem('ac:nostat') === '1'; } catch { return false; } };
 // ?nostat=1 / ?nostat=0 로 열었을 때 바뀐 걸 눈으로 알 수 있게 잠깐 알림
 try {
   const q = new URLSearchParams(location.search).get('nostat');
@@ -17,7 +19,7 @@ try {
 // 방문 번호: 이 창(탭)에서만 쓰는 무작위 번호. 한 방문의 신호를 한 줄로 묶는 데만 쓰고, 창을 닫으면 사라진다.
 const VID = (() => { try { let v = sessionStorage.getItem('ac:vid'); if (!v) { v = [...crypto.getRandomValues(new Uint8Array(6))].map(b => b.toString(16).padStart(2, '0')).join(''); sessionStorage.setItem('ac:vid', v); } return v; } catch { return ''; } })();
 export function hit(keys, extra) {
-  if (local || off || !keys.length) return;
+  if (local || isOff() || !keys.length) return;
   const body = JSON.stringify({ k: keys, ...extra, ...(VID ? { v: VID } : {}) });
   try { if (navigator.sendBeacon?.('/api/hit', new Blob([body], { type: 'text/plain' }))) return; } catch { /* */ }
   try { fetch('/api/hit', { method: 'POST', body, keepalive: true }).catch(() => {}); } catch { /* */ }
