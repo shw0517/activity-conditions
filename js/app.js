@@ -1357,6 +1357,45 @@ async function mountDetail(root, p, a) {
   ];
   const host = root;
   host.style.display = 'contents';
+  // 시안(12-09): 상세 아래를 질문별 탭 3개로 — 예보(언제 가나)·준비(뭘 챙기나)·이곳(어떤 곳인가). 판정·날짜는 위에 그대로.
+  // 부나켄 일대만 켠다(주소에 ?p3 를 붙이면 다른 장소도). 확정되면 모든 장소에 적용.
+  const P3 = p.id === 'bunaken-area' || /[?&]p3\b/.test(location.search);
+  let t3 = 'fc';
+  const proto3 = () => {
+    const dl = host.querySelector('.dl'), dr = host.querySelector('.dr'); if (!dl || !dr) return;
+    root.classList.add('p3'); root.dataset.t3 = t3;
+    host.querySelector('nav.panes')?.remove();
+    const T = [['fc', '예보', 'cloud-sun', '언제 가면 되나'], ['prep', '준비', 'backpack', '뭘 챙기나'], ['here', '이곳', 'map-pin', '어떤 곳인가']];
+    const anchor = document.createElement('div'); anchor.className = 'p3anchor'; anchor.dataset.g3 = 'all';
+    const nav = document.createElement('nav'); nav.className = 'p3tabs'; nav.dataset.g3 = 'all'; nav.setAttribute('role', 'tablist'); nav.setAttribute('aria-label', '이 장소 보기');
+    nav.innerHTML = T.map(([id, n, ic, q]) => `<button role="tab" data-t3="${id}" aria-selected="${t3 === id}" class="${t3 === id ? 'on' : ''}"><span>${icon(ic)}<b>${n}</b></span><small>${q}</small></button>`).join('');
+    const g = (el, k) => { if (!el) return; el.dataset.g3 = k; if (k !== 'fc') el.removeAttribute('data-pane'); };
+    // 이곳: 사진·사진 묻기·볼거리/시기·바다 단면·현장 지도·현장 영상
+    [...dr.querySelectorAll(':scope > .pm-hero, :scope > .pm-ask, :scope > .pm-ask-link')].forEach(el => g(el, 'here'));
+    ['#slot-beach', '#slot-map', '#slot-cam'].forEach(id => g(host.querySelector(id)?.parentElement, 'here'));
+    const tags = dl.querySelector(':scope > .d-tags');
+    // 준비: 규정·안전·장비·계산·촬영 설정
+    const rules = dr.querySelector(':scope > .rules'); g(rules, 'prep');
+    const safe = document.createElement('div'); safe.innerHTML = safetyPanel(p, a); const safeEl = safe.firstElementChild;
+    const gear = dr.querySelector('[data-k="gear"]'); let gearSec = null;
+    if (gear) { gearSec = document.createElement('section'); gearSec.className = 'figs'; gearSec.appendChild(gear); g(gearSec, 'prep'); }
+    [...dr.querySelectorAll(':scope > [data-pane="sim"], :scope > [data-pane="shoot"]')].forEach(el => g(el, 'prep'));
+    [...dr.querySelectorAll(':scope > .pt-note')].forEach(el => g(el, 'all'));
+    // 예보: 쉽게/자세히·쉬운 설명·알림 신청 + 근거·시간표·시간별 값(나머지 전부)
+    const fc = [...dl.querySelectorAll(':scope > .ez-toggle, :scope > .profile, :scope > .easy, :scope > .want')];
+    dr.prepend(anchor, nav, ...fc);
+    if (tags) { g(tags, 'here'); const h0 = dr.querySelector(':scope > .pm-ask, :scope > .pm-ask-link, :scope > .pm-hero'); h0 ? h0.after(tags) : nav.after(tags); }
+    const firstPrep = rules || nav; if (safeEl) { g(safeEl, 'prep'); (rules ? rules.after(safeEl) : fc.length ? fc[fc.length - 1].after(safeEl) : nav.after(safeEl)); }
+    if (gearSec) (safeEl || firstPrep).after(gearSec);
+    [...dr.children].forEach(el => { if (!el.dataset.g3) g(el, 'fc'); });
+    nav.querySelectorAll('[data-t3]').forEach(b => b.onclick = () => {
+      t3 = b.dataset.t3; root.dataset.t3 = t3;
+      nav.querySelectorAll('[data-t3]').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', x === b); });
+      let y = 0; for (let e = anchor; e; e = e.offsetParent) y += e.offsetTop;
+      if (window.scrollY > y - 60) window.scrollTo({ top: y - 60 });
+      requestAnimationFrame(() => { skyCtl?.resize(); mapCtl?.resize(); });
+    });
+  };
 
   let rendered = false, rendered2 = false, beachHtml = null;
   // anchor: 누른 줄(날짜 줄·시간 막대·쉽게/자세히·기준). 다시 그린 뒤에도 그 줄이 화면의 같은 높이에 있게 한다
@@ -1407,7 +1446,7 @@ async function mountDetail(root, p, a) {
       ${(() => { const past = (store.get(`log:${a.id}`) || []).filter(e => e.place === p.id).slice(-3).reverse();
         return past.length ? `<section class="panel" data-pane="why"><div class="panel-h"><h2>이 장소 내 기록</h2><small>지난번 조건과 비교</small></div>
           <ul class="list">${past.map(e => `<li><div class="row"><span class="txt"><b>${esc(e.title)}</b><small>${esc(e.detail)}</small>${e.cond ? `<small class="cond">${esc(e.cond)}</small>` : ''}</span></div></li>`).join('')}</ul></section>` : ''; })()}
-      ${(() => { const sun = a.id !== 'astrophoto' ? sunPanel(day, data, pl) : '', gear = gearPanel(a, data, day, h); return sun || gear ? `<section class="figs two" data-pane="why">${gear}${sun}</section>` : ''; })()}
+      ${(() => { const sun = a.id !== 'astrophoto' ? sunPanel(day, data, pl) : '', gear = gearPanel(a, data, day, h).replace('<figure', '<figure data-k="gear"'); return sun || gear ? `<section class="figs two" data-pane="why">${gear}${sun}</section>` : ''; })()}
       <div data-pane="map"><div id="slot-map"></div></div>
       <div data-pane="cam"><div id="slot-cam"></div></div>
       <div data-pane="why"><div id="slot-beach"></div></div>
@@ -1433,6 +1472,7 @@ async function mountDetail(root, p, a) {
       host.querySelectorAll('[data-pane-btn]').forEach(b => { b.classList.toggle('on', b.dataset.paneBtn === pane); b.setAttribute('aria-selected', b.dataset.paneBtn === pane); });
       requestAnimationFrame(() => { skyCtl?.resize(); mapCtl?.resize(); });
     };
+    if (P3) proto3();
     wirePhotos(host, media); wireAsk(host, p.id); wireNotify(host, p); wireFav(host, p);
     { const dt = host.querySelector('.d-title'), bt = document.querySelector('header.bar .title');
       if (dt && bt && 'IntersectionObserver' in window) { root.__dtObs?.disconnect(); root.__dtObs = new IntersectionObserver(([e]) => bt.classList.toggle('ghost', e.isIntersecting), { rootMargin: '-60px 0px 0px 0px' }); root.__dtObs.observe(dt); } }
@@ -1762,6 +1802,54 @@ const sunPanel = (day, data, pl) => {
     <div><dt>일몰</dt><dd>${f(t.sunset)}</dd></div><div><dt>어두워짐(시민 박명 끝)</dt><dd>${f(t.civilDusk)}</dd></div>
     ${len ? `<div><dt>낮 길이</dt><dd>${Math.floor(len)}시간 ${Math.round((len % 1) * 60)}분</dd></div>` : ''}</dl></figure>`;
 };
+// 안전 묶음(시안 12-09): 가장 가까운 챔버·응급실·긴급번호·비행 전 대기·현지어 문장. 자료는 장소(지역)별로 사람이 확인해 넣는다.
+const SAFETY_SULUT = {   // 북술라웨시(부나켄·마나도·렘베). 2026-12-09 조사, 출처마다 확인 정도를 적는다
+  checked: '2026.12.9', lang: '인도네시아어', langCode: 'id',
+  emergency: [
+    { k: '긴급(통합)', n: '112', note: '마나도 시내 작동 보도 있음, 섬에서는 확인 안 됨', src: 'https://rri.co.id/manado/regional/2613487/respon-cepat-112110-polisi-evakuasi-warga-di-pakowa' },
+    { k: '구급차', n: '118', note: '또는 119', src: 'https://www.indonesia.travel/au/en/general-information/staying-safe-in-indonesia' },
+    { k: '해상 구조', n: '115', note: '수색구조청(BASARNAS)', src: 'https://www.indonesia.travel/au/en/general-information/staying-safe-in-indonesia' },
+    { k: 'DAN 인도네시아', n: '021-5085-8719', note: '다이빙 사고 상담(인도네시아어 팀)', src: 'https://world.dan.org/?p=33065' },
+    { k: 'DAN 국제 24시간', n: '+1-919-684-9111', note: '회원이 아니어도 상담', src: 'https://jakarta.diplo.de/blob/2641256/57a6169e709a6e41304417b0c38b75a4/liste-ueberdruckkammern-in-indonesien-data.pdf' },
+  ],
+  chambers: [
+    { name: 'RS Bhayangkara Manado', tel: '0431-840455', where: '마나도 시내', conf: '독일대사관 목록(2026.11)에 있음 · 지금 가동하는지는 확인 안 됨', src: 'https://jakarta.diplo.de/blob/2641256/57a6169e709a6e41304417b0c38b75a4/liste-ueberdruckkammern-in-indonesien-data.pdf' },
+    { name: 'Siloam Hospitals Manado', tel: '0431-7290900', where: '마나도 시내', conf: '2018년 도입 보도 · 가동 확인 안 됨', src: 'https://beritamanado.com/fasilitas-pelayanan-baru-siloam-hospitals-manado-perkenalkan-hyperbaric-oxigen-therapy' },
+    { name: 'Kasih Ibu Saba (발리)', tel: '+62 361 3003028', where: '발리 기냐르', travel: '비행기 필요', conf: '다인용 · 24시간 응급 표기', src: 'https://jakarta.diplo.de/blob/2641256/57a6169e709a6e41304417b0c38b75a4/liste-ueberdruckkammern-in-indonesien-data.pdf' },
+  ],
+  hospitals: [
+    { name: 'Siloam Hospitals Manado', tel: '0431-7290900', where: '마나도 시내', conf: '24시간 응급실 안내(날짜 불명)', src: 'https://manado.antaranews.com/berita/225123/layanan-ambulans-gratis-dan-call-center-1500-911--siloam-hospital-manado' },
+    { name: 'RSUP Prof. Dr. R. D. Kandou', where: '말랄라양', conf: '지역 거점 병원 · 전화번호가 출처마다 달라 비워 둠', src: 'https://keslan.kemkes.go.id/rumahsakit/profile/YjUvL1ptQXFkZkJBYjNCOU5XdDQvZz09' },
+  ],
+  travel: [
+    { k: '부나켄 → 마나도 항구', v: '배로 약 30~60분', src: 'https://www.indonesia.travel/au/en/destinations/sulawesi/bunaken' },
+    { k: '렘베(비퉁) → 마나도', v: '차로 약 1~1.5시간', src: 'https://www.padi.com/diving-in/lembeh/' },
+  ],
+  phrases: [
+    { t: 'Saya alergi udang. Tolong jangan pakai udang, ebi, terasi, atau kaldu udang.', ko: '새우 알러지가 있어요. 새우, 말린 새우, 새우젓(트라시), 새우 국물을 넣지 말아 주세요.' },
+    { t: 'Tolong panggil ambulans!', ko: '구급차를 불러 주세요!' },
+    { t: 'Di mana rumah sakit terdekat?', ko: '가장 가까운 병원이 어디예요?' },
+    { t: 'Saya penyelam. Mungkin saya kena penyakit dekompresi.', ko: '저는 다이버예요. 감압병일 수 있어요.' },
+  ],
+};
+const SAFETY = { 'bunaken-area': SAFETY_SULUT, bunaken: SAFETY_SULUT, 'manado-bay': SAFETY_SULUT, 'lembeh-strait': SAFETY_SULUT };
+const NOFLY_SRC = 'https://dan.org/health-medicine/health-resources/diseases-conditions/flying-after-diving/';
+function safetyPanel(p, a) {
+  if (!['diving', 'scuba'].includes(a.id)) return '';
+  const s = SAFETY[p.id];
+  const row = (k, v, src, note) => `<li><b>${k}</b><span>${v}${src ? ` <a href="${esc(src)}" target="_blank" rel="noopener">출처</a>` : ''}</span>${note ? `<small>${note}</small>` : ''}</li>`;
+  const tel = n => `<a class="tel" href="tel:${esc(String(n).replace(/[^0-9+]/g, ''))}">${esc(n)}</a>`;
+  return `<section class="panel safety"><div class="panel-h"><h2>${icon('first-aid-kit')}안전 묶음</h2><small>${s?.checked ? `확인 ${esc(s.checked)} · ` : ''}떠나기 전에 저장해 두세요</small></div>
+    ${s ? `<ul class="sf">
+      ${(s.emergency || []).map(e => row(esc(e.k), tel(e.n), e.src, esc(e.note || ''))).join('')}
+      ${(s.chambers || []).map(c => row('감압챔버', `${esc(c.name)}${c.tel ? ` · ${tel(c.tel)}` : ''}`, c.src, esc([c.where, c.travel, c.conf].filter(Boolean).join(' · ')))).join('')}
+      ${(s.hospitals || []).map(c => row('응급실', `${esc(c.name)}${c.tel ? ` · ${tel(c.tel)}` : ''}`, c.src, esc([c.where, c.travel, c.conf].filter(Boolean).join(' · ')))).join('')}
+      ${(s.travel || []).map(t => row('가는 시간', `${esc(t.k)} · ${esc(t.v)}`, t.src)).join('')}
+    </ul>` : '<p class="sf-wait">이 지역 응급실·챔버 연락처는 아직 확인 중입니다.</p>'}
+    <ul class="sf">${row('비행기 타기 전', '무감압 다이빙 1회 뒤 최소 12시간, 여러 번·여러 날이면 최소 18시간', NOFLY_SRC, '감압 다이빙을 했다면 더 길게. 높은 산길(고도)도 같은 이유로 주의')}</ul>
+    ${s?.phrases ? `<details class="sf-ph"><summary>${icon('translate')}현지어 문장 <small>${esc(s.lang)} · 화면을 보여 주세요</small></summary><ul>${s.phrases.map(x => `<li><b lang="${esc(s.langCode || '')}">${esc(x.t)}</b><small>${esc(x.ko)}</small></li>`).join('')}</ul><p class="sf-note">번역은 아직 현지인 확인 전입니다.</p></details>` : ''}
+    <p class="sf-note">응급이면 먼저 현지 긴급번호. 챔버는 가기 전에 전화로 받아 주는지 확인하세요.</p></section>`;
+}
 // 내 장비 기준: 등록한 장비 사양과 지금 값을 나란히. 없으면 넣는 곳을 알려 준다.
 const gearPanel = (a, data, day, h) => {
   const v = data.v, i = h.i, f1 = x => (x == null ? '-' : (Math.round(x * 10) / 10));
