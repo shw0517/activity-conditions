@@ -488,6 +488,8 @@ figcaption { padding-right: 32px; }
   /* 탭은 모든 화면에서 같은 자리(오른쪽 위 둥근 칸). 지도·다른 화면을 오갈 때 탭이 옮겨 다니며 버벅이던 것(12-09) */
   .tabbar { order: 1; position: fixed; top: calc(8px + env(safe-area-inset-top)); right: 16px; left: auto; bottom: auto; z-index: 60; width: auto; max-width: none; margin: 0; display: flex; gap: 4px; padding: 0 6px; border: 1px solid var(--line); border-radius: 12px; background: var(--glass, var(--bg)); backdrop-filter: blur(14px); }
   .bar { padding-right: calc(var(--tabw, 440px) + 28px); }
+  /* 오른쪽 탭 때문에 제목 칸이 좁아져 가운데 정렬이 왼쪽으로 쏠려 보였다 → 넓은 화면은 뒤로 단추 옆 왼쪽 정렬 */
+  .bar .title { text-align: left; }
   .tabbar a { display: flex; align-items: center; gap: 6px; padding: 10px 14px; font-size: var(--fs-sm); border-bottom: 2px solid transparent; }
   .tabbar a .ph { font-size: 18px; }
   .tabbar a.on { border-bottom-color: var(--accent); }
@@ -2027,3 +2029,31 @@ header.bar .title.ghost { opacity: 0; pointer-events: none; }
 .hs-nowline { margin: -4px 0 10px; font-size: var(--fs-xs); color: var(--fg-3); }
 .hs-nowline::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; background: var(--c, var(--fg-3)); }
 .hs-nowline[data-lv="0"] { --c: var(--go, #2fbf71); } .hs-nowline[data-lv="1"] { --c: var(--ok, #c9b33a); } .hs-nowline[data-lv="2"] { --c: var(--warn, #e08a2b); } .hs-nowline[data-lv="3"] { --c: var(--bad, #e0533d); }
+
+/* 장소 단추 묶음(즐겨찾기 → 알림 → 길찾기 → 공유): 지도 카드·상세·조건 어디서나 같은 모양·같은 순서 */
+.pacts { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
+.pacts .pa { display: inline-grid; place-items: center; width: 36px; height: 36px; margin: 0; padding: 0; border-radius: 999px; border: 1px solid var(--line-strong); background: transparent; color: var(--fg-2); cursor: pointer; list-style: none; vertical-align: middle; }
+.pacts .pa .ph { font-size: 18px; color: inherit; }
+.pacts .pa:hover { color: var(--fg); background: var(--surface-2); }
+.pacts .pa-fav.on { color: #f5b400; border-color: color-mix(in srgb, #f5b400 45%, transparent); background: color-mix(in srgb, #f5b400 14%, transparent); }
+.pacts .pa-bell.on { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 45%, transparent); background: color-mix(in srgb, var(--accent) 14%, transparent); }
+.pacts .pa-nav { position: relative; display: block; }
+.pacts .pa-nav summary.pa { height: 36px; padding: 0; border-radius: 999px; font-weight: 400; }
+.pacts .pa-nav[open] summary.pa { border-color: var(--accent); color: var(--accent); }
+.pacts .pa-nav > div { top: calc(100% + 6px); bottom: auto; left: auto; right: 0; }
+/* 지도 카드: 첫 줄(종목·좌표) 오른쪽에 단추 묶음, 이름은 아래 줄 전체 폭 */
+.hs-t:has(> .pacts) { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 8px; align-items: center; }
+.hs-t:has(> .pacts) > * { grid-column: 1 / -1; }
+.hs-t:has(> .pacts) > .eyebrow { grid-column: 1; grid-row: 1; min-width: 0; margin-bottom: 0; }
+.hs-t > .pacts { grid-column: 2; grid-row: 1; }
+/* 상세: 이름 오른쪽에 단추 묶음. 이름이 길면 이름 칸만 줄바꿈 */
+.d-title { display: flex; align-items: flex-start; gap: 12px; }
+.d-title .d-tt { flex: 1 1 auto; min-width: 0; }
+.d-title .pacts { margin-top: 1px; }
+@media (max-width: 420px) { .pacts { gap: 4px; } .pacts .pa { width: 34px; height: 34px; } .pacts .pa-nav summary.pa { height: 34px; } }
+/* 조건 화면: 위 장소 칸에 이름·단추가 이미 있으니 아래 상세의 이름 줄은 숨긴다(이름·별이 두 번 나오던 것) */
+#nowbox .d-title { display: none; }
+#cpacts .pacts { display: inline-flex; margin-left: 10px; vertical-align: middle; }
+.cp-name:has(#cpacts .pacts) { display: flex; flex-wrap: wrap; align-items: center; column-gap: 10px; row-gap: 8px; }
+.cp-name:has(#cpacts .pacts) > b { min-width: 0; }
+#cpacts .pacts { margin-left: 0; }

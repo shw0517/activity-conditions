@@ -15,7 +15,7 @@ import { diagram } from './ui/diagrams.js?v=20261209053903';
 import { motionPanel, startMotion } from './ui/motion.js?v=20261209053903';
 import { mountHome, judgeFrom } from './ui/home.js?v=20261209053903';
 import { startTour } from './ui/tour.js?v=20261209053903';
-import { metaPills, statusBanner, noJudge, navLinks } from './ui/pointmeta.js?v=20261209053903';
+import { metaPills, statusBanner, noJudge, placeActs } from './ui/pointmeta.js?v=20261209053903';
 import { climOf, getTrip, tripLine } from './engine/climate.js?v=20261209053903';
 import { mediaOf, heroHtml, wirePhotos, tagsHtml, askHtml, wireAsk } from './ui/placemedia.js?v=20261209053903';
 import { EASY_ALL, EASY_PILOT, easyCard } from './ui/easy.js?v=20261209053903';
@@ -25,7 +25,7 @@ import { dayWx, wxCell, wxTiles } from './engine/wx.js?v=20261209053903';
 import { renderTogether, renderRules, BOARD_IDS } from './ui/together.js?v=20261209053903';
 import { renderWaiting, markWaiting } from './ui/waiting.js?v=20261209053903';
 import { pageHit, placeHit, hit } from './stats.js?v=20261209053903';
-import { notifyHtml, wireNotify } from './ui/notify.js?v=20261209053903';
+import { notifyHtml, wireNotify, bellBtn } from './ui/notify.js?v=20261209053903';
 import { mountDock } from './ui/dock.js?v=20261209053903';
 import { gearArt } from './ui/gearart.js?v=20261209053903';
 import { typesOf, myGear, saveGear, overdue, spec } from './gear.js?v=20261209053903';
@@ -726,7 +726,7 @@ function activitySection(a, secId, item) {
     const myFavs = favs().map(f => placeById(f.id)).filter(x => x && fits(a, x));
     frame('조건', `
       <section class="panel cpick" id="cpick">
-        <div class="cp-h"><span class="cp-label">${icon('map-pin')}어디 조건을 볼까요?</span><span class="cp-name"><b id="cpname">장소를 먼저 골라 주세요</b><button class="icon-btn fav cp-fav" id="cpfav" hidden aria-pressed="false" aria-label="내 장소에 저장">${icon('star')}</button></span><small id="cparea"></small>
+        <div class="cp-h"><span class="cp-label">${icon('map-pin')}어디 조건을 볼까요?</span><span class="cp-name"><b id="cpname">장소를 먼저 골라 주세요</b><span id="cpacts"></span></span><small id="cparea"></small>
           <button class="cp-tog" id="cptog" aria-expanded="false" aria-label="장소 바꾸기">${icon('caret-down')}</button></div>
         <div class="cp-body"><div class="cp-in">
         <label class="cp-search">${icon('magnifying-glass')}<input id="cpq" type="search" autocomplete="off" placeholder="장소 이름으로 찾기 (예: 문섬, 양양, 보홀)"></label>
@@ -760,7 +760,7 @@ function activitySection(a, secId, item) {
     let chosen = null;
     const choose = (p, fly = true, scroll = true) => {
       chosen = p; try { localStorage.setItem(CP, p.id); } catch { /* 저장 못 해도 화면은 바뀐다 */ }
-      { const fb = document.getElementById('cpfav'); if (fb) { const on = isFav(p.id); fb.hidden = false; fb.classList.toggle('on', on); fb.setAttribute('aria-pressed', on); fb.onclick = e => { e.stopPropagation(); const v = toggleFav(p); fb.classList.toggle('on', v); fb.setAttribute('aria-pressed', v); }; } }
+      { const pa = document.getElementById('cpacts'); if (pa) { pa.innerHTML = placeActs(p, { fav: `<button class="pa pa-fav ${isFav(p.id) ? 'on' : ''}" data-fav aria-pressed="${isFav(p.id)}" aria-label="내 장소에 저장" title="내 장소에 저장">${icon('star')}</button>`, bell: noJudge(p) ? '' : bellBtn(p) }); wireFav(pa, p); wireNotify(pa, p); } }   // 장소 단추 묶음(상세와 같은 순서)
       const cpk = document.getElementById('cpick'); cpk.classList.add('done'); cpk.classList.remove('open'); document.getElementById('cptog').setAttribute('aria-expanded', 'false');
       document.getElementById('cpres').hidden = true; document.getElementById('cpq').value = '';
       showNow(p);
@@ -1311,8 +1311,7 @@ async function detail(pid, aid) {
   const p = placeById(pid), a = activityById(aid);
   if (!p || !a) return (location.hash = '#/choose');
   const backTo = `#/place/${encodeURIComponent(p.id)}`;
-  frame(p.name, `<div id="d"><div class="skel-wait">${skeleton(4)}</div></div>`, { back: backTo, sub: a.name, right: favBtn(p) });
-  wireFav($app, p);
+  frame(p.name, `<div id="d"><div class="skel-wait">${skeleton(4)}</div></div>`, { back: backTo, sub: a.name });
   return mountDetail(document.getElementById('d'), p, a);
 }
 // 상세 본문: 상세 화면(#/detail)과 조건 화면(장소 칸 아래)이 같은 것을 그린다. root 안에만 그린다.
@@ -1381,7 +1380,7 @@ async function mountDetail(root, p, a) {
     hi = top.hi; const h = top.h;
     // PC(넓은 화면)는 두 칸: 왼쪽 = 판정·날짜·시간(고정), 오른쪽 = 사진·규정·근거·지도·그래프. 폰은 한 줄(순서는 CSS order).
     root.classList.toggle('no-judge', noJudge(p));   // 금지·폐업·중단: 판정 부분은 숨기고 정보만
-    host.innerHTML = `<div class="d-title"><h2>${esc(p.name)}</h2><small>${esc([a.name, p.area, p.region].filter(Boolean).join(' · '))}</small></div>${p.status ? statusBanner(p.status) : ''}<div class="d-meta">${metaPills(p)}${navLinks(p)}</div><div class="dgrid"><div class="dl">${tagsHtml(media)}${getTrip() && !noJudge(p) ? '<div class="trip-slot" data-trip></div>' : ''}
+    host.innerHTML = `<div class="d-title"><div class="d-tt"><h2>${esc(p.name)}</h2><small>${esc([a.name, p.area, p.region].filter(Boolean).join(' · '))}</small></div>${placeActs(p, { fav: `<button class="pa pa-fav ${isFav(p.id) ? 'on' : ''}" data-fav aria-pressed="${isFav(p.id)}" aria-label="내 장소에 저장" title="내 장소에 저장">${icon('star')}</button>`, bell: noJudge(p) ? '' : bellBtn(p) })}</div>${p.status ? statusBanner(p.status) : ''}${metaPills(p) ? `<div class="d-meta">${metaPills(p)}</div>` : ''}<div class="dgrid"><div class="dl">${tagsHtml(media)}${getTrip() && !noJudge(p) ? '<div class="trip-slot" data-trip></div>' : ''}
       ${pilot ? `<div class="ez-toggle" role="radiogroup" aria-label="보기 방식"><span class="ez-seg" data-on="${easy ? 'easy' : 'full'}"><i class="ez-knob" aria-hidden="true"></i><button role="radio" data-ez="1" aria-checked="${easy}" class="${easy ? 'on' : ''}">${icon('sparkle')}쉽게</button><button role="radio" data-ez="0" aria-checked="${!easy}" class="${!easy ? 'on' : ''}">${icon('list-checks')}자세히</button></span><small>${easy ? '처음이거나 체험이라면 이 보기로' : '판정 근거·숫자 전부'}</small></div>` : ''}
       ${top.html}
       ${easy ? easyCard(a, p, data, top, hhmm) : ''}
@@ -1434,7 +1433,7 @@ async function mountDetail(root, p, a) {
       host.querySelectorAll('[data-pane-btn]').forEach(b => { b.classList.toggle('on', b.dataset.paneBtn === pane); b.setAttribute('aria-selected', b.dataset.paneBtn === pane); });
       requestAnimationFrame(() => { skyCtl?.resize(); mapCtl?.resize(); });
     };
-    wirePhotos(host, media); wireAsk(host, p.id); wireNotify(host, p);
+    wirePhotos(host, media); wireAsk(host, p.id); wireNotify(host, p); wireFav(host, p);
     { const dt = host.querySelector('.d-title'), bt = document.querySelector('header.bar .title');
       if (dt && bt && 'IntersectionObserver' in window) { root.__dtObs?.disconnect(); root.__dtObs = new IntersectionObserver(([e]) => bt.classList.toggle('ghost', e.isIntersecting), { rootMargin: '-60px 0px 0px 0px' }); root.__dtObs.observe(dt); } }
     // 날짜 줄 끝까지 넘기면 오른쪽 흐림을 없앤다

@@ -1,7 +1,7 @@
 // 첫 화면: 지구본에서 장소를 고르고(찍기·지명·주소·좌표) → 확대 전환 → 판정 카드 → 자세히 보기.
 // 지도 스타일은 하나(positron)를 쓰고 다크는 색만 바꾼다(라이트·다크에서 글씨 배치가 같다).
 import { placeHit, placeTime, searchHit } from '../stats.js?v=20261209053903';
-import { notifyHtml, wireNotify } from './notify.js?v=20261209053903';
+import { notifyHtml, wireNotify, bellBtn } from './notify.js?v=20261209053903';
 import { dayWx, wxCell } from '../engine/wx.js?v=20261209053903';
 import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261209053903';
 import { skillInfo } from '../engine/skill.js?v=20261209053903';
@@ -11,7 +11,7 @@ import { mediaOf, photoStrip, wirePhotos, askHtml, wireAsk } from './placemedia.
 import { ACTIVITIES, activityById } from '../activities/index.js?v=20261209053903';
 import { startTour } from './tour.js?v=20261209053903';
 import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261209053903';
-import { metaPills, statusBanner, noJudge, areaPolygon, navLinks } from './pointmeta.js?v=20261209053903';
+import { metaPills, statusBanner, noJudge, areaPolygon, placeActs } from './pointmeta.js?v=20261209053903';
 
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
@@ -472,7 +472,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
   }
 
   // ---------- 판정 카드 ----------
-  const head = p => `<header class="hs-head"><button class="hs-back" aria-label="뒤로" data-back>${ico('arrow-left')}</button><div class="hs-t"><p class="eyebrow">${(() => { const reg = !!(p.id && !String(p.id).startsWith('pt:') && p.acts?.length); const L = reg ? ACTIVITIES.filter(a => fitsOne(a, p)) : acts; return L.length > 3 ? `${L.slice(0, 2).map(a => esc(a.short)).join(' · ')} 외 ${L.length - 2}개` : L.length > 1 ? L.map(a => esc(a.short)).join(' · ') : esc((L[0] || act).name); })()}<em class="co">${p.lat.toFixed(3)}°, ${p.lon.toFixed(3)}°</em></p><h2>${esc(p.name)}</h2>${fav ? `<button class="hs-fav ${fav.is(p.id) ? 'on' : ''}" data-hfav aria-pressed="${fav.is(p.id)}" aria-label="내 장소에 저장">${ico('star')}</button>` : ''}<p class="sub">${esc([p.area, p.region].filter(Boolean).join(' · '))}${metaPills(p)}</p>${navLinks(p)}</div></header><div class="hs-ph" data-ph></div>`;
+  const head = p => `<header class="hs-head"><button class="hs-back" aria-label="뒤로" data-back>${ico('arrow-left')}</button><div class="hs-t">${placeActs(p, { fav: fav ? `<button class="pa pa-fav ${fav.is(p.id) ? 'on' : ''}" data-hfav aria-pressed="${fav.is(p.id)}" aria-label="내 장소에 저장" title="내 장소에 저장">${ico('star')}</button>` : '', bell: noJudge(p) ? '' : bellBtn(p) })}<p class="eyebrow">${(() => { const reg = !!(p.id && !String(p.id).startsWith('pt:') && p.acts?.length); const L = reg ? ACTIVITIES.filter(a => fitsOne(a, p)) : acts; return L.length > 3 ? `${L.slice(0, 2).map(a => esc(a.short)).join(' · ')} 외 ${L.length - 2}개` : L.length > 1 ? L.map(a => esc(a.short)).join(' · ') : esc((L[0] || act).name); })()}<em class="co">${p.lat.toFixed(3)}°, ${p.lon.toFixed(3)}°</em></p><h2>${esc(p.name)}</h2><p class="sub">${esc([p.area, p.region].filter(Boolean).join(' · '))}${metaPills(p)}</p></div></header><div class="hs-ph" data-ph></div>`;
   const skeleton = p => `${head(p)}<div class="hs-sk"><span></span><span></span><span></span></div>`;
   function render(p, r, single = false) {
     const box = $('#h2sheet');

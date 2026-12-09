@@ -37,13 +37,16 @@ export function areaPolygon(p, props = {}) {
 }
 
 // 길찾기: 폰 지도 앱으로 넘긴다(키·비용 없음, 각 회사 공식 링크). 한국은 카카오·네이버·구글, 해외는 구글.
-export const navLinks = p => {
+export const navMenu = p => {
   if (!p || p.lat == null) return '';
   const n = encodeURIComponent(String(p.name || '목적지').replace(/\s*\(.*?\)/g, '')), ll = `${p.lat},${p.lon}`;
   const g = `<a href="https://www.google.com/maps/dir/?api=1&destination=${ll}" target="_blank" rel="noopener">구글 지도</a>`;
   const kr = p.region === '한국' || (p.lat > 33 && p.lat < 38.7 && p.lon > 124.5 && p.lon < 131.9);
   const list = kr ? `<a href="https://map.kakao.com/link/to/${n},${ll}" target="_blank" rel="noopener">카카오맵</a><a href="https://map.naver.com/p/directions/-/${p.lon},${p.lat},${n},,/-/car" target="_blank" rel="noopener">네이버 지도</a>${g}` : g;
-  return `<details class="hs-nav"><summary><i class="ph ph-navigation-arrow" aria-hidden="true"></i>길찾기</summary><div>${list}</div></details>${shareBtn(p)}`;
+  return `<details class="hs-nav pa-nav"><summary class="pa" aria-label="길찾기" title="길찾기"><i class="ph ph-navigation-arrow" aria-hidden="true"></i></summary><div>${list}</div></details>`;
 };
+export const navLinks = p => navMenu(p) + shareBtn(p);
+// 장소 단추 묶음: 어디서나 같은 순서(즐겨찾기 → 알림 → 길찾기 → 공유). 내 것으로 만들기 둘, 가기, 남에게 주기 순.
+export const placeActs = (p, { fav = '', bell = '' } = {}) => (p && p.lat != null ? `<div class="pacts" role="group" aria-label="이 장소">${fav}${bell}${navMenu(p)}${shareBtn(p)}</div>` : '');
 // 공유: 등록 장소는 검색용 장소 페이지 주소(카톡 미리보기에 이름·사진이 뜸), 찍은 지점은 지금 앱 주소. 누르면 app.js 가 처리
-export const shareBtn = p => (p && p.lat != null ? `<button type="button" class="hs-share" data-share="${p.id && !String(p.id).startsWith('pt:') && p.acts?.length ? esc(p.id) : ''}" data-name="${esc(String(p.name || '').replace(/\s*\(.*?\)/g, ''))}" aria-label="공유" title="공유"><i class="ph ph-share-network" aria-hidden="true"></i></button>` : '');
+export const shareBtn = p => (p && p.lat != null ? `<button type="button" class="hs-share pa" data-share="${p.id && !String(p.id).startsWith('pt:') && p.acts?.length ? esc(p.id) : ''}" data-name="${esc(String(p.name || '').replace(/\s*\(.*?\)/g, ''))}" aria-label="공유" title="공유"><i class="ph ph-share-network" aria-hidden="true"></i></button>` : '');
