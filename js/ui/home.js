@@ -1,18 +1,18 @@
 // 첫 화면: 지구본에서 장소를 고르고(찍기·지명·주소·좌표) → 확대 전환 → 판정 카드 → 자세히 보기.
 // 지도 스타일은 하나(positron)를 쓰고 다크는 색만 바꾼다(라이트·다크에서 글씨 배치가 같다).
-import { placeHit, placeTime, searchHit } from '../stats.js?v=20261210015936';
-import { notifyHtml, wireNotify, bellBtn } from './notify.js?v=20261210015936';
-import { dayWx, wxCell, extCells } from '../engine/wx.js?v=20261210015936';
-import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261210015936';
-import { skillInfo } from '../engine/skill.js?v=20261210015936';
-import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261210015936';
-import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261210015936';
-import { mediaOf, photoStrip, wirePhotos, askHtml, wireAsk } from './placemedia.js?v=20261210015936';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261210015936';
-import { startTour } from './tour.js?v=20261210015936';
-import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261210015936';
-import { metaPills, statusBanner, noJudge, areaPolygon, placeActs, coordPop } from './pointmeta.js?v=20261210015936';
-import { nearOf, kmText, safetyGlobe } from './safety.js?v=20261210015936';
+import { placeHit, placeTime, searchHit } from '../stats.js?v=20261210020202';
+import { notifyHtml, wireNotify, bellBtn } from './notify.js?v=20261210020202';
+import { dayWx, wxCell, extCells } from '../engine/wx.js?v=20261210020202';
+import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261210020202';
+import { skillInfo } from '../engine/skill.js?v=20261210020202';
+import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261210020202';
+import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261210020202';
+import { mediaOf, photoStrip, wirePhotos, askHtml, wireAsk } from './placemedia.js?v=20261210020202';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261210020202';
+import { startTour } from './tour.js?v=20261210020202';
+import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261210020202';
+import { metaPills, statusBanner, noJudge, areaPolygon, placeActs, coordPop } from './pointmeta.js?v=20261210020202';
+import { nearOf, kmText, safetyGlobe } from './safety.js?v=20261210020202';
 
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
@@ -256,6 +256,8 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
   function placeSafe() { const sb = $('.h2-safe'); if (!sb) return; const ar = app.getBoundingClientRect(); let bot = 0, right = 12;   // 오른쪽 단추 줄(광해 지도·지구본·내 위치) 맨 아래에 붙인다
     for (const e of app.querySelectorAll('.h2-night, .h2-reset, .h2-locate')) { const r = e.getBoundingClientRect(); if (!r.width || getComputedStyle(e).display === 'none' || r.left < ar.left + ar.width / 2) continue; if (r.bottom > bot) { bot = r.bottom; right = ar.right - r.right; } }
     if (!bot) return; sb.style.top = `${Math.round(bot - ar.top + 8)}px`; sb.style.right = `${Math.round(right)}px`; }
+  // 지구본 단추(돌아가기)가 확대하면 새로 나타나므로, 오른쪽 단추가 보이고 숨을 때마다 안전 시설 단추 자리를 다시 잡는다(내 위치 단추를 덮던 것, 12-10)
+  { const mo = new MutationObserver(() => requestAnimationFrame(placeSafe)); ['.h2-reset', '.h2-locate', '.h2-night'].forEach(q => { const el = $(q); if (el) mo.observe(el, { attributes: true, attributeFilter: ['hidden', 'class', 'style'] }); }); mo.observe(app, { attributes: true, attributeFilter: ['data-state', 'class'] }); }
   addEventListener('resize', fitLede); document.fonts?.ready.then(fitLede); requestAnimationFrame(fitLede);
   addEventListener('i18n-ready', () => setTimeout(() => { fitLede(); placeLegend(); }, 30));   // 번역이 글을 바꾼 뒤 다시 맞춤
   // 제목·설명 글이 바뀌면(번역 등) 다시 맞추고, 단추 자리가 늦게 잡히는 경우를 위해 몇 번 더
@@ -323,6 +325,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     map = new maplibregl.Map({ container: $('#h2map'), style: STYLE, fadeDuration: 0,   // 그림 핀(안전 시설)이 돌릴 때 흐려졌다 나타나는 잔상 없앰
       center: [initial?.place?.lon ?? 127.5, initial?.place ? initial.place.lat : 24], zoom: initial?.place ? 9 : homeZ(), minZoom: HOME_Z - 0.05, attributionControl: { compact: true }, maxPitch: 70 });
     $('#h2map').__map = map;   // 점검용
+    map.on('moveend', () => requestAnimationFrame(placeSafe));
     map.getContainer().addEventListener('click', e => { const b = e.target.closest('.maplibregl-ctrl-attrib-button'); if (b) b.closest('.maplibregl-ctrl-attrib')?.classList.toggle('user-open'); });
     map.on('style.load', () => {
       try { map.setProjection({ type: 'globe' }); } catch { /* 평면 */ }
