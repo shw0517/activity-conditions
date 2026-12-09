@@ -2382,3 +2382,18 @@ details.sf-c summary u { flex: none; }
 details.sf-c summary::-webkit-details-marker { display: none; }
 details.sf-c summary u { color: var(--fg-2); text-underline-offset: 2px; }
 details.sf-c[open] summary { display: none; }
+
+/* 사진을 기다리는 곳 상자(12-10): 이름이 길면 말줄임, 종목·나라와 보내기 단추는 제자리 */
+.wt li { flex-wrap: nowrap; }
+.wt li a { flex: 1 1 auto; min-width: 0; overflow: hidden; }
+.wt li a b { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wt li a small { flex: 0 0 auto; }
+.wt .wt-send { flex: none; }
+/* 글 보기: 맨 아래에도 목록으로·맨 위로, 길게 내려가면 오른쪽 아래 맨 위로 단추 */
+.tg-endnav { display: flex; gap: 8px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); }
+.tg-endnav button { display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--fg); font-size: var(--fs-sm); cursor: pointer; }
+.tg-top-fab { position: fixed; right: 16px; bottom: calc(84px + env(safe-area-inset-bottom)); z-index: 30; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line-strong); background: var(--glass); backdrop-filter: blur(10px); color: var(--fg); display: grid; place-items: center; font-size: 20px; box-shadow: 0 2px 10px rgba(0, 0, 0, .25); opacity: 0; pointer-events: none; transition: opacity .2s; cursor: pointer; }
+.tg-top-fab.show { opacity: 1; pointer-events: auto; }
+@media (min-width: 760px) { .tg-top-fab { bottom: 28px; right: 28px; } }
+.wt ul { grid-template-columns: minmax(0, 1fr); }
+.wt li { min-width: 0; }

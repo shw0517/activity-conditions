@@ -1,7 +1,7 @@
 // '같이 만들기' 화면: 공지·업데이트(운영자) · 오류·피드백 게시판 · 제보하기(운영자에게만 감).
 // 글쓰기는 본문 하나만 필수. 닉네임·비밀번호·사진은 원하는 사람만. 서버는 Cloudflare Pages Functions(/api/*) + D1 + R2.
 // 서버가 아직 준비 안 됐으면(설정 전) '준비 중'으로 보인다.
-import { waitingTeaser } from './waiting.js?v=20261210000546';
+import { waitingTeaser } from './waiting.js?v=20261210001046';
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const BOARDS = [['notice', '공지·업데이트', 'megaphone-simple'], ['free', '자유게시판', 'chats-circle'], ['trip', '다녀왔어요', 'map-pin-line'], ['feedback', '오류·피드백', 'bug-beetle']];
 export const BOARD_IDS = BOARDS.map(b => b[0]);
@@ -46,6 +46,12 @@ export function renderTogether(main, { icon, board = 'free', compact = false }) 
   main.querySelector('[data-tip]')?.addEventListener('click', () => openWrite(main, { kind: 'tip', board, icon }));
   main.querySelector('[data-write]')?.addEventListener('click', () => openWrite(main, { kind: 'post', board, icon }));
   load(main, board, icon);
+  if (!compact) {   // 길게 내려가면 오른쪽 아래 '맨 위로'
+    let fab = document.querySelector('.tg-top-fab');
+    if (!fab) { fab = document.createElement('button'); fab.type = 'button'; fab.className = 'tg-top-fab'; fab.setAttribute('aria-label', '맨 위로'); fab.innerHTML = icon('arrow-up'); document.body.appendChild(fab); fab.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' }); window.addEventListener('hashchange', () => { if (!/^#\/together/.test(location.hash)) fab.classList.remove('show'); }); }
+    const onS = () => { if (!main.isConnected || !/^#\/together/.test(location.hash)) { fab.classList.remove('show'); window.removeEventListener('scroll', onS); return; } fab.classList.toggle('show', window.scrollY > 700); };
+    window.removeEventListener('scroll', window.__tgScroll || (() => {})); window.__tgScroll = onS; window.addEventListener('scroll', onS, { passive: true }); onS();
+  }
   const wt = main.querySelector('.tg-wait'); if (wt) waitingTeaser(wt, icon, { compact });
 }
 export const openWrite = (main, { kind, board, icon, place }) => openForm(main, { kind, board: board === 'notice' ? 'free' : board, icon, place });
@@ -82,10 +88,22 @@ function showPost(main, p, board, icon) {
       ${rest ? `<p class="tg-body" data-noi18n>${esc(rest)}</p>` : ''}
       ${p.img ? `<img class="tg-img" src="/api/img/${encodeURIComponent(p.img)}" alt="" loading="lazy">` : ''}
       <footer>${isTr ? `<button class="linkish" data-orig>${icon('translate')}원문 보기</button>` : (p.lang || 'ko') !== (window.__lang || 'ko') ? `<button class="linkish" data-tr>${icon('translate')}번역 보기</button>` : ''}${board !== 'notice' ? '<button class="linkish" data-rep>신고</button>' : ''}${p.hasPw ? '<button class="linkish" data-del>지우기</button>' : ''}</footer>
+      <div class="tg-endnav"><button type="button" data-tgback>${icon('arrow-left')}목록으로</button><button type="button" data-tgtop>${icon('arrow-up')}맨 위로</button></div>
     </article>`;
   (main.closest('.dock-b') || box).scrollIntoView?.({ block: 'start' });
   const el = box.firstElementChild;
-  el.querySelector('.tg-back').onclick = () => load(main, board, icon);
+  // 뒤로(아이폰 밀어서 뒤로 포함) → 이 게시판 목록. 글을 열 때 기록을 한 칸 쌓아 둔다(주소는 그대로)
+  const dock = main.closest('.dock-b');
+  if (!dock) {
+    history.pushState({ tgPost: id }, '', location.href);
+    const onPop = () => { window.removeEventListener('popstate', onPop); if (el.isConnected) { load(main, board, icon); window.scrollTo({ top: 0 }); } };
+    window.addEventListener('popstate', onPop);
+    el.__pop = onPop;
+  }
+  const back = () => { if (!dock && history.state?.tgPost === id) history.back(); else load(main, board, icon); };
+  el.querySelector('.tg-back').onclick = back;
+  el.querySelector('[data-tgback]').onclick = back;
+  el.querySelector('[data-tgtop]').onclick = () => (dock || window).scrollTo({ top: 0, behavior: 'smooth' });
   const put = text => { const [h, r] = split(text); el.querySelector('.tg-title').textContent = h; const bd = el.querySelector('.tg-body'); if (bd) bd.textContent = r; };
   el.querySelector('[data-orig]')?.addEventListener('click', e => { const b = e.currentTarget, o = b.dataset.on !== '1'; put(o ? p.body : p.tr); b.dataset.on = o ? '1' : ''; b.lastChild.textContent = o ? '번역 보기' : '원문 보기'; });
   el.querySelector('[data-tr]')?.addEventListener('click', async e => {
