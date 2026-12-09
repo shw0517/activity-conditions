@@ -1,8 +1,8 @@
 // 날씨 자료처 고르기. 설정은 ACTIVE 한 줄이다: 'openmeteo'(지금) 또는 'gonogo'(자체 자료).
 // 시험: 브라우저 콘솔에서 localStorage.setItem('ac:wxsrc','gonogo') 후 새로고침하면 그 기기에서만 새 자료로 본다.
 // app.js·ui/sharecard.js·static/live.js 가 이 파일을 쓴다(12-09).
-import * as openmeteo from './openmeteo.js?v=20261209150651';
-import * as gonogo from './gonogo.js?v=20261209150651';
+import * as openmeteo from './openmeteo.js?v=20261209151235';
+import * as gonogo from './gonogo.js?v=20261209151235';
 
 export const ACTIVE = 'gonogo';   // 12-09 전환: 자체 예보(ECMWF·GFS·ICON + 한국은 기상청). 서버가 없거나 범위 밖이면 gonogo.js 가 Open-Meteo 로 대신
 

@@ -2,7 +2,7 @@
 // 서버(/api/wx, functions/api/wx.js)가 6시간마다 만든 값을 읽는다. 돌려주는 모양은 openmeteo.js 와 같다.
 // 바다(파도·수온·조석)·대기질: 등록 장소는 서버가 붙인 Copernicus Marine·CAMS 값, 지도에서 찍은 지점만 아직 Open-Meteo.
 // 12-09부터 사이트 기본 자료처(sources/index.js ACTIVE='gonogo'). 서버 자료가 없거나 범위 밖이면 Open-Meteo 로 대신한다.
-import { fetchConditions as fetchOpenMeteo } from './openmeteo.js?v=20261209150651';
+import { fetchConditions as fetchOpenMeteo } from './openmeteo.js?v=20261209151235';
 
 export const SOURCE_CREDIT = {
   text: 'Weather: ECMWF open data (CC BY 4.0, processed by GONOGO) · DWD ICON · NOAA GFS · 기상청 단기예보(공공누리 제1유형) · 지도에서 고른 지점 일부: Open-Meteo.com (CC BY 4.0)',

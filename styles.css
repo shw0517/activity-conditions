@@ -2261,3 +2261,11 @@ button.mp { font: inherit; cursor: pointer; border: 0; }
 .sz-wnote { font-size: var(--fs-xs); margin: 8px 0 0; }
 .src-card em { font-style: normal; font-size: 12px; color: var(--fg-3); margin-top: -2px; }
 .src-card .src-what { display: grid; gap: 3px; margin: 4px 0 2px; padding-top: 8px; border-top: 1px solid var(--line); }
+/* 판정 카드: 판정 기준(초보·보통·숙련)은 맨 위, 설명은 '…미충족'까지만 보이고 누르면 펼침 */
+.verdict > .v-skill { margin: 0 0 12px; padding: 0 0 10px; border-top: 0; border-bottom: 1px solid var(--line); }
+.v-subd { margin: 10px 0 0; }
+.v-subd > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 6px; font-size: var(--fs-sm); color: var(--fg-2); font-weight: 600; }
+.v-subd > summary::-webkit-details-marker { display: none; }
+.v-subd > summary .caret { font-size: 13px; color: var(--fg-3); transition: transform .2s; }
+.v-subd[open] > summary .caret { transform: rotate(180deg); }
+.v-subd > p { margin: 6px 0 0; font-size: var(--fs-sm); color: var(--fg-2); line-height: 1.55; }
