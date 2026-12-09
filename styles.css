@@ -2101,3 +2101,12 @@ header.bar .title.ghost { opacity: 0; pointer-events: none; }
 @media (hover: hover) { .has-co:has(> [data-co]:hover, > .cpop:hover) > .cpop { display: inline-flex; } }
 .hs-t > .cpop { grid-column: 1 / -1; grid-row: 3; top: 0; margin-top: 2px; }
 .d-tt > .cpop { top: auto; }
+.cp-v { cursor: copy; }
+/* PC: 좌표는 테두리·단추 없이 글씨만, 아래 작은 줄 자리에 겹쳐 보인다(글씨를 누르면 복사, 몰라도 되는 기능) */
+@media (hover: hover) and (pointer: fine) {
+  .cpop { background: none; border: 0; box-shadow: none; padding: 0; border-radius: 0; color: var(--fg-3); font-size: 12px; }
+  .cpop button { display: none; }
+  .hs-t > .cpop { margin-top: 1px; }
+  .d-tt > .cpop { margin-top: 4px; }
+  .has-co:is(.co-open, :has(> [data-co]:hover, > .cpop:hover)) > :is(.sub, small) { opacity: 0; }
+}

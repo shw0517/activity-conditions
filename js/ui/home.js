@@ -1,17 +1,17 @@
 // 첫 화면: 지구본에서 장소를 고르고(찍기·지명·주소·좌표) → 확대 전환 → 판정 카드 → 자세히 보기.
 // 지도 스타일은 하나(positron)를 쓰고 다크는 색만 바꾼다(라이트·다크에서 글씨 배치가 같다).
-import { placeHit, placeTime, searchHit } from '../stats.js?v=20261209110050';
-import { notifyHtml, wireNotify, bellBtn } from './notify.js?v=20261209110050';
-import { dayWx, wxCell } from '../engine/wx.js?v=20261209110050';
-import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261209110050';
-import { skillInfo } from '../engine/skill.js?v=20261209110050';
-import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261209110050';
-import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261209110050';
-import { mediaOf, photoStrip, wirePhotos, askHtml, wireAsk } from './placemedia.js?v=20261209110050';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261209110050';
-import { startTour } from './tour.js?v=20261209110050';
-import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261209110050';
-import { metaPills, statusBanner, noJudge, areaPolygon, placeActs, coordPop } from './pointmeta.js?v=20261209110050';
+import { placeHit, placeTime, searchHit } from '../stats.js?v=20261209110352';
+import { notifyHtml, wireNotify, bellBtn } from './notify.js?v=20261209110352';
+import { dayWx, wxCell } from '../engine/wx.js?v=20261209110352';
+import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261209110352';
+import { skillInfo } from '../engine/skill.js?v=20261209110352';
+import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261209110352';
+import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261209110352';
+import { mediaOf, photoStrip, wirePhotos, askHtml, wireAsk } from './placemedia.js?v=20261209110352';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261209110352';
+import { startTour } from './tour.js?v=20261209110352';
+import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261209110352';
+import { metaPills, statusBanner, noJudge, areaPolygon, placeActs, coordPop } from './pointmeta.js?v=20261209110352';
 
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
