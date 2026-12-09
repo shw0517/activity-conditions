@@ -2228,3 +2228,6 @@ button.mp { font: inherit; cursor: pointer; border: 0; }
 .sz-t small { font-size: 11px; color: var(--fg-3); } .sz-t b { font-size: var(--fs-sm); }
 .sz-note { font-size: var(--fs-xs); margin-top: 12px; }
 .panel.sz-sum, .panel.sz-bars, .panel.sz-sst, .panel.sz-why { padding: 14px 16px; }
+/* 상세 순서: 판정 → 날짜 칸 → 시간 막대(바로 위 판정을 바꾸는 조종기) → 그 아래 참고(이번 달 5년 기록·12달 막대) */
+.dl > .trip-slot { order: 9; }
+@media (max-width: 1099px) { .dl > .trip-slot { order: 7; } }
