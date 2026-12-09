@@ -1,17 +1,17 @@
 // 첫 화면: 지구본에서 장소를 고르고(찍기·지명·주소·좌표) → 확대 전환 → 판정 카드 → 자세히 보기.
 // 지도 스타일은 하나(positron)를 쓰고 다크는 색만 바꾼다(라이트·다크에서 글씨 배치가 같다).
-import { placeHit, placeTime, searchHit } from '../stats.js?v=20261209132433';
-import { notifyHtml, wireNotify, bellBtn } from './notify.js?v=20261209132433';
-import { dayWx, wxCell, extCells } from '../engine/wx.js?v=20261209132433';
-import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261209132433';
-import { skillInfo } from '../engine/skill.js?v=20261209132433';
-import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261209132433';
-import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261209132433';
-import { mediaOf, photoStrip, wirePhotos, askHtml, wireAsk } from './placemedia.js?v=20261209132433';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261209132433';
-import { startTour } from './tour.js?v=20261209132433';
-import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261209132433';
-import { metaPills, statusBanner, noJudge, areaPolygon, placeActs, coordPop } from './pointmeta.js?v=20261209132433';
+import { placeHit, placeTime, searchHit } from '../stats.js?v=20261209133736';
+import { notifyHtml, wireNotify, bellBtn } from './notify.js?v=20261209133736';
+import { dayWx, wxCell, extCells } from '../engine/wx.js?v=20261209133736';
+import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261209133736';
+import { skillInfo } from '../engine/skill.js?v=20261209133736';
+import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261209133736';
+import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261209133736';
+import { mediaOf, photoStrip, wirePhotos, askHtml, wireAsk } from './placemedia.js?v=20261209133736';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261209133736';
+import { startTour } from './tour.js?v=20261209133736';
+import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261209133736';
+import { metaPills, statusBanner, noJudge, areaPolygon, placeActs, coordPop } from './pointmeta.js?v=20261209133736';
 
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
@@ -555,7 +555,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     // 12달 막대(지난 기록): 날짜 줄 바로 아래(단계 2 안)
     if (!r.statusOnly && !r.multi) climOf(p.id, act).then(c => {
       if (box !== $('#h2sheet')) return;
-      const slot = box.querySelector('.trip-slot'); if (slot) slot.innerHTML = tripLine(c, getTrip());
+      const slot = box.querySelector('.trip-slot'); if (slot) { slot.innerHTML = tripLine(c, getTrip()); const tl = slot.querySelector('.trip-line'); if (tl && c) { tl.classList.add('go'); tl.setAttribute('role', 'link'); tl.tabIndex = 0; tl.onclick = e => { e.stopPropagation(); location.hash = `#/season/${encodeURIComponent(p.id)}/${act.id}`; }; } }
       if (!c || box.querySelector('.hs-season')) return;
       const M = months(c.bins), now = new Date().getMonth(), t = getTrip();
       const tm = new Set(); if (t) for (let d = new Date(t.from + 'T00:00'), e = new Date((t.to || t.from) + 'T00:00'); d <= e && tm.size < 13; d.setDate(d.getDate() + 1)) tm.add(d.getMonth());

@@ -2206,3 +2206,25 @@ button.mp { font: inherit; cursor: pointer; border: 0; }
   .hs-nav-btn.prev { left: -6px; } .hs-nav-btn.next { right: -6px; }
   .hs-nav-btn .ph { font-size: 15px; }
 }
+/* 이번 달 줄 → 시기 화면 */
+.trip-line.go { cursor: pointer; position: relative; padding-right: 30px; }
+.trip-line.go::after { content: '›'; position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-size: 20px; color: var(--fg-3); }
+.trip-line.go em { justify-self: end; }
+.sz-sum { display: grid; gap: 8px; }
+.sz-row { margin: 0; display: grid; grid-template-columns: 72px 1fr; gap: 8px; align-items: baseline; }
+.sz-row b { font-size: var(--fs-sm); color: var(--fg-3); font-weight: 650; }
+.sz-row span { font-weight: 700; }
+.sz-row.good span { color: var(--ok); } .sz-row.bad span { color: var(--bad); }
+.sz-ms { display: grid; grid-template-columns: repeat(24, 1fr); gap: 2px; align-items: end; height: 90px; margin-top: 8px; }
+.sz-ms button { all: unset; cursor: pointer; display: grid; height: 100%; }
+.sz-ms button i { align-self: end; height: var(--h); min-height: 3px; border-radius: 3px 3px 1px 1px; background: var(--fg-3); opacity: .6; }
+.sz-ms button[data-b="good"] i { background: var(--ok, #2fbf71); opacity: .9; } .sz-ms button[data-b="mid"] i { background: var(--fair); opacity: .9; } .sz-ms button[data-b="low"] i { background: var(--bad); opacity: .9; }
+.sz-ms button.now i { outline: 2px solid var(--fg); outline-offset: 1px; } .sz-ms button.sel i { outline: 2px solid var(--accent); outline-offset: 1px; }
+.sz-mo { display: grid; grid-template-columns: repeat(12, 1fr); margin-top: 4px; text-align: center; font-size: 11px; color: var(--fg-3); }
+.sz-say { margin: 8px 0 0; font-size: var(--fs-sm); color: var(--fg-2); }
+.sz-t { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-top: 8px; }
+.sz-t span { display: grid; justify-items: center; gap: 2px; padding: 6px 0; border-radius: 8px; background: var(--surface-2); }
+.sz-t span.now { outline: 1px solid var(--accent); }
+.sz-t small { font-size: 11px; color: var(--fg-3); } .sz-t b { font-size: var(--fs-sm); }
+.sz-note { font-size: var(--fs-xs); margin-top: 12px; }
+.panel.sz-sum, .panel.sz-bars, .panel.sz-sst, .panel.sz-why { padding: 14px 16px; }

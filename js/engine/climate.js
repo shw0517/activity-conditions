@@ -63,3 +63,21 @@ export function wireSeason(root, c, id) {
   const M = months(c.bins), say = root.querySelector('.ms-say');
   root.querySelectorAll('.ms [data-m]').forEach(bt => bt.onclick = e => { e.stopPropagation(); const m = +bt.dataset.m, v = M[m]; root.querySelectorAll('.ms .sel').forEach(x => x.classList.remove('sel')); bt.classList.add('sel'); sstOf(id).then(T => { if (say) say.innerHTML = `<b>${m + 1}월</b> · ${BAND_WORD[band(v)]} · 갈 만한 날 ${v ?? '-'}%${T?.[m] != null ? ` · 수온 ${T[m]}℃` : ''} <small>지난 5년 기록</small>`; }); });
 }
+
+// 반달 칸 이름: 0 → '1월 초', 1 → '1월 말'
+export const halfName = k => `${Math.floor(k / 2) + 1}월 ${k % 2 ? '후반' : '전반'}`;
+// 이어진 구간 찾기(12월→1월 이어짐 포함). test: 값 → true/false
+function runs(bins, test) {
+  const n = 24, on = bins.map(v => v != null && test(v)); if (on.every(Boolean)) return [[0, 23]];
+  const out = []; let start = on.findIndex(x => !x);
+  for (let i = 1; i <= n; i++) { const k = (start + i) % n, prev = (k + n - 1) % n;
+    if (on[k] && !on[prev]) out.push([k, k]); else if (on[k] && out.length) out[out.length - 1][1] = k; }
+  return out.filter(([a, b]) => ((b - a + n) % n) + 1 >= 2 || out.length === 1);
+}
+const span = ([a, b]) => (a === b ? halfName(a) : `${halfName(a)} ~ ${halfName(b)}`);
+// 좋은 때(70%↑)·피할 때(45%↓) 구간 이름들
+export function seasonWindows(bins) {
+  const good = runs(bins, v => v >= 70).map(span), bad = runs(bins, v => v < 45).map(span);
+  const best = bins.reduce((bi, v, k) => (v != null && (bins[bi] == null || v > bins[bi]) ? k : bi), 0);
+  return { good, bad, best: { k: best, v: bins[best] } };
+}
