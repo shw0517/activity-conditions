@@ -1,6 +1,6 @@
 // 별·은하수 사진. 관문 순서: 1 하늘(밝기·구름·비) → 2 달 → 3 대기·장비 → 4 대상(은하수).
-import { sunAlt, skyPhase, moonPos, moonIllum, gcPos } from '../engine/astro.js?v=20261210025213';
-import { dirName } from './diving.js?v=20261210025213';
+import { sunAlt, skyPhase, moonPos, moonIllum, gcPos } from '../engine/astro.js?v=20261210025920';
+import { dirName } from './diving.js?v=20261210025920';
 
 export const LIMITS = {
   cloud: [15, 35, 60],   // %

@@ -2447,3 +2447,8 @@ details.sf-c[open] summary { display: none; }
 .hs-days .tt { white-space: nowrap; letter-spacing: -.02em; }
 .hs-days .tt s { font-size: .82em; }
 .hs-days > button > small { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* 12-10 계산기 입력칸이 카드 밖으로 나가던 것: 숫자 칸 기본 넓이(190px)가 줄지 않아 두 칸짜리 줄에서 넘침 → 칸이 남은 자리만큼만 차지 */
+.inp { min-width: 0; }
+.inp input { width: 0; min-width: 0; flex: 1 1 auto; }
+.inp em { flex: none; padding-left: 6px; }
