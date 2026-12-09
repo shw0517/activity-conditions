@@ -11,7 +11,7 @@ on:
       workers:
         description: '동시 요청 수'
         required: false
-        default: '8'
+        default: '2'
 permissions:
   contents: read
 jobs:
@@ -35,14 +35,14 @@ jobs:
       - uses: actions/cache/restore@v4
         with:
           path: /tmp/wxcache
-          key: climate-era5-${{ github.run_id }}
-          restore-keys: climate-era5-
+          key: climate-era5b-${{ github.run_id }}
+          restore-keys: climate-era5b-
       - run: python .github/wx/climate_era5.py
       - uses: actions/cache/save@v4
         if: always()
         with:
           path: /tmp/wxcache
-          key: climate-era5-${{ github.run_id }}-${{ github.run_attempt }}
+          key: climate-era5b-${{ github.run_id }}-${{ github.run_attempt }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
