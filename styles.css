@@ -2270,3 +2270,14 @@ button.mp { font: inherit; cursor: pointer; border: 0; }
 .v-subd[open] > summary .caret { transform: rotate(180deg); }
 .v-subd > p { margin: 6px 0 0; font-size: var(--fs-sm); color: var(--fg-2); line-height: 1.55; }
 .sz-row { grid-template-columns: max-content 1fr; column-gap: 14px; }
+/* 12-09 부나켄 피드백 */
+/* 2) 이름 칸의 작은 카드가 위 막대(제목줄)까지 덮던 것: 막대(10)보다 낮게 */
+.d-title { z-index: 5; }
+/* 3) 안전 묶음 안쪽 여백 */
+.panel.safety { padding: 14px 16px; }
+.sf li { padding-left: 0; padding-right: 0; }
+/* 4) 탭: 작은 설명 없이 가운데, 높이는 유지 */
+.p3tabs button { min-height: 58px; align-content: center; justify-content: center; place-items: center; }
+/* 5) 사진 설명이 긴 출처에 밀려 세로로 좁아지던 것 */
+.pm-main figcaption span { flex: 1 1 auto; min-width: 50%; }
+.pm-main figcaption a { min-width: 0; max-width: 45%; overflow: hidden; text-overflow: ellipsis; }

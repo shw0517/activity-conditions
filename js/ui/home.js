@@ -1,17 +1,17 @@
 // 첫 화면: 지구본에서 장소를 고르고(찍기·지명·주소·좌표) → 확대 전환 → 판정 카드 → 자세히 보기.
 // 지도 스타일은 하나(positron)를 쓰고 다크는 색만 바꾼다(라이트·다크에서 글씨 배치가 같다).
-import { placeHit, placeTime, searchHit } from '../stats.js?v=20261209160717';
-import { notifyHtml, wireNotify, bellBtn } from './notify.js?v=20261209160717';
-import { dayWx, wxCell, extCells } from '../engine/wx.js?v=20261209160717';
-import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261209160717';
-import { skillInfo } from '../engine/skill.js?v=20261209160717';
-import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261209160717';
-import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261209160717';
-import { mediaOf, photoStrip, wirePhotos, askHtml, wireAsk } from './placemedia.js?v=20261209160717';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261209160717';
-import { startTour } from './tour.js?v=20261209160717';
-import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261209160717';
-import { metaPills, statusBanner, noJudge, areaPolygon, placeActs, coordPop } from './pointmeta.js?v=20261209160717';
+import { placeHit, placeTime, searchHit } from '../stats.js?v=20261209162448';
+import { notifyHtml, wireNotify, bellBtn } from './notify.js?v=20261209162448';
+import { dayWx, wxCell, extCells } from '../engine/wx.js?v=20261209162448';
+import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261209162448';
+import { skillInfo } from '../engine/skill.js?v=20261209162448';
+import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261209162448';
+import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261209162448';
+import { mediaOf, photoStrip, wirePhotos, askHtml, wireAsk } from './placemedia.js?v=20261209162448';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261209162448';
+import { startTour } from './tour.js?v=20261209162448';
+import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261209162448';
+import { metaPills, statusBanner, noJudge, areaPolygon, placeActs, coordPop } from './pointmeta.js?v=20261209162448';
 
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
@@ -576,7 +576,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
   }
   // 자세히 보기: 카드가 화면을 덮으며 커지는 동안 지도는 더 기울어 다가가고, 그 뒤 상세로 넘어간다
   function expandTo(href) {
-    if (reduce() || wide()) return (location.hash = href);   // PC는 카드가 화면을 덮었다가 넘어가는 게 버그처럼 보여서 바로 넘어간다
+    return (location.hash = href);   // 카드가 화면을 덮었다가 넘어가는 효과는 폰·PC 모두 끊겨 보여서 뺐다(12-09)
     app.classList.add('expanding');
     if (chosen) map.easeTo({ center: [chosen.lon, chosen.lat], zoom: map.getZoom() + 1.2, pitch: 62, duration: 650, easing: easeIO });
     setTimeout(() => { location.hash = href; }, 520);
