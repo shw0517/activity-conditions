@@ -1134,12 +1134,15 @@ main > * { animation: none; }
 /* 화면 전환: 위 제목줄·아래 탭은 제자리, 내용만 앞(왼쪽)/뒤(오른쪽)로 밀리며 바뀐다 */
 .tabbar { view-transition-name: tabbar; }
 .bar { view-transition-name: topbar; }
+/* 탭 묶음은 화면이 바뀌어도 같은 자리라 겹쳐 바꾸지 않는다(겹치는 중간에 반투명해져 깜빡여 보였다) */
+::view-transition-group(tabbar), ::view-transition-new(tabbar) { animation: none; }
+::view-transition-old(tabbar) { animation: none; opacity: 0; }
 @media (prefers-reduced-motion: no-preference) {
   html[data-nav="fwd"]::view-transition-old(root) { animation: vt-out-l .32s cubic-bezier(.4, 0, .2, 1) both; }
   html[data-nav="fwd"]::view-transition-new(root) { animation: vt-in-r .46s cubic-bezier(.22, 1, .36, 1) both; }
   html[data-nav="back"]::view-transition-old(root) { animation: vt-out-r .32s cubic-bezier(.4, 0, .2, 1) both; }
   html[data-nav="back"]::view-transition-new(root) { animation: vt-in-l .46s cubic-bezier(.22, 1, .36, 1) both; }
-  ::view-transition-group(topbar), ::view-transition-group(tabbar) { animation-duration: .35s; }
+  ::view-transition-group(topbar) { animation-duration: .35s; }
   ::view-transition-old(topbar) { animation: vt-fade-out .2s both; } ::view-transition-new(topbar) { animation: vt-fade-in .3s .05s both; }
   html[data-nav="back"] .no-vt main { animation-name: rise-back; }
 }
