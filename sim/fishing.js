@@ -1,6 +1,6 @@
 // 낚시 찌 흐름·물때(이해용): 던진 찌가 조류·바람에 몇 분 동안 어디로 흘러가는지(위에서 본 그림)와,
 // 오늘 물때(밀물·썰물) 곡선에서 지금이 어디쯤인지.
-// 단순 모형: 찌는 표층 조류 + 바람의 약 2%로 흐른다. 조위는 해양 모델 값(Open-Meteo Marine)이라 항구 조석표와 다를 수 있다.
+// 단순 모형: 찌는 표층 조류 + 바람의 약 2%로 흐른다. 조위는 해양 모델 값(Copernicus Marine)이라 항구 조석표와 다를 수 있다.
 import { shell, canvasStage, COL, label, leg, dn, D2R, qs, bottomSafe } from './common.js';
 const sw = qs.get('sw') != null ? +qs.get('sw') : null;   // 해안에서 바다 쪽 방향
 const S = await shell({

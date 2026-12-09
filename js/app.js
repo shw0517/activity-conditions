@@ -75,7 +75,11 @@ function loadPlace(place) {
       return derive(data);
     } catch (e) {
       if (cached) return derive({ ...cached, offline: true });
-      throw new Error('자료를 받지 못했습니다. 연결을 확인해 주십시오.');
+      // 다른 자료처로 넘기지 않는다. 왜 못 받았는지만 알린다(gonogo.js 가 code 를 붙인다)
+      const offline = e?.code === 'offline' || (typeof navigator !== 'undefined' && navigator.onLine === false);
+      throw new Error(offline ? '자료를 받지 못했습니다. 연결을 확인해 주십시오.'
+        : e?.code === 'outside' ? '이 지점은 아직 예보 범위 밖이에요. 육지나 해안 가까이를 골라 주세요.'
+          : '자료를 잠시 못 받았어요. 잠시 뒤 다시 시도해 주세요.');
     }
   })();
   memo.set(place.id, p);
@@ -92,6 +96,8 @@ const GATE_STATE = ['통과', '참고', '주의', '미충족'];
 const dayLabel = L => `${L.m}/${L.d}(${L.wd})`;
 const ago = ms => { const m = Math.round((Date.now() - ms) / 60e3); return m < 1 ? '방금' : m < 60 ? `${m}분 전` : `${Math.round(m / 60)}시간 전`; };
 const skeleton = n => `<div class="skel">${'<span></span>'.repeat(n)}</div>`;
+// 자료를 못 받았을 때: 까닭 한 줄 + 다시 받기(loadPlace 는 실패를 기억하지 않으므로 다시 부르면 새로 받는다)
+const errRetry = e => `<p class="err">${esc(e.message)}</p><button class="linkish" data-retry>${icon('arrow-clockwise')}다시 받기</button>`;
 
 // ---------- 내 장소(즐겨찾기): 브라우저에만 저장 ----------
 const favs = () => store.get('favs') || [];
@@ -173,8 +179,10 @@ function wxCredit(d) {
   const parts = [];
   if (d.source === 'Open-Meteo') parts.push(`Weather data by ${om} (${a('https://creativecommons.org/licenses/by/4.0/', 'CC BY 4.0')})`);
   else parts.push(`Forecast: ${a('https://www.ecmwf.int/en/forecasts/datasets/open-data', 'ECMWF')} (CC BY 4.0), DWD ICON, NOAA GFS${/기상청|KMA/.test(d.source || '') ? `, ${a('https://www.data.go.kr/data/15084084/openapi.do', 'KMA')}` : ''}, processed by GONOGO`);
-  if (d.marineSrc === 'cmems') parts.push(`Marine: ${a('https://marine.copernicus.eu/', 'E.U. Copernicus Marine Service Information')}`);
-  if (d.airSrc === 'cams') parts.push(`Air: ${a('https://atmosphere.copernicus.eu/', 'Copernicus Atmosphere Monitoring Service')}`);
+  // 지도에서 고른 지점은 가까운 등록 장소 값을 빌려 온다(서버 seaFrom/airFrom). 몇 km 떨어진 값인지 밝힌다
+  const from = f => (f?.km != null ? ` (nearest GONOGO spot, ${f.km} km)` : '');
+  if (d.marineSrc === 'cmems') parts.push(`Marine: ${a('https://marine.copernicus.eu/', 'E.U. Copernicus Marine Service Information')}${from(d.seaFrom)}`);
+  if (d.airSrc === 'cams') parts.push(`Air: ${a('https://atmosphere.copernicus.eu/', 'Copernicus Atmosphere Monitoring Service')}${from(d.airFrom)}`);
   if (d.source !== 'Open-Meteo') parts.push(`Past records: ${om} (ERA5)`);
   parts.push(`Sea temperature by month: ${a('https://cds.climate.copernicus.eu/', 'Copernicus Climate Change Service')} ERA5`);
   return `<p class="note wx-credit">${parts.join(' · ')}</p>`;
@@ -358,7 +366,7 @@ function actGrid(p, data, acts) {
 
 const QUICK = {
   star: { act: 'astrophoto', legend: '<b>오늘 밤 23시</b><span class="lg"><i class="sw cloud"></i>구름</span><span class="lg"><i class="sw lights"></i>도시 불빛</span><span class="lg-note">둘 다 없는 어두운 곳이 좋습니다</span>' },
-  sea: { act: 'diving', legend: '<b>파도</b><span class="lg"><i class="sw" style="background:#188038"></i>잔잔</span><span class="lg"><i class="sw" style="background:#f9ab00"></i>약간</span><span class="lg"><i class="sw" style="background:#e8710a"></i>거침</span><span class="lg"><i class="sw" style="background:#d93025"></i>높음</span>' },
+  sea: { act: 'diving', legend: '<b>파도</b><span class="lg"><i class="sw" style="background:#188038"></i>잔잔</span><span class="lg"><i class="sw" style="background:#f9ab00"></i>약간</span><span class="lg"><i class="sw" style="background:#e8710a"></i>거침</span><span class="lg"><i class="sw" style="background:#d93025"></i>높음</span><span class="lg-note">등록한 바다 장소 둘레만 칠합니다</span>' },
 };
 
 // 첫 화면: 지구본(장소 고르기 → 판정 카드 → 자세히). 레이어 지도(광해·바다·구름)는 #/map/layers.
@@ -500,7 +508,7 @@ async function mapHome(initial) {
       return;
     }
     if (m.zoom() < MIN_ZOOM) {
-      // 멀리서는 계산하지 않는다(무료 한도). 구름 보기와 헷갈리지 않게 별 보기는 도시 불빛만, 안내는 지도 위에
+      // 멀리서는 계산하지 않는다(칸이 너무 굵어 뜻이 없다). 구름 보기와 헷갈리지 않게 별 보기는 도시 불빛만, 안내는 지도 위에
       if (quick === 'star') { m.setOverlay('lights'); lg.innerHTML = '<b>도시 불빛(빛공해)</b><span class="lg-note">확대하면 오늘 밤 23시 구름까지 계산합니다</span>'; }
       else { m.setOverlay(''); lg.innerHTML = '<span class="lg-note">확대하면 바다 상태를 계산합니다</span>'; }
       note.innerHTML = `<span>${quick === 'star' ? '지금은 도시 불빛만 보입니다. 나라 하나가 보일 만큼 확대하면 오늘 밤 구름 예보를 칠합니다.' : '바다 상태는 나라 하나가 보일 만큼 확대해야 계산합니다.'}</span><button class="chipbtn" id="mzoom">${icon('magnifying-glass-plus')}가까이 보기</button>`;
@@ -517,7 +525,7 @@ async function mapHome(initial) {
       const f = await buildField(quick, m.bounds());
       fieldNow = f; m.setField(f); m.setOverlay(quick);
       lg.innerHTML = QUICK[quick].legend + '<span class="lg-note">지도를 누르면 그 자리 값이 나옵니다</span>' + off;
-    } catch (e) { lg.innerHTML = QUICK[quick].legend + '<span class="lg-note">무료 한도 때문에 잠시 뒤 다시 계산합니다. 지금 보이는 색은 직전 계산입니다.</span>' + off; }
+    } catch (e) { lg.innerHTML = QUICK[quick].legend + `<span class="lg-note">${e?.status === 503 ? '예보 자료를 준비하고 있어요. 잠시 뒤 다시 계산합니다.' : '자료를 잠시 못 받았어요. 지도를 옮기면 다시 계산합니다.'}</span>` + off; }
     note.hidden = true;
     const sc = document.getElementById('starcl'); if (sc) sc.onclick = () => { starClouds = false; refresh(); };
   };
@@ -657,7 +665,7 @@ async function place(id) {
       ${noSea.length ? `<p class="hint">바다가 아니어서 해당 없음: ${noSea.map(a => esc(a.short)).join(', ')}</p>` : ''}
       ${status(data)}`;
     wireEnv(document);
-  } catch (e) { document.getElementById('cards').innerHTML = `<p class="err">${esc(e.message)}</p>`; }
+  } catch (e) { const el = document.getElementById('cards'); if (el) { el.innerHTML = errRetry(e); el.querySelector('[data-retry]').onclick = () => place(id); } }
 }
 
 // 활동 탭: 종목 전부. 준비 중인 종목도 들어가서 무엇이 들어갈지 볼 수 있다.
@@ -860,7 +868,7 @@ function activitySection(a, secId, item) {
           if (cm_.zoom() < MIN_ZOOM) { cm_.setOverlay(cmode === 'star' ? 'lights' : ''); clg.innerHTML = '<span class="lg-note">지도를 나라 하나가 보일 만큼 확대하면 계산합니다</span>'; return; }
           clg.innerHTML = QUICK[cmode].legend + '<span class="lg-note">계산 중…</span>';
           try { cm_.setField(await buildField(cmode, cm_.bounds())); cm_.setOverlay(cmode); clg.innerHTML = QUICK[cmode].legend; }
-          catch { clg.innerHTML = QUICK[cmode].legend + '<span class="lg-note">무료 한도 때문에 잠시 뒤 다시 계산합니다</span>'; }
+          catch (e) { clg.innerHTML = QUICK[cmode].legend + `<span class="lg-note">${e?.status === 503 ? '예보 자료를 준비하고 있어요' : '자료를 잠시 못 받았어요. 지도를 옮기면 다시 계산합니다'}</span>`; }
         };
         document.querySelectorAll('[data-cm]').forEach(b => b.onclick = () => { cmode = b.dataset.cm; document.querySelectorAll('[data-cm]').forEach(x => x.classList.toggle('on', x === b)); paint(); });
         cm_.onMoveEnd(() => { if (cmode === 'sea' || cmode === 'star') { clearTimeout(tmr2); tmr2 = setTimeout(paint, 700); } });
@@ -1277,7 +1285,7 @@ const SIMS = {
 function simUrl(aid, p, ms) {
   const S = SIMS[aid]; if (!S) return null;
   const q = new URLSearchParams();
-  if (p) { q.set('p', `${(+p.lat).toFixed(4)},${(+p.lon).toFixed(4)}`); q.set('n', p.name); }
+  if (p) { q.set('p', `${(+p.lat).toFixed(4)},${(+p.lon).toFixed(4)}`); q.set('n', p.name); if (!p.custom && p.id) q.set('id', p.id); }
   if (ms) q.set('t', String(ms));
   if ((aid === 'surf' || aid === 'fishing') && p?.seaward != null) q.set('sw', String(Math.round(p.seaward)));
   return `sim/${S.f}.html?${q}`;
@@ -1351,7 +1359,7 @@ async function detail(pid, aid) {
 async function mountDetail(root, p, a) {
   const tok = (root.__tok = {}), stale = () => root.__tok !== tok || !root.isConnected;
   let data;
-  try { data = await loadPlace(p); } catch (e) { if (!stale()) root.innerHTML = `<p class="err">${esc(e.message)}</p>`; return; }
+  try { data = await loadPlace(p); } catch (e) { if (!stale()) { root.innerHTML = errRetry(e); root.querySelector('[data-retry]').onclick = () => mountDetail(root, p, a); } return; }
   if (stale()) return;
   const pl = { ...p, sea: data.sea };
   // 지도에서 아무 데나 찍은 지점: 바다 위 땅 종목·지정 장소 종목은 판정하지 않고, 나머지는 "날씨만" 표시
