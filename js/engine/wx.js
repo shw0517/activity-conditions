@@ -1,6 +1,6 @@
 // 하루 기본 날씨(판정과 별개로 보여 주는 값): 하늘 모양·최고/최저 기온·비·눈·바람.
 // data 는 sources/openmeteo.js 가 돌려준 모양(times, offset, v.temp/wcode/cloud/rain/snow/wind).
-import { local } from './engine.js?v=20261209111340';
+import { local } from './engine.js?v=20261209112016';
 
 export const WX = {
   sun: { icon: 'sun', word: '맑음' },
@@ -53,3 +53,33 @@ export const wxTiles = (w, ico) => {
   const cell = (k, v, cls = '') => `<span class="${cls}"><small>${k}</small><b>${v}</b></span>`;
   return `<div class="wx-tiles" role="group" aria-label="그날 날씨"><span class="sky"><em>${ico(w.icon)}</em><b>${w.word}</b></span>${cell('최고', `${w.tmax}°`, 'hi')}${cell('최저', `${w.tmin}°`, 'lo')}${cell(wet[0], wet[1])}${cell('바람', `${Math.round(w.wind)}m/s`)}</div>`;
 };
+
+// 8~16일 경향(서버 ext: GFS 6시간 간격). 판정은 하지 않고 날마다 하늘·최고/최저·비·바람만. skip: 이미 판정 칸이 있는 날짜 key
+export function extDays(data, skip = new Set()) {
+  const e = data?.ext; if (!e?.t?.length) return [];
+  const by = new Map();
+  e.t.forEach((_, k) => {
+    const ms = e.t0Ms + k * e.dtMs, L = local(ms, data.offset);
+    if (skip.has(L.key)) return;
+    let d = by.get(L.key); if (!d) by.set(L.key, (d = { label: L, t: [], r: 0, w: [], g: [], c: [] }));
+    if (e.t[k] != null) d.t.push(e.t[k] / 10);
+    if (e.r?.[k] != null) d.r += e.r[k] / 10;
+    if (e.w?.[k] != null) d.w.push(e.w[k] / 10);
+    if (e.g?.[k] != null) d.g.push(e.g[k] / 10);
+    if (e.c?.[k] != null) d.c.push(e.c[k]);
+  });
+  return [...by.values()].filter(d => d.t.length >= 3).map(d => {
+    const tmax = Math.round(Math.max(...d.t)), tmin = Math.round(Math.min(...d.t)), cloud = avg(d.c), wind = d.w.length ? Math.max(...d.w) : 0, gust = d.g.length ? Math.max(...d.g) : 0;
+    const kind = d.r >= 1 && tmax <= 1 ? 'snow' : d.r >= 1 ? 'rain' : cloud == null ? 'part' : cloud < 25 ? 'sun' : cloud < 70 ? 'part' : 'cloud';
+    const trend = d.r >= 10 ? '비 많음' : gust >= 15 || wind >= 10 ? '바람 강함' : WX[kind].word;
+    return { label: d.label, kind, ...WX[kind], trend, tmax, tmin, rain: Math.round(d.r * 10) / 10, wind: Math.round(wind), gust: Math.round(gust) };
+  }).slice(0, 10);
+}
+// 경향 칸 줄(카드·상세 공통)
+export function extStrip(data, days, ico) {
+  const L = extDays(data, new Set((days || []).map(d => d.label.key)));
+  if (!L.length) return '';
+  const a = L[0].label, b = L[L.length - 1].label;
+  return `<div class="ext-days"><p class="ext-cap"><b>${a.m}/${a.d}~${b.m}/${b.d} 경향</b><small>판정 아님 · 날씨만 · 멀수록 잘 안 맞아요</small></p>
+    <div class="ext-row" style="--n:${L.length}">${L.map(d => `<span data-k="${d.kind}" title="${d.label.m}/${d.label.d} ${d.trend} · 비 ${d.rain}mm · 바람 최대 ${d.wind}m/s"><small>${d.label.m}/${d.label.d}</small><em>${ico(d.icon)}</em><b>${d.tmax}°</b><s>${d.tmin}°</s><i class="${d.trend === '비 많음' || d.trend === '바람 강함' ? 'warn' : ''}">${d.trend}</i></span>`).join('')}</div></div>`;
+}

@@ -62,6 +62,10 @@ jobs:
           WX_SKIP_IF_DONE: ${{ github.event.inputs.force == '1' && '0' || '1' }}
           WX_EC_WORKERS: '2'   # 8이면 0.1° 조각을 한 번에 16개까지 메모리에 올려 러너가 죽음(12-08 두 번)
         run: python .github/wx/build.py ${{ github.event.inputs.run }}
+      - name: 8~16일 경향(GFS 168~384시간, 6시간 간격)
+        if: steps.build.outputs.skip != 'true'
+        continue-on-error: true
+        run: python .github/wx/ext.py
       - name: 등록 장소 값(+기상청 단기예보)
         if: steps.build.outputs.skip != 'true'
         env:

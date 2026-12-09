@@ -1,17 +1,17 @@
 // 첫 화면: 지구본에서 장소를 고르고(찍기·지명·주소·좌표) → 확대 전환 → 판정 카드 → 자세히 보기.
 // 지도 스타일은 하나(positron)를 쓰고 다크는 색만 바꾼다(라이트·다크에서 글씨 배치가 같다).
-import { placeHit, placeTime, searchHit } from '../stats.js?v=20261209111340';
-import { notifyHtml, wireNotify, bellBtn } from './notify.js?v=20261209111340';
-import { dayWx, wxCell } from '../engine/wx.js?v=20261209111340';
-import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261209111340';
-import { skillInfo } from '../engine/skill.js?v=20261209111340';
-import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261209111340';
-import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261209111340';
-import { mediaOf, photoStrip, wirePhotos, askHtml, wireAsk } from './placemedia.js?v=20261209111340';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261209111340';
-import { startTour } from './tour.js?v=20261209111340';
-import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261209111340';
-import { metaPills, statusBanner, noJudge, areaPolygon, placeActs, coordPop } from './pointmeta.js?v=20261209111340';
+import { placeHit, placeTime, searchHit } from '../stats.js?v=20261209112016';
+import { notifyHtml, wireNotify, bellBtn } from './notify.js?v=20261209112016';
+import { dayWx, wxCell, extStrip } from '../engine/wx.js?v=20261209112016';
+import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261209112016';
+import { skillInfo } from '../engine/skill.js?v=20261209112016';
+import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261209112016';
+import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261209112016';
+import { mediaOf, photoStrip, wirePhotos, askHtml, wireAsk } from './placemedia.js?v=20261209112016';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261209112016';
+import { startTour } from './tour.js?v=20261209112016';
+import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261209112016';
+import { metaPills, statusBanner, noJudge, areaPolygon, placeActs, coordPop } from './pointmeta.js?v=20261209112016';
 
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
@@ -515,6 +515,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
         ${r.now && r.now.ms !== h.ms && r.now.level !== h.level && !r.check?.note ? (() => { const n = local(r.now.ms, data.offset), nk = keyItem(r.now); return `<p class="hs-nowline" data-lv="${r.now.level}">지금(${String(n.h).padStart(2, '0')}:00)은 ${esc(act.verdicts[r.now.level])}${nk ? ` · ${esc(nk.label)} ${esc(fmtIt(nk))}` : ''}</p>`; })() : ''}
         ${k ? `<p class="hs-key">${esc(k.label)} <b>${esc(fmtIt(k))}</b> <span>· ${esc(limText(k, act))}</span></p>` : ''}
         <div class="hs-days">${days.slice(0, 7).map((d, n) => `<button type="button" data-hday="${n}" data-lv="${d.best.level}" class="${n >= 3 ? 'far' : ''}${tripDays(getTrip()).has(n) ? ' trip' : ''}${n === hdIdx ? ' cur' : ''}" aria-label="${n === 0 ? '오늘' : `${d.label.m}/${d.label.d}`} 자세히 보기"><small>${n === 0 ? '오늘' : n === 1 ? '내일' : `${d.label.m}/${d.label.d}`}</small>${wxCell(dayWx(data, d.label.key), ico)}<i></i><b>${esc(act.verdicts[d.best.level].split(' ')[1])}</b></button>`).join('')}</div>
+        ${extStrip(data, days, ico)}
         <div class="hs-more">
           <ul class="hs-gates">${gates}</ul>
           <p class="hs-best">${best.level >= 3 ? '오늘은 계속 좋지 않습니다.' : `오늘 최적 <b>${hhmm(best.from, data.offset)}–${hhmm(best.to, data.offset)}</b> · ${esc(act.verdicts[best.level])}`}</p>
@@ -550,7 +551,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
       const tm = new Set(); if (t) for (let d = new Date(t.from + 'T00:00'), e = new Date((t.to || t.from) + 'T00:00'); d <= e && tm.size < 13; d.setDate(d.getDate() + 1)) tm.add(d.getMonth());
       const html = `<div class="hs-season"><div class="ms" role="img" aria-label="달마다 갈 만했던 날 비율(지난 기록)">${M.map((v, m) => `<button type="button" class="${m === now ? 'now' : ''}${tm.has(m) ? ' trip' : ''}" data-m="${m}" data-b="${band(v)}" title="${m + 1}월 · 갈 만한 날 ${v ?? '-'}%"><i style="--h:${v ?? 0}%"></i><small>${m + 1}</small></button>`).join('')}</div>
         <p class="ms-say" aria-live="polite"><span>달마다 갈 만했던 날 · 지난 5년 기록${c.wave ? '' : ' · 날씨만'}</span></p></div>`;
-      (box.querySelector('.hs-days') || box.querySelector('.hs-head')).insertAdjacentHTML('afterend', html);
+      (box.querySelector('.h2-body .ext-days, .ext-days') || box.querySelector('.hs-days') || box.querySelector('.hs-head')).insertAdjacentHTML('afterend', html);   // 7일 → 8~16일 경향 → 12달 막대 순
       const say = box.querySelector('.ms-say');
       box.querySelectorAll('.ms [data-m]').forEach(bt => bt.onclick = e => { e.stopPropagation(); const m = +bt.dataset.m, v = M[m]; box.querySelectorAll('.ms .sel').forEach(x => x.classList.remove('sel')); bt.classList.add('sel'); sstOf(p.id).then(T => { say.innerHTML = `<b>${m + 1}월</b> · ${BAND_WORD[band(v)]} · 갈 만한 날 ${v ?? '-'}%${T?.[m] != null ? ` · 수온 ${T[m]}℃` : ''} <small>지난 5년 기록</small>`; }); });
       if (!wide() && stageNow >= 1) requestAnimationFrame(() => setStage(stageNow));

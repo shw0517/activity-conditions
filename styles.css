@@ -2133,3 +2133,19 @@ header.bar .title.ghost { opacity: 0; pointer-events: none; }
 .dl > .trip-slot { order: 6; margin: 0; display: grid; gap: 10px; }
 .dl > .trip-slot .hs-season { margin-top: 0; }
 @media (max-width: 1099px) { .dl > .trip-slot { order: 3; } }
+/* 8~16일 경향 줄 */
+.ext-days { display: grid; gap: 6px; }
+.ext-cap { margin: 0; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.ext-cap b { font-size: 12px; font-weight: 700; color: var(--fg-2); }
+.ext-cap small { font-size: 11px; color: var(--fg-3); }
+.ext-row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(40px, 1fr); gap: 3px; overflow-x: auto; scrollbar-width: none; }
+.ext-row span { display: grid; justify-items: center; gap: 2px; padding: 6px 1px; border-radius: 7px; border: 1px dashed var(--line-strong); opacity: .78; }
+.ext-row small { font: 500 10px var(--font); color: var(--fg-3); font-variant-numeric: tabular-nums; }
+.ext-row em { font-style: normal; color: var(--fg-2); font-size: 15px; line-height: 1; }
+.ext-row b { font: 650 11px var(--font); font-variant-numeric: tabular-nums; }
+.ext-row s { text-decoration: none; font: 500 10px var(--font); color: var(--fg-3); font-variant-numeric: tabular-nums; }
+.ext-row i { font-style: normal; font-size: 9.5px; color: var(--fg-3); white-space: nowrap; }
+.ext-row i.warn { color: var(--fair); }
+.dl > .ext-days { order: 6; }
+@media (max-width: 1099px) { .dl > .ext-days { order: 3; } }
+.h2-body .ext-days { margin-top: 8px; }

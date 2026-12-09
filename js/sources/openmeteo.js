@@ -116,5 +116,6 @@ export async function fetchConditions(place) {
     sea, times, offset, timezone: w.timezone, fetchedAt: Date.now(), source: w0 ? 'Open-Meteo' : (own.source || 'GONOGO'),
     grid: { lat: w.latitude, lon: w.longitude, seaLat: m?.latitude, seaLon: m?.longitude },
     v, models, air: !!ownA || !!aq?.hourly, elevation: w.elevation, marineSrc: ownM ? 'cmems' : m?.hourly ? 'open-meteo' : null, airSrc: ownA ? 'cams' : aq?.hourly ? 'open-meteo' : null,
+    ext: own?.ext || null,   // 8~16일 경향(GONOGO 서버, GFS) — 날씨 출처와 상관없이 붙인다
   };
 }

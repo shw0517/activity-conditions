@@ -52,6 +52,9 @@ async function main() {
     kmaCache.set(k, p); return p;
   }
   fs.mkdirSync(path.join(OUT, 'fc'), { recursive: true });
+  // 8~16일 경향(ext.py 결과, 없으면 빼고)
+  let EXT = null; try { EXT = JSON.parse(fs.readFileSync(path.join(OUT, 'ext.json'), 'utf8')); } catch { /* 없음 */ }
+  const extOf = id => (EXT?.p?.[id] ? { run: EXT.run, t0Ms: EXT.t0Ms, dtMs: EXT.dtMs, src: EXT.src, ...EXT.p[id] } : null);
   let n = 0, miss = [], withKma = 0, bytes = 0;
   // 기상청은 동시 4개까지만(서버 예의)
   const queue = places.slice(); const work = async () => {
@@ -67,7 +70,7 @@ async function main() {
       const body = JSON.stringify({
         times: s.times, offset: lib.offsetFor(p.tz || (kma.inKorea(p.lat, p.lon) ? 'Asia/Seoul' : null), p.lon), timezone: p.tz || (kma.inKorea(p.lat, p.lon) ? 'Asia/Seoul' : null),
         source: lib.SOURCE_NAME + (s.kma ? '·기상청' : ''), v: s.v, models: s.models, grid: s.grid, elevation: s.elevation,
-        run: s.run, kma: s.kma || null, made: Date.now(), id: p.id,
+        run: s.run, kma: s.kma || null, made: Date.now(), id: p.id, ext: extOf(p.id),
       });
       fs.writeFileSync(path.join(OUT, 'fc', `${p.id}.json`), body); bytes += body.length; n++;
     }
