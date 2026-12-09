@@ -1,41 +1,41 @@
 // 화면 흐름: 앱 이름 → 장소(지도)로 볼까/활동으로 볼까 → 상세(판정 → 시간 프로필 → 관문별 근거 → 그림)
 // 앱 화면 글은 정보 전달용이다: 결론은 "~입니다"체, 근거는 개조식.
-import { PLACES, placeById, pointId, loadSpots } from './places.js?v=20261209151235';
-import { ACTIVITIES, activityById } from './activities/index.js?v=20261209151235';
-import { fetchConditions, SOURCE_CREDIT, AIR_CREDIT } from './sources/index.js?v=20261209151235';
-import { derive, buildDays, nextSummary, bestWindow, summarize, LEVELS, local, hhmm, agreement, farLabel } from './engine/engine.js?v=20261209151235';
-import { SKILLS, skillOf, setSkill, skillInfo, criteriaRows } from './engine/skill.js?v=20261209151235';
-import { lineChart, lineChartFull, compass, tideChart, skyChart, nightFacts, nightFull } from './ui/graphics.js?v=20261209151235';
-import { mountMap, latestCloudTime, baseSwitch, ACT_COLOR } from './ui/map.js?v=20261209151235';
-import { buildField, waveWord, MIN_ZOOM } from './ui/quickmaps.js?v=20261209151235';
-import { openViewer } from './ui/viewer.js?v=20261209151235';
-import { sectionsOf } from './activities/hub.js?v=20261209151235';
-import { GUIDES } from './activities/guides.js?v=20261209151235';
-import { diagram } from './ui/diagrams.js?v=20261209151235';
-import { motionPanel, startMotion } from './ui/motion.js?v=20261209151235';
-import { mountHome, judgeFrom } from './ui/home.js?v=20261209151235';
-import { startTour } from './ui/tour.js?v=20261209151235';
-import { metaPills, statusBanner, noJudge, placeActs, coordText, coordCopy, SRC } from './ui/pointmeta.js?v=20261209151235';
-import { climOf, getTrip, tripLine, seasonHtml, wireSeason, seasonWindows, halfName, sstOf, band, BAND_WORD, months } from './engine/climate.js?v=20261209151235';
-import { mediaOf, heroHtml, wirePhotos, tagsHtml, askHtml, wireAsk } from './ui/placemedia.js?v=20261209151235';
-import { EASY_ALL, EASY_PILOT, easyCard } from './ui/easy.js?v=20261209151235';
-import { droneGuideHtml, wireDroneGuide } from './ui/droneguide.js?v=20261209151235';
-import { pointCheck, SITE, forcedNote } from './engine/spotcheck.js?v=20261209151235';
-import { dayWx, wxCell, wxTiles, extCells } from './engine/wx.js?v=20261209151235';
-import { renderTogether, renderRules, BOARD_IDS } from './ui/together.js?v=20261209151235';
-import { renderWaiting, markWaiting } from './ui/waiting.js?v=20261209151235';
-import { pageHit, placeHit, hit } from './stats.js?v=20261209151235';
-import { notifyHtml, wireNotify, bellBtn } from './ui/notify.js?v=20261209151235';
-import { mountDock } from './ui/dock.js?v=20261209151235';
-import { gearArt } from './ui/gearart.js?v=20261209151235';
-import { typesOf, myGear, saveGear, overdue, spec } from './gear.js?v=20261209151235';
-import { renderTools, wireTools, TOOLS } from './ui/tools.js?v=20261209151235';
-import { moonPos, gcPos, sunAlt, moonIllum, sunTimes } from './engine/astro.js?v=20261209151235';
+import { PLACES, placeById, pointId, loadSpots } from './places.js?v=20261209152630';
+import { ACTIVITIES, activityById } from './activities/index.js?v=20261209152630';
+import { fetchConditions, SOURCE_CREDIT, AIR_CREDIT } from './sources/index.js?v=20261209152630';
+import { derive, buildDays, nextSummary, bestWindow, summarize, LEVELS, local, hhmm, agreement, farLabel } from './engine/engine.js?v=20261209152630';
+import { SKILLS, skillOf, setSkill, skillInfo, criteriaRows } from './engine/skill.js?v=20261209152630';
+import { lineChart, lineChartFull, compass, tideChart, skyChart, nightFacts, nightFull } from './ui/graphics.js?v=20261209152630';
+import { mountMap, latestCloudTime, baseSwitch, ACT_COLOR } from './ui/map.js?v=20261209152630';
+import { buildField, waveWord, MIN_ZOOM } from './ui/quickmaps.js?v=20261209152630';
+import { openViewer } from './ui/viewer.js?v=20261209152630';
+import { sectionsOf } from './activities/hub.js?v=20261209152630';
+import { GUIDES } from './activities/guides.js?v=20261209152630';
+import { diagram } from './ui/diagrams.js?v=20261209152630';
+import { motionPanel, startMotion } from './ui/motion.js?v=20261209152630';
+import { mountHome, judgeFrom } from './ui/home.js?v=20261209152630';
+import { startTour } from './ui/tour.js?v=20261209152630';
+import { metaPills, statusBanner, noJudge, placeActs, coordText, coordCopy, SRC } from './ui/pointmeta.js?v=20261209152630';
+import { climOf, getTrip, tripLine, seasonHtml, wireSeason, seasonWindows, halfName, sstOf, band, BAND_WORD, months } from './engine/climate.js?v=20261209152630';
+import { mediaOf, heroHtml, wirePhotos, tagsHtml, askHtml, wireAsk } from './ui/placemedia.js?v=20261209152630';
+import { EASY_ALL, EASY_PILOT, easyCard } from './ui/easy.js?v=20261209152630';
+import { droneGuideHtml, wireDroneGuide } from './ui/droneguide.js?v=20261209152630';
+import { pointCheck, SITE, forcedNote } from './engine/spotcheck.js?v=20261209152630';
+import { dayWx, wxCell, wxTiles, extCells } from './engine/wx.js?v=20261209152630';
+import { renderTogether, renderRules, BOARD_IDS } from './ui/together.js?v=20261209152630';
+import { renderWaiting, markWaiting } from './ui/waiting.js?v=20261209152630';
+import { pageHit, placeHit, hit } from './stats.js?v=20261209152630';
+import { notifyHtml, wireNotify, bellBtn } from './ui/notify.js?v=20261209152630';
+import { mountDock } from './ui/dock.js?v=20261209152630';
+import { gearArt } from './ui/gearart.js?v=20261209152630';
+import { typesOf, myGear, saveGear, overdue, spec } from './gear.js?v=20261209152630';
+import { renderTools, wireTools, TOOLS } from './ui/tools.js?v=20261209152630';
+import { moonPos, gcPos, sunAlt, moonIllum, sunTimes } from './engine/astro.js?v=20261209152630';
 
 const APP_NAME = 'GONOGO';
 // 로고: 꽉 찬 점 = 갈까(GO), 빈 원 = 말까(NO GO). 색은 CSS(--logo-go/--logo-no)로 라이트·다크 따로
 export const LOGO = `<svg class="logo-mk" viewBox="0 0 96 48" aria-hidden="true"><circle cx="24" cy="24" r="17" fill="var(--logo-go)"/><circle cx="70" cy="24" r="13.5" fill="none" stroke="var(--logo-no)" stroke-width="5"/></svg>`;
-const BUILD = '20261209151235';   // tools/stamp.py 가 올릴 때마다 바꾼다
+const BUILD = '20261209152630';   // tools/stamp.py 가 올릴 때마다 바꾼다
 
 const $app = document.getElementById('app');
 const FRESH_MIN = 60;
@@ -280,7 +280,7 @@ document.addEventListener('click', async e => {
     const p = placeById(id); if (!p) return;
     const act = (location.hash.match(/#\/(?:map\/p|detail)\/[^/]+\/([a-z]+)/) || [])[1];
     toast('카드를 만드는 중…');
-    try { const { shareCard } = await import('./ui/sharecard.js?v=20261209151235'); const L = window.__lang || 'ko';
+    try { const { shareCard } = await import('./ui/sharecard.js?v=20261209152630'); const L = window.__lang || 'ko';
       const r = await shareCard(p, act, `${location.origin}${L === 'ko' ? '' : `/${L}`}/p/${id}/`); if (r === 'saved') toast('카드 이미지를 저장했어요'); }
     catch { toast('카드를 만들지 못했어요'); }
     return;
@@ -1297,7 +1297,7 @@ function topBlock(a, data, days, di, hi, { place = null, weatherOnly = false } =
           <div><div class="v-word">${ptNote ? `날씨 ${['좋음', '괜찮음', '주의', '나쁨'][h.level]}` : sum.verdict}</div><div class="v-when">${place ? `${esc(place.name)} · ` : ''}${dayLabel(L)} ${String(L.h).padStart(2, '0')}:00 기준</div></div>
         </div>
         ${(() => { const w = dayWx(data, day.label.key); return verdictCore(a, h).replace('<ul class="check gauged">', `${wxTiles(w, icon)}<ul class="check gauged">`); })()}
-        ${h.blockedAt >= 0 ? (() => { const t = String(sum.text || ''), k = t.indexOf(':'); const head = k > 0 ? t.slice(0, k) : t, rest = k > 0 ? t.slice(k + 1).trim() : ''; return rest ? `<details class="v-subd"><summary>${esc(head)}${icon('caret-down').replace('ph ', 'ph caret ')}</summary><p>${esc(rest)}</p></details>` : `<p class="v-sub">${esc(t)}</p>`; })() : ''}
+        ${h.blockedAt >= 0 ? (() => { const t = String(sum.text || ''), k = t.indexOf(':'); const head = k > 0 ? t.slice(0, k) : t, rest = k > 0 ? t.slice(k + 1).trim() : ''; return rest ? `<details class="v-subd"><summary>${esc(head)}${icon('caret-down').replace('ph ', 'ph caret ')}</summary><p>${esc(t)}</p></details>` : `<p class="v-sub">${esc(t)}</p>`; })() : ''}
         <div class="v-best">${best.level >= 3 ? `이 날은 ${a.verdicts[3]} 상태가 이어집니다. 다른 날짜를 확인하십시오.`
           : `이 날 최적 시간 <b>${hhmm(best.from, data.offset)}~${hhmm(best.to, data.offset)}</b> · ${a.verdicts[best.level]} · ${best.count}시간`}</div>
         ${(() => { const ag = agreement(data, h.i, ['astrophoto', 'skydive', 'aviation', 'paraglide', 'camping'].includes(a.id)), far = farLabel(di);
@@ -1312,7 +1312,7 @@ function topBlock(a, data, days, di, hi, { place = null, weatherOnly = false } =
 
       <section class="panel profile">
         <div class="panel-h" style="padding:0"><h2>시간별 판정</h2><small>막대를 누르면 그 시간 기준으로 바뀝니다</small></div>
-        <div class="hr-now" data-lv="${h.level}"><b>${local(h.ms, data.offset).h}시</b><span>${esc(a.verdicts[h.level])}</span><small>${h.gates.map(g => g.items?.[0] ? `${esc(g.items[0].label)} ${esc(g.items[0].value)}` : '').filter(Boolean).slice(0, 3).join(' · ')}</small></div>
+        <div class="hr-now" data-lv="${h.level}"><b>${local(h.ms, data.offset).h}시</b><span>${esc(a.verdicts[h.level])}</span><small>${h.gates.map(g => g.items?.[0] ? `<span>${esc(g.items[0].label)} ${esc(g.items[0].value)}</span>` : '').filter(Boolean).slice(0, 3).join('<i> · </i>')}</small></div>
         <div class="bars" style="--n:${day.hours.length}">${day.hours.map((x, k) => `
           <button class="hr ${k === hi ? 'on' : ''} ${x.ms + 3600e3 < Date.now() ? 'past' : ''}" data-hr="${k}" data-lv="${x.level}" ${x.blockedAt === 0 ? 'data-block="1"' : ''}
             aria-label="${local(x.ms, data.offset).h}시 ${a.verdicts[x.level]}"></button>`).join('')}</div>
@@ -1687,7 +1687,7 @@ async function mountDetail(root, p, a) {
       </div>
       <p class="note">선택한 시간의 하늘입니다. 지평선 아래 흙빛 부분은 땅에 가려 보이지 않는 하늘입니다. 카메라 보기는 휴대폰에서 방향 센서와 카메라 허락이 필요하며, 나침반 오차로 몇 도 어긋날 수 있습니다. 별 배경: NASA/GSFC Scientific Visualization Studio, Gaia DR2: ESA/Gaia/DPAC.</p>`;
     const wrap = skyEl.querySelector('.skywrap'), box = skyEl.querySelector('.sky3d');
-    import('./ui/sky3d.js?v=20261209151235').then(m => m.mountSky(box, { lat: p.lat, lon: p.lon, ms: curMs }))
+    import('./ui/sky3d.js?v=20261209152630').then(m => m.mountSky(box, { lat: p.lat, lon: p.lon, ms: curMs }))
       .then(c => { box.querySelector('.skel')?.remove(); skyCtl = c; c.setTime(curMs); })
       .catch(() => { skyFailed = true; skyEl.remove(); skyEl = null; render(); });
     const modeBtns = skyEl.querySelectorAll('[data-mode]');
@@ -1841,7 +1841,7 @@ const SAFETY_SULUT = {   // 북술라웨시(부나켄·마나도·렘베). 2026-
   chambers: [
     { name: 'RS Bhayangkara Manado', tel: '0431-840455', where: '마나도 시내', conf: '독일대사관 목록(2026.11)에 있음 · 지금 가동하는지는 확인 안 됨', src: 'https://jakarta.diplo.de/blob/2641256/57a6169e709a6e41304417b0c38b75a4/liste-ueberdruckkammern-in-indonesien-data.pdf' },
     { name: 'Siloam Hospitals Manado', tel: '0431-7290900', where: '마나도 시내', conf: '2018년 도입 보도 · 가동 확인 안 됨', src: 'https://beritamanado.com/fasilitas-pelayanan-baru-siloam-hospitals-manado-perkenalkan-hyperbaric-oxigen-therapy' },
-    { name: 'Kasih Ibu Saba (발리)', tel: '+62 361 3003028', where: '발리 기냐르', travel: '비행기 필요', conf: '다인용 · 24시간 응급 표기', src: 'https://jakarta.diplo.de/blob/2641256/57a6169e709a6e41304417b0c38b75a4/liste-ueberdruckkammern-in-indonesien-data.pdf' },
+    { name: 'Kasih Ibu Saba', tel: '+62 361 3003028', where: '발리 기냐르', travel: '비행기 필요', conf: '다인용 · 24시간 응급 표기', src: 'https://jakarta.diplo.de/blob/2641256/57a6169e709a6e41304417b0c38b75a4/liste-ueberdruckkammern-in-indonesien-data.pdf' },
   ],
   hospitals: [
     { name: 'Siloam Hospitals Manado', tel: '0431-7290900', where: '마나도 시내', conf: '24시간 응급실 안내(날짜 불명)', src: 'https://manado.antaranews.com/berita/225123/layanan-ambulans-gratis-dan-call-center-1500-911--siloam-hospital-manado' },
@@ -2066,7 +2066,7 @@ async function seasonPage(pid, aid) {
   const p = placeById(pid), a = activityById(aid) || (p && ACTIVITIES.find(x => fits(x, p)));
   if (!p || !a) return (location.hash = '#/map');
   const back = HSTACK.length > 1 ? HSTACK[HSTACK.length - 2] : `#/detail/${encodeURIComponent(p.id)}/${a.id}`;
-  frame('시기', `<div id="season">${skeleton(2)}</div>`, { back, sub: `${p.name} · ${a.name}` });
+  frame('시즌 정보', `<div id="season">${skeleton(2)}</div>`, { back, sub: `${p.name} · ${a.name}` });
   const [c, T] = await Promise.all([climOf(p.id, a), sstOf(p.id)]);
   const box = document.getElementById('season'); if (!box) return;
   if (!c) { box.innerHTML = '<p class="muted">이 장소는 아직 지난 기록을 계산하지 못했습니다.</p>'; return; }
@@ -2074,30 +2074,31 @@ async function seasonPage(pid, aid) {
   const bar = (v, k) => `<button type="button" data-k="${k}" data-b="${band(v)}" class="${k === nowK ? 'now' : ''}" title="${halfName(k)} · 갈 만한 날 ${v ?? '-'}%"><i style="--h:${v ?? 0}%"></i></button>`;
   box.innerHTML = `
     <section class="panel sz-sum">
-      <p class="sz-row good"><b>좋은 때</b><span>${W.good.length ? W.good.map(esc).join(' · ') : '뚜렷하게 좋은 때 없음'}</span></p>
-      <p class="sz-row bad"><b>피할 때</b><span>${W.bad.length ? W.bad.map(esc).join(' · ') : '뚜렷하게 나쁜 때 없음'}</span></p>
-      <p class="sz-row"><b>가장 좋음</b><span>${halfName(W.best.k)} · 갈 만한 날 ${W.best.v ?? '-'}%</span></p>
+      <p class="sz-row good"><b>추천 시기</b><span>${W.good.length ? W.good.map(esc).join(' · ') : '뚜렷한 추천 시기 없음'}</span></p>
+      <p class="sz-row bad"><b>피할 시기</b><span>${W.bad.length ? W.bad.map(esc).join(' · ') : '뚜렷하게 피할 시기 없음'}</span></p>
+      <p class="sz-row"><b>최적기</b><span>${halfName(W.best.k)} · 갈 만한 날 ${W.best.v ?? '-'}%</span></p>
     </section>
-    <section class="panel sz-bars"><div class="panel-h"><h2>반달마다 갈 만했던 날</h2><small>막대를 누르면 값</small></div>
+    <section class="panel sz-bars"><div class="panel-h"><h2>월별 갈 만한 날</h2><small>막대를 누르면 자세히</small></div>
       <div class="sz-ms">${c.bins.map(bar).join('')}</div>
       <div class="sz-mo">${Array.from({ length: 12 }, (_, m) => `<span>${m + 1}</span>`).join('')}</div>
       <p class="sz-say" aria-live="polite">${halfName(nowK)}(지금) · ${BAND_WORD[band(c.bins[nowK])]} · 갈 만한 날 ${c.bins[nowK] ?? '-'}%</p></section>
-    ${T ? `<section class="panel sz-sst"><div class="panel-h"><h2>달별 평균 수온</h2><small>ERA5 · 2021~2025</small></div><div class="sz-t">${T.map((t, m) => `<span class="${m === now.getMonth() ? 'now' : ''}"><small>${m + 1}월</small><b>${t ?? '-'}°</b></span>`).join('')}</div></section>` : ''}
-    <section class="panel sz-why" hidden><div class="panel-h"><h2>왜 안 됐나</h2><small data-wk></small></div><div class="sz-fail"></div><p class="muted sz-wnote"></p></section>
-    <section class="panel sz-years" hidden><div class="panel-h"><h2>해마다</h2><small data-ym></small></div><div class="sz-yr"></div></section>
-    <section class="panel sz-tmax" hidden><div class="panel-h"><h2>달별 평균 최고기온</h2><small>ERA5 · 2021~2025</small></div><div class="sz-t"></div></section>
-    <p class="muted sz-note">예보가 아닙니다. 지난 5년(2021~2025) 날씨${c.wave ? '·파도' : ''} 기록에 지금 판정 기준을 대략 적용한 비율입니다. 자료: Copernicus Climate Change Service ERA5(이유·해마다·기온), 바다 종목 비율은 Open-Meteo 과거 자료.</p>`;
+    <section class="panel sz-tmax" hidden><div class="panel-h"><h2>월평균 최고기온</h2><small>ERA5 · 2021~2025</small></div><div class="sz-t"></div></section>
+    ${T ? `<section class="panel sz-sst"><div class="panel-h"><h2>월평균 수온</h2><small>ERA5 · 2021~2025</small></div><div class="sz-t">${T.map((t, m) => `<span class="${m === now.getMonth() ? 'now' : ''}"><small>${m + 1}월</small><b>${t ?? '-'}°</b></span>`).join('')}</div></section>` : ''}
+    <section class="panel sz-why" hidden><div class="panel-h"><h2>부적합 원인</h2><small data-wk></small></div><div class="sz-fail"></div><p class="muted sz-wnote"></p></section>
+    <section class="panel sz-years" hidden><div class="panel-h"><h2>연도별 비교</h2><small data-ym></small></div><div class="sz-yr"></div></section>
+
+    <p class="muted sz-note"><span>지난 5년(2021~2025) 기록에 지금 판정 기준을 대략 적용한 비율입니다.</span> <span>자료: Copernicus ERA5 · 바다 종목 비율은 Open-Meteo 과거 자료</span></p>`;
   const say = box.querySelector('.sz-say');
   // 왜 안 됐나·해마다·최고기온(ERA5 재계산, data/clim/<id>.json)
   let D = null; try { D = await (await fetch(`data/clim/${encodeURIComponent(p.id)}.json?v=${BUILD}`)).json(); } catch { /* 없음 */ }
   const ad = D?.a?.[a.id] || (a.matchActs || []).map(x => D?.a?.[x]).find(Boolean);
   const NAMES = { rain: '비', wind: '바람', gust: '돌풍', wave: '파도', cloud: '구름' };
   const showK = k => {
-    if (ad?.fail) { const sec = box.querySelector('.sz-why'); sec.hidden = false; sec.querySelector('[data-wk]').textContent = `${halfName(k)} · 안 된 날 중`;
+    if (ad?.fail) { const sec = box.querySelector('.sz-why'); sec.hidden = false; sec.querySelector('[data-wk]').textContent = `${halfName(k)} · 갈 만하지 않았던 날 기준`;
       const rows = Object.entries(ad.fail).map(([r, arr]) => [r, arr?.[k]]).filter(([, v]) => v != null).sort((x, y) => y[1] - x[1]);
       sec.querySelector('.sz-fail').innerHTML = rows.map(([r, v]) => `<div class="sz-f"><b>${NAMES[r] || r}</b><span><i style="width:${v}%"></i></span><em>${v}%</em></div>`).join('');
-      sec.querySelector('.sz-wnote').textContent = `그날 기준을 못 넘은 이유입니다. 하루가 여러 이유로 안 될 수 있어서 합이 100%를 넘을 수 있습니다.${ad.waveFar && ad.fail.wave ? ' 파도는 약 30km 바깥 바다 기준이라 실제보다 높게 잡힐 수 있습니다(더 촘촘한 바다 자료로 다시 계산 중).' : ''}`; }
-    if (ad?.years) { const m = Math.floor(k / 2), sec = box.querySelector('.sz-years'); sec.hidden = false; sec.querySelector('[data-ym]').textContent = `${m + 1}월 · 갈 만했던 날`;
+      sec.querySelector('.sz-wnote').innerHTML = `<span>하루가 여러 이유로 안 될 수 있어서 합이 100%를 넘을 수 있습니다.</span>${ad.waveFar && ad.fail.wave ? ' <span>파도는 바깥 바다 기준이라 실제보다 높게 잡힐 수 있습니다.</span>' : ''}`; }
+    if (ad?.years) { const m = Math.floor(k / 2), sec = box.querySelector('.sz-years'); sec.hidden = false; sec.querySelector('[data-ym]').textContent = `${m + 1}월 · 갈 만한 날`;
       sec.querySelector('.sz-yr').innerHTML = Object.entries(ad.years).map(([y, arr]) => { const v = arr?.[m]; return `<div class="sz-f" data-b="${band(v)}"><b>${y}</b><span><i style="width:${v ?? 0}%"></i></span><em>${v ?? '-'}%</em></div>`; }).join(''); }
   };
   if (D?.m?.tmax) { const sec = box.querySelector('.sz-tmax'); sec.hidden = false; sec.querySelector('.sz-t').innerHTML = D.m.tmax.map((t, m) => `<span class="${m === now.getMonth() ? 'now' : ''}"><small>${m + 1}월</small><b>${t == null ? '-' : Math.round(t)}°</b></span>`).join(''); }
@@ -2113,7 +2114,7 @@ async function sourcesPage(pid) {
   let d = null; try { d = await (await fetch(`data/src/${encodeURIComponent(p.id)}.json?v=${BUILD}`)).json(); } catch { /* 없음 */ }
   const box = document.getElementById('srcs'); if (!box) return;
   if (!d?.items?.length) { box.innerHTML = '<p class="muted">이 장소는 아직 정리된 출처가 없습니다.</p>'; return; }
-  const what = x => x.role === 'activity' ? (x.act ? `${activityById(x.act)?.name || x.act}을(를) 하는 곳이라는 근거` : '이 장소에서 활동을 한다는 근거')
+  const what = x => x.role === 'activity' ? (x.act ? `활동 근거 · ${activityById(x.act)?.name || x.act}` : '활동 근거')
     : x.role === 'rule' ? `규정 · ${x.text || ''}` : x.role === 'status' ? `상태 · ${x.text || ''}` : '위치(좌표) 자료';
   const byUrl = new Map();
   for (const x of d.items) { const k = x.url; const e = byUrl.get(k); if (e) { if (!e.whats.includes(what(x))) e.whats.push(what(x)); if (x.role !== 'location') e.loc = false; } else byUrl.set(k, { ...x, whats: [what(x)], loc: x.role === 'location' }); }
@@ -2124,7 +2125,7 @@ async function sourcesPage(pid) {
     return `<a class="src-card" href="${esc(x.url)}" target="_blank" rel="noopener"><b data-noi18n>${esc(title)}</b>${desc ? `<em data-noi18n>${esc(desc)}</em>` : ''}<span class="src-what">${x.whats.map(w => `<span>${esc(w)}</span>`).join('')}</span><small>${esc(h)} ↗</small></a>`; };
   const groups = ORDER.map(k => { const L = all.filter(x => !x.loc && x.kind === k); return L.length ? `<section class="src-group"><h2><span class="mp src-${k}">${SRC[k][0]}</span><small>${L.length}개</small></h2><p>${SRC[k][1]}</p><div class="src-cards">${L.map(card).join('')}</div></section>` : ''; }).join('');
   const loc = all.filter(x => x.loc);
-  box.innerHTML = `<p class="muted">이 장소의 활동·규정·상태 근거입니다. 출처 종류는 누가 말했는지이고, 믿을 만한 정도를 잰 값은 아닙니다.${p.checked ? ` 웹 검색으로 다시 확인한 날: ${esc(p.checked)}.` : ''}</p>${groups}
+  box.innerHTML = `<p class="muted"><span>이 장소의 활동·규정·상태 근거입니다.</span> <span>출처 종류는 누가 말했는지이고, 믿을 만한 정도를 잰 값은 아닙니다.</span>${p.checked ? ` <span>웹 검색으로 다시 확인한 날: ${esc(p.checked)}</span>` : ''}</p>${groups}
     ${loc.length ? `<section class="src-group"><h2>위치 자료 <small>${loc.length}개</small></h2><p>좌표를 잡을 때 쓴 지도·데이터입니다.</p><div class="src-cards">${loc.map(card).join('')}</div></section>` : ''}`;
 }
 

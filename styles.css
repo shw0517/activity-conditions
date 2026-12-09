@@ -2269,3 +2269,4 @@ button.mp { font: inherit; cursor: pointer; border: 0; }
 .v-subd > summary .caret { font-size: 13px; color: var(--fg-3); transition: transform .2s; }
 .v-subd[open] > summary .caret { transform: rotate(180deg); }
 .v-subd > p { margin: 6px 0 0; font-size: var(--fs-sm); color: var(--fg-2); line-height: 1.55; }
+.sz-row { grid-template-columns: max-content 1fr; column-gap: 14px; }

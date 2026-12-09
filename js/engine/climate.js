@@ -56,16 +56,16 @@ export function seasonHtml(c) {
   const M = months(c.bins), now = new Date().getMonth(), t = getTrip(), tm = new Set();
   if (t) for (let d = new Date(t.from + 'T00:00'), e = new Date((t.to || t.from) + 'T00:00'); d <= e && tm.size < 13; d.setDate(d.getDate() + 1)) tm.add(d.getMonth());
   return `<div class="hs-season"><div class="ms" role="img" aria-label="달마다 갈 만했던 날 비율(지난 기록)">${M.map((v, m) => `<button type="button" class="${m === now ? 'now' : ''}${tm.has(m) ? ' trip' : ''}" data-m="${m}" data-b="${band(v)}" title="${m + 1}월 · 갈 만한 날 ${v ?? '-'}%"><i style="--h:${v ?? 0}%"></i><small>${m + 1}</small></button>`).join('')}</div>
-    <p class="ms-say" aria-live="polite"><span>달마다 갈 만했던 날 · 지난 5년 기록${c.wave ? '' : ' · 날씨만'}</span></p></div>`;
+    <p class="ms-say" aria-live="polite"><span>월별 갈 만한 날 · 지난 5년간 기록${c.wave ? '' : ' · 날씨만'}</span></p></div>`;
 }
 export function wireSeason(root, c, id) {
   if (!root || !c) return;
   const M = months(c.bins), say = root.querySelector('.ms-say');
-  root.querySelectorAll('.ms [data-m]').forEach(bt => bt.onclick = e => { e.stopPropagation(); const m = +bt.dataset.m, v = M[m]; root.querySelectorAll('.ms .sel').forEach(x => x.classList.remove('sel')); bt.classList.add('sel'); sstOf(id).then(T => { if (say) say.innerHTML = `<b>${m + 1}월</b> · ${BAND_WORD[band(v)]} · 갈 만한 날 ${v ?? '-'}%${T?.[m] != null ? ` · 수온 ${T[m]}℃` : ''} <small>지난 5년 기록</small>`; }); });
+  root.querySelectorAll('.ms [data-m]').forEach(bt => bt.onclick = e => { e.stopPropagation(); const m = +bt.dataset.m, v = M[m]; root.querySelectorAll('.ms .sel').forEach(x => x.classList.remove('sel')); bt.classList.add('sel'); sstOf(id).then(T => { if (say) say.innerHTML = `<b>${m + 1}월</b> · ${BAND_WORD[band(v)]} · 갈 만한 날 ${v ?? '-'}%${T?.[m] != null ? ` · 수온 ${T[m]}℃` : ''} <small>지난 5년간 기록</small>`; }); });
 }
 
-// 반달 칸 이름: 0 → '1월 초', 1 → '1월 말'
-export const halfName = k => `${Math.floor(k / 2) + 1}월 ${k % 2 ? '후반' : '전반'}`;
+// 반달 칸 이름: 0 → '1월 초'(1~15일), 1 → '1월 말'(16일~)
+export const halfName = k => `${Math.floor(k / 2) + 1}월 ${k % 2 ? '말' : '초'}`;
 // 이어진 구간 찾기(12월→1월 이어짐 포함). test: 값 → true/false
 function runs(bins, test) {
   const n = 24, on = bins.map(v => v != null && test(v)); if (on.every(Boolean)) return [[0, 23]];
@@ -74,7 +74,7 @@ function runs(bins, test) {
     if (on[k] && !on[prev]) out.push([k, k]); else if (on[k] && out.length) out[out.length - 1][1] = k; }
   return out.filter(([a, b]) => ((b - a + n) % n) + 1 >= 2 || out.length === 1);
 }
-const span = ([a, b]) => (a === b ? halfName(a) : `${halfName(a)} ~ ${halfName(b)}`);
+const span = ([a, b]) => (a === b ? halfName(a) : (b === a + 1 && a % 2 === 0) ? `${a / 2 + 1}월` : `${halfName(a)} ~ ${halfName(b)}`);
 // 좋은 때(70%↑)·피할 때(45%↓) 구간 이름들
 export function seasonWindows(bins) {
   const good = runs(bins, v => v >= 70).map(span), bad = runs(bins, v => v < 45).map(span);
