@@ -1,18 +1,18 @@
 // 첫 화면: 지구본에서 장소를 고르고(찍기·지명·주소·좌표) → 확대 전환 → 판정 카드 → 자세히 보기.
 // 지도 스타일은 하나(positron)를 쓰고 다크는 색만 바꾼다(라이트·다크에서 글씨 배치가 같다).
-import { placeHit, placeTime, searchHit } from '../stats.js?v=20261210003614';
-import { notifyHtml, wireNotify, bellBtn } from './notify.js?v=20261210003614';
-import { dayWx, wxCell, extCells } from '../engine/wx.js?v=20261210003614';
-import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261210003614';
-import { skillInfo } from '../engine/skill.js?v=20261210003614';
-import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261210003614';
-import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261210003614';
-import { mediaOf, photoStrip, wirePhotos, askHtml, wireAsk } from './placemedia.js?v=20261210003614';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261210003614';
-import { startTour } from './tour.js?v=20261210003614';
-import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261210003614';
-import { metaPills, statusBanner, noJudge, areaPolygon, placeActs, coordPop } from './pointmeta.js?v=20261210003614';
-import { nearOf, kmText, safetyGlobe } from './safety.js?v=20261210003614';
+import { placeHit, placeTime, searchHit } from '../stats.js?v=20261210005340';
+import { notifyHtml, wireNotify, bellBtn } from './notify.js?v=20261210005340';
+import { dayWx, wxCell, extCells } from '../engine/wx.js?v=20261210005340';
+import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261210005340';
+import { skillInfo } from '../engine/skill.js?v=20261210005340';
+import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261210005340';
+import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261210005340';
+import { mediaOf, photoStrip, wirePhotos, askHtml, wireAsk } from './placemedia.js?v=20261210005340';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261210005340';
+import { startTour } from './tour.js?v=20261210005340';
+import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261210005340';
+import { metaPills, statusBanner, noJudge, areaPolygon, placeActs, coordPop } from './pointmeta.js?v=20261210005340';
+import { nearOf, kmText, safetyGlobe } from './safety.js?v=20261210005340';
 
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
@@ -375,6 +375,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
       const fs = map.queryRenderedFeatures([[pt.x - r, pt.y - r], [pt.x + r, pt.y + r]], { layers: ['spots'] }); if (!fs.length) return null;
       let best = null, bd = Infinity; for (const f of fs) { const q = map.project(f.geometry.coordinates), d = Math.hypot(q.x - pt.x, q.y - pt.y); if (d < bd) { bd = d; best = f; } } return best; };
     map.on('click', e => {
+      if (map.__sfPop && !(map.getLayer('sf-ic') && map.queryRenderedFeatures(e.point, { layers: ['sf-ic'] }).length)) { map.__sfPop.remove(); map.__sfPop = null; return; }   // 안전 시설 말풍선이 떠 있으면 다른 곳을 눌러도 닫기만
       if (map.getLayer('sf-ic') && map.getLayoutProperty('sf-ic', 'visibility') !== 'none' && map.queryRenderedFeatures(e.point, { layers: ['sf-ic'] }).length) return;   // 안전 시설 핀(맨 위)은 자기 말풍선만
       if (map.getZoom() < 3) {   // 지구본 밖(우주)을 누르면 아무것도 안 한다: 가장자리에 걸친 점이 잡히거나 지평선 끝 좌표로 날아가던 문제
         const c = map.project(map.getCenter()), r = 512 * 2 ** map.getZoom() / (2 * Math.PI);

@@ -1,12 +1,12 @@
 // 안전 묶음(12-09): 긴급번호 · 작은 지도(장소 + 챔버·응급실·대피소…) · 시설 목록(주소·전화·길찾기·출처).
 // 자료: data/safety/p/<id>.json (tools/safety/build.py). 시설은 OpenStreetMap(© 기여자, ODbL) + 사람이 조사한 감압챔버.
 // 거리는 직선. 이동 시간은 출처가 있을 때만(손으로 넣은 지역 자료).
-import { navMenu } from './pointmeta.js?v=20261210003614';
-import { mountMini } from './map.js?v=20261210003614';
+import { navMenu } from './pointmeta.js?v=20261210005340';
+import { mountMini } from './map.js?v=20261210005340';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const icon = n => `<i class="ph ph-${n}" aria-hidden="true"></i>`;
-const BUILD = '20261210003614';   // tools/stamp.py 가 바꾼다
+const BUILD = '20261210005340';   // tools/stamp.py 가 바꾼다
 const ver = () => BUILD;
 
 export const SF_T = {
@@ -83,10 +83,10 @@ function facRow(f, no, a) {
     }
     notes.unshift(...noteParts(f.conf).map(esc));
   } else if (f.t === 'hos') tags.push('<b class="st">응급실 확인 필요</b>');
-  else if (f.hours) tags.push(esc(f.hours));
+  else { if (f.kind) tags.push(`<b class="st ok">${esc(f.kind)}</b>`); if (f.telNote) tags.push(esc(f.telNote)); if (f.hours) tags.push(esc(f.hours)); }
   if (f.ele && f.t === 'sh') tags.push(`해발 ${esc(f.ele)}m`);
   const note = notes.join(' · ');
-  const src = f.t === 'ch' ? (f.src || []).filter(u => !/exa\.ai|\/\/(www\.)?google\./.test(u)).map((u, i) => srcLink(u, host(u) || `출처 ${i + 1}`)).join('') : srcLink(f.osm, 'OpenStreetMap');
+  const src = f.src?.length ? (f.src || []).filter(u => !/exa\.ai|\/\/(www\.)?google\./.test(u)).map((u, i) => srcLink(u, host(u) || `출처 ${i + 1}`)).join('') : srcLink(f.osm, 'OpenStreetMap');
   const addrLocal = f.addr && !isLatin(f.addr);
   return `<li class="sf-f" data-fi="${no}">
     <span class="sf-no" style="--c:${T.c}">${no}</span>
@@ -118,7 +118,9 @@ export async function wireSafety(sec, p, a, { dark } = {}) {
     html += `<div class="sf-mapbox"><div class="sf-map" role="img" aria-label="이 장소와 가까운 안전 시설 지도"></div><div class="sf-leg">${order.filter(t => fac.some(f => f.t === t)).map(t => `<span><i style="--c:${SF_T[t].c}"></i>${SF_T[t].n}</span>`).join('')}</div></div>`;
     for (const t of order) {
       const g = fac.filter(f => f.t === t); if (!g.length) continue;
-      html += `<h3 class="sf-h"><i class="sf-dot" style="--c:${SF_T[t].c}"></i>${t === 'ch' ? '가까운 감압챔버' : t === 'er' ? '가까운 응급실' : t === 'hos' ? '가까운 병원' : `가까운 ${SF_T[t].n}`}</h3><ol class="sf-fl">${g.map(f => facRow(f, f.no, d)).join('')}</ol>`;
+      const head = `<h3 class="sf-h"><i class="sf-dot" style="--c:${SF_T[t].c}"></i>${t === 'ch' ? '가까운 감압챔버' : t === 'er' ? '가까운 응급실' : t === 'hos' ? '가까운 병원' : `가까운 ${SF_T[t].n}`}</h3>`;
+      // 처음엔 3곳만, 나머지는 '더 보기'(응급실은 30km 안 최대 6곳까지 들어 있다)
+      html += head + `<ol class="sf-fl">${g.slice(0, 3).map(f => facRow(f, f.no, d)).join('')}</ol>` + (g.length > 3 ? `<details class="sf-more"><summary>${g.length - 3}곳 더 보기</summary><ol class="sf-fl">${g.slice(3).map(f => facRow(f, f.no, d)).join('')}</ol></details>` : '');
     }
   }
   if (hand?.travel?.length) html += `<h3 class="sf-h">${icon('clock')}가는 시간</h3><ul class="sf">${hand.travel.map(t => `<li><b>${esc(t.k)}</b><span>${esc(t.v)} ${srcLink(t.src)}</span></li>`).join('')}</ul>`;
@@ -192,7 +194,10 @@ export async function safetyGlobe(map, on, actIds) {
       const f = e.features?.[0]; if (!f) return; const pr = f.properties, [lon, lat] = f.geometry.coordinates, T = SF_T[pr.k];
       const el = document.createElement('div'); el.className = 'sf-pop';
       el.innerHTML = `<small style="--c:${T.c}"><i></i>${T.n}${pr.s ? ` · ${esc(ST[pr.s]?.[0] || pr.s)}` : ''}${pr.k === 'hos' ? ' · 응급실 확인 필요' : ''}</small><b>${esc(pr.n)}</b>${pr.c ? `<span>${esc(pr.c)}</span>` : ''}${pr.pn ? `<span class="sf-pn">가까운 장소: ${esc(pr.pn)} · 직선 ${kmTxt(+pr.km)}</span>` : ''}<div class="sf-b">${pr.t ? tel(pr.t) : ''}${navMenu({ name: pr.n, lat, lon })}</div>`;
-      new window.maplibregl.Popup({ closeButton: true, maxWidth: '270px', className: 'h2-popup', offset: 10 }).setLngLat([lon, lat]).setDOMContent(el).addTo(map);
+      // 말풍선은 늘 핀 위(확대·이동할 때 위아래좌우로 옮겨 다니지 않게). 떠 있는 동안 지도를 누르면 닫기만 한다(home.js)
+      map.__sfPop?.remove();
+      const pp = new window.maplibregl.Popup({ closeButton: true, maxWidth: '270px', className: 'h2-popup', offset: 14, anchor: 'bottom' }).setLngLat([lon, lat]).setDOMContent(el).addTo(map);
+      map.__sfPop = pp; pp.on('close', () => setTimeout(() => { if (map.__sfPop === pp) map.__sfPop = null; }, 0));
     };
     map.on('click', 'sf-ic', pop); map.on('mouseenter', 'sf-ic', () => (map.getCanvas().style.cursor = 'pointer')); map.on('mouseleave', 'sf-ic', () => (map.getCanvas().style.cursor = ''));
   }

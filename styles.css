@@ -2415,3 +2415,12 @@ details.sf-c[open] summary { display: none; }
 .bar-l { display: flex; align-items: center; gap: 0; min-width: 0; }
 .bar-home { display: inline-flex; align-items: center; gap: 5px; height: 40px; padding: 0 4px; text-decoration: none; color: var(--fg); }
 .bar-home .logo-mk { width: 34px; height: 17px; }
+
+.sf-more { margin: 0; }
+.sf-more > summary { cursor: pointer; list-style: none; padding: 10px 0; border-top: 1px solid var(--line); color: var(--accent); font-size: var(--fs-sm); font-weight: 650; }
+.sf-more > summary::-webkit-details-marker { display: none; }
+.sf-more[open] > summary { display: none; }
+/* 테두리에 글씨가 붙던 상자(12-10 전 종목 점검): 시뮬 카드, 시간표 왼쪽 이름 칸 */
+.panel.simcard { padding: 16px; }
+.heat-scroll { margin: 0; padding: 0 10px 0 0; }
+.heat tbody th, .heat thead th:first-child { padding-left: 14px; }
