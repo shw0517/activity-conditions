@@ -1,12 +1,12 @@
 // 안전 묶음(12-09): 긴급번호 · 작은 지도(장소 + 챔버·응급실·대피소…) · 시설 목록(주소·전화·길찾기·출처).
 // 자료: data/safety/p/<id>.json (tools/safety/build.py). 시설은 OpenStreetMap(© 기여자, ODbL) + 사람이 조사한 감압챔버.
 // 거리는 직선. 이동 시간은 출처가 있을 때만(손으로 넣은 지역 자료).
-import { navMenu } from './pointmeta.js?v=20261210020202';
-import { mountMini } from './map.js?v=20261210020202';
+import { navMenu } from './pointmeta.js?v=20261210020739';
+import { mountMini } from './map.js?v=20261210020739';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const icon = n => `<i class="ph ph-${n}" aria-hidden="true"></i>`;
-const BUILD = '20261210020202';   // tools/stamp.py 가 바꾼다
+const BUILD = '20261210020739';   // tools/stamp.py 가 바꾼다
 const ver = () => BUILD;
 
 export const SF_T = {
@@ -97,12 +97,13 @@ function facRow(f, no, a) {
       <p class="sf-d">직선 ${kmTxt(f.km)}${f.city ? ` · ${esc(f.city)}` : ''}${f.country && f.country !== a?.country ? ` · ${esc(f.country)}` : ''}</p>
       ${f.addr && !addrLocal ? `<p class="sf-a">${esc(f.addr)}</p>` : ''}
       ${loc || addrLocal ? `<div class="sf-loc"><small>현지어 · 현지인에게 보여 주세요</small>${loc ? `<span lang="">${esc(loc)}</span>` : ''}${addrLocal ? `<span lang="">${esc(f.addr)}</span>` : ''}</div>` : ''}
-      <div class="sf-b">${f.tel ? tel(f.tel) : ''}${navMenu({ name: nm, lat: f.lat, lon: f.lon, region: a?.country })}<button type="button" class="sf-go" data-fgo="${no}">${icon('map-trifold')}지도</button></div>
+      ${f.tel ? `<div class="sf-b">${tel(f.tel)}</div>` : ''}
       ${extraTel.length ? `<div class="sf-b2">${extraTel.join('')}</div>` : ''}
       ${tags.length ? `<p class="sf-tags">${tags.join('<i>·</i>')}</p>` : ''}
       ${note ? (note.length > 70 ? `<details class="sf-c"><summary><span>${esc(noteParts(f.conf)[0] || notes[0] || '')}</span> <u>더 보기</u></summary>${note}</details>` : `<p class="sf-c">${note}</p>`) : ''}
       <p class="sf-s">${src}${f.checked ? ` <span>확인 ${esc(String(f.checked).replace(/-/g, '.'))}</span>` : ''}</p>
-    </div></li>`;
+    </div>
+    <div class="sf-act">${navMenu({ name: nm, lat: f.lat, lon: f.lon, region: a?.country })}<button type="button" class="sf-go" data-fgo="${no}" aria-label="작은 지도에서 보기" title="작은 지도에서 보기">${icon('map-trifold')}</button></div></li>`;   // 길찾기·지도는 줄 오른쪽 끝(이름이 길어 두 줄이 돼도 아래로 안 끼어들게, 12-10)
 }
 
 export async function wireSafety(sec, p, a, { dark } = {}) {

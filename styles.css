@@ -2424,3 +2424,10 @@ details.sf-c[open] summary { display: none; }
 .panel.simcard { padding: 16px; }
 .heat-scroll { margin: 0; padding: 0 10px 0 0; }
 .heat tbody th, .heat thead th:first-child { padding-left: 14px; }
+
+/* 시설 줄: 번호 | 내용 | 길찾기·지도(오른쪽 끝, 위쪽 맞춤) */
+.sf-f { grid-template-columns: 26px minmax(0, 1fr) auto; }
+.sf-act { display: flex; gap: 6px; align-self: start; }
+.sf-act .hs-nav { position: relative; }
+.sf-act .hs-nav summary, .sf-act .sf-go { width: 36px; height: 36px; padding: 0; display: grid; place-items: center; border-radius: 10px; }
+.sf-act .hs-nav > div { top: calc(100% + 6px); bottom: auto; left: auto; right: 0; z-index: 8; }
