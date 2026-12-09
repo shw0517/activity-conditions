@@ -2364,3 +2364,21 @@ button.mp { font: inherit; cursor: pointer; border: 0; }
 .h2-safe.on { background: #3a1416; color: #ffe1e1; border-color: #e5484d; }
 .h2-safe.on .ph { color: #ff9a9d; }
 .h2:not([data-state="globe"]) .h2-safe { opacity: 0; pointer-events: none; }
+
+/* 안전 묶음 줄 정리(12-10): 운영 상태 글자, 추가 번호 단추, 현지어 칸, 긴 메모 접기 */
+.sf-tags { margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 2px 6px; font-size: var(--fs-xs); color: var(--fg-2); }
+.sf-tags i { font-style: normal; color: var(--fg-3); }
+.sf-tags .st { font-weight: 700; color: #e0a23a; }
+.sf-tags .st.ok { color: var(--accent); }
+.sf-tags .st.bad { color: #e5484d; }
+.sf-b2 { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.panel.safety a.tel2 { display: inline-flex; align-items: center; gap: 4px; padding: 4px 9px; border-radius: 8px; border: 1px solid var(--line); font-size: var(--fs-xs); color: var(--accent); text-decoration: none; font-variant-numeric: tabular-nums; }
+.sf-loc { margin-top: 6px; padding: 7px 10px; border-radius: 8px; background: var(--surface-2); display: grid; gap: 2px; font-size: var(--fs-xs); color: var(--fg-2); line-height: 1.45; }
+.sf-loc small { font-size: 11px; color: var(--fg-3); }
+details.sf-c { margin-top: 6px; font-size: var(--fs-xs); color: var(--fg-2); line-height: 1.5; }
+details.sf-c summary { cursor: pointer; list-style: none; color: var(--fg-3); display: flex; gap: 6px; }
+details.sf-c summary span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+details.sf-c summary u { flex: none; }
+details.sf-c summary::-webkit-details-marker { display: none; }
+details.sf-c summary u { color: var(--fg-2); text-underline-offset: 2px; }
+details.sf-c[open] summary { display: none; }
