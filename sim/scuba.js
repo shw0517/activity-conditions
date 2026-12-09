@@ -16,7 +16,7 @@ const S = await shell({
     { id: 'swim', label: '조류 거슬러 헤엄(평균)', min: 0, max: 0.5, step: 0.05, unit: 'm/s', def: 0, fmt: x => (x ? `${x}m/s` : '안 함(드리프트)') },
   ],
   hud: [{ id: 'up', label: '올라오는 곳', unit: 'm' }, { id: 'dir', label: '방향', unit: '' }, { id: 'pick', label: '보트 만날 곳', unit: 'm' }],
-  note: '조류는 해양 모델(Open-Meteo Marine)의 표층 값이라 연안·암초 주변 실제 조류와 크게 다를 수 있습니다. 시간이 지나며 바뀌는 예보를 이어 붙였고, 조건에서 바꾼 세기·방향은 그 비율·각도만큼 전체를 바꿉니다. 실제 입수 계획은 현지 가이드 브리핑을 따르십시오.',
+  note: '조류는 해양 모델(Copernicus Marine)의 표층 값이라 연안·암초 주변 실제 조류와 크게 다를 수 있습니다. 시간이 지나며 바뀌는 예보를 이어 붙였고, 조건에서 바꾼 세기·방향은 그 비율·각도만큼 전체를 바꿉니다. 실제 입수 계획은 현지 가이드 브리핑을 따르십시오.',
   credit: '지도 OpenFreeMap © OpenMapTiles © OpenStreetMap · 지형 Mapzen',
 });
 const map = await initMap(document.getElementById('stage'), { center: [place.lon, place.lat], zoom: 14.5, pitch: 0 });

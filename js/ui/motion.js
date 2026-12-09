@@ -1,6 +1,6 @@
 // 움직이는 그림: 판정 근거를 눈으로 보여 준다(꾸밈이 아니다). 모두 그 시간의 예보 값으로 움직인다.
 // 화면에 보일 때만 움직이고, '움직임 줄이기' 설정이면 멈춘 한 장으로 그린다.
-import { coldUpwelling, shoreWind } from '../engine/sea.js?v=20261209171200';
+import { coldUpwelling, shoreWind } from '../engine/sea.js?v=20261209171511';
 
 const DIRS = ['북', '북동', '동', '남동', '남', '남서', '서', '북서'], dn = d => (d == null ? '-' : DIRS[Math.round(d / 45) % 8]);
 const f1 = x => (x == null ? '-' : (Math.round(x * 10) / 10).toString());

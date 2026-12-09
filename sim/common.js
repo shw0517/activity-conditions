@@ -1,8 +1,9 @@
 // 시뮬 공통 틀: 머리줄 · 계기 표시 · 조건 판(지금/날짜 고르기 + 슬라이더) · 예보 받기.
 // 쓰는 법: const S = await shell({ title, conds: [{ id, label, min, max, step, unit, from: (v, i) => 값 }], hud: [{ id, label, unit }] })
-import { fetchConditions } from '../js/sources/openmeteo.js';
+import { fetchConditions } from '../js/sources/index.js?v=20261209165139';
 export const qs = new URLSearchParams(location.search);
-export const place = (() => { const [lat, lon] = (qs.get('p') || '37.627,128.742').split(',').map(Number); return { lat, lon, name: qs.get('n') || (qs.get('p') ? '고른 지점' : '강릉 안반데기'), sea: undefined }; })();
+// id 가 오면 등록 장소(서버가 만든 그 장소 예보·바다·대기질), 없으면 지점(가까운 등록 장소 바다·대기질을 서버가 붙인다)
+export const place = (() => { const [lat, lon] = (qs.get('p') || '37.627,128.742').split(',').map(Number), id = qs.get('id'); return { id: id || undefined, custom: !id, lat, lon, name: qs.get('n') || (qs.get('p') ? '고른 지점' : '강릉 안반데기'), sea: undefined }; })();
 const DIRS = ['북', '북동', '동', '남동', '남', '남서', '서', '북서'];
 export const dn = d => DIRS[Math.round(((d % 360) + 360) % 360 / 45) % 8];
 export const D2R = Math.PI / 180;
@@ -23,7 +24,7 @@ export async function shell({ title, conds, hud = [], note = '', credit = '' }) 
       ${conds.map(c => `<label>${c.label} <output data-o="${c.id}"></output><input type="range" data-c="${c.id}" min="${c.min}" max="${c.max}" step="${c.step}"></label>`).join('')}
       <p class="cond-foot">${note || '예보 값을 바탕으로 한 이해용 시뮬입니다. 실제 판단은 교육과 현장 확인을 따르십시오.'}</p>
     </aside>
-    <p class="credit">이해용 시뮬 · 예보 Open-Meteo${credit ? ' · ' + credit : ''}</p>`);
+    <p class="credit">이해용 시뮬 · 예보 GONOGO(ECMWF·ICON·GFS) · 바다 Copernicus Marine${credit ? ' · ' + credit : ''}</p>`);
   root.querySelector('.back').onclick = () => (history.length > 1 ? history.back() : (location.href = '../#/map'));
   const cb = root.querySelector('.cond-btn'), cp = root.querySelector('.cond');
   cb.onclick = () => { cp.hidden = !cp.hidden; cb.setAttribute('aria-expanded', !cp.hidden); };

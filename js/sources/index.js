@@ -1,16 +1,10 @@
-// 날씨 자료처 고르기. 설정은 ACTIVE 한 줄이다: 'openmeteo'(지금) 또는 'gonogo'(자체 자료).
-// 시험: 브라우저 콘솔에서 localStorage.setItem('ac:wxsrc','gonogo') 후 새로고침하면 그 기기에서만 새 자료로 본다.
-// app.js·ui/sharecard.js·static/live.js 가 이 파일을 쓴다(12-09).
-import * as openmeteo from './openmeteo.js?v=20261209171200';
-import * as gonogo from './gonogo.js?v=20261209171200';
+// 날씨 자료처. 12-09부터 GONOGO 자체 예보 하나만 쓴다(ECMWF·GFS·ICON + 한국은 기상청, 바다 Copernicus Marine, 대기질 CAMS).
+// 예전 Open-Meteo 어댑터(openmeteo.js)는 무료판이 비상업 조건이라 사용자 화면에서 뺐다. 내부 비교·시험용 페이지(lab/, proto/)만 그 파일을 직접 쓴다.
+// app.js·ui/sharecard.js·static/live.js·sim/common.js 가 이 파일을 쓴다.
+import * as gonogo from './gonogo.js?v=20261209171511';
 
-export const ACTIVE = 'gonogo';   // 12-09 전환: 자체 예보(ECMWF·GFS·ICON + 한국은 기상청). 서버가 없거나 범위 밖이면 gonogo.js 가 Open-Meteo 로 대신
-
-let pick = ACTIVE;
-try { const o = localStorage.getItem('ac:wxsrc'); if (o === 'gonogo' || o === 'openmeteo') pick = o; } catch { /* 저장소를 못 쓰면 기본값 */ }
-const src = pick === 'gonogo' ? gonogo : openmeteo;
-
-export const SOURCE = pick;
-export const fetchConditions = src.fetchConditions;
-export const SOURCE_CREDIT = src.SOURCE_CREDIT;
-export const AIR_CREDIT = src.AIR_CREDIT;
+export const ACTIVE = 'gonogo';
+export const SOURCE = 'gonogo';
+export const fetchConditions = gonogo.fetchConditions;
+export const SOURCE_CREDIT = gonogo.SOURCE_CREDIT;
+export const AIR_CREDIT = gonogo.AIR_CREDIT;

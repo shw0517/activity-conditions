@@ -1,4 +1,8 @@
 // 날씨 값: GET /api/wx?id=<등록 장소 id>  또는  /api/wx?lat=..&lon=..[&elev=지점 고도 m][&sea=1|0]
+//   지점(lat/lon)에는 가까운 등록 장소의 바다(30km 안, 바다 지점만)·대기질(50km 안) 값을 붙인다(sea/index.json, sea-air 작업이 만든다).
+//   붙였으면 seaFrom/airFrom = {id, km}. 범위 밖이면 marine/air 없음.
+// 한눈 지도: GET /api/wx?field=cloud&box=서,남,동,북&cols=10&rows=8  → 칸마다 '그 지역 오늘 밤 23시' 구름량(%)
+//           GET /api/wx?seamap=1  → 등록 바다 장소의 파고·파향 3시간 묶음(sea/map.json 그대로)
 // 응답 모양은 site/js/sources/openmeteo.js 의 날씨 부분과 같다: { times:[UTC ms], offset, source, v:{temp,...}, models, grid, elevation }
 // 필요한 설정(Cloudflare Pages): R2 바인딩 GRID(버킷 gonogo-grid), (선택) DATA_GO_KR_KEY(기상청), (선택) DB(D1, 기상청 하루 호출 수 세기)
 import { readPoint, offsetFor, SOURCE_NAME, dewFrom, cloudCode, rainCode, snowCode, refeel } from '../_wxlib.js';
@@ -58,10 +62,104 @@ async function kmaFor(env, ctx, origin, lat, lon) {
   return k;
 }
 
+// 등록 장소 좌표 목록: [[id, lat, lon, 바다 1|0, 대기질 1|0, 시간대 이름]]. 하루 한 번 바뀌므로 작업자 메모리에 10분
+const SEA_KM = 30, AIR_KM = 50, TZ_KM = 200;
+async function seaIndex(env) {
+  if (mem.seaIdx && Date.now() - mem.seaIdxAt < 600e3) return mem.seaIdx;
+  const o = await env.GRID.get('sea/index.json');
+  mem.seaIdx = o ? await o.json().catch(() => null) : null; mem.seaIdxAt = Date.now();
+  return mem.seaIdx;
+}
+const kmBetween = (a, b, c, d) => {
+  const r = Math.PI / 180, x = Math.sin((c - a) * r / 2) ** 2 + Math.cos(a * r) * Math.cos(c * r) * Math.sin((d - b) * r / 2) ** 2;
+  return 12742 * Math.asin(Math.sqrt(x));
+};
+function nearestPlace(rows, lat, lon, col, maxKm) {
+  let best = null;
+  for (const p of rows) {
+    if (!p[col] || Math.abs(p[1] - lat) > maxKm / 100) continue;   // 위도 1° ≈ 111km: 먼 것은 거리 계산 전에 거른다
+    const k = kmBetween(lat, lon, p[1], p[2]);
+    if (k <= maxKm && (!best || k < best.km)) best = { id: p[0], km: Math.round(k * 10) / 10 };
+  }
+  return best;
+}
+// 지점에 가까운 등록 장소의 바다·대기질·시간대. isSea 가 아니면 바다 값은 붙이지 않는다(육지에 파도가 붙지 않게).
+// 시간대: 지점은 시간대 이름을 모르니 200km 안 등록 장소의 시간대를 빌린다(국경 근처는 틀릴 수 있음, 없으면 경도로 어림).
+async function nearSeaAir(env, lat, lon, isSea) {
+  const idx = await seaIndex(env).catch(() => null);
+  if (!idx?.places?.length) return {};
+  const t = nearestPlace(idx.places, lat, lon, 5, TZ_KM), tz = t ? idx.places.find(p => p[0] === t.id)?.[5] || null : null;
+  const m = isSea ? nearestPlace(idx.places, lat, lon, 3, SEA_KM) : null, a = nearestPlace(idx.places, lat, lon, 4, AIR_KM);
+  const ids = [...new Set([m?.id, a?.id].filter(Boolean))];
+  const files = Object.fromEntries(await Promise.all(ids.map(async id => {
+    const o = await env.GRID.get(`sea/${id}.json`); return [id, o ? await o.json().catch(() => null) : null];
+  })));
+  const r = tz ? { tz } : {};
+  if (m && files[m.id]?.marine) { r.marine = files[m.id].marine; r.seaFrom = m; }
+  if (a && files[a.id]?.air) { r.air = files[a.id].air; r.airFrom = a; }
+  if (r.marine || r.air) r.seaMade = files[(m || a).id]?.made ?? idx.made;
+  return r;
+}
+
+// 한눈 지도 구름: 칸 가운데에서 가장 가까운 고운 격자점 하나의 총운량(tcc)을 '그 지역 오늘 23시'에 맞춰 두 칸 사이 직선 보간.
+// 칸 하나 = R2 범위 읽기 1회(4바이트). 같은 화면·같은 시각은 캐시 1시간.
+async function cloudField(store, man, box, cols, rows) {
+  const G = man.fine, NT = man.nt, M = man.missing, vi = G.vars.findIndex(v => v[0] === 'tcc');
+  if (vi < 0) return null;
+  const scale = G.vars[vi][1], [w, s0, e, n0] = box;
+  const s = Math.max(-70, s0), n = Math.min(70, n0), dx = (e - w) / cols, dy = (n - s) / rows, now = Date.now();
+  const tiles = new Set(G.tiles), out = [];
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    const lat = n - dy * (r + 0.5), lon = ((w + dx * (c + 0.5) + 540) % 360) - 180;
+    out.push((async () => {
+      const ti = Math.floor((lat - G.lat0) / G.deg), tj = Math.floor((lon + 180) / G.deg), tkey = `${ti}_${tj}`;
+      if (!tiles.has(tkey)) return null;
+      const ri = Math.max(0, Math.min(G.n - 1, Math.round((lat - (G.lat0 + ti * G.deg)) / G.res)));
+      const ci = Math.max(0, Math.min(G.n - 1, Math.round((lon - (-180 + tj * G.deg)) / G.res)));
+      const off = offsetFor(inKorea(lat, lon) ? 'Asia/Seoul' : null, lon, now) * 1000, L = new Date(now + off);
+      const at = Date.UTC(L.getUTCFullYear(), L.getUTCMonth(), L.getUTCDate(), 23) - off;
+      const x = (at - man.t0Ms) / man.dtMs, k = Math.max(0, Math.min(NT - 2, Math.floor(x))), f = Math.max(0, Math.min(1, x - k));
+      const buf = await store.range(`grid/${man.run}/f/${tkey}.bin`, (ri * G.n + ci) * G.rec + (2 + vi * NT + k) * 2, 4);
+      if (!buf) return null;
+      const dv = new DataView(buf), a = dv.getInt16(0, true), b = dv.getInt16(2, true);
+      const v = a === M ? (b === M ? null : b) : b === M ? a : a + (b - a) * f;
+      return v == null ? null : Math.max(0, Math.min(100, Math.round(v * scale)));
+    })());
+  }
+  return { cols, rows, vals: await Promise.all(out) };
+}
+
 export async function onRequestGet({ request, env, waitUntil }) {
   const ctx = { waitUntil };
   if (!env.GRID) return out({ error: 'GRID(R2) 바인딩이 없습니다' }, 503);
   const url = new URL(request.url), q = url.searchParams, store = r2store(env);
+
+  // 한눈 지도 '파도': 등록 바다 장소 묶음(하루 한 번 바뀐다)
+  if (q.get('seamap')) {
+    const key = `${url.origin}/__wxcache/seamap`;
+    const hit = await cGet(key);
+    if (hit) return out(hit, 200, 1800);
+    const o = await env.GRID.get('sea/map.json');
+    if (!o) return out({ error: '자료 준비 중' }, 503);
+    const body = await o.text();
+    cPut(ctx, key, body, 1800);
+    return out(body, 200, 1800);
+  }
+  // 한눈 지도 '오늘 밤 구름': 화면을 cols x rows 칸으로 나눈 값
+  if (q.get('field') === 'cloud') {
+    const box = (q.get('box') || '').split(',').map(Number), cols = Math.round(Number(q.get('cols')) || 10), rows = Math.round(Number(q.get('rows')) || 8);
+    if (box.length !== 4 || !box.every(isFinite) || box[2] <= box[0] || box[3] <= box[1] || box[2] - box[0] > 400 || cols < 1 || rows < 1 || cols * rows > 120) return out({ error: 'box' }, 400);
+    const man = await manifest(store);
+    if (!man) return out({ error: '자료 준비 중' }, 503);
+    const key = `${url.origin}/__wxcache/cloud/${man.run}/${Math.floor(Date.now() / 3600e3)}/${box.map(x => x.toFixed(2)).join(',')}/${cols}x${rows}`;
+    const hit = await cGet(key);
+    if (hit) return out(hit, 200, 1800);
+    const f = await cloudField(store, man, box, cols, rows);
+    if (!f) return out({ error: '자료 준비 중' }, 503);
+    const body = JSON.stringify({ kind: 'cloud', run: man.run, ...f });
+    cPut(ctx, key, body, 3600);
+    return out(body, 200, 1800);
+  }
 
   // 등록 장소: 자동 작업이 만든 파일 그대로
   const id = q.get('id');
@@ -94,9 +192,12 @@ export async function onRequestGet({ request, env, waitUntil }) {
     const k = await kmaFor(env, ctx, url.origin, la, lo).catch(() => null);
     if (k) overlayKma(s, k, LIB);
   }
+  // 바다 지점이면 가까운 등록 바다 장소, 어디든 가까운 등록 장소 대기질(없으면 빠진 채로)
+  const { tz: tzNear, ...near } = await nearSeaAir(env, la, lo, s.grid?.land === false).catch(() => ({}));
+  const tz = kr ? 'Asia/Seoul' : tzNear || null;
   const body = JSON.stringify({
-    times: s.times, offset: offsetFor(kr ? 'Asia/Seoul' : null, lo), timezone: kr ? 'Asia/Seoul' : null, source: SOURCE_NAME + (s.kma ? '·기상청' : ''),
-    v: s.v, models: s.models, grid: s.grid, elevation: s.elevation, run: s.run, kma: s.kma || null, made: Date.now(),
+    times: s.times, offset: offsetFor(tz, lo), timezone: tz, source: SOURCE_NAME + (s.kma ? '·기상청' : ''),
+    v: s.v, models: s.models, grid: s.grid, elevation: s.elevation, run: s.run, kma: s.kma || null, made: Date.now(), ...near,
   });
   cPut(ctx, ckey, body, 1800);
   return out(body, 200, 1800);
