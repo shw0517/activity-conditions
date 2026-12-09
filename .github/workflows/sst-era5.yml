@@ -1,5 +1,5 @@
-# (climate-era5 가지 전용) ERA5 시간별 점 시계열로 장소별 '지난 5년' 시즌 값과 못 간 이유를 다시 계산해 climate2.json 을 산출물로 남긴다.
-# main 의 sst-era5.yml 과 이름만 같다(workflow_dispatch 는 기본 가지에 있는 파일만 부를 수 있어서). 비밀값: CDS_API_KEY
+# (climate-era5 가지 전용) ERA5 시간별 점 시계열 + Copernicus Marine 파랑 재분석으로 장소별 '지난 5년' 시즌 값(v3: 낮·밤 시간대)과 못 간 이유를 계산해 climate3.json 을 산출물로 남긴다.
+# main 의 sst-era5.yml 과 이름만 같다(workflow_dispatch 는 기본 가지에 있는 파일만 부를 수 있어서). 비밀값: CDS_API_KEY, CMEMS_USERNAME, CMEMS_PASSWORD
 name: sst-era5
 on:
   workflow_dispatch:
@@ -11,7 +11,11 @@ on:
       workers:
         description: '동시 요청 수'
         required: false
-        default: '2'
+        default: '3'
+      only:
+        description: '이 장소들만(쉼표)'
+        required: false
+        default: ''
 permissions:
   contents: read
 jobs:
@@ -20,33 +24,36 @@ jobs:
     timeout-minutes: 180
     env:
       CDS_API_KEY: ${{ secrets.CDS_API_KEY }}
+      COPERNICUSMARINE_SERVICE_USERNAME: ${{ secrets.CMEMS_USERNAME }}
+      COPERNICUSMARINE_SERVICE_PASSWORD: ${{ secrets.CMEMS_PASSWORD }}
+      WX_ONLY: ${{ github.event.inputs.only }}
       WX_OUT: /tmp/wxout
       WX_CACHE: /tmp/wxcache
       WX_LIMIT: ${{ github.event.inputs.limit }}
       WX_WORKERS: ${{ github.event.inputs.workers }}
-      WX_BUDGET_MIN: '150'
+      WX_BUDGET_MIN: '140'
       PYTHONUNBUFFERED: '1'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install "cdsapi>=0.7.4" xarray netCDF4 numpy pandas timezonefinder
+      - run: pip install "cdsapi>=0.7.4" copernicusmarine dask xarray netCDF4 numpy pandas timezonefinder
       - uses: actions/cache/restore@v4
         with:
           path: /tmp/wxcache
-          key: climate-era5b-${{ github.run_id }}
-          restore-keys: climate-era5b-
-      - run: python .github/wx/climate_era5.py
+          key: climate-v3-${{ github.run_id }}
+          restore-keys: climate-v3-
+      - run: python .github/wx/climate_v3.py
       - uses: actions/cache/save@v4
         if: always()
         with:
           path: /tmp/wxcache
-          key: climate-era5b-${{ github.run_id }}-${{ github.run_attempt }}
+          key: climate-v3-${{ github.run_id }}-${{ github.run_attempt }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: climate2
+          name: climate3
           path: |
-            /tmp/wxout/climate2.json
-            /tmp/wxout/climate2_report.json
+            /tmp/wxout/climate3.json
+            /tmp/wxout/climate3_report.json
