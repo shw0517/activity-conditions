@@ -2281,3 +2281,21 @@ button.mp { font: inherit; cursor: pointer; border: 0; }
 /* 5) 사진 설명이 긴 출처에 밀려 세로로 좁아지던 것 */
 .pm-main figcaption span { flex: 1 1 auto; min-width: 50%; }
 .pm-main figcaption a { min-width: 0; max-width: 45%; overflow: hidden; text-overflow: ellipsis; }
+/* 활동 화면(12-09): 오늘 한 줄 + 기능 작은 칸 4×2 */
+.today { margin: 4px 0 14px; }
+.today-h { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+.today-h h2 { font-size: var(--fs-md); margin: 0; }
+.today-h small { color: var(--fg-3); font-size: var(--fs-xs); }
+.today-row { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 0 16px; }
+.today-c { flex: 0 0 auto; display: grid; gap: 2px; min-width: 148px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--fg); text-decoration: none; }
+.today-c small { color: var(--fg-3); font-size: var(--fs-xs); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 180px; }
+.today-c b { font-size: 15px; font-weight: 800; color: var(--c, var(--fg-2)); }
+.today-c b.wait { color: var(--fg-3); font-weight: 500; font-size: 13px; }
+.today-c em { font-style: normal; font-size: 12px; color: var(--fg-2); font-variant-numeric: tabular-nums; }
+.hub.hub-s { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.hub-s .hub-t { min-height: 0; padding: 12px 4px; justify-items: center; text-align: center; gap: 6px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--fg); text-decoration: none; }
+.hub-s .hub-t .lead { display: grid; place-items: center; background: none; width: auto; height: auto; }
+.hub-s .hub-t .lead .ph { font-size: 24px; color: var(--accent); }
+.hub-s .hub-t b { font-size: 12.5px; line-height: 1.25; font-weight: 650; word-break: keep-all; }
+.hub-s .hub-t .soon { font-size: 10.5px; color: var(--fg-3); margin: 0; }
+@media (min-width: 900px) { .hub-s .hub-t { padding: 16px 8px; } .hub-s .hub-t b { font-size: 14px; } .today-row { margin: 0; padding: 0; } }
