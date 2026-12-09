@@ -2110,3 +2110,8 @@ header.bar .title.ghost { opacity: 0; pointer-events: none; }
   .d-tt > .cpop { margin-top: 4px; }
   .has-co:is(.co-open, :has(> [data-co]:hover, > .cpop:hover)) > :is(.sub, small) { opacity: 0; }
 }
+/* 지도 카드: 단추를 조금 작게(32px) + 첫 줄과 이름 사이 숨 쉴 틈 */
+.hs-t:has(> .pacts) { row-gap: 0; }
+.hs-t > .pacts { gap: 5px; margin-bottom: 8px; }
+.hs-t > .pacts .pa, .hs-t > .pacts .pa-nav summary.pa { width: 32px; height: 32px; }
+.hs-t > .pacts .pa .ph { font-size: 16px; }
