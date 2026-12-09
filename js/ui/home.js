@@ -1,17 +1,17 @@
 // 첫 화면: 지구본에서 장소를 고르고(찍기·지명·주소·좌표) → 확대 전환 → 판정 카드 → 자세히 보기.
 // 지도 스타일은 하나(positron)를 쓰고 다크는 색만 바꾼다(라이트·다크에서 글씨 배치가 같다).
-import { placeHit, placeTime, searchHit } from '../stats.js?v=20261209121110';
-import { notifyHtml, wireNotify, bellBtn } from './notify.js?v=20261209121110';
-import { dayWx, wxCell, extStrip } from '../engine/wx.js?v=20261209121110';
-import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261209121110';
-import { skillInfo } from '../engine/skill.js?v=20261209121110';
-import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261209121110';
-import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261209121110';
-import { mediaOf, photoStrip, wirePhotos, askHtml, wireAsk } from './placemedia.js?v=20261209121110';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261209121110';
-import { startTour } from './tour.js?v=20261209121110';
-import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261209121110';
-import { metaPills, statusBanner, noJudge, areaPolygon, placeActs, coordPop } from './pointmeta.js?v=20261209121110';
+import { placeHit, placeTime, searchHit } from '../stats.js?v=20261209121533';
+import { notifyHtml, wireNotify, bellBtn } from './notify.js?v=20261209121533';
+import { dayWx, wxCell, extStrip } from '../engine/wx.js?v=20261209121533';
+import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261209121533';
+import { skillInfo } from '../engine/skill.js?v=20261209121533';
+import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261209121533';
+import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261209121533';
+import { mediaOf, photoStrip, wirePhotos, askHtml, wireAsk } from './placemedia.js?v=20261209121533';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261209121533';
+import { startTour } from './tour.js?v=20261209121533';
+import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261209121533';
+import { metaPills, statusBanner, noJudge, areaPolygon, placeActs, coordPop } from './pointmeta.js?v=20261209121533';
 
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
@@ -282,7 +282,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
   }
   // 여행 날짜(언제 가요?): 하루 또는 범위. 저장해 두고 카드에서 '지난 기록'으로 그 시기를 알려 준다.
   const whenBtn = $('[data-when]'), whenPop = $('.h2-when-pop');
-  const whenLabel = () => { const t = getTrip(); whenBtn.querySelector('span').textContent = t ? tripLabel(t) : '언제 가요?'; whenBtn.classList.toggle('on', !!t); };
+  const whenLabel = () => { const t = getTrip(); whenBtn.querySelector('span').textContent = t ? tripLabel(t) : '여행 날짜'; whenBtn.classList.toggle('on', !!t); };
   whenLabel();
   whenBtn.onclick = e => { e.stopPropagation(); const t = getTrip(); $('[data-wf]').value = t?.from || ''; $('[data-wt]').value = t?.to || ''; whenPop.hidden = !whenPop.hidden; };
   $('[data-wf]').onchange = e => { const to = $('[data-wt]'); if (!to.value || to.value < e.target.value) to.value = e.target.value; to.min = e.target.value; };
@@ -337,6 +337,8 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     const zoomUi = () => { const big = map.getZoom() > homeZ() + 0.9, z = state === 'globe' && big; if (app.classList.contains('zoomed') !== z) { app.classList.toggle('zoomed', z); setTimeout(placeLegend, 420); } $('.h2-reset').hidden = !big; };
     map.on('zoomend', zoomUi); map.on('moveend', zoomUi);
     // 지구본 단추: 장소를 보고 있으면 장소를 닫고, 어디서든 처음 지구본 크기로 날아간다
+    // 왼쪽 위 GONOGO 로고: 확대해 있어도 누르면 처음 지구본으로(전엔 같은 주소라 아무 반응이 없었다)
+    $('.h2-logo').onclick = e => { e.preventDefault(); e.stopPropagation(); resetGlobe(); };
     $('.h2-reset').onclick = resetGlobe = () => {
       popup?.remove();
       if (state !== 'globe') { history.replaceState(null, '', '#/map'); req++; chosen = null; state = 'globe'; app.dataset.state = 'globe'; marker?.remove(); setStage(0, { pad: false }); }

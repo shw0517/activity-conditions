@@ -4,7 +4,17 @@
 //  - 범위(kind:'area', radius_km): "○○ 일대". 지도에선 흐린 원, 판정은 대표 지점으로.
 //  - 대략 위치(approx): 바다 쪽으로 자동 보정한 좌표.
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-export const TIER = { 2: '업체 정보', 3: '커뮤니티 정보', 4: '제보' };
+export const TIER = { 2: '업체 정보', 3: '커뮤니티 정보', 4: '제보' };   // 옛 등급(쓰지 않음, srcKind 로 바뀜)
+// 근거 출처 종류: 이 장소에서 정말 그 활동을 한다는 근거가 어디서 왔나(믿을 만한 정도를 잰 값이 아니다)
+export const SRC = {
+  official: ['공식', '관리·운영 주체(정부, 관광청, 국립공원, 시설 운영사)가 직접 안내한 장소입니다.'],
+  guide: ['안내 자료', '협회 목록, 가이드북, 위키백과, 예약·투어 업체, 언론처럼 제3자가 정리한 자료에 나온 장소입니다.'],
+  community: ['커뮤니티', '블로그·여행기·포럼 등 개인 글 2곳 이상이 같은 곳을 말한 장소입니다. 출발 전 다시 확인해 주세요.'],
+  report: ['제보', 'GONOGO 사용자가 알려 준 장소입니다. 다른 출처로는 아직 확인하지 못했습니다.'],
+  pending: ['근거 확인 중', '출처 종류를 아직 나누지 못한 장소입니다.'],
+};
+const srcPill = p => { const s = SRC[p.srcKind]; if (!s) return '';
+  return `<span class="mp-src has-co"><button type="button" class="mp src-${esc(p.srcKind)}" data-co aria-label="출처 ${s[0]}, 설명 보기">출처 ${s[0]}</button><span class="cpop src-pop" role="note"><span><b>출처: ${s[0]}</b><small>${s[1]}</small></span><a href="#/sources/${encodeURIComponent(p.id)}">출처 모두 보기 ›</a></span></span>`; };
 export const STATUS = { banned: '금지', closed: '폐업', suspended: '일시 중단', restricted: '제한' };
 export const noJudge = p => ['banned', 'closed', 'suspended'].includes(p?.status?.type);
 
@@ -13,7 +23,7 @@ export function metaPills(p) {
   if (!p) return '';
   const out = [];
   if (p.status?.type) out.push(`<span class="mp st-${esc(p.status.type)}">${STATUS[p.status.type] || '확인 필요'}</span>`);
-  if (TIER[p.tier]) out.push(`<span class="mp t${p.tier}" title="근거: ${TIER[p.tier]}">${TIER[p.tier]}</span>`);
+  if (p.srcKind) out.push(srcPill(p));
   if (p.checked) { const [y, m, d] = String(p.checked).split('-'); out.push(`<span class="mp chk" title="웹 검색으로 운영·규정 정보를 다시 확인한 날짜입니다. 사람이 현장에서 확인한 것은 아닙니다.">AI 확인 ${y}.${+m}.${+d}</span>`); }
   if (p.kind === 'area') out.push(`<span class="mp area" title="정확한 지점이 아니라 이 일대(반경 약 ${p.radius_km || 3}km)">일대</span>`);
   else if (p.approx) out.push('<span class="mp approx" title="좌표를 바다 쪽으로 자동 보정한 대략 위치">대략 위치</span>');

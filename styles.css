@@ -2151,3 +2151,29 @@ header.bar .title.ghost { opacity: 0; pointer-events: none; }
   .dl:not(.days-open) .days .day:nth-child(n+6) { display: none; }
   .dl:not(.days-open) > .ext-days { display: none; }
 }
+/* 출처 표시(누르면 설명 카드 + 출처 페이지 링크) */
+.mp-src { position: relative; display: inline-block; vertical-align: middle; }
+button.mp { font: inherit; cursor: pointer; border: 0; }
+.mp.src-official { background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent); }
+.mp.src-guide { background: color-mix(in srgb, #5b8def 18%, transparent); color: #7fa6f5; }
+.mp.src-community { background: color-mix(in srgb, var(--fair) 18%, transparent); color: var(--fair); }
+.mp.src-report, .mp.src-pending { background: var(--surface-2); color: var(--fg-3); }
+.cpop.src-pop { top: calc(100% + 4px); left: 0; display: none; flex-direction: column; align-items: stretch; gap: 8px; width: min(280px, 78vw); white-space: normal; padding: 10px 12px; }
+.has-co.co-open > .cpop.src-pop { display: flex; }
+.src-pop b { display: block; font-size: 12.5px; color: var(--fg); }
+.src-pop small { display: block; margin-top: 2px; font-size: 12px; line-height: 1.45; color: var(--fg-2); }
+.src-pop a { font-size: 12.5px; font-weight: 650; color: var(--accent); text-decoration: none; }
+/* 출처 페이지 */
+.src-group { margin: 18px 0 0; }
+.src-group h2 { font-size: var(--fs-md); margin: 0 0 4px; display: flex; align-items: baseline; gap: 8px; }
+.src-group > p { margin: 0 0 10px; color: var(--fg-3); font-size: var(--fs-sm); }
+.src-cards { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.src-card { display: grid; gap: 4px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); text-decoration: none; }
+.src-card:hover { border-color: var(--line-strong); }
+.src-card b { font-size: var(--fs-md); }
+.src-card span { color: var(--fg-2); font-size: var(--fs-sm); line-height: 1.45; }
+.src-card small { color: var(--fg-3); font-size: 11.5px; overflow-wrap: anywhere; }
+/* 이름 칸의 작은 카드(좌표·출처 설명)가 아래 칸(사진·쉽게 보기)에 가리지 않게 */
+.d-title { position: relative; z-index: 20; }
+.hs-head { z-index: 20; }
+.cpop { background: var(--bg); background: color-mix(in srgb, var(--surface) 92%, var(--fg) 8%); }
