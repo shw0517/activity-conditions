@@ -38,6 +38,20 @@ const head = places.slice(0, 7), rest = places.slice(7);
 const sample = [...head, ...pickEvery(rest.filter(isKr), Math.ceil((N - head.length) / 2)), ...pickEvery(rest.filter(p => !isKr(p)), Math.floor((N - head.length) / 2))];
 
 const now = Date.now(), end = now + DAYS * 864e5, end72 = now + 3 * 864e5;
+// 12-09: Open-Meteo 무료 API 는 비상업 조건이라 기본은 부르지 않는다(WX_CMP_OM=1 일 때만 비교). 이때는 우리 예보만 스냅샷으로 남겨
+// verify.mjs 가 공항 관측(METAR)으로 우리 예보 오차만 채점한다.
+if (process.env.WX_CMP_OM !== '1') {
+  const SN = [], run0 = sample.length ? JSON.parse(fs.readFileSync(path.join(OUT, 'fc', `${sample[0].id}.json`), 'utf8')).run : null;
+  for (const p of sample) {
+    const ours = JSON.parse(fs.readFileSync(path.join(OUT, 'fc', `${p.id}.json`), 'utf8')), times = ours.times;
+    const o = {}; for (const k of ['temp', 'wind', 'gust', 'vis', 'cloud', 'rain', 'pop']) o[k] = times.map((t, i) => (t >= now && t <= end72 ? ours.v[k]?.[i] ?? null : null));
+    SN.push({ id: p.id, lat: p.lat, lon: p.lon, kr: isKr(p), times, ours: o, om: {} });
+  }
+  if (process.env.WX_CACHE && run0) { const vd = path.join(process.env.WX_CACHE, 'verify'); fs.mkdirSync(vd, { recursive: true }); fs.writeFileSync(path.join(vd, `${run0}.json`), JSON.stringify({ run: run0, made: now, places: SN })); }
+  fs.mkdirSync(path.join(OUT, 'cmp'), { recursive: true });
+  fs.writeFileSync(path.join(OUT, 'cmp', `${run0}.json`), JSON.stringify({ run: run0, made: new Date().toISOString(), note: 'Open-Meteo 비교 끔(WX_CMP_OM=1 로 켬). 우리 예보 스냅샷만', places: SN.length }));
+  console.log('compare: Open-Meteo 비교 끔, 스냅샷', SN.length); process.exit(0);
+}
 const res = [], SNAP = [];   // SNAP: 실제 관측(공항 METAR)과 나중에 채점할 예보(verify.mjs)
 for (const p of sample) {
   const ours = JSON.parse(fs.readFileSync(path.join(OUT, 'fc', `${p.id}.json`), 'utf8'));
