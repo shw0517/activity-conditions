@@ -80,7 +80,7 @@ function compute(V) {
   const turn = Math.abs((((c1.dir - c0.dir) % 360) + 540) % 360 - 180);
   S.warn(c0.sp >= 0.8 ? `조류 ${c0.sp.toFixed(2)}m/s: 거슬러 헤엄치기 어렵습니다. 드리프트 다이빙 경험과 가이드가 필요합니다.` : turn > 90 ? '다이빙 중에 조류 방향이 크게 바뀝니다(물때 바뀜). 출수 지점이 예상과 달라질 수 있습니다.' : '');
   const leg = document.getElementById('leg');
-  leg.innerHTML = `조류를 타고 ${V.dur}분이면 입수 지점에서 <b>${dn(brg)}쪽 약 ${fmtD(dUp)}m</b>에서 올라옵니다.${V.wait ? `<br>수면에서 ${V.wait}분 기다리면 조류·바람에 더 밀려 <b>약 ${fmtD(dEnd)}m</b> 떨어진 곳에서 보트를 만납니다.` : ''}<br><small>시작 조류 ${c0.sp.toFixed(2)}m/s → 끝 ${c1.sp.toFixed(2)}m/s, ${dn(c1.dir)}쪽</small>`;
+  leg.innerHTML = `조류를 타고 ${V.dur}분이면 입수 지점에서 <b>${dn(brg)}쪽 약 ${fmtD(dUp)}m</b> 지점에서 올라옵니다.${V.wait ? `<br>수면에서 ${V.wait}분 기다리면 조류·바람에 더 밀려 <b>약 ${fmtD(dEnd)}m</b> 떨어진 곳에서 보트를 만납니다.` : ''}<br><small>시작 조류 ${c0.sp.toFixed(2)}m/s → 끝 ${c1.sp.toFixed(2)}m/s, ${dn(c1.dir)}쪽</small>`;
   const all = [...under, ...surf].map(ll), b = all.reduce((m, p) => [Math.min(m[0], p[0]), Math.min(m[1], p[1]), Math.max(m[2], p[0]), Math.max(m[3], p[1])], [Infinity, Infinity, -Infinity, -Infinity]);
   if (!anim) map.fitBounds([[b[0], b[1]], [b[2], b[3]]], { padding: innerWidth < 721 ? { top: 200, bottom: 290, left: 40, right: 40 } : { top: 150, bottom: 150, left: 80, right: 80 }, maxZoom: 16.5, duration: 600 });
   diver.setLngLat(ll([0, 0]));
