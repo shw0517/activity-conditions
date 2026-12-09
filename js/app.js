@@ -1,41 +1,42 @@
 // 화면 흐름: 앱 이름 → 장소(지도)로 볼까/활동으로 볼까 → 상세(판정 → 시간 프로필 → 관문별 근거 → 그림)
 // 앱 화면 글은 정보 전달용이다: 결론은 "~입니다"체, 근거는 개조식.
-import { PLACES, placeById, pointId, loadSpots } from './places.js?v=20261209172334';
-import { ACTIVITIES, activityById } from './activities/index.js?v=20261209172334';
-import { fetchConditions, SOURCE_CREDIT, AIR_CREDIT } from './sources/index.js?v=20261209172334';
-import { derive, buildDays, nextSummary, bestWindow, summarize, LEVELS, local, hhmm, agreement, farLabel } from './engine/engine.js?v=20261209172334';
-import { SKILLS, skillOf, setSkill, skillInfo, criteriaRows } from './engine/skill.js?v=20261209172334';
-import { lineChart, lineChartFull, compass, tideChart, skyChart, nightFacts, nightFull } from './ui/graphics.js?v=20261209172334';
-import { mountMap, latestCloudTime, baseSwitch, ACT_COLOR } from './ui/map.js?v=20261209172334';
-import { buildField, waveWord, MIN_ZOOM } from './ui/quickmaps.js?v=20261209172334';
-import { openViewer } from './ui/viewer.js?v=20261209172334';
-import { sectionsOf } from './activities/hub.js?v=20261209172334';
-import { GUIDES } from './activities/guides.js?v=20261209172334';
-import { diagram } from './ui/diagrams.js?v=20261209172334';
-import { motionPanel, startMotion } from './ui/motion.js?v=20261209172334';
-import { mountHome, judgeFrom } from './ui/home.js?v=20261209172334';
-import { startTour } from './ui/tour.js?v=20261209172334';
-import { metaPills, statusBanner, noJudge, placeActs, coordText, coordCopy, SRC } from './ui/pointmeta.js?v=20261209172334';
-import { climOf, climKey, getTrip, tripLine, seasonHtml, wireSeason, seasonWindows, halfName, sstOf, band, BAND_WORD, months } from './engine/climate.js?v=20261209172334';
-import { mediaOf, heroHtml, wirePhotos, tagsHtml, askHtml, wireAsk } from './ui/placemedia.js?v=20261209172334';
-import { EASY_ALL, EASY_PILOT, easyCard } from './ui/easy.js?v=20261209172334';
-import { droneGuideHtml, wireDroneGuide } from './ui/droneguide.js?v=20261209172334';
-import { pointCheck, SITE, forcedNote } from './engine/spotcheck.js?v=20261209172334';
-import { dayWx, wxCell, wxTiles, extCells } from './engine/wx.js?v=20261209172334';
-import { renderTogether, renderRules, BOARD_IDS } from './ui/together.js?v=20261209172334';
-import { renderWaiting, markWaiting } from './ui/waiting.js?v=20261209172334';
-import { pageHit, placeHit, hit } from './stats.js?v=20261209172334';
-import { notifyHtml, wireNotify, bellBtn } from './ui/notify.js?v=20261209172334';
-import { mountDock } from './ui/dock.js?v=20261209172334';
-import { gearArt } from './ui/gearart.js?v=20261209172334';
-import { typesOf, myGear, saveGear, overdue, spec } from './gear.js?v=20261209172334';
-import { renderTools, wireTools, TOOLS } from './ui/tools.js?v=20261209172334';
-import { moonPos, gcPos, sunAlt, moonIllum, sunTimes } from './engine/astro.js?v=20261209172334';
+import { PLACES, placeById, pointId, loadSpots } from './places.js?v=20261209234805';
+import { ACTIVITIES, activityById } from './activities/index.js?v=20261209234805';
+import { fetchConditions, SOURCE_CREDIT, AIR_CREDIT } from './sources/index.js?v=20261209234805';
+import { derive, buildDays, nextSummary, bestWindow, summarize, LEVELS, local, hhmm, agreement, farLabel } from './engine/engine.js?v=20261209234805';
+import { SKILLS, skillOf, setSkill, skillInfo, criteriaRows } from './engine/skill.js?v=20261209234805';
+import { lineChart, lineChartFull, compass, tideChart, skyChart, nightFacts, nightFull } from './ui/graphics.js?v=20261209234805';
+import { mountMap, latestCloudTime, baseSwitch, ACT_COLOR } from './ui/map.js?v=20261209234805';
+import { buildField, waveWord, MIN_ZOOM } from './ui/quickmaps.js?v=20261209234805';
+import { openViewer } from './ui/viewer.js?v=20261209234805';
+import { sectionsOf } from './activities/hub.js?v=20261209234805';
+import { GUIDES } from './activities/guides.js?v=20261209234805';
+import { diagram } from './ui/diagrams.js?v=20261209234805';
+import { motionPanel, startMotion } from './ui/motion.js?v=20261209234805';
+import { mountHome, judgeFrom } from './ui/home.js?v=20261209234805';
+import { startTour } from './ui/tour.js?v=20261209234805';
+import { metaPills, statusBanner, noJudge, placeActs, coordText, coordCopy, SRC } from './ui/pointmeta.js?v=20261209234805';
+import { climOf, climKey, getTrip, tripLine, seasonHtml, wireSeason, seasonWindows, halfName, sstOf, band, BAND_WORD, months } from './engine/climate.js?v=20261209234805';
+import { mediaOf, heroHtml, wirePhotos, tagsHtml, askHtml, wireAsk } from './ui/placemedia.js?v=20261209234805';
+import { EASY_ALL, EASY_PILOT, easyCard } from './ui/easy.js?v=20261209234805';
+import { droneGuideHtml, wireDroneGuide } from './ui/droneguide.js?v=20261209234805';
+import { pointCheck, SITE, forcedNote } from './engine/spotcheck.js?v=20261209234805';
+import { dayWx, wxCell, wxTiles, extCells } from './engine/wx.js?v=20261209234805';
+import { renderTogether, renderRules, BOARD_IDS } from './ui/together.js?v=20261209234805';
+import { renderWaiting, markWaiting } from './ui/waiting.js?v=20261209234805';
+import { pageHit, placeHit, hit } from './stats.js?v=20261209234805';
+import { notifyHtml, wireNotify, bellBtn } from './ui/notify.js?v=20261209234805';
+import { safetyShell, wireSafety } from './ui/safety.js?v=20261209234805';
+import { mountDock } from './ui/dock.js?v=20261209234805';
+import { gearArt } from './ui/gearart.js?v=20261209234805';
+import { typesOf, myGear, saveGear, overdue, spec } from './gear.js?v=20261209234805';
+import { renderTools, wireTools, TOOLS } from './ui/tools.js?v=20261209234805';
+import { moonPos, gcPos, sunAlt, moonIllum, sunTimes } from './engine/astro.js?v=20261209234805';
 
 const APP_NAME = 'GONOGO';
 // 로고: 꽉 찬 점 = GO, 빈 원 = NO GO. 색은 CSS(--logo-go/--logo-no)로 라이트·다크 따로
 export const LOGO = `<svg class="logo-mk" viewBox="0 0 96 48" aria-hidden="true"><circle cx="24" cy="24" r="17" fill="var(--logo-go)"/><circle cx="70" cy="24" r="13.5" fill="none" stroke="var(--logo-no)" stroke-width="5"/></svg>`;
-const BUILD = '20261209172334';   // tools/stamp.py 가 올릴 때마다 바꾼다
+const BUILD = '20261209234805';   // tools/stamp.py 가 올릴 때마다 바꾼다
 
 const $app = document.getElementById('app');
 const FRESH_MIN = 60;
@@ -288,7 +289,7 @@ document.addEventListener('click', async e => {
     const p = placeById(id); if (!p) return;
     const act = (location.hash.match(/#\/(?:map\/p|detail)\/[^/]+\/([a-z]+)/) || [])[1];
     toast('카드를 만드는 중…');
-    try { const { shareCard } = await import('./ui/sharecard.js?v=20261209172334'); const L = window.__lang || 'ko';
+    try { const { shareCard } = await import('./ui/sharecard.js?v=20261209234805'); const L = window.__lang || 'ko';
       const r = await shareCard(p, act, `${location.origin}${L === 'ko' ? '' : `/${L}`}/p/${id}/`); if (r === 'saved') toast('카드 이미지를 저장했어요'); }
     catch { toast('카드를 만들지 못했어요'); }
     return;
@@ -1400,8 +1401,9 @@ async function mountDetail(root, p, a) {
   host.style.display = 'contents';
   // 시안(12-09): 상세 아래를 질문별 탭 3개로 — 예보(언제 가나)·준비(뭘 챙기나)·이곳(어떤 곳인가). 판정·날짜는 위에 그대로.
   // 부나켄 일대만 켠다(주소에 ?p3 를 붙이면 다른 장소도). 확정되면 모든 장소에 적용.
-  const P3 = p.id === 'bunaken-area' || /[?&]p3\b/.test(location.search);
-  let t3 = 'fc';
+  const P3 = !/[?&]nop3\b/.test(location.search);   // 소개/예보/준비 세 탭: 부나켄 시안(12-09)을 전 장소로
+  let t3 = 'fc', t3go = null; try { t3go = sessionStorage.getItem('ac:t3go'); sessionStorage.removeItem('ac:t3go'); } catch { /* */ }
+  if (t3go === 'safety') t3 = 'prep';
   const proto3 = () => {
     const dl = host.querySelector('.dl'), dr = host.querySelector('.dr'); if (!dl || !dr) return;
     root.classList.add('p3'); root.dataset.t3 = t3;
@@ -1417,7 +1419,8 @@ async function mountDetail(root, p, a) {
     const tags = dl.querySelector(':scope > .d-tags');
     // 준비: 규정·안전·장비·계산·촬영 설정
     const rules = dr.querySelector(':scope > .rules'); g(rules, 'prep');
-    const safe = document.createElement('div'); safe.innerHTML = safetyPanel(p, a); const safeEl = safe.firstElementChild;
+    const safe = document.createElement('div'); safe.innerHTML = safetyShell(p); const safeEl = safe.firstElementChild;
+    if (safeEl) wireSafety(safeEl, p, a, { dark: isDark() }).then(() => { if (t3go === 'safety') requestAnimationFrame(() => { const off = (document.querySelector('header.bar')?.offsetHeight || 56) + (host.querySelector('.p3tabs')?.offsetHeight || 0) + 10; window.scrollTo({ top: safeEl.getBoundingClientRect().top + window.scrollY - off }); }); });
     const gear = dr.querySelector('[data-k="gear"]'); let gearSec = null;
     if (gear) { gearSec = document.createElement('section'); gearSec.className = 'figs'; gearSec.appendChild(gear); g(gearSec, 'prep'); }
     [...dr.querySelectorAll(':scope > [data-pane="sim"], :scope > [data-pane="shoot"]')].forEach(el => g(el, 'prep'));
@@ -1711,7 +1714,7 @@ async function mountDetail(root, p, a) {
       </div>
       <p class="note">선택한 시간의 하늘입니다. 지평선 아래 흙빛 부분은 땅에 가려 보이지 않는 하늘입니다. 카메라 보기는 휴대폰에서 방향 센서와 카메라 허락이 필요하며, 나침반 오차로 몇 도 어긋날 수 있습니다. 별 배경: NASA/GSFC Scientific Visualization Studio, Gaia DR2: ESA/Gaia/DPAC.</p>`;
     const wrap = skyEl.querySelector('.skywrap'), box = skyEl.querySelector('.sky3d');
-    import('./ui/sky3d.js?v=20261209172334').then(m => m.mountSky(box, { lat: p.lat, lon: p.lon, ms: curMs }))
+    import('./ui/sky3d.js?v=20261209234805').then(m => m.mountSky(box, { lat: p.lat, lon: p.lon, ms: curMs }))
       .then(c => { box.querySelector('.skel')?.remove(); skyCtl = c; c.setTime(curMs); })
       .catch(() => { skyFailed = true; skyEl.remove(); skyEl = null; render(); });
     const modeBtns = skyEl.querySelectorAll('[data-mode]');
@@ -1852,54 +1855,6 @@ const sunPanel = (day, data, pl) => {
     <div><dt>일몰</dt><dd>${f(t.sunset)}</dd></div><div><dt>어두워짐(시민 박명 끝)</dt><dd>${f(t.civilDusk)}</dd></div>
     ${len ? `<div><dt>낮 길이</dt><dd>${Math.floor(len)}시간 ${Math.round((len % 1) * 60)}분</dd></div>` : ''}</dl></figure>`;
 };
-// 안전 묶음(시안 12-09): 가장 가까운 챔버·응급실·긴급번호·비행 전 대기·현지어 문장. 자료는 장소(지역)별로 사람이 확인해 넣는다.
-const SAFETY_SULUT = {   // 북술라웨시(부나켄·마나도·렘베). 2026-12-09 조사, 출처마다 확인 정도를 적는다
-  checked: '2026.12.9', lang: '인도네시아어', langCode: 'id',
-  emergency: [
-    { k: '긴급(통합)', n: '112', note: '마나도 시내 작동 보도 있음, 섬에서는 확인 안 됨', src: 'https://rri.co.id/manado/regional/2613487/respon-cepat-112110-polisi-evakuasi-warga-di-pakowa' },
-    { k: '구급차', n: '118', note: '또는 119', src: 'https://www.indonesia.travel/au/en/general-information/staying-safe-in-indonesia' },
-    { k: '해상 구조', n: '115', note: '수색구조청(BASARNAS)', src: 'https://www.indonesia.travel/au/en/general-information/staying-safe-in-indonesia' },
-    { k: 'DAN 인도네시아', n: '021-5085-8719', note: '다이빙 사고 상담(인도네시아어 팀)', src: 'https://world.dan.org/?p=33065' },
-    { k: 'DAN 국제 24시간', n: '+1-919-684-9111', note: '회원이 아니어도 상담', src: 'https://jakarta.diplo.de/blob/2641256/57a6169e709a6e41304417b0c38b75a4/liste-ueberdruckkammern-in-indonesien-data.pdf' },
-  ],
-  chambers: [
-    { name: 'RS Bhayangkara Manado', tel: '0431-840455', where: '마나도 시내', conf: '독일대사관 목록(2026.11)에 있음 · 지금 가동하는지는 확인 안 됨', src: 'https://jakarta.diplo.de/blob/2641256/57a6169e709a6e41304417b0c38b75a4/liste-ueberdruckkammern-in-indonesien-data.pdf' },
-    { name: 'Siloam Hospitals Manado', tel: '0431-7290900', where: '마나도 시내', conf: '2018년 도입 보도 · 가동 확인 안 됨', src: 'https://beritamanado.com/fasilitas-pelayanan-baru-siloam-hospitals-manado-perkenalkan-hyperbaric-oxigen-therapy' },
-    { name: 'Kasih Ibu Saba', tel: '+62 361 3003028', where: '발리 기냐르', travel: '비행기 필요', conf: '다인용 · 24시간 응급 표기', src: 'https://jakarta.diplo.de/blob/2641256/57a6169e709a6e41304417b0c38b75a4/liste-ueberdruckkammern-in-indonesien-data.pdf' },
-  ],
-  hospitals: [
-    { name: 'Siloam Hospitals Manado', tel: '0431-7290900', where: '마나도 시내', conf: '24시간 응급실 안내(날짜 불명)', src: 'https://manado.antaranews.com/berita/225123/layanan-ambulans-gratis-dan-call-center-1500-911--siloam-hospital-manado' },
-    { name: 'RSUP Prof. Dr. R. D. Kandou', where: '말랄라양', conf: '지역 거점 병원 · 전화번호가 출처마다 달라 비워 둠', src: 'https://keslan.kemkes.go.id/rumahsakit/profile/YjUvL1ptQXFkZkJBYjNCOU5XdDQvZz09' },
-  ],
-  travel: [
-    { k: '부나켄 → 마나도 항구', v: '배로 약 30~60분', src: 'https://www.indonesia.travel/au/en/destinations/sulawesi/bunaken' },
-    { k: '렘베(비퉁) → 마나도', v: '차로 약 1~1.5시간', src: 'https://www.padi.com/diving-in/lembeh/' },
-  ],
-  phrases: [
-    { t: 'Saya alergi udang. Tolong jangan pakai udang, ebi, terasi, atau kaldu udang.', ko: '새우 알러지가 있어요. 새우, 말린 새우, 새우젓(트라시), 새우 국물을 넣지 말아 주세요.' },
-    { t: 'Tolong panggil ambulans!', ko: '구급차를 불러 주세요!' },
-    { t: 'Di mana rumah sakit terdekat?', ko: '가장 가까운 병원이 어디예요?' },
-    { t: 'Saya penyelam. Mungkin saya kena penyakit dekompresi.', ko: '저는 다이버예요. 감압병일 수 있어요.' },
-  ],
-};
-const SAFETY = { 'bunaken-area': SAFETY_SULUT, bunaken: SAFETY_SULUT, 'manado-bay': SAFETY_SULUT, 'lembeh-strait': SAFETY_SULUT };
-const NOFLY_SRC = 'https://dan.org/health-medicine/health-resources/diseases-conditions/flying-after-diving/';
-function safetyPanel(p, a) {
-  if (!['diving', 'scuba'].includes(a.id)) return '';
-  const s = SAFETY[p.id];
-  const row = (k, v, src, note) => `<li><b>${k}</b><span>${v}${src ? ` <a href="${esc(src)}" target="_blank" rel="noopener">출처</a>` : ''}</span>${note ? `<small>${note}</small>` : ''}</li>`;
-  const tel = n => `<a class="tel" href="tel:${esc(String(n).replace(/[^0-9+]/g, ''))}">${esc(n)}</a>`;
-  return `<section class="panel safety"><div class="panel-h"><h2>${icon('first-aid-kit')}안전 묶음</h2><small>${s?.checked ? `확인 ${esc(s.checked)} · ` : ''}떠나기 전에 저장해 두세요</small></div>
-    ${s ? `<ul class="sf">
-      ${(s.emergency || []).map(e => row(esc(e.k), tel(e.n), e.src, esc(e.note || ''))).join('')}
-      ${(s.chambers || []).map(c => row('감압챔버', `${esc(c.name)}${c.tel ? ` · ${tel(c.tel)}` : ''}`, c.src, esc([c.where, c.travel, c.conf].filter(Boolean).join(' · ')))).join('')}
-      ${(s.hospitals || []).map(c => row('응급실', `${esc(c.name)}${c.tel ? ` · ${tel(c.tel)}` : ''}`, c.src, esc([c.where, c.travel, c.conf].filter(Boolean).join(' · ')))).join('')}
-      ${(s.travel || []).map(t => row('가는 시간', `${esc(t.k)} · ${esc(t.v)}`, t.src)).join('')}
-    </ul>` : '<p class="sf-wait">이 지역 응급실·챔버 연락처는 아직 확인 중입니다.</p>'}
-    <ul class="sf">${row('비행기 타기 전', '무감압 다이빙 1회 뒤 최소 12시간, 여러 번·여러 날이면 최소 18시간', NOFLY_SRC, '감압 다이빙을 했다면 더 길게. 높은 산길(고도)도 같은 이유로 주의')}</ul>
-    ${s?.phrases ? `<details class="sf-ph"><summary>${icon('translate')}현지어 문장 <small>${esc(s.lang)} · 화면을 보여 주세요</small></summary><ul>${s.phrases.map(x => `<li><b lang="${esc(s.langCode || '')}">${esc(x.t)}</b><small>${esc(x.ko)}</small></li>`).join('')}</ul><p class="sf-note">번역은 아직 현지인 확인 전입니다.</p></details>` : ''}
-    <p class="sf-note">응급이면 먼저 현지 긴급번호. 챔버는 가기 전에 전화로 받아 주는지 확인하세요.</p></section>`;
-}
 // 내 장비 기준: 등록한 장비 사양과 지금 값을 나란히. 없으면 넣는 곳을 알려 준다.
 const gearPanel = (a, data, day, h) => {
   const v = data.v, i = h.i, f1 = x => (x == null ? '-' : (Math.round(x * 10) / 10));

@@ -1,0 +1,184 @@
+// 안전 묶음(12-09): 긴급번호 · 작은 지도(장소 + 챔버·응급실·대피소…) · 시설 목록(주소·전화·길찾기·출처).
+// 자료: data/safety/p/<id>.json (tools/safety/build.py). 시설은 OpenStreetMap(© 기여자, ODbL) + 사람이 조사한 감압챔버.
+// 거리는 직선. 이동 시간은 출처가 있을 때만(손으로 넣은 지역 자료).
+import { navMenu } from './pointmeta.js?v=20261209234805';
+import { mountMini } from './map.js?v=20261209234805';
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const icon = n => `<i class="ph ph-${n}" aria-hidden="true"></i>`;
+const BUILD = '20261209234805';   // tools/stamp.py 가 바꾼다
+const ver = () => BUILD;
+
+export const SF_T = {
+  ch: { n: '감압챔버', c: '#7c5cff', i: 'first-aid' },
+  er: { n: '응급실', c: '#e5484d', i: 'first-aid-kit' },
+  hos: { n: '병원', c: '#8b949e', i: 'hospital' },
+  sh: { n: '대피소', c: '#22c55e', i: 'house-line' },
+  lg: { n: '라이프가드', c: '#eab308', i: 'lifebuoy' },
+  cg: { n: '해상 구조', c: '#3b82f6', i: 'boat' },
+  lz: { n: '착륙장', c: '#ec4899', i: 'flag' },
+};
+const ORDER = {
+  scuba: ['ch', 'er', 'hos', 'cg'], diving: ['ch', 'er', 'hos', 'cg'], surf: ['lg', 'er', 'hos', 'cg'], fishing: ['er', 'hos', 'cg'],
+  hike: ['sh', 'er', 'hos'], camping: ['sh', 'er', 'hos'], paraglide: ['lz', 'er', 'hos'],
+};
+
+// 사람이 지역 단위로 확인해 넣은 자료(현지어 문장·이동 시간). 시설은 build.py 자료를 쓴다.
+const SULUT = {
+  lang: '인도네시아어', langCode: 'id',
+  travel: [
+    { k: '부나켄 → 마나도 항구', v: '배로 약 30~60분', src: 'https://www.indonesia.travel/au/en/destinations/sulawesi/bunaken' },
+    { k: '렘베(비퉁) → 마나도', v: '차로 약 1~1.5시간', src: 'https://www.padi.com/diving-in/lembeh/' },
+  ],
+  phrases: [
+    { t: 'Saya alergi udang. Tolong jangan pakai udang, ebi, terasi, atau kaldu udang.', ko: '새우 알러지가 있어요. 새우, 말린 새우, 새우젓(트라시), 새우 국물을 넣지 말아 주세요.' },
+    { t: 'Tolong panggil ambulans!', ko: '구급차를 불러 주세요!' },
+    { t: 'Di mana rumah sakit terdekat?', ko: '가장 가까운 병원이 어디예요?' },
+    { t: 'Saya penyelam. Mungkin saya kena penyakit dekompresi.', ko: '저는 다이버예요. 감압병일 수 있어요.' },
+  ],
+};
+const HAND = { 'bunaken-area': SULUT, bunaken: SULUT, 'manado-bay': SULUT, 'lembeh-strait': SULUT };
+const NOFLY_SRC = 'https://dan.org/health-medicine/health-resources/diseases-conditions/flying-after-diving/';
+
+const cache = new Map();
+export function safetyOf(id) {
+  if (!cache.has(id)) cache.set(id, fetch(`data/safety/p/${encodeURIComponent(id)}.json?v=${ver()}`).then(r => (r.ok ? r.json() : null)).catch(() => null));
+  return cache.get(id);
+}
+let nearP;
+export const nearOf = id => (nearP ||= fetch(`data/safety/near.json?v=${ver()}`).then(r => (r.ok ? r.json() : {})).catch(() => ({}))).then(m => m[id] || null);
+
+const kmTxt = k => (k < 1 ? `${Math.round(k * 1000)}m` : k < 10 ? `${k.toFixed(1)}km` : `${Math.round(k)}km`);
+export const kmText = kmTxt;
+const telHref = n => String(n).split(/[;,/]/)[0].replace(/[^0-9+]/g, '');
+const tel = n => `<a class="tel${String(n).split(';')[0].trim().length > 11 ? ' long' : ''}" href="tel:${esc(telHref(n))}">${icon('phone')}${esc(String(n).split(';')[0].trim())}</a>`;
+const fname = f => (window.__lang === 'ko' || !window.__lang ? f.k : null) || f.e || f.n || SF_T[f.t].n;
+const srcLink = (u, label = '출처') => (u ? `<a class="sf-src" href="${esc(u)}" target="_blank" rel="noopener">${label}</a>` : '');
+const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
+
+// 자리만 먼저(목록·지도는 wireSafety 가 채운다)
+export function safetyShell(p) {
+  if (!p?.id || p.lat == null || String(p.id).startsWith('pt:')) return '';
+  return `<section class="panel safety" id="safety" data-safety="${esc(p.id)}"><div class="panel-h"><h2>${icon('first-aid-kit')}안전 묶음</h2><small>떠나기 전에 저장해 두세요</small></div><div class="sf-body"><p class="sf-wait">불러오는 중…</p></div></section>`;
+}
+
+function facRow(f, no, a) {
+  const T = SF_T[f.t], nm = fname(f), alt = f.n && f.n !== nm ? f.n : '';
+  const meta = [];
+  if (f.t === 'ch') {
+    if (f.hours && !/확인 안 됨/.test(f.hours)) meta.push(esc(f.hours));
+    if (f.divers === 'yes') meta.push('다이버 받음');
+    if (f.kind && f.kind !== '확인 안 됨') meta.push(esc(f.kind));
+    if (f.status) meta.push(`<b class="st${f.status === '운영 확인' ? ' ok' : f.status.includes('닫') ? ' bad' : ''}">${esc(f.status)}</b>`);
+  } else if (f.t === 'hos') meta.push('응급실 확인 필요');
+  else if (f.hours) meta.push(esc(f.hours));
+  if (f.ele && f.t === 'sh') meta.push(`해발 ${esc(f.ele)}m`);
+  const src = f.t === 'ch' ? (f.src || []).filter(u => !/exa\.ai|\/\/(www\.)?google\./.test(u)).map((u, i) => srcLink(u, host(u) || `출처 ${i + 1}`)).join('') : srcLink(f.osm, 'OpenStreetMap');
+  return `<li class="sf-f" data-fi="${no}">
+    <span class="sf-no" style="--c:${T.c}">${no}</span>
+    <div class="sf-m">
+      <p class="sf-n"><b>${esc(nm)}</b>${alt ? `<small lang="">${esc(alt)}</small>` : ''}</p>
+      <p class="sf-d">직선 ${kmTxt(f.km)}${f.city ? ` · ${esc(f.city)}` : ''}${f.country && f.country !== a?.country ? ` · ${esc(f.country)}` : ''}</p>
+      ${f.addr ? `<p class="sf-a">${esc(f.addr)}</p>` : ''}
+      <div class="sf-b">${f.tel ? tel(f.tel) : ''}${navMenu({ name: nm, lat: f.lat, lon: f.lon, region: a?.country })}<button type="button" class="sf-go" data-fgo="${no}">${icon('map-trifold')}지도</button></div>
+      ${meta.length || f.conf || f.telNote ? `<p class="sf-c">${[...meta, f.telNote ? esc(f.telNote) : '', f.conf ? esc(f.conf) : ''].filter(Boolean).join(' · ')}</p>` : ''}
+      <p class="sf-s">${src}${f.checked ? ` <span>확인 ${esc(String(f.checked).replace(/-/g, '.'))}</span>` : ''}</p>
+    </div></li>`;
+}
+
+export async function wireSafety(sec, p, a, { dark } = {}) {
+  if (!sec) return;
+  const body = sec.querySelector('.sf-body'), hand = HAND[p.id];
+  const d = await safetyOf(p.id);
+  const diveish = ['scuba', 'diving'].includes(a.id);
+  const order = ORDER[a.id] || ['er', 'hos'];
+  const fac = (d?.f || []).filter(f => order.includes(f.t)).sort((x, y) => order.indexOf(x.t) - order.indexOf(y.t) || x.km - y.km);
+  fac.forEach((f, i) => (f.no = i + 1));
+  const em = [...(d?.em || []), ...(diveish ? d?.hot || [] : [])];
+  let html = '';
+  if (em.length) html += `<h3 class="sf-h">${icon('phone-call')}긴급 번호<small>${esc(d.country || '')}</small></h3><ul class="sf-em">${em.map(e => `<li><span>${esc(e.k)}</span>${tel(e.n)}${e.note ? `<small>${esc(e.note)}</small>` : ''}${srcLink(e.src)}</li>`).join('')}</ul>`;
+  if (fac.length) {
+    html += `<div class="sf-mapbox"><div class="sf-map" role="img" aria-label="이 장소와 가까운 안전 시설 지도"></div><div class="sf-leg">${order.filter(t => fac.some(f => f.t === t)).map(t => `<span><i style="--c:${SF_T[t].c}"></i>${SF_T[t].n}</span>`).join('')}</div></div>`;
+    for (const t of order) {
+      const g = fac.filter(f => f.t === t); if (!g.length) continue;
+      html += `<h3 class="sf-h"><i class="sf-dot" style="--c:${SF_T[t].c}"></i>${t === 'ch' ? '가까운 감압챔버' : t === 'er' ? '가까운 응급실' : t === 'hos' ? '가까운 병원' : `가까운 ${SF_T[t].n}`}</h3><ol class="sf-fl">${g.map(f => facRow(f, f.no, d)).join('')}</ol>`;
+    }
+  }
+  if (hand?.travel?.length) html += `<h3 class="sf-h">${icon('clock')}가는 시간</h3><ul class="sf">${hand.travel.map(t => `<li><b>${esc(t.k)}</b><span>${esc(t.v)} ${srcLink(t.src)}</span></li>`).join('')}</ul>`;
+  if (diveish) html += `<ul class="sf"><li><b>비행기 타기 전</b><span>무감압 다이빙 1회 뒤 최소 12시간, 여러 번·여러 날이면 최소 18시간 ${srcLink(NOFLY_SRC)}</span><small>감압 다이빙을 했다면 더 길게. 높은 산길(고도)도 같은 이유로 주의</small></li></ul>`;
+  if (hand?.phrases) html += `<details class="sf-ph"><summary>${icon('translate')}현지어 문장 <small>${esc(hand.lang)} · 화면을 보여 주세요</small></summary><ul>${hand.phrases.map(x => `<li><b lang="${esc(hand.langCode || '')}">${esc(x.t)}</b><small>${esc(x.ko)}</small></li>`).join('')}</ul><p class="sf-note">번역은 아직 현지인 확인 전입니다.</p></details>`;
+  if (!em.length && !fac.length) html += '<p class="sf-wait">이 지역 응급실·긴급 연락처는 아직 확인 중입니다.</p>';
+  html += `<p class="sf-note">응급이면 먼저 현지 긴급번호. ${diveish ? '챔버는 가기 전에 전화로 받아 주는지 확인하세요. ' : ''}거리는 직선 거리입니다. 시설 위치: © OpenStreetMap 기여자${diveish ? ', 감압챔버는 출처별 조사' : ''}.</p>`;
+  body.innerHTML = html;
+  if (!fac.length) return;
+  // 지도는 화면에 보일 때 만든다(준비 탭이 닫혀 있으면 크기 0)
+  const mapEl = body.querySelector('.sf-map');
+  let ctl = null;
+  const build = async () => {
+    if (ctl) return ctl;
+    ctl = mountMini(mapEl, { center: p, dark }).then(map => {
+      const ML = window.maplibregl;
+      const me = document.createElement('div'); me.className = 'sf-pin me'; me.innerHTML = icon('map-pin-simple');
+      new ML.Marker({ element: me }).setLngLat([p.lon, p.lat]).addTo(map);
+      const b = new ML.LngLatBounds([p.lon, p.lat], [p.lon, p.lat]);
+      for (const f of fac) {
+        const el = document.createElement('button'); el.type = 'button'; el.className = 'sf-pin'; el.style.setProperty('--c', SF_T[f.t].c); el.textContent = f.no; el.title = fname(f);
+        el.onclick = () => { const li = body.querySelector(`[data-fi="${f.no}"]`); li?.scrollIntoView({ block: 'center', behavior: 'smooth' }); li?.classList.add('hi'); setTimeout(() => li?.classList.remove('hi'), 1400); };
+        new ML.Marker({ element: el }).setLngLat([f.lon, f.lat]).addTo(map);
+        if (f.km <= 150) b.extend([f.lon, f.lat]);
+      }
+      map.fitBounds(b, { padding: 36, maxZoom: 12, duration: 0 });
+      return map;
+    });
+    return ctl;
+  };
+  const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); build(); } });
+  io.observe(mapEl);
+  body.querySelectorAll('[data-fgo]').forEach(bt => bt.onclick = async () => {
+    const f = fac[+bt.dataset.fgo - 1]; const map = await build();
+    mapEl.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    map.flyTo({ center: [f.lon, f.lat], zoom: Math.max(map.getZoom(), 12), duration: 900 });
+  });
+}
+
+// 지구본 '안전 시설' 단추(시안 B, 12-09): 종류마다 색 + 그림 핀. 종목 점은 그대로 두고 그 위에 얹는다.
+// 체크한 종목에 맞는 종류만(응급실·병원은 늘). 확대 정도로 개수를 줄이지 않는다(크기만 바뀜).
+const FOR_ACT = { scuba: ['ch', 'cg'], diving: ['ch', 'cg'], surf: ['lg', 'cg'], fishing: ['cg'], hike: ['sh'], camping: ['sh'], paraglide: ['lz'] };
+export const safeTypes = actIds => new Set(['er', 'hos', ...actIds.flatMap(a => FOR_ACT[a] || [])]);
+function pinImage(t) {
+  const S = 2, W = 44, c = document.createElement('canvas'); c.width = c.height = W * S;
+  const g = c.getContext('2d'); g.scale(S, S); const m = W / 2;
+  g.beginPath(); g.arc(m, m, m - 3, 0, 7); g.fillStyle = SF_T[t].c; g.fill(); g.lineWidth = 2.5; g.strokeStyle = '#fff'; g.stroke();
+  g.fillStyle = '#fff'; g.strokeStyle = '#fff'; g.lineCap = 'round'; g.lineJoin = 'round';
+  if (t === 'er' || t === 'hos') { g.fillRect(m - 4, m - 12, 8, 24); g.fillRect(m - 12, m - 4, 24, 8); }   // 병원(응급실 미확인)은 같은 십자에 회색
+  else if (t === 'ch') { const x = 10, y = m - 7, w = W - 20, h = 14; g.beginPath(); g.roundRect(x, y, w, h, 7); g.fill(); g.fillStyle = SF_T.ch.c; g.beginPath(); g.arc(x + 8, m, 3.5, 0, 7); g.fill(); g.fillRect(x + w - 4, y - 3, 3, h + 6); }
+  else if (t === 'sh') { g.beginPath(); g.moveTo(m, m - 12); g.lineTo(m + 12, m); g.lineTo(m + 8, m); g.lineTo(m + 8, m + 10); g.lineTo(m - 8, m + 10); g.lineTo(m - 8, m); g.lineTo(m - 12, m); g.closePath(); g.fill(); }
+  else if (t === 'lg') { g.lineWidth = 6; g.beginPath(); g.arc(m, m, 9, 0, 7); g.stroke(); g.strokeStyle = SF_T.lg.c; g.lineWidth = 3; for (const a of [0.8, 2.4, 3.9, 5.5]) { g.beginPath(); g.arc(m, m, 9, a - 0.25, a + 0.25); g.stroke(); } }
+  else if (t === 'cg') { g.beginPath(); g.moveTo(m - 13, m + 2); g.lineTo(m + 13, m + 2); g.lineTo(m + 8, m + 10); g.lineTo(m - 8, m + 10); g.closePath(); g.fill(); g.fillRect(m - 6, m - 6, 10, 7); g.fillRect(m - 1, m - 12, 2.5, 7); }
+  else if (t === 'lz') { g.fillRect(m - 9, m - 12, 3, 24); g.beginPath(); g.moveTo(m - 6, m - 12); g.lineTo(m + 11, m - 6); g.lineTo(m - 6, m); g.closePath(); g.fill(); }
+  return g.getImageData(0, 0, W * S, W * S);
+}
+let globeData;
+export async function safetyGlobe(map, on, actIds) {
+  if (!on) { if (map.getLayer('sf-ic')) map.setLayoutProperty('sf-ic', 'visibility', 'none'); return; }
+  const types = [...safeTypes(actIds || Object.keys(FOR_ACT))];
+  if (!map.getSource('sf')) {
+    globeData ||= fetch(`data/safety/globe.json?v=${ver()}`).then(r => r.json()).catch(() => ({ f: [] }));
+    const g = await globeData;
+    if (map.getSource('sf')) return safetyGlobe(map, on, actIds);
+    for (const t of Object.keys(SF_T)) if (!map.hasImage(`sf-${t}`)) map.addImage(`sf-${t}`, pinImage(t), { pixelRatio: 2 });
+    map.addSource('sf', { type: 'geojson', data: { type: 'FeatureCollection', features: g.f.map(([lon, lat, k, n, t, s, c, km, pn]) => ({ type: 'Feature', geometry: { type: 'Point', coordinates: [lon, lat] }, properties: { k, n, t, s, c, km, pn } })) } });
+    map.addLayer({ id: 'sf-ic', type: 'symbol', source: 'sf', layout: {
+      'icon-image': ['concat', 'sf-', ['get', 'k']], 'icon-size': ['interpolate', ['linear'], ['zoom'], 1, 0.26, 5, 0.38, 9, 0.56],
+      'icon-allow-overlap': true, 'icon-ignore-placement': true, 'symbol-sort-key': ['match', ['get', 'k'], 'ch', 3, 'er', 2, 1] } }, map.getLayer('spots-glow') ? 'spots-glow' : undefined);   // 종목 점이 위(주인공), 안전 핀은 그 아래
+    const pop = e => {
+      const f = e.features?.[0]; if (!f) return; const pr = f.properties, [lon, lat] = f.geometry.coordinates, T = SF_T[pr.k];
+      const el = document.createElement('div'); el.className = 'sf-pop';
+      el.innerHTML = `<small style="--c:${T.c}"><i></i>${T.n}${pr.s ? ` · ${esc(pr.s)}` : ''}${pr.k === 'hos' ? ' · 응급실 확인 필요' : ''}</small><b>${esc(pr.n)}</b>${pr.c ? `<span>${esc(pr.c)}</span>` : ''}${pr.pn ? `<span class="sf-pn">가까운 장소: ${esc(pr.pn)} · 직선 ${kmTxt(+pr.km)}</span>` : ''}<div class="sf-b">${pr.t ? tel(pr.t) : ''}${navMenu({ name: pr.n, lat, lon })}</div>`;
+      new window.maplibregl.Popup({ closeButton: true, maxWidth: '270px', className: 'h2-popup', offset: 10 }).setLngLat([lon, lat]).setDOMContent(el).addTo(map);
+    };
+    map.on('click', 'sf-ic', e => { if (map.getLayer('spots') && map.queryRenderedFeatures(e.point, { layers: ['spots'] }).length) return; pop(e); }); map.on('mouseenter', 'sf-ic', () => (map.getCanvas().style.cursor = 'pointer')); map.on('mouseleave', 'sf-ic', () => (map.getCanvas().style.cursor = ''));
+  }
+  map.setFilter('sf-ic', ['in', ['get', 'k'], ['literal', types]]);
+  map.setLayoutProperty('sf-ic', 'visibility', 'visible');
+}

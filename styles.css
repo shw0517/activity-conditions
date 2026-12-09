@@ -2299,3 +2299,68 @@ button.mp { font: inherit; cursor: pointer; border: 0; }
 .hub-s .hub-t b { font-size: 12.5px; line-height: 1.25; font-weight: 650; word-break: keep-all; }
 .hub-s .hub-t .soon { font-size: 10.5px; color: var(--fg-3); margin: 0; }
 @media (min-width: 900px) { .hub-s .hub-t { padding: 16px 8px; } .hub-s .hub-t b { font-size: 14px; } .today-row { margin: 0; padding: 0; } }
+
+/* ---- 안전 묶음 v2(12-09): 긴급번호 · 작은 지도 · 시설 목록 ---- */
+.panel.safety .sf-h { display: flex; align-items: center; gap: 7px; margin: 16px 0 6px; font-size: var(--fs-sm); font-weight: 700; color: var(--fg); }
+.panel.safety .sf-h:first-child { margin-top: 6px; }
+.panel.safety .sf-h small { margin-left: auto; font-weight: 500; color: var(--fg-3); font-size: var(--fs-xs); }
+.sf-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--c); flex: none; }
+.sf-em { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; }
+.sf-em li { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 9px 11px; border-radius: 10px; background: var(--surface-2); min-width: 0; }
+.sf-em li > span { font-size: var(--fs-xs); color: var(--fg-2); }
+.panel.safety .sf-em .tel { font-size: var(--fs-lg); }
+.panel.safety .sf-em .tel.long { font-size: var(--fs-sm); }
+.sf-em li small { color: var(--fg-3); font-size: 11px; line-height: 1.35; }
+.sf-em li .sf-src { font-size: 11px; }
+.panel.safety a.tel { display: inline-flex; align-items: center; gap: 4px; color: var(--accent); font-weight: 700; font-variant-numeric: tabular-nums; text-decoration: none; white-space: nowrap; }
+.panel.safety a.tel .ph { font-size: 14px; }
+.sf-mapbox { margin-top: 14px; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: var(--surface-2); }
+.sf-map { height: 260px; }
+@media (min-width: 760px) { .sf-map { height: 320px; } }
+.sf-leg { display: flex; flex-wrap: wrap; gap: 4px 12px; padding: 8px 10px; font-size: 11px; color: var(--fg-2); border-top: 1px solid var(--line); }
+.sf-leg span { display: inline-flex; align-items: center; gap: 5px; }
+.sf-leg i { width: 9px; height: 9px; border-radius: 50%; background: var(--c); }
+.sf-pin { width: 24px; height: 24px; border-radius: 50%; background: var(--c); color: #fff; font: 700 12px/24px var(--font, system-ui); text-align: center; border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, .35); padding: 0; cursor: pointer; }
+.sf-pin.me { width: 30px; height: 30px; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; font-size: 17px; cursor: default; }
+.sf-fl { list-style: none; margin: 0; padding: 0; }
+.sf-f { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 10px; padding: 12px 0; border-top: 1px solid var(--line); transition: background .3s; }
+.sf-f.hi { background: var(--accent-soft); }
+.sf-no { width: 24px; height: 24px; border-radius: 50%; background: var(--c); color: #fff; font-size: 12px; font-weight: 700; display: grid; place-items: center; margin-top: 1px; }
+.sf-m > p { margin: 0; }
+.sf-n b { font-size: var(--fs-md); font-weight: 700; color: var(--fg); }
+.sf-n small { display: block; color: var(--fg-3); font-size: var(--fs-xs); margin-top: 1px; }
+.sf-d { margin-top: 3px !important; font-size: var(--fs-xs); color: var(--fg-2); font-variant-numeric: tabular-nums; }
+.sf-a { margin-top: 3px !important; font-size: var(--fs-xs); color: var(--fg-3); line-height: 1.45; }
+.sf-b { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 8px; }
+.sf-b .tel { height: 32px; padding: 0 11px; border-radius: 9px; background: var(--accent-soft); }
+.sf-b .hs-nav summary { height: 32px; }
+.sf-go { display: inline-flex; align-items: center; gap: 4px; height: 32px; padding: 0 10px; border-radius: 9px; border: 1px solid var(--line); background: none; color: var(--fg-2); font-size: var(--fs-xs); cursor: pointer; }
+.sf-c { margin-top: 7px !important; font-size: var(--fs-xs); color: var(--fg-2); line-height: 1.5; }
+.sf-c .st { font-weight: 700; color: var(--fg-2); }
+.sf-c .st.ok { color: var(--accent); }
+.sf-c .st.bad { color: #e5484d; }
+.sf-s { margin-top: 4px !important; display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 11px; color: var(--fg-3); }
+.panel.safety .sf-src { color: var(--fg-3); text-decoration: underline; text-underline-offset: 2px; }
+.sf-pop { display: grid; gap: 3px; min-width: 180px; }
+.sf-pop small { display: inline-flex; align-items: center; gap: 5px; color: var(--fg-3); font-size: 11px; }
+.sf-pop small i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
+.sf-pop b { font-size: var(--fs-sm); }
+.sf-pop span { font-size: 11px; color: var(--fg-3); }
+.sf-pop .sf-pn { color: var(--fg-2); }
+.sf-pop .sf-b { margin-top: 6px; }
+.sf-pop .tel { display: inline-flex; gap: 4px; align-items: center; color: var(--accent); font-weight: 700; }
+/* 카드: 가장 가까운 감압챔버 한 줄 */
+.hs-safe { display: flex; align-items: center; gap: 8px; width: 100%; margin: 10px 0 0; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); color: var(--fg-2); font-size: var(--fs-sm); text-align: left; cursor: pointer; }
+.hs-safe > .ph:first-child { color: #e5484d; font-size: 18px; }
+.hs-safe.ch > .ph:first-child { color: #9b85ff; }
+.hs-sf-t { display: grid; gap: 2px; min-width: 0; flex: 1; }
+.hs-sf-t b { color: var(--fg); font-weight: 650; font-variant-numeric: tabular-nums; }
+.hs-sf-t small { display: flex; flex-wrap: wrap; gap: 0 5px; color: var(--fg-3); font-size: var(--fs-xs); font-variant-numeric: tabular-nums; }
+.hs-sf-t small i { font-style: normal; opacity: .6; }
+.hs-safe > .ph:last-child { color: var(--fg-3); margin-left: auto; }
+/* 지구본: 안전 시설 단추(광해 지도 아래) */
+.h2-safe { position: absolute; right: 12px; top: calc(102px + env(safe-area-inset-top)); z-index: 6; display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border-radius: 10px; background: var(--glass); border: 1px solid var(--line); backdrop-filter: blur(10px); font-size: var(--fs-xs); color: var(--fg-2); transition: opacity .4s, background .25s, color .25s; }
+.h2-safe .ph { font-size: 16px; color: #e5484d; }
+.h2-safe.on { background: #3a1416; color: #ffe1e1; border-color: #e5484d; }
+.h2-safe.on .ph { color: #ff9a9d; }
+.h2:not([data-state="globe"]) .h2-safe { opacity: 0; pointer-events: none; }

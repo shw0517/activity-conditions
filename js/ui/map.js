@@ -87,6 +87,20 @@ function koreanLabels(map) {
     try { map.setLayoutProperty(l.id, 'text-field', labelExpr(kr)); } catch { /* 그대로 */ }
   }
 }
+// 작은 지도(안전 묶음): 평면, 두 손가락으로만 움직임(화면 스크롤을 뺏지 않게), 글자는 한국어 먼저
+export async function mountMini(el, { center, dark, zoom = 10 }) {
+  await loadLib();
+  const map = new window.maplibregl.Map({ container: el, style: STYLES[dark ? 'dark' : 'light'], center: [center.lon, center.lat], zoom,
+    attributionControl: { compact: true }, cooperativeGestures: true, maxPitch: 0, dragRotate: false });
+  map.touchZoomRotate.disableRotation();
+  map.addControl(new window.maplibregl.NavigationControl({ showCompass: false }), 'top-right');
+  el.addEventListener('click', e => { const b = e.target.closest('.maplibregl-ctrl-attrib-button'); if (b) b.closest('.maplibregl-ctrl-attrib')?.classList.toggle('user-open'); });
+  await new Promise(r => map.once('load', r));
+  if (dark) tuneDark(map);
+  koreanLabels(map);
+  el.querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show');
+  return map;
+}
 // 종목 색(점 색). 여러 종목인 장소는 첫 종목 색.
 // 종목 색: 11종목이 지도 위에서 서로 헷갈리지 않게 색상환을 고르게 나눴다. 여러 종목이 겹치는 장소는 MULTI_COLOR 하나로.
 export const ACT_COLOR = { paraglide: '#ef4444', camping: '#f97316', fishing: '#b45309', drone: '#facc15', surf: '#a3e635', hike: '#22c55e', scuba: '#22d3ee', diving: '#3b82f6', aviation: '#6366f1', astrophoto: '#a78bfa', skydive: '#e879f9' };
