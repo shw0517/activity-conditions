@@ -1,12 +1,12 @@
 // 안전 묶음(12-09): 긴급번호 · 작은 지도(장소 + 챔버·응급실·대피소…) · 시설 목록(주소·전화·길찾기·출처).
 // 자료: data/safety/p/<id>.json (tools/safety/build.py). 시설은 OpenStreetMap(© 기여자, ODbL) + 사람이 조사한 감압챔버.
 // 거리는 직선. 이동 시간은 출처가 있을 때만(손으로 넣은 지역 자료).
-import { navMenu } from './pointmeta.js?v=20261210005340';
-import { mountMini } from './map.js?v=20261210005340';
+import { navMenu } from './pointmeta.js?v=20261210005400';
+import { mountMini } from './map.js?v=20261210005400';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const icon = n => `<i class="ph ph-${n}" aria-hidden="true"></i>`;
-const BUILD = '20261210005340';   // tools/stamp.py 가 바꾼다
+const BUILD = '20261210005400';   // tools/stamp.py 가 바꾼다
 const ver = () => BUILD;
 
 export const SF_T = {
@@ -69,7 +69,7 @@ const PHONE = /\+?\d[\d\s\-().]{5,}\d/;
 const noteParts = t => String(t || '').split(' · ').map(x => x.trim()).filter(x => x && !(/확인 (필요|필수)$/.test(x) && x.length < 18));
 const isLatin = x => !/[^\u0000-ɏḀ-ỿ\s\d.,'’()\-/#&+:;]/.test(x || '');
 function facRow(f, no, a) {
-  const T = SF_T[f.t], nm = fname(f), loc = f.n && f.n !== nm ? f.n : '';
+  const T = SF_T[f.t], nm = fname(f), loc = f.n && f.n !== nm && !((!window.__lang || window.__lang === 'ko') && /[가-힣]/.test(f.n)) ? f.n : '';
   const tags = [], extraTel = [], notes = [];
   if (f.t === 'ch') {
     const st = ST[f.status]; if (st) tags.push(`<b class="st ${st[1]}">${st[0]}</b>`);
@@ -87,7 +87,8 @@ function facRow(f, no, a) {
   if (f.ele && f.t === 'sh') tags.push(`해발 ${esc(f.ele)}m`);
   const note = notes.join(' · ');
   const src = f.src?.length ? (f.src || []).filter(u => !/exa\.ai|\/\/(www\.)?google\./.test(u)).map((u, i) => srcLink(u, host(u) || `출처 ${i + 1}`)).join('') : srcLink(f.osm, 'OpenStreetMap');
-  const addrLocal = f.addr && !isLatin(f.addr);
+  const koUI = !window.__lang || window.__lang === 'ko', hangul = x => /[가-힣]/.test(x || '');
+  const addrLocal = f.addr && !isLatin(f.addr) && !(koUI && hangul(f.addr));   // 한국어 화면에서 한글 주소는 그냥 주소 줄로
   return `<li class="sf-f" data-fi="${no}">
     <span class="sf-no" style="--c:${T.c}">${no}</span>
     <div class="sf-m">
