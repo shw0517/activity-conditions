@@ -1,12 +1,12 @@
 // 안전 묶음(12-09): 긴급번호 · 작은 지도(장소 + 챔버·응급실·대피소…) · 시설 목록(주소·전화·길찾기·출처).
 // 자료: data/safety/p/<id>.json (tools/safety/build.py). 시설은 OpenStreetMap(© 기여자, ODbL) + 사람이 조사한 감압챔버.
 // 거리는 직선. 이동 시간은 출처가 있을 때만(손으로 넣은 지역 자료).
-import { navMenu } from './pointmeta.js?v=20261210003011';
-import { mountMini } from './map.js?v=20261210003011';
+import { navMenu } from './pointmeta.js?v=20261210003254';
+import { mountMini } from './map.js?v=20261210003254';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const icon = n => `<i class="ph ph-${n}" aria-hidden="true"></i>`;
-const BUILD = '20261210003011';   // tools/stamp.py 가 바꾼다
+const BUILD = '20261210003254';   // tools/stamp.py 가 바꾼다
 const ver = () => BUILD;
 
 export const SF_T = {
@@ -187,14 +187,14 @@ export async function safetyGlobe(map, on, actIds) {
     map.addSource('sf', { type: 'geojson', data: { type: 'FeatureCollection', features: g.f.map(([lon, lat, k, n, t, s, c, km, pn]) => ({ type: 'Feature', geometry: { type: 'Point', coordinates: [lon, lat] }, properties: { k, n, t, s, c, km, pn } })) } });
     map.addLayer({ id: 'sf-ic', type: 'symbol', source: 'sf', layout: {
       'icon-image': ['concat', 'sf-', ['get', 'k']], 'icon-size': ['interpolate', ['linear'], ['zoom'], 1, 0.26, 5, 0.38, 9, 0.56],
-      'icon-allow-overlap': true, 'icon-ignore-placement': true, 'symbol-sort-key': ['match', ['get', 'k'], 'ch', 3, 'er', 2, 1] } }, map.getLayer('spots-glow') ? 'spots-glow' : undefined);   // 종목 점이 위(주인공), 안전 핀은 그 아래
+      'icon-allow-overlap': true, 'icon-ignore-placement': true, 'symbol-sort-key': ['match', ['get', 'k'], 'ch', 3, 'er', 2, 1] } });   // 켜면 안전 핀이 맨 위(12-10: 점에 가려 안 보이던 것)
     const pop = e => {
       const f = e.features?.[0]; if (!f) return; const pr = f.properties, [lon, lat] = f.geometry.coordinates, T = SF_T[pr.k];
       const el = document.createElement('div'); el.className = 'sf-pop';
       el.innerHTML = `<small style="--c:${T.c}"><i></i>${T.n}${pr.s ? ` · ${esc(ST[pr.s]?.[0] || pr.s)}` : ''}${pr.k === 'hos' ? ' · 응급실 확인 필요' : ''}</small><b>${esc(pr.n)}</b>${pr.c ? `<span>${esc(pr.c)}</span>` : ''}${pr.pn ? `<span class="sf-pn">가까운 장소: ${esc(pr.pn)} · 직선 ${kmTxt(+pr.km)}</span>` : ''}<div class="sf-b">${pr.t ? tel(pr.t) : ''}${navMenu({ name: pr.n, lat, lon })}</div>`;
       new window.maplibregl.Popup({ closeButton: true, maxWidth: '270px', className: 'h2-popup', offset: 10 }).setLngLat([lon, lat]).setDOMContent(el).addTo(map);
     };
-    map.on('click', 'sf-ic', e => { if (map.getLayer('spots') && map.queryRenderedFeatures(e.point, { layers: ['spots'] }).length) return; pop(e); }); map.on('mouseenter', 'sf-ic', () => (map.getCanvas().style.cursor = 'pointer')); map.on('mouseleave', 'sf-ic', () => (map.getCanvas().style.cursor = ''));
+    map.on('click', 'sf-ic', pop); map.on('mouseenter', 'sf-ic', () => (map.getCanvas().style.cursor = 'pointer')); map.on('mouseleave', 'sf-ic', () => (map.getCanvas().style.cursor = ''));
   }
   map.setFilter('sf-ic', ['in', ['get', 'k'], ['literal', types]]);
   map.setLayoutProperty('sf-ic', 'visibility', 'visible');
