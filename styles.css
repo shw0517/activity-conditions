@@ -2184,3 +2184,6 @@ button.mp { font: inherit; cursor: pointer; border: 0; }
 .hs-days > .ext { background: none; border-style: dashed; border-color: var(--line-strong); }
 .hs-days > .ext b { color: var(--fg-2); font-weight: 600; white-space: nowrap; font-size: 10px; }
 .hs-days > .ext i { background: transparent; }
+/* 언어 단추: 아이콘 없이 글자만(KO·EN…), 옆 둥근 단추와 같은 크기 */
+.lang-pick > summary { justify-content: center; }
+.lang-pick > summary b { font: 750 13px/1 var(--font, inherit); letter-spacing: .06em; color: var(--fg-2); }
