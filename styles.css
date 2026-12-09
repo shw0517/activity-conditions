@@ -2452,3 +2452,9 @@ details.sf-c[open] summary { display: none; }
 .inp { min-width: 0; }
 .inp input { width: 0; min-width: 0; flex: 1 1 auto; }
 .inp em { flex: none; padding-left: 6px; }
+
+/* 12-10 활동 글 카드 미리보기: 한국어를 글자 수로 자르면 번역이 안 붙어서, 전체 글을 넣고 3줄에서 자름 */
+.clip3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* 12-10 아이폰 사파리 글씨 자동 확대 끄기: 옆으로 긴 줄(종목 칩 끝 '장소 N곳 · 사진 기다림')이 2배 넘게 커 보이던 것 */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
