@@ -105,7 +105,24 @@ export const leg = html => { if (html === legLast) return; legLast = html; const
 // 캔버스 그림이 아래 경고·설명판과 겹치지 않게 쓸 수 있는 가장 아래 y
 export const bottomSafe = H => { const b = document.querySelector('.bstack'); const top = b && b.offsetHeight ? b.getBoundingClientRect().top : H - 90; return Math.min(H - 110, top - 30); };
 export const COL = { bg: '#070b0f', panel: '#0e141c', fg: '#eef4f6', fg2: '#a7b7bf', fg3: '#6f828b', line: 'rgba(255,255,255,.1)', acc: '#35d0c4', ok: '#3ddc97', fair: '#e3cf5f', warn: '#ffc94d', bad: '#ff5a5f', sea: '#0a2a3a' };
-export const label = (ctx, s, x, y, c = COL.fg2, al = 'left', w = 500, sz = 12) => { s = (window.__tr || (q => q))(s); ctx.fillStyle = c; ctx.font = `${w} ${sz}px "IBM Plex Mono", ui-monospace, monospace`; ctx.textAlign = al; ctx.fillText(s, x, y); };
+// 그림 글씨(12-10): 번역이 길면 글씨를 줄여 그림 폭 안에, 같은 그리기 한 번 안에서 먼저 쓴 글씨와 겹치면 아래(안 되면 위)로 비킨다.
+const BOX = new WeakMap();
+export const label = (ctx, s, x, y, c = COL.fg2, al = 'left', w = 500, sz = 12) => {
+  s = (window.__tr || (q => q))(s);
+  const f = n => `${w} ${n}px "IBM Plex Mono", ui-monospace, monospace`, cw = ctx.canvas.clientWidth || ctx.canvas.width, ch = ctx.canvas.clientHeight || ctx.canvas.height;
+  ctx.font = f(sz); let tw = ctx.measureText(s).width;
+  while (tw > cw - 12 && sz > 8) { sz -= 1; ctx.font = f(sz); tw = ctx.measureText(s).width; }
+  let x0 = al === 'center' ? x - tw / 2 : al === 'right' ? x - tw : x;
+  if (x0 < 4) { x += 4 - x0; x0 = 4; }
+  if (x0 + tw > cw - 4) { x -= x0 + tw - (cw - 4); x0 = cw - 4 - tw; }
+  let boxes = BOX.get(ctx); if (!boxes) { boxes = []; BOX.set(ctx, boxes); queueMicrotask(() => BOX.delete(ctx)); }
+  const hit = yy => boxes.some(b => x0 < b.x + b.w + 2 && x0 + tw + 2 > b.x && yy - sz < b.y + 1 && yy + 1 > b.y - b.h);
+  let y2 = y;
+  for (let k = 0; k < 3 && hit(y2); k++) y2 += sz + 4;
+  if (hit(y2) || y2 > ch - 2) { y2 = y; for (let k = 0; k < 3 && hit(y2); k++) y2 -= sz + 4; }
+  y = y2; boxes.push({ x: x0, y, w: tw, h: sz });
+  ctx.textAlign = al; ctx.fillStyle = c; ctx.fillText(s, x, y);
+};
 
 // 보기 바꾸기(예: 부력 | 조류). 아래 버튼 줄 왼쪽에 붙는다. 고른 값은 주소에 남겨 새로고침해도 같은 보기.
 export function modes(list, onChange) {

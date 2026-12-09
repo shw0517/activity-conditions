@@ -1,6 +1,6 @@
 // 움직이는 그림: 판정 근거를 눈으로 보여 준다(꾸밈이 아니다). 모두 그 시간의 예보 값으로 움직인다.
 // 화면에 보일 때만 움직이고, '움직임 줄이기' 설정이면 멈춘 한 장으로 그린다.
-import { coldUpwelling, shoreWind } from '../engine/sea.js?v=20261210024840';
+import { coldUpwelling, shoreWind } from '../engine/sea.js?v=20261210025213';
 
 const DIRS = ['북', '북동', '동', '남동', '남', '남서', '서', '북서'], dn = d => (d == null ? '-' : DIRS[Math.round(d / 45) % 8]);
 const f1 = x => (x == null ? '-' : (Math.round(x * 10) / 10).toString());
@@ -24,7 +24,24 @@ export function startMotion(root, act, data, h, place) {
   let W = 0, H = 0, raf = 0, last = 0, t = 0, visible = false;
   const size = () => { const r = devicePixelRatio || 1; W = cv.clientWidth; H = cv.clientHeight; cv.width = W * r; cv.height = H * r; ctx.setTransform(r, 0, 0, r, 0, 0); };
   const speedCol = (s, lim) => { const x = s / lim; return x < 0.5 ? col.ok : x < 0.75 ? col.fair : x < 1 ? col.warn : col.bad; };
-  const txt = (s, x, y, c = col.fg3, al = 'left', w = 500, sz = 11) => { s = (window.__tr || (q => q))(s); ctx.fillStyle = c; ctx.font = `${w} ${sz}px "IBM Plex Mono", ui-monospace, monospace`; ctx.textAlign = al; ctx.fillText(s, x, y); };
+  // 그림 안 글씨(12-10): 번역이 길어지면 글씨를 줄여 그림 안에 넣고, 먼저 쓴 글씨와 겹치면 아래(안 되면 위)로 비킨다. 테두리(배경색)로 구름·선 위에서도 읽히게.
+  let boxes = [];
+  const txt = (s, x, y, c = col.fg3, al = 'left', w = 500, sz = 11) => {
+    s = (window.__tr || (q => q))(s);
+    const f = n => `${w} ${n}px "IBM Plex Mono", ui-monospace, monospace`;
+    ctx.font = f(sz); let tw = ctx.measureText(s).width;
+    while (tw > W - 12 && sz > 8) { sz -= 1; ctx.font = f(sz); tw = ctx.measureText(s).width; }
+    let x0 = al === 'center' ? x - tw / 2 : al === 'right' ? x - tw : x;
+    if (x0 < 4) { x += 4 - x0; x0 = 4; }
+    if (x0 + tw > W - 4) { x -= x0 + tw - (W - 4); x0 = W - 4 - tw; }
+    const hit = yy => boxes.some(b => x0 < b.x + b.w + 6 && x0 + tw + 6 > b.x && yy - sz < b.y + 3 && yy + 3 > b.y - b.h);
+    let y2 = y;
+    for (let k = 0; k < 4 && hit(y2); k++) y2 += sz + 5;
+    if (hit(y2) || y2 > H - 2) { y2 = y; for (let k = 0; k < 4 && hit(y2); k++) y2 -= sz + 5; }
+    y = y2; boxes.push({ x: x0, y, w: tw, h: sz });
+    ctx.textAlign = al; ctx.lineJoin = 'round'; ctx.lineWidth = 3; ctx.strokeStyle = col.bg; ctx.strokeText(s, x, y);
+    ctx.fillStyle = c; ctx.fillText(s, x, y);
+  };
   let P = [];
 
   // ---------- 높이별 바람(드론·스카이다이빙·캠핑) ----------
@@ -130,12 +147,12 @@ export function startMotion(root, act, data, h, place) {
     ctx.fillStyle = col.line; ctx.beginPath(); ctx.moveTo(0, H);
     for (let x = 0; x <= W; x += 4) { const u = x / W; const m = elev * Math.max(0, 1 - Math.abs(u - 0.5) * 2.2) ** 0.9 + elev * 0.15 * Math.sin(u * 9); ctx.lineTo(x, y(Math.max(0, m))); }
     ctx.lineTo(W, H); ctx.fill();
-    txt(`이 지점 약 ${Math.round(elev)}m`, W / 2, y(elev) - 8, col.fg, 'center', 650);
     if (baseM != null && low > 25) {
       for (let k = 0; k < 9; k++) { const cx = ((k * W) / 8 + t * 12) % (W + 80) - 40; ctx.fillStyle = col.fg; ctx.globalAlpha = 0.16 + low / 600; ctx.beginPath(); ctx.ellipse(cx, y(baseM) - 6, 46, 11, 0, 0, Math.PI * 2); ctx.fill(); }
       ctx.globalAlpha = 1;
     }
     if (baseM != null) { ctx.strokeStyle = col.acc; ctx.setLineDash([5, 4]); ctx.beginPath(); ctx.moveTo(0, y(baseM)); ctx.lineTo(W, y(baseM)); ctx.stroke(); ctx.setLineDash([]); txt(`구름 바닥 약 ${Math.round(baseM / 10) * 10}m`, 8, y(baseM) - 6, col.acc, 'left', 600); }
+    txt(`이 지점 약 ${Math.round(elev)}m`, W / 2, y(elev) - 8, col.fg, 'center', 650);
   };
   const capCloud = () => (baseM == null ? '기온·이슬점 자료가 없어 계산하지 못했습니다.'
     : low <= 25 ? `낮은 구름이 적습니다(${Math.round(low)}%). 구름 바닥 추정 약 ${Math.round(baseM / 10) * 10}m.`
@@ -145,10 +162,11 @@ export function startMotion(root, act, data, h, place) {
   const DRAW = { wind: [drawWind, capWind], waves: [drawWaves, capWaves], sea: [drawSea, capSea], thermal: [drawThermal, capThermal], cloud: [drawCloud, capCloud] }[kind];
   if (!DRAW) return () => {};
   cap.textContent = DRAW[1]();
-  const frame = now => { const dt = Math.min(0.05, (now - last) / 1000 || 0); last = now; t += dt; DRAW[0](dt); if (visible && !reduce) raf = requestAnimationFrame(frame); };
-  size(); DRAW[0](0.016);
+  const draw = dt => { boxes = []; DRAW[0](dt); };
+  const frame = now => { const dt = Math.min(0.05, (now - last) / 1000 || 0); last = now; t += dt; draw(dt); if (visible && !reduce) raf = requestAnimationFrame(frame); };
+  size(); draw(0.016);
   const io = new IntersectionObserver(es => { visible = es[0].isIntersecting; cancelAnimationFrame(raf); if (visible && !reduce) { last = performance.now(); raf = requestAnimationFrame(frame); } });
   io.observe(cv);
-  const ro = new ResizeObserver(() => { size(); DRAW[0](0); }); ro.observe(cv);
+  const ro = new ResizeObserver(() => { size(); draw(0); }); ro.observe(cv);
   return () => { io.disconnect(); ro.disconnect(); cancelAnimationFrame(raf); };
 }
