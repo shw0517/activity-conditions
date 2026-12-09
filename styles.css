@@ -2244,3 +2244,8 @@ button.mp { font: inherit; cursor: pointer; border: 0; }
 .v-trust > details > summary .caret { font-size: 13px; color: var(--fg-3); transition: transform .2s; }
 .v-trust > details[open] > summary .caret { transform: rotate(180deg); }
 .v-trust > details > small { display: block; margin: 6px 0 2px 24px; }
+/* 시간 막대 바로 위 요약: 누른 시각의 판정·핵심 값(위 판정 카드까지 올라가지 않아도 보이게) */
+.hr-now { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; margin: 10px 0 12px; padding: 10px 12px; border-radius: 10px; border: 1px solid color-mix(in srgb, var(--c) 55%, transparent); background: var(--cb); }
+.hr-now b { font-size: var(--fs-md); font-variant-numeric: tabular-nums; }
+.hr-now span { font-weight: 800; color: var(--c); font-size: var(--fs-md); }
+.hr-now small { flex-basis: 100%; color: var(--fg-2); font-size: 12.5px; line-height: 1.45; }
