@@ -2410,3 +2410,8 @@ details.sf-c[open] summary { display: none; }
 .bar > .title { min-width: 0; }
 .bar > .title h1, .bar > .title small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .bar:has(> .title) { grid-template-columns: auto minmax(0, 1fr) auto; }
+
+/* 뒤로(맨 왼쪽 원래 자리) + 작은 로고(●○ GONOGO, 누르면 처음 지구본) */
+.bar-l { display: flex; align-items: center; gap: 0; min-width: 0; }
+.bar-home { display: inline-flex; align-items: center; gap: 5px; height: 40px; padding: 0 4px; text-decoration: none; color: var(--fg); }
+.bar-home .logo-mk { width: 34px; height: 17px; }
