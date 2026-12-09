@@ -1,12 +1,12 @@
 // 안전 묶음(12-09): 긴급번호 · 작은 지도(장소 + 챔버·응급실·대피소…) · 시설 목록(주소·전화·길찾기·출처).
 // 자료: data/safety/p/<id>.json (tools/safety/build.py). 시설은 OpenStreetMap(© 기여자, ODbL) + 사람이 조사한 감압챔버.
 // 거리는 직선. 이동 시간은 출처가 있을 때만(손으로 넣은 지역 자료).
-import { navMenu } from './pointmeta.js?v=20261210010726';
-import { mountMini } from './map.js?v=20261210010726';
+import { navMenu } from './pointmeta.js?v=20261210013715';
+import { mountMini } from './map.js?v=20261210013715';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const icon = n => `<i class="ph ph-${n}" aria-hidden="true"></i>`;
-const BUILD = '20261210010726';   // tools/stamp.py 가 바꾼다
+const BUILD = '20261210013715';   // tools/stamp.py 가 바꾼다
 const ver = () => BUILD;
 
 export const SF_T = {
@@ -63,7 +63,7 @@ export function safetyShell(p) {
 }
 
 // 챔버 운영 상태: 무엇을 확인했는지 말로(12-10 피드백: '확인 안 됨'만으로는 뭘 못 했는지 모름)
-const ST = { '운영 확인': ['운영 확인됨', 'ok'], '확인 안 됨': ['지금 운영하는지 확인 못 함', ''], '문 닫음 보도': ['문 닫았다는 보도 있음', 'bad'] };
+const ST = { '운영 확인': ['운영 확인됨', 'ok'], '확인 안 됨': ['지금 운영하는지 확인 못 함', ''], '문 닫음 보도': ['문 닫았다는 보도 있음', 'bad'], '운영 전 보도': ['아직 운영 전이라는 보도 있음', 'bad'] };
 const PHONE = /\+?\d[\d\s\-().]{5,}\d/;
 // 메모: 줄마다 반복되던 '전화로 확인 필요'류는 아래 공통 안내로 대신하고 뺀다
 const noteParts = t => String(t || '').split(' · ').map(x => x.trim()).filter(x => x && !(/확인 (필요|필수)$/.test(x) && x.length < 18));
@@ -85,6 +85,7 @@ function facRow(f, no, a) {
   } else if (f.t === 'hos') tags.push('<b class="st">응급실 확인 필요</b>');
   else { if (f.kind) tags.push(`<b class="st ok">${esc(f.kind)}</b>`); if (f.telNote) tags.push(esc(f.telNote)); if (f.hours) tags.push(esc(f.hours)); }
   if (f.ele && f.t === 'sh') tags.push(`해발 ${esc(f.ele)}m`);
+  if (f.far) tags.unshift('<b class="st bad">멀리 있음 · 배·비행기 등 이동 수단 확인</b>');
   const note = notes.join(' · ');
   const src = f.src?.length ? (f.src || []).filter(u => !/exa\.ai|\/\/(www\.)?google\./.test(u)).map((u, i) => srcLink(u, host(u) || `출처 ${i + 1}`)).join('') : srcLink(f.osm, 'OpenStreetMap');
   const koUI = !window.__lang || window.__lang === 'ko', hangul = x => /[가-힣]/.test(x || '');
