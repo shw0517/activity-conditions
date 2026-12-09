@@ -1,10 +1,10 @@
 // 프리다이빙(스쿠버는 scuba.js가 같은 관문을 기준만 바꿔 쓴다). 관문 순서: 1 날씨 → 2 바다 → 3 물속.
 // 앞 관문에서 막히면 결론은 그 관문에서 나온다. 근거마다 값, 영향, 다른 요인과의 연관을 적는다.
 // 기준값은 사용자(프리다이버) 기준이 기본이다: 비가 오면 입수하지 않는다.
-import { sunAlt } from '../engine/astro.js?v=20261209105259';
-import { spec } from '../gear.js?v=20261209105259';
-import { th } from '../engine/skill.js?v=20261209105259';
-import { suitAdvice, waterFeel, coldUpwelling, shoreWind, tideTalk } from '../engine/sea.js?v=20261209105259';
+import { sunAlt } from '../engine/astro.js?v=20261209110050';
+import { spec } from '../gear.js?v=20261209110050';
+import { th } from '../engine/skill.js?v=20261209110050';
+import { suitAdvice, waterFeel, coldUpwelling, shoreWind, tideTalk } from '../engine/sea.js?v=20261209110050';
 
 export const LIMITS = {
   rain: { block: 0.3, warn: 0.1 },   // mm/h

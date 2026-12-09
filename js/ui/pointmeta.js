@@ -50,3 +50,7 @@ export const navLinks = p => navMenu(p) + shareBtn(p);
 export const placeActs = (p, { fav = '', bell = '' } = {}) => (p && p.lat != null ? `<div class="pacts" role="group" aria-label="이 장소">${fav}${bell}${navMenu(p)}${shareBtn(p)}</div>` : '');
 // 공유: 등록 장소는 검색용 장소 페이지 주소(카톡 미리보기에 이름·사진이 뜸), 찍은 지점은 지금 앱 주소. 누르면 app.js 가 처리
 export const shareBtn = p => (p && p.lat != null ? `<button type="button" class="hs-share pa" data-share="${p.id && !String(p.id).startsWith('pt:') && p.acts?.length ? esc(p.id) : ''}" data-name="${esc(String(p.name || '').replace(/\s*\(.*?\)/g, ''))}" aria-label="공유" title="공유"><i class="ph ph-share-network" aria-hidden="true"></i></button>` : '');
+
+// 좌표 작은 카드: 장소 이름·종목 글씨를 누르면(폰) / 마우스를 올리거나 누르면(PC) 뜬다. 평소엔 자리를 차지하지 않는다
+const deg = (v, pos, neg) => `${v >= 0 ? pos : neg} ${Math.abs(v).toFixed(4)}°`;
+export const coordPop = p => (p && p.lat != null ? `<span class="cpop" role="note"><span>${deg(+p.lat, '북위', '남위')} · ${deg(+p.lon, '동경', '서경')}</span><button type="button" data-copyco="${(+p.lat).toFixed(5)}, ${(+p.lon).toFixed(5)}">복사</button></span>` : '');
