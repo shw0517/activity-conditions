@@ -39,7 +39,7 @@ export function tripLine(c, t) {
   if (end < 0) return '';
   if (n <= 6) return `<p class="trip-line" data-b="near"><b>${tripLabel(t)}</b><span>이번 주 예보</span><small>아래 날짜 칸에서 확인</small></p>`;
   const v = c ? rangePct(c.bins, t.from, t.to) : null;
-  return c ? `<p class="trip-line" data-b="${band(v)}"><b>${tripLabel(t)}</b><span>${BAND_WORD[band(v)]}</span><em>${v == null ? '-' : `갈 만한 날 ${v}%`}</em><small>예보 아님 · 지난 5년 기록</small></p>`
+  return c ? `<p class="trip-line" data-b="${band(v)}"><b>${tripLabel(t)}</b><span>${BAND_WORD[band(v)]}</span><em>${v == null ? '-' : `갈 만한 날 ${v}%`}</em><small>지난 5년간 기록</small></p>`
     : `<p class="trip-line" data-b="na"><b>${tripLabel(t)}</b><span>지난 기록 준비 중</span><small>이 장소는 아직 계산 중이에요 · 지금은 이번 주 예보만</small></p>`;
 }
 // 이번 주 날짜 칸 중 여행 날짜에 드는 칸 번호(0~6)
@@ -48,7 +48,7 @@ export function tripDays(t) { if (!t) return new Set(); const a = daysUntil(t.fr
 // 날짜를 안 골랐을 때: 이번 달 지난 5년 기록 한 줄
 export function monthLine(c) {
   const m = new Date().getMonth(), v = months(c.bins)[m];
-  return `<p class="trip-line" data-b="${band(v)}"><b>${m + 1}월</b><span>${BAND_WORD[band(v)]}</span><em>${v == null ? '-' : `갈 만한 날 ${v}%`}</em><small>예보 아님 · 지난 5년 같은 달 기록${c.wave ? '' : ' · 날씨만'}</small></p>`;
+  return `<p class="trip-line" data-b="${band(v)}"><b>${m + 1}월</b><span>${BAND_WORD[band(v)]}</span><em>${v == null ? '-' : `갈 만한 날 ${v}%`}</em><small>지난 5년간 기록${c.wave ? '' : ' · 날씨만'}</small></p>`;
 }
 // 12달 막대(카드와 같은 모양). 누르면 그 달 값·수온
 export function seasonHtml(c) {

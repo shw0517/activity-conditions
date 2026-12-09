@@ -2259,3 +2259,5 @@ button.mp { font: inherit; cursor: pointer; border: 0; }
 .sz-yr .sz-f[data-b="good"] span i { background: var(--ok); } .sz-yr .sz-f[data-b="mid"] span i { background: var(--fair); } .sz-yr .sz-f[data-b="low"] span i { background: var(--bad); }
 .sz-f em { font-style: normal; font-weight: 700; font-size: var(--fs-sm); text-align: right; font-variant-numeric: tabular-nums; }
 .sz-wnote { font-size: var(--fs-xs); margin: 8px 0 0; }
+.src-card em { font-style: normal; font-size: 12px; color: var(--fg-3); margin-top: -2px; }
+.src-card .src-what { display: grid; gap: 3px; margin: 4px 0 2px; padding-top: 8px; border-top: 1px solid var(--line); }
