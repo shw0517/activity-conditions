@@ -2187,3 +2187,11 @@ button.mp { font: inherit; cursor: pointer; border: 0; }
 /* 언어 단추: 아이콘 없이 글자만(KO·EN…), 옆 둥근 단추와 같은 크기 */
 .lang-pick > summary { justify-content: center; }
 .lang-pick > summary b { font: 750 13px/1 var(--font, inherit); letter-spacing: .06em; color: var(--fg-2); }
+/* 위치·상태 표시도 출처 표시와 같은 모양(누르면 설명) */
+.mp.loc { background: var(--surface-2); color: var(--fg-2); }
+.mp.st { background: color-mix(in srgb, var(--bad) 18%, transparent); color: var(--bad); }
+.mp.st.st-restricted { background: color-mix(in srgb, var(--fair) 18%, transparent); color: var(--fair); }
+.mps .mp-src .mp { line-height: 1.3; vertical-align: middle; }
+.mps button.mp { font: 650 11.5px/1.25 var(--font, inherit); padding: 4px 8px; border: 0; }
+.mps { align-items: center; vertical-align: middle; }
+.mps .mp.loc { background: none; box-shadow: inset 0 0 0 1px var(--line-strong); color: var(--fg-2); }

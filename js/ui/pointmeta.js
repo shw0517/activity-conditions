@@ -19,14 +19,16 @@ export const STATUS = { banned: '금지', closed: '폐업', suspended: '일시 �
 export const noJudge = p => ['banned', 'closed', 'suspended'].includes(p?.status?.type);
 
 // 이름 옆 작은 표식들(등급·일대·대략 위치). 아무것도 없으면 빈 문자열.
+// 누르면 설명 카드가 뜨는 작은 표시(출처·위치·상태 공통 모양)
+const infoPill = (cls, label, title, desc, link = '') => `<span class="mp-src has-co"><button type="button" class="mp ${cls}" data-co aria-label="${esc(label)}, 설명 보기">${esc(label)}</button><span class="cpop src-pop" role="note"><span><b>${esc(title)}</b><small>${desc}</small></span>${link}</span></span>`;
 export function metaPills(p) {
   if (!p) return '';
   const out = [];
-  if (p.status?.type) out.push(`<span class="mp st-${esc(p.status.type)}">${STATUS[p.status.type] || '확인 필요'}</span>`);
+  if (p.status?.type) { const t = STATUS[p.status.type] || '확인 필요'; out.push(infoPill(`st st-${esc(p.status.type)}`, t, `상태: ${t}`, esc(p.status.reason || (p.status.type === 'restricted' ? '허가나 예약이 필요한 곳입니다.' : '지금은 할 수 없는 곳입니다.')), `<a href="#/sources/${encodeURIComponent(p.id)}">근거 보기 ›</a>`)); }
   for (const k of p.srcKinds || []) out.push(srcPill(p, k));
-  if (p.checked) { const [y, m, d] = String(p.checked).split('-'); out.push(`<span class="mp chk" title="웹 검색으로 운영·규정 정보를 다시 확인한 날짜입니다. 사람이 현장에서 확인한 것은 아닙니다.">AI 확인 ${y}.${+m}.${+d}</span>`); }
-  if (p.kind === 'area') out.push(`<span class="mp area" title="정확한 지점이 아니라 이 일대(반경 약 ${p.radius_km || 3}km)">일대</span>`);
-  else if (p.approx) out.push('<span class="mp approx" title="좌표를 바다 쪽으로 자동 보정한 대략 위치">대략 위치</span>');
+  if (p.checked) { const [y, m, d] = String(p.checked).split('-'); out.push(infoPill('loc', `AI 확인 ${y}.${+m}.${+d}`, 'AI 확인 날짜', '웹 검색으로 운영·규정 정보를 다시 확인한 날입니다. 사람이 현장에서 확인한 것은 아닙니다.')); }
+  if (p.kind === 'area') out.push(infoPill('loc', '일대', '위치: 일대', `정확한 한 점이 아니라 이 주변(반경 약 ${p.radius_km || 3}km)을 함께 부르는 곳입니다. 판정은 가운데 지점 날씨로 합니다.`));
+  else if (p.approx) out.push(infoPill('loc', '대략 위치', '위치: 대략', '좌표가 해안이나 섬 가운데로 잡혀 있어, 바다 쪽으로 자동으로 옮긴 위치입니다. 실제 입수 지점과 조금 다를 수 있습니다.'));
   return out.length ? `<span class="mps">${out.join('')}</span>` : '';
 }
 

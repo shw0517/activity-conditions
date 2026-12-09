@@ -1,9 +1,9 @@
 // 판정 카드 이미지(1080×1350): 장소 사진 + 이름 + 이번 주 7일 판정·날씨. 저장하거나 카톡·인스타·스레드로 바로 공유.
 // 캔버스 글은 번역 층이 못 바꾸므로 window.__tr 로 직접 번역한다.
-import { fetchConditions } from '../sources/openmeteo.js?v=20261209124356';
-import { derive, buildDays } from '../engine/engine.js?v=20261209124356';
-import { activityById } from '../activities/index.js?v=20261209124356';
-import { dayWx } from '../engine/wx.js?v=20261209124356';
+import { fetchConditions } from '../sources/openmeteo.js?v=20261209124540';
+import { derive, buildDays } from '../engine/engine.js?v=20261209124540';
+import { activityById } from '../activities/index.js?v=20261209124540';
+import { dayWx } from '../engine/wx.js?v=20261209124540';
 
 const ICON = { sun: 'sun', part: 'cloud-sun', cloud: 'cloud', fog: 'cloud-fog', rain: 'cloud-rain', snow: 'cloud-snow', storm: 'cloud-lightning' };
 const LV = ['#2bd39a', '#9bd35a', '#f5a524', '#ef5b5b'];
