@@ -14,7 +14,7 @@ export const SRC = {
   pending: ['근거 확인 중', '출처 종류를 아직 나누지 못한 장소입니다.'],
 };
 const srcPill = p => { const s = SRC[p.srcKind]; if (!s) return '';
-  return `<span class="mp-src has-co"><button type="button" class="mp src-${esc(p.srcKind)}" data-co aria-label="출처 ${s[0]}, 설명 보기">출처 ${s[0]}</button><span class="cpop src-pop" role="note"><span><b>출처: ${s[0]}</b><small>${s[1]}</small></span><a href="#/sources/${encodeURIComponent(p.id)}">출처 모두 보기 ›</a></span></span>`; };
+  return `<span class="mp-src has-co"><button type="button" class="mp src-${esc(p.srcKind)}" data-co aria-label="출처 ${s[0]}, 설명 보기">${s[0]}</button><span class="cpop src-pop" role="note"><span><b>출처: ${s[0]}</b><small>${s[1]}</small></span><a href="#/sources/${encodeURIComponent(p.id)}">출처 모두 보기 ›</a></span></span>`; };
 export const STATUS = { banned: '금지', closed: '폐업', suspended: '일시 중단', restricted: '제한' };
 export const noJudge = p => ['banned', 'closed', 'suspended'].includes(p?.status?.type);
 
