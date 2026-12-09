@@ -4,8 +4,8 @@
 //  ar    카메라로 보기: 폰 방향 센서로 하늘을 돌리고 뒤 카메라 화면 위에 겹친다.
 // 지평선 아래(지구 반대편 하늘)는 흙빛으로 가라앉혀 보여 준다.
 // 별 배경: NASA SVS Deep Star Maps 2020(적경·적위, 0h 가운데, 적경은 왼쪽으로 증가). three.js(MIT).
-import { galacticToHorizon } from '../engine/astro.js?v=20261210020739';
-import { horizonProfile } from '../engine/horizon.js?v=20261210020739';
+import { galacticToHorizon } from '../engine/astro.js?v=20261210022723';
+import { horizonProfile } from '../engine/horizon.js?v=20261210022723';
 
 const THREE_URL = 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
 const D = Math.PI / 180;
@@ -15,6 +15,7 @@ const COL = { gc: '#fbbc04', moon: '#e8eaed', band: 0xe8dcc0, ground: 0x2b241c }
 const vec = (THREE, alt, az, r = 1) => new THREE.Vector3(r * Math.cos(alt * D) * Math.sin(az * D), r * Math.sin(alt * D), -r * Math.cos(alt * D) * Math.cos(az * D));
 
 function label(THREE, text, color, size = 64) {
+  text = (window.__tr || (x => x))(text);   // 캔버스 글씨는 화면 번역이 못 건드려서 여기서 번역
   const c = document.createElement('canvas'); c.width = 512; c.height = 128;
   const g = c.getContext('2d');
   g.font = `600 ${size}px "Pretendard Variable", sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';

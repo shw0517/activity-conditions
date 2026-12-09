@@ -1,6 +1,6 @@
 // 움직이는 그림: 판정 근거를 눈으로 보여 준다(꾸밈이 아니다). 모두 그 시간의 예보 값으로 움직인다.
 // 화면에 보일 때만 움직이고, '움직임 줄이기' 설정이면 멈춘 한 장으로 그린다.
-import { coldUpwelling, shoreWind } from '../engine/sea.js?v=20261210020739';
+import { coldUpwelling, shoreWind } from '../engine/sea.js?v=20261210022723';
 
 const DIRS = ['북', '북동', '동', '남동', '남', '남서', '서', '북서'], dn = d => (d == null ? '-' : DIRS[Math.round(d / 45) % 8]);
 const f1 = x => (x == null ? '-' : (Math.round(x * 10) / 10).toString());
@@ -24,7 +24,7 @@ export function startMotion(root, act, data, h, place) {
   let W = 0, H = 0, raf = 0, last = 0, t = 0, visible = false;
   const size = () => { const r = devicePixelRatio || 1; W = cv.clientWidth; H = cv.clientHeight; cv.width = W * r; cv.height = H * r; ctx.setTransform(r, 0, 0, r, 0, 0); };
   const speedCol = (s, lim) => { const x = s / lim; return x < 0.5 ? col.ok : x < 0.75 ? col.fair : x < 1 ? col.warn : col.bad; };
-  const txt = (s, x, y, c = col.fg3, al = 'left', w = 500, sz = 11) => { ctx.fillStyle = c; ctx.font = `${w} ${sz}px "IBM Plex Mono", ui-monospace, monospace`; ctx.textAlign = al; ctx.fillText(s, x, y); };
+  const txt = (s, x, y, c = col.fg3, al = 'left', w = 500, sz = 11) => { s = (window.__tr || (q => q))(s); ctx.fillStyle = c; ctx.font = `${w} ${sz}px "IBM Plex Mono", ui-monospace, monospace`; ctx.textAlign = al; ctx.fillText(s, x, y); };
   let P = [];
 
   // ---------- 높이별 바람(드론·스카이다이빙·캠핑) ----------

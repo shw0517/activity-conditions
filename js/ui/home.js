@@ -1,18 +1,18 @@
 // 첫 화면: 지구본에서 장소를 고르고(찍기·지명·주소·좌표) → 확대 전환 → 판정 카드 → 자세히 보기.
 // 지도 스타일은 하나(positron)를 쓰고 다크는 색만 바꾼다(라이트·다크에서 글씨 배치가 같다).
-import { placeHit, placeTime, searchHit } from '../stats.js?v=20261210020739';
-import { notifyHtml, wireNotify, bellBtn } from './notify.js?v=20261210020739';
-import { dayWx, wxCell, extCells } from '../engine/wx.js?v=20261210020739';
-import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261210020739';
-import { skillInfo } from '../engine/skill.js?v=20261210020739';
-import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261210020739';
-import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261210020739';
-import { mediaOf, photoStrip, wirePhotos, askHtml, wireAsk } from './placemedia.js?v=20261210020739';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261210020739';
-import { startTour } from './tour.js?v=20261210020739';
-import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261210020739';
-import { metaPills, statusBanner, noJudge, areaPolygon, placeActs, coordPop } from './pointmeta.js?v=20261210020739';
-import { nearOf, kmText, safetyGlobe } from './safety.js?v=20261210020739';
+import { placeHit, placeTime, searchHit } from '../stats.js?v=20261210022723';
+import { notifyHtml, wireNotify, bellBtn } from './notify.js?v=20261210022723';
+import { dayWx, wxCell, extCells } from '../engine/wx.js?v=20261210022723';
+import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261210022723';
+import { skillInfo } from '../engine/skill.js?v=20261210022723';
+import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261210022723';
+import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261210022723';
+import { mediaOf, photoStrip, wirePhotos, askHtml, wireAsk } from './placemedia.js?v=20261210022723';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261210022723';
+import { startTour } from './tour.js?v=20261210022723';
+import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261210022723';
+import { metaPills, statusBanner, noJudge, areaPolygon, placeActs, coordPop } from './pointmeta.js?v=20261210022723';
+import { nearOf, kmText, safetyGlobe } from './safety.js?v=20261210022723';
 
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
@@ -133,6 +133,8 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
       <aside class="h2-sheet" aria-live="polite" aria-label="고른 장소의 판정"><button class="h2-grip" aria-label="크게/작게"></button><div class="h2-body" id="h2sheet"></div></aside>
     </div>`;
   const $ = s => root.querySelector(s), app = $('.h2');
+  // 카드를 위로 밀면 머리(이름·태그)가 붙어 있는 채로 커서 판정 글씨를 반쯤 가렸다(12-10) → 밀었을 때는 이름 한 줄만
+  setTimeout(() => { const bd = root.querySelector('.h2-body'); if (bd) bd.addEventListener('scroll', () => { const h = bd.querySelector('.hs-head'); if (h) h.classList.toggle('stuck', bd.scrollTop > 24); }, { passive: true }); }, 0);
   themedGlobe($('.h2-reset .gl'), dark());
   const wide = () => innerWidth >= 760;
   const sheetPad = () => (wide() ? { left: 460, top: 0, right: 0, bottom: 0 } : { left: 0, top: 70, right: 0, bottom: ($('.h2-sheet').offsetHeight || 300) + 8 });

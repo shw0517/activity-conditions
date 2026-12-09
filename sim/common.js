@@ -105,7 +105,7 @@ export const leg = html => { if (html === legLast) return; legLast = html; const
 // 캔버스 그림이 아래 경고·설명판과 겹치지 않게 쓸 수 있는 가장 아래 y
 export const bottomSafe = H => { const b = document.querySelector('.bstack'); const top = b && b.offsetHeight ? b.getBoundingClientRect().top : H - 90; return Math.min(H - 110, top - 30); };
 export const COL = { bg: '#070b0f', panel: '#0e141c', fg: '#eef4f6', fg2: '#a7b7bf', fg3: '#6f828b', line: 'rgba(255,255,255,.1)', acc: '#35d0c4', ok: '#3ddc97', fair: '#e3cf5f', warn: '#ffc94d', bad: '#ff5a5f', sea: '#0a2a3a' };
-export const label = (ctx, s, x, y, c = COL.fg2, al = 'left', w = 500, sz = 12) => { ctx.fillStyle = c; ctx.font = `${w} ${sz}px "IBM Plex Mono", ui-monospace, monospace`; ctx.textAlign = al; ctx.fillText(s, x, y); };
+export const label = (ctx, s, x, y, c = COL.fg2, al = 'left', w = 500, sz = 12) => { s = (window.__tr || (q => q))(s); ctx.fillStyle = c; ctx.font = `${w} ${sz}px "IBM Plex Mono", ui-monospace, monospace`; ctx.textAlign = al; ctx.fillText(s, x, y); };
 
 // 보기 바꾸기(예: 부력 | 조류). 아래 버튼 줄 왼쪽에 붙는다. 고른 값은 주소에 남겨 새로고침해도 같은 보기.
 export function modes(list, onChange) {

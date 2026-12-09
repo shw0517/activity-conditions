@@ -2431,3 +2431,19 @@ details.sf-c[open] summary { display: none; }
 .sf-act .hs-nav { position: relative; }
 .sf-act .hs-nav summary, .sf-act .sf-go { width: 36px; height: 36px; padding: 0; display: grid; place-items: center; border-radius: 10px; }
 .sf-act .hs-nav > div { top: calc(100% + 6px); bottom: auto; left: auto; right: 0; z-index: 8; }
+
+/* 사진을 기다리는 곳 작은 상자: 보내기 단추끼리 겹치던 것(외국어에서 글자가 보이면 단추가 줄보다 커짐) */
+.wt ul { gap: 6px; }
+.wt li { min-height: 30px; }
+.wt .wt-send { height: 28px; padding: 0 9px; line-height: 1; }
+
+/* 카드 머리를 밀어 올렸을 때: 이름 한 줄만 남기고 태그·지역·출처 표시는 숨김 */
+.hs-head.stuck .hs-tags, .hs-head.stuck .sub, .hs-head.stuck .eyebrow, .hs-head.stuck .cpop { display: none; }
+.hs-head.stuck .hs-t > h2 { font-size: var(--fs-lg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hs-head.stuck { box-shadow: 0 6px 12px -8px rgb(0 0 0 / .5); }
+/* 날짜 칸: 긴 판정 단어가 칸 밖으로 넘치지 않게 */
+.hs-days > button { overflow: hidden; }
+.hs-days > button > b { max-width: 100%; overflow-wrap: anywhere; line-height: 1.1; }
+.hs-days .tt { white-space: nowrap; letter-spacing: -.02em; }
+.hs-days .tt s { font-size: .82em; }
+.hs-days > button > small { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

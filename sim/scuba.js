@@ -70,9 +70,9 @@ function compute(V) {
     ...rings,
     { type: 'Feature', properties: { k: 'under' }, geometry: { type: 'LineString', coordinates: under.map(ll) } },
     { type: 'Feature', properties: { k: 'surf' }, geometry: { type: 'LineString', coordinates: surf.map(ll) } },
-    { type: 'Feature', properties: { k: 'in', label: '입수' }, geometry: { type: 'Point', coordinates: ll([0, 0]) } },
-    { type: 'Feature', properties: { k: 'up', label: `출수 ${V.dur}분` }, geometry: { type: 'Point', coordinates: ll(plan.up) } },
-    ...(V.wait ? [{ type: 'Feature', properties: { k: 'end', label: `${V.wait}분 뒤` }, geometry: { type: 'Point', coordinates: ll(plan.end) } }] : []),
+    { type: 'Feature', properties: { k: 'in', label: (window.__tr || (x => x))('입수') }, geometry: { type: 'Point', coordinates: ll([0, 0]) } },
+    { type: 'Feature', properties: { k: 'up', label: (window.__tr || (x => x))(`출수 ${V.dur}분`) }, geometry: { type: 'Point', coordinates: ll(plan.up) } },
+    ...(V.wait ? [{ type: 'Feature', properties: { k: 'end', label: (window.__tr || (x => x))(`${V.wait}분 뒤`) }, geometry: { type: 'Point', coordinates: ll(plan.end) } }] : []),
   ] });
   const fmtD = d => (d >= 1000 ? `${(d / 1000).toFixed(1)}k` : d.toFixed(0));
   S.hud('up', fmtD(dUp)); S.hud('dir', dUp < 5 ? '-' : `${dn(brg)}쪽`); S.hud('pick', fmtD(dEnd));

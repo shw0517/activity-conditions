@@ -49,9 +49,9 @@ function draw() {
   map.getSource('path').setData({ type: 'FeatureCollection', features: [
     { type: 'Feature', properties: { k: 'ff' }, geometry: { type: 'LineString', coordinates: ff } },
     { type: 'Feature', properties: { k: 'cn' }, geometry: { type: 'LineString', coordinates: [ff[ff.length - 1], ...cn] } },
-    { type: 'Feature', properties: { k: 'exit', label: `이탈 ${V.exit}m` }, geometry: { type: 'Point', coordinates: ll(plan.exit) } },
-    { type: 'Feature', properties: { k: 'open', label: `캐노피 ${V.open}m` }, geometry: { type: 'Point', coordinates: ll(plan.open) } },
-    { type: 'Feature', properties: { k: 'tgt', label: '착륙장' }, geometry: { type: 'Point', coordinates: tgt } },
+    { type: 'Feature', properties: { k: 'exit', label: (window.__tr || (x => x))(`이탈 ${V.exit}m`) }, geometry: { type: 'Point', coordinates: ll(plan.exit) } },
+    { type: 'Feature', properties: { k: 'open', label: (window.__tr || (x => x))(`캐노피 ${V.open}m`) }, geometry: { type: 'Point', coordinates: ll(plan.open) } },
+    { type: 'Feature', properties: { k: 'tgt', label: (window.__tr || (x => x))('착륙장') }, geometry: { type: 'Point', coordinates: tgt } },
     { type: 'Feature', properties: { k: 'reach' }, geometry: { type: 'Polygon', coordinates: [Array.from({ length: 65 }, (_, k) => ll([Math.sin(k / 64 * 2 * Math.PI) * plan.reach, Math.cos(k / 64 * 2 * Math.PI) * plan.reach]))] } }] });
   S.hud('ff', Math.round(plan.ff)); S.hud('cd', Math.round(plan.cn));
   S.hud('spot', `${dirTo(plan.exit)}쪽 ${(Math.hypot(...plan.exit) / 1000).toFixed(1)}km`);

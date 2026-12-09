@@ -1,8 +1,8 @@
 // 직접 계산해서 그리는 그림들(저작권 걱정 없음): 값 곡선, 방향 나침반, 조석 곡선, 밤하늘.
 // 색은 CSS 변수(--fg, --muted, --line, --c, --accent)를 따른다.
-import { local } from '../engine/engine.js?v=20261210020739';
-import { moonPos, moonIllum, gcPos, galacticToHorizon, nightSummary, sunAlt } from '../engine/astro.js?v=20261210020739';
-import { dirName } from '../activities/diving.js?v=20261210020739';
+import { local } from '../engine/engine.js?v=20261210022723';
+import { moonPos, moonIllum, gcPos, galacticToHorizon, nightSummary, sunAlt } from '../engine/astro.js?v=20261210022723';
+import { dirName } from '../activities/diving.js?v=20261210022723';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -13,7 +13,8 @@ export function lineChart(spec, hours, data, hi) {
   const vals = hours.map(h => data.v[spec.key]?.[h.i]);
   if (vals.every(x => x == null)) return '';
   const max = Math.max(spec.max, ...vals.filter(x => x != null));
-  const y = val => P.t + (H - P.t - P.b) * (1 - Math.min(val, max) / max);
+  const lo = Math.min(0, ...vals.filter(x => x != null));   // 음수 값(조위 등)이 있으면 바닥을 그만큼 내린다(그래프가 아래로 빠져나가던 것, 12-10)
+  const y = val => P.t + (H - P.t - P.b) * (1 - (Math.min(val, max) - lo) / ((max - lo) || 1));
   const x = k => P.l + cw * k + cw / 2;
   const blocked = hours.map((h, k) => h.blockedAt === 0 ? `<rect x="${P.l + cw * k}" y="${P.t}" width="${cw}" height="${H - P.t - P.b}" fill="url(#hatch)"/>` : '').join('');
   const sel = `<rect x="${P.l + cw * hi}" y="${P.t}" width="${cw}" height="${H - P.t - P.b}" class="g-sel"/>`;
@@ -220,7 +221,8 @@ export function lineChartFull(spec, days, data, activity) {
   const n = hours.length, CW = 34, W = 56 + n * CW + 16, H = 300, P = { l: 56, r: 16, t: 24, b: 44 };
   const vals = hours.map(h => data.v[spec.key]?.[h.i]);
   const max = Math.max(spec.max, ...vals.filter(v => v != null)) * 1.05;
-  const y = v => P.t + (H - P.t - P.b) * (1 - Math.min(v, max) / max);
+  const lo = Math.min(0, ...vals.filter(v => v != null)) * 1.05;
+  const y = v => P.t + (H - P.t - P.b) * (1 - (Math.min(v, max) - lo) / ((max - lo) || 1));
   const x = k => P.l + CW * k + CW / 2;
   // 기준선: 선을 넘으면(기온-이슬점은 밑돌면) 다음 판정이 된다
   const names = activity.verdicts;

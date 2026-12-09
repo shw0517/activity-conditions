@@ -1,12 +1,12 @@
 // 안전 묶음(12-09): 긴급번호 · 작은 지도(장소 + 챔버·응급실·대피소…) · 시설 목록(주소·전화·길찾기·출처).
 // 자료: data/safety/p/<id>.json (tools/safety/build.py). 시설은 OpenStreetMap(© 기여자, ODbL) + 사람이 조사한 감압챔버.
 // 거리는 직선. 이동 시간은 출처가 있을 때만(손으로 넣은 지역 자료).
-import { navMenu } from './pointmeta.js?v=20261210020739';
-import { mountMini } from './map.js?v=20261210020739';
+import { navMenu } from './pointmeta.js?v=20261210022723';
+import { mountMini } from './map.js?v=20261210022723';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const icon = n => `<i class="ph ph-${n}" aria-hidden="true"></i>`;
-const BUILD = '20261210020739';   // tools/stamp.py 가 바꾼다
+const BUILD = '20261210022723';   // tools/stamp.py 가 바꾼다
 const ver = () => BUILD;
 
 export const SF_T = {
@@ -95,8 +95,8 @@ function facRow(f, no, a) {
     <div class="sf-m">
       <p class="sf-n"><b>${esc(nm)}</b></p>
       <p class="sf-d">직선 ${kmTxt(f.km)}${f.city ? ` · ${esc(f.city)}` : ''}${f.country && f.country !== a?.country ? ` · ${esc(f.country)}` : ''}</p>
-      ${f.addr && !addrLocal ? `<p class="sf-a">${esc(f.addr)}</p>` : ''}
-      ${loc || addrLocal ? `<div class="sf-loc"><small>현지어 · 현지인에게 보여 주세요</small>${loc ? `<span lang="">${esc(loc)}</span>` : ''}${addrLocal ? `<span lang="">${esc(f.addr)}</span>` : ''}</div>` : ''}
+      ${f.addr && !addrLocal ? `<p class="sf-a" data-noi18n>${esc(f.addr)}</p>` : ''}
+      ${loc || addrLocal ? `<div class="sf-loc"><small>현지어 · 현지인에게 보여 주세요</small>${loc ? `<span lang="" data-noi18n>${esc(loc)}</span>` : ''}${addrLocal ? `<span lang="" data-noi18n>${esc(f.addr)}</span>` : ''}</div>` : ''}
       ${f.tel ? `<div class="sf-b">${tel(f.tel)}</div>` : ''}
       ${extraTel.length ? `<div class="sf-b2">${extraTel.join('')}</div>` : ''}
       ${tags.length ? `<p class="sf-tags">${tags.join('<i>·</i>')}</p>` : ''}
@@ -130,6 +130,7 @@ export async function wireSafety(sec, p, a, { dark } = {}) {
   if (diveish) html += `<ul class="sf"><li><b>비행기 타기 전</b><span>무감압 다이빙 1회 뒤 최소 12시간, 여러 번·여러 날이면 최소 18시간 ${srcLink(NOFLY_SRC)}</span><small>감압 다이빙을 했다면 더 길게. 높은 산길(고도)도 같은 이유로 주의</small></li></ul>`;
   if (hand?.phrases) html += `<details class="sf-ph"><summary>${icon('translate')}현지어 문장 <small>${esc(hand.lang)} · 화면을 보여 주세요</small></summary><ul>${hand.phrases.map(x => `<li><b lang="${esc(hand.langCode || '')}">${esc(x.t)}</b><small>${esc(x.ko)}</small></li>`).join('')}</ul><p class="sf-note">번역은 아직 현지인 확인 전입니다.</p></details>`;
   if (!em.length && !fac.length) html += '<p class="sf-wait">이 지역 응급실·긴급 연락처는 아직 확인 중입니다.</p>';
+  else if (!fac.some(f => f.t === 'er' || f.t === 'hos') && order.includes('er')) html += '<p class="sf-wait">600km 안에서 확인된 응급실·병원 자료가 없습니다. 응급이면 현지 긴급번호로 연락하세요.</p>';
   html += `<p class="sf-note">응급이면 먼저 현지 긴급번호. ${diveish ? '챔버는 가기 전에 전화로 받아 주는지 확인하세요. ' : ''}거리는 직선 거리입니다. 시설 위치: © OpenStreetMap 기여자${diveish ? ', 감압챔버는 출처별 조사' : ''}.</p>`;
   body.innerHTML = html;
   if (!fac.length) return;

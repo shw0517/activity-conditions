@@ -318,8 +318,8 @@ export async function mountMap(el, { places = [], dark, onPick, onPlace, center,
     const feats = dirs.filter(d => d.az != null).map(d => {
       const far = dest(c.lat, c.lon, d.az, d.km || 25), here = [c.lon, c.lat];
       return [
-        { type: 'Feature', properties: { color: d.color, label: d.label, info: d.info || '', dash: !!d.dash, width: d.width || 3 }, geometry: { type: 'LineString', coordinates: d.inbound ? [far, here] : [here, far] } },
-        { type: 'Feature', properties: { color: d.color, label: d.label, end: true, width: 0, dash: false }, geometry: { type: 'Point', coordinates: far } },
+        { type: 'Feature', properties: { color: d.color, label: (window.__tr || (x => x))(d.label), info: (window.__tr || (x => x))(d.info || ''), dash: !!d.dash, width: d.width || 3 }, geometry: { type: 'LineString', coordinates: d.inbound ? [far, here] : [here, far] } },
+        { type: 'Feature', properties: { color: d.color, label: (window.__tr || (x => x))(d.label), end: true, width: 0, dash: false }, geometry: { type: 'Point', coordinates: far } },
       ];
     }).flat();
     map.getSource('dirs')?.setData({ type: 'FeatureCollection', features: feats });
@@ -362,15 +362,15 @@ export async function mountMap(el, { places = [], dark, onPick, onPlace, center,
     const ring2 = []; for (let a = 0; a <= 360; a += 6) ring2.push(dest(c.lat, c.lon, a, R * (1 - 45 / 90)));
     F.push({ type: 'Feature', properties: { k: 'ring', color: base === 'light' ? '#33515c' : '#9fc3d1', w: 1, o: 0.35 }, geometry: { type: 'LineString', coordinates: ring2 } });
     const tc = base === 'light' ? '#33515c' : '#cfe3ea';
-    [['북', 0], ['동', 90], ['남', 180], ['서', 270]].forEach(([t, a]) => F.push({ type: 'Feature', properties: { text: t, color: tc, size: 13, off: [0, 0] }, geometry: { type: 'Point', coordinates: dest(c.lat, c.lon, a, R * 1.08) } }));
-    F.push({ type: 'Feature', properties: { text: '지평선', color: tc, size: 10, off: [0, -0.8] }, geometry: { type: 'Point', coordinates: dest(c.lat, c.lon, 225, R) } });
+    [['북', 0], ['동', 90], ['남', 180], ['서', 270]].forEach(([t, a]) => F.push({ type: 'Feature', properties: { text: (window.__tr || (x => x))(t), color: tc, size: 13, off: [0, 0] }, geometry: { type: 'Point', coordinates: dest(c.lat, c.lon, a, R * 1.08) } }));
+    F.push({ type: 'Feature', properties: { text: (window.__tr || (x => x))('지평선'), color: tc, size: 10, off: [0, -0.8] }, geometry: { type: 'Point', coordinates: dest(c.lat, c.lon, 225, R) } });
     F.push({ type: 'Feature', properties: { text: '45°', color: tc, size: 10, off: [0, -0.8] }, geometry: { type: 'Point', coordinates: dest(c.lat, c.lon, 225, R / 2) } });
     for (const P of paths) {
       let seg = [];
       const flush = () => { if (seg.length > 1) F.push({ type: 'Feature', properties: { k: 'path', color: P.color, key: P.key }, geometry: { type: 'LineString', coordinates: seg } }); seg = []; };
       P.pts.forEach(q => { if (q.alt > 0) seg.push(skyPt(q)); else flush(); }); flush();
-      P.pts.forEach((q, n) => { if (q.alt > 0 && q.h != null && n % 2 === 0) { F.push({ type: 'Feature', properties: { k: 'tick', color: P.color }, geometry: { type: 'Point', coordinates: skyPt(q) } }); F.push({ type: 'Feature', properties: { text: `${q.h}시`, color: P.color, size: 11, off: [0, 1.1] }, geometry: { type: 'Point', coordinates: skyPt(q) } }); } });
-      if (P.now && P.now.alt > 0) F.push({ type: 'Feature', properties: { text: P.now.text, color: P.color, size: 12, off: [0, -2.4] }, geometry: { type: 'Point', coordinates: skyPt(P.now) } });
+      P.pts.forEach((q, n) => { if (q.alt > 0 && q.h != null && n % 2 === 0) { F.push({ type: 'Feature', properties: { k: 'tick', color: P.color }, geometry: { type: 'Point', coordinates: skyPt(q) } }); F.push({ type: 'Feature', properties: { text: (window.__tr || (x => x))(`${q.h}시`), color: P.color, size: 11, off: [0, 1.1] }, geometry: { type: 'Point', coordinates: skyPt(q) } }); } });
+      if (P.now && P.now.alt > 0) F.push({ type: 'Feature', properties: { text: (window.__tr || (x => x))(P.now.text), color: P.color, size: 12, off: [0, -2.4] }, geometry: { type: 'Point', coordinates: skyPt(P.now) } });
     }
     map.getSource('sky').setData({ type: 'FeatureCollection', features: F });
   }

@@ -22,7 +22,9 @@ export function wireAsk(root, pid) { root.querySelectorAll('[data-ask]').forEach
 export const mediaOf = async id => (id && !String(id).startsWith('pt:') ? (await loadMedia())[id] || null : null);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 // 출처 표기: Unsplash는 "작가 / Unsplash"(작가·사진 링크), 나머지는 작가 · 라이선스
-const credit = ph => (/unsplash/i.test(ph.license || '') ? `${esc(ph.author || '')} / Unsplash` : /pixabay/i.test(ph.license || '') ? `${esc(ph.author || '')} / Pixabay` : `${esc(ph.author || '')}${ph.license ? ` · ${esc(ph.license)}` : ''}`);
+// 출처 줄: 기관 이름·라이선스는 번역되게 따로 조각으로, 사람 이름은 그대로(관광공사 사진가 이름이 한글이라 통째로는 번역이 안 됐다, 12-10)
+const who = a => { const m = String(a || '').match(/^(ⓒ?\s*한국관광공사 포토코리아)\s*-\s*(.+)$/); return m ? `<span>한국관광공사 포토코리아</span> - <span data-noi18n>${esc(m[2])}</span>` : esc(a || ''); };
+const credit = ph => (/unsplash/i.test(ph.license || '') ? `${who(ph.author)} / Unsplash` : /pixabay/i.test(ph.license || '') ? `${who(ph.author)} / Pixabay` : `${who(ph.author)}${ph.license ? ` · <span>${esc(ph.license)}</span>` : ''}`);
 
 // 가로 사진 줄(구글 지도처럼). 누르면 크게.
 const fpos = x => (x?.focus ? ` style="object-position:${esc(x.focus)}"` : '');

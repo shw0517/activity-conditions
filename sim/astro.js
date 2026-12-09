@@ -152,7 +152,7 @@ st.onDraw((ctx, W, H) => {
   if (F.moonIn) { const [x, y] = at(F.moonIn); ctx.fillStyle = '#f4f0dc'; ctx.beginPath(); ctx.arc(x, y, 7, 0, Math.PI * 2); ctx.fill(); label(ctx, `달 ${Math.round(F.mi * 100)}%`, x + 12, y + 4, '#f4f0dc', 'left', 650); }
   label(ctx, `${dn(V.az)} ${V.az}° · 올려 ${V.alt}° · ${fmtT(F.ms)}`, fx, fy - 8, COL.fg2, 'left', 600);
   if (playT0) label(ctx, '밤 흐름 재생 중 · 10분씩(빠른 미리보기)', fx, fy + F.fh + 18, COL.warn, 'left', 600);
-  else { ctx.font = '500 12px Pretendard, "Apple SD Gothic Neo", system-ui, sans-serif'; ctx.fillStyle = COL.fg3; ctx.textAlign = 'right'; ctx.fillText(matchMedia('(pointer: coarse)').matches ? '사진을 끌면 방향·각도 · 두 손가락으로 초점 거리' : '사진을 끌면 방향·각도 · 휠로 초점 거리', fx + F.fw, fy + F.fh + 18); ctx.textAlign = 'left'; }
+  else { ctx.font = '500 12px Pretendard, "Apple SD Gothic Neo", system-ui, sans-serif'; ctx.fillStyle = COL.fg3; ctx.textAlign = 'right'; ctx.fillText((window.__tr || (q => q))(matchMedia('(pointer: coarse)').matches ? '사진을 끌면 방향·각도 · 두 손가락으로 초점 거리' : '사진을 끌면 방향·각도 · 휠로 초점 거리'), fx + F.fw, fy + F.fh + 18); ctx.textAlign = 'left'; }
   view = { fx, fy, fw: F.fw, fh: F.fh, hfov: F.hfov };
   // 계기·설명
   const pu = pitchUm?.value || 5.9, npf = (35 * V.N + 30 * pu) / V.fl, trail = V.exp / npf;
