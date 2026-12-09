@@ -34,7 +34,7 @@ export const sstOf = async id => (await (Q ||= fetch(`/data/sst.json?v=${V}`).th
 // 여행 날짜 한 줄(카드·상세 공통). 멀면 지난 기록, 이번 주 안이면 예보 칸을 보라고, 지난 날짜면 없음.
 // c: climOf 결과(없으면 '계산 중'), t: getTrip()
 export function tripLine(c, t) {
-  if (!t) return '';
+  if (!t) return c ? monthLine(c) : '';
   const n = daysUntil(t.from), end = daysUntil(t.to || t.from);
   if (end < 0) return '';
   if (n <= 6) return `<p class="trip-line" data-b="near"><b>${tripLabel(t)}</b><span>이번 주 예보</span><small>아래 날짜 칸에서 확인</small></p>`;
@@ -44,3 +44,22 @@ export function tripLine(c, t) {
 }
 // 이번 주 날짜 칸 중 여행 날짜에 드는 칸 번호(0~6)
 export function tripDays(t) { if (!t) return new Set(); const a = daysUntil(t.from), b = daysUntil(t.to || t.from), s = new Set(); for (let i = Math.max(0, a); i <= Math.min(6, b); i++) s.add(i); return s; }
+
+// 날짜를 안 골랐을 때: 이번 달 지난 5년 기록 한 줄
+export function monthLine(c) {
+  const m = new Date().getMonth(), v = months(c.bins)[m];
+  return `<p class="trip-line" data-b="${band(v)}"><b>${m + 1}월</b><span>${BAND_WORD[band(v)]}</span><em>${v == null ? '-' : `갈 만한 날 ${v}%`}</em><small>예보 아님 · 지난 5년 기록${c.wave ? '' : ' · 날씨만'} · '언제 가요?'로 날짜를 고르면 그 날짜 기준</small></p>`;
+}
+// 12달 막대(카드와 같은 모양). 누르면 그 달 값·수온
+export function seasonHtml(c) {
+  if (!c) return '';
+  const M = months(c.bins), now = new Date().getMonth(), t = getTrip(), tm = new Set();
+  if (t) for (let d = new Date(t.from + 'T00:00'), e = new Date((t.to || t.from) + 'T00:00'); d <= e && tm.size < 13; d.setDate(d.getDate() + 1)) tm.add(d.getMonth());
+  return `<div class="hs-season"><div class="ms" role="img" aria-label="달마다 갈 만했던 날 비율(지난 기록)">${M.map((v, m) => `<button type="button" class="${m === now ? 'now' : ''}${tm.has(m) ? ' trip' : ''}" data-m="${m}" data-b="${band(v)}" title="${m + 1}월 · 갈 만한 날 ${v ?? '-'}%"><i style="--h:${v ?? 0}%"></i><small>${m + 1}</small></button>`).join('')}</div>
+    <p class="ms-say" aria-live="polite"><span>달마다 갈 만했던 날 · 지난 5년 기록${c.wave ? '' : ' · 날씨만'}</span></p></div>`;
+}
+export function wireSeason(root, c, id) {
+  if (!root || !c) return;
+  const M = months(c.bins), say = root.querySelector('.ms-say');
+  root.querySelectorAll('.ms [data-m]').forEach(bt => bt.onclick = e => { e.stopPropagation(); const m = +bt.dataset.m, v = M[m]; root.querySelectorAll('.ms .sel').forEach(x => x.classList.remove('sel')); bt.classList.add('sel'); sstOf(id).then(T => { if (say) say.innerHTML = `<b>${m + 1}월</b> · ${BAND_WORD[band(v)]} · 갈 만한 날 ${v ?? '-'}%${T?.[m] != null ? ` · 수온 ${T[m]}℃` : ''} <small>지난 5년 기록</small>`; }); });
+}

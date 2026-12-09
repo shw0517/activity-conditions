@@ -2117,3 +2117,19 @@ header.bar .title.ghost { opacity: 0; pointer-events: none; }
 .hs-t > .pacts .pa .ph { font-size: 16px; }
 /* 상세: 이름 아래 좌표(회색 글씨, 누르면 복사) */
 .d-title small.d-co { margin-top: 2px; font: 500 12px/1.4 var(--num, inherit); color: var(--fg-3); letter-spacing: 0; cursor: copy; width: fit-content; }
+/* 상세 머리: PC는 이름 오른쪽 단추, 폰은 이름을 전체 폭으로 두고 단추를 표시 줄(대략 위치 등) 오른쪽으로 */
+.d-title { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; row-gap: 10px; align-items: start; }
+.d-title > .d-tt { grid-column: 1; grid-row: 1; }
+.d-title > .pacts { grid-column: 2; grid-row: 1; margin-top: 1px; }
+.d-title > .d-meta { grid-column: 1 / -1; grid-row: 2; margin: 0; }
+@media (max-width: 699px) {
+  .d-title > .d-tt { grid-column: 1 / -1; }
+  .d-title > .pacts { grid-row: 2; align-self: center; margin-top: 0; }
+  .d-title > .d-meta { grid-column: 1; align-self: center; }
+}
+#nowbox .d-title { display: grid; }
+#nowbox .d-title > .d-tt, #nowbox .d-title > .pacts { display: none; }
+/* 이번 달 지난 기록 줄 + 12달 막대: 판정·날짜 칸 바로 아래 */
+.dl > .trip-slot { order: 6; margin: 0; display: grid; gap: 10px; }
+.dl > .trip-slot .hs-season { margin-top: 0; }
+@media (max-width: 1099px) { .dl > .trip-slot { order: 3; } }

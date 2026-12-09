@@ -1,17 +1,17 @@
 // 첫 화면: 지구본에서 장소를 고르고(찍기·지명·주소·좌표) → 확대 전환 → 판정 카드 → 자세히 보기.
 // 지도 스타일은 하나(positron)를 쓰고 다크는 색만 바꾼다(라이트·다크에서 글씨 배치가 같다).
-import { placeHit, placeTime, searchHit } from '../stats.js?v=20261209111003';
-import { notifyHtml, wireNotify, bellBtn } from './notify.js?v=20261209111003';
-import { dayWx, wxCell } from '../engine/wx.js?v=20261209111003';
-import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261209111003';
-import { skillInfo } from '../engine/skill.js?v=20261209111003';
-import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261209111003';
-import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261209111003';
-import { mediaOf, photoStrip, wirePhotos, askHtml, wireAsk } from './placemedia.js?v=20261209111003';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261209111003';
-import { startTour } from './tour.js?v=20261209111003';
-import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261209111003';
-import { metaPills, statusBanner, noJudge, areaPolygon, placeActs, coordPop } from './pointmeta.js?v=20261209111003';
+import { placeHit, placeTime, searchHit } from '../stats.js?v=20261209111340';
+import { notifyHtml, wireNotify, bellBtn } from './notify.js?v=20261209111340';
+import { dayWx, wxCell } from '../engine/wx.js?v=20261209111340';
+import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261209111340';
+import { skillInfo } from '../engine/skill.js?v=20261209111340';
+import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261209111340';
+import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261209111340';
+import { mediaOf, photoStrip, wirePhotos, askHtml, wireAsk } from './placemedia.js?v=20261209111340';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261209111340';
+import { startTour } from './tour.js?v=20261209111340';
+import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261209111340';
+import { metaPills, statusBanner, noJudge, areaPolygon, placeActs, coordPop } from './pointmeta.js?v=20261209111340';
 
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
@@ -538,9 +538,9 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     box.querySelector('[data-retry]')?.addEventListener('click', () => show(p, 'hop'));
     // 여행 날짜(고른 경우): 판정 바로 위에 한 줄 — 멀면 지난 기록, 이번 주면 날짜 칸 표시. 자료가 아직 없어도 날짜는 늘 보인다.
     const anchor = box.querySelector('[data-ph]');
-    if (!r.statusOnly && getTrip() && anchor) { anchor.insertAdjacentHTML('afterend', `<div class="trip-slot">${tripLine(null, getTrip())}</div>`); if (daysUntil(getTrip().from) > 6) box.querySelector('.hs-days')?.insertAdjacentHTML('beforebegin', '<p class="days-cap">이번 주 예보</p>'); }
+    if (!r.statusOnly && anchor) { anchor.insertAdjacentHTML('afterend', `<div class="trip-slot">${tripLine(null, getTrip())}</div>`); if (getTrip() && daysUntil(getTrip().from) > 6) box.querySelector('.hs-days')?.insertAdjacentHTML('beforebegin', '<p class="days-cap">이번 주 예보</p>'); }
     // 여러 종목 카드: 여행 줄은 이 장소에서 되는 첫 종목의 지난 기록으로
-    if (r.multi && getTrip()) { const fa = (r.multi.find(x => !x.r?.err)?.a) || act; climOf(p.id, fa).then(c => { const sl = box.querySelector('.trip-slot'); if (sl && box === $('#h2sheet')) sl.innerHTML = tripLine(c, getTrip()); }); }
+    if (r.multi) { const fa = (r.multi.find(x => !x.r?.err)?.a) || act; climOf(p.id, fa).then(c => { const sl = box.querySelector('.trip-slot'); if (sl && box === $('#h2sheet')) sl.innerHTML = tripLine(c, getTrip()); }); }
     // 12달 막대(지난 기록): 날짜 줄 바로 아래(단계 2 안)
     if (!r.statusOnly && !r.multi) climOf(p.id, act).then(c => {
       if (box !== $('#h2sheet')) return;
