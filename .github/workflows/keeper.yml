@@ -1,0 +1,32 @@
+# 날씨 작업(wx.yml) 지킴이. GitHub 예약 실행(schedule)은 자주 통째로 빠진다(12-08~09: 하루 12번 예약 중 2번만 돎).
+# 그래서 이 작업이 5시간 45분 동안 1시간마다 wx.yml 을 깨우고(새 ECMWF 회차가 없으면 wx 는 1분 만에 건너뜀),
+# 끝날 때 자기 자신을 다시 띄워 사슬처럼 이어 간다. 예약은 사슬이 끊겼을 때 다시 살리는 예비용.
+# GITHUB_TOKEN 으로 workflow_dispatch 를 부르는 것은 GitHub 가 허용한다(다른 이벤트는 새 실행을 안 만든다).
+name: wx-keeper
+on:
+  schedule:
+    - cron: '7 */3 * * *'
+  workflow_dispatch:
+permissions:
+  actions: write
+  contents: read
+concurrency:
+  group: wx-keeper
+  cancel-in-progress: false
+jobs:
+  keep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+      R: ${{ github.repository }}
+    steps:
+      - name: 1시간마다 날씨 작업 깨우기, 끝나면 다음 지킴이 띄우기
+        run: |
+          end=$(( $(date +%s) + 345 * 60 ))
+          while [ "$(date +%s)" -lt "$end" ]; do
+            busy=$(gh run list -R "$R" --workflow=wx.yml --limit 5 --json status -q '[.[] | select(.status != "completed")] | length' || echo 1)
+            if [ "$busy" = "0" ]; then gh workflow run wx.yml -R "$R" && echo "$(date -u +%H:%M) 날씨 작업 깨움"; else echo "$(date -u +%H:%M) 이미 도는 중"; fi
+            sleep 3600
+          done
+          gh workflow run keeper.yml -R "$R" && echo "다음 지킴이 띄움"

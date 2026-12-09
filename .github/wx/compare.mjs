@@ -101,8 +101,14 @@ const report = {
 };
 // 계산 검사(같은 모델끼리): 우리가 ECMWF 원자료로 계산한 값 vs Open-Meteo 가 같은 ECMWF 로 낸 값. 모델이 같으니 거의 같아야 하고,
 // 크게 다르면 모델 차이가 아니라 우리 계산(격자 고르기·단위·누적 강수 빼기·시간대) 문제다. 기상청을 덮어쓰지 않은 해외 장소만.
+// 회차가 다르면(우리 06시 vs Open-Meteo 12시처럼) 같은 모델이어도 값이 크게 갈려 계산 검사로 쓸 수 없다 → 표시하고 건너뛴다(12-09)
+const omMeta = await getJSON('https://api.open-meteo.com/data/ecmwf_ifs025/static/meta.json').catch(() => null);
+const ymdh = ms => new Date(ms).toISOString().slice(0, 13).replace(/[-T]/g, '');
+const omRun = omMeta?.last_run_initialisation_time ? ymdh(omMeta.last_run_initialisation_time * 1000) : null, ourRun = String(report.run || '');
+report.runs = { ours: ourRun, openMeteo: omRun, same: !!omRun && ourRun.startsWith(omRun) };
+console.log('runs', JSON.stringify(report.runs));
 const SM = { ifs025: { n: 0 }, ifs: { n: 0 } }, smAdd = (g, k, d, at) => { const x = (SM[g][k] ||= { n: 0, sum: 0, max: 0 }); x.n++; x.sum += d; if (d > x.max) { x.max = d; x.at = at; } };
-for (const p of sample.filter(q => !isKr(q)).slice(0, 20)) {
+for (const p of (report.runs.same ? sample.filter(q => !isKr(q)).slice(0, 20) : [])) {
   const ours = JSON.parse(fs.readFileSync(path.join(OUT, 'fc', `${p.id}.json`), 'utf8')), oi = new Map(ours.times.map((t, i) => [t, i]));
   const base = `latitude=${p.lat}&longitude=${p.lon}&timezone=GMT&forecast_days=6&wind_speed_unit=ms`;
   for (const [g, model, pairs] of [['ifs025', 'ecmwf_ifs025', [['wind_speed_10m', 'm_wind_ecmwf_ifs025'], ['precipitation', 'm_rain_ecmwf_ifs025'], ['cloud_cover', 'm_cloud_ecmwf_ifs025']]],
@@ -116,6 +122,7 @@ for (const p of sample.filter(q => !isKr(q)).slice(0, 20)) {
   }
 }
 const sameModel = Object.fromEntries(Object.entries(SM).map(([g, o]) => [g, { places: o.n, ...Object.fromEntries(Object.entries(o).filter(([k]) => k !== 'n').map(([k, x]) => [k, { n: x.n, mae: +(x.sum / x.n).toFixed(3), max: +x.max.toFixed(2), at: x.at }])) }]));
+if (!report.runs.same) sameModel.skipped = `회차 다름(우리 ${ourRun} / Open-Meteo ${omRun})`;
 console.log('\nsameModel', JSON.stringify(sameModel));
 // 항목별: 변수 평균 오차(한국·해외)와 활동별 일치율 — 어디서 어긋나는지 보려고
 const meanMae = rows => Object.fromEntries(['temp', 'wind', 'gust', 'rain', 'cloud', 'pop', 'rh', 'vis'].map(k => { const v = rows.map(r => r.mae?.[k]).filter(x => x != null); return [k, v.length ? +(v.reduce((a, b) => a + b, 0) / v.length).toFixed(2) : null]; }));

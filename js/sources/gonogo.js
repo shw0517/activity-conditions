@@ -1,11 +1,11 @@
 // 자료처 어댑터: GONOGO 자체 날씨(ECMWF 공개 예보·DWD ICON·NOAA GFS + 한국 첫 사흘 기상청 단기예보).
 // 서버(/api/wx, functions/api/wx.js)가 6시간마다 만든 값을 읽는다. 돌려주는 모양은 openmeteo.js 와 같다.
-// 바다(파도·수온·조석)와 대기질(미세먼지)은 아직 Open-Meteo 그대로다(4단계에서 바꾼다).
-// 아직 사이트에 끼우지 않았다. 바꾸는 법은 sources/index.js 참고.
-import { fetchConditions as fetchOpenMeteo } from './openmeteo.js?v=20261209145319';
+// 바다(파도·수온·조석)·대기질: 등록 장소는 서버가 붙인 Copernicus Marine·CAMS 값, 지도에서 찍은 지점만 아직 Open-Meteo.
+// 12-09부터 사이트 기본 자료처(sources/index.js ACTIVE='gonogo'). 서버 자료가 없거나 범위 밖이면 Open-Meteo 로 대신한다.
+import { fetchConditions as fetchOpenMeteo } from './openmeteo.js?v=20261209145925';
 
 export const SOURCE_CREDIT = {
-  text: 'Weather: ECMWF open data (CC BY 4.0, processed by GONOGO) · DWD ICON · NOAA GFS · 기상청 단기예보(공공누리 제1유형)',
+  text: 'Weather: ECMWF open data (CC BY 4.0, processed by GONOGO) · DWD ICON · NOAA GFS · 기상청 단기예보(공공누리 제1유형) · 지도에서 고른 지점 일부: Open-Meteo.com (CC BY 4.0)',
   url: 'https://www.ecmwf.int/en/forecasts/datasets/open-data',
 };
 export const AIR_CREDIT = { text: 'Air quality: Copernicus Atmosphere Monitoring Service (CAMS)', url: 'https://atmosphere.copernicus.eu/' };
