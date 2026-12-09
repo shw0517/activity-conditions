@@ -2249,3 +2249,13 @@ button.mp { font: inherit; cursor: pointer; border: 0; }
 .hr-now b { font-size: var(--fs-md); font-variant-numeric: tabular-nums; }
 .hr-now span { font-weight: 800; color: var(--c); font-size: var(--fs-md); }
 .hr-now small { flex-basis: 100%; color: var(--fg-2); font-size: 12.5px; line-height: 1.45; }
+.panel.sz-years, .panel.sz-tmax { padding: 14px 16px; }
+.sz-fail, .sz-yr { display: grid; gap: 6px; margin-top: 8px; }
+.sz-f { display: grid; grid-template-columns: 44px 1fr 42px; gap: 8px; align-items: center; }
+.sz-f b { font-size: var(--fs-sm); color: var(--fg-2); font-weight: 650; }
+.sz-f span { height: 10px; border-radius: 5px; background: var(--surface-2); overflow: hidden; }
+.sz-f span i { display: block; height: 100%; background: var(--bad); border-radius: 5px; }
+.sz-yr .sz-f span i { background: var(--fg-3); }
+.sz-yr .sz-f[data-b="good"] span i { background: var(--ok); } .sz-yr .sz-f[data-b="mid"] span i { background: var(--fair); } .sz-yr .sz-f[data-b="low"] span i { background: var(--bad); }
+.sz-f em { font-style: normal; font-weight: 700; font-size: var(--fs-sm); text-align: right; font-variant-numeric: tabular-nums; }
+.sz-wnote { font-size: var(--fs-xs); margin: 8px 0 0; }
