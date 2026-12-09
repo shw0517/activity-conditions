@@ -2115,3 +2115,5 @@ header.bar .title.ghost { opacity: 0; pointer-events: none; }
 .hs-t > .pacts { gap: 5px; margin-bottom: 8px; }
 .hs-t > .pacts .pa, .hs-t > .pacts .pa-nav summary.pa { width: 32px; height: 32px; }
 .hs-t > .pacts .pa .ph { font-size: 16px; }
+/* 상세: 이름 아래 좌표(회색 글씨, 누르면 복사) */
+.d-title small.d-co { margin-top: 2px; font: 500 12px/1.4 var(--num, inherit); color: var(--fg-3); letter-spacing: 0; cursor: copy; width: fit-content; }
