@@ -2,8 +2,8 @@
 // 맨 위에 "그래서 뭘 하면 되나" 한 줄, 판정을 가른 까닭, 숫자를 몸이 아는 말로 바꾼 것, 챙길 것, 처음이라면, 낱말 풀이.
 // 11종목 모두. 체험 종목(스카이다이빙·패러글라이딩·경비행기)은 업체가 진행 여부를 정한다는 관점으로 쓴다.
 // 기준 숫자는 js/activities/*.js 판정 기준과 맞춘 보수적인 어림이다. 법적 판단은 하지 않는다.
-import { suitAdvice, waterFeel } from '../engine/sea.js?v=20261210022723';
-import { moonPos, moonIllum } from '../engine/astro.js?v=20261210022723';
+import { suitAdvice, waterFeel } from '../engine/sea.js?v=20261210022957';
+import { moonPos, moonIllum } from '../engine/astro.js?v=20261210022957';
 export const EASY_PILOT = new Set(['bunaken']);   // 예전 시범(호환용)
 export const EASY_ALL = true;                     // 이제 모든 장소·종목에 쉽게 보기
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -26,7 +26,7 @@ function reasonOf(h) {
   if (h.level === 0) return '';
   const all = h.blockedAt >= 0 ? h.gates[h.blockedAt].items : h.gates.flatMap(g => g.items);
   const top = all.filter(x => x.level >= Math.max(1, h.level)).sort((x, y) => y.level - x.level)[0] || [...all].sort((x, y) => y.level - x.level)[0];
-  return top ? `${top.label} ${top.value}` : '';
+  return top ? [top.label, top.value] : '';   // 이름·값을 따로 두어야 각각 번역된다(12-10: '눈 시간당 0.0cm'가 통째로 한국어로 남던 것)
 }
 
 // ---------- 종목 묶음 ----------
@@ -200,7 +200,7 @@ export function easyCard(a, p, data, top, hhmm) {
   const feels = feelsOf(a, p, data, top);
   const g = guideOf(a, data, top);
   return `<section class="panel easy">
-    <p class="ez-act">${ico('hand-pointing')}<span>${esc(actionLine(a, lv, t))}${why ? `<small class="ez-why">왜? ${esc(why)}</small>` : ''}</span></p>
+    <p class="ez-act">${ico('hand-pointing')}<span>${esc(actionLine(a, lv, t))}${why ? `<small class="ez-why"><span>왜?</span> <span>${esc(why[0])}</span> <span>${esc(why[1])}</span></small>` : ''}</span></p>
     ${feels.length ? `<ul class="ez-feel">${feels.map(x => `<li><span class="ez-ic">${ico(x.ic)}</span><span class="ez-t"><b>${esc(x.f[0])}</b>${x.f[1] ? `<small>${esc(x.f[1])}</small>` : ''}</span><em>${esc(x.k)} ${esc(x.n)}</em></li>`).join('')}</ul>` : ''}
     <div class="ez-two">
       <div><p class="ez-h">${ico('backpack')}챙길 것</p><ul class="ez-list">${g.bring.map(b => `<li>${esc(b)}</li>`).join('')}</ul></div>
