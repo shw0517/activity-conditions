@@ -1,8 +1,8 @@
 // 직접 계산해서 그리는 그림들(저작권 걱정 없음): 값 곡선, 방향 나침반, 조석 곡선, 밤하늘.
 // 색은 CSS 변수(--fg, --muted, --line, --c, --accent)를 따른다.
-import { local } from '../engine/engine.js?v=20261209112016';
-import { moonPos, moonIllum, gcPos, galacticToHorizon, nightSummary, sunAlt } from '../engine/astro.js?v=20261209112016';
-import { dirName } from '../activities/diving.js?v=20261209112016';
+import { local } from '../engine/engine.js?v=20261209120525';
+import { moonPos, moonIllum, gcPos, galacticToHorizon, nightSummary, sunAlt } from '../engine/astro.js?v=20261209120525';
+import { dirName } from '../activities/diving.js?v=20261209120525';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
