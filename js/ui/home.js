@@ -1,18 +1,18 @@
 // 첫 화면: 지구본에서 장소를 고르고(찍기·지명·주소·좌표) → 확대 전환 → 판정 카드 → 자세히 보기.
 // 지도 스타일은 하나(positron)를 쓰고 다크는 색만 바꾼다(라이트·다크에서 글씨 배치가 같다).
-import { placeHit, placeTime, searchHit } from '../stats.js?v=20261210001046';
-import { notifyHtml, wireNotify, bellBtn } from './notify.js?v=20261210001046';
-import { dayWx, wxCell, extCells } from '../engine/wx.js?v=20261210001046';
-import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261210001046';
-import { skillInfo } from '../engine/skill.js?v=20261210001046';
-import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261210001046';
-import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261210001046';
-import { mediaOf, photoStrip, wirePhotos, askHtml, wireAsk } from './placemedia.js?v=20261210001046';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261210001046';
-import { startTour } from './tour.js?v=20261210001046';
-import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261210001046';
-import { metaPills, statusBanner, noJudge, areaPolygon, placeActs, coordPop } from './pointmeta.js?v=20261210001046';
-import { nearOf, kmText, safetyGlobe } from './safety.js?v=20261210001046';
+import { placeHit, placeTime, searchHit } from '../stats.js?v=20261210001556';
+import { notifyHtml, wireNotify, bellBtn } from './notify.js?v=20261210001556';
+import { dayWx, wxCell, extCells } from '../engine/wx.js?v=20261210001556';
+import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261210001556';
+import { skillInfo } from '../engine/skill.js?v=20261210001556';
+import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261210001556';
+import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261210001556';
+import { mediaOf, photoStrip, wirePhotos, askHtml, wireAsk } from './placemedia.js?v=20261210001556';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261210001556';
+import { startTour } from './tour.js?v=20261210001556';
+import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261210001556';
+import { metaPills, statusBanner, noJudge, areaPolygon, placeActs, coordPop } from './pointmeta.js?v=20261210001556';
+import { nearOf, kmText, safetyGlobe } from './safety.js?v=20261210001556';
 
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
@@ -320,7 +320,8 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
   // ---------- 지도 ----------
   loadLib().then(() => {
     if (destroyed) return;
-    map = new maplibregl.Map({ container: $('#h2map'), style: STYLE, center: [initial?.place?.lon ?? 127.5, initial?.place ? initial.place.lat : 24], zoom: initial?.place ? 9 : homeZ(), minZoom: HOME_Z - 0.05, attributionControl: { compact: true }, maxPitch: 70 });
+    map = new maplibregl.Map({ container: $('#h2map'), style: STYLE, fadeDuration: 0,   // 그림 핀(안전 시설)이 돌릴 때 흐려졌다 나타나는 잔상 없앰
+      center: [initial?.place?.lon ?? 127.5, initial?.place ? initial.place.lat : 24], zoom: initial?.place ? 9 : homeZ(), minZoom: HOME_Z - 0.05, attributionControl: { compact: true }, maxPitch: 70 });
     $('#h2map').__map = map;   // 점검용
     map.getContainer().addEventListener('click', e => { const b = e.target.closest('.maplibregl-ctrl-attrib-button'); if (b) b.closest('.maplibregl-ctrl-attrib')?.classList.toggle('user-open'); });
     map.on('style.load', () => {

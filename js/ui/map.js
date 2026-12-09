@@ -94,6 +94,8 @@ export async function mountMini(el, { center, dark, zoom = 10 }) {
     attributionControl: { compact: true }, cooperativeGestures: true, maxPitch: 0, dragRotate: false });
   map.touchZoomRotate.disableRotation();
   map.addControl(new window.maplibregl.NavigationControl({ showCompass: false }), 'top-right');
+  // 내 위치: 지금 있는 곳에서 가까운 챔버·응급실을 보려고(12-10)
+  map.addControl(new window.maplibregl.GeolocateControl({ positionOptions: { enableHighAccuracy: true }, fitBoundsOptions: { maxZoom: 12 }, showAccuracyCircle: false }), 'top-right');
   el.addEventListener('click', e => { const b = e.target.closest('.maplibregl-ctrl-attrib-button'); if (b) b.closest('.maplibregl-ctrl-attrib')?.classList.toggle('user-open'); });
   await new Promise(r => map.once('load', r));
   if (dark) tuneDark(map);
