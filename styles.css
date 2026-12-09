@@ -2177,3 +2177,10 @@ button.mp { font: inherit; cursor: pointer; border: 0; }
 .d-title { position: relative; z-index: 20; }
 .hs-head { z-index: 20; }
 .cpop { background: var(--bg); background: color-mix(in srgb, var(--surface) 92%, var(--fg) 8%); }
+/* 8~16일 경향 칸: 7일 판정 칸과 같은 줄, 점선, 판정 대신 날씨 한 단어 */
+.day.ext { border-style: dashed; background: none; opacity: .82; cursor: default; }
+.day.ext b { color: var(--fg-2); font-weight: 600; }
+.hs-days:has(> .ext) { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: calc((100% - 18px) / 7); overflow-x: auto; scrollbar-width: none; }
+.hs-days > .ext { background: none; border-style: dashed; border-color: var(--line-strong); }
+.hs-days > .ext b { color: var(--fg-2); font-weight: 600; white-space: nowrap; font-size: 10px; }
+.hs-days > .ext i { background: transparent; }

@@ -1,17 +1,17 @@
 // 첫 화면: 지구본에서 장소를 고르고(찍기·지명·주소·좌표) → 확대 전환 → 판정 카드 → 자세히 보기.
 // 지도 스타일은 하나(positron)를 쓰고 다크는 색만 바꾼다(라이트·다크에서 글씨 배치가 같다).
-import { placeHit, placeTime, searchHit } from '../stats.js?v=20261209123809';
-import { notifyHtml, wireNotify, bellBtn } from './notify.js?v=20261209123809';
-import { dayWx, wxCell, extStrip } from '../engine/wx.js?v=20261209123809';
-import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261209123809';
-import { skillInfo } from '../engine/skill.js?v=20261209123809';
-import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261209123809';
-import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261209123809';
-import { mediaOf, photoStrip, wirePhotos, askHtml, wireAsk } from './placemedia.js?v=20261209123809';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261209123809';
-import { startTour } from './tour.js?v=20261209123809';
-import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261209123809';
-import { metaPills, statusBanner, noJudge, areaPolygon, placeActs, coordPop } from './pointmeta.js?v=20261209123809';
+import { placeHit, placeTime, searchHit } from '../stats.js?v=20261209124013';
+import { notifyHtml, wireNotify, bellBtn } from './notify.js?v=20261209124013';
+import { dayWx, wxCell, extCells } from '../engine/wx.js?v=20261209124013';
+import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261209124013';
+import { skillInfo } from '../engine/skill.js?v=20261209124013';
+import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261209124013';
+import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261209124013';
+import { mediaOf, photoStrip, wirePhotos, askHtml, wireAsk } from './placemedia.js?v=20261209124013';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261209124013';
+import { startTour } from './tour.js?v=20261209124013';
+import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261209124013';
+import { metaPills, statusBanner, noJudge, areaPolygon, placeActs, coordPop } from './pointmeta.js?v=20261209124013';
 
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
@@ -516,8 +516,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
         <div class="hs-v" data-lv="${h.level}"><b>${esc(r.check?.note ? `날씨 ${['좋음', '괜찮음', '주의', '나쁨'][h.level]}` : act.verdicts[h.level])}</b><span>${hdDay} ${String(L.h).padStart(2, '0')}:00 기준</span></div>
         ${r.now && r.now.ms !== h.ms && r.now.level !== h.level && !r.check?.note ? (() => { const n = local(r.now.ms, data.offset), nk = keyItem(r.now); return `<p class="hs-nowline" data-lv="${r.now.level}">지금(${String(n.h).padStart(2, '0')}:00)은 ${esc(act.verdicts[r.now.level])}${nk ? ` · ${esc(nk.label)} ${esc(fmtIt(nk))}` : ''}</p>`; })() : ''}
         ${k ? `<p class="hs-key">${esc(k.label)} <b>${esc(fmtIt(k))}</b> <span>· ${esc(limText(k, act))}</span></p>` : ''}
-        <div class="hs-days">${days.slice(0, 7).map((d, n) => `<button type="button" data-hday="${n}" data-lv="${d.best.level}" class="${n >= 3 ? 'far' : ''}${tripDays(getTrip()).has(n) ? ' trip' : ''}${n === hdIdx ? ' cur' : ''}" aria-label="${n === 0 ? '오늘' : `${d.label.m}/${d.label.d}`} 자세히 보기"><small>${n === 0 ? '오늘' : n === 1 ? '내일' : `${d.label.m}/${d.label.d}`}</small>${wxCell(dayWx(data, d.label.key), ico)}<i></i><b>${esc(act.verdicts[d.best.level].split(' ')[1])}</b></button>`).join('')}</div>
-        ${extStrip(data, days, ico)}
+        <div class="hs-days">${days.slice(0, 7).map((d, n) => `<button type="button" data-hday="${n}" data-lv="${d.best.level}" class="${n >= 3 ? 'far' : ''}${tripDays(getTrip()).has(n) ? ' trip' : ''}${n === hdIdx ? ' cur' : ''}" aria-label="${n === 0 ? '오늘' : `${d.label.m}/${d.label.d}`} 자세히 보기"><small>${n === 0 ? '오늘' : n === 1 ? '내일' : `${d.label.m}/${d.label.d}`}</small>${wxCell(dayWx(data, d.label.key), ico)}<i></i><b>${esc(act.verdicts[d.best.level].split(' ')[1])}</b></button>`).join('')}${extCells(data, days, ico, 'card')}</div>
         <div class="hs-more">
           <ul class="hs-gates">${gates}</ul>
           <p class="hs-best">${best.level >= 3 ? '오늘은 계속 좋지 않습니다.' : `오늘 최적 <b>${hhmm(best.from, data.offset)}–${hhmm(best.to, data.offset)}</b> · ${esc(act.verdicts[best.level])}`}</p>
