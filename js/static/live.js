@@ -1,10 +1,10 @@
 // 검색용 장소 페이지(site/p/<id>/)의 '이번 주 판정' 칸: 들어올 때마다 예보로 새로 계산한다.
 // 페이지가 <script id="spot" type="application/json"> 에 장소 자료를, <section id="live" data-*> 에 언어별 글을 넣어 둔다.
-import { fetchConditions } from '../sources/openmeteo.js?v=20261209124540';
-import { derive, buildDays } from '../engine/engine.js?v=20261209124540';
-import { activityById } from '../activities/index.js?v=20261209124540';
-import { pageHit, hit, placeTime } from '../stats.js?v=20261209124540';
-import { dayWx } from '../engine/wx.js?v=20261209124540';
+import { fetchConditions } from '../sources/openmeteo.js?v=20261209132433';
+import { derive, buildDays } from '../engine/engine.js?v=20261209132433';
+import { activityById } from '../activities/index.js?v=20261209132433';
+import { pageHit, hit, placeTime } from '../stats.js?v=20261209132433';
+import { dayWx } from '../engine/wx.js?v=20261209132433';
 
 const ICON = { sun: 'sun', part: 'cloud-sun', cloud: 'cloud', fog: 'cloud-fog', rain: 'cloud-rain', snow: 'cloud-snow', storm: 'cloud-lightning' };
 const LV = ['#2bd39a', '#9bd35a', '#f5a524', '#ef5b5b'];

@@ -2195,3 +2195,14 @@ button.mp { font: inherit; cursor: pointer; border: 0; }
 .mps button.mp { font: 650 11.5px/1.25 var(--font, inherit); padding: 4px 8px; border: 0; }
 .mps { align-items: center; vertical-align: middle; }
 .mps .mp.loc { background: none; box-shadow: inset 0 0 0 1px var(--line-strong); color: var(--fg-2); }
+/* 카드 날짜 줄: 더 있으면 가장자리를 흐리게, PC 는 ‹ › 단추 */
+.hs-days-wrap { position: relative; }
+.hs-days-wrap.more-r .hs-days { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent); }
+.hs-days-wrap.more-l .hs-days { -webkit-mask-image: linear-gradient(90deg, transparent, #000 36px); mask-image: linear-gradient(90deg, transparent, #000 36px); }
+.hs-days-wrap.more-l.more-r .hs-days { -webkit-mask-image: linear-gradient(90deg, transparent, #000 36px, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(90deg, transparent, #000 36px, #000 calc(100% - 36px), transparent); }
+.hs-nav-btn { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .hs-nav-btn:not([hidden]) { display: grid; place-items: center; position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line-strong); background: var(--surface); color: var(--fg); cursor: pointer; box-shadow: 0 4px 12px rgb(0 0 0 / .3); }
+  .hs-nav-btn.prev { left: -6px; } .hs-nav-btn.next { right: -6px; }
+  .hs-nav-btn .ph { font-size: 15px; }
+}
