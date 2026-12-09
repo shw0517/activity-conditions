@@ -75,7 +75,8 @@
   const ATTRS = ['title', 'aria-label', 'placeholder', 'alt'];
   const skip = n => { const e = n.nodeType === 3 ? n.parentElement : n; return !e || !!e.closest('script,style,noscript,textarea,[data-noi18n]'); };
   const doText = n => { const v = n.nodeValue; if (v && HANG.test(v) && !skip(n)) { const t = tr(v); if (t !== v) n.nodeValue = t; } };
-  const doAttrs = el => { for (const a of ATTRS) { const v = el.getAttribute(a); if (v && HANG.test(v) && !skip(el)) { const t = tr(v); if (t !== v) el.setAttribute(a, t); } } };
+  const skipA = el => !!el.closest('script,style,noscript,[data-noi18n]');   // 글쓰기 칸(textarea)의 안내문(placeholder)은 번역(본문만 건너뜀)
+  const doAttrs = el => { for (const a of ATTRS) { const v = el.getAttribute(a); if (v && HANG.test(v) && !skipA(el)) { const t = tr(v); if (t !== v) el.setAttribute(a, t); } } };
   function walk(node) {
     if (node.nodeType === 3) return doText(node);
     if (node.nodeType !== 1) return;
