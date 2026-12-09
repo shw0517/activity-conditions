@@ -75,14 +75,19 @@ def series(ds, name):
         if d not in ("valid_time", "time") and v.sizes[d] == 1: v = v.isel({d: 0})
     return v
 
+_SHOWN = False
 def get_point(la, lo, sea):
     vars_ = WX + ([WAVE] if sea else [])
     ds = retrieve({"variable": vars_, "location": {"longitude": lo, "latitude": la}, "date": [f"{D0}/{D1}"], "data_format": "netcdf"},
                   f"pt_{la}_{lo}_{int(sea)}")
     t = pd.DatetimeIndex(ds[tdim(ds)].values)
+    global _SHOWN
+    if not _SHOWN:
+        _SHOWN = True
+        print("변수·단위:", {k: (ds[k].attrs.get("units"), ds[k].attrs.get("long_name"), float(np.nanmean(ds[k].values))) for k in ds.data_vars}, "시간", t[0], t[-1], len(t), flush=True)
     g = lambda n: series(ds, n).values.astype("float64").reshape(-1)
     u, v = g("u10"), g("v10")
-    H = pd.DataFrame({"w": np.hypot(u, v) * 3.6, "g": g("i10fg") * 3.6, "c": g("tcc") * 100,
+    H = pd.DataFrame({"w": np.hypot(u, v) * 3.6, "g": g("fg10" if "fg10" in ds else "i10fg") * 3.6, "c": g("tcc") * 100,
                       "p": np.clip(g("tp"), 0, None) * 1000, "t": g("t2m") - 273.15}, index=t)
     if sea and "swh" in ds: H["h"] = g("swh")
     return H
