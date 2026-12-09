@@ -4,8 +4,10 @@ let P = null;
 const V = (document.querySelector('script[type=module]')?.src.match(/v=(\d+)/) || [])[1] || '';
 export const loadClimate = () => (P ||= fetch(`/data/climate.json?v=${V}`).then(r => (r.ok ? r.json() : {})).catch(() => ({})));
 // 종목 자료: 그 종목이 없으면 같은 계열(matchActs)에서 찾는다
+// 기본 장소와 1km 안에 겹쳐 합쳐진 추천 장소(places.js ALIAS)는 기록이 추천 장소 id 로 계산돼 있다
+export const climKey = async id => { const all = await loadClimate(); if (all[id]) return id; const { ALIAS } = await import(`../places.js?v=${V}`); return Object.keys(ALIAS).find(k => ALIAS[k] === id && all[k]) || id; };
 export async function climOf(id, act) {
-  const c = (await loadClimate())[id]; if (!c) return null;
+  const c = (await loadClimate())[await climKey(id)]; if (!c) return null;
   const ids = [act.id, ...(act.matchActs || [])];
   for (const k of ids) if (c.a?.[k]) return { bins: c.a[k], wave: !!c.w };
   return null;
@@ -30,7 +32,7 @@ export const md = s => { const d = new Date(s + 'T00:00'); return `${d.getMonth(
 export const tripLabel = t => (t.to && t.to !== t.from ? `${md(t.from)}~${md(t.to)}` : md(t.from));
 // 달별 평균 수온(바다 장소만, 정보용 · 판정에 안 씀): data/sst.json
 let Q = null;
-export const sstOf = async id => (await (Q ||= fetch(`/data/sst.json?v=${V}`).then(r => (r.ok ? r.json() : {})).catch(() => ({}))))[id] || null;
+export const sstOf = async id => { const T = await (Q ||= fetch(`/data/sst.json?v=${V}`).then(r => (r.ok ? r.json() : {})).catch(() => ({}))); return T[id] || T[await climKey(id)] || null; };
 // 여행 날짜 한 줄(카드·상세 공통). 멀면 지난 기록, 이번 주 안이면 예보 칸을 보라고, 지난 날짜면 없음.
 // c: climOf 결과(없으면 '계산 중'), t: getTrip()
 export function tripLine(c, t) {
