@@ -2234,3 +2234,13 @@ button.mp { font: inherit; cursor: pointer; border: 0; }
 /* 알림 신청 칸은 맨 아래로 */
 .dl > .want { order: 10; }
 @media (max-width: 1099px) { .dl > .want { order: 20; } }
+/* 모델 엇갈림·며칠 뒤 예보 안내: 제목 한 줄(색)만, 누르면 설명 */
+.v-trust { gap: 4px; }
+.v-trust > details { border-radius: 10px; background: var(--cb); padding: 7px 10px; }
+.v-trust > details > summary { list-style: none; display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.v-trust > details > summary::-webkit-details-marker { display: none; }
+.v-trust > details > summary .ph { color: var(--c); font-size: 16px; }
+.v-trust > details > summary b { flex: 1; color: var(--c); }
+.v-trust > details > summary .caret { font-size: 13px; color: var(--fg-3); transition: transform .2s; }
+.v-trust > details[open] > summary .caret { transform: rotate(180deg); }
+.v-trust > details > small { display: block; margin: 6px 0 2px 24px; }
