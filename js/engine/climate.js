@@ -48,7 +48,7 @@ export function tripDays(t) { if (!t) return new Set(); const a = daysUntil(t.fr
 // 날짜를 안 골랐을 때: 이번 달 지난 5년 기록 한 줄
 export function monthLine(c) {
   const m = new Date().getMonth(), v = months(c.bins)[m];
-  return `<p class="trip-line" data-b="${band(v)}"><b>${m + 1}월</b><span>${BAND_WORD[band(v)]}</span><em>${v == null ? '-' : `갈 만한 날 ${v}%`}</em><small>예보 아님 · 지난 5년 기록${c.wave ? '' : ' · 날씨만'} · '언제 가요?'로 날짜를 고르면 그 날짜 기준</small></p>`;
+  return `<p class="trip-line" data-b="${band(v)}"><b>${m + 1}월</b><span>${BAND_WORD[band(v)]}</span><em>${v == null ? '-' : `갈 만한 날 ${v}%`}</em><small>예보 아님 · 지난 5년 같은 달 기록${c.wave ? '' : ' · 날씨만'}</small></p>`;
 }
 // 12달 막대(카드와 같은 모양). 누르면 그 달 값·수온
 export function seasonHtml(c) {
