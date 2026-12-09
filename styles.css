@@ -2231,3 +2231,6 @@ button.mp { font: inherit; cursor: pointer; border: 0; }
 /* 상세 순서: 판정 → 날짜 칸 → 시간 막대(바로 위 판정을 바꾸는 조종기) → 그 아래 참고(이번 달 5년 기록·12달 막대) */
 .dl > .trip-slot { order: 9; }
 @media (max-width: 1099px) { .dl > .trip-slot { order: 7; } }
+/* 알림 신청 칸은 맨 아래로 */
+.dl > .want { order: 10; }
+@media (max-width: 1099px) { .dl > .want { order: 20; } }
