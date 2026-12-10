@@ -17,6 +17,8 @@ const srcPill = (p, kind) => { const s = SRC[kind]; if (!s) return '';
   return `<span class="mp-src has-co"><button type="button" class="mp src-${esc(kind)}" data-co aria-label="출처 ${s[0]}, 설명 보기">${s[0]}</button><span class="cpop src-pop" role="note"><span><b>출처: ${s[0]}</b><small>${s[1]}</small></span><a href="#/sources/${encodeURIComponent(p.id)}">출처 모두 보기 ›</a></span></span>`; };
 export const STATUS = { banned: '금지', closed: '폐업', suspended: '일시 중단', restricted: '제한' };
 export const noJudge = p => ['banned', 'closed', 'suspended'].includes(p?.status?.type) || !!p?.advStop;   // advStop: 여러 나라 정부가 나라 전체 최고 단계(advisory.js)
+// '못 가는 곳' 모음에 넣을지(12-11): 판정 안 하는 곳 중 장소 자료에 nogo:false 가 없는 곳(문 닫은 착륙장처럼 '명소'가 아닌 곳은 뺌)
+export const inNogo = p => noJudge(p) && p?.nogo !== false;
 // 판정 대신 맨 위에 고정해 보일 말(12-11 사용자와 정함): 아래 항목 값·색은 그대로 보여 준다
 export const lockOf = p => (!noJudge(p) ? '' : p?.status?.type === 'banned' ? '금지 · 들어갈 수 없음' : p?.status?.type === 'closed' ? '폐쇄 · 들어갈 수 없음' : p?.status?.type === 'suspended' ? '중단 · 지금은 갈 수 없음' : '여행 금지 권고 지역');
 

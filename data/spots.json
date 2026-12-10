@@ -21658,7 +21658,8 @@
   "note": "착륙장 일부 구간 금지. 두산 활공장 자체는 영업 중인 것으로 보도. 좌표는 사평리 마을 중심 어림",
   "coord_src": "https://www.openstreetmap.org/node/415155544 (사평리 마을 중심)",
   "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
-  "src": "https://www.openstreetmap.org/node/415155544 (사평리 마을 중심)"
+  "src": "https://www.openstreetmap.org/node/415155544 (사평리 마을 중심)",
+  "nogo": false
  },
  {
   "id": "deogyusan-glider-ban",

@@ -1,19 +1,19 @@
 // 첫 화면: 지구본에서 장소를 고르고(찍기·지명·주소·좌표) → 확대 전환 → 판정 카드 → 자세히 보기.
 // 지도 스타일은 하나(positron)를 쓰고 다크는 색만 바꾼다(라이트·다크에서 글씨 배치가 같다).
-import { placeHit, placeTime, searchHit } from '../stats.js?v=20261211004005';
-import { notifyHtml, wireNotify, bellBtn } from './notify.js?v=20261211004005';
-import { dayWx, wxCell, extCells } from '../engine/wx.js?v=20261211004005';
-import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261211004005';
-import { skillInfo } from '../engine/skill.js?v=20261211004005';
-import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261211004005';
-import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261211004005';
-import { mediaOf, photoStrip, wirePhotos, askHtml, wireAsk } from './placemedia.js?v=20261211004005';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261211004005';
-import { startTour } from './tour.js?v=20261211004005';
-import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261211004005';
-import { metaPills, statusBanner, noJudge, areaPolygon, placeActs, coordPop } from './pointmeta.js?v=20261211004005';
-import { mountAdvisory } from './advisory.js?v=20261211004005';
-import { nearOf, kmText, safetyGlobe, sfHit, sfOpen } from './safety.js?v=20261211004005';
+import { placeHit, placeTime, searchHit } from '../stats.js?v=20261211004159';
+import { notifyHtml, wireNotify, bellBtn } from './notify.js?v=20261211004159';
+import { dayWx, wxCell, extCells } from '../engine/wx.js?v=20261211004159';
+import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261211004159';
+import { skillInfo } from '../engine/skill.js?v=20261211004159';
+import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261211004159';
+import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261211004159';
+import { mediaOf, photoStrip, wirePhotos, askHtml, wireAsk } from './placemedia.js?v=20261211004159';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261211004159';
+import { startTour } from './tour.js?v=20261211004159';
+import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261211004159';
+import { metaPills, statusBanner, noJudge, inNogo, areaPolygon, placeActs, coordPop } from './pointmeta.js?v=20261211004159';
+import { mountAdvisory } from './advisory.js?v=20261211004159';
+import { nearOf, kmText, safetyGlobe, sfHit, sfOpen } from './safety.js?v=20261211004159';
 
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
@@ -146,11 +146,11 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
   // 못 가는 곳(12-11): 금지·중단·여행 금지 권고 장소는 평소 종목 점·개수에서 빼고, '못 가는 곳' 칩을 켜면 회색 점으로 모아 본다
   let nogoOn = store.get('ac:homeNogo') === 1;
   const fitsOne = (a, p) => !noJudge(p) && fitsOne0(a, p);
-  const nogoOf = list => places.filter(p => noJudge(p) && list.some(a => fitsOne0(a, p)));
+  const nogoOf = list => places.filter(p => inNogo(p) && list.some(a => fitsOne0(a, p)));
   const fitsAct = p => fitsOne(act, p);
   const fitsAny = p => acts.some(a => fitsOne(a, p));
   // 점 색: 고른 종목 중 이곳에서 되는 게 하나면 그 종목 색, 둘 이상이면 겹침 색(흰색) 하나로
-  const spotsGeo = () => ({ type: 'FeatureCollection', features: places.filter(p => fitsAny(p) || (nogoOn && noJudge(p))).map(p => { const m = acts.filter(a => fitsOne(a, p)); return { type: 'Feature', geometry: { type: 'Point', coordinates: [p.lon, p.lat] }, properties: { id: p.id, color: noJudge(p) ? '#8a8f98' : m.length > 1 ? MULTI_COLOR : (ACT_COLOR[m[0]?.id] || '#35d0c4'), multi: m.length > 1 ? 1 : 0 } }; }) });
+  const spotsGeo = () => ({ type: 'FeatureCollection', features: places.filter(p => fitsAny(p) || (nogoOn && inNogo(p))).map(p => { const m = acts.filter(a => fitsOne(a, p)); return { type: 'Feature', geometry: { type: 'Point', coordinates: [p.lon, p.lat] }, properties: { id: p.id, color: noJudge(p) ? '#8a8f98' : m.length > 1 ? MULTI_COLOR : (ACT_COLOR[m[0]?.id] || '#35d0c4'), multi: m.length > 1 ? 1 : 0 } }; }) });
   const areasGeo = () => ({ type: 'FeatureCollection', features: places.filter(p => p.kind === 'area' && fitsAny(p)).map(p => { const m = acts.filter(a => fitsOne(a, p)); return areaPolygon(p, { color: m.length > 1 ? MULTI_COLOR : (ACT_COLOR[m[0]?.id] || '#35d0c4') }); }) });
   const refreshSpots = () => { map?.getSource('spots')?.setData(spotsGeo()); map?.getSource('areas')?.setData(areasGeo()); };
 
@@ -162,8 +162,8 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     const on = id => acts.some(a => a.id === id);
     const allOn = SHOW.every(id => on(id));
     $('.h2-acts').innerHTML = `<button type="button" class="all-btn" data-all aria-pressed="${allOn}" aria-label="${allOn ? '전체 해제' : '전체 선택'}" title="${allOn ? '전체 해제' : '전체 선택'}">${ico(allOn ? 'x-circle' : 'check-circle')}<span>${allOn ? '전체 해제' : '전체 선택'}</span></button>` + SHOW.map(id => activityById(id)).filter(Boolean).map(a => `<button data-act="${a.id}" class="${on(a.id) ? 'on' : ''}${a.id === act.id && acts.length > 1 ? ' main' : ''}" aria-pressed="${on(a.id)}" style="--ac:${ACT_COLOR[a.id] || 'var(--accent)'}">${on(a.id) ? '<i class="ad"></i>' : ''}${ico(a.icon)}${esc(a.short)}<small class="cnt" aria-label="장소 ${places.filter(p => fitsOne(a, p)).length}곳">${places.filter(p => fitsOne(a, p)).length}</small></button>`).join('')
-      + (() => { const all = places.filter(p => noJudge(p)).length; return all ? `<button type="button" data-nogo class="nogo${nogoOn ? ' on' : ''}" aria-pressed="${nogoOn}">${nogoOn ? '<i class="ad"></i>' : ''}${ico('prohibit')}못 가는 곳<small class="cnt">${all}</small></button>` : ''; })()
-      + `<span class="h2-acts-hint"><b>점 ${places.filter(fitsAny).length}곳</b>${(() => { const n = nogoOf(acts).length; return !nogoOn && n ? ` · <button type="button" class="h2-nogo" data-nogo>${acts.length === 1 ? `못 들어가는 ${esc(acts[0].short)} 명소 ${n}곳` : `못 가는 곳 ${n}곳`}</button>` : nogoOn ? ' · <i class="ad nogo"></i>회색 점 = 못 가는 곳 <a class="h2-nogo" href="#/nogo">목록</a>' : ''; })()}${(() => { const w = window.__waitIds ? places.filter(fitsAny).filter(p => window.__waitIds.has(p.id)).length : 0; return w ? ` · <a class="h2-wait" href="#/together/photos">${w}곳은 사진을 기다려요</a>` : ''; })()} · ${acts.length > 1 ? `${acts.length}개 함께 보기 · <i class="ad multi"></i>흰 점 = 여러 종목 되는 곳` : '여러 개 고를 수 있어요'}</span>`;
+      + (() => { const all = places.filter(p => inNogo(p)).length; return all ? `<button type="button" data-nogo class="nogo${nogoOn ? ' on' : ''}" aria-pressed="${nogoOn}">${nogoOn ? '<i class="ad"></i>' : ''}${ico('prohibit')}못 가는 곳<small class="cnt">${all}</small></button>` : ''; })()
+      + `<span class="h2-acts-hint"><b>점 ${places.filter(fitsAny).length}곳</b>${(() => { const n = nogoOf(acts).length; return !nogoOn && n ? ` · <button type="button" class="h2-nogo" data-nogo>${acts.length === 1 ? `못 들어가는 ${esc(acts[0].short)} 명소 ${n}곳` : `못 가는 곳 ${n}곳`}</button>` : nogoOn ? ' · <i class="ad nogo"></i>회색 점 = 못 가는 곳 <a class="h2-nogo" href="#/nogo">목록</a>' : ''; })()}${!nogoOn && places.some(p => inNogo(p)) && !nogoOf(acts).length ? ' · <a class="h2-nogo" href="#/nogo">못 가는 곳</a>' : ''}${(() => { const w = window.__waitIds ? places.filter(fitsAny).filter(p => window.__waitIds.has(p.id)).length : 0; return w ? ` · <a class="h2-wait" href="#/together/photos">${w}곳은 사진을 기다려요</a>` : ''; })()} · ${acts.length > 1 ? `${acts.length}개 함께 보기 · <i class="ad multi"></i>흰 점 = 여러 종목 되는 곳` : '여러 개 고를 수 있어요'}</span>`;
     // 전체 선택 ↔ 전체 해제(해제하면 지금 보던 대표 종목 하나만 남긴다 — 종목이 하나도 없으면 판정할 게 없어서)
     $('.h2-acts [data-all]').onclick = () => {
       acts = SHOW.every(id => on(id)) ? [act] : SHOW.map(id => activityById(id)).filter(Boolean);

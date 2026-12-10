@@ -2546,7 +2546,9 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .h2-nogo { padding: 0; border: 0; background: none; color: var(--fg-2); font: inherit; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
 .ad.nogo { background: #8a8f98; }
 .nogo-lede { margin: 4px 4px 14px; color: var(--fg-2); font-size: var(--fs-sm); line-height: 1.6; }
-.nogo-list .lead.nogo-ic { color: var(--fg-3); display: inline-flex; gap: 2px; }
+.nogo-list .nogo-ic { display: flex; flex-direction: column; gap: 4px; flex: 0 0 auto; }   /* 종목 아이콘은 테두리 상자 하나에 하나씩, 위아래로(12-11) */
+.nogo-list .nogo-ic .lead, .nogo-lead { background: var(--surface-2, transparent); color: var(--fg-3); border: 1px solid var(--line-strong); }
+.nogo-list .nogo-ic .lead { width: 32px; height: 32px; border-radius: 9px; }
 .nogo-list .nogo-why { display: block; margin-top: 3px; color: var(--fg-3); line-height: 1.45; }
 /* 카드를 밀었을 때 머리(12-11 사용자: 이름이 단추 줄 아래로 처져 계단 모양 + 사진이 잘려 보임) → 뒤로·이름·단추 한 줄 막대 */
 .hs-head.stuck { align-items: center; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
