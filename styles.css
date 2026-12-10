@@ -2458,3 +2458,9 @@ details.sf-c[open] summary { display: none; }
 
 /* 12-10 아이폰 사파리 글씨 자동 확대 끄기: 옆으로 긴 줄(종목 칩 끝 '장소 N곳 · 사진 기다림')이 2배 넘게 커 보이던 것 */
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+/* 안전 묶음 역할 꼬리표·범례(12-10) */
+.sf-tags .st.role { color: var(--fg); }
+.panel.safety .sf-h { flex-wrap: wrap; }
+.sf-h small { flex-basis: 100%; padding-left: 16px; font-weight: 400; font-size: var(--fs-xs, 12px); color: var(--fg-3); margin-top: 2px; }
+.sf-leg .sf-leg-n { flex-basis: 100%; color: var(--fg-3); font-size: 11px; }

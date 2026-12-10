@@ -1,12 +1,12 @@
 // 안전 묶음(12-09): 긴급번호 · 작은 지도(장소 + 챔버·응급실·대피소…) · 시설 목록(주소·전화·길찾기·출처).
 // 자료: data/safety/p/<id>.json (tools/safety/build.py). 시설은 OpenStreetMap(© 기여자, ODbL) + 사람이 조사한 감압챔버.
 // 거리는 직선. 이동 시간은 출처가 있을 때만(손으로 넣은 지역 자료).
-import { navMenu } from './pointmeta.js?v=20261210091417';
-import { mountMini } from './map.js?v=20261210091417';
+import { navMenu } from './pointmeta.js?v=20261210101340';
+import { mountMini } from './map.js?v=20261210101340';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const icon = n => `<i class="ph ph-${n}" aria-hidden="true"></i>`;
-const BUILD = '20261210091417';   // tools/stamp.py 가 바꾼다
+const BUILD = '20261210101340';   // tools/stamp.py 가 바꾼다
 const ver = () => BUILD;
 
 export const SF_T = {
@@ -83,11 +83,19 @@ function facRow(f, no, a) {
     }
     notes.unshift(...noteParts(f.conf).map(esc));
   } else if (f.t === 'hos') tags.push('<b class="st">응급실 확인 필요</b>');
-  else { if (f.kind) tags.push(`<b class="st ok">${esc(f.kind)}</b>`); if (f.telNote) tags.push(esc(f.telNote)); if (f.hours) tags.push(esc(f.hours)); }
   if (f.ele && f.t === 'sh') tags.push(`해발 ${esc(f.ele)}m`);
   if (f.sea && !f.far) tags.unshift('<b class="st">바다 건너 · 배·헬기 이동</b>');   // 직선이 바다를 15km 넘게 지나는 곳(12-10)
   if (f.xb) tags.unshift(`<b class="st bad">국경 너머 · ${esc(f.xb)} · 국경 통과 확인</b>`);   // 같은 나라에 150km 안 병원이 없어 이웃 나라 병원을 넣은 곳
   if (f.far) tags.unshift('<b class="st bad">멀리 있음 · 배·비행기 등 이동 수단 확인</b>');
+  if (f.r?.length) {   // 왜 골랐는지(12-10 역할별 고르기): 가장 가까움 · 응급실 확인 · 큰 병원(근거)
+    const rt = [];
+    if (f.r.includes('near')) rt.push('<b class="st role">가장 가까움</b>');
+    if (f.r.includes('evac')) rt.push('<b class="st ok">실제 이송 병원(헬기·비행기)</b>');
+    if (f.r.includes('er') && f.t === 'er') rt.push('<b class="st ok">가장 가까운 응급실</b>');
+    if (f.big) rt.push(`<b class="st ok">큰 병원 · ${esc(f.big)}</b>`);
+    tags.unshift(...rt);
+  } else if (f.big && (f.t === 'er' || f.t === 'hos')) tags.unshift(`<b class="st ok">큰 병원 · ${esc(f.big)}</b>`);
+  else { if (f.kind) tags.push(`<b class="st ok">${esc(f.kind)}</b>`); if (f.telNote) tags.push(esc(f.telNote)); if (f.hours) tags.push(esc(f.hours)); }
   if (f.t !== 'ch' && f.conf) notes.push(...noteParts(f.conf).map(esc));   // 사람이 넣은 병원의 위치 기준 메모
   const note = notes.join(' · ');
   const src = f.src?.length ? (f.src || []).filter(u => !/exa\.ai|\/\/(www\.)?google\./.test(u)).map((u, i) => srcLink(u, host(u) || `출처 ${i + 1}`)).join('') : srcLink(f.osm, 'OpenStreetMap');
@@ -97,7 +105,7 @@ function facRow(f, no, a) {
     <span class="sf-no" style="--c:${T.c}">${no}</span>
     <div class="sf-m">
       <p class="sf-n"><b>${esc(nm)}</b></p>
-      <p class="sf-d">직선 ${kmTxt(f.km)}${f.city ? ` · ${esc(f.city)}` : ''}${f.country && f.country !== a?.country ? ` · ${esc(f.country)}` : ''}</p>
+      <p class="sf-d"><span>직선 ${kmTxt(f.km)}</span>${f.city ? ` · <span>${esc(f.city)}</span>` : ''}${f.country && f.country !== a?.country ? ` · ${esc(f.country)}` : ''}</p>
       ${f.addr && !addrLocal ? `<p class="sf-a" data-noi18n>${esc(f.addr)}</p>` : ''}
       ${loc || addrLocal ? `<div class="sf-loc"><small>현지어 · 현지인에게 보여 주세요</small>${loc ? `<span lang="" data-noi18n>${esc(loc)}</span>` : ''}${addrLocal ? `<span lang="" data-noi18n>${esc(f.addr)}</span>` : ''}</div>` : ''}
       ${f.tel ? `<div class="sf-b">${tel(f.tel)}</div>` : ''}
@@ -115,16 +123,18 @@ export async function wireSafety(sec, p, a, { dark } = {}) {
   const d = await safetyOf(p.id);
   const diveish = ['scuba', 'diving'].includes(a.id);
   const order = ORDER[a.id] || ['er', 'hos'];
-  const fac = (d?.f || []).filter(f => order.includes(f.t)).sort((x, y) => order.indexOf(x.t) - order.indexOf(y.t) || x.km - y.km);
+  const rank = t => order.indexOf(t === 'hos' && order.includes('er') ? 'er' : t);   // 응급실·병원은 한 묶음(거리순)
+  const fac = (d?.f || []).filter(f => order.includes(f.t)).sort((x, y) => rank(x.t) - rank(y.t) || x.km - y.km);
   fac.forEach((f, i) => (f.no = i + 1));
   const em = [...(d?.em || []), ...(diveish ? d?.hot || [] : [])];
   let html = '';
   if (em.length) html += `<h3 class="sf-h">${icon('phone-call')}긴급 번호<small>${esc(d.country || '')}</small></h3><ul class="sf-em">${em.map(e => `<li><span>${esc(e.k)}</span>${tel(e.n)}${e.note ? `<small>${esc(e.note)}</small>` : ''}${srcLink(e.src)}</li>`).join('')}</ul>`;
   if (fac.length) {
-    html += `<div class="sf-mapbox"><div class="sf-map" role="img" aria-label="이 장소와 가까운 안전 시설 지도"></div><div class="sf-leg">${order.filter(t => fac.some(f => f.t === t)).map(t => `<span><i style="--c:${SF_T[t].c}"></i>${SF_T[t].n}</span>`).join('')}</div></div>`;
+    html += `<div class="sf-mapbox"><div class="sf-map" role="img" aria-label="이 장소와 가까운 안전 시설 지도"></div><div class="sf-leg">${order.filter(t => fac.some(f => f.t === t) || (order.includes('er') && (t === 'er' || t === 'hos'))).map(t => `<span><i style="--c:${SF_T[t].c}"></i>${SF_T[t].n}</span>`).join('')}${order.includes('er') ? '<span class="sf-leg-n">번호 없는 점: 근처 다른 응급실·병원 (테두리 굵은 점은 큰 병원)</span>' : ''}</div></div>`;
     for (const t of order) {
-      const g = fac.filter(f => f.t === t); if (!g.length) continue;
-      const head = `<h3 class="sf-h"><i class="sf-dot" style="--c:${SF_T[t].c}"></i>${t === 'ch' ? '가까운 감압챔버' : t === 'er' ? '가까운 응급실' : t === 'hos' ? '가까운 병원' : `가까운 ${SF_T[t].n}`}</h3>`;
+      if (t === 'hos' && order.includes('er')) continue;
+      const g = fac.filter(f => f.t === t || (t === 'er' && f.t === 'hos')); if (!g.length) continue;
+      const head = `<h3 class="sf-h"><i class="sf-dot" style="--c:${SF_T[t].c}"></i>${t === 'ch' ? '가까운 감압챔버' : t === 'er' ? '가까운 응급실·병원' : t === 'hos' ? '가까운 병원' : `가까운 ${SF_T[t].n}`}${t === 'er' ? '<small>가장 가까운 곳 · 응급실 · 큰 병원을 골랐습니다. 다른 병원은 지도를 넓혀 보세요</small>' : ''}</h3>`;
       // 처음엔 3곳만, 나머지는 '더 보기'(응급실은 30km 안 최대 6곳까지 들어 있다)
       html += head + `<ol class="sf-fl">${g.slice(0, 3).map(f => facRow(f, f.no, d)).join('')}</ol>` + (g.length > 3 ? `<details class="sf-more"><summary>${g.length - 3}곳 더 보기</summary><ol class="sf-fl">${g.slice(3).map(f => facRow(f, f.no, d)).join('')}</ol></details>` : '');
     }
@@ -154,6 +164,7 @@ export async function wireSafety(sec, p, a, { dark } = {}) {
         if (f.km <= 150) b.extend([f.lon, f.lat]);
       }
       map.fitBounds(b, { padding: 36, maxZoom: 12, duration: 0 });
+      aroundLayer(map, p, fac).catch(() => {});
       return map;
     });
     return ctl;
@@ -165,6 +176,40 @@ export async function wireSafety(sec, p, a, { dark } = {}) {
     mapEl.scrollIntoView({ block: 'center', behavior: 'smooth' });
     map.flyTo({ center: [f.lon, f.lat], zoom: Math.max(map.getZoom(), 12), duration: 900 });
   });
+}
+
+// 작은 지도에 근처 응급실·병원 전부(12-10 사용자: 고른 곳만 보이고 넓혀도 다른 병원이 안 나오던 것).
+// 자료: data/safety/t/<위도//2>_<경도//2>.json = [경도, 위도, 종류, 이름, 영어, 한국어, 전화, 큰 병원 근거]. 보이는 칸만 불러온다.
+const tileCache = new Map();
+const tileOf = k => { if (!tileCache.has(k)) tileCache.set(k, fetch(`data/safety/t/${k}.json?v=${ver()}`).then(r => (r.ok ? r.json() : [])).catch(() => [])); return tileCache.get(k); };
+function kmBetween(a, b, c, d) { const R = 6371, r = Math.PI / 180, x = Math.sin((c - a) * r / 2) ** 2 + Math.cos(a * r) * Math.cos(c * r) * Math.sin((d - b) * r / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(x)); }
+async function aroundLayer(map, p, picked) {
+  const ML = window.maplibregl, have = new Set(picked.map(f => `${f.lon},${f.lat}`));
+  map.addSource('sfa', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+  map.addLayer({ id: 'sfa-c', type: 'circle', source: 'sfa', paint: {
+    'circle-color': ['match', ['get', 't'], 'er', SF_T.er.c, SF_T.hos.c],
+    'circle-radius': ['interpolate', ['linear'], ['zoom'], 4, ['case', ['get', 'b'], 3.5, 2.5], 10, ['case', ['get', 'b'], 7, 5]],
+    'circle-stroke-color': '#fff', 'circle-stroke-width': ['case', ['get', 'b'], 1.6, 0.8], 'circle-opacity': 0.9 } });
+  const seen = new Set();
+  const load = async () => {
+    const b = map.getBounds(), s = Math.floor(b.getSouth() / 2), n = Math.floor(b.getNorth() / 2), w = Math.floor(b.getWest() / 2), e = Math.floor(b.getEast() / 2);
+    if ((n - s + 1) * (e - w + 1) > 48) return;   // 너무 넓게 축소하면 더 안 불러온다(이미 불러온 것은 그대로)
+    const keys = []; for (let la = s; la <= n; la++) for (let lo = w; lo <= e; lo++) { const L = ((lo + 90) % 180 + 180) % 180 - 90; const k = `${la}_${L}`; if (!seen.has(k)) { seen.add(k); keys.push(k); } }
+    if (!keys.length) return;
+    await Promise.all(keys.map(tileOf));
+    const rows = (await Promise.all([...seen].map(tileOf))).flat();
+    map.getSource('sfa')?.setData({ type: 'FeatureCollection', features: rows.filter(r => !have.has(`${r[0]},${r[1]}`)).map(r => ({ type: 'Feature', geometry: { type: 'Point', coordinates: [r[0], r[1]] }, properties: { t: r[2], n: r[3], e: r[4], k: r[5], tel: r[6], b: r[7] || '' } })) });
+  };
+  await load(); map.on('moveend', load);
+  const ko = () => !window.__lang || window.__lang === 'ko';
+  map.on('click', 'sfa-c', ev => {
+    const f = ev.features?.[0]; if (!f) return; const pr = f.properties, [lon, lat] = f.geometry.coordinates, T = SF_T[pr.t] || SF_T.hos;
+    const nm = (ko() && pr.k) || pr.e || pr.n || T.n;
+    const el = document.createElement('div'); el.className = 'sf-pop';
+    el.innerHTML = `<small style="--c:${T.c}"><i></i>${T.n}${pr.t === 'hos' ? ' · 응급실 확인 필요' : ''}${pr.b ? ` · 큰 병원(${esc(pr.b)})` : ''}</small><b>${esc(nm)}</b>${pr.n && pr.n !== nm ? `<span lang="" data-noi18n>${esc(pr.n)}</span>` : ''}<span class="sf-pn">이 장소에서 직선 ${kmTxt(kmBetween(p.lat, p.lon, lat, lon))}</span><div class="sf-b">${pr.tel ? tel(pr.tel) : ''}${navMenu({ name: nm, lat, lon })}</div>`;
+    new ML.Popup({ closeButton: true, maxWidth: '260px', className: 'h2-popup', offset: 8 }).setLngLat([lon, lat]).setDOMContent(el).addTo(map);
+  });
+  map.on('mouseenter', 'sfa-c', () => (map.getCanvas().style.cursor = 'pointer')); map.on('mouseleave', 'sfa-c', () => (map.getCanvas().style.cursor = ''));
 }
 
 // 지구본 '안전 시설' 단추(시안 B, 12-09): 종류마다 색 + 그림 핀. 종목 점은 그대로 두고 그 위에 얹는다.

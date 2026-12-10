@@ -92,6 +92,7 @@ export async function mountMini(el, { center, dark, zoom = 10 }) {
   await loadLib();
   const map = new window.maplibregl.Map({ container: el, style: STYLES[dark ? 'dark' : 'light'], center: [center.lon, center.lat], zoom,
     attributionControl: { compact: true }, cooperativeGestures: true, maxPitch: 0, dragRotate: false });
+  el.__map = map; // 디버그용
   map.touchZoomRotate.disableRotation();
   map.addControl(new window.maplibregl.NavigationControl({ showCompass: false }), 'top-right');
   // 내 위치: 지금 있는 곳에서 가까운 챔버·응급실을 보려고(12-10)
