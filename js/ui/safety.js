@@ -1,12 +1,13 @@
 // 안전 묶음(12-09): 긴급번호 · 작은 지도(장소 + 챔버·응급실·대피소…) · 시설 목록(주소·전화·길찾기·출처).
 // 자료: data/safety/p/<id>.json (tools/safety/build.py). 시설은 OpenStreetMap(© 기여자, ODbL) + 사람이 조사한 감압챔버.
 // 거리는 직선. 이동 시간은 출처가 있을 때만(손으로 넣은 지역 자료).
-import { navMenu } from './pointmeta.js?v=20261210124833';
-import { mountMini } from './map.js?v=20261210124833';
+import { navMenu } from './pointmeta.js?v=20261210130825';
+import { passportLine } from './advisory.js?v=20261210130825';
+import { mountMini } from './map.js?v=20261210130825';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const icon = n => `<i class="ph ph-${n}" aria-hidden="true"></i>`;
-const BUILD = '20261210124833';   // tools/stamp.py 가 바꾼다
+const BUILD = '20261210130825';   // tools/stamp.py 가 바꾼다
 const ver = () => BUILD;
 
 export const SF_T = {
@@ -146,6 +147,7 @@ export async function wireSafety(sec, p, a, { dark } = {}) {
   else if (!fac.some(f => f.t === 'er' || f.t === 'hos') && order.includes('er')) html += '<p class="sf-wait">600km 안에서 확인된 응급실·병원 자료가 없습니다. 응급이면 현지 긴급번호로 연락하세요.</p>';
   html += `<p class="sf-note">응급이면 먼저 현지 긴급번호. ${diveish ? '챔버는 가기 전에 전화로 받아 주는지 확인하세요. ' : ''}거리는 직선 거리입니다. 시설 위치: © OpenStreetMap 기여자${diveish ? ', 감압챔버는 출처별 조사' : ''}.</p>`;
   body.innerHTML = html;
+  passportLine(body);   // 여행경보 기준 여권 · 바꾸기(12-10)
   if (!fac.length) return;
   // 지도는 화면에 보일 때 만든다(준비 탭이 닫혀 있으면 크기 0)
   const mapEl = body.querySelector('.sf-map');

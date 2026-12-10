@@ -2497,3 +2497,6 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .pass-chips button.on { border-color: var(--accent); color: var(--accent); }
 .pass-sel { display: grid; gap: 4px; margin-top: 12px; font-size: 12px; color: var(--fg-2); }
 .pass-sel select { padding: 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface-2); color: var(--fg); font-size: 14px; }
+
+.adv-pass { display: flex; align-items: center; gap: 6px; margin: 0 0 10px; font-size: var(--fs-xs, 12px); color: var(--fg-3); }
+.adv-pass span { flex: 1; min-width: 0; }
