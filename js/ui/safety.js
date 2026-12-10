@@ -1,13 +1,13 @@
 // 안전 묶음(12-09): 긴급번호 · 작은 지도(장소 + 챔버·응급실·대피소…) · 시설 목록(주소·전화·길찾기·출처).
 // 자료: data/safety/p/<id>.json (tools/safety/build.py). 시설은 OpenStreetMap(© 기여자, ODbL) + 사람이 조사한 감압챔버.
 // 거리는 직선. 이동 시간은 출처가 있을 때만(손으로 넣은 지역 자료).
-import { navMenu } from './pointmeta.js?v=20261211003703';
-import { passportLine } from './advisory.js?v=20261211003703';
-import { mountMini } from './map.js?v=20261211003703';
+import { navMenu } from './pointmeta.js?v=20261211004005';
+import { passportLine } from './advisory.js?v=20261211004005';
+import { mountMini } from './map.js?v=20261211004005';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const icon = n => `<i class="ph ph-${n}" aria-hidden="true"></i>`;
-const BUILD = '20261211003703';   // tools/stamp.py 가 바꾼다
+const BUILD = '20261211004005';   // tools/stamp.py 가 바꾼다
 const ver = () => BUILD;
 
 export const SF_T = {
@@ -18,6 +18,7 @@ export const SF_T = {
   lg: { n: '라이프가드', c: '#eab308', i: 'lifebuoy' },
   cg: { n: '해상 구조', c: '#3b82f6', i: 'boat' },
   lz: { n: '착륙장', c: '#ec4899', i: 'flag' },
+  ap: { n: '공항', c: '#0ea5e9', i: 'airplane' },   // 12-11: 정기편 공항(OurAirports)
 };
 const ORDER = {
   scuba: ['ch', 'er', 'hos', 'cg'], diving: ['ch', 'er', 'hos', 'cg'], surf: ['lg', 'er', 'hos', 'cg'], fishing: ['er', 'hos', 'cg'],
@@ -236,7 +237,7 @@ async function aroundLayer(map, p, picked) {
 // 지구본 '안전 시설' 단추(시안 B, 12-09): 종류마다 색 + 그림 핀. 종목 점은 그대로 두고 그 위에 얹는다.
 // 체크한 종목에 맞는 종류만(응급실·병원은 늘). 확대 정도로 개수를 줄이지 않는다(크기만 바뀜).
 const FOR_ACT = { scuba: ['ch', 'cg'], diving: ['ch', 'cg'], surf: ['lg', 'cg'], fishing: ['cg'], hike: ['sh'], camping: ['sh'], paraglide: ['lz'] };
-export const safeTypes = actIds => new Set(['er', 'hos', ...actIds.flatMap(a => FOR_ACT[a] || [])]);
+export const safeTypes = actIds => new Set(['er', 'hos', 'ap', ...actIds.flatMap(a => FOR_ACT[a] || [])]);
 function pinImage(t) {
   const S = 2, W = 44, c = document.createElement('canvas'); c.width = c.height = W * S;
   const g = c.getContext('2d'); g.scale(S, S); const m = W / 2;
@@ -247,6 +248,7 @@ function pinImage(t) {
   else if (t === 'sh') { g.beginPath(); g.moveTo(m, m - 12); g.lineTo(m + 12, m); g.lineTo(m + 8, m); g.lineTo(m + 8, m + 10); g.lineTo(m - 8, m + 10); g.lineTo(m - 8, m); g.lineTo(m - 12, m); g.closePath(); g.fill(); }
   else if (t === 'lg') { g.lineWidth = 6; g.beginPath(); g.arc(m, m, 9, 0, 7); g.stroke(); g.strokeStyle = SF_T.lg.c; g.lineWidth = 3; for (const a of [0.8, 2.4, 3.9, 5.5]) { g.beginPath(); g.arc(m, m, 9, a - 0.25, a + 0.25); g.stroke(); } }
   else if (t === 'cg') { g.beginPath(); g.moveTo(m - 13, m + 2); g.lineTo(m + 13, m + 2); g.lineTo(m + 8, m + 10); g.lineTo(m - 8, m + 10); g.closePath(); g.fill(); g.fillRect(m - 6, m - 6, 10, 7); g.fillRect(m - 1, m - 12, 2.5, 7); }
+  else if (t === 'ap') { g.save(); g.translate(m, m); g.rotate(-Math.PI / 4); g.beginPath(); g.moveTo(0, -13); g.quadraticCurveTo(2.6, -11, 2.6, -6); g.lineTo(2.6, -2); g.lineTo(12, 4); g.lineTo(12, 7); g.lineTo(2.6, 3.5); g.lineTo(2.2, 9); g.lineTo(5.5, 11.5); g.lineTo(5.5, 13.5); g.lineTo(0, 12); g.lineTo(-5.5, 13.5); g.lineTo(-5.5, 11.5); g.lineTo(-2.2, 9); g.lineTo(-2.6, 3.5); g.lineTo(-12, 7); g.lineTo(-12, 4); g.lineTo(-2.6, -2); g.lineTo(-2.6, -6); g.quadraticCurveTo(-2.6, -11, 0, -13); g.closePath(); g.fill(); g.restore(); }
   else if (t === 'lz') { g.fillRect(m - 9, m - 12, 3, 24); g.beginPath(); g.moveTo(m - 6, m - 12); g.lineTo(m + 11, m - 6); g.lineTo(m - 6, m); g.closePath(); g.fill(); }
   return g.getImageData(0, 0, W * S, W * S);
 }
@@ -266,13 +268,14 @@ export async function safetyGlobe(map, on, actIds) {
     const pop = e => {
       const f = e.features?.[0]; if (!f) return; const pr = f.properties, [lon, lat] = f.geometry.coordinates, T = SF_T[pr.k];
       const el = document.createElement('div'); el.className = 'sf-pop';
-      el.innerHTML = `<small style="--c:${T.c}"><i></i>${T.n}${pr.s ? ` · ${esc(ST[pr.s]?.[0] || pr.s)}` : ''}${pr.k === 'hos' ? ' · 응급실 확인 필요' : ''}</small><b>${esc(pr.n)}</b>${pr.c ? `<span>${esc(pr.c)}</span>` : ''}${pr.pn ? `<span class="sf-pn">가까운 장소: ${esc(pr.pn)} · 직선 ${kmTxt(+pr.km)}</span>` : ''}<div class="sf-b">${pr.t ? tel(pr.t) : ''}${navMenu({ name: pr.n, lat, lon })}</div>`;
+      el.innerHTML = `<small style="--c:${T.c}"><i></i>${T.n}${pr.s ? ` · ${esc(ST[pr.s]?.[0] || pr.s)}` : ''}${pr.k === 'hos' ? ' · 응급실 확인 필요' : ''}${pr.k === 'ap' ? ' · 정기편' : ''}</small><b>${esc(pr.n)}</b>${pr.c ? `<span>${esc(pr.c)}</span>` : ''}${pr.pn ? `<span class="sf-pn">가까운 장소: ${esc(pr.pn)} · 직선 ${kmTxt(+pr.km)}</span>` : ''}<div class="sf-b">${pr.t ? tel(pr.t) : ''}${navMenu({ name: pr.n, lat, lon })}</div>`;
       // 말풍선은 늘 핀 위(확대·이동할 때 위아래좌우로 옮겨 다니지 않게). 떠 있는 동안 지도를 누르면 닫기만 한다(home.js)
       map.__sfPop?.remove();
       const pp = new window.maplibregl.Popup({ closeButton: true, maxWidth: '270px', className: 'h2-popup', offset: 14, anchor: 'bottom' }).setLngLat([lon, lat]).setDOMContent(el).addTo(map);
       map.__sfPop = pp; pp.on('close', () => setTimeout(() => { if (map.__sfPop === pp) map.__sfPop = null; }, 0));
     };
-    map.on('click', 'sf-ic', pop); map.on('mouseenter', 'sf-ic', () => (map.getCanvas().style.cursor = 'pointer')); map.on('mouseleave', 'sf-ic', () => (map.getCanvas().style.cursor = ''));
+    map.__sfOpenIc = f => pop({ features: [f] });   // 누르기는 home.js 가 손가락 둘레로 가장 가까운 것을 골라 부른다(12-11: 핀을 정확히 못 누르면 둘레 땅이 찍히던 것)
+    map.on('mouseenter', 'sf-ic', () => (map.getCanvas().style.cursor = 'pointer')); map.on('mouseleave', 'sf-ic', () => (map.getCanvas().style.cursor = ''));
   }
   map.setFilter('sf-ic', ['in', ['get', 'k'], ['literal', types]]);
   map.setLayoutProperty('sf-ic', 'visibility', 'visible');
@@ -285,10 +288,12 @@ function globeAll(map) {
   const fc = () => ({ type: 'FeatureCollection', features: G.all.map(r => ({ type: 'Feature', geometry: { type: 'Point', coordinates: [r[0], r[1]] }, properties: { t: r[2], n: r[3], e: r[4], k: r[5], tel: r[6], b: r[7] || '' } })) });
   if (!map.getSource('sfg')) {   // 바탕 지도를 바꾸면 층이 사라지므로 다시 얹는다(불러온 점은 G 에 남아 있음)
     map.addSource('sfg', { type: 'geojson', data: fc() });
-    map.addLayer({ id: 'sfg-c', type: 'circle', source: 'sfg', minzoom: 6, paint: {
-      'circle-color': ['match', ['get', 't'], 'er', SF_T.er.c, SF_T.hos.c],
-      'circle-radius': ['interpolate', ['linear'], ['zoom'], 6, ['case', ['!=', ['get', 'b'], ''], 3.5, 2.5], 11, ['case', ['!=', ['get', 'b'], ''], 7, 5]],
-      'circle-stroke-color': '#fff', 'circle-stroke-width': ['case', ['!=', ['get', 'b'], ''], 1.6, 0.8], 'circle-opacity': 0.9 } }, map.getLayer('sf-ic') ? 'sf-ic' : undefined);
+    for (const t of ['er', 'hos']) if (!map.hasImage(`sf-${t}`)) map.addImage(`sf-${t}`, pinImage(t), { pixelRatio: 2 });
+    // 12-11: 근처 병원도 점 대신 같은 십자(작게). 우리 장소에 붙은 병원(sf-ic)은 크게, 나머지는 작게, 큰 병원은 그 사이
+    map.addLayer({ id: 'sfg-c', type: 'symbol', source: 'sfg', minzoom: 6, layout: {
+      'icon-image': ['match', ['get', 't'], 'er', 'sf-er', 'sf-hos'],
+      'icon-size': ['interpolate', ['linear'], ['zoom'], 6, ['case', ['!=', ['get', 'b'], ''], 0.24, 0.18], 11, ['case', ['!=', ['get', 'b'], ''], 0.42, 0.32]],
+      'icon-allow-overlap': true, 'icon-ignore-placement': true, 'symbol-sort-key': ['case', ['!=', ['get', 'b'], ''], 2, ['==', ['get', 't'], 'er'], 1, 0] } }, map.getLayer('sf-ic') ? 'sf-ic' : undefined);
   }
   map.setLayoutProperty('sfg-c', 'visibility', 'visible');
   const load = async () => {
@@ -303,14 +308,27 @@ function globeAll(map) {
   load();
   if (G.wired) return; G.wired = true;   // 이벤트는 한 번만
   map.on('moveend', load);
-  map.on('click', 'sfg-c', ev => {
-    const f = ev.features?.[0]; if (!f) return; const pr = f.properties, [lon, lat] = f.geometry.coordinates, T = SF_T[pr.t] || SF_T.hos;
+  map.__sfOpenAll = f => {
+    if (!f) return; const pr = f.properties, [lon, lat] = f.geometry.coordinates, T = SF_T[pr.t] || SF_T.hos;
     const nm = ((!window.__lang || window.__lang === 'ko') && pr.k) || pr.e || pr.n || T.n;
     const el = document.createElement('div'); el.className = 'sf-pop';
     el.innerHTML = `<small style="--c:${T.c}"><i></i>${T.n}${pr.t === 'hos' ? ' · 응급실 확인 필요' : ''}${pr.b ? ` · 큰 병원(${esc(pr.b)})` : ''}</small><b>${esc(nm)}</b>${pr.n && pr.n !== nm ? `<span lang="" data-noi18n>${esc(pr.n)}</span>` : ''}<div class="sf-b">${pr.tel ? tel(pr.tel) : ''}${navMenu({ name: nm, lat, lon })}</div>`;
     map.__sfPop?.remove();
     const pp = new window.maplibregl.Popup({ closeButton: true, maxWidth: '260px', className: 'h2-popup', offset: 8, anchor: 'bottom' }).setLngLat([lon, lat]).setDOMContent(el).addTo(map);
     map.__sfPop = pp; pp.on('close', () => setTimeout(() => { if (map.__sfPop === pp) map.__sfPop = null; }, 0));
-  });
+  };
   map.on('mouseenter', 'sfg-c', () => (map.getCanvas().style.cursor = 'pointer')); map.on('mouseleave', 'sfg-c', () => (map.getCanvas().style.cursor = ''));
 }
+
+// 손가락 둘레(폰 22px, PC 14px) 안의 가장 가까운 안전 시설(큰 핀·작은 십자 모두). home.js 지도 누르기에서 장소 점과 거리를 비교해 쓴다
+export function sfHit(map, pt, r) {
+  const L = ['sf-ic', 'sfg-c'].filter(id => map.getLayer(id) && map.getLayoutProperty(id, 'visibility') !== 'none');
+  if (!L.length) return null;
+  let best = null;
+  for (const f of map.queryRenderedFeatures([[pt.x - r, pt.y - r], [pt.x + r, pt.y + r]], { layers: L })) {
+    const q = map.project(f.geometry.coordinates), d = Math.hypot(q.x - pt.x, q.y - pt.y) - (f.layer.id === 'sf-ic' ? 4 : 0);   // 큰 핀이 겹치면 큰 핀 먼저
+    if (!best || d < best.d) best = { f, d, big: f.layer.id === 'sf-ic' };
+  }
+  return best;
+}
+export const sfOpen = (map, h) => (h.big ? map.__sfOpenIc?.(h.f) : map.__sfOpenAll?.(h.f));
