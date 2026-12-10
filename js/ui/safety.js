@@ -1,12 +1,12 @@
 // 안전 묶음(12-09): 긴급번호 · 작은 지도(장소 + 챔버·응급실·대피소…) · 시설 목록(주소·전화·길찾기·출처).
 // 자료: data/safety/p/<id>.json (tools/safety/build.py). 시설은 OpenStreetMap(© 기여자, ODbL) + 사람이 조사한 감압챔버.
 // 거리는 직선. 이동 시간은 출처가 있을 때만(손으로 넣은 지역 자료).
-import { navMenu } from './pointmeta.js?v=20261210102425';
-import { mountMini } from './map.js?v=20261210102425';
+import { navMenu } from './pointmeta.js?v=20261210105055';
+import { mountMini } from './map.js?v=20261210105055';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const icon = n => `<i class="ph ph-${n}" aria-hidden="true"></i>`;
-const BUILD = '20261210102425';   // tools/stamp.py 가 바꾼다
+const BUILD = '20261210105055';   // tools/stamp.py 가 바꾼다
 const ver = () => BUILD;
 
 export const SF_T = {
@@ -188,8 +188,8 @@ async function aroundLayer(map, p, picked) {
   map.addSource('sfa', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
   map.addLayer({ id: 'sfa-c', type: 'circle', source: 'sfa', paint: {
     'circle-color': ['match', ['get', 't'], 'er', SF_T.er.c, SF_T.hos.c],
-    'circle-radius': ['interpolate', ['linear'], ['zoom'], 4, ['case', ['get', 'b'], 3.5, 2.5], 10, ['case', ['get', 'b'], 7, 5]],
-    'circle-stroke-color': '#fff', 'circle-stroke-width': ['case', ['get', 'b'], 1.6, 0.8], 'circle-opacity': 0.9 } });
+    'circle-radius': ['interpolate', ['linear'], ['zoom'], 4, ['case', ['!=', ['get', 'b'], ''], 3.5, 2.5], 10, ['case', ['!=', ['get', 'b'], ''], 7, 5]],
+    'circle-stroke-color': '#fff', 'circle-stroke-width': ['case', ['!=', ['get', 'b'], ''], 1.6, 0.8], 'circle-opacity': 0.9 } });
   const seen = new Set();
   const load = async () => {
     const b = map.getBounds(), s = Math.floor(b.getSouth() / 2), n = Math.floor(b.getNorth() / 2), w = Math.floor(b.getWest() / 2), e = Math.floor(b.getEast() / 2);
@@ -231,7 +231,7 @@ function pinImage(t) {
 }
 let globeData;
 export async function safetyGlobe(map, on, actIds) {
-  if (!on) { if (map.getLayer('sf-ic')) map.setLayoutProperty('sf-ic', 'visibility', 'none'); return; }
+  if (!on) { if (map.getLayer('sf-ic')) map.setLayoutProperty('sf-ic', 'visibility', 'none'); if (map.getLayer('sfg-c')) map.setLayoutProperty('sfg-c', 'visibility', 'none'); return; }
   const types = [...safeTypes(actIds || Object.keys(FOR_ACT))];
   if (!map.getSource('sf')) {
     globeData ||= fetch(`data/safety/globe.json?v=${ver()}`).then(r => r.json()).catch(() => ({ f: [] }));
@@ -255,4 +255,41 @@ export async function safetyGlobe(map, on, actIds) {
   }
   map.setFilter('sf-ic', ['in', ['get', 'k'], ['literal', types]]);
   map.setLayoutProperty('sf-ic', 'visibility', 'visible');
+  globeAll(map);
+}
+
+// 지구본(12-10 사용자: 장가계 둘레에 점 하나뿐): 확대하면(6단계 이상) 보이는 범위의 응급실·병원을 전부 작은 점으로. 칸 파일(t/)은 작은 지도와 같다
+function globeAll(map) {
+  const G = map.__sfg ||= { seen: new Set(), all: [] };
+  const fc = () => ({ type: 'FeatureCollection', features: G.all.map(r => ({ type: 'Feature', geometry: { type: 'Point', coordinates: [r[0], r[1]] }, properties: { t: r[2], n: r[3], e: r[4], k: r[5], tel: r[6], b: r[7] || '' } })) });
+  if (!map.getSource('sfg')) {   // 바탕 지도를 바꾸면 층이 사라지므로 다시 얹는다(불러온 점은 G 에 남아 있음)
+    map.addSource('sfg', { type: 'geojson', data: fc() });
+    map.addLayer({ id: 'sfg-c', type: 'circle', source: 'sfg', minzoom: 6, paint: {
+      'circle-color': ['match', ['get', 't'], 'er', SF_T.er.c, SF_T.hos.c],
+      'circle-radius': ['interpolate', ['linear'], ['zoom'], 6, ['case', ['!=', ['get', 'b'], ''], 3.5, 2.5], 11, ['case', ['!=', ['get', 'b'], ''], 7, 5]],
+      'circle-stroke-color': '#fff', 'circle-stroke-width': ['case', ['!=', ['get', 'b'], ''], 1.6, 0.8], 'circle-opacity': 0.9 } }, map.getLayer('sf-ic') ? 'sf-ic' : undefined);
+  }
+  map.setLayoutProperty('sfg-c', 'visibility', 'visible');
+  const load = async () => {
+    if (!map.getLayer('sfg-c') || map.getLayoutProperty('sfg-c', 'visibility') === 'none' || map.getZoom() < 6) return;
+    const b = map.getBounds(), s = Math.floor(b.getSouth() / 2), n = Math.floor(b.getNorth() / 2), w = Math.floor(b.getWest() / 2), e = Math.floor(b.getEast() / 2);
+    if ((n - s + 1) * (e - w + 1) > 48) return;
+    const keys = []; for (let la = s; la <= n; la++) for (let lo = w; lo <= e; lo++) { const k = `${la}_${((lo + 90) % 180 + 180) % 180 - 90}`; if (!G.seen.has(k)) { G.seen.add(k); keys.push(k); } }
+    if (!keys.length) return;
+    for (const rows of await Promise.all(keys.map(tileOf))) G.all.push(...rows);
+    map.getSource('sfg')?.setData(fc());
+  };
+  load();
+  if (G.wired) return; G.wired = true;   // 이벤트는 한 번만
+  map.on('moveend', load);
+  map.on('click', 'sfg-c', ev => {
+    const f = ev.features?.[0]; if (!f) return; const pr = f.properties, [lon, lat] = f.geometry.coordinates, T = SF_T[pr.t] || SF_T.hos;
+    const nm = ((!window.__lang || window.__lang === 'ko') && pr.k) || pr.e || pr.n || T.n;
+    const el = document.createElement('div'); el.className = 'sf-pop';
+    el.innerHTML = `<small style="--c:${T.c}"><i></i>${T.n}${pr.t === 'hos' ? ' · 응급실 확인 필요' : ''}${pr.b ? ` · 큰 병원(${esc(pr.b)})` : ''}</small><b>${esc(nm)}</b>${pr.n && pr.n !== nm ? `<span lang="" data-noi18n>${esc(pr.n)}</span>` : ''}<div class="sf-b">${pr.tel ? tel(pr.tel) : ''}${navMenu({ name: nm, lat, lon })}</div>`;
+    map.__sfPop?.remove();
+    const pp = new window.maplibregl.Popup({ closeButton: true, maxWidth: '260px', className: 'h2-popup', offset: 8, anchor: 'bottom' }).setLngLat([lon, lat]).setDOMContent(el).addTo(map);
+    map.__sfPop = pp; pp.on('close', () => setTimeout(() => { if (map.__sfPop === pp) map.__sfPop = null; }, 0));
+  });
+  map.on('mouseenter', 'sfg-c', () => (map.getCanvas().style.cursor = 'pointer')); map.on('mouseleave', 'sfg-c', () => (map.getCanvas().style.cursor = ''));
 }

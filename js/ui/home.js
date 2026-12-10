@@ -1,18 +1,18 @@
 // 첫 화면: 지구본에서 장소를 고르고(찍기·지명·주소·좌표) → 확대 전환 → 판정 카드 → 자세히 보기.
 // 지도 스타일은 하나(positron)를 쓰고 다크는 색만 바꾼다(라이트·다크에서 글씨 배치가 같다).
-import { placeHit, placeTime, searchHit } from '../stats.js?v=20261210102425';
-import { notifyHtml, wireNotify, bellBtn } from './notify.js?v=20261210102425';
-import { dayWx, wxCell, extCells } from '../engine/wx.js?v=20261210102425';
-import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261210102425';
-import { skillInfo } from '../engine/skill.js?v=20261210102425';
-import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261210102425';
-import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261210102425';
-import { mediaOf, photoStrip, wirePhotos, askHtml, wireAsk } from './placemedia.js?v=20261210102425';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261210102425';
-import { startTour } from './tour.js?v=20261210102425';
-import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261210102425';
-import { metaPills, statusBanner, noJudge, areaPolygon, placeActs, coordPop } from './pointmeta.js?v=20261210102425';
-import { nearOf, kmText, safetyGlobe } from './safety.js?v=20261210102425';
+import { placeHit, placeTime, searchHit } from '../stats.js?v=20261210105055';
+import { notifyHtml, wireNotify, bellBtn } from './notify.js?v=20261210105055';
+import { dayWx, wxCell, extCells } from '../engine/wx.js?v=20261210105055';
+import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261210105055';
+import { skillInfo } from '../engine/skill.js?v=20261210105055';
+import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261210105055';
+import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261210105055';
+import { mediaOf, photoStrip, wirePhotos, askHtml, wireAsk } from './placemedia.js?v=20261210105055';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261210105055';
+import { startTour } from './tour.js?v=20261210105055';
+import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261210105055';
+import { metaPills, statusBanner, noJudge, areaPolygon, placeActs, coordPop } from './pointmeta.js?v=20261210105055';
+import { nearOf, kmText, safetyGlobe } from './safety.js?v=20261210105055';
 
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
@@ -592,8 +592,11 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
       const dv = dvAct && n.ch != null, goAct = dvAct || (p.acts.includes(act.id) ? act.id : p.acts[0]);
       if (!dv && n.er == null) return;
       const el = document.createElement('button'); el.type = 'button'; el.className = `hs-safe${dv ? ' ch' : ''}`;
-      const cnt = [`<span>응급실 ${n.er50 || 0}</span>`, n.hos50 ? `<span>병원 ${n.hos50}</span>` : '', dv && n.ch50 != null ? `<span>감압챔버 ${n.ch50}</span>` : ''].filter(Boolean).join('<i>·</i>');
-      el.innerHTML = `${ico('first-aid')}<span class="hs-sf-t"><b><span>${dv ? '가장 가까운 감압챔버' : n.erh ? '가장 가까운 병원' : '가장 가까운 응급실'}</span> <span>직선 ${kmText(dv ? n.ch : n.er)}</span></b><small><span>반경 50km 안</span><i>·</i>${cnt}</small></span>${ico('caret-right')}`;
+      // 12-10 사용자: '응급실 n · 병원 n' 개수는 애매 → 가장 중요한 곳 하나를 거리로. 확인된 응급실 > 큰 병원 > 병원
+      const hosLine = n.erc != null ? ['가장 가까운 응급실', n.erc, ''] : n.bg != null ? ['가장 가까운 큰 병원', n.bg, '응급실 확인 필요'] : ['가장 가까운 병원', n.er, '응급실 확인 필요'];
+      const title = dv ? ['가장 가까운 감압챔버', n.ch] : hosLine;
+      const sub = dv ? (hosLine[1] == null ? '' : `<span>${hosLine[0].replace('가장 가까운 ', '')}</span><i>·</i><span>직선 ${kmText(hosLine[1])}</span>${hosLine[2] ? `<i>·</i><span>${hosLine[2]}</span>` : ''}`) : `${hosLine[2] ? `<span>${hosLine[2]}</span><i>·</i>` : ''}<span>목록·지도 보기</span>`;
+      el.innerHTML = `${ico('first-aid')}<span class="hs-sf-t"><b><span>${title[0]}</span> <span>직선 ${kmText(title[1])}</span></b><small>${sub}</small></span>${ico('caret-right')}`;
       el.onclick = e => { e.stopPropagation(); try { sessionStorage.setItem('ac:t3go', 'safety'); } catch { /* */ } expandTo(`#/detail/${encodeURIComponent(p.id)}/${goAct}`); };
       const after = box.querySelector('.hs-season') || box.querySelector('.hs-days-wrap') || box.querySelector('.hs-days') || box.querySelector('.trip-slot');
       if (after) after.after(el); else return;
