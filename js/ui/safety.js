@@ -1,12 +1,12 @@
 // 안전 묶음(12-09): 긴급번호 · 작은 지도(장소 + 챔버·응급실·대피소…) · 시설 목록(주소·전화·길찾기·출처).
 // 자료: data/safety/p/<id>.json (tools/safety/build.py). 시설은 OpenStreetMap(© 기여자, ODbL) + 사람이 조사한 감압챔버.
 // 거리는 직선. 이동 시간은 출처가 있을 때만(손으로 넣은 지역 자료).
-import { navMenu } from './pointmeta.js?v=20261210090618';
-import { mountMini } from './map.js?v=20261210090618';
+import { navMenu } from './pointmeta.js?v=20261210091417';
+import { mountMini } from './map.js?v=20261210091417';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const icon = n => `<i class="ph ph-${n}" aria-hidden="true"></i>`;
-const BUILD = '20261210090618';   // tools/stamp.py 가 바꾼다
+const BUILD = '20261210091417';   // tools/stamp.py 가 바꾼다
 const ver = () => BUILD;
 
 export const SF_T = {
@@ -86,7 +86,7 @@ function facRow(f, no, a) {
   else { if (f.kind) tags.push(`<b class="st ok">${esc(f.kind)}</b>`); if (f.telNote) tags.push(esc(f.telNote)); if (f.hours) tags.push(esc(f.hours)); }
   if (f.ele && f.t === 'sh') tags.push(`해발 ${esc(f.ele)}m`);
   if (f.sea && !f.far) tags.unshift('<b class="st">바다 건너 · 배·헬기 이동</b>');   // 직선이 바다를 15km 넘게 지나는 곳(12-10)
-  if (f.xb) tags.unshift(`<b class="st bad">국경 너머 · ${esc(f.xb)}</b>`);   // 같은 나라에 150km 안 병원이 없어 이웃 나라 병원을 넣은 곳
+  if (f.xb) tags.unshift(`<b class="st bad">국경 너머 · ${esc(f.xb)} · 국경 통과 확인</b>`);   // 같은 나라에 150km 안 병원이 없어 이웃 나라 병원을 넣은 곳
   if (f.far) tags.unshift('<b class="st bad">멀리 있음 · 배·비행기 등 이동 수단 확인</b>');
   if (f.t !== 'ch' && f.conf) notes.push(...noteParts(f.conf).map(esc));   // 사람이 넣은 병원의 위치 기준 메모
   const note = notes.join(' · ');
