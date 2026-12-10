@@ -82,15 +82,19 @@ export function highlights(m) {
 const ST = {};
 export const storyOf = id => (id && !String(id).startsWith('pt:') ? (ST[id] ||= fetch(`data/story/${encodeURIComponent(id)}.json?v=${V}`).then(r => (r.ok ? r.json() : null)).catch(() => null)) : Promise.resolve(null));
 const para = t => String(t || '').split(/\n+/).filter(Boolean).map(x => `<p>${esc(x)}</p>`).join('');
-const fig = (ph, i) => (ph?.[i] ? `<figure class="ps-fig" data-pm><button class="pm-th" data-pi="${i}" aria-label="${esc(ph[i].caption || '사진')} 크게 보기"><img src="${esc(ph[i].url)}" alt="${esc(ph[i].caption || '')}" loading="lazy"${fpos(ph[i])}></button>${ph[i].caption ? `<figcaption>${esc(ph[i].caption)}</figcaption>` : ''}</figure>` : '');
+const fig = (ph, i, big = false) => (ph?.[i] ? `<figure class="ps-fig${big ? ' big' : ''}" data-pm><button class="pm-th" data-pi="${i}" aria-label="${esc(ph[i].caption || '사진')} 크게 보기"><img src="${esc(ph[i].url)}" alt="${esc(ph[i].caption || '')}" loading="lazy"${fpos(ph[i])}></button>${ph[i].caption ? `<figcaption>${esc(ph[i].caption)}</figcaption>` : ''}</figure>` : '');
 export function storyHtml(st, m) {
   if (!st || !(st.why || st.see || st.story)) return '';
+  // 다른 언어 화면: 이야기 번역이 아직 없으면 칸을 숨긴다(한국어가 섞여 보이지 않게)
+  if (window.__lang && window.__lang !== 'ko' && window.__tr && window.__tr(st.why || st.see) === (st.why || st.see)) return '';
   const ph = m?.photos || [];
+  const bigI = ph.length > 3 ? 3 : ph.length === 3 ? null : null;   // 4장 이상이면 4번째를 크게(그 지역 사진, 12-11 사용자)
   const srcs = [...new Set([...(st.src || []), ...(st.zone?.src || []), ...(st.region?.src || [])])].slice(0, 8);
   const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return '출처'; } };
   const more = [
     st.see ? `${fig(ph, 1)}<h3>무엇을 보나</h3>${para(st.see)}` : '',
     st.story ? `<h3>이야기</h3>${para(st.story)}${fig(ph, 2)}` : '',
+    bigI != null ? fig(ph, bigI, true) : '',
     st.zone?.text ? `<h3>이 구역 · <span>${esc(st.zone.t || '')}</span></h3>${para(st.zone.text)}` : '',
     st.region?.text ? `<h3>이 지역 · <span>${esc(st.region.t || '')}</span></h3>${para(st.region.text)}` : '',
     srcs.length ? `<p class="ps-src">출처 ${srcs.map(u => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(host(u))}</a>`).join('')}</p>` : '',
