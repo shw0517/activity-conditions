@@ -1,13 +1,13 @@
 // 안전 묶음(12-09): 긴급번호 · 작은 지도(장소 + 챔버·응급실·대피소…) · 시설 목록(주소·전화·길찾기·출처).
 // 자료: data/safety/p/<id>.json (tools/safety/build.py). 시설은 OpenStreetMap(© 기여자, ODbL) + 사람이 조사한 감압챔버.
 // 거리는 직선. 이동 시간은 출처가 있을 때만(손으로 넣은 지역 자료).
-import { navMenu } from './pointmeta.js?v=20261211011810';
-import { passportLine } from './advisory.js?v=20261211011810';
-import { mountMini } from './map.js?v=20261211011810';
+import { navMenu } from './pointmeta.js?v=20261211034235';
+import { passportLine } from './advisory.js?v=20261211034235';
+import { mountMini } from './map.js?v=20261211034235';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const icon = n => `<i class="ph ph-${n}" aria-hidden="true"></i>`;
-const BUILD = '20261211011810';   // tools/stamp.py 가 바꾼다
+const BUILD = '20261211034235';   // tools/stamp.py 가 바꾼다
 const ver = () => BUILD;
 
 export const SF_T = {
@@ -254,7 +254,7 @@ function pinImage(t) {
 }
 let globeData;
 export async function safetyGlobe(map, on, actIds) {
-  if (!on) { if (map.getLayer('sf-ic')) map.setLayoutProperty('sf-ic', 'visibility', 'none'); if (map.getLayer('sfg-c')) map.setLayoutProperty('sfg-c', 'visibility', 'none'); return; }
+  if (!on) { for (const id of ['sf-ic', 'sfg-c', 'sfg-cb', 'sf-apw', 'sf-apwb']) if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', 'none'); return; }
   const types = [...safeTypes(actIds || Object.keys(FOR_ACT))];
   if (!map.getSource('sf')) {
     globeData ||= fetch(`data/safety/globe.json?v=${ver()}`).then(r => r.json()).catch(() => ({ f: [] }));
@@ -277,7 +277,8 @@ export async function safetyGlobe(map, on, actIds) {
     map.__sfOpenIc = f => pop({ features: [f] });   // 누르기는 home.js 가 손가락 둘레로 가장 가까운 것을 골라 부른다(12-11: 핀을 정확히 못 누르면 둘레 땅이 찍히던 것)
     map.on('mouseenter', 'sf-ic', () => (map.getCanvas().style.cursor = 'pointer')); map.on('mouseleave', 'sf-ic', () => (map.getCanvas().style.cursor = ''));
   }
-  map.setFilter('sf-ic', ['in', ['get', 'k'], ['literal', types]]);
+  map.setFilter('sf-ic', ['in', ['get', 'k'], ['literal', types.filter(t => t !== 'ap')]]);   // 공항은 아래 전 세계 층(sf-apw)으로
+  airportsAll(map);
   map.setLayoutProperty('sf-ic', 'visibility', 'visible');
   globeAll(map);
 }
@@ -290,12 +291,17 @@ function globeAll(map) {
     map.addSource('sfg', { type: 'geojson', data: fc() });
     for (const t of ['er', 'hos']) if (!map.hasImage(`sf-${t}`)) map.addImage(`sf-${t}`, pinImage(t), { pixelRatio: 2 });
     // 12-11: 근처 병원도 점 대신 같은 십자(작게). 우리 장소에 붙은 병원(sf-ic)은 크게, 나머지는 작게, 큰 병원은 그 사이
-    map.addLayer({ id: 'sfg-c', type: 'symbol', source: 'sfg', minzoom: 6, layout: {
+    // 12-11 사용자: 확대 6~9 에서는 응급실·큰 병원만(sfg-cb), 10 이상에서 전부(sfg-c)
+    map.addLayer({ id: 'sfg-cb', type: 'symbol', source: 'sfg', minzoom: 6, maxzoom: 10, filter: ['any', ['==', ['get', 't'], 'er'], ['!=', ['get', 'b'], '']], layout: {
+      'icon-image': ['match', ['get', 't'], 'er', 'sf-er', 'sf-hos'],
+      'icon-size': ['interpolate', ['linear'], ['zoom'], 6, ['case', ['!=', ['get', 'b'], ''], 0.24, 0.18], 10, ['case', ['!=', ['get', 'b'], ''], 0.38, 0.3]],
+      'icon-allow-overlap': true, 'icon-ignore-placement': true } }, map.getLayer('sf-ic') ? 'sf-ic' : undefined);
+    map.addLayer({ id: 'sfg-c', type: 'symbol', source: 'sfg', minzoom: 10, layout: {
       'icon-image': ['match', ['get', 't'], 'er', 'sf-er', 'sf-hos'],
       'icon-size': ['interpolate', ['linear'], ['zoom'], 6, ['case', ['!=', ['get', 'b'], ''], 0.24, 0.18], 11, ['case', ['!=', ['get', 'b'], ''], 0.42, 0.32]],
       'icon-allow-overlap': true, 'icon-ignore-placement': true, 'symbol-sort-key': ['case', ['!=', ['get', 'b'], ''], 2, ['==', ['get', 't'], 'er'], 1, 0] } }, map.getLayer('sf-ic') ? 'sf-ic' : undefined);
   }
-  map.setLayoutProperty('sfg-c', 'visibility', 'visible');
+  map.setLayoutProperty('sfg-c', 'visibility', 'visible'); if (map.getLayer('sfg-cb')) map.setLayoutProperty('sfg-cb', 'visibility', 'visible');
   const load = async () => {
     if (!map.getLayer('sfg-c') || map.getLayoutProperty('sfg-c', 'visibility') === 'none' || map.getZoom() < 6) return;
     const b = map.getBounds(), s = Math.floor(b.getSouth() / 2), n = Math.floor(b.getNorth() / 2), w = Math.floor(b.getWest() / 2), e = Math.floor(b.getEast() / 2);
@@ -322,7 +328,7 @@ function globeAll(map) {
 
 // 손가락 둘레(폰 22px, PC 14px) 안의 가장 가까운 안전 시설(큰 핀·작은 십자 모두). home.js 지도 누르기에서 장소 점과 거리를 비교해 쓴다
 export function sfHit(map, pt, r) {
-  const L = ['sf-ic', 'sfg-c'].filter(id => map.getLayer(id) && map.getLayoutProperty(id, 'visibility') !== 'none');
+  const L = ['sf-ic', 'sfg-c', 'sfg-cb', 'sf-apw', 'sf-apwb'].filter(id => map.getLayer(id) && map.getLayoutProperty(id, 'visibility') !== 'none');
   if (!L.length) return null;
   let best = null;
   for (const f of map.queryRenderedFeatures([[pt.x - r, pt.y - r], [pt.x + r, pt.y + r]], { layers: L })) {
@@ -331,4 +337,27 @@ export function sfHit(map, pt, r) {
   }
   return best;
 }
-export const sfOpen = (map, h) => (h.big ? map.__sfOpenIc?.(h.f) : map.__sfOpenAll?.(h.f));
+export const sfOpen = (map, h) => (h.f.layer.id.startsWith('sf-apw') ? map.__sfOpenAp?.(h.f) : h.big ? map.__sfOpenIc?.(h.f) : map.__sfOpenAll?.(h.f));
+
+// 전 세계 정기편 공항(12-11 사용자 승인): data/safety/airports.json = [경도, 위도, 이름, IATA, 도시, 대형]. 대형은 멀리서도(2.5~), 나머지는 확대 6 이상
+let apData;
+async function airportsAll(map) {
+  if (!map.getSource('sfa')) {
+    apData ||= fetch(`data/safety/airports.json?v=${ver()}`).then(r => r.json()).catch(() => ({ f: [] }));
+    const d = await apData; if (map.getSource('sfa')) return airportsAll(map);
+    map.addSource('sfa', { type: 'geojson', data: { type: 'FeatureCollection', features: d.f.map(([lon, lat, n, i, c, b]) => ({ type: 'Feature', geometry: { type: 'Point', coordinates: [lon, lat] }, properties: { n, i, c, b } })) } });
+    if (!map.hasImage('sf-ap')) map.addImage('sf-ap', pinImage('ap'), { pixelRatio: 2 });
+    const apLayout = big => ({ 'icon-image': 'sf-ap', 'icon-size': ['interpolate', ['linear'], ['zoom'], 2.5, big ? 0.26 : 0.2, 9, big ? 0.5 : 0.38], 'icon-allow-overlap': true, 'icon-ignore-placement': true });
+    map.addLayer({ id: 'sf-apw', type: 'symbol', source: 'sfa', minzoom: 6, filter: ['==', ['get', 'b'], 0], layout: apLayout(false) });
+    map.addLayer({ id: 'sf-apwb', type: 'symbol', source: 'sfa', minzoom: 2.5, filter: ['==', ['get', 'b'], 1], layout: apLayout(true) });
+    map.__sfOpenAp = f => {
+      const pr = f.properties, [lon, lat] = f.geometry.coordinates;
+      const el = document.createElement('div'); el.className = 'sf-pop';
+      el.innerHTML = `<small style="--c:${SF_T.ap.c}"><i></i>${SF_T.ap.n} · 정기편${pr.b ? ' · 대형 국제공항' : ''}</small><b>${esc(pr.n)} (${esc(pr.i)})</b>${pr.c ? `<span data-noi18n>${esc(pr.c)}</span>` : ''}<div class="sf-b">${navMenu({ name: pr.n, lat, lon })}</div>`;
+      map.__sfPop?.remove();
+      const pp = new window.maplibregl.Popup({ closeButton: true, maxWidth: '260px', className: 'h2-popup', offset: 10, anchor: 'bottom' }).setLngLat([lon, lat]).setDOMContent(el).addTo(map);
+      map.__sfPop = pp; pp.on('close', () => setTimeout(() => { if (map.__sfPop === pp) map.__sfPop = null; }, 0));
+    };
+  }
+  for (const id of ['sf-apw', 'sf-apwb']) map.setLayoutProperty(id, 'visibility', 'visible');
+}
