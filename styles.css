@@ -2466,3 +2466,34 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .sf-leg .sf-leg-n { flex-basis: 100%; color: var(--fg-3); font-size: 11px; }
 
 .tg-mt { color: var(--fg-3); font-size: var(--fs-xs, 12px); margin-right: auto; align-self: center; }
+
+/* 여행경보 띠(12-10, 시안 v3): 제목 한 줄 + 펼치기 */
+.adv-wrap { display: grid; gap: 6px; margin: 8px 0 10px; }
+.adv { border-radius: 9px; border: 1px solid; font-size: var(--fs-sm, 13px); }
+.adv summary { display: flex; align-items: center; gap: 7px; padding: 7px 10px; cursor: pointer; list-style: none; font-weight: 600; }
+.adv summary::-webkit-details-marker { display: none; }
+.adv summary > span { flex: 1; min-width: 0; }
+.adv summary .ph-caret-down { opacity: .75; transition: transform .2s; }
+.adv[open] summary .ph-caret-down { transform: rotate(180deg); }
+.adv-b { padding: 0 10px 9px; font-size: var(--fs-xs, 12px); line-height: 1.6; }
+.adv-b p { margin: 4px 0; }
+.adv-b a { color: inherit; }
+.adv-r { display: flex; justify-content: space-between; gap: 10px; border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent); padding: 3px 0; }
+.adv-h { opacity: .8; margin-top: 8px !important; }
+.adv-who { opacity: .85; border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent); padding-top: 5px; }
+.adv.red { background: color-mix(in srgb, #e5484d 14%, var(--surface)); border-color: color-mix(in srgb, #e5484d 45%, transparent); color: color-mix(in srgb, #e5484d 75%, var(--fg)); }
+.adv.amb { background: color-mix(in srgb, #f5a524 13%, var(--surface)); border-color: color-mix(in srgb, #f5a524 45%, transparent); color: color-mix(in srgb, #c27c0e 70%, var(--fg)); }
+.adv.gry { background: var(--surface-2); border-color: var(--line); color: var(--fg-2); }
+.adv-ask { display: flex; align-items: center; gap: 7px; margin: 0; padding: 6px 10px; border-radius: 9px; font-size: var(--fs-xs, 12px); background: color-mix(in srgb, #3b82f6 12%, var(--surface)); color: color-mix(in srgb, #3b82f6 70%, var(--fg)); }
+.adv-ask span { flex: 1; }
+.pass-pop { position: fixed; inset: 0; z-index: 9999; background: rgba(0, 0, 0, .5); display: grid; place-items: center; padding: 16px; }
+.pass-card { position: relative; width: min(420px, 100%); background: var(--surface); color: var(--fg); border: 1px solid var(--line); border-radius: 14px; padding: 18px 18px 14px; }
+.pass-card h3 { margin: 0 28px 4px 0; font-size: 16px; }
+.pass-card p { margin: 0 0 12px; font-size: 13px; color: var(--fg-2); }
+.pass-card small { display: block; margin-top: 12px; font-size: 11.5px; color: var(--fg-3); line-height: 1.5; }
+.pass-x { position: absolute; top: 10px; right: 10px; background: none; border: 0; color: var(--fg-2); font-size: 18px; cursor: pointer; }
+.pass-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.pass-chips button { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface-2); color: var(--fg); font-size: 13px; cursor: pointer; }
+.pass-chips button.on { border-color: var(--accent); color: var(--accent); }
+.pass-sel { display: grid; gap: 4px; margin-top: 12px; font-size: 12px; color: var(--fg-2); }
+.pass-sel select { padding: 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface-2); color: var(--fg); font-size: 14px; }

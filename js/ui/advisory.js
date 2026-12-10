@@ -1,0 +1,110 @@
+// 여행경보 띠(12-10 사용자와 정함, 시안 v3): 띠마다 제목 한 줄만, 누르면 설명이 펼쳐진다.
+// 자료: data/advisory.json (tools/advisory/fetch.py, 정부 공식 공개 자료만). 단계는 1~4로 맞춤, part = 나라 일부 지역만.
+// 기준 = 보는 사람의 '여권 국가'(설정·기기에 저장). 공식 경보를 내는 정부는 그 경보를, 안 내는 나라는 '공개 경보 없음' + 다른 나라 참고.
+// 여러 정부(3곳 이상)가 나라 전체를 최고 단계로 두면 판정 대신 정보만(noJudge 의 advStop).
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const BUILD = '20261210123449';   // tools/stamp.py 가 바꾼다
+const icon = n => `<i class="ph ph-${n}" aria-hidden="true"></i>`;
+
+export const GOV = {
+  KR: { n: '한국 외교부', lv: ['', '여행유의', '여행자제', '출국권고', '여행금지'], src: 'https://www.0404.go.kr/' },
+  US: { n: '미국 국무부', lv: ['', '1단계', '2단계 주의 강화', '3단계 여행 재고', '4단계 여행 금지 권고'], src: 'https://travel.state.gov/' },
+  GB: { n: '영국 외무부', lv: ['', '경보 없음', '주의', '필수 외 여행 자제', '모든 여행 자제'], src: 'https://www.gov.uk/foreign-travel-advice' },
+  CA: { n: '캐나다 정부', lv: ['', '일반 주의', '높은 주의', '불필요한 여행 자제', '모든 여행 자제'], src: 'https://travel.gc.ca/' },
+  DE: { n: '독일 외무부', lv: ['', '안내', '안내', '안전 경고', '여행 경고'], src: 'https://www.auswaertiges-amt.de/' },
+  JP: { n: '일본 외무성', lv: ['', '위험 정보 없음', '레벨 1', '레벨 2', '레벨 3 이상'], src: 'https://www.anzen.mofa.go.jp/' },
+};
+// 여권은 따로 없는 지역 → 그 여권 국가로(퀴라소=네덜란드 등)
+const PASS_ALIAS = { CW: 'NL', AW: 'NL', SX: 'NL', BQ: 'NL', HK: 'CN', MO: 'CN', GU: 'US', PR: 'US', MP: 'US', VI: 'US', AS: 'US', RE: 'FR', PF: 'FR', NC: 'FR', GP: 'FR', MQ: 'FR', GF: 'FR', YT: 'FR', GL: 'DK', FO: 'DK', KY: 'GB', BM: 'GB', GI: 'GB', VG: 'GB' };
+const ALL = 'AD AE AF AG AL AM AO AR AT AU AZ BA BB BD BE BF BG BH BI BJ BN BO BR BS BT BW BY BZ CA CD CF CG CH CI CL CM CN CO CR CU CV CY CZ DE DJ DK DM DO DZ EC EE EG ER ES ET FI FJ FM FR GA GB GD GE GH GM GN GQ GR GT GW GY HN HR HT HU ID IE IL IN IQ IR IS IT JM JO JP KE KG KH KI KM KN KP KR KW KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MG MH MK ML MM MN MR MT MU MV MW MX MY MZ NA NE NG NI NL NO NP NR NZ OM PA PE PG PH PK PL PS PT PW PY QA RO RS RU RW SA SB SC SD SE SG SI SK SL SM SN SO SR SS ST SV SY SZ TD TG TH TJ TL TM TN TO TR TT TV TW TZ UA UG US UY UZ VA VC VE VN VU WS XK YE ZA ZM ZW CW AW HK MO GU PR RE PF KY BM'.split(' ');
+
+let dataP;
+export const advisoryData = () => (dataP ||= fetch(`data/advisory.json?v=${BUILD}-${new Date().toISOString().slice(0, 10)}`).then(r => (r.ok ? r.json() : null)).catch(() => null));
+
+const lang = () => window.__lang || 'ko';
+const cname = cc => { try { return new Intl.DisplayNames([lang()], { type: 'region' }).of(cc) || cc; } catch { return cc; } };
+export function passport() {
+  let v = null; try { v = localStorage.getItem('ac:passport'); } catch { /* */ }
+  if (v) return v === '-' ? null : v;
+  return { ko: 'KR', ja: 'JP' }[lang()] || null;   // 영어·스페인어·중국어는 짐작하지 않는다(쓰는 나라가 여럿)
+}
+const chosen = () => { try { return !!localStorage.getItem('ac:passport'); } catch { return false; } };
+export function setPassport(cc) { try { localStorage.setItem('ac:passport', cc || '-'); } catch { /* */ } dispatchEvent(new Event('gonogo:passport')); }
+
+const isoOf = (d, p) => d?.r?.[p.region] || null;
+// 여러 정부 공통 최고 단계(나라 전체): 3곳 이상
+export const stopCount = (d, iso) => Object.values(d?.c?.[iso] || {}).filter(v => v[0] === 4 && !v[1]).length;
+export async function markStops(places) {
+  const d = await advisoryData(); if (!d) return;
+  for (const p of places) { const iso = isoOf(d, p); if (iso && stopCount(d, iso) >= 3) p.advStop = 1; }
+}
+
+const lvTxt = (g, v) => `${v[1] ? '일부 지역 ' : ''}${GOV[g].lv[v[0]] || ''}`;
+const others = (row, skip) => Object.entries(row).filter(([g, v]) => g !== skip && v[0] >= 3).sort((a, b) => b[1][0] - a[1][0]);
+const refRows = list => list.map(([g, v]) => `<span class="adv-r"><span>${esc(GOV[g].n)}</span><span><a href="${esc(v[2] || GOV[g].src)}" target="_blank" rel="noopener">${esc(lvTxt(g, v))}</a></span></span>`).join('');
+const band = (cls, ic, title, body) => `<details class="adv ${cls}"><summary>${icon(ic)}<span>${title}</span>${icon('caret-down')}</summary><div class="adv-b">${body}</div></details>`;
+
+export async function advisoryHtml(p) {
+  const d = await advisoryData(); if (!d || !p?.region) return '';
+  const iso = isoOf(d, p), row = d.c?.[iso]; if (!row) return '';
+  const pp = passport(), gov = pp && (GOV[pp] ? pp : GOV[PASS_ALIAS[pp]] ? PASS_ALIAS[pp] : null);
+  const mine = gov && gov !== iso ? row[gov] : null;
+  const hi = others(row, null), stop = stopCount(d, iso) >= 3;
+  if (!stop && !hi.length && !(mine && mine[0] >= 3)) return '';   // 높은 경보가 없으면 아무것도 붙이지 않는다
+  const whose = `<p class="adv-who"><span>경보 기준: ${pp ? esc(cname(pp)) + ' 여권' : '여권 국가 고르지 않음'}</span> · <button type="button" class="linkish" data-pass>바꾸기</button></p>`;
+  const out = [];
+  if (stop) out.push(band('red', 'prohibit', '여러 나라 정부: 모든 여행 자제 권고',
+    `<p>여러 나라 정부가 나라 전체에 최고 단계 경보를 낸 곳입니다. 이곳은 판정 대신 정보만 보여 드립니다.</p>${refRows(hi)}`));
+  if (mine && mine[0] >= 3 && gov !== iso) {
+    const red = mine[0] === 4 && !mine[1];
+    const law = gov === 'KR' && mine[0] === 4 ? (mine[1] ? '<p>여행금지 지역에 허가 없이 들어가면 여권법에 따라 처벌될 수 있습니다.</p>' : '<p>허가 없이 방문하면 여권법에 따라 처벌될 수 있습니다.</p>') : mine[0] === 4 ? '<p>법적 금지가 아닌 정부 권고입니다. 현지에서 영사 도움을 받기 어려울 수 있습니다.</p>' : '';
+    const part = mine[1] ? '<p>나라 일부 지역에만 해당하는 경보입니다. 이 포인트가 그 지역에 드는지 공식 안내에서 확인하십시오.</p>' : '';
+    out.push(band(red ? 'red' : 'amb', red ? 'prohibit' : 'warning', `${esc(GOV[gov].n)}: ${esc(lvTxt(gov, mine))}`,
+      `${law}${part}<p><a href="${esc(mine[2] || GOV[gov].src)}" target="_blank" rel="noopener">${esc(GOV[gov].n)} 안내 보기</a></p>${others(row, gov).length ? `<p class="adv-h">다른 나라 기준</p>${refRows(others(row, gov))}` : ''}${whose}`));
+  } else if (gov && !row[gov] && gov !== iso && hi.length) {   // 그 정부 자료를 아직 못 받음(한국 외교부: 공공데이터 활용신청 전)
+    out.push(band('gry', 'info', `${esc(GOV[gov].n)} 경보는 공식 사이트에서 확인`,
+      `<p><span>${esc(GOV[gov].n)} 경보는 아직 자동으로 받아 오지 못합니다.</span> <a href="${esc(GOV[gov].src)}" target="_blank" rel="noopener">공식 사이트</a><span>에서 확인하십시오. 아래는 참고용 다른 나라 기준입니다.</span></p>${refRows(hi)}${whose}`));
+  } else if (pp && !gov && hi.length) {
+    out.push(band('gry', 'info', `${esc(cname(pp))} 정부: 공개 여행경보 없음`,
+      `<p>이 여권 국가 정부는 공개 여행경보를 내지 않습니다. 출발 전 자국 외교부·대사관에 확인하십시오. 아래는 참고용 다른 나라 기준입니다.</p>${refRows(hi)}${whose}`));
+  } else if (!pp && hi.length && !stop) {
+    out.push(band('amb', 'warning', '여러 나라 정부의 여행경보가 있는 곳',
+      `${refRows(hi)}${whose}`));
+  }
+  if (!pp && !chosen()) out.push(`<p class="adv-ask">${icon('identification-card')}<span>여권 국가를 고르면 그 나라 정부 기준으로 보여 드려요</span><button type="button" class="linkish" data-pass>고르기</button></p>`);
+  return out.length ? `<div class="adv-wrap">${out.join('')}</div>` : '';
+}
+
+// 컨테이너 안 기준 요소 뒤에 띠를 붙인다. 여권을 바꾸면 다시 그린다
+export function mountAdvisory(box, p, afterSel) {
+  const put = () => advisoryHtml(p).then(h => {
+    if (!box.isConnected) return;
+    box.querySelector('.adv-wrap')?.remove();
+    const at = box.querySelector(afterSel); if (!h || !at) return;
+    at.insertAdjacentHTML('afterend', h);
+    box.querySelectorAll('.adv-wrap [data-pass]').forEach(b => b.onclick = e => { e.preventDefault(); e.stopPropagation(); openPassport(); });
+  });
+  put();
+  const on = () => { if (!box.isConnected) return removeEventListener('gonogo:passport', on); put(); };
+  addEventListener('gonogo:passport', on);
+}
+
+// 여권 고르기(시안 11): 자주 쓰는 6곳 + 다른 나라·지역(그 언어로 나라 이름)
+export function openPassport() {
+  document.querySelector('.pass-pop')?.remove();
+  const cur = passport();
+  const top = ['KR', 'US', 'GB', 'JP', 'CA', 'DE'];
+  const opts = ALL.map(cc => [cc, cname(cc)]).sort((a, b) => a[1].localeCompare(b[1], lang()));
+  const el = document.createElement('div'); el.className = 'pass-pop'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', '여권 국가 고르기');
+  el.innerHTML = `<div class="pass-card"><button type="button" class="pass-x" aria-label="닫기">${icon('x')}</button>
+    <h3>어느 나라 여권 기준으로 볼까요?</h3><p>그 나라 정부가 낸 여행경보를 보여 드려요. 이 기기에 저장됩니다.</p>
+    <div class="pass-chips">${top.map(cc => `<button type="button" data-cc="${cc}" class="${cur === cc ? 'on' : ''}">${esc(cname(cc))}</button>`).join('')}</div>
+    <label class="pass-sel"><span>다른 나라·지역</span><select data-noi18n><option value="">고르기</option>${opts.map(([cc, n]) => `<option value="${cc}" ${cur === cc && !top.includes(cc) ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></label>
+    <small>공식 경보를 내는 정부(한국·미국·영국·일본·캐나다·독일)는 그 경보를, 그 밖의 나라는 '공개 경보 없음'과 다른 나라 기준을 보여 드려요. 퀴라소·홍콩 같은 지역은 해당 여권 국가로 이어집니다.</small></div>`;
+  const close = () => el.remove();
+  el.onclick = e => { if (e.target === el) close(); };
+  el.querySelector('.pass-x').onclick = close;
+  el.querySelectorAll('[data-cc]').forEach(b => b.onclick = () => { setPassport(b.dataset.cc); close(); });
+  el.querySelector('select').onchange = e => { if (e.target.value) { setPassport(e.target.value); close(); } };
+  document.body.append(el);
+}

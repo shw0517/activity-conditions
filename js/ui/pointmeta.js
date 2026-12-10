@@ -16,7 +16,7 @@ export const SRC = {
 const srcPill = (p, kind) => { const s = SRC[kind]; if (!s) return '';
   return `<span class="mp-src has-co"><button type="button" class="mp src-${esc(kind)}" data-co aria-label="출처 ${s[0]}, 설명 보기">${s[0]}</button><span class="cpop src-pop" role="note"><span><b>출처: ${s[0]}</b><small>${s[1]}</small></span><a href="#/sources/${encodeURIComponent(p.id)}">출처 모두 보기 ›</a></span></span>`; };
 export const STATUS = { banned: '금지', closed: '폐업', suspended: '일시 중단', restricted: '제한' };
-export const noJudge = p => ['banned', 'closed', 'suspended'].includes(p?.status?.type);
+export const noJudge = p => ['banned', 'closed', 'suspended'].includes(p?.status?.type) || !!p?.advStop;   // advStop: 여러 나라 정부가 나라 전체 최고 단계(advisory.js)
 
 // 이름 옆 작은 표식들(등급·일대·대략 위치). 아무것도 없으면 빈 문자열.
 // 누르면 설명 카드가 뜨는 작은 표시(출처·위치·상태 공통 모양)
