@@ -10086,7 +10086,9 @@
    "Ayers Rock",
    "울룰루",
    "에어즈록",
-   "울루루 은하수"
+   "울루루 은하수",
+   "Uluṟu",
+   "Uluru climb"
   ],
   "region": "호주",
   "area": "노던 테리토리",
@@ -10094,10 +10096,12 @@
   "lon": 131.03611,
   "sea": false,
   "acts": [
-   "astrophoto"
+   "astrophoto",
+   "hike"
   ],
   "acts_src": {
-   "astrophoto": "https://parksaustralia.gov.au/uluru/do/photography"
+   "astrophoto": "https://parksaustralia.gov.au/uluru/do/photography",
+   "hike": "https://uluru.gov.au/discover/history/uluru-climb-closure"
   },
   "rules": [
    {
@@ -10114,12 +10118,28 @@
     "kind": "other",
     "text": "아난구 성지: 일부 구역은 촬영 금지·자제 요청",
     "src": "https://parksaustralia.gov.au/uluru/do/photography"
+   },
+   {
+    "kind": "entry",
+    "text": "2019년 10월 26일부터 정상 등반 영구 폐쇄, 오르면 환경보호·생물다양성법(EPBC) 위반으로 벌금",
+    "src": "https://uluru.gov.au/discover/history/uluru-climb-closure"
    }
   ],
   "note": "울루루 실루엣과 은하수를 담는 호주 대표 별 사진",
   "coord_src": "https://www.wikidata.org/wiki/Q33910",
   "coord_note": null,
-  "src": "https://www.wikidata.org/wiki/Q33910"
+  "src": "https://www.wikidata.org/wiki/Q33910",
+  "tier": 1,
+  "tier_src": [
+   "https://uluru.gov.au/discover/history/uluru-climb-closure",
+   "https://uluru.gov.au/news/uluru-climb-close-2019"
+  ],
+  "status": {
+   "type": "banned",
+   "since": "2019-10",
+   "reason": "원주민 아난구의 신성한 땅이라 공원 이사회가 2017년 만장일치로 등반 금지를 의결, 2019년 10월 26일 발효",
+   "src": "https://uluru.gov.au/news/uluru-climb-close-2019"
+  }
  },
  {
   "id": "valle-de-la-luna",
@@ -29007,5 +29027,1397 @@
   "note": "1941년 12월 7일 가라앉은 전함. 물 위 하얀 기념관 바로 아래에 배가 있음",
   "coord_src": "위키백과 USS Arizona 문서 좌표(출처 약함, NPS 숫자로는 확인 못 함)",
   "src": "위키백과 USS Arizona 문서 좌표(출처 약함, NPS 숫자로는 확인 못 함)"
+ },
+ {
+  "id": "surtsey",
+  "name": "수르트세이 섬 (Surtsey)",
+  "aliases": [
+   "Surtsey",
+   "Surtsey Island",
+   "Surtsey Nature Reserve"
+  ],
+  "region": "아이슬란드",
+  "area": "남부 · 웨스트만 제도 남서쪽 바다",
+  "lat": 63.29981,
+  "lon": -20.61209,
+  "sea": true,
+  "kind": "area",
+  "radius_km": 3,
+  "acts": [
+   "aviation"
+  ],
+  "acts_src": {
+   "aviation": "https://whc.unesco.org/uploads/nominations/1267.pdf"
+  },
+  "tier": 1,
+  "tier_src": [
+   "https://whc.unesco.org/uploads/nominations/1267.pdf",
+   "https://worldheritageoutlook.iucn.org/explore-sites/surtsey",
+   "https://map.navigatormap.org/site-detail?site_id=16431"
+  ],
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "상륙과 섬 둘레 잠수는 연구·관련 활동에 한해 환경청 서면 허가가 있어야 가능",
+    "src": "https://map.navigatormap.org/site-detail?site_id=16431"
+   },
+   {
+    "kind": "entry",
+    "text": "관광객 상륙 불가, 보호구역 안 보트 통항과 하늘에서 내려다보기는 허용",
+    "src": "https://worldheritageoutlook.iucn.org/explore-sites/surtsey"
+   },
+   {
+    "kind": "safety",
+    "text": "허가 방문은 연 1~3회, 한 번에 10~12명까지",
+    "src": "https://worldheritageoutlook.iucn.org/explore-sites/surtsey"
+   }
+  ],
+  "status": {
+   "type": "banned",
+   "since": "1965",
+   "reason": "분출이 한창이던 1965년 자연보호구역이 되어 일반인 상륙·잠수가 금지됨. 연구자만 허가를 받아 들어감",
+   "src": "https://whc.unesco.org/uploads/nominations/1267.pdf"
+  },
+  "note": "1963년 바다에서 솟아난 화산섬. 하늘에서 내려다보는 관광 비행만 가능",
+  "coord_src": "원자료 좌표(위키백과) https://en.wikipedia.org/wiki/Surtsey, 보호구역 중심 어림",
+  "coord_note": "원래 좌표(63.3030, -20.6050)가 육지라 0.5km 떨어진 바다 쪽으로 자동 보정(대략 위치)",
+  "approx": true,
+  "nogo": true,
+  "nogo_kind": "금지",
+  "hook": "1963년 바다 위로 솟은 새 섬, 그러나 연구자 말고는 아무도 발을 디딜 수 없습니다.",
+  "alt": {
+   "name": "베스트만누에이야르 보트 투어와 레이캬비크 관광 비행",
+   "reason": "섬에 내리지 않고도 보호구역 밖 120m 거리에서 보트로 돌아보거나 경비행기로 웨스트만 제도 전체와 함께 내려다볼 수 있습니다",
+   "src": "https://www.atlasiceland.com/guides/surtsey-born-from-the-sea"
+  },
+  "src": "원자료 좌표(위키백과) https://en.wikipedia.org/wiki/Surtsey, 보호구역 중심 어림"
+ },
+ {
+  "id": "mount-kailash",
+  "name": "카일라스 산 정상 (Mount Kailash)",
+  "aliases": [
+   "Mount Kailash",
+   "Kailash",
+   "Kang Rinpoche",
+   "Gang Rinpoche"
+  ],
+  "region": "중국",
+  "area": "티베트 자치구 아리 지구",
+  "lat": 31.0667,
+  "lon": 81.3125,
+  "sea": false,
+  "kind": "point",
+  "radius_km": 0,
+  "acts": [
+   "hike"
+  ],
+  "acts_src": {
+   "hike": "https://www.nationalgeographic.com/adventure/article/worlds-best-grail-trails"
+  },
+  "tier": 2,
+  "tier_src": [
+   "https://www.nationalgeographic.com/adventure/article/worlds-best-grail-trails",
+   "https://www.worldatlas.com/articles/the-forbidden-mountains-of-the-world.html",
+   "https://spectator.com/article/are-there-any-mountains-left-unclimbed"
+  ],
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "정상 등반은 허가되지 않음. 산 둘레를 도는 순례(코라)만 이어짐",
+    "src": "https://www.worldatlas.com/articles/the-forbidden-mountains-of-the-world.html"
+   },
+   {
+    "kind": "permit",
+    "text": "인도발 카일라스·마나사로바르 순례는 정부 선발제(2025년 신청 약 5,000명 중 750명 선발, 약 6년 만에 재개)",
+    "src": "https://www.thehindu.com/news/national/kailash-manasarovar-yatra-pilgrims-progress/article69773134.ece"
+   }
+  ],
+  "status": {
+   "type": "banned",
+   "since": "2001",
+   "reason": "힌두교·불교·자이나교·뵌교의 성산이라 중국이 등반을 허가하지 않음. 2001년 스페인 팀 신청도 거절",
+   "src": "https://spectator.com/article/are-there-any-mountains-left-unclimbed"
+  },
+  "note": "기록상 한 번도 오른 사람이 없는 6,638m 성산. 둘레 순례길이 트레킹 코스",
+  "coord_src": "원자료 좌표(위키백과) https://en.wikipedia.org/wiki/Mount_Kailash",
+  "nogo": true,
+  "nogo_kind": "미답",
+  "hook": "기록상 아직 아무도 오르지 못한 6,638m 성산입니다.",
+  "alt": {
+   "name": "카일라스 코라(순례 순환길) 트레킹",
+   "reason": "산을 오르는 대신 약 32마일(약 51km) 순환길을 걷습니다. 오체투지로 도는 순례자와 함께 북벽을 가까이서 봅니다",
+   "src": "https://www.nationalgeographic.com/adventure/article/worlds-best-grail-trails"
+  },
+  "src": "원자료 좌표(위키백과) https://en.wikipedia.org/wiki/Mount_Kailash"
+ },
+ {
+  "id": "gangkhar-puensum",
+  "name": "강카르 푸엔섬 (Gangkhar Puensum)",
+  "aliases": [
+   "Gangkhar Puensum",
+   "Gangkar Punsum",
+   "Gankar Punsum",
+   "Kangkar Punsum"
+  ],
+  "region": "부탄",
+  "area": "부탄 · 티베트 국경 히말라야",
+  "lat": 28.0483,
+  "lon": 90.4542,
+  "sea": false,
+  "kind": "point",
+  "radius_km": 0,
+  "acts": [
+   "hike"
+  ],
+  "acts_src": {
+   "hike": "https://www.bbc.com/future/article/20140703-the-last-mountains-to-climb"
+  },
+  "tier": 2,
+  "tier_src": [
+   "https://www.bbc.com/future/article/20140703-the-last-mountains-to-climb",
+   "https://jac.or.jp/english/images/vol13/JAPANESE%20ALPINE%20NEWS%20Vol13-2.pdf",
+   "https://www.mentalfloss.com/geography/mountains-you-cant-climb"
+  ],
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "부탄에서는 6,000m 이상 봉우리 등반이 1994년부터, 모든 등반이 2003년부터 금지",
+    "src": "https://jac.or.jp/english/images/vol13/JAPANESE%20ALPINE%20NEWS%20Vol13-2.pdf"
+   }
+  ],
+  "status": {
+   "type": "banned",
+   "since": "2003",
+   "reason": "1994년 현지 정신 신앙을 존중해 6,000m 이상 등반을 금지, 2003년부터 모든 등반 금지. 국경에 걸쳐 중국 쪽 허가도 정치 문제로 막힘",
+   "src": "https://jac.or.jp/english/images/vol13/JAPANESE%20ALPINE%20NEWS%20Vol13-2.pdf"
+  },
+  "note": "해발 7,570m, 세계에서 가장 높은 미등정봉",
+  "coord_src": "원자료 좌표(위키백과) https://en.wikipedia.org/wiki/Gangkhar_Puensum",
+  "nogo": true,
+  "nogo_kind": "미답",
+  "hook": "세계에서 가장 높은 미등정 산, 올라갈 수 없어서 남은 산입니다.",
+  "alt": {
+   "name": "도추 라 고개·고푸 라 고개에서 조망",
+   "reason": "부탄 도로의 고개에서 눈 덮인 능선으로 솟은 강카르 푸엔섬을 멀리서 볼 수 있습니다",
+   "src": "https://commons.wikimedia.org/wiki/File:Gangkhar_puensum_landscape.JPG"
+  },
+  "src": "원자료 좌표(위키백과) https://en.wikipedia.org/wiki/Gangkhar_Puensum"
+ },
+ {
+  "id": "okinoshima",
+  "name": "오키노시마 (沖ノ島, Okinoshima)",
+  "aliases": [
+   "Okinoshima",
+   "Okinoshima Munakata",
+   "沖ノ島",
+   "沖津宮"
+  ],
+  "region": "일본",
+  "area": "후쿠오카현 무나카타 앞바다 · 겐카이나다",
+  "lat": 34.24191,
+  "lon": 130.10915,
+  "sea": true,
+  "kind": "area",
+  "radius_km": 4,
+  "acts": [
+   "scuba",
+   "fishing"
+  ],
+  "acts_src": {
+   "scuba": "https://stingraydiving.jp/okinoshima",
+   "fishing": "https://genkainada.jp/1040"
+  },
+  "tier": 1,
+  "tier_src": [
+   "https://stingraydiving.jp/okinoshima",
+   "https://oceana.ne.jp/dive_in_japan_05",
+   "https://genkainada.jp/1040",
+   "https://whc.unesco.org/document/155962",
+   "https://en.wikipedia.org/wiki/Okinoshima_(Fukuoka)"
+  ],
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "섬 상륙은 신관·연구자 등 소수만 가능, 여성 상륙 불가. 어부도 항구까지만 쓰고 섬 안으로는 들어가지 않음",
+    "src": "https://en.wikipedia.org/wiki/Okinoshima_(Fukuoka)"
+   },
+   {
+    "kind": "diving",
+    "text": "업체 안내: 섬에 내리지 않고 배 위에서 참배한 뒤 보트 드리프트 다이빙(오전 2회·오후 1회)",
+    "src": "https://stingraydiving.jp/okinoshima"
+   },
+   {
+    "kind": "safety",
+    "text": "후쿠오카에서 배로 편도 약 80분, 흐름이 있는 드리프트 다이빙이라 어느 정도 경력 필요",
+    "src": "https://oceana.ne.jp/dive_in_japan_05"
+   },
+   {
+    "kind": "entry",
+    "text": "섬에서 아무것도 가져갈 수 없고 본 것을 말해서도 안 됨",
+    "src": "https://whc.unesco.org/document/155962"
+   }
+  ],
+  "status": {
+   "type": "banned",
+   "since": "고대부터(2017 이후 연 1회 참배도 중단)",
+   "reason": "섬 전체가 무나카타 대사 오키쓰미야의 신체로 여겨져 일반인 상륙 금지. 연 1회 남성 200명이 오르던 대제도 2017년 세계유산 등재 뒤 중단",
+   "src": "https://en.wikipedia.org/wiki/Okinoshima_(Fukuoka)"
+  },
+  "note": "신의 섬이라 오를 수 없지만 둘레 바다는 이사키 떼와 수직 절벽으로 유명한 다이빙·낚시 포인트",
+  "coord_src": "원자료 좌표(위키백과) https://en.wikipedia.org/wiki/Okinoshima_(Fukuoka)",
+  "coord_note": "원래 좌표(34.2451, 130.1053)가 육지라 0.5km 떨어진 바다 쪽으로 자동 보정(대략 위치)",
+  "approx": true,
+  "nogo": true,
+  "nogo_kind": "금지",
+  "hook": "섬 전체가 신으로 여겨져 오를 수 없고, 다이버와 낚시꾼은 배 위에서 바다만 만납니다.",
+  "alt": {
+   "name": "이키·오로노시마 다이빙(같은 업체 코스)",
+   "reason": "오키노시마와 같은 겐카이나다에서 상륙 제한 없이 즐길 수 있는 다이빙 코스입니다",
+   "src": "https://stingraydiving.jp/okinoshima"
+  },
+  "src": "원자료 좌표(위키백과) https://en.wikipedia.org/wiki/Okinoshima_(Fukuoka)"
+ },
+ {
+  "id": "mount-athos",
+  "name": "아토스 산 (Mount Athos)",
+  "aliases": [
+   "Mount Athos",
+   "Agion Oros",
+   "Holy Mountain",
+   "Athos peninsula"
+  ],
+  "region": "그리스",
+  "area": "중앙마케도니아 · 칼키디키 · 아토스 반도",
+  "lat": 40.1583,
+  "lon": 24.3273,
+  "sea": false,
+  "kind": "area",
+  "radius_km": 15,
+  "acts": [
+   "hike"
+  ],
+  "acts_src": {
+   "hike": "https://www.athosfriends.org/following_the_footpaths"
+  },
+  "tier": 1,
+  "tier_src": [
+   "https://www.visitgreece.gr/en/experiences/religious-tourism/monasteries/mount-athos",
+   "https://www.athosfriends.org/pilgrims_guide",
+   "https://www.athosfriends.org/climber_holy_mountain"
+  ],
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "남성만 입산 가능, 여성은 법으로 출입 금지(아바톤)",
+    "src": "https://www.visitgreece.gr/en/experiences/religious-tourism/monasteries/mount-athos"
+   },
+   {
+    "kind": "permit",
+    "text": "디아모니티리온(입산 허가) 필수. 하루 정교회 100명·비정교회 10명, 4일 3박, 6개월 전부터 신청",
+    "src": "https://www.athosfriends.org/pilgrims_guide"
+   },
+   {
+    "kind": "season",
+    "text": "수도원 당국이 11월 초~4월 말 정상 등정을 금지(구조 시설 없음)",
+    "src": "https://www.athosfriends.org/climber_holy_mountain"
+   },
+   {
+    "kind": "safety",
+    "text": "2025년 6월부터 수도원마다 외국인 순례자 월 300명 제한",
+    "src": "https://athosforum.org/Permit-to-enter-Mt-Athos-diamonitirion"
+   }
+  ],
+  "status": {
+   "type": "banned",
+   "since": "약 천 년 전통",
+   "reason": "반도 전체가 수도원 자치 공동체로 여성 출입이 법과 전통으로 금지, 남성도 허가 정원제",
+   "src": "https://www.visitgreece.gr/en/experiences/religious-tourism/monasteries/mount-athos"
+  },
+  "note": "2,033m 정상과 수도원을 잇는 옛 돌길이 남은 성산",
+  "coord_src": "원자료 좌표(위키백과) 정상 부근, 반도 남부 어림 https://en.wikipedia.org/wiki/Mount_Athos",
+  "nogo": true,
+  "nogo_kind": "금지",
+  "hook": "여성은 들어갈 수 없고 남성도 허가 정원을 받아야 걷는 수도원 공화국입니다.",
+  "alt": {
+   "name": "우라노폴리스 출발 아토스 해안 크루즈",
+   "reason": "여성과 허가 없는 사람도 배로 해안 500m 이상 거리에서 절벽 위 수도원과 정상을 볼 수 있습니다. 매일 출발하는 약 3시간 코스입니다",
+   "src": "https://www.visitgreece.gr/en/experiences/religious-tourism/monasteries/mount-athos"
+  },
+  "src": "원자료 좌표(위키백과) 정상 부근, 반도 남부 어림 https://en.wikipedia.org/wiki/Mount_Athos"
+ },
+ {
+  "id": "snake-island-queimada-grande",
+  "name": "케이마다 그란지 섬 (Ilha da Queimada Grande, 뱀 섬)",
+  "aliases": [
+   "Ilha da Queimada Grande",
+   "Queimada Grande",
+   "Snake Island",
+   "Ilha das Cobras"
+  ],
+  "region": "브라질",
+  "area": "상파울루주 · 이타냐엥 앞바다 약 35km",
+  "lat": -24.49026,
+  "lon": -46.67689,
+  "sea": true,
+  "kind": "area",
+  "radius_km": 3,
+  "acts": [
+   "scuba",
+   "fishing"
+  ],
+  "acts_src": {
+   "scuba": "https://www2.itanhaem.sp.gov.br/turismo/pontos_atrativos/n%C3%A1utico.html",
+   "fishing": "https://www.paparyko.com.br/roteiros/ilha-queimada-grande/9"
+  },
+  "tier": 1,
+  "tier_src": [
+   "https://www2.itanhaem.sp.gov.br/turismo/pontos_atrativos/n%C3%A1utico.html",
+   "https://www2.itanhaem.sp.gov.br/wp-content/uploads/2023/06/cartilha-turismo-nautico-e-de-pesca-em-Itanhaem-2.pdf",
+   "https://butantan.gov.br/butantan-educa/como-e-a-ilha-das-cobras-o-que-e-mito-e-o-que-e-realidade-quando-o-assunto-e-o-lar-da-jararaca-ilhoa"
+  ],
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "섬 상륙 금지. 해군과 ICMBio 허가를 받은 연구자만 가능, 무단 상륙은 체포·환경범죄 대상",
+    "src": "https://butantan.gov.br/butantan-educa/como-e-a-ilha-das-cobras-o-que-e-mito-e-o-que-e-realidade-quando-o-assunto-e-o-lar-da-jararaca-ilhoa"
+   },
+   {
+    "kind": "diving",
+    "text": "시 관광국 안내서(2023): 섬 둘레 관광 허용 구역에서 잠수와 아마추어 선상 낚시 허용. 다만 인접한 퀸마다 페케나 섬은 반경 1km 잠수·낚시 금지이고, 시 관광 페이지의 옛 문구는 큰 섬도 반경 1km 낚시 금지로 적혀 있어 출항 전 업체·ICMBio 확인 필요",
+    "src": "https://www2.itanhaem.sp.gov.br/wp-content/uploads/2023/06/cartilha-turismo-nautico-e-de-pesca-em-Itanhaem-2.pdf"
+   }
+  ],
+  "status": {
+   "type": "banned",
+   "since": "1985",
+   "reason": "이곳에만 사는 맹독 뱀 골든 랜스헤드를 지키려고 해군과 ICMBio가 상륙을 막고, 허가받은 연구자만 들어감",
+   "src": "https://www2.itanhaem.sp.gov.br/wp-content/uploads/2023/06/cartilha-turismo-nautico-e-de-pesca-em-Itanhaem-2.pdf"
+  },
+  "note": "맹독 뱀의 섬이라 상륙은 막혀 있지만, 둘레 바다는 침몰선과 맑은 물로 다이버·낚시꾼이 찾는 곳",
+  "coord_src": "원자료 좌표(위키백과) https://en.wikipedia.org/wiki/Ilha_da_Queimada_Grande, APA 마린 계획 구역 좌표와 일치 https://www.al.sp.gov.br/repositorio/legislacao/decreto/2021/decreto-65544-02.03.2021.html",
+  "coord_note": "원래 좌표(-24.4861, -46.6750)가 육지라 0.5km 떨어진 바다 쪽으로 자동 보정(대략 위치)",
+  "approx": true,
+  "nogo": true,
+  "nogo_kind": "위험",
+  "hook": "맹독 뱀의 섬이라 아무도 오를 수 없고, 사람은 배 위와 물속에서만 이 섬을 만납니다.",
+  "alt": {
+   "name": "라제 지 산투스 해양 주립공원 (Laje de Santos)",
+   "reason": "상파울루 연안의 다이빙 포인트 12곳이 있는 보호구역으로, 같은 바다에서 합법적으로 잠수할 수 있습니다",
+   "src": "https://repositorio.unifesp.br/server/api/core/bitstreams/997a3b52-c7a3-4bc0-91c5-ab17bd8a1e80/content"
+  },
+  "src": "원자료 좌표(위키백과) https://en.wikipedia.org/wiki/Ilha_da_Queimada_Grande, APA 마린 계획 구역 좌표와 일치 https://www.al.sp.gov.br/repositorio/legislacao/decreto/2021/decreto-65544-02.03.2021.html"
+ },
+ {
+  "id": "bikini-atoll-wrecks",
+  "name": "비키니 환초 난파선 (Bikini Atoll)",
+  "aliases": [
+   "Bikini Atoll",
+   "Bikini Lagoon",
+   "Nuclear Ghost Fleet",
+   "USS Saratoga Bikini",
+   "Operation Crossroads wrecks"
+  ],
+  "region": "마셜 제도",
+  "area": "랄리크 열도 북단 · 비키니 환초 석호",
+  "lat": 11.6,
+  "lon": 165.4,
+  "sea": true,
+  "kind": "area",
+  "radius_km": 15,
+  "acts": [
+   "scuba"
+  ],
+  "acts_src": {
+   "scuba": "https://world.dan.org/alert-diver/article/bikini-atoll"
+  },
+  "tier": 1,
+  "tier_src": [
+   "https://www.bikiniatoll.com/divetour.html",
+   "https://indiestrader.com/bikini-atoll",
+   "https://en.wikipedia.org/wiki/Bikini_Atoll",
+   "https://www.padi.com/diving-in/bikini-atoll"
+  ],
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "사전 승인을 받은 자급 선박만 입장, 다이버 1명과 지방의회 대표 2명 동행 비용을 내야 함",
+    "src": "https://en.wikipedia.org/wiki/Bikini_Atoll"
+   },
+   {
+    "kind": "diving",
+    "text": "난파선은 수심 21~57m라 트라이믹스·리브리더 등 기술 다이빙 자격이 필요, 선체 안 진입은 오버헤드 자격과 가이드 동행",
+    "src": "https://world.dan.org/alert-diver/article/bikini-atoll"
+   },
+   {
+    "kind": "season",
+    "text": "다이빙 시즌은 5~10월, 한 운영사 기준 연 8명 규모 출항만 있어 한 해 50명 미만이 잠수",
+    "src": "https://indiestrader.com/bikini-atoll"
+   },
+   {
+    "kind": "safety",
+    "text": "가장 가까운 감압 챔버까지 30시간~이틀 거리, 콰절린 미군 기지 통과에 사전 승인 필요",
+    "src": "https://world.dan.org/alert-diver/article/bikini-atoll"
+   }
+  ],
+  "status": {
+   "type": "restricted",
+   "since": "1946",
+   "reason": "1946~1958년 핵실험 오염으로 주민 귀환이 금지된 채, 사전 승인한 선박·현지 정부 동행으로만 방문하고 다이빙은 5~10월 소수에게만 열려 있음",
+   "src": "https://en.wikipedia.org/wiki/Bikini_Atoll"
+  },
+  "note": "핵실험으로 가라앉은 항공모함·전함이 수심 21~57m에 모인 난파선 석호",
+  "coord_src": "위키백과 Bikini Atoll 문서 좌표 11.6N 165.4E https://en.wikipedia.org/wiki/Bikini_Atoll (환초 중심)",
+  "nogo": true,
+  "nogo_kind": "금지",
+  "hook": "다이버들의 꿈, 그러나 한 해 50명도 들어가지 못하는 핵실험 난파선 석호입니다.",
+  "alt": {
+   "name": "코론 난파선 (필리핀)",
+   "id": "coron-wrecks",
+   "why": "2차대전 일본 함선 11척이 가라앉은 난파선 다이빙을 허가 없이 즐길 수 있습니다.",
+   "src": "https://divernet.com/world-dives/philippines-diving-hotspots-anda-anilao-malapascua-dumaguete-coron/"
+  },
+  "src": "위키백과 Bikini Atoll 문서 좌표 11.6N 165.4E https://en.wikipedia.org/wiki/Bikini_Atoll (환초 중심)"
+ },
+ {
+  "id": "chernobyl-exclusion-zone",
+  "name": "체르노빌 출입 통제 구역 (Chernobyl Exclusion Zone)",
+  "aliases": [
+   "Chornobyl Exclusion Zone",
+   "Chernobyl Zone",
+   "Pripyat",
+   "Чорнобильська зона відчуження"
+  ],
+  "region": "우크라이나",
+  "area": "키이우주 북부 · 체르노빌 원전·프리피야트 일대",
+  "lat": 51.39,
+  "lon": 30.09,
+  "sea": false,
+  "kind": "area",
+  "radius_km": 15,
+  "acts": [
+   "hike",
+   "drone"
+  ],
+  "acts_src": {
+   "hike": "https://www.theverge.com/2021/4/29/22403796/stalker-chernobyl-exclusion-zone-tourists",
+   "drone": "https://www.smithsonianmag.com/travel/haunting-drone-footage-chernobyl-180953495/"
+  },
+  "tier": 2,
+  "tier_src": [
+   "https://en.wikipedia.org/wiki/Chernobyl_exclusion_zone",
+   "https://www.lightstalking.com/chernobyl-photography",
+   "https://www.theverge.com/2021/4/29/22403796/stalker-chernobyl-exclusion-zone-tourists"
+  ],
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "2022-04-11 계엄령 기간 동안 출입 허가가 정지돼 일반 관광이 중단, 2026-04 기준에도 닫혀 있음",
+    "src": "https://en.wikipedia.org/wiki/Chernobyl_exclusion_zone"
+   },
+   {
+    "kind": "entry",
+    "text": "허가 없는 무단 출입은 불법이며 지뢰·불발탄 위험이 있음",
+    "src": "https://safetripukraine.com/chernobyl-exclusion-zone-2026-visitor-guide-tours/"
+   },
+   {
+    "kind": "drone",
+    "text": "우크라이나 영공은 대부분 드론 비행이 막혀 있고, 전쟁 전에도 구역 드론은 미리 허가를 받아야 했음",
+    "src": "https://visualise.com/2026/04/shooting-360-in-a-war-zone-chornobyl"
+   },
+   {
+    "kind": "safety",
+    "text": "방사선량은 장소마다 크게 다르고 구역은 전쟁 위험 지역이기도 함",
+    "src": "https://travels-ukraine.com/en/pripyat-chernobilskaya-zona-vidchuzhennya"
+   }
+  ],
+  "status": {
+   "type": "banned",
+   "since": "2022-04",
+   "reason": "러시아 점령 뒤 출입 허가가 정지돼 관광이 중단됐고, 전쟁이 끝날 때까지 재개되지 않음",
+   "src": "https://en.wikipedia.org/wiki/Chernobyl_exclusion_zone"
+  },
+  "note": "1986년 사고로 반경 30km가 통제된 구역, 사람이 떠난 뒤 숲이 돌아온 곳",
+  "coord_src": "체르노빌 원전 반경 30km 구역의 원전·프리피야트 일대 중심 어림 https://en.wikipedia.org/wiki/Chernobyl_exclusion_zone",
+  "nogo": true,
+  "nogo_kind": "위험",
+  "hook": "사람이 떠난 도시와 숲을 걷고 하늘에서 담던 곳, 지금은 전쟁 때문에 들어갈 수 없습니다.",
+  "src": "체르노빌 원전 반경 30km 구역의 원전·프리피야트 일대 중심 어림 https://en.wikipedia.org/wiki/Chernobyl_exclusion_zone"
+ },
+ {
+  "id": "korean-dmz",
+  "name": "한국 비무장지대 DMZ (Korean DMZ)",
+  "aliases": [
+   "DMZ",
+   "Korean Demilitarized Zone",
+   "DMZ Peace Trail",
+   "DMZ 평화의 길",
+   "비무장지대"
+  ],
+  "region": "한국",
+  "area": "경기·강원 접경지 · DMZ 평화의 길 일대",
+  "lat": 38.32,
+  "lon": 127.2,
+  "sea": false,
+  "kind": "area",
+  "radius_km": 15,
+  "acts": [
+   "hike"
+  ],
+  "acts_src": {
+   "hike": "https://durunubi.kr/dmz-introduction.do"
+  },
+  "tier": 1,
+  "tier_src": [
+   "https://durunubi.kr/dmz-introduction.do",
+   "https://www.unikorea.go.kr/web/unikorea/bbs/bbs_0000000000000004/59133",
+   "https://dmz.gg.go.kr/contents/contents.do?ciIdx=14&menuId=50",
+   "https://en.wikipedia.org/wiki/Korean_Demilitarized_Zone"
+  ],
+  "rules": [
+   {
+    "kind": "permit",
+    "text": "테마노선은 두루누비·누리집에서 사전 신청하고 본인 인증을 거쳐야 하며 참가비는 1인당 1만 원",
+    "src": "https://www.unikorea.go.kr/web/unikorea/bbs/bbs_0000000000000004/59133"
+   },
+   {
+    "kind": "entry",
+    "text": "테마노선은 안보지역 특성상 대한민국 국민만 참가 가능",
+    "src": "https://www.unikorea.go.kr/web/unikorea/bbs/bbs_0000000000000004/59133"
+   },
+   {
+    "kind": "season",
+    "text": "2026년 테마노선은 4월 17일~11월 30일 운영, 7~8월은 중단",
+    "src": "https://www.unikorea.go.kr/web/unikorea/bbs/bbs_0000000000000004/59133"
+   },
+   {
+    "kind": "entry",
+    "text": "횡단노선은 자유롭게 방문 가능하지만 군 검문 때문에 신분증을 지참해야 함",
+    "src": "https://durunubi.kr/dmz-introduction.do"
+   },
+   {
+    "kind": "drone",
+    "text": "MDL 기준 동부 15km·서부 10km 안은 드론 비행금지(2018년 군사합의)",
+    "src": "https://en.wikipedia.org/wiki/Korean_Demilitarized_Zone"
+   },
+   {
+    "kind": "safety",
+    "text": "실제 DMZ 남방한계선 철책은 군인 외 출입이 금지되고 촬영도 불법",
+    "src": "https://en.wikipedia.org/wiki/Korean_Demilitarized_Zone"
+   }
+  ],
+  "status": {
+   "type": "restricted",
+   "since": "1953",
+   "reason": "DMZ 안은 군인 외 출입이 금지되고, 민통선 일대 걷기 길은 사전 신청·신분 확인이 필요하며 외국인은 테마노선에 참가할 수 없음",
+   "src": "https://en.wikipedia.org/wiki/Korean_Demilitarized_Zone"
+  },
+  "note": "철책 옆을 걷는 DMZ 평화의 길 35코스 510km가 지나는 접경지",
+  "coord_src": "DMZ 중부(철원·화천 일대) 중심 어림, 원자료 좌표",
+  "nogo": true,
+  "nogo_kind": "금지",
+  "hook": "철책 너머 70년 넘게 사람 손이 닿지 않은 땅, 신청하고 신분을 확인한 국민만 걸을 수 있습니다.",
+  "alt": {
+   "name": "DMZ 평화의 길 테마노선 (고성 통일전망대 코스 등)",
+   "id": null,
+   "why": "대한민국 국민이면 사전 신청으로 철책 가까이를 해설사와 함께 걸을 수 있습니다.",
+   "src": "https://durunubi.kr/dmz-introduction-theme.do"
+  },
+  "src": "DMZ 중부(철원·화천 일대) 중심 어림, 원자료 좌표"
+ },
+ {
+  "id": "tibet-everest-north",
+  "name": "에베레스트 북쪽 베이스캠프 (Everest North Base Camp, Rongbuk)",
+  "aliases": [
+   "Everest North Base Camp",
+   "Qomolangma Base Camp",
+   "珠峰大本营",
+   "Rongbuk Monastery",
+   "Tibet EBC"
+  ],
+  "region": "중국",
+  "area": "티베트 자치구 시가체 딩리현 · 룽북 계곡",
+  "lat": 28.14139,
+  "lon": 86.85139,
+  "sea": false,
+  "kind": "point",
+  "radius_km": 0,
+  "acts": [
+   "hike",
+   "camping",
+   "astrophoto"
+  ],
+  "acts_src": {
+   "hike": "http://windhorsetour.com/tibet-travel-tips/how-to-plan-tibet-everest-base-camp-trip",
+   "camping": "http://chinahighlights.com/tibet/mt-everest/facts-about-ebc.htm",
+   "astrophoto": "http://windhorsetour.com/tibet-travel-tips/how-to-plan-tibet-everest-base-camp-trip"
+  },
+  "tier": 3,
+  "tier_src": [
+   "http://chinahighlights.com/tibet/mt-everest/facts-about-ebc.htm",
+   "http://windhorsetour.com/tibet-travel-tips/how-to-plan-tibet-everest-base-camp-trip",
+   "https://www.tibettour.org/everest-tour/mount-everest-north-base-camp.html",
+   "https://en.wikipedia.org/wiki/Everest_Base_Camp"
+  ],
+  "rules": [
+   {
+    "kind": "permit",
+    "text": "외국인은 허가를 받은 현지 여행사의 가이드 동행 패키지로만 방문, 티베트 여행허가서는 여행사만 신청 가능(처리 약 2~3주)",
+    "src": "http://windhorsetour.com/tibet-travel-tips/how-to-plan-tibet-everest-base-camp-trip"
+   },
+   {
+    "kind": "entry",
+    "text": "등반가용 베이스캠프는 2019년부터 관광객 출입 금지, 관광객은 룽북 수도원 일대의 지정 관광 구역까지만 가능",
+    "src": "https://www.chinaorbit.com/article/everest-base-camp-tibet"
+   },
+   {
+    "kind": "entry",
+    "text": "2026년에는 중국이 티베트 쪽 에베레스트를 외국인 등반에 닫았고 재개일 미정",
+    "src": "http://7summits.com/everest/tibet-route"
+   },
+   {
+    "kind": "safety",
+    "text": "해발 약 5,200m라 고산병 위험, 라싸에서 2일 이상 적응하고 이른 밤은 영하",
+    "src": "https://gochinafreely.com/things-to-do/everest-base-camp-tibet-guide"
+   },
+   {
+    "kind": "season",
+    "text": "방문 시기는 4~5월·9~10월이 시야가 좋고, 텐트 숙소는 보통 4~11월 운영",
+    "src": "https://www.chinaorbit.com/article/everest-base-camp-tibet"
+   }
+  ],
+  "status": {
+   "type": "restricted",
+   "since": "2019",
+   "reason": "허가 받은 여행사 패키지로만 갈 수 있고, 등반가용 베이스캠프는 2019년부터 관광객에게 닫혀 있음",
+   "src": "https://www.chinaorbit.com/article/everest-base-camp-tibet"
+  },
+  "note": "도로로 닿는 해발 5,200m 베이스캠프, 에베레스트 북벽이 정면에 서는 곳",
+  "coord_src": "위키백과 Everest base camps 문서의 North Base Camp 좌표 28°8′29″N 86°51′5″E https://en.wikipedia.org/wiki/Everest_Base_Camp",
+  "nogo": true,
+  "nogo_kind": "금지",
+  "hook": "세계 최고봉의 북벽 아래에서 하룻밤을 지내는 꿈, 외국인은 허가와 가이드가 있어야 닿습니다.",
+  "alt": {
+   "name": "에베레스트 베이스캠프 (네팔 사가르마타 국립공원)",
+   "id": "everest-base-camp",
+   "why": "같은 산의 남쪽 베이스캠프를 루클라에서 걸어 올라갑니다.",
+   "src": "https://dnpwc.gov.np/media/publication/Sagarmatha_brouchre.pdf"
+  },
+  "src": "위키백과 Everest base camps 문서의 North Base Camp 좌표 28°8′29″N 86°51′5″E https://en.wikipedia.org/wiki/Everest_Base_Camp"
+ },
+ {
+  "id": "bhutan",
+  "name": "부탄 파로 트레킹 (Paro, Bhutan)",
+  "aliases": [
+   "Bhutan",
+   "Paro Taktsang",
+   "Tiger's Nest",
+   "Jomolhari Trek",
+   "Druk Path Trek"
+  ],
+  "region": "부탄",
+  "area": "파로 계곡 · 탁상 사원·졸모라리·드룩 패스 트레킹 출발지",
+  "lat": 27.4917,
+  "lon": 89.3636,
+  "sea": false,
+  "kind": "area",
+  "radius_km": 15,
+  "acts": [
+   "hike",
+   "camping"
+  ],
+  "acts_src": {
+   "hike": "https://bhutan.travel/adventure-experiences",
+   "camping": "https://www.btcl.bt/experiences/trekking-tour/druk-path-trek/"
+  },
+  "tier": 1,
+  "tier_src": [
+   "https://bhutan.travel/adventure-experiences",
+   "https://bhutan.travel/faqs",
+   "https://www.btcl.bt/experiences/trekking-tour/druk-path-trek/"
+  ],
+  "rules": [
+   {
+    "kind": "permit",
+    "text": "모든 트레킹은 인가된 여행사·가이드와 함께해야 하며 단독 트레킹은 불가",
+    "src": "https://bhutan.travel/faqs"
+   },
+   {
+    "kind": "entry",
+    "text": "지속가능개발요금(SDF) 성인 1박 100달러(6~11세 50달러, 6세 미만 면제, 인도 국민은 별도 요금)",
+    "src": "https://bhutan.travel/faqs"
+   },
+   {
+    "kind": "season",
+    "text": "트레킹은 3~5월과 9~11월이 적기, 여름 우기와 겨울 눈으로 높은 고개가 닫힘",
+    "src": "https://bhutantouragents.com/experiences/trekking"
+   },
+   {
+    "kind": "safety",
+    "text": "드룩 패스는 최고 4,210m, 졸모라리 코스는 고개 4,800m대로 고산병 대비가 필요",
+    "src": "https://bhutantouragents.com/experiences/trekking"
+   }
+  ],
+  "status": {
+   "type": "restricted",
+   "since": "",
+   "reason": "가이드 동행과 하루 100달러의 SDF를 내야만 입국·트레킹이 가능한 '고가치·저규모' 관광 정책",
+   "src": "https://bhutan.travel/faqs"
+  },
+  "note": "탁상 사원 하이킹부터 25일짜리 스노맨 트레킹까지, 가이드 동행 히말라야",
+  "coord_src": "파로 탁상 사원(위키백과 Paro Taktsang) 좌표 어림 27.49N 89.36E, 트레킹 출발지 파로 일대 중심",
+  "nogo": true,
+  "nogo_kind": "금지",
+  "hook": "세계에서 가장 높은 미등정봉 기슭까지 걷는 히말라야, 하루 100달러를 내야 들어갑니다.",
+  "alt": {
+   "name": "안나푸르나 베이스캠프 (네팔)",
+   "id": "annapurna-base-camp",
+   "why": "고정 요금 없이 같은 히말라야 트레킹을 즐길 수 있습니다.",
+   "src": "https://epermit.ntnc.org.np/support"
+  },
+  "src": "파로 탁상 사원(위키백과 Paro Taktsang) 좌표 어림 27.49N 89.36E, 트레킹 출발지 파로 일대 중심"
+ },
+ {
+  "id": "darvaza-gas-crater",
+  "name": "다르바자 가스 분화구 '지옥의 문' (Darvaza Gas Crater)",
+  "aliases": [
+   "Darvaza gas crater",
+   "Door to Hell",
+   "Gates of Hell",
+   "Derweze",
+   "Garagum ýalkymy"
+  ],
+  "region": "투르크메니스탄",
+  "area": "아할주 · 카라쿰 사막 · 다르바자 마을 인근",
+  "lat": 40.2525,
+  "lon": 58.4396,
+  "sea": false,
+  "kind": "point",
+  "radius_km": 0,
+  "acts": [
+   "camping",
+   "astrophoto"
+  ],
+  "acts_src": {
+   "camping": "https://hiturkmenistan.com/darvaza-gas-crater",
+   "astrophoto": "https://turkmenistantrip.com/en/blog/is-darvaza-gas-crater-still-burning"
+  },
+  "tier": 2,
+  "tier_src": [
+   "https://en.wikipedia.org/wiki/Darvaza_gas_crater",
+   "https://www.cnn.com/travel/turkmenistan-flaming-gates-of-hell-darvaza",
+   "https://hiturkmenistan.com/darvaza-gas-crater",
+   "https://turkmenistantrip.com/en/blog/is-darvaza-gas-crater-still-burning"
+  ],
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "모든 외국인은 비자가 필요, 2026-10-01부터 관광은 여행사 후원으로 e-비자 발급",
+    "src": "https://www.gov.uk/foreign-travel-advice/turkmenistan/entry-requirements"
+   },
+   {
+    "kind": "entry",
+    "text": "3근무일 넘게 머물면 3일 안에 이민국에 등록해야 하며 보통 호텔·후원 업체가 처리",
+    "src": "https://www.gov.uk/foreign-travel-advice/turkmenistan/entry-requirements"
+   },
+   {
+    "kind": "drone",
+    "text": "투르크메니스탄에서는 드론이 금지돼 있다는 여행사 안내",
+    "src": "https://travelx.uz/journal/darvaza-gas-crater-guide"
+   },
+   {
+    "kind": "safety",
+    "text": "가장자리는 무너질 수 있고 난간이 거의 없음, 마지막 구간은 모래길이라 4륜구동 필요",
+    "src": "https://travelx.uz/journal/darvaza-gas-crater-guide"
+   },
+   {
+    "kind": "season",
+    "text": "4~5월·9~10월이 가장 무난, 여름 낮 45℃ 넘고 겨울 밤은 영하",
+    "src": "https://turkmenistantrip.com/en/blog/is-darvaza-gas-crater-still-burning"
+   }
+  ],
+  "status": {
+   "type": "restricted",
+   "since": "",
+   "reason": "비자와 여행사 후원이 있어야 입국할 수 있고, 개별 방문이 사실상 어려움",
+   "src": "https://www.gov.uk/foreign-travel-advice/turkmenistan/entry-requirements"
+  },
+  "note": "카라쿰 사막의 지름 60~70m 구덩이, 걸어서 닿는 유르트 캠프에서 밤을 보냄",
+  "coord_src": "위키백과 Darvaza gas crater 좌표 40°15′09″N 58°26′23″E https://en.wikipedia.org/wiki/Darvaza_gas_crater",
+  "nogo": true,
+  "nogo_kind": "금지",
+  "hook": "사막 한가운데서 50년 넘게 타 온 구덩이, 비자와 여행사 없이는 닿을 수 없습니다.",
+  "alt": {
+   "name": "나미브랜드 다크스카이 보호구역 (나미비아)",
+   "id": "namibrand",
+   "why": "맨눈으로 은하수가 보이는 사막 밤하늘을 허가 부담 없이 만납니다.",
+   "src": "https://darksky.org/places/namibrand-dark-sky-reserve/"
+  },
+  "src": "위키백과 Darvaza gas crater 좌표 40°15′09″N 58°26′23″E https://en.wikipedia.org/wiki/Darvaza_gas_crater"
+ },
+ {
+  "id": "antarctica",
+  "name": "남극 반도 (Antarctic Peninsula)",
+  "aliases": [
+   "Antarctica",
+   "Antarctic Peninsula",
+   "Lemaire Channel",
+   "남극"
+  ],
+  "region": "남극",
+  "area": "남극 반도 · 르메르 해협 일대 (남극 조약 지역)",
+  "lat": -65.07,
+  "lon": -63.95,
+  "sea": true,
+  "kind": "area",
+  "radius_km": 15,
+  "acts": [
+   "scuba",
+   "camping"
+  ],
+  "acts_src": {
+   "scuba": "https://iaato.org/system/files?file=2025-01%2FATCM25_ip072_e.pdf",
+   "camping": "https://www.swoop-antarctica.com/blog/how-to-camp-on-a-blue-ice-glacier-in-the-middle-of-antarctica/"
+  },
+  "tier": 1,
+  "tier_src": [
+   "https://www.ats.aq/e/tourism.html",
+   "https://iaato.org/faqs",
+   "https://iaato.org/system/files?file=2025-01%2FATCM25_ip072_e.pdf"
+  ],
+  "rules": [
+   {
+    "kind": "permit",
+    "text": "관광·과학 모든 활동은 환경영향평가와 당국 허가를 거치며, 개인은 허가받은 운영사 상품으로 방문",
+    "src": "https://iaato.org/faqs"
+   },
+   {
+    "kind": "drone",
+    "text": "IAATO 회원사는 해안 지대에서 레크리에이션 드론을 허용하지 않음(내륙은 엄격한 조건으로만)",
+    "src": "https://iaato.org/faqs"
+   },
+   {
+    "kind": "national",
+    "text": "보호구역(ASPA) 입장은 각국 담당 기관의 허가가 있어야 함",
+    "src": "https://documents.ats.aq/recatt/att805_e.pdf"
+   },
+   {
+    "kind": "season",
+    "text": "관광 항해의 약 98%가 남극 반도에서 10~4월 여름에 이뤄짐",
+    "src": "https://www.ats.aq/e/tourism.html"
+   }
+  ],
+  "status": {
+   "type": "restricted",
+   "since": "1961",
+   "reason": "남극조약 체제로 군사 활동·경제 개발이 금지되고, 방문은 허가된 운영사의 크루즈·항공 상품으로만 가능",
+   "src": "https://www.ats.aq/e/tourism.html"
+  },
+  "note": "크루즈 선상에서 즐기는 카약·다이빙·눈 위 야영, 허가받은 운영사로만 방문",
+  "coord_src": "르메르 해협 일대 남극 반도 중심 어림, 원자료 좌표",
+  "nogo": true,
+  "nogo_kind": "금지",
+  "hook": "눈 위에서 자고 얼음 바다에 잠수하는 꿈, 허가된 운영사 상품으로만 닿는 대륙입니다.",
+  "alt": {
+   "name": "토레스 델 파이네 캠핑 일대 (칠레)",
+   "id": "torres-paine-camping-area",
+   "why": "빙하와 산 아래 야영을 남극만큼 먼 길 없이 즐길 수 있습니다.",
+   "src": "https://torresdelpaine.com/en/where-to-stay/torres-del-paine/shelters-campgrounds/"
+  },
+  "src": "르메르 해협 일대 남극 반도 중심 어림, 원자료 좌표"
+ },
+ {
+  "id": "crimea-klementyev",
+  "name": "클레멘티예프산 (Mount Klementyev, Uzun-Syrt)",
+  "aliases": [
+   "Mount Klementyev",
+   "Uzun-Syrt",
+   "Klementieva",
+   "Koktebel paragliding",
+   "гора Клементьева",
+   "Узун-Сырт"
+  ],
+  "region": "우크라이나",
+  "area": "크림반도 페오도시야 인근 · 코크테벨",
+  "lat": 45.0128,
+  "lon": 35.243,
+  "sea": false,
+  "kind": "point",
+  "radius_km": 0,
+  "acts": [
+   "paraglide"
+  ],
+  "acts_src": {
+   "paraglide": "https://uzun-syrt.ru/"
+  },
+  "tier": 3,
+  "tier_src": [
+   "https://uzun-syrt.ru/",
+   "https://nashaplaneta.net/europe/russia/krim-koktebel-gora-klementeva-uzun-syrt_en",
+   "https://www.kp.ru/russia/koktebel/mesta/gora-klementeva",
+   "http://www.krym4you.com/dostoprimechatelnosti/gory/gora-klementeva"
+  ],
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "외국인은 우크라이나 이주청 특별 허가와 지정 검문소(칼란착·차플린카·초나르)로만 크림에 입국 가능",
+    "src": "https://mfa.gov.ua/en/consular-affairs/entry-and-stay-foreigners-ukraine/entry-regime-ukraine-foreign-citizens"
+   },
+   {
+    "kind": "entry",
+    "text": "러시아를 거쳐 크림으로 들어가면 우크라이나 법 위반이고 입국 금지·형사 처벌 대상",
+    "src": "https://www.auswaertiges-amt.de/de/service/laender/ukraine-node/ukrainesicherheit-201946"
+   },
+   {
+    "kind": "safety",
+    "text": "영국 외교부는 크림 전역 여행을 권하지 않으며, 전쟁 때문에 외국인이 크림으로 들어가고 나오는 것이 사실상 불가능",
+    "src": "http://www.gov.uk/foreign-travel-advice/ukraine/regional-risks"
+   }
+  ],
+  "status": {
+   "type": "banned",
+   "since": "2014-02",
+   "reason": "2014년 러시아 점령 이후 우크라이나 법으로 허가 없는 입국이 불법이고, 전쟁으로 외국인 출입이 사실상 막혀 있음",
+   "src": "http://www.gov.uk/foreign-travel-advice/ukraine/regional-risks"
+  },
+  "note": "길이 약 7km 능선이 만드는 상승 기류로 활공 역사가 시작된 코크테벨의 활공장",
+  "coord_src": "코크테벨 클레멘티예프산 좌표 45.012754, 35.243018 https://www.kp.ru/russia/koktebel/mesta/gora-klementeva",
+  "nogo": true,
+  "nogo_kind": "위험",
+  "hook": "세계에서 두 곳뿐이라는 상승 기류의 활공장, 지금은 전쟁과 점령으로 갈 수 없습니다.",
+  "alt": {
+   "name": "욜루데니즈 바바다으 (튀르키예)",
+   "id": "oludeniz-babadag",
+   "why": "해발 약 2,000m에서 바다 위로 날아가는 세계적 패러글라이딩 명소입니다.",
+   "src": "https://www.headout.com/outdoor-activities/fethiye-tandem-paragliding-flight-from-babadag-e-51723/"
+  },
+  "src": "코크테벨 클레멘티예프산 좌표 45.012754, 35.243018 https://www.kp.ru/russia/koktebel/mesta/gora-klementeva"
+ },
+ {
+  "id": "abkhazia-mamzyshkha",
+  "name": "가그라 맘지슈하 산 (Gagra · Mamdzyshkha, Abkhazia)",
+  "aliases": [
+   "Mamdzyshkha",
+   "Mamzyshkha",
+   "Мамзышха",
+   "Gagra paragliding",
+   "Gagra"
+  ],
+  "region": "조지아",
+  "area": "압하지야(조지아 영토, 러시아가 지원하는 분리 지역) 가그라",
+  "lat": 43.32,
+  "lon": 40.23,
+  "sea": false,
+  "kind": "area",
+  "radius_km": 10,
+  "acts": [
+   "paraglide",
+   "hike"
+  ],
+  "acts_src": {
+   "paraglide": "https://abkhazia360.ru/en/practical-guides/paragliding-mamzyshkha-abkhazia",
+   "hike": "https://abkhazia360.ru/en/practical-guides/hiking-abkhazia-permits-safety"
+  },
+  "tier": 2,
+  "tier_src": [
+   "https://en.wikivoyage.org/wiki/Gagra",
+   "https://abkhazia360.ru/en/practical-guides/paragliding-mamzyshkha-abkhazia",
+   "https://www.discoverabkhazia.org/visit"
+  ],
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "조지아 점령지법상 외국인은 주그디디 방향으로만 입국 가능, 다른 방향 입국은 형사처벌 대상",
+    "src": "https://www.matsne.gov.ge/en/document/view/19132"
+   },
+   {
+    "kind": "entry",
+    "text": "러시아에서 압하지야로 넘어간 뒤 조지아로 들어오면 벌금이나 최대 4년 징역 가능(영국 외무부 안내)",
+    "src": "https://www.gov.uk/foreign-travel-advice/georgia/regional-risks"
+   },
+   {
+    "kind": "safety",
+    "text": "영국 외무부는 압하지야 전 지역 여행 자제를 권고, 영사 지원 불가",
+    "src": "https://www.gov.uk/foreign-travel-advice/georgia/regional-risks"
+   },
+   {
+    "kind": "season",
+    "text": "가그라 패러글라이딩 시즌 5~10월, 맑고 바람 약한 08~11시가 가장 안정적이라는 안내",
+    "src": "https://abkhazia360.ru/en/practical-guides/paragliding-mamzyshkha-abkhazia"
+   }
+  ],
+  "status": {
+   "type": "banned",
+   "since": "2008-10",
+   "reason": "조지아 점령지법상 러시아 쪽에서 들어가면 형사처벌 대상이고, 합법 경로(주그디디 방향)는 관광에 쓰이지 않음",
+   "src": "https://www.matsne.gov.ge/en/document/view/19132"
+  },
+  "note": "바다에서 6km 거리 해발 1,873m 산에서 해변으로 내려앉는 코카서스 오래된 활공장",
+  "coord_src": "가그라 시가지 좌표 위키보야지 43.32346, 40.23013(https://en.wikivoyage.org/wiki/Gagra). 맘지슈하 산은 바다에서 직선 6km라 반경 10km 안",
+  "nogo": true,
+  "nogo_kind": "금지",
+  "hook": "조지아 법으로는 러시아 쪽에서 들어가면 형사 처벌 대상이 되는, 가그라의 하늘 길입니다.",
+  "alt": {
+   "name": "구다우리 (Gudauri, 조지아)",
+   "reason": "같은 코카서스 산악 활공을 조지아 관광청이 소개하는 합법 코스로 탈 수 있는 곳. 이륙장 해발 2,245m, 비행 20~25분, 여름~초가을이 적기",
+   "src": "https://georgia.travel/paragliding-in-gudauri"
+  },
+  "src": "가그라 시가지 좌표 위키보야지 43.32346, 40.23013(https://en.wikivoyage.org/wiki/Gagra). 맘지슈하 산은 바다에서 직선 6km라 반경 10km 안"
+ },
+ {
+  "id": "tristan-da-cunha-queen-marys-peak",
+  "name": "트리스탄다쿠냐 퀸 메리 봉 (Tristan da Cunha, Queen Mary's Peak)",
+  "aliases": [
+   "Tristan da Cunha",
+   "Queen Mary's Peak",
+   "Edinburgh of the Seven Seas",
+   "Tristan"
+  ],
+  "region": "영국령 트리스탄다쿠냐",
+  "area": "남대서양 트리스탄다쿠냐 제도 본섬",
+  "lat": -37.105,
+  "lon": -12.285,
+  "sea": false,
+  "kind": "area",
+  "radius_km": 6,
+  "acts": [
+   "hike"
+  ],
+  "acts_src": {
+   "hike": "https://www.tristandc.com/visitsexcursions.php"
+  },
+  "tier": 1,
+  "tier_src": [
+   "https://www.tristandc.com/visitsexcursions.php",
+   "https://www.tristandc.com/attractions.php",
+   "https://www.tristandc.com/visitsorganise.php",
+   "https://www.gov.uk/foreign-travel-advice/st-helena-ascension-and-tristan-da-cunha/safety-and-security"
+  ],
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "방문 전 섬 정부·의회의 사전 승인 필수, 확정된 왕복 배편·의료 후송 보험·체류비 증명 필요",
+    "src": "https://www.tristandc.com/visitsorganise.php"
+   },
+   {
+    "kind": "entry",
+    "text": "정착지 밖 산행은 현지 가이드 동행 필수(정상 산행 가이드 2명 200파운드를 일행이 나눠 부담, 고원 '베이스'까지는 60~120파운드)",
+    "src": "https://www.tristandc.com/visitsexcursions.php"
+   },
+   {
+    "kind": "safety",
+    "text": "섬에서 야영은 불법",
+    "src": "https://www.gov.uk/foreign-travel-advice/st-helena-ascension-and-tristan-da-cunha/safety-and-security"
+   },
+   {
+    "kind": "safety",
+    "text": "정상 산행은 장기 체류 중 날씨가 좋을 때만 가능, 활동 대부분이 날씨에 좌우됨",
+    "src": "https://www.tristandc.com/visitsadmin.php"
+   }
+  ],
+  "status": {
+   "type": "restricted",
+   "since": "",
+   "reason": "공항이 없어 배로만 닿고, 승선·상륙 모두 섬 의회 승인이 있어야 함",
+   "src": "https://www.tristandc.com/visitsorganise.php"
+  },
+  "note": "배로만 갈 수 있는 외딴 화산섬. 해발 2,062m 퀸 메리 봉 정상에 하트 모양 분화구 호수가 있음",
+  "coord_src": "퀸 메리 봉 위키백과 좌표 -37.1111, -12.2883, 섬 중심 어림(https://en.wikipedia.org/wiki/Queen_Mary%27s_Peak)",
+  "nogo": true,
+  "nogo_kind": "미답",
+  "hook": "비행기가 닿지 않아 배편을 잡는 것부터가 산행인, 사람이 사는 가장 외딴 섬의 화산입니다.",
+  "alt": {
+   "name": "세인트헬레나 다이애나 피크 (St Helena)",
+   "reason": "같은 남대서양 영국령 섬. 세 봉우리(마운트 액타이온·다이애나 피크·커콜드 포인트)를 잇는 3.8km 코스를 관광청이 안내(2시간 30분, 해발 650→823m)",
+   "src": "https://www.sthelenatourism.com/walking-and-hiking"
+  },
+  "src": "퀸 메리 봉 위키백과 좌표 -37.1111, -12.2883, 섬 중심 어림(https://en.wikipedia.org/wiki/Queen_Mary%27s_Peak)"
+ },
+ {
+  "id": "pitcairn-islands",
+  "name": "핏케언 제도 (Pitcairn Islands)",
+  "aliases": [
+   "Pitcairn Island",
+   "Adamstown",
+   "Mata ki te Rangi",
+   "Bounty Bay"
+  ],
+  "region": "영국령 핏케언 제도",
+  "area": "남태평양 핏케언 섬(유일한 유인도)",
+  "lat": -25.06872,
+  "lon": -130.09541,
+  "sea": true,
+  "kind": "area",
+  "radius_km": 3,
+  "acts": [
+   "astrophoto",
+   "hike",
+   "scuba"
+  ],
+  "acts_src": {
+   "astrophoto": "https://darksky.org/places/pitcairn-islands",
+   "hike": "https://www.visitpitcairn.pn/local-services-activities",
+   "scuba": "https://whc.unesco.org/document/218791"
+  },
+  "tier": 1,
+  "tier_src": [
+   "https://www.visitpitcairn.pn/international-dark-sky-sanctuary",
+   "https://darksky.org/places/pitcairn-islands",
+   "https://www.visitpitcairn.pn/",
+   "https://www.gov.uk/foreign-travel-advice/pitcairn-island/safety-and-security"
+  ],
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "공항 없음. 보급·여객선 MV Silver Supporter로만 가며 4일·11일·18일 체류 중에서 고름",
+    "src": "https://www.visitpitcairn.pn/"
+   },
+   {
+    "kind": "entry",
+    "text": "호텔 없음. 홈스테이·자취 숙소를 미리 예약해야 갈 수 있음",
+    "src": "https://www.gov.uk/foreign-travel-advice/pitcairn-island/safety-and-security"
+   },
+   {
+    "kind": "diving",
+    "text": "해양보호구역 안 상업 잠수는 허가 필요, 잠수 업체와 재압 챔버 없음. 크루즈 승객이 간혹 SS Cornwallis 난파선 주변에서 스노클링·다이빙",
+    "src": "https://whc.unesco.org/document/218791"
+   },
+   {
+    "kind": "safety",
+    "text": "다운 로프·타우타마·크리스천 동굴 길은 좁고 미끄러워 섬사람 동행 권장",
+    "src": "https://www.gov.uk/foreign-travel-advice/pitcairn-island/safety-and-security"
+   },
+   {
+    "kind": "national",
+    "text": "방문 선박은 핏케언 배타적경제수역 안 어업 금지, 헨더슨 섬은 노스 비치로만 상륙",
+    "src": "https://whc.unesco.org/document/218791"
+   }
+  ],
+  "status": {
+   "type": "restricted",
+   "since": "",
+   "reason": "배편(4·11·18일 체류)과 숙소를 미리 잡아야만 갈 수 있고, 전 지역이 보호구역",
+   "src": "https://www.visitpitcairn.pn/"
+  },
+  "note": "상주 인구 수십 명의 섬. 2019년 지정된 국제 밤하늘 보호구역으로 섬 4개 전체가 지정됨",
+  "coord_src": "위키백과 애덤스타운 좌표 -25.0667, -130.1(https://en.wikipedia.org/wiki/Adamstown,_Pitcairn_Islands)",
+  "coord_note": "원래 좌표(-25.0670, -130.1000)가 육지라 0.5km 떨어진 바다 쪽으로 자동 보정(대략 위치)",
+  "approx": true,
+  "nogo": true,
+  "nogo_kind": "미답",
+  "hook": "별 사진가들이 꿈꾸는 밤하늘이지만, 배편을 잡는 순간부터 일정이 시작되는 섬입니다.",
+  "alt": {
+   "name": "테이데 국립공원 (Teide, 스페인 테네리페)",
+   "reason": "2014년 세계유산 중 처음으로 스타라이트 관광지로 인증된 밤하늘. 83개 별자리를 볼 수 있다고 소개되며 비행기로 갈 수 있음",
+   "src": "https://www.volcanoteide.com/en/the_sky_of_teide"
+  },
+  "src": "위키백과 애덤스타운 좌표 -25.0667, -130.1(https://en.wikipedia.org/wiki/Adamstown,_Pitcairn_Islands)"
+ },
+ {
+  "id": "heard-island",
+  "name": "허드 섬 빅벤 모슨 피크 (Heard Island, Big Ben · Mawson Peak)",
+  "aliases": [
+   "Heard Island",
+   "Big Ben",
+   "Mawson Peak",
+   "HIMI"
+  ],
+  "region": "호주령 허드 섬",
+  "area": "남인도양 허드 섬·맥도널드 제도",
+  "lat": -53.1,
+  "lon": 73.51,
+  "sea": false,
+  "kind": "area",
+  "radius_km": 15,
+  "acts": [
+   "hike"
+  ],
+  "acts_src": {
+   "hike": "https://www.antarctica.gov.au/about-antarctica/history/stations/heard-island-and-mcdonald-islands/private-expeditions"
+  },
+  "tier": 1,
+  "tier_src": [
+   "https://www.antarctica.gov.au/about-antarctica/history/stations/heard-island-and-mcdonald-islands/private-expeditions",
+   "https://www.antarctica.gov.au/antarctic-operations/stations-and-field-locations/heard-island/history",
+   "https://americanalpineclub.org/publications/aaj/antarctica-heard-island-mawson-peak-new-route/"
+  ],
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "허드 섬과 맥도널드 제도, 해양보호구역에서 활동하려면 허가 필수",
+    "src": "https://www.antarctica.gov.au/antarctic-operations/stations-and-field-locations/heard-island/history"
+   },
+   {
+    "kind": "entry",
+    "text": "모든 활동은 호주 보호구역 관리 원칙에 맞아야 하며 주된 목적은 과학 연구·모니터링",
+    "src": "https://www.antarctica.gov.au/antarctic-operations/stations-and-field-locations/heard-island/history"
+   },
+   {
+    "kind": "safety",
+    "text": "상륙부터 위험: 1965년 원정대는 파도에 보트가 뒤집힌 해변을 '캡사이즈 비치'로 불렀음",
+    "src": "https://www.antarctica.gov.au/about-antarctica/history/stations/heard-island-and-mcdonald-islands/private-expeditions"
+   }
+  ],
+  "status": {
+   "type": "banned",
+   "since": "2014",
+   "reason": "엄격한 자연보호구역이라 허가 없는 입도가 금지이고, 허가 활동은 주로 과학 연구·모니터링 목적에 한정됨",
+   "src": "https://www.antarctica.gov.au/antarctic-operations/stations-and-field-locations/heard-island/history"
+  },
+  "note": "바다에서 곧장 2,745m로 솟은 활화산. 정상 등정은 1965·1983·1999~2000년 세 번뿐",
+  "coord_src": "위키백과 모슨 피크 좌표 -53.1044, 73.5178(https://en.wikipedia.org/wiki/Mawson_Peak), 섬 일대 중심 어림",
+  "nogo": true,
+  "nogo_kind": "금지",
+  "hook": "산악인에게는 호주 최고봉으로 꿈의 산이지만, 지금은 아무도 허가 없이 발을 디딜 수 없는 섬입니다.",
+  "alt": {
+   "name": "통가리로 알파인 크로싱 (뉴질랜드)",
+   "reason": "활화산 지형을 하루에 걷는 코스(7~8시간, 해발 최고 1,868m 레드 크레이터). 세계유산이고 10월 하순~5월 중순이 적기",
+   "src": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/central-north-island/places/tongariro-national-park/things-to-do/tracks/tongariro-alpine-crossing"
+  },
+  "src": "위키백과 모슨 피크 좌표 -53.1044, 73.5178(https://en.wikipedia.org/wiki/Mawson_Peak), 섬 일대 중심 어림"
+ },
+ {
+  "id": "socotra-hagghier-dixam",
+  "name": "소코트라 하기에르 산지·딕삼 고원 (Socotra, Hagghier Mountains · Dixam Plateau)",
+  "aliases": [
+   "Socotra",
+   "Hajhir Mountains",
+   "Haggeher",
+   "Diksam Plateau",
+   "Dixam",
+   "Skand"
+  ],
+  "region": "예멘",
+  "area": "소코트라 섬 중부 하기에르 산지",
+  "lat": 12.52,
+  "lon": 54.02,
+  "sea": false,
+  "kind": "area",
+  "radius_km": 15,
+  "acts": [
+   "hike",
+   "camping",
+   "astrophoto"
+  ],
+  "acts_src": {
+   "hike": "https://www.socotra.cz/en/trekking-and-hiking",
+   "camping": "https://www.socotra.cz/en/ecotourism-eco-camps",
+   "astrophoto": "https://socotra.eu/en/activities"
+  },
+  "tier": 1,
+  "tier_src": [
+   "https://www.socotra.cz/en/trekking-and-hiking",
+   "https://www.socotra.cz/en/mountains-inland",
+   "https://socotra.eu/en/activities",
+   "https://adventuresoflilnicki.com/can-you-still-go-to-socotra"
+  ],
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "소코트라행 항공편은 제다 경유 화·목요일 운항(2026년 기준), 일정은 현지 여행사가 잡고 예고 없이 바뀜",
+    "src": "https://adventuresoflilnicki.com/can-you-still-go-to-socotra"
+   },
+   {
+    "kind": "safety",
+    "text": "2026년 1월 본토 충돌로 항공편이 끊겨 관광객 약 600명이 일주일가량 발이 묶임(섬 자체는 평온)",
+    "src": "https://www.afar.com/magazine/can-socotra-survive-its-own-discovery"
+   },
+   {
+    "kind": "safety",
+    "text": "산악 트레킹은 현지 베두인 가이드와 낙타 동행, 높은 곳은 체력 필요",
+    "src": "https://www.socotra.cz/en/trekking-and-hiking"
+   },
+   {
+    "kind": "season",
+    "text": "캠프는 보호구역 안에 있고 방문객 규칙이 엄격함. 몬순철 이후 계곡에 물웅덩이가 생겨 트레킹이 좋음",
+    "src": "https://socotra.info/how-and-what-to-see-on-socotra.html"
+   }
+  ],
+  "status": {
+   "type": "restricted",
+   "since": "2026-01",
+   "reason": "예멘 내전 여파로 항공편이 제한되고, 2026년 1월 항공 중단으로 관광객 수백 명이 발이 묶임",
+   "src": "https://www.afar.com/magazine/can-socotra-survive-its-own-discovery"
+  },
+  "note": "용혈수가 자라는 세계자연유산 섬의 산악 고원. 낙타와 함께 3일 안팎 산지를 가로지르는 트레킹",
+  "coord_src": "위키백과 하기에르 산지 좌표 12.5824, 54.0399 및 딕삼 고원 12.4669, 54.0011 사이 일대 중심 어림(https://en.wikipedia.org/wiki/Hajhir_Mountains)",
+  "nogo": true,
+  "nogo_kind": "위험",
+  "hook": "섬에서만 자라는 용혈수 숲 아래서 은하수를 보지만, 하늘길이 언제 끊길지 모르는 섬입니다.",
+  "alt": {
+   "name": "테이데 국립공원 (Teide, 스페인 테네리페)",
+   "reason": "화산 지형 고원에서 걷고 밤하늘을 보는 곳. 2014년 스타라이트 관광지 인증, 83개 별자리 관측 가능으로 소개됨",
+   "src": "https://www.volcanoteide.com/en/the_sky_of_teide"
+  },
+  "src": "위키백과 하기에르 산지 좌표 12.5824, 54.0399 및 딕삼 고원 12.4669, 54.0011 사이 일대 중심 어림(https://en.wikipedia.org/wiki/Hajhir_Mountains)"
+ },
+ {
+  "id": "wakhan-little-pamir",
+  "name": "와칸 회랑 작은 파미르 (Wakhan Corridor, Little Pamir)",
+  "aliases": [
+   "Wakhan Corridor",
+   "Little Pamir",
+   "Pamir-i-Khurd",
+   "Sarhad-e Broghil",
+   "Bozai Gumbaz",
+   "Chaqmaqtin Lake"
+  ],
+  "region": "아프가니스탄",
+  "area": "바다크샨 주 와칸 지구, 사르하드에서 보자이 굼바즈까지",
+  "lat": 37.133,
+  "lon": 74.0,
+  "sea": false,
+  "kind": "area",
+  "radius_km": 15,
+  "acts": [
+   "hike"
+  ],
+  "acts_src": {
+   "hike": "https://againstthecompass.com/en/wakhan-corridor-afghanistan"
+  },
+  "tier": 2,
+  "tier_src": [
+   "https://againstthecompass.com/en/wakhan-corridor-afghanistan",
+   "http://www.cicerone.co.uk/blogs/articles/another-afghanistan-trekking-in-the-wakhan-corridor",
+   "https://www.takeyourbackpack.com/backpacking-in-afghanistan/hike-wakhan-corridor"
+  ],
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "비자와 바다크샨 일반 통행 허가가 필요하고, 군 허가를 더 요구하는 곳도 있음(파이자바드 문화정보부·바하락 군 기지)",
+    "src": "https://againstthecompass.com/en/wakhan-corridor-afghanistan"
+   },
+   {
+    "kind": "entry",
+    "text": "2025년 8월 기사에 따르면 와키르 계곡 쪽은 탈레반이 외국인에게 닫아 둠",
+    "src": "https://overland-europe.com/cycling-roof-of-the-world-little-pamir"
+   },
+   {
+    "kind": "safety",
+    "text": "가이드와 포터 동행 권장. 작은 파미르 트레킹은 거의 매일 해발 4,000m 넘게 숙박, 고개는 최대 4,950m",
+    "src": "https://againstthecompass.com/en/wakhan-corridor-afghanistan"
+   },
+   {
+    "kind": "season",
+    "text": "6월 말~9월 초가 트레킹 적기, 겨울은 눈과 영하 20℃ 아래로 현지인 외 이동 곤란",
+    "src": "https://www.takeyourbackpack.com/backpacking-in-afghanistan/hike-wakhan-corridor"
+   }
+  ],
+  "status": {
+   "type": "restricted",
+   "since": "2025",
+   "reason": "탈레반 정권 아래 허가가 있어야 들어가고, 2025년 8월 기준 와키르 계곡 쪽은 외국인에게 닫힘",
+   "src": "https://overland-europe.com/cycling-roof-of-the-world-little-pamir"
+  },
+  "note": "차가 닿는 마지막 마을에서 해발 4,000m 고원 작은 파미르까지 걸어 올라가는 트레킹",
+  "coord_src": "위키백과 보자이 굼바드 좌표 37.1333, 74.0(https://en.wikipedia.org/wiki/Bozai_Gumbad), 사르하드 36.9833, 73.45",
+  "nogo": true,
+  "nogo_kind": "위험",
+  "hook": "유목민의 천막집이 서 있는 해발 4,000m 고원이지만, 지금은 허가와 안전 모두 장담할 수 없는 길입니다.",
+  "alt": {
+   "name": "타지키스탄 와칸 계곡 (Wakhan Valley, Tajikistan)",
+   "reason": "같은 강 건너 맞은편 와칸. 호수 경치를 따라 걷는 하루 코스(엥겔스 초원)와 파미르 트레일 9구간(브랑 고개 5,010m→와칸 회랑 하강)이 있음",
+   "src": "https://trektajikistan.com/blog/wakhan-valley"
+  },
+  "src": "위키백과 보자이 굼바드 좌표 37.1333, 74.0(https://en.wikipedia.org/wiki/Bozai_Gumbad), 사르하드 36.9833, 73.45"
  }
 ]
