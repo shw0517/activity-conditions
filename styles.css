@@ -2464,3 +2464,5 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .panel.safety .sf-h { flex-wrap: wrap; }
 .sf-h small { flex-basis: 100%; padding-left: 16px; font-weight: 400; font-size: var(--fs-xs, 12px); color: var(--fg-3); margin-top: 2px; }
 .sf-leg .sf-leg-n { flex-basis: 100%; color: var(--fg-3); font-size: 11px; }
+
+.tg-mt { color: var(--fg-3); font-size: var(--fs-xs, 12px); margin-right: auto; align-self: center; }

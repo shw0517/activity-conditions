@@ -1,7 +1,7 @@
 // '같이 만들기' 화면: 공지·업데이트(운영자) · 오류·피드백 게시판 · 제보하기(운영자에게만 감).
 // 글쓰기는 본문 하나만 필수. 닉네임·비밀번호·사진은 원하는 사람만. 서버는 Cloudflare Pages Functions(/api/*) + D1 + R2.
 // 서버가 아직 준비 안 됐으면(설정 전) '준비 중'으로 보인다.
-import { waitingTeaser } from './waiting.js?v=20261210101340';
+import { waitingTeaser } from './waiting.js?v=20261210102425';
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const BOARDS = [['notice', '공지·업데이트', 'megaphone-simple'], ['free', '자유게시판', 'chats-circle'], ['trip', '다녀왔어요', 'map-pin-line'], ['feedback', '오류·피드백', 'bug-beetle']];
 export const BOARD_IDS = BOARDS.map(b => b[0]);
@@ -81,7 +81,7 @@ function showPost(main, p, board, icon) {
       ${p.place ? `<a class="tg-place" href="#/map/p/${encodeURIComponent(p.place)}">${icon('map-pin')}${esc(p.placeName || p.place)}</a>` : ''}
       ${rest ? `<p class="tg-body" data-noi18n>${esc(rest)}</p>` : ''}
       ${p.img ? `<img class="tg-img" src="/api/img/${encodeURIComponent(p.img)}" alt="" loading="lazy">` : ''}
-      <footer>${isTr ? `<button class="linkish" data-orig>${icon('translate')}원문 보기</button>` : (p.lang || 'ko') !== (window.__lang || 'ko') ? `<button class="linkish" data-tr>${icon('translate')}번역 보기</button>` : ''}${board !== 'notice' ? '<button class="linkish" data-rep>신고</button>' : ''}${p.hasPw ? '<button class="linkish" data-del>지우기</button>' : ''}</footer>
+      <footer>${isTr ? `<button class="linkish" data-orig>${icon('translate')}원문 보기</button>${board !== 'notice' ? '<small class="tg-mt">기계 번역</small>' : ''}` : (p.lang || 'ko') !== (window.__lang || 'ko') ? `<button class="linkish" data-tr>${icon('translate')}번역 보기</button>` : ''}${board !== 'notice' ? '<button class="linkish" data-rep>신고</button>' : ''}${p.hasPw ? '<button class="linkish" data-del>지우기</button>' : ''}</footer>
       <div class="tg-endnav"><button type="button" data-tgback>${icon('arrow-left')}목록으로</button><button type="button" data-tgtop>${icon('arrow-up')}맨 위로</button></div>
     </article>`;
   (main.closest('.dock-b') || box).scrollIntoView?.({ block: 'start' });
@@ -101,8 +101,17 @@ function showPost(main, p, board, icon) {
   const put = text => { const [h, r] = split(text); el.querySelector('.tg-title').textContent = h; const bd = el.querySelector('.tg-body'); if (bd) bd.textContent = r; };
   el.querySelector('[data-orig]')?.addEventListener('click', e => { const b = e.currentTarget, o = b.dataset.on !== '1'; put(o ? p.body : p.tr); b.dataset.on = o ? '1' : ''; b.lastChild.textContent = o ? '번역 보기' : '원문 보기'; });
   el.querySelector('[data-tr]')?.addEventListener('click', async e => {
-    const b = e.currentTarget; b.disabled = true;
-    try { const r = await fetch(`/api/translate?id=${id}&lang=${window.__lang || 'ko'}`); if (!r.ok) throw 0; const j = await r.json(); put(j.text); b.remove(); } catch { b.disabled = false; b.lastChild.textContent = '번역을 준비하고 있어요'; }
+    const b = e.currentTarget;
+    if (b.__tx) { b.__on = !b.__on; put(b.__on ? b.__tx : p.body); b.lastChild.textContent = b.__on ? '원문 보기' : '번역 보기'; return; }   // 번역 뒤에는 원문·번역 오가기
+    b.disabled = true;
+    // 12-10: 기계 번역(Workers AI). 번역 뒤에는 원문·번역을 오가는 단추로 바뀐다
+    try {
+      const r = await fetch(`/api/translate?id=${id}&lang=${window.__lang || 'ko'}`);
+      if (!r.ok) { const j = await r.json().catch(() => ({})); throw (r.status === 429 ? '오늘 번역 한도를 다 썼습니다. 내일 다시 눌러 주세요' : r.status === 503 ? '번역을 준비하고 있어요' : '번역하지 못했습니다. 잠시 뒤 다시 눌러 주세요'); }
+      const j = await r.json(); const tx = j.text; put(tx);
+      b.__tx = tx; b.__on = true; b.disabled = false; b.lastChild.textContent = '원문 보기';
+      b.insertAdjacentHTML('afterend', '<small class="tg-mt">기계 번역</small>');
+    } catch (m) { b.disabled = false; b.lastChild.textContent = typeof m === 'string' ? m : '번역하지 못했습니다. 잠시 뒤 다시 눌러 주세요'; }
   });
   el.querySelector('[data-rep]')?.addEventListener('click', async e => { e.currentTarget.disabled = true; await fetch(`/api/posts/${id}/report`, { method: 'POST' }).catch(() => {}); e.currentTarget.textContent = '신고됨'; });
   el.querySelector('[data-del]')?.addEventListener('click', async () => {
