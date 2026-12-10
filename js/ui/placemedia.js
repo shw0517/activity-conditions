@@ -85,8 +85,11 @@ const para = t => String(t || '').split(/\n+/).filter(Boolean).map(x => `<p>${es
 const fig = (ph, i, big = false) => (ph?.[i] ? `<figure class="ps-fig${big ? ' big' : ''}" data-pm><button class="pm-th" data-pi="${i}" aria-label="${esc(ph[i].caption || '사진')} 크게 보기"><img src="${esc(ph[i].url)}" alt="${esc(ph[i].caption || '')}" loading="lazy"${fpos(ph[i])}></button>${ph[i].caption ? `<figcaption>${esc(ph[i].caption)}</figcaption>` : ''}</figure>` : '');
 export function storyHtml(st, m) {
   if (!st || !(st.why || st.see || st.story)) return '';
-  // 다른 언어 화면: 이야기 번역이 아직 없으면 칸을 숨긴다(한국어가 섞여 보이지 않게)
-  if (window.__lang && window.__lang !== 'ko' && window.__tr && window.__tr(st.why || st.see) === (st.why || st.see)) return '';
+  // 다른 언어 화면: 장소 파일 안의 번역(tr.<lang>)을 쓴다(전체 번역 파일이 4MB로 커지지 않게 이야기는 장소별로). 번역이 없으면 칸을 숨긴다
+  const L = window.__lang && window.__lang !== 'ko' ? window.__lang : null;
+  if (L) { const t = st.tr?.[L]; if (!t || !(t.why || t.see)) return '';
+    st = { ...st, card: t.card || null, why: t.why || null, see: t.see || null, story: t.story || null,
+      zone: st.zone && t.zone ? { ...st.zone, t: t.zone_t || st.zone.t, text: t.zone } : null, region: st.region && t.region ? { ...st.region, t: t.region_t || st.region.t, text: t.region } : null }; }
   const ph = m?.photos || [];
   const bigI = ph.length > 3 ? 3 : ph.length === 3 ? null : null;   // 4장 이상이면 4번째를 크게(그 지역 사진, 12-11 사용자)
   const srcs = [...new Set([...(st.src || []), ...(st.zone?.src || []), ...(st.region?.src || [])])].slice(0, 8);
@@ -99,11 +102,12 @@ export function storyHtml(st, m) {
     st.region?.text ? `<h3>이 지역 · <span>${esc(st.region.t || '')}</span></h3>${para(st.region.text)}` : '',
     srcs.length ? `<p class="ps-src">출처 ${srcs.map(u => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(host(u))}</a>`).join('')}</p>` : '',
   ].join('');
-  return `<section class="ps" id="story">
+  const html = `<section class="ps" id="story">
     ${st.card ? `<p class="ps-lead">${esc(st.card)}</p>` : ''}
     ${st.why ? `<h3>왜 여기인가</h3>${para(st.why)}` : ''}
     ${more ? `<details class="ps-more"><summary><span>더 읽기</span><i class="ph ph-caret-down" aria-hidden="true"></i></summary>${more}</details>` : ''}
   </section>`;
+  return L ? html.replace(/<p>/g, '<p data-noi18n>').replace('<p class="ps-lead">', '<p class="ps-lead" data-noi18n>').replace(/<h3>(이 구역|이 지역) · <span>/g, '<h3>$1 · <span data-noi18n>') : html;   // 번역된 본문은 화면 번역층이 다시 건드리지 않게(제목은 번역)
 }
 export async function wireStory(root, id, m) {
   const slot = root.querySelector('[data-story]'); if (!slot) return null;
