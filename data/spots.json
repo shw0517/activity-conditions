@@ -28476,5 +28476,371 @@
   "coord_src": "IMC 다이빙 페이지 표기 N24°49.662′ E125°07.991′를 십진수로 변환 https://imcdiving.com/fun-diving/fun-divesite/mao-no-kyuden/",
   "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
   "src": "IMC 다이빙 페이지 표기 N24°49.662′ E125°07.991′를 십진수로 변환 https://imcdiving.com/fun-diving/fun-divesite/mao-no-kyuden/"
+ },
+ {
+  "id": "paektu-north-samjiyon",
+  "name": "백두산 정상 북한 쪽 (삼지연·Mount Paektu, DPRK side)",
+  "aliases": [
+   "Mount Paektu",
+   "Paektusan",
+   "Samjiyon",
+   "Janggun Peak"
+  ],
+  "region": "북한",
+  "area": "량강도 삼지연시",
+  "lat": 41.99333,
+  "lon": 128.0775,
+  "sea": false,
+  "kind": "point",
+  "radius_km": 0,
+  "acts": [
+   "hike"
+  ],
+  "acts_src": {
+   "hike": "https://koryogroup.com/blog/samjiyon-north-korea-a-complete-guide"
+  },
+  "tier": 1,
+  "tier_src": [
+   "https://koryogroup.com/blog/samjiyon-north-korea-a-complete-guide",
+   "https://koryogroup.com/blog/mt-paektu-north-korea-north-korea-travel-guide",
+   "https://en.wikipedia.org/wiki/Mount_Paektu"
+  ],
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "한국 국민은 통일부 방북 승인 없이 방문할 수 없습니다(남북교류협력법)",
+    "src": "https://www.rfa.org/korean/in_focus/nk_nuclear_talks/sk-unificationministry-joseon-univ-07222024101224.html"
+   },
+   {
+    "kind": "entry",
+    "text": "미국 여권은 국무부 특별 검증 없이는 북한 여행에 쓸 수 없고, 미국 국민 방북은 사실상 금지입니다",
+    "src": "https://travel.state.gov/content/travel/en/passports/requirements/passport-for-travel-to-north-korea.html"
+   },
+   {
+    "kind": "permit",
+    "text": "삼지연 공항은 평양발 전세기로만 접근했고(Koryo Tours는 매년 8~9월 전세) 정상은 도보 약 45~60분 또는 케이블·푸니쿨라, 호수 접근은 날씨에 좌우됩니다",
+    "src": "https://koryogroup.com/blog/mt-paektu-north-korea-north-korea-travel-guide"
+   },
+   {
+    "kind": "season",
+    "text": "천지는 대개 10월 중순~6월 중순 얼어 있고 정상부는 연 8개월가량 영하라 여름이 실질 시기입니다",
+    "src": "https://en.wikipedia.org/wiki/Mount_Paektu"
+   }
+  ],
+  "status": {
+   "type": "restricted",
+   "since": "2025-03",
+   "reason": "서방 단체관광은 2025-03 중단, 러시아 단체의 삼지연 상품만 제한적으로 판매되고 백두산 등정 재개 여부는 불확실",
+   "src": "https://rfa.org/english/korea/2026/12/04/north-korea-samjiyon-satellite-imagery/"
+  },
+  "note": "북한 쪽 백두산은 외국인은 가이드 동행 단체로만 가능했고 날씨에 따라 천지 접근이 갈립니다. 중국 쪽 북파와는 별개 장소입니다.",
+  "coord_src": "https://en.wikipedia.org/wiki/Mount_Paektu (41.99333, 128.0775)",
+  "src": "https://en.wikipedia.org/wiki/Mount_Paektu (41.99333, 128.0775)"
+ },
+ {
+  "id": "kumgangsan-nk",
+  "name": "금강산 (Mount Kumgang·Diamond Mountains)",
+  "aliases": [
+   "Kumgangsan",
+   "Diamond Mountain",
+   "Mount Kumgang"
+  ],
+  "region": "북한",
+  "area": "강원도 금강군·고성군",
+  "lat": 38.65667,
+  "lon": 128.105,
+  "sea": false,
+  "kind": "area",
+  "radius_km": 10,
+  "acts": [
+   "hike"
+  ],
+  "acts_src": {
+   "hike": "https://koryogroup.com/blog/mt-kumgang-hiking-north-korea-travel-guide"
+  },
+  "tier": 1,
+  "tier_src": [
+   "https://koryogroup.com/blog/mt-kumgang-hiking-north-korea-travel-guide",
+   "https://en.wikivoyage.org/wiki/Kumgangsan",
+   "https://en.wikipedia.org/wiki/Kumgangsan"
+  ],
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "한국 국민은 통일부 방북 승인 없이 방문할 수 없습니다(남북교류협력법)",
+    "src": "https://www.rfa.org/korean/in_focus/nk_nuclear_talks/sk-unificationministry-joseon-univ-07222024101224.html"
+   },
+   {
+    "kind": "entry",
+    "text": "미국 여권은 국무부 특별 검증 없이는 북한 여행에 쓸 수 없고, 미국 국민 방북은 사실상 금지입니다",
+    "src": "https://travel.state.gov/content/travel/en/passports/requirements/passport-for-travel-to-north-korea.html"
+   },
+   {
+    "kind": "safety",
+    "text": "등산은 현지 가이드 동행이 일반적이고 구룡폭포 코스는 왕복 약 4시간, 겨울엔 눈·얼음 때문에 매우 어렵습니다",
+    "src": "https://koryogroup.com/blog/mt-kumgang-hiking-north-korea-travel-guide"
+   }
+  ],
+  "status": {
+   "type": "suspended",
+   "since": "2008-07",
+   "reason": "남측 관광은 2008-07 피격 사건으로 중단됐고, 외국인 단체관광도 2020년 국경 폐쇄 뒤 재개가 확인되지 않음(중국 여행사 모객 보도만 있음)",
+   "src": "https://en.wikipedia.org/wiki/Kumgangsan"
+  },
+  "note": "구룡폭포 코스가 가장 흔한 등산 코스고 상팔담 가지가 이어집니다. 중국인 단체가 주 고객이었습니다.",
+  "coord_src": "https://en.wikipedia.org/wiki/Kumgangsan (38.65667, 128.105) 일대 중심",
+  "src": "https://en.wikipedia.org/wiki/Kumgangsan (38.65667, 128.105) 일대 중심"
+ },
+ {
+  "id": "myohyangsan-nk",
+  "name": "묘향산 (Mount Myohyang)",
+  "aliases": [
+   "Myohyangsan",
+   "Mt. Myohyang"
+  ],
+  "region": "북한",
+  "area": "평안북도 향산군",
+  "lat": 40.018611,
+  "lon": 126.333056,
+  "sea": false,
+  "kind": "area",
+  "radius_km": 8,
+  "acts": [
+   "hike"
+  ],
+  "acts_src": {
+   "hike": "https://koryogroup.com/blog/hiking-in-mt-myohyang-north-korea-travel-guide"
+  },
+  "tier": 1,
+  "tier_src": [
+   "https://koryogroup.com/blog/hiking-in-mt-myohyang-north-korea-travel-guide",
+   "https://en.wikipedia.org/wiki/Myohyangsan"
+  ],
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "한국 국민은 통일부 방북 승인 없이 방문할 수 없습니다(남북교류협력법)",
+    "src": "https://www.rfa.org/korean/in_focus/nk_nuclear_talks/sk-unificationministry-joseon-univ-07222024101224.html"
+   },
+   {
+    "kind": "entry",
+    "text": "미국 여권은 국무부 특별 검증 없이는 북한 여행에 쓸 수 없고, 미국 국민 방북은 사실상 금지입니다",
+    "src": "https://travel.state.gov/content/travel/en/passports/requirements/passport-for-travel-to-north-korea.html"
+   },
+   {
+    "kind": "safety",
+    "text": "상원·만폭 계곡 코스는 힘들지 않지만 바위가 좁고 미끄러우며 발목 높이 안전 쇠사슬에 걸려 넘어질 수 있습니다(옛 정보 2019)",
+    "src": "https://koryogroup.com/blog/hiking-in-mt-myohyang-north-korea-travel-guide"
+   }
+  ],
+  "status": {
+   "type": "restricted",
+   "since": "2025-03",
+   "reason": "서방 단체관광은 닫혀 있고 러시아 단체 일정에 묘향산이 포함되는 정도로만 가능",
+   "src": "https://www.koreatimes.co.kr/foreignaffairs/northkorea/20250822/n-korea-bars-foreigners-from-wonsan-opens-doors-to-russians"
+  },
+  "note": "상원 계곡·만폭 계곡·비로봉 3개 코스. 평양에서 가까워 외국인 단체가 가장 많이 가던 등산지입니다.",
+  "coord_src": "https://en.wikipedia.org/wiki/Myohyangsan (40.018611, 126.333056) 일대 중심",
+  "src": "https://en.wikipedia.org/wiki/Myohyangsan (40.018611, 126.333056) 일대 중심"
+ },
+ {
+  "id": "chilbosan-nk",
+  "name": "칠보산 (Mount Chilbo)",
+  "aliases": [
+   "Chilbosan",
+   "Mt. Chilbo"
+  ],
+  "region": "북한",
+  "area": "함경북도 명천군·화대군",
+  "lat": 41.03,
+  "lon": 129.42,
+  "sea": false,
+  "kind": "area",
+  "radius_km": 10,
+  "acts": [
+   "hike"
+  ],
+  "acts_src": {
+   "hike": "https://www.youngpioneertours.com/mt-chilbo-guide/"
+  },
+  "tier": 1,
+  "tier_src": [
+   "https://www.youngpioneertours.com/mt-chilbo-guide/",
+   "https://koryogroup.com/blog/mt-chilbo-north-korea-north-korea-travel-guide",
+   "https://ko.wikipedia.org/wiki/칠보산_(함경북도)"
+  ],
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "한국 국민은 통일부 방북 승인 없이 방문할 수 없습니다(남북교류협력법)",
+    "src": "https://www.rfa.org/korean/in_focus/nk_nuclear_talks/sk-unificationministry-joseon-univ-07222024101224.html"
+   },
+   {
+    "kind": "entry",
+    "text": "미국 여권은 국무부 특별 검증 없이는 북한 여행에 쓸 수 없고, 미국 국민 방북은 사실상 금지입니다",
+    "src": "https://travel.state.gov/content/travel/en/passports/requirements/passport-for-travel-to-north-korea.html"
+   },
+   {
+    "kind": "season",
+    "text": "계절마다 풍경이 달라지고 가을이 가장 볼만하다고 안내합니다",
+    "src": "https://www.youngpioneertours.com/mt-chilbo-guide/"
+   }
+  ],
+  "status": {
+   "type": "suspended",
+   "since": "2025-03",
+   "reason": "서방 등 일반 외국인 단체관광은 2025-03 중단 이후 사실상 닫혀 있고 러시아 단체만 제한적으로 허용(칠보산 방문은 확인되지 않음)",
+   "src": "https://www.koreatimes.co.kr/foreignaffairs/northkorea/20250305/n-korea-halts-foreign-tourism-abruptly-amid-concerns-over-influencers"
+  },
+  "note": "내칠보·외칠보·해칠보로 나뉘며 능선과 해안을 걷습니다. 외국인 민박이 가능한 유일한 곳으로 소개됩니다.",
+  "coord_src": "일대 중심 어림(칠보산 3개 군에 걸친 산지, ko.wikipedia 설명 기준; 십진 좌표 미확인)",
+  "src": "일대 중심 어림(칠보산 3개 군에 걸친 산지, ko.wikipedia 설명 기준; 십진 좌표 미확인)"
+ },
+ {
+  "id": "kuwolsan-nk",
+  "name": "구월산 (Mount Kuwol)",
+  "aliases": [
+   "Kuwolsan",
+   "Mt. Kuwol"
+  ],
+  "region": "북한",
+  "area": "황해남도 은율군·삼천군",
+  "lat": 38.5,
+  "lon": 125.267,
+  "sea": false,
+  "kind": "area",
+  "radius_km": 6,
+  "acts": [
+   "hike"
+  ],
+  "acts_src": {
+   "hike": "https://koryogroup.com/blog/mt-kuwol-kuwolsan-north-korea-travel-guide"
+  },
+  "tier": 1,
+  "tier_src": [
+   "https://koryogroup.com/blog/mt-kuwol-kuwolsan-north-korea-travel-guide",
+   "https://en.wikipedia.org/wiki/Kuwolsan"
+  ],
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "한국 국민은 통일부 방북 승인 없이 방문할 수 없습니다(남북교류협력법)",
+    "src": "https://www.rfa.org/korean/in_focus/nk_nuclear_talks/sk-unificationministry-joseon-univ-07222024101224.html"
+   },
+   {
+    "kind": "entry",
+    "text": "미국 여권은 국무부 특별 검증 없이는 북한 여행에 쓸 수 없고, 미국 국민 방북은 사실상 금지입니다",
+    "src": "https://travel.state.gov/content/travel/en/passports/requirements/passport-for-travel-to-north-korea.html"
+   }
+  ],
+  "status": {
+   "type": "suspended",
+   "since": "2025-03",
+   "reason": "서방 등 일반 외국인 단체관광은 2025-03 중단 이후 사실상 닫혀 있고 러시아 단체만 제한적으로 허용(구월산 방문은 확인되지 않음)",
+   "src": "https://www.koreatimes.co.kr/foreignaffairs/northkorea/20250305/n-korea-halts-foreign-tourism-abruptly-amid-concerns-over-influencers"
+  },
+  "note": "외국인 방문이 드문 곳이라 근거가 약합니다(Koryo가 '걷기·하이킹 일정 가능'이라고만 안내, 코스 정보 없음).",
+  "coord_src": "https://en.wikipedia.org/wiki/Kuwolsan (38.500, 125.267)",
+  "src": "https://en.wikipedia.org/wiki/Kuwolsan (38.500, 125.267)"
+ },
+ {
+  "id": "mirim-air-club-pyongyang",
+  "name": "미림 항공구락부 (Mirim Aviation Club·평양 동부 비행장)",
+  "aliases": [
+   "Mirim Airport",
+   "Pyongyang East Airfield",
+   "Mirim flying club"
+  ],
+  "region": "북한",
+  "area": "평양시 삼석구역",
+  "lat": 39.00972,
+  "lon": 125.84722,
+  "sea": false,
+  "kind": "point",
+  "radius_km": 0,
+  "acts": [
+   "aviation"
+  ],
+  "acts_src": {
+   "aviation": "https://www.cbsnews.com/news/north-koreas-latest-fad-sightseeing-in-ultralight-airplanes"
+  },
+  "tier": 2,
+  "tier_src": [
+   "https://www.cbsnews.com/news/north-koreas-latest-fad-sightseeing-in-ultralight-airplanes",
+   "https://en.wikipedia.org/wiki/Mirim_Airport"
+  ],
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "한국 국민은 통일부 방북 승인 없이 방문할 수 없습니다(남북교류협력법)",
+    "src": "https://www.rfa.org/korean/in_focus/nk_nuclear_talks/sk-unificationministry-joseon-univ-07222024101224.html"
+   },
+   {
+    "kind": "entry",
+    "text": "미국 여권은 국무부 특별 검증 없이는 북한 여행에 쓸 수 없고, 미국 국민 방북은 사실상 금지입니다",
+    "src": "https://travel.state.gov/content/travel/en/passports/requirements/passport-for-travel-to-north-korea.html"
+   },
+   {
+    "kind": "safety",
+    "text": "비행 뒤 클럽 관계자가 공중에서 찍은 사진을 검열합니다(2016 보도)",
+    "src": "https://www.cbsnews.com/news/north-koreas-latest-fad-sightseeing-in-ultralight-airplanes"
+   }
+  ],
+  "status": {
+   "type": "suspended",
+   "since": "2020",
+   "reason": "2020년 국경 폐쇄 뒤 외국인 관광 비행 재개 확인 안 됨(옛 정보 2016, 운영 중단 여부 불확실)",
+   "src": "https://www.koreatimes.co.kr/foreignaffairs/northkorea/20250305/n-korea-halts-foreign-tourism-abruptly-amid-concerns-over-influencers"
+  },
+  "note": "2016년 AP 보도 기준 초경량기 관광비행(약 25분, 김일성광장·주체탑 코스). 옛 정보(2016)입니다.",
+  "coord_src": "https://en.wikipedia.org/wiki/Mirim_Airport (39.00972, 125.84722)",
+  "src": "https://en.wikipedia.org/wiki/Mirim_Airport (39.00972, 125.84722)"
+ },
+ {
+  "id": "pyongyang-sunan-helicopter",
+  "name": "평양 순안공항 헬기 유람비행 (Sunan Mi-17 scenic flight)",
+  "aliases": [
+   "Pyongyang Sunan International Airport",
+   "Koryo Tours helicopter flight"
+  ],
+  "region": "북한",
+  "area": "평양시 순안구역",
+  "lat": 39.22389,
+  "lon": 125.67,
+  "sea": false,
+  "kind": "point",
+  "radius_km": 0,
+  "acts": [
+   "aviation"
+  ],
+  "acts_src": {
+   "aviation": "https://koryogroup.com/blog/travel-guide-helicopter-scenic-flight"
+  },
+  "tier": 1,
+  "tier_src": [
+   "https://koryogroup.com/blog/travel-guide-helicopter-scenic-flight",
+   "https://www.koreatimes.co.kr/foreignaffairs/northkorea/20151111/travel-agencies-offer-sky-high-look-at-pyongyang"
+  ],
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "한국 국민은 통일부 방북 승인 없이 방문할 수 없습니다(남북교류협력법)",
+    "src": "https://www.rfa.org/korean/in_focus/nk_nuclear_talks/sk-unificationministry-joseon-univ-07222024101224.html"
+   },
+   {
+    "kind": "entry",
+    "text": "미국 여권은 국무부 특별 검증 없이는 북한 여행에 쓸 수 없고, 미국 국민 방북은 사실상 금지입니다",
+    "src": "https://travel.state.gov/content/travel/en/passports/requirements/passport-for-travel-to-north-korea.html"
+   }
+  ],
+  "status": {
+   "type": "suspended",
+   "since": "2020-04",
+   "reason": "Koryo Tours가 헬기 유람비행을 무기한 중단으로 공지(2020-04 게시)",
+   "src": "https://koryogroup.com/blog/travel-guide-helicopter-scenic-flight"
+  },
+  "note": "Air Koryo Mi-17로 약 40분, 대동강을 따라 평양 상공을 도는 코스(최소 8명). 옛 정보(2020)입니다.",
+  "coord_src": "https://en.wikipedia.org/wiki/Pyongyang_Sunan_International_Airport (39.22389, 125.67)",
+  "src": "https://en.wikipedia.org/wiki/Pyongyang_Sunan_International_Airport (39.22389, 125.67)"
  }
 ]

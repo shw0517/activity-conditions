@@ -17,7 +17,7 @@ UA = {"User-Agent": "Mozilla/5.0 (travel-advisory-reader)"}
 # 목적지: 우리 장소가 있는 나라 + 분쟁·여행금지로 자주 거론되는 나라(나중에 포인트를 넣을 때 쓰려고)
 NM = json.load(open(os.path.join(HERE, "names.json")))   # Natural Earth 에서 뽑은 FIPS·영문 이름·한국어 이름 → ISO
 REG_OV = {"남아프리카공화국": "ZA", "대만": "TW", "미국(하와이)": "US", "보네르(네덜란드령)": "BQ", "북마리아나(사이판)": "MP", "북마리아나(티니안)": "MP", "중국": "CN",
-          "케이맨제도": "KY", "퀴라소(네덜란드령)": "CW", "튀르키예": "TR", "프랑스령 레위니옹": "RE", "한국": "KR", "호주": "AU", "괌": "GU", "프랑스령 폴리네시아": "PF"}
+          "케이맨제도": "KY", "퀴라소(네덜란드령)": "CW", "튀르키예": "TR", "프랑스령 레위니옹": "RE", "한국": "KR", "호주": "AU", "괌": "GU", "프랑스령 폴리네시아": "PF", "북한": "KP"}
 REG = {}
 for p in json.load(open(os.path.join(SITE, "data", "spots.json"))):
     r = p.get("region"); iso = REG_OV.get(r) or NM["ko"].get(r)

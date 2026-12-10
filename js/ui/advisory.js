@@ -3,7 +3,7 @@
 // 기준 = 보는 사람의 '여권 국가'(설정·기기에 저장). 공식 경보를 내는 정부는 그 경보를, 안 내는 나라는 '공개 경보 없음' + 다른 나라 참고.
 // 여러 정부(3곳 이상)가 나라 전체를 최고 단계로 두면 판정 대신 정보만(noJudge 의 advStop).
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const BUILD = '20261210130825';   // tools/stamp.py 가 바꾼다
+const BUILD = '20261210142505';   // tools/stamp.py 가 바꾼다
 const icon = n => `<i class="ph ph-${n}" aria-hidden="true"></i>`;
 
 export const GOV = {
@@ -13,6 +13,12 @@ export const GOV = {
   CA: { n: '캐나다 정부', lv: ['', '일반 주의', '높은 주의', '불필요한 여행 자제', '모든 여행 자제'], src: 'https://travel.gc.ca/' },
   DE: { n: '독일 외무부', lv: ['', '안내', '안내', '안전 경고', '여행 경고'], src: 'https://www.auswaertiges-amt.de/' },
   JP: { n: '일본 외무성', lv: ['', '위험 정보 없음', '레벨 1', '레벨 2', '레벨 3 이상'], src: 'https://www.anzen.mofa.go.jp/' },
+};
+// 자기 나라 법이 막는 곳(12-10, 사람이 넣는다. 경보 단계와 별개로 늘 빨간 띠)
+const LAW = {
+  KR: { KP: { t: '방북 승인 필요(남북교류협력법)', d: '한국 국민은 통일부의 방북 승인 없이 북한을 방문할 수 없습니다. 승인 없이 방문하면 처벌될 수 있습니다.', src: 'https://www.law.go.kr/법령/남북교류협력에관한법률' } },
+  US: { KP: { t: '미국 여권 사용 제한', d: '미국 국무부의 특별 승인 없이는 미국 여권으로 북한에 갈 수 없습니다.', src: 'https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.prk.html' },
+        CU: { t: '관광 목적 여행 제한', d: '미국 법(제재)에 따라 정해진 목적 밖의 쿠바 여행은 제한됩니다.', src: 'https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.cub.html' } },
 };
 // 여권은 따로 없는 지역 → 그 여권 국가로(퀴라소=네덜란드 등)
 const PASS_ALIAS = { CW: 'NL', AW: 'NL', SX: 'NL', BQ: 'NL', HK: 'CN', MO: 'CN', GU: 'US', PR: 'US', MP: 'US', VI: 'US', AS: 'US', RE: 'FR', PF: 'FR', NC: 'FR', GP: 'FR', MQ: 'FR', GF: 'FR', YT: 'FR', GL: 'DK', FO: 'DK', KY: 'GB', BM: 'GB', GI: 'GB', VG: 'GB' };
@@ -46,14 +52,16 @@ const band = (cls, ic, title, body) => `<details class="adv ${cls}"><summary>${i
 
 export async function advisoryHtml(p) {
   const d = await advisoryData(); if (!d || !p?.region) return '';
-  const iso = isoOf(d, p), row = d.c?.[iso]; if (!row) return '';
+  const iso = isoOf(d, p), row = d.c?.[iso] || {};
   const pp = passport(), gov = pp && (GOV[pp] ? pp : GOV[PASS_ALIAS[pp]] ? PASS_ALIAS[pp] : null);
+  const law = pp && LAW[PASS_ALIAS[pp] || pp]?.[iso];
   const mine = gov && gov !== iso ? row[gov] : null;
   // 참고 경보는 2개 정부 이상이 3단계 넘게 둔 곳만(독일 한 곳만 일본 일부 지역을 경고하는 것 같은 건 띠를 안 붙인다)
   const hi0 = others(row, null), hi = hi0.length >= 2 ? hi0 : [], stop = stopCount(d, iso) >= 3;
-  if (!stop && !hi.length && !(mine && mine[0] >= 3)) return '';   // 높은 경보가 없으면 아무것도 붙이지 않는다
+  if (!law && !stop && !hi.length && !(mine && mine[0] >= 3)) return '';   // 높은 경보가 없으면 아무것도 붙이지 않는다
   const whose = `<p class="adv-who"><span>경보 기준: ${pp ? esc(cname(pp)) + ' 여권' : '여권 국가 고르지 않음'}</span> · <button type="button" class="linkish" data-pass>바꾸기</button></p>`;
   const out = [];
+  if (law) out.push(band('red', 'prohibit', esc(law.t), `<p>${esc(law.d)}</p><p><a href="${esc(law.src)}" target="_blank" rel="noopener">근거 보기</a></p>${whose}`));
   if (stop) out.push(band('red', 'prohibit', '여러 나라 정부: 모든 여행 자제 권고',
     `<p>여러 나라 정부가 나라 전체에 최고 단계 경보를 낸 곳입니다. 이곳은 판정 대신 정보만 보여 드립니다.</p>${refRows(hi)}`));
   if (mine && mine[0] >= 3 && gov !== iso) {
