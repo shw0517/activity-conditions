@@ -1,6 +1,6 @@
 // 'Pro 알림' 수요 재기: 이 장소가 갈 만해지면 알림 받기(준비 중). 누른 장소는 이 기기에만 기억해 두고(ac:want),
 // 통계에는 want:<장소>(장소별)와 wantdev(이 기기가 처음 누른 날 한 번)만 보낸다. 연락처는 받지 않는다.
-import { hit } from '../stats.js?v=20261211003508';
+import { hit } from '../stats.js?v=20261211003703';
 const KEY = 'ac:want';
 const list = () => { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch { return []; } };
 const save = a => { try { localStorage.setItem(KEY, JSON.stringify(a.slice(-200))); } catch { /* */ } };
