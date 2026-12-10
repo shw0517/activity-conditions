@@ -1,19 +1,19 @@
 // 첫 화면: 지구본에서 장소를 고르고(찍기·지명·주소·좌표) → 확대 전환 → 판정 카드 → 자세히 보기.
 // 지도 스타일은 하나(positron)를 쓰고 다크는 색만 바꾼다(라이트·다크에서 글씨 배치가 같다).
-import { placeHit, placeTime, searchHit } from '../stats.js?v=20261211044636';
-import { notifyHtml, wireNotify, bellBtn } from './notify.js?v=20261211044636';
-import { dayWx, wxCell, extCells } from '../engine/wx.js?v=20261211044636';
-import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261211044636';
-import { skillInfo } from '../engine/skill.js?v=20261211044636';
-import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261211044636';
-import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261211044636';
-import { mediaOf, photoStrip, wirePhotos, askHtml, wireAsk } from './placemedia.js?v=20261211044636';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261211044636';
-import { startTour } from './tour.js?v=20261211044636';
-import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261211044636';
-import { metaPills, statusBanner, noJudge, inNogo, areaPolygon, placeActs, coordPop } from './pointmeta.js?v=20261211044636';
-import { mountAdvisory } from './advisory.js?v=20261211044636';
-import { nearOf, kmText, safetyGlobe, sfHit, sfOpen } from './safety.js?v=20261211044636';
+import { placeHit, placeTime, searchHit } from '../stats.js?v=20261211084648';
+import { notifyHtml, wireNotify, bellBtn } from './notify.js?v=20261211084648';
+import { dayWx, wxCell, extCells } from '../engine/wx.js?v=20261211084648';
+import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261211084648';
+import { skillInfo } from '../engine/skill.js?v=20261211084648';
+import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261211084648';
+import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261211084648';
+import { mediaOf, photoStrip, wirePhotos, askHtml, wireAsk } from './placemedia.js?v=20261211084648';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261211084648';
+import { startTour } from './tour.js?v=20261211084648';
+import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261211084648';
+import { metaPills, statusBanner, noJudge, inNogo, areaPolygon, placeActs, coordPop } from './pointmeta.js?v=20261211084648';
+import { mountAdvisory } from './advisory.js?v=20261211084648';
+import { nearOf, kmText, safetyGlobe, sfHit, sfOpen } from './safety.js?v=20261211084648';
 
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
@@ -510,7 +510,10 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
   const skeleton = p => `${head(p)}<div class="hs-sk"><span></span><span></span><span></span></div>`;
   function render(p, r, single = false) {
     const box = $('#h2sheet');
-    if (r.statusOnly) { box.innerHTML = `${head(p)}${statusBanner(p.status)}`; }
+    if (r.statusOnly) {   // 못 가는 곳·중단 등: 판정은 없어도 상세(사진·이야기·날씨 값)로 가는 길은 다른 장소와 똑같이(12-11)
+      const sa = p.acts?.includes(act.id) ? act.id : (p.acts?.[0] || act.id), href = `#/detail/${encodeURIComponent(p.id)}/${sa}`;
+      box.innerHTML = `${head(p)}${statusBanner(p.status)}${p.id && !String(p.id).startsWith('pt:') ? `<div class="hs-acts"><a class="hs-go" href="${href}" data-detail>자세히 보기 ${ico('arrow-right')}</a></div>` : ''}`;
+      box.querySelector('[data-detail]')?.addEventListener('click', e => { e.preventDefault(); expandTo(href); }); }
     else if (r.multi) {
       const lvWord = (a, x) => x.blocked ? '판정 안 함' : x.noSea ? '바다 아님' : x.none ? '-' : (x.check?.note ? `날씨 ${['좋음', '괜찮음', '주의', '나쁨'][x.h.level]}` : (a.verdicts[x.h.level].split(' ').slice(1).join(' ') || a.verdicts[x.h.level]));
       // 이곳에서 해당 없는 종목(바다 아님·등록 장소 아님 등)은 줄을 아예 빼고, 되는 것만 보인다
