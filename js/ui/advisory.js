@@ -3,7 +3,7 @@
 // 기준 = 보는 사람의 '여권 국가'(설정·기기에 저장). 공식 경보를 내는 정부는 그 경보를, 안 내는 나라는 '공개 경보 없음' + 다른 나라 참고.
 // 여러 정부(3곳 이상)가 나라 전체를 최고 단계로 두면 판정 대신 정보만(noJudge 의 advStop).
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const BUILD = '20261210123449';   // tools/stamp.py 가 바꾼다
+const BUILD = '20261210124833';   // tools/stamp.py 가 바꾼다
 const icon = n => `<i class="ph ph-${n}" aria-hidden="true"></i>`;
 
 export const GOV = {
@@ -49,7 +49,8 @@ export async function advisoryHtml(p) {
   const iso = isoOf(d, p), row = d.c?.[iso]; if (!row) return '';
   const pp = passport(), gov = pp && (GOV[pp] ? pp : GOV[PASS_ALIAS[pp]] ? PASS_ALIAS[pp] : null);
   const mine = gov && gov !== iso ? row[gov] : null;
-  const hi = others(row, null), stop = stopCount(d, iso) >= 3;
+  // 참고 경보는 2개 정부 이상이 3단계 넘게 둔 곳만(독일 한 곳만 일본 일부 지역을 경고하는 것 같은 건 띠를 안 붙인다)
+  const hi0 = others(row, null), hi = hi0.length >= 2 ? hi0 : [], stop = stopCount(d, iso) >= 3;
   if (!stop && !hi.length && !(mine && mine[0] >= 3)) return '';   // 높은 경보가 없으면 아무것도 붙이지 않는다
   const whose = `<p class="adv-who"><span>경보 기준: ${pp ? esc(cname(pp)) + ' 여권' : '여권 국가 고르지 않음'}</span> · <button type="button" class="linkish" data-pass>바꾸기</button></p>`;
   const out = [];
