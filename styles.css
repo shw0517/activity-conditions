@@ -1512,7 +1512,11 @@ button, a, [role="tab"], [role="radio"], .day, .hr { touch-action: manipulation;
 .st-banner > .ph { font-size: 22px; color: #dc2626; margin-top: 1px; } .st-banner[data-type="restricted"] > .ph { color: #b45309; }
 .st-banner b { display: block; font-size: var(--fs-md, 15px); } .st-banner span { display: block; font-size: var(--fs-sm); color: var(--fg); margin-top: 2px; }
 .st-banner small { display: block; font-size: var(--fs-xs); color: var(--fg-3); margin-top: 4px; }
-.no-judge .panel.verdict, .no-judge .days, .no-judge .profile, .no-judge .ez-toggle, .no-judge .panel.easy { display: none !important; }
+/* 금지·중단(12-11): 판정 칸은 고정 문구로 보이고 값·색은 그대로. 날짜·시간 칸의 '적합' 같은 판정 말만 숨김 */
+.no-judge .ez-toggle, .no-judge .panel.easy, .no-judge .day b, .no-judge .hr-now span, .no-judge .legend-line { display: none !important; }
+.panel.verdict[data-lv="lock"] .v-icon { color: var(--fg-3); }
+.panel.verdict[data-lv="lock"] .v-word { color: var(--fg-2); }
+.panel.verdict[data-lv="lock"] .v-best { color: var(--fg-3); }
 
 /* 조건 화면: 장소 이름 바로 옆에 별 */
 .cp-name { display: inline-flex; align-items: center; gap: 2px; min-width: 0; }
@@ -2505,3 +2509,42 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .sf-ap .sf-ico { color: var(--bg); }   /* 다크 모드에서 흰 아이콘이 밝은 원에 묻히던 것 */
 .sf-ap .sf-ico i { font-size: 14px; color: inherit; }
 .sf-ap .sf-n small { display: inline; margin-left: 4px; color: var(--fg-3); font-weight: 600; letter-spacing: .02em; }
+
+/* 소개 탭 볼거리·시기·가기 전 확인: 탭 방식(12-11) */
+.pm-hl[data-hl] { display: block; }
+.pm-hl-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.pm-hl-tabs button { display: inline-flex; align-items: center; gap: 5px; padding: 6px 11px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--fg-2); font-size: 12.5px; font-weight: 650; cursor: pointer; }
+.pm-hl-tabs button small { font-weight: 600; color: var(--fg-3); }
+.pm-hl-tabs button[aria-selected="true"] { border-color: var(--accent); color: var(--fg); }
+.pm-hl-p { margin-top: 10px; }
+.pm-hl-p ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: var(--fs-sm); color: var(--fg-2); line-height: 1.55; }
+.pm-hl-p li::before { content: '·'; margin-right: 6px; color: var(--accent); font-weight: 700; }
+.pm-hl-p li.src::before { content: none; }
+.pm-hl-p a { font-size: 10.5px; color: var(--fg-3); text-decoration: underline; }
+
+/* 장소 이야기(12-11): 사진 밑. 무엇으로 유명한가 → 왜 여기인가, 나머지는 더 읽기 */
+.ps { margin: 14px 4px 4px; color: var(--fg); }
+.ps-lead { margin: 0 0 10px; font-size: var(--fs-md, 16px); font-weight: 650; line-height: 1.5; }
+.ps h3 { margin: 14px 0 4px; font-size: var(--fs-sm); font-weight: 700; color: var(--fg-2); letter-spacing: .01em; }
+.ps h3 span { color: var(--fg); }
+.ps p { margin: 0 0 6px; font-size: var(--fs-sm); line-height: 1.7; color: var(--fg-2); }
+.ps-more summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; margin-top: 4px; padding: 6px 0; font-size: var(--fs-sm); font-weight: 650; color: var(--accent); }
+.ps-more summary::-webkit-details-marker { display: none; }
+.ps-more summary .ph { transition: transform .2s var(--ease); }
+.ps-more[open] summary { display: none; }
+.ps-fig { margin: 12px 0 6px; }
+.ps-fig .pm-th { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.ps-fig img { display: block; width: 100%; height: clamp(150px, 26vw, 220px); object-fit: cover; border-radius: 10px; }
+.ps-fig figcaption { margin-top: 4px; font-size: var(--fs-xs); color: var(--fg-3); }
+.ps-src { margin-top: 12px !important; font-size: var(--fs-xs) !important; color: var(--fg-3) !important; display: flex; flex-wrap: wrap; gap: 4px 10px; }
+.ps-src a { color: var(--fg-3); text-decoration: underline; }
+.hs-why { margin: 6px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--fg-2); }
+.hs-why a { color: var(--accent); font-weight: 650; white-space: nowrap; text-decoration: none; }
+
+/* 못 가는 곳(12-11) */
+.h2-acts .nogo { --ac: #8a8f98; }
+.h2-nogo { padding: 0; border: 0; background: none; color: var(--fg-2); font: inherit; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.ad.nogo { background: #8a8f98; }
+.nogo-lede { margin: 4px 4px 14px; color: var(--fg-2); font-size: var(--fs-sm); line-height: 1.6; }
+.nogo-list .lead.nogo-ic { color: var(--fg-3); display: inline-flex; gap: 2px; }
+.nogo-list .nogo-why { display: block; margin-top: 3px; color: var(--fg-3); line-height: 1.45; }

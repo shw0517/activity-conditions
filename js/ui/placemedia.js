@@ -36,11 +36,12 @@ export function photoStrip(m, { big = false } = {}) {
 export function heroHtml(m) {
   const ph = m?.photos || [];
   const hl = m?.highlights || [], se = m?.season;
-  if (!ph.length && !hl.length && !se) return '';
+  if (!ph.length && !hl.length && !se && !m?.card) return '';
   return `<section class="pm-hero">
     ${ph.length ? `<figure class="pm-main" data-pm><button class="pm-th" data-pi="0" aria-label="사진 크게 보기"><img src="${esc(ph[0].url)}" alt="${esc(ph[0].caption || '')}"${fpos(ph[0])}></button>
       <figcaption><span>${esc(ph[0].caption || '')}</span><a href="${esc(ph[0].page)}" target="_blank" rel="noopener">${credit(ph[0])}</a></figcaption>
       ${ph.length > 1 ? `<div class="pm-more">${ph.slice(1, 5).map((x, i) => `<button class="pm-th" data-pi="${i + 1}"><img src="${esc(x.url)}" alt="${esc(x.caption || '')}"></button>`).join('')}</div>` : ''}</figure>` : ''}
+    <div class="ps-slot" data-story></div>
     ${highlights(m)}
   </section>`;
 }
@@ -51,18 +52,62 @@ export function tagsHtml(m) {
 }
 // 특징 문장을 '볼거리'와 '가기 전 확인'(운영·요금·예약·규정)으로 나눈다. 둘 다 접은 채로 시작(글이 화면을 덮지 않게).
 const BEFORE = /예약|요금|가격|비용|CHF|USD|\$|달러|유로|원\b|운영|오픈|휴무|영업|입장|허가|금지|규정|제한|신청|면허|자격|체중|나이|연령|운행|폐쇄|과태료|최소|필수/;
+let HLN = 0;
+if (typeof document !== 'undefined') document.addEventListener('click', e => {   // 볼거리·시기·가기 전 확인 탭
+  const b = e.target.closest?.('[data-hlt]'); if (!b) return;
+  const box = b.closest('[data-hl]'), on = b.getAttribute('aria-selected') !== 'true';
+  box.querySelectorAll('[data-hlt]').forEach(x => x.setAttribute('aria-selected', String(on && x === b)));
+  box.querySelectorAll('.pm-hl-p').forEach((pnl, i) => { pnl.hidden = !(on && String(i) === b.dataset.hlt); });
+});
 export function highlights(m) {
   const hl = m?.highlights || [], se = m?.season;
   if (!hl.length && !se) return '';
   const see = hl.filter(h => !BEFORE.test(h.t)), pre = hl.filter(h => BEFORE.test(h.t));
   const li = h => `<li>${esc(h.t)}${h.src ? ` <a href="${esc(h.src)}" target="_blank" rel="noopener">출처</a>` : ''}</li>`;
   const lines = se ? se.t.split(/\s*·\s*/).filter(Boolean) : [];
-  const sec = (title, n, body) => `<details class="pm-sec"><summary>${title}<small>${n}</small><i class="ph ph-caret-down"></i></summary>${body}</details>`;
-  return `<div class="pm-hl">
-    ${see.length ? sec('볼거리', see.length, `<ul>${see.map(li).join('')}</ul>`) : ''}
-    ${lines.length ? sec('시기', lines.length, `<ul class="pm-season">${lines.map(l => `<li>${esc(l)}</li>`).join('')}${se.src ? `<li class="src"><a href="${esc(se.src)}" target="_blank" rel="noopener">출처</a></li>` : ''}</ul>`) : ''}
-    ${pre.length ? sec('가기 전 확인', pre.length, `<ul>${pre.map(li).join('')}</ul>`) : ''}
+  // 탭 방식(12-11 사용자): 버튼 줄은 고정, 누른 것 하나만 버튼 아래에 펼친다(다시 누르면 접힘). 예전 접기는 연 칸이 한 줄을 차지해 나머지가 밀려 들썩였다.
+  const T = [];
+  if (see.length) T.push(['볼거리', see.length, `<ul>${see.map(li).join('')}</ul>`]);
+  if (lines.length) T.push(['시기', lines.length, `<ul class="pm-season">${lines.map(l => `<li>${esc(l)}</li>`).join('')}${se.src ? `<li class="src"><a href="${esc(se.src)}" target="_blank" rel="noopener">출처</a></li>` : ''}</ul>`]);
+  if (pre.length) T.push(['가기 전 확인', pre.length, `<ul>${pre.map(li).join('')}</ul>`]);
+  const uid = 'hl' + (++HLN);
+  return `<div class="pm-hl" data-hl>
+    <div class="pm-hl-tabs" role="tablist">${T.map(([t, n], i) => `<button type="button" role="tab" id="${uid}t${i}" aria-controls="${uid}p${i}" aria-selected="false" data-hlt="${i}">${t}<small>${n}</small></button>`).join('')}</div>
+    ${T.map(([, , body], i) => `<div class="pm-hl-p" role="tabpanel" id="${uid}p${i}" aria-labelledby="${uid}t${i}" hidden>${body}</div>`).join('')}
   </div>`;
+}
+
+// 장소 이야기(12-11): data/story/<id>.json = {card, why, see, story, zone:{t,text,src}, region:{t,text,src}, src:[…]}.
+// 사진 밑에 '무엇으로 유명한가 → 왜 여기인가'까지 펼치고, 나머지는 '더 읽기'. 글 사이에는 갤러리 사진을 작게(누르면 크게).
+const ST = {};
+export const storyOf = id => (id && !String(id).startsWith('pt:') ? (ST[id] ||= fetch(`data/story/${encodeURIComponent(id)}.json?v=${V}`).then(r => (r.ok ? r.json() : null)).catch(() => null)) : Promise.resolve(null));
+const para = t => String(t || '').split(/\n+/).filter(Boolean).map(x => `<p>${esc(x)}</p>`).join('');
+const fig = (ph, i) => (ph?.[i] ? `<figure class="ps-fig" data-pm><button class="pm-th" data-pi="${i}" aria-label="${esc(ph[i].caption || '사진')} 크게 보기"><img src="${esc(ph[i].url)}" alt="${esc(ph[i].caption || '')}" loading="lazy"${fpos(ph[i])}></button>${ph[i].caption ? `<figcaption>${esc(ph[i].caption)}</figcaption>` : ''}</figure>` : '');
+export function storyHtml(st, m) {
+  if (!st || !(st.why || st.see || st.story)) return '';
+  const ph = m?.photos || [];
+  const srcs = [...new Set([...(st.src || []), ...(st.zone?.src || []), ...(st.region?.src || [])])].slice(0, 8);
+  const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return '출처'; } };
+  const more = [
+    st.see ? `${fig(ph, 1)}<h3>무엇을 보나</h3>${para(st.see)}` : '',
+    st.story ? `<h3>이야기</h3>${para(st.story)}${fig(ph, 2)}` : '',
+    st.zone?.text ? `<h3>이 구역 · <span>${esc(st.zone.t || '')}</span></h3>${para(st.zone.text)}` : '',
+    st.region?.text ? `<h3>이 지역 · <span>${esc(st.region.t || '')}</span></h3>${para(st.region.text)}` : '',
+    srcs.length ? `<p class="ps-src">출처 ${srcs.map(u => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(host(u))}</a>`).join('')}</p>` : '',
+  ].join('');
+  return `<section class="ps" id="story">
+    ${st.card ? `<p class="ps-lead">${esc(st.card)}</p>` : ''}
+    ${st.why ? `<h3>왜 여기인가</h3>${para(st.why)}` : ''}
+    ${more ? `<details class="ps-more"><summary><span>더 읽기</span><i class="ph ph-caret-down" aria-hidden="true"></i></summary>${more}</details>` : ''}
+  </section>`;
+}
+export async function wireStory(root, id, m) {
+  const slot = root.querySelector('[data-story]'); if (!slot) return null;
+  const st = await storyOf(id); if (!st || !slot.isConnected) return null;
+  slot.innerHTML = storyHtml(st, m);
+  const ph = m?.photos || [];
+  slot.querySelectorAll('[data-pi]').forEach(b => b.onclick = e => { e.stopPropagation(); openPhotos(ph, +b.dataset.pi); });
+  return slot;
 }
 // 사진 누르면 크게(좌우 넘기기·ESC 닫기)
 export function wirePhotos(root, m) {

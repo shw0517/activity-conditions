@@ -17,6 +17,8 @@ const srcPill = (p, kind) => { const s = SRC[kind]; if (!s) return '';
   return `<span class="mp-src has-co"><button type="button" class="mp src-${esc(kind)}" data-co aria-label="출처 ${s[0]}, 설명 보기">${s[0]}</button><span class="cpop src-pop" role="note"><span><b>출처: ${s[0]}</b><small>${s[1]}</small></span><a href="#/sources/${encodeURIComponent(p.id)}">출처 모두 보기 ›</a></span></span>`; };
 export const STATUS = { banned: '금지', closed: '폐업', suspended: '일시 중단', restricted: '제한' };
 export const noJudge = p => ['banned', 'closed', 'suspended'].includes(p?.status?.type) || !!p?.advStop;   // advStop: 여러 나라 정부가 나라 전체 최고 단계(advisory.js)
+// 판정 대신 맨 위에 고정해 보일 말(12-11 사용자와 정함): 아래 항목 값·색은 그대로 보여 준다
+export const lockOf = p => (!noJudge(p) ? '' : p?.status?.type === 'banned' ? '금지 · 들어갈 수 없음' : p?.status?.type === 'closed' ? '폐쇄 · 들어갈 수 없음' : p?.status?.type === 'suspended' ? '중단 · 지금은 갈 수 없음' : '여행 금지 권고 지역');
 
 // 이름 옆 작은 표식들(등급·일대·대략 위치). 아무것도 없으면 빈 문자열.
 // 누르면 설명 카드가 뜨는 작은 표시(출처·위치·상태 공통 모양)
@@ -37,7 +39,7 @@ const since = s => { if (!s) return ''; const [y, m] = String(s).split('-'); ret
 export function statusBanner(st) {
   if (!st?.type) return '';
   const t = STATUS[st.type] || '확인 필요', s = since(st.since);
-  const msg = st.type === 'restricted' ? '허가·예약이 필요한 곳이에요. 판정은 날씨만 본 값이에요.' : '지금은 할 수 없는 곳이라 판정하지 않아요. 정보만 볼 수 있어요.';
+  const msg = st.type === 'restricted' ? '허가·예약이 필요한 곳이에요. 판정은 날씨만 본 값이에요.' : '지금은 할 수 없는 곳이라 판정하지 않아요. 아래 날씨 값은 참고로만 보세요.';
   return `<div class="st-banner" data-type="${esc(st.type)}" role="note"><i class="ph ph-${st.type === 'restricted' ? 'warning' : 'prohibit'}" aria-hidden="true"></i><div><b>${t}${s ? ` · ${s}` : ''}</b><span>${esc(st.reason || '')}</span><small>${msg}${st.src ? ` <a href="${esc(st.src)}" target="_blank" rel="noopener">출처</a>` : ''}</small></div></div>`;
 }
 
