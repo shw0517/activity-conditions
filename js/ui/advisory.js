@@ -3,7 +3,7 @@
 // 기준 = 보는 사람의 '여권 국가'(설정·기기에 저장). 공식 경보를 내는 정부는 그 경보를, 안 내는 나라는 '공개 경보 없음' + 다른 나라 참고.
 // 여러 정부(3곳 이상)가 나라 전체를 최고 단계로 두면 판정 대신 정보만(noJudge 의 advStop).
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const BUILD = '20261210142505';   // tools/stamp.py 가 바꾼다
+const BUILD = '20261210225058';   // tools/stamp.py 가 바꾼다
 const icon = n => `<i class="ph ph-${n}" aria-hidden="true"></i>`;
 
 export const GOV = {
@@ -45,7 +45,8 @@ export async function markStops(places) {
   for (const p of places) { const iso = isoOf(d, p); if (iso && stopCount(d, iso) >= 3) p.advStop = 1; }
 }
 
-const lvTxt = (g, v) => `${v[1] ? '일부 지역 ' : ''}${GOV[g].lv[v[0]] || ''}`;
+const XTXT = { adv: '여행 만류', jsk: '도항 자제 요청', stop: '도항 중지 요청' };   // 단계표 밖 조치(독일 본문 '만류', 일본 '渡航を自粛')
+const lvTxt = (g, v) => `${v[1] ? '일부 지역 ' : ''}${XTXT[v[3]] || GOV[g].lv[v[0]] || ''}`;
 const others = (row, skip) => Object.entries(row).filter(([g, v]) => g !== skip && v[0] >= 3).sort((a, b) => b[1][0] - a[1][0]);
 const refRows = list => list.map(([g, v]) => `<span class="adv-r"><span>${esc(GOV[g].n)}</span><span><a href="${esc(v[2] || GOV[g].src)}" target="_blank" rel="noopener">${esc(lvTxt(g, v))}</a></span></span>`).join('');
 const band = (cls, ic, title, body) => `<details class="adv ${cls}"><summary>${icon(ic)}<span>${title}</span>${icon('caret-down')}</summary><div class="adv-b">${body}</div></details>`;

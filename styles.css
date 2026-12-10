@@ -2500,3 +2500,8 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
 .adv-pass { display: flex; align-items: center; gap: 6px; margin: 0 0 10px; font-size: var(--fs-xs, 12px); color: var(--fg-3); }
 .adv-pass span { flex: 1; min-width: 0; }
+
+/* 가까운 공항(12-10) */
+.sf-ap .sf-ico { color: var(--bg); }   /* 다크 모드에서 흰 아이콘이 밝은 원에 묻히던 것 */
+.sf-ap .sf-ico i { font-size: 14px; color: inherit; }
+.sf-ap .sf-n small { display: inline; margin-left: 4px; color: var(--fg-3); font-weight: 600; letter-spacing: .02em; }

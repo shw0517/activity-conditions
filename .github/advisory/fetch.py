@@ -119,8 +119,28 @@ def lv_de():
         elif c.get("situationWarning"): lv, part = 3, 0
         elif c.get("situationPartWarning"): lv, part = 3, 1
         else: lv, part = 1, 0
-        out[c["countryCode"]] = {"lv": lv, "part": part, "url": f"https://www.auswaertiges-amt.de/de/service/laender/{k}", "t": c.get("title", "")}
+        out[c["countryCode"]] = {"lv": lv, "part": part, "url": f"https://www.auswaertiges-amt.de/de/service/laender/{k}", "t": c.get("title", ""), "k": k}
     return out
+
+
+DE_ADV = re.compile(r"Von (?:allen |nicht notwendigen |nicht erforderlichen )?Reisen (?:in|nach) ([^.]{0,160}?) wird (?:(?:weiterhin|derzeit|daher) )?(?:dringend )?abgeraten")
+def de_text(de, need):
+    """표시값(warning 등)이 없는 나라도 본문에 '…로의 여행을 (강력히) 만류한다'가 있으면 3단계로 본다(예: 북한 'dringend abgeraten').
+    나라 전체를 말하면 전체, 특정 지역만 말하면 일부."""
+    for iso in need:
+        c = de.get(iso)
+        if not c or c["lv"] > 1: continue
+        d = get(f"https://www.auswaertiges-amt.de/opendata/travelwarning/{c['k']}")
+        body = next((v.get("content", "") for v in ((d or {}).get("response") or {}).values() if isinstance(v, dict) and v.get("content")), "")
+        txt = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", body))
+        m = DE_ADV.search(txt)
+        if m and not re.search(r"Sperrgebiet|Nähe militärisch", m.group(1)):   # '군사 구역 근처'는 일반 주의라 뺌
+            land = re.split(r"[:(]", c["t"])[0].strip()
+            where = m.group(1)
+            local = re.search(r"Gebiet|Region|Grenz|Nord|Süd|Ost|West|Teil|Provinz|Nähe|folgende|Insel|Exklave|Stadt|Umgebung|Küste", where)
+            whole = not local and bool(land) and land.split()[0][:6] in where
+            c.update(lv=3, part=0 if whole else 1, t=m.group(0)[:200], x="adv")
+        time.sleep(0.2)
 
 
 def lv_jp(need):
@@ -134,6 +154,10 @@ def lv_jp(need):
         except ET.ParseError: continue
         nm = x.findtext("country/name"); names[iso] = nm
         risk = x.find(".//riskLevel1/..")
+        sm = (x.findtext(".//safetyMeasureMainText2") or "").strip()   # 위험 레벨과 별개인 정부 조치(예: 북한 '渡航を自粛してください')
+        noflag = risk is None or not any(int((risk.findtext(f"riskLevel{n}") or "0").strip() or 0) for n in (1, 2, 3, 4))
+        if noflag and re.match(r"渡航(を自粛|は止めて|は控えて)", sm):
+            out[iso] = {"lv": 4 if "止めて" in sm else 3, "part": 0, "url": x.findtext(".//safetyMeasureUrl") or "https://www.anzen.mofa.go.jp/", "t": sm[:80], "jp": nm, "x": "stop" if "止めて" in sm else "jsk"}; continue
         if risk is None: out[iso] = {"lv": 1, "part": 0, "url": f"https://www.anzen.mofa.go.jp/", "t": "危険情報なし", "jp": nm}; continue
         flags = [int((risk.findtext(f"riskLevel{n}") or "0").strip() or 0) for n in (1, 2, 3, 4)]
         top = max([n + 1 for n, f in enumerate(flags) if f] or [0])
@@ -170,12 +194,20 @@ def lv_kr():
 def main():
     print("목적지", len(CC))
     G = {"US": lv_us(), "GB": lv_gb(CC), "CA": lv_ca(), "DE": lv_de()}
+    de_text(G["DE"], CC)
     G["JP"], jpn = lv_jp(CC)
     kr = lv_kr()
     if kr: G["KR"] = kr
-    out = {"updated": time.strftime("%Y-%m-%d"), "gov": {k: len(v) for k, v in G.items()}, "r": REG, "c": {}}
+    try: prev = json.load(open(os.path.join(SITE, "data", "advisory.json")))
+    except Exception: prev = {}
+    for g, n in (prev.get("gov") or {}).items():   # 그날 받기 실패(예: 미국 API 503)로 한 정부가 반 넘게 비면 전날 값을 그대로 둔다
+        if n and len(G.get(g) or {}) < n / 2:
+            print(f"  {g}: {len(G.get(g) or {})}곳만 받음 → 전날 값 유지", file=sys.stderr)
+            G[g] = {iso: {"lv": r[g][0], "part": r[g][1], "url": r[g][2], **({"x": r[g][3]} if len(r[g]) > 3 else {})} for iso, r in (prev.get("c") or {}).items() if g in r}
+            G[g]["_n"] = n
+    out = {"updated": time.strftime("%Y-%m-%d"), "gov": {k: v.pop("_n", None) or len(v) for k, v in G.items()}, "r": REG, "c": {}}
     for iso in CC:
-        row = {g: [v[iso]["lv"], v[iso]["part"], v[iso]["url"]] for g, v in G.items() if iso in v and iso != g}
+        row = {g: [v[iso]["lv"], v[iso]["part"], v[iso]["url"]] + ([v[iso]["x"]] if v[iso].get("x") else []) for g, v in G.items() if iso in v and iso != g}   # 4번째 = 단계 대신 보일 말(adv 독일 본문 만류, jsk 일본 도항 자제 요청)
         if row: out["c"][iso] = row
     json.dump(out, open(os.path.join(SITE, "data", "advisory.json"), "w"), ensure_ascii=False, separators=(",", ":"))
     print("정부별 나라 수", out["gov"])
