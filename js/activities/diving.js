@@ -1,10 +1,10 @@
 // 프리다이빙(스쿠버는 scuba.js가 같은 관문을 기준만 바꿔 쓴다). 관문 순서: 1 날씨 → 2 바다 → 3 물속.
 // 앞 관문에서 막히면 결론은 그 관문에서 나온다. 근거마다 값, 영향, 다른 요인과의 연관을 적는다.
 // 기준값은 사용자(프리다이버) 기준이 기본이다: 비가 오면 입수하지 않는다.
-import { sunAlt } from '../engine/astro.js?v=20261210105055';
-import { spec } from '../gear.js?v=20261210105055';
-import { th } from '../engine/skill.js?v=20261210105055';
-import { suitAdvice, waterFeel, coldUpwelling, shoreWind, tideTalk } from '../engine/sea.js?v=20261210105055';
+import { sunAlt } from '../engine/astro.js?v=20261210110823';
+import { spec } from '../gear.js?v=20261210110823';
+import { th } from '../engine/skill.js?v=20261210110823';
+import { suitAdvice, waterFeel, coldUpwelling, shoreWind, tideTalk } from '../engine/sea.js?v=20261210110823';
 
 export const LIMITS = {
   rain: { block: 0.3, warn: 0.1 },   // mm/h
@@ -55,6 +55,7 @@ export default {
     {
       id: 'sea', name: '바다',
       eval({ v, i, act, place }) {
+        if (v.wave?.[i] == null && place?.fresh) return [{ level: 0, label: '물', value: '민물(호수·세노테·강)', effect: '바다가 아니어서 파도·해류·조석은 판정하지 않습니다. 비가 많이 온 뒤에는 흙탕물로 시야가 나빠질 수 있으니 현지 다이브숍에 시야를 물어보십시오.' }];
         if (v.wave?.[i] == null) return [{ level: 1, label: '바다 자료', value: '없음', effect: '이 지점은 바다 격자 자료가 없습니다. 파도와 수온을 확인하지 못했습니다.' }];
         const out = [];
         const w = v.wave[i], wd = v.waveDir[i], wp = v.wavePeriod[i];

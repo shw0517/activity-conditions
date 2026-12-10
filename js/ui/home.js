@@ -1,18 +1,18 @@
 // 첫 화면: 지구본에서 장소를 고르고(찍기·지명·주소·좌표) → 확대 전환 → 판정 카드 → 자세히 보기.
 // 지도 스타일은 하나(positron)를 쓰고 다크는 색만 바꾼다(라이트·다크에서 글씨 배치가 같다).
-import { placeHit, placeTime, searchHit } from '../stats.js?v=20261210105055';
-import { notifyHtml, wireNotify, bellBtn } from './notify.js?v=20261210105055';
-import { dayWx, wxCell, extCells } from '../engine/wx.js?v=20261210105055';
-import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261210105055';
-import { skillInfo } from '../engine/skill.js?v=20261210105055';
-import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261210105055';
-import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261210105055';
-import { mediaOf, photoStrip, wirePhotos, askHtml, wireAsk } from './placemedia.js?v=20261210105055';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261210105055';
-import { startTour } from './tour.js?v=20261210105055';
-import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261210105055';
-import { metaPills, statusBanner, noJudge, areaPolygon, placeActs, coordPop } from './pointmeta.js?v=20261210105055';
-import { nearOf, kmText, safetyGlobe } from './safety.js?v=20261210105055';
+import { placeHit, placeTime, searchHit } from '../stats.js?v=20261210110823';
+import { notifyHtml, wireNotify, bellBtn } from './notify.js?v=20261210110823';
+import { dayWx, wxCell, extCells } from '../engine/wx.js?v=20261210110823';
+import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261210110823';
+import { skillInfo } from '../engine/skill.js?v=20261210110823';
+import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261210110823';
+import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261210110823';
+import { mediaOf, photoStrip, wirePhotos, askHtml, wireAsk } from './placemedia.js?v=20261210110823';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261210110823';
+import { startTour } from './tour.js?v=20261210110823';
+import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261210110823';
+import { metaPills, statusBanner, noJudge, areaPolygon, placeActs, coordPop } from './pointmeta.js?v=20261210110823';
+import { nearOf, kmText, safetyGlobe } from './safety.js?v=20261210110823';
 
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
@@ -78,11 +78,11 @@ function gauge(it) {
   return `<span class="hg" style="--x:${pc(x)}%;--y:${pc(y)}%;--z:${pc(z)}%;--v:${pc(it.num)}%"><em></em></span>`;
 }
 export function judgeFrom(data, act, p, force = false) {
-  if (act.needsSea && !data.sea) return { noSea: true, data };
+  if (act.needsSea && !data.sea && !(p.sea === false && !p.custom && (p.acts || []).some(x => (act.matchActs || [act.id]).includes(x)))) return { noSea: true, data };   // 민물 포인트는 판정(12-10)
   let check = pointCheck(act, p, data);
   if (check.block && !(force && check.block === 'site')) return { blocked: check, data };
   if (check.block) check = { block: null, note: forcedNote(act) };
-  const pl = { ...p, sea: data.sea }, days = buildDays(act, data, pl);
+  const pl = { ...p, sea: data.sea, fresh: p.sea === false && !p.custom }, days = buildDays(act, data, pl);
   if (!days.length) return { none: true, data };
   const day = days.find(d => d.hours.some(h => h.ms + 3600e3 > Date.now())) || days[0];
   // 기준 시각은 상세 화면과 같게: 앞으로 남은 시간 중 가장 좋은 구간의 시작. '지금' 값은 따로(now) 두고 다르면 한 줄로 알린다.

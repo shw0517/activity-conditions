@@ -1,10 +1,10 @@
 // 준비 중이던 8종목의 관문식 판정. 기준값은 처음 잡은 값(초기값)이고, 종목 경험자 기준으로 고친다.
 // 법·규정 판단은 하지 않는다. 규정이 걸리는 부분은 "확인 필요"로만 알린다.
-import { sunAlt } from '../engine/astro.js?v=20261210105055';
-import { dirName } from './diving.js?v=20261210105055';
-import { spec } from '../gear.js?v=20261210105055';
-import { th } from '../engine/skill.js?v=20261210105055';
-import { suitAdvice, waterFeel, shoreWind, tideTalk } from '../engine/sea.js?v=20261210105055';
+import { sunAlt } from '../engine/astro.js?v=20261210110823';
+import { dirName } from './diving.js?v=20261210110823';
+import { spec } from '../gear.js?v=20261210110823';
+import { th } from '../engine/skill.js?v=20261210110823';
+import { suitAdvice, waterFeel, shoreWind, tideTalk } from '../engine/sea.js?v=20261210110823';
 
 const f0 = x => (x == null ? '-' : Math.round(x));
 const f1 = x => (x == null ? '-' : x.toFixed(1));
@@ -194,6 +194,7 @@ export const fishing = mk({
       const o = [
         { level: lvBy(v.wave?.[i], th('fishing', [1, 1.5, 2.5])), num: v.wave?.[i], lim: th('fishing', [1, 1.5, 2.5]), unit: 'm', label: '파도', value: `${f1(v.wave?.[i])}m`, effect: '갯바위와 방파제는 너울에 휩쓸릴 위험이 있습니다.' },
         { level: lvBy(v.wind[i], th('fishing', [6, 9, 12])), num: v.wind[i], lim: th('fishing', [6, 9, 12]), unit: 'm/s', label: '바람', value: `${f1(v.wind[i])}m/s(돌풍 ${f1(v.gust[i])}), ${dirName(v.windDir[i])}풍`, effect: '채비 조작과 선상 흔들림에 영향을 줍니다.' }];
+      if (place?.fresh) { o.shift(); o.push({ level: 0, label: '물', value: '민물(강·호수)', effect: '바다가 아니어서 파도·물때는 판정하지 않습니다. 비가 많이 온 뒤에는 강물이 불고 흐려지니 현지 수위 안내를 확인하십시오.' }); return o; }   // 민물(12-10): 파도 항목 빼기
       if (shoreWind(place, v.windDir[i], v.wind[i]) === 'on' && v.wind[i] >= 5) o.push({ level: 2, label: '바다에서 부는 바람', value: `${dirName(v.windDir[i])}풍`, effect: '파도가 방파제와 갯바위로 밀려옵니다. 너울성 파도가 넘칠 수 있으니 낮은 자리는 피하십시오.' });
       return o; } },
     { id: 'tide', name: '물때·수온', eval: c => { const { v, i } = c;
