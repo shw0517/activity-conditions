@@ -28842,5 +28842,169 @@
   "note": "Air Koryo Mi-17로 약 40분, 대동강을 따라 평양 상공을 도는 코스(최소 8명). 옛 정보(2020)입니다.",
   "coord_src": "https://en.wikipedia.org/wiki/Pyongyang_Sunan_International_Airport (39.22389, 125.67)",
   "src": "https://en.wikipedia.org/wiki/Pyongyang_Sunan_International_Airport (39.22389, 125.67)"
+ },
+ {
+  "id": "devils-hole",
+  "name": "데빌스 홀 (Devils Hole)",
+  "aliases": [
+   "Devils Hole",
+   "Devil's Hole"
+  ],
+  "region": "미국",
+  "area": "네바다 나이 카운티 · 데스밸리 국립공원 떨어진 구역",
+  "lat": 36.42525,
+  "lon": -116.29112,
+  "sea": false,
+  "kind": "point",
+  "radius_km": 0,
+  "acts": [
+   "scuba"
+  ],
+  "acts_src": {
+   "scuba": "https://pubs.usgs.gov/of/2017/1058/ofr20171058.pdf"
+  },
+  "tier": 1,
+  "tier_src": [
+   "https://www.nps.gov/deva/learn/nature/devils-hole.htm",
+   "https://www.fws.gov/refuge/ash-meadows/visit-us/locations/devils-hole",
+   "https://www.nps.gov/places/devils-hole.htm"
+  ],
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "울타리 밖 전망대에서 내려다보기만 가능, 해 뜰 때부터 해 질 때까지",
+    "src": "https://www.fws.gov/refuge/ash-meadows/visit-us"
+   },
+   {
+    "kind": "drone",
+    "text": "둘레 애시 메도스 보호구역은 드론 이착륙 금지(50 CFR 27.34)",
+    "src": "https://www.fws.gov/refuge/ash-meadows/visit-us/rules-policies"
+   }
+  ],
+  "status": {
+   "type": "banned",
+   "since": "1965",
+   "reason": "1965년 잠수부 2명 실종 뒤 울타리로 막힘. 일반인 출입 불가, 물속은 연구 잠수만",
+   "src": "https://www.nps.gov/deva/learn/nature/devils-hole.htm"
+  },
+  "note": "사막 바위 틈의 바닥을 모르는 물구멍. 이곳에만 사는 데빌스홀 펍피시의 유일한 서식지",
+  "coord_src": "USFWS 데빌스 홀 안내 페이지 좌표 https://www.fws.gov/refuge/ash-meadows/visit-us/locations/devils-hole",
+  "src": "USFWS 데빌스 홀 안내 페이지 좌표 https://www.fws.gov/refuge/ash-meadows/visit-us/locations/devils-hole"
+ },
+ {
+  "id": "ash-meadows-nwr",
+  "name": "애시 메도스 국립야생동물보호구역 (Ash Meadows National Wildlife Refuge)",
+  "aliases": [
+   "Ash Meadows NWR",
+   "Ash Meadows",
+   "Crystal Spring Boardwalk",
+   "Point of Rocks Boardwalk"
+  ],
+  "region": "미국",
+  "area": "네바다 나이 카운티 아마고사 밸리",
+  "lat": 36.425,
+  "lon": -116.333,
+  "sea": false,
+  "kind": "area",
+  "radius_km": 5,
+  "acts": [
+   "hike"
+  ],
+  "acts_src": {
+   "hike": "https://www.fws.gov/refuge/ash-meadows/visit-us"
+  },
+  "tier": 1,
+  "tier_src": [
+   "https://www.fws.gov/refuge/ash-meadows/visit-us",
+   "https://www.fws.gov/refuge/ash-meadows/visit-us/rules-policies"
+  ],
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "보드워크·산책로는 해 뜰 때부터 해 질 때까지, 방문자센터는 9시~16시",
+    "src": "https://www.fws.gov/refuge/ash-meadows/visit-us"
+   },
+   {
+    "kind": "entry",
+    "text": "정해진 보드워크·길 밖은 걸어서도 출입 금지",
+    "src": "https://www.fws.gov/refuge/ash-meadows/visit-us/rules-policies"
+   },
+   {
+    "kind": "drone",
+    "text": "드론 이착륙 금지(50 CFR 27.34)",
+    "src": "https://www.fws.gov/refuge/ash-meadows/visit-us/rules-policies"
+   },
+   {
+    "kind": "entry",
+    "text": "수영·보트·낚시·야영 금지",
+    "src": "https://www.fws.gov/refuge/ash-meadows/visit-us/rules-policies"
+   },
+   {
+    "kind": "safety",
+    "text": "여름 낮 43℃ 넘게 오름, 이른 아침 방문 권장",
+    "src": "https://www.fws.gov/refuge/ash-meadows/visit-us"
+   }
+  ],
+  "note": "모하비 사막 최대 오아시스. 크리스털 스프링 보드워크(왕복 약 1.4km)에서 하늘색 샘과 펍피시를 봄. 짧은 평지 산책",
+  "coord_src": "위키데이터 Q724643 보호구역 중심(정밀도 0.001) — 방문자센터·크리스털 스프링은 이 안",
+  "src": "위키데이터 Q724643 보호구역 중심(정밀도 0.001) — 방문자센터·크리스털 스프링은 이 안"
+ },
+ {
+  "id": "uss-arizona",
+  "name": "USS 애리조나 (USS Arizona)",
+  "aliases": [
+   "USS Arizona",
+   "USS Arizona Memorial",
+   "Pearl Harbor National Memorial"
+  ],
+  "region": "미국",
+  "area": "하와이 오아후 진주만",
+  "lat": 21.364775,
+  "lon": -157.950112,
+  "sea": true,
+  "kind": "point",
+  "radius_km": 0,
+  "acts": [
+   "scuba"
+  ],
+  "acts_src": {
+   "scuba": "https://www.nps.gov/perl/learn/management/perl-superintendent-s-compendium-2025.htm"
+  },
+  "tier": 1,
+  "tier_src": [
+   "https://www.nps.gov/perl/learn/historyculture/uss-arizona.htm",
+   "https://www.nps.gov/perl/uss-arizona-memorial-programs.htm"
+  ],
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "물 위 기념관은 공원 보트 프로그램으로만, recreation.gov 예약(장당 수수료 1달러)",
+    "src": "https://www.nps.gov/perl/uss-arizona-memorial-programs.htm"
+   },
+   {
+    "kind": "diving",
+    "text": "수영 금지, 스쿠버·스노클링은 공원 감독관 허가가 있을 때만",
+    "src": "https://www.nps.gov/perl/learn/management/perl-superintendent-s-compendium-2025.htm"
+   },
+   {
+    "kind": "drone",
+    "text": "서면 승인 없이 드론 금지(제한 공역)",
+    "src": "https://www.nps.gov/perl/learn/management/perl-superintendent-s-compendium-2025.htm"
+   },
+   {
+    "kind": "safety",
+    "text": "보트 운영은 날씨와 부두 사정에 따라 바뀜, 가기 전 공원 알림 확인",
+    "src": "https://www.nps.gov/perl/uss-arizona-memorial-programs.htm"
+   }
+  ],
+  "status": {
+   "type": "restricted",
+   "since": "",
+   "reason": "스쿠버·스노클링은 공원 감독관 허가가 있을 때만, 수영 금지. 선체 안에는 900명 넘게 잠들어 있음",
+   "src": "https://www.nps.gov/perl/learn/management/perl-superintendent-s-compendium-2025.htm"
+  },
+  "note": "1941년 12월 7일 가라앉은 전함. 물 위 하얀 기념관 바로 아래에 배가 있음",
+  "coord_src": "위키백과 USS Arizona 문서 좌표(출처 약함, NPS 숫자로는 확인 못 함)",
+  "src": "위키백과 USS Arizona 문서 좌표(출처 약함, NPS 숫자로는 확인 못 함)"
  }
 ]
