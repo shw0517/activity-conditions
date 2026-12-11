@@ -2583,8 +2583,8 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .ac-links a, .ac-links .linkish { display: inline-flex; align-items: center; gap: 6px; color: var(--fg-2); text-decoration: none; }
 .ac-links .ac-danger { color: var(--bad); }
 
-.tg-actbar { margin: -2px 0 10px; }
-.tg-acts { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; padding: 0 2px; }
+.tg-actbar { margin: 10px 0 12px; }
+.tg-acts { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; padding: 2px; }
 .tg-acts::-webkit-scrollbar { display: none; }
 .tg-acts button { flex: none; display: inline-flex; align-items: center; gap: 4px; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--line); background: none; color: var(--fg-2); font: inherit; font-size: 12.5px; white-space: nowrap; }
 .tg-acts button.on { border-color: var(--accent); background: var(--accent-soft); color: var(--fg); font-weight: 650; }
@@ -2612,3 +2612,5 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .rv-want b { font-variant-numeric: tabular-nums; color: var(--fg-2); }
 .rv-want.on { border-color: var(--bad); color: var(--bad); }
 .rv-want.on .ph { color: var(--bad); }
+/* 마우스(PC)는 옆으로 밀 수 없으니 종목 칩을 줄바꿈해 전부 보이게(12-11) */
+@media (hover: hover) and (pointer: fine) { .tg-acts { flex-wrap: wrap; overflow: visible; } }

@@ -1,9 +1,9 @@
 // 계정·설정(12-11): 구글 로그인 · 닉네임 · 여권 국가 · 기본 실력 · 내 알림 · 이 기기 알림 · 로그아웃 · 계정 삭제.
 // 로그인은 선택이다. 안 해도 모든 판정·안전 정보는 그대로 쓴다(설정은 이 기기에만 저장).
 // 로그인하면 내 장소·여권 국가·실력 기준을 계정에 저장해 다른 기기에서도 같게 보이고, '갈 만해지면 알림'을 걸 수 있다.
-import { passport, openPassport } from './advisory.js?v=20261211145722';
-import { SKILLS, skillOf, setSkill } from '../engine/skill.js?v=20261211145722';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261211145722';
+import { passport, openPassport } from './advisory.js?v=20261211175853';
+import { SKILLS, skillOf, setSkill } from '../engine/skill.js?v=20261211175853';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261211175853';
 
 const T = s => (window.__tr || (x => x))(s);   // 확인 창·알림 창 글도 고른 언어로
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
