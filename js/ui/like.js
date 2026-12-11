@@ -1,16 +1,16 @@
 // 좋아요(12-11): 모든 등록 장소에 하트 하나. 숫자는 모두에게 같게 보인다. 로그인 없이 기기마다 한 번(다시 누르면 취소).
-// 자리: 장소 이름 아래 알약 줄(제한·공식·안내 자료) 맨 앞 — 단추 줄(별·종·길찾기·공유)을 다섯 개로 늘리지 않고 숫자가 잘 보이게.
+// 자리(12-11 사용자): 단추 줄(별·종·길찾기·공유) 바로 아래 오른쪽 빈자리에 큰 하트, 그 아래 숫자(0이면 '좋아요').
 // 서버는 /api/want(표 wants: 장소·누구 한 줄)를 그대로 쓴다.
 const devId = () => { try { let d = localStorage.getItem('ac:dev'); if (!d) { d = crypto.randomUUID(); localStorage.setItem('ac:dev', d); } return d; } catch { return ''; } };
 const ok = p => p?.id && !String(p.id).startsWith('pt:') && !p.custom;
 const cache = new Map();
 const heart = () => `<i class="ph ph-heart" aria-hidden="true"></i>`;   // 채운 아이콘 글꼴은 안 싣는다(켜짐은 색으로)
 
-export const likePill = p => (ok(p) ? `<button type="button" class="like-pill" data-like="${String(p.id).replace(/"/g, '')}" aria-pressed="false" aria-label="좋아요" title="좋아요">${heart(false)}<b>·</b></button>` : '');
+export const likeBig = p => (ok(p) ? `<button type="button" class="like-big" data-like="${String(p.id).replace(/"/g, '')}" aria-pressed="false" aria-label="좋아요" title="좋아요">${heart()}<b>좋아요</b></button>` : '');
 
 const paint = (id, j) => document.querySelectorAll(`[data-like="${CSS.escape(id)}"]`).forEach(b => {
   b.classList.toggle('on', !!j.mine); b.setAttribute('aria-pressed', !!j.mine);
-  b.innerHTML = `${heart(!!j.mine)}<b>${j.n ?? 0}</b>`;
+  b.innerHTML = `${heart()}<b>${j.n ? j.n : '좋아요'}</b>`;
 });
 export function wireLike(root, p) {
   if (!root || !ok(p)) return;
