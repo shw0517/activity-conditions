@@ -233,9 +233,10 @@ export async function mountMap(el, { places = [], dark, onPick, onPlace, center,
 
   // ----- 장소 점: 묶음(클러스터)으로 그린다. 멀리서 보면 숫자 원, 가까이 가면 종목 색 점과 이름 -----
   let placeList = places, placeFilter = null;
-  const toFeatures = () => ({ type: 'FeatureCollection', features: placeList.filter(p => !placeFilter || (p.acts || []).some(a => placeFilter.includes(a))).map(p => {
+  const gray = p => ['banned', 'closed', 'suspended'].includes(p.status?.type) || p.nogo === true;   // 제한구역(회색): 종목 거르기와 상관없이 목록에 있으면 보인다(12-11)
+  const toFeatures = () => ({ type: 'FeatureCollection', features: placeList.filter(p => !placeFilter || gray(p) || (p.acts || []).some(a => placeFilter.includes(a))).map(p => {
     const acts = p.acts || [], main = (placeFilter && acts.find(a => placeFilter.includes(a))) || acts[0];
-    return { type: 'Feature', properties: { id: p.id, name: (window.__tr || (x => x))(p.name), color: ['banned', 'closed', 'suspended'].includes(p.status?.type) || p.nogo === true ? '#8a8f98' : ACT_COLOR[main] || '#5f6368' }, geometry: { type: 'Point', coordinates: [p.lon, p.lat] } };
+    return { type: 'Feature', properties: { id: p.id, name: (window.__tr || (x => x))(p.name), color: gray(p) ? '#8a8f98' : ACT_COLOR[main] || '#5f6368' }, geometry: { type: 'Point', coordinates: [p.lon, p.lat] } };
   }) });
   function addPlaceLayers() {
     if (map.getSource('places')) return;
