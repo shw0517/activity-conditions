@@ -1,0 +1,169 @@
+// 계정·설정(12-11): 구글 로그인 · 닉네임 · 여권 국가 · 기본 실력 · 내 알림 · 이 기기 알림 · 로그아웃 · 계정 삭제.
+// 로그인은 선택이다. 안 해도 모든 판정·안전 정보는 그대로 쓴다(설정은 이 기기에만 저장).
+// 로그인하면 내 장소·여권 국가·실력 기준을 계정에 저장해 다른 기기에서도 같게 보이고, '갈 만해지면 알림'을 걸 수 있다.
+import { passport, openPassport } from './advisory.js?v=20261211145722';
+import { SKILLS, skillOf, setSkill } from '../engine/skill.js?v=20261211145722';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261211145722';
+
+const T = s => (window.__tr || (x => x))(s);   // 확인 창·알림 창 글도 고른 언어로
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const ls = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* */ } } };
+const cname = cc => { try { return new Intl.DisplayNames([window.__lang || 'ko'], { type: 'region' }).of(cc) || cc; } catch { return cc; } };
+
+// ---------- 공개 설정 · 내 계정 ----------
+let cfgP = null;
+export const config = () => (cfgP ||= fetch('/api/config').then(r => (r.ok ? r.json() : {})).catch(() => ({})));
+let meP = null;
+export const me = (force = false) => { if (force || !meP) meP = fetch('/api/me', { credentials: 'same-origin' }).then(r => (r.ok ? r.json() : { login: false })).catch(() => ({ login: false })); return meP; };
+export const loginReady = async () => !!(await config()).google;
+export const alertsReady = async () => { const c = await config(); return !!(c.google && c.vapid); };
+
+// ---------- 설정 동기화 ----------
+// 이 기기의 설정을 한 묶음으로: 내 장소(favs) · 여권 국가 · 종목별 실력
+const localPrefs = () => {
+  let favs = []; try { favs = JSON.parse(ls.get('ac:favs') || '[]') || []; } catch { /* */ }
+  const pp = ls.get('ac:passport'), skills = {};
+  ACTIVITIES.forEach(a => { const s = ls.get(`ac:skill:${a.id}`); if (s) skills[a.id] = s; });
+  return { favs, passport: pp || null, skills, t: +(ls.get('ac:prefsT') || 0) };
+};
+const applyPrefs = p => {
+  if (Array.isArray(p.favs)) ls.set('ac:favs', JSON.stringify(p.favs.slice(0, 500)));
+  if (p.passport) ls.set('ac:passport', p.passport);
+  Object.entries(p.skills || {}).forEach(([a, s]) => { if (activityById(a) && SKILLS.some(x => x.id === s)) ls.set(`ac:skill:${a}`, s); });
+  ls.set('ac:prefsT', String(p.t || Date.now()));
+  dispatchEvent(new Event('gonogo:passport'));
+};
+const putPrefs = async p => { await fetch('/api/me', { method: 'PUT', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ prefs: p }) }).catch(() => {}); };
+let syncing = false, putT = 0;
+// 로그인 직후(merge=true): 이 기기와 계정의 내 장소를 합친다. 평소에는 더 나중에 바뀐 쪽을 따른다
+export async function syncPrefs(merge = false) {
+  const m = await me(); if (!m.user || syncing) return;
+  syncing = true;
+  try {
+    const L = localPrefs(), S = m.user.prefs || {};
+    let next;
+    if (merge || !S.t) {
+      const seen = new Set(), favs = [...(S.favs || []), ...L.favs].filter(f => f?.id && !seen.has(f.id) && seen.add(f.id));
+      next = { favs, passport: L.passport || S.passport || null, skills: { ...(S.skills || {}), ...L.skills }, t: Date.now() };
+    } else next = (S.t || 0) > L.t ? S : { ...L, t: L.t || Date.now() };
+    applyPrefs(next);
+    if (JSON.stringify(next) !== JSON.stringify(S)) { await putPrefs(next); m.user.prefs = next; }
+  } finally { syncing = false; }
+}
+// 이 기기에서 설정이 바뀌면(별·여권·실력) 잠시 뒤 계정에도 저장
+export function watchPrefs() {
+  const bump = () => { if (syncing) return; ls.set('ac:prefsT', String(Date.now())); clearTimeout(putT); putT = setTimeout(async () => { const m = await me(); if (m.user) { const p = localPrefs(); await putPrefs(p); m.user.prefs = p; } }, 1200); };
+  addEventListener('gonogo:prefs', bump);
+  addEventListener('gonogo:passport', () => { if (!syncing) bump(); });
+}
+
+// ---------- 구글 로그인 단추 ----------
+let gisP = null;
+const gis = () => (gisP ||= new Promise(res => { const s = document.createElement('script'); s.src = 'https://accounts.google.com/gsi/client'; s.async = true; s.onload = () => res(window.google?.accounts?.id || null); s.onerror = () => res(null); document.head.append(s); }));
+export async function googleButton(box, { onDone } = {}) {
+  const c = await config(); if (!c.google) return false;
+  const id = await gis(); if (!id) { box.innerHTML = '<p class="ac-msg">구글 로그인 창을 불러오지 못했습니다. 잠시 뒤 다시 시도해 주십시오.</p>'; return false; }
+  id.initialize({ client_id: c.google, ux_mode: 'popup', auto_select: false, callback: async resp => {
+    const r = await fetch('/api/auth/google', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ credential: resp.credential }) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) { box.insertAdjacentHTML('beforeend', `<p class="ac-msg">${esc(j.error || '로그인하지 못했습니다')}</p>`); return; }
+    await me(true); await syncPrefs(true); onDone?.(j);
+  } });
+  const dark = document.documentElement.dataset.theme === 'dark' || (document.documentElement.dataset.theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+  id.renderButton(box, { theme: dark ? 'filled_black' : 'outline', size: 'large', shape: 'pill', text: 'continue_with', locale: window.__lang || 'ko', width: Math.min(320, box.clientWidth || 320) });
+  return true;
+}
+
+// ---------- 이 기기 알림(웹 푸시) ----------
+const b64u = s => { const p = '='.repeat((4 - (s.length % 4)) % 4), b = atob((s + p).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(b, c => c.charCodeAt(0)); };
+export const pushSupported = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+export const isIOS = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+export const standalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+export async function pushState() {
+  if (!pushSupported()) return 'unsupported';
+  if (Notification.permission === 'denied') return 'denied';
+  const reg = await navigator.serviceWorker.getRegistration('/');
+  const sub = await reg?.pushManager.getSubscription();
+  return sub ? 'on' : 'off';
+}
+// 이 기기에서 알림 받기 켜기: 권한 묻기 → 구독 → 서버에 기기 등록
+export async function enablePush() {
+  const c = await config(); if (!c.vapid) return { ok: false, why: '알림을 준비하고 있습니다' };
+  if (!pushSupported()) return { ok: false, why: isIOS() && !standalone() ? '아이폰은 공유 단추 → "홈 화면에 추가"로 GONOGO를 연 뒤에 알림을 켤 수 있습니다' : '이 브라우저는 알림을 받을 수 없습니다' };
+  const perm = await Notification.requestPermission();
+  if (perm !== 'granted') return { ok: false, why: '알림 권한이 꺼져 있습니다. 브라우저 설정에서 GONOGO 알림을 허용해 주십시오' };
+  const reg = await navigator.serviceWorker.register('/sw.js', { scope: '/' });
+  await navigator.serviceWorker.ready;
+  let sub = await reg.pushManager.getSubscription();
+  if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64u(c.vapid) });
+  const r = await fetch('/api/push/sub', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify(sub.toJSON()) });
+  return r.ok ? { ok: true } : { ok: false, why: '알림 기기를 등록하지 못했습니다' };
+}
+export async function disablePush() {
+  const reg = await navigator.serviceWorker?.getRegistration('/'); const sub = await reg?.pushManager.getSubscription();
+  if (sub) { await fetch(`/api/push/sub?endpoint=${encodeURIComponent(sub.endpoint)}`, { method: 'DELETE', credentials: 'same-origin' }).catch(() => {}); await sub.unsubscribe().catch(() => {}); }
+}
+
+// ---------- 내 알림 목록 ----------
+let alertsP = null;
+export const myAlerts = (force = false) => { if (force || !alertsP) alertsP = fetch('/api/alerts', { credentials: 'same-origin' }).then(r => (r.ok ? r.json() : { alerts: [] })).catch(() => ({ alerts: [] })); return alertsP; };
+
+// ---------- 화면 ----------
+export async function renderAccount(main, { icon, placeName = id => id }) {
+  main.innerHTML = '<p class="ac-msg">불러오는 중…</p>';
+  const [c, m] = await Promise.all([config(), me(true)]);
+  const u = m.user;
+  const pp = passport(), defSkill = (() => { const s = ACTIVITIES.map(a => skillOf(a.id)); return s.every(x => x === s[0]) ? s[0] : null; })();
+  main.innerHTML = `
+    <section class="panel ac-sec">
+      <h2>${icon('user-circle')}계정</h2>
+      ${!c.google ? '<p class="ac-note">로그인은 준비 중입니다. 지금은 설정이 이 기기에만 저장됩니다.</p>'
+        : !u ? `<p class="ac-note">로그인하지 않아도 판정·안전 정보는 모두 볼 수 있습니다. 로그인하면 내 장소와 설정이 기기를 바꿔도 남고, 갈 만해지면 알림을 받을 수 있습니다.</p><div class="ac-google"></div>`
+        : `<div class="ac-row"><span>닉네임</span><b data-noi18n>${esc(u.nick || '정하지 않음')}</b><button type="button" class="linkish" data-nick>${u.nick ? '바꾸기' : '정하기'}</button></div>
+           <p class="ac-sub">글·후기에 이 닉네임이 표시됩니다. 로그인한 이메일은 공개하지 않습니다.</p>`}
+    </section>
+    <section class="panel ac-sec">
+      <h2>${icon('sliders-horizontal')}설정</h2>
+      <div class="ac-row"><span>여권 국가</span><b data-noi18n>${pp ? esc(cname(pp)) : '고르지 않음'}</b><button type="button" class="linkish" data-pass>바꾸기</button></div>
+      <p class="ac-sub">여행경보를 이 나라 정부 기준으로 보여 줍니다.</p>
+      <div class="ac-row ac-col"><span>판정 기준(모든 종목)</span><div class="ac-seg" role="group">${SKILLS.map(s => `<button type="button" data-skill="${s.id}" class="${defSkill === s.id ? 'on' : ''}" aria-pressed="${defSkill === s.id}">${esc(s.name)}</button>`).join('')}</div></div>
+      <p class="ac-sub">${defSkill ? esc(SKILLS.find(s => s.id === defSkill).note) : '종목마다 다르게 골라 두었습니다. 여기서 고르면 모든 종목이 같은 기준이 됩니다.'}</p>
+    </section>
+    ${c.google && u ? `<section class="panel ac-sec"><h2>${icon('bell-ringing')}알림</h2><div class="ac-push"></div><div class="ac-alerts"><p class="ac-msg">불러오는 중…</p></div></section>` : ''}
+    <section class="ac-links">
+      <a href="#/together/rules">${icon('shield-check')}이용 규칙 · 개인정보 처리방침</a>
+      ${u ? `<button type="button" class="linkish" data-logout>${icon('sign-out')}로그아웃</button><button type="button" class="linkish ac-danger" data-delete>${icon('trash')}계정 삭제</button>` : ''}
+    </section>`;
+  const again = () => renderAccount(main, { icon, placeName });
+  if (c.google && !u) googleButton(main.querySelector('.ac-google'), { onDone: again });
+  main.querySelector('[data-pass]').onclick = () => { openPassport(); const on = () => { removeEventListener('gonogo:passport', on); again(); }; addEventListener('gonogo:passport', on); };
+  main.querySelectorAll('[data-skill]').forEach(b => b.onclick = () => { ACTIVITIES.forEach(a => setSkill(a.id, b.dataset.skill)); again(); });
+  main.querySelector('[data-nick]')?.addEventListener('click', async () => {
+    const n = prompt(T('닉네임(2~20자)'), u.nick || ''); if (n == null) return;
+    const r = await fetch('/api/me', { method: 'PUT', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ nick: n }) });
+    const j = await r.json().catch(() => ({})); if (!r.ok) alert(T(j.error || '바꾸지 못했습니다')); again();
+  });
+  main.querySelector('[data-logout]')?.addEventListener('click', async () => { await fetch('/api/auth/logout', { method: 'POST', credentials: 'same-origin' }); await me(true); alertsP = null; again(); });
+  main.querySelector('[data-delete]')?.addEventListener('click', async () => {
+    if (!confirm(T('계정을 삭제하면 계정에 저장한 설정과 알림이 모두 지워지고 되돌릴 수 없습니다. 쓴 글은 작성자 표시 없이 남습니다(글마다 지울 수 있습니다). 삭제할까요?'))) return;
+    await disablePush().catch(() => {});
+    const r = await fetch('/api/me', { method: 'DELETE', credentials: 'same-origin' });
+    if (!r.ok) alert(T('삭제하지 못했습니다. 잠시 뒤 다시 시도해 주십시오.')); await me(true); alertsP = null; again();
+  });
+  if (c.google && u) { paintPush(main.querySelector('.ac-push'), icon); paintAlerts(main.querySelector('.ac-alerts'), icon, placeName); }
+}
+
+async function paintPush(box, icon) {
+  const st = await pushState();
+  const ios = isIOS() && !standalone();
+  box.innerHTML = `<div class="ac-row"><span>이 기기에서 알림 받기</span><b>${st === 'on' ? '켜짐' : st === 'denied' ? '권한 꺼짐' : st === 'unsupported' ? '안 됨' : '꺼짐'}</b>${st === 'on' ? '<button type="button" class="linkish" data-poff>끄기</button>' : st === 'off' ? '<button type="button" class="linkish" data-pon>켜기</button>' : ''}</div>
+    <p class="ac-sub">${ios ? '아이폰·아이패드는 Safari 공유 단추 → "홈 화면에 추가"로 GONOGO를 연 뒤에 알림을 켤 수 있습니다.' : st === 'denied' ? '브라우저 설정에서 GONOGO 알림을 허용하면 켤 수 있습니다.' : '걸어 둔 장소가 오늘·내일·모레 중 갈 만해지면 아침에 한 번 알려 드립니다. 같은 날은 다시 보내지 않습니다.'}</p>`;
+  box.querySelector('[data-pon]')?.addEventListener('click', async e => { e.currentTarget.disabled = true; const r = await enablePush(); if (!r.ok) alert(T(r.why)); paintPush(box, icon); });
+  box.querySelector('[data-poff]')?.addEventListener('click', async () => { await disablePush(); paintPush(box, icon); });
+}
+async function paintAlerts(box, icon, placeName) {
+  const { alerts = [], max = 20 } = await myAlerts(true);
+  box.innerHTML = alerts.length ? `<p class="ac-sub">걸어 둔 알림 ${alerts.length}/${max}곳 · 베타 기간에는 ${max}곳까지 무료입니다.</p><ul class="ac-list">${alerts.map(a => `<li><a href="#/detail/${encodeURIComponent(a.place)}/${a.act}" data-noi18n>${esc(placeName(a.place))}</a><small>${esc(activityById(a.act)?.short || a.act)} · ${a.lvl === 0 ? '최적일 때만' : '가능 이상'}${a.days === 'weekend' ? ' · 주말만' : ''}</small><button type="button" class="linkish" data-adel="${a.id}" aria-label="알림 풀기">${icon('x')}</button></li>`).join('')}</ul>`
+    : '<p class="ac-sub">아직 걸어 둔 알림이 없습니다. 장소 카드의 종 단추를 누르면 여기에 모입니다.</p>';
+  box.querySelectorAll('[data-adel]').forEach(b => b.onclick = async () => { await fetch(`/api/alerts?id=${b.dataset.adel}`, { method: 'DELETE', credentials: 'same-origin' }); paintAlerts(box, icon, placeName); dispatchEvent(new Event('gonogo:alerts')); });
+}

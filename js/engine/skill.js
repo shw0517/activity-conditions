@@ -7,7 +7,7 @@ export const SKILLS = [
 ];
 const KEY = act => `ac:skill:${act}`;
 export function skillOf(act) { try { return localStorage.getItem(KEY(act)) || 'normal'; } catch { return 'normal'; } }
-export function setSkill(act, id) { try { localStorage.setItem(KEY(act), id); } catch { /* 저장 못 해도 화면은 바뀐다 */ } }
+export function setSkill(act, id) { try { localStorage.setItem(KEY(act), id); } catch { /* 저장 못 해도 화면은 바뀐다 */ } try { dispatchEvent(new Event('gonogo:prefs')); } catch { /* 일꾼 등 */ } }
 export const skillInfo = act => SKILLS.find(s => s.id === skillOf(act)) || SKILLS[1];
 
 const r2 = x => Math.round(x * 100) / 100;

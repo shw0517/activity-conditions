@@ -1,31 +1,54 @@
 import { json, bad, now, iphOf, tagOf, pwHash, turnstileOk, rateOk, isAdmin, clean } from '../../_lib.js';
-const BOARDS = ['notice', 'free', 'trip', 'feedback'];   // 공지·자유·다녀왔어요·오류피드백
+import { userOf, loginOn } from '../../_auth.js';
+const BOARDS = ['notice', 'free', 'trip', 'feedback'];   // 공지·자유·다녀왔어요(장소 후기)·오류피드백
+const ACTS = ['diving', 'scuba', 'astrophoto', 'drone', 'skydive', 'aviation', 'surf', 'paraglide', 'hike', 'fishing', 'camping'];
+const COLS = 'p.id, p.nick, p.tag, p.verified, p.body, p.lang, p.place, p.img, p.created, p.pw IS NOT NULL AS hasPw, t.text AS tr';
 
-// 글 목록: 숨김 아닌 것 최신 50개
+// 글 목록: 숨김 아닌 것 최신 50개.
+// ?board=… (&act=종목) — 게시판(종목 탭) / ?places=a,b,c — 장소 후기(그 장소들에 붙은 글, 게시판 상관없이 공지 빼고)
+// 종목 칸(act)이 아직 없는 DB(2단계 표 추가 전)에서도 예전처럼 동작한다
 export async function onRequestGet({ request, env }) {
   if (!env.DB) return bad('not ready', 503);
-  const board = new URL(request.url).searchParams.get('board');
-  if (!BOARDS.includes(board)) return bad('board');
-  // 보는 사람 언어로 이미 번역해 둔 게 있으면 같이(tr)
-  const lang = (new URL(request.url).searchParams.get('lang') || '').slice(0, 5);
-  const { results } = await env.DB.prepare('SELECT p.id, p.nick, p.tag, p.verified, p.body, p.lang, p.place, p.img, p.created, p.pw IS NOT NULL AS hasPw, t.text AS tr FROM posts p LEFT JOIN tr t ON t.post = p.id AND t.lang = ? WHERE p.board=? AND p.hidden=0 ORDER BY p.created DESC LIMIT 50').bind(lang, board).all();
-  return json({ posts: results.map(p => ({ ...p, verified: !!p.verified, hasPw: !!p.hasPw })) });
+  const q = new URL(request.url).searchParams;
+  const board = q.get('board'), act = ACTS.includes(q.get('act')) ? q.get('act') : null;
+  const places = (q.get('places') || '').split(',').map(s => clean(s, 80)).filter(Boolean).slice(0, 60);
+  if (!places.length && !BOARDS.includes(board)) return bad('board');
+  const lang = (q.get('lang') || '').slice(0, 5);
+  const me = await userOf(request, env);
+  const run = async v2 => {
+    const cols = v2 ? `${COLS}, p.act, p.uid` : COLS;
+    let where, args;
+    if (places.length) { where = `p.place IN (${places.map(() => '?').join(',')}) AND p.board<>'notice'`; args = places; }
+    else if (act && v2) { where = 'p.board=? AND p.act=?'; args = [board, act]; }
+    else { where = 'p.board=?'; args = [board]; }
+    const { results } = await env.DB.prepare(`SELECT ${cols} FROM posts p LEFT JOIN tr t ON t.post = p.id AND t.lang = ? WHERE ${where} AND p.hidden=0 ORDER BY p.created DESC LIMIT 50`).bind(lang, ...args).all();
+    let acts = null;
+    if (v2 && !places.length) { const r = await env.DB.prepare('SELECT act, COUNT(*) c FROM posts WHERE board=? AND hidden=0 AND act IS NOT NULL GROUP BY act').bind(board).all(); acts = Object.fromEntries(r.results.map(x => [x.act, x.c])); }
+    return { posts: results.map(({ uid, ...p }) => ({ ...p, verified: !!p.verified, hasPw: !!p.hasPw, mine: !!(me && uid && uid === me.id) })), acts };
+  };
+  try { return json(await run(true)); }
+  catch { return json(await run(false)); }
 }
 
-// 글쓰기: 본문만 필수. 공지는 운영자만
+// 글쓰기: 본문만 필수. 공지는 운영자만. 로그인했으면 계정 닉네임으로(비밀번호 없이 지우기 가능).
+// 로그인 기능이 켜진 뒤에는 장소 후기(다녀왔어요)는 로그인한 사람만(가짜 후기 막기)
 export async function onRequestPost({ request, env }) {
   if (!env.DB) return bad('not ready', 503);
   const b = await request.json().catch(() => ({}));
   const board = BOARDS.includes(b.board) ? b.board : 'free';
   const admin = isAdmin(request, env);
   if (board === 'notice' && !admin) return bad('공지는 운영자만 쓸 수 있어요', 403);
+  const me = await userOf(request, env);
+  if (board === 'trip' && loginOn(env) && !me && !admin) return bad('후기는 로그인한 뒤에 쓸 수 있어요', 401);
   const body = clean(b.body, 4000); if (!body) return bad('내용을 적어 주세요');
   const iph = await iphOf(request, env);
-  if (!admin && !(await turnstileOk(env, b.token, request))) return bad('사람 확인에 실패했어요. 다시 시도해 주세요', 403);
+  if (!admin && !me && !(await turnstileOk(env, b.token, request))) return bad('사람 확인에 실패했어요. 다시 시도해 주세요', 403);
   if (!admin && !(await rateOk(env, iph, 'post', [[30e3, 1], [3600e3, 10]]))) return bad('조금 뒤에 다시 올려 주세요', 429);
   let nick = clean(b.nick, 20) || null, verified = 0;
-  const pw = clean(b.pw, 40);
-  if (nick) {   // 비밀번호가 걸린 닉네임은 그 비밀번호로만
+  const pw = me ? '' : clean(b.pw, 40);
+  if (me) { nick = me.nick || null; verified = me.nick ? 1 : 0; }
+  else if (nick) {   // 비밀번호가 걸린 닉네임은 그 비밀번호로만. 계정 닉네임은 계정 주인만
+    if (await env.DB.prepare('SELECT 1 FROM users WHERE nick=?').bind(nick).first().catch(() => null)) return bad('로그인한 회원의 닉네임입니다');
     const row = await env.DB.prepare('SELECT pw FROM nicks WHERE nick=?').bind(nick).first();
     if (row) { if (!pw || row.pw !== await pwHash(env, `nick:${nick}:${pw}`)) return bad('이 닉네임은 비밀번호가 걸려 있어요'); verified = 1; }
     else if (pw) { await env.DB.prepare('INSERT INTO nicks (nick, pw, created) VALUES (?,?,?)').bind(nick, await pwHash(env, `nick:${nick}:${pw}`), now()).run(); verified = 1; }
@@ -37,7 +60,10 @@ export async function onRequestPost({ request, env }) {
   const first = !(await env.DB.prepare('SELECT 1 FROM posts WHERE iph=? LIMIT 1').bind(iph).first());
   const hidden = !admin && first && links > 2 ? 2 : 0;
   const img = Array.isArray(b.imgs) && b.imgs[0] ? clean(b.imgs[0], 80) : null;
-  const r = await env.DB.prepare('INSERT INTO posts (board, nick, tag, verified, body, lang, place, img, created, hidden, pw, iph) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)')
-    .bind(board, nick, tag, verified, body, clean(b.lang, 5) || 'ko', clean(b.place, 80) || null, img, now(), hidden, pw ? await pwHash(env, `post:${pw}`) : null, iph).run();
+  const act = ACTS.includes(b.act) ? b.act : null;
+  const vals = [board, nick, tag, verified, body, clean(b.lang, 5) || 'ko', clean(b.place, 80) || null, img, now(), hidden, pw ? await pwHash(env, `post:${pw}`) : null, iph];
+  let r;
+  try { r = await env.DB.prepare('INSERT INTO posts (board, nick, tag, verified, body, lang, place, img, created, hidden, pw, iph, act, uid) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)').bind(...vals, act, me?.id || null).run(); }
+  catch { r = await env.DB.prepare('INSERT INTO posts (board, nick, tag, verified, body, lang, place, img, created, hidden, pw, iph) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)').bind(...vals).run(); }
   return json({ ok: true, id: r.meta?.last_row_id, pending: hidden === 2 });
 }

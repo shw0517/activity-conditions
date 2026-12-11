@@ -1,0 +1,31 @@
+# 갈 만해지면 알림(12-11): 매일 아침 걸린 알림을 판정해 조건이 맞으면 웹 푸시. 코드: .github/alerts/run.mjs
+# 저장소 비밀값 CRON_SECRET · VAPID_PUBLIC · VAPID_PRIVATE 가 있어야 돈다(없으면 그냥 끝남). 커밋은 하지 않는다.
+name: alerts
+on:
+  schedule:
+    - cron: '30 20 * * *'   # 한국 시간 오전 5시 30분
+  workflow_dispatch:
+concurrency:
+  group: alerts
+  cancel-in-progress: false
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/alerts
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: 도구 받기
+        working-directory: .github/alerts
+        run: npm init -y >/dev/null && npm i --no-audit --no-fund web-push@3 puppeteer-core@23
+      - name: 판정하고 보내기
+        working-directory: .github/alerts
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          VAPID_PUBLIC: ${{ secrets.VAPID_PUBLIC }}
+          VAPID_PRIVATE: ${{ secrets.VAPID_PRIVATE }}
+        run: node run.mjs
