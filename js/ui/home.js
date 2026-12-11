@@ -1,21 +1,21 @@
 // 첫 화면: 지구본에서 장소를 고르고(찍기·지명·주소·좌표) → 확대 전환 → 판정 카드 → 자세히 보기.
 // 지도 스타일은 하나(positron)를 쓰고 다크는 색만 바꾼다(라이트·다크에서 글씨 배치가 같다).
-import { placeHit, placeTime, searchHit } from '../stats.js?v=20261211185853';
-import { notifyHtml, wireNotify, bellBtn } from './notify.js?v=20261211185853';
-import { dayWx, wxCell, extCells } from '../engine/wx.js?v=20261211185853';
-import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261211185853';
-import { skillInfo } from '../engine/skill.js?v=20261211185853';
-import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261211185853';
-import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261211185853';
-import { mediaOf, photoStrip, wirePhotos, askHtml, wireAsk } from './placemedia.js?v=20261211185853';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261211185853';
-import { startTour } from './tour.js?v=20261211185853';
-import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261211185853';
-import { metaPills, statusBanner, noJudge, inNogo, areaPolygon, placeActs, coordPop } from './pointmeta.js?v=20261211185853';
-import { likeBig, wireLike } from './like.js?v=20261211185853';
-import { cardReviews } from './together.js?v=20261211185853';
-import { mountAdvisory } from './advisory.js?v=20261211185853';
-import { nearOf, kmText, safetyGlobe, sfHit, sfOpen } from './safety.js?v=20261211185853';
+import { placeHit, placeTime, searchHit } from '../stats.js?v=20261211190041';
+import { notifyHtml, wireNotify, bellBtn } from './notify.js?v=20261211190041';
+import { dayWx, wxCell, extCells } from '../engine/wx.js?v=20261211190041';
+import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261211190041';
+import { skillInfo } from '../engine/skill.js?v=20261211190041';
+import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261211190041';
+import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261211190041';
+import { mediaOf, photoStrip, wirePhotos, askHtml, wireAsk } from './placemedia.js?v=20261211190041';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261211190041';
+import { startTour } from './tour.js?v=20261211190041';
+import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261211190041';
+import { metaPills, statusBanner, noJudge, inNogo, areaPolygon, placeActs, coordPop } from './pointmeta.js?v=20261211190041';
+import { likeBig, wireLike } from './like.js?v=20261211190041';
+import { cardReviews } from './together.js?v=20261211190041';
+import { mountAdvisory } from './advisory.js?v=20261211190041';
+import { nearOf, kmText, safetyGlobe, sfHit, sfOpen } from './safety.js?v=20261211190041';
 
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
@@ -153,13 +153,14 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
   const fitsOne0 = (a, p) => fits ? fits(a, p) : (a.matchActs || [a.id]).some(x => (p.acts || []).includes(x));
   // 제한구역(12-11): 금지·중단·여행 금지 권고 장소는 평소 종목 점·개수에서 빼고, '제한구역' 칩을 켜면 제한구역'만' 회색 점으로 본다(다시 누르면 원래대로)
   let nogoOn = store.get('ac:homeNogo') === 1;
+  let actsOff = nogoOn && store.get('ac:homeActsOff') === 1;   // 12-11: 제한구역도 종목 칩 하나처럼. 종목을 다 끄고 제한구역만 켤 수 있다(그때 판정용 대표 종목은 안에만 남김)
   const fitsOne = (a, p) => !noJudge(p) && fitsOne0(a, p);
   const nogoOf = list => places.filter(p => inNogo(p) && list.some(a => fitsOne0(a, p)));
   const fitsAct = p => fitsOne(act, p);
   const fitsAny = p => acts.some(a => fitsOne(a, p));
   // 점 색: 고른 종목 중 이곳에서 되는 게 하나면 그 종목 색, 둘 이상이면 겹침 색(흰색) 하나로
-  const spotsGeo = () => ({ type: 'FeatureCollection', features: places.filter(p => (nogoOn ? inNogo(p) : fitsAny(p))).map(p => { const m = acts.filter(a => fitsOne(a, p)); return { type: 'Feature', geometry: { type: 'Point', coordinates: [p.lon, p.lat] }, properties: { id: p.id, color: noJudge(p) ? '#8a8f98' : m.length > 1 ? MULTI_COLOR : (ACT_COLOR[m[0]?.id] || '#35d0c4'), multi: m.length > 1 ? 1 : 0 } }; }) });
-  const areasGeo = () => ({ type: 'FeatureCollection', features: places.filter(p => p.kind === 'area' && !nogoOn && fitsAny(p)).map(p => { const m = acts.filter(a => fitsOne(a, p)); return areaPolygon(p, { color: m.length > 1 ? MULTI_COLOR : (ACT_COLOR[m[0]?.id] || '#35d0c4') }); }) });
+  const spotsGeo = () => ({ type: 'FeatureCollection', features: places.filter(p => (!actsOff && fitsAny(p)) || (nogoOn && inNogo(p))).map(p => { const m = acts.filter(a => fitsOne(a, p)); return { type: 'Feature', geometry: { type: 'Point', coordinates: [p.lon, p.lat] }, properties: { id: p.id, color: noJudge(p) ? '#8a8f98' : m.length > 1 ? MULTI_COLOR : (ACT_COLOR[m[0]?.id] || '#35d0c4'), multi: m.length > 1 ? 1 : 0 } }; }) });
+  const areasGeo = () => ({ type: 'FeatureCollection', features: places.filter(p => p.kind === 'area' && !actsOff && fitsAny(p)).map(p => { const m = acts.filter(a => fitsOne(a, p)); return areaPolygon(p, { color: m.length > 1 ? MULTI_COLOR : (ACT_COLOR[m[0]?.id] || '#35d0c4') }); }) });
   const refreshSpots = () => { map?.getSource('spots')?.setData(spotsGeo()); map?.getSource('areas')?.setData(areasGeo()); };
 
   // 칩 줄이 옆으로 넘치면 넘친 쪽 끝만 은은하게 흐리게(뚝 잘려 보이지 않게)
@@ -167,28 +168,33 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
   // ---------- 종목 ----------
   addEventListener('gonogo:waiting', () => { if ($('.h2-acts')?.isConnected) drawActs(); });
   const drawActs = () => {
-    const on = id => acts.some(a => a.id === id);
+    const on = id => !actsOff && acts.some(a => a.id === id);
     const allOn = SHOW.every(id => on(id));
     $('.h2-acts').innerHTML = `<button type="button" class="all-btn" data-all aria-pressed="${allOn}" aria-label="${allOn ? '전체 해제' : '전체 선택'}" title="${allOn ? '전체 해제' : '전체 선택'}">${ico(allOn ? 'x-circle' : 'check-circle')}<span>${allOn ? '전체 해제' : '전체 선택'}</span></button>` + SHOW.map(id => activityById(id)).filter(Boolean).map(a => `<button data-act="${a.id}" class="${on(a.id) ? 'on' : ''}${a.id === act.id && acts.length > 1 ? ' main' : ''}" aria-pressed="${on(a.id)}" style="--ac:${ACT_COLOR[a.id] || 'var(--accent)'}">${on(a.id) ? '<i class="ad"></i>' : ''}${ico(a.icon)}${esc(a.short)}<small class="cnt" aria-label="장소 ${places.filter(p => fitsOne(a, p)).length}곳">${places.filter(p => fitsOne(a, p)).length}</small></button>`).join('')
       + (() => { const all = places.filter(p => inNogo(p)).length; return all ? `<button type="button" data-nogo class="nogo${nogoOn ? ' on' : ''}" aria-pressed="${nogoOn}">${nogoOn ? '<i class="ad"></i>' : ''}${ico('prohibit')}제한구역<small class="cnt">${all}</small></button>` : ''; })()
-      + (nogoOn ? `<span class="h2-acts-hint"><b>제한구역 ${places.filter(p => inNogo(p)).length}곳만 보는 중</b> · <a href="#/nogo">목록으로 보기</a> · 칩을 다시 누르면 원래대로</span>` : '')
-      + (nogoOn ? '' : `<span class="h2-acts-hint"><b>점 ${places.filter(fitsAny).length}곳</b>${(() => { const w = window.__waitIds ? places.filter(fitsAny).filter(p => window.__waitIds.has(p.id)).length : 0; return w ? ` · <a class="h2-wait" href="#/together/photos">${w}곳은 사진을 기다려요</a>` : ''; })()} · ${acts.length > 1 ? `${acts.length}개 함께 보기 · <i class="ad multi"></i>흰 점 = 여러 종목 되는 곳` : '여러 개 고를 수 있어요'}</span>`);
+      + (actsOff ? `<span class="h2-acts-hint"><b>제한구역 ${places.filter(p => inNogo(p)).length}곳</b> · <a href="#/nogo">목록으로 보기</a></span>` : '')
+      + (actsOff ? '' : `<span class="h2-acts-hint"><b>점 ${places.filter(p => fitsAny(p) || (nogoOn && inNogo(p))).length}곳</b>${(() => { const w = window.__waitIds ? places.filter(fitsAny).filter(p => window.__waitIds.has(p.id)).length : 0; return w ? ` · <a class="h2-wait" href="#/together/photos">${w}곳은 사진을 기다려요</a>` : ''; })()} · ${acts.length > 1 ? `${acts.length}개 함께 보기 · <i class="ad multi"></i>흰 점 = 여러 종목 되는 곳` : '여러 개 고를 수 있어요'}</span>`);
     // 전체 선택 ↔ 전체 해제(해제하면 지금 보던 대표 종목 하나만 남긴다 — 종목이 하나도 없으면 판정할 게 없어서)
     $('.h2-acts [data-all]').onclick = () => {
-      if (nogoOn) { nogoOn = false; store.set('ac:homeNogo', 0); }   // 제한구역만 보기에서 나오기
+      actsOff = false; store.set('ac:homeActsOff', 0);
       acts = SHOW.every(id => on(id)) ? [act] : SHOW.map(id => activityById(id)).filter(Boolean);
       if (!acts.some(x => x.id === act.id)) act = acts[0];
       store.set('ac:homeActs', acts.map(x => x.id)); store.set('ac:homeAct', act.id);
       nightPick = null; drawActs(); refreshSpots(); applyAct();
       if (chosen && state === 'place') show(chosen, 'none');
     };
-    $('.h2-acts').classList.toggle('nogo-only', nogoOn);   // 제한구역만 볼 때는 종목 칩을 흐리게
-    $('.h2-acts').querySelectorAll('[data-nogo]').forEach(b => b.onclick = () => { nogoOn = !nogoOn; store.set('ac:homeNogo', nogoOn ? 1 : 0); drawActs(); refreshSpots(); });
+    $('.h2-acts').querySelectorAll('[data-nogo]').forEach(b => b.onclick = () => {   // 제한구역 칩: 다른 종목 칩처럼 켜고 끔. 종목이 다 꺼진 채 이것까지 끄면 대표 종목으로 돌아감
+      nogoOn = !nogoOn; if (!nogoOn) actsOff = false;
+      store.set('ac:homeNogo', nogoOn ? 1 : 0); store.set('ac:homeActsOff', actsOff ? 1 : 0); drawActs(); refreshSpots(); });
     $('.h2-acts').querySelectorAll('[data-act]').forEach(b => b.onclick = () => {
-      if (nogoOn) { nogoOn = false; store.set('ac:homeNogo', 0); drawActs(); refreshSpots(); return; }   // 제한구역만 보는 중에 흐린 종목 칩을 누르면 원래 종목 보기로(12-11)
       const a = activityById(b.dataset.act);
-      if (on(a.id)) { if (acts.length === 1) return; acts = acts.filter(x => x.id !== a.id); if (act.id === a.id) act = acts[0]; }
+      if (actsOff) { actsOff = false; acts = [a]; act = a; }   // 제한구역만 보던 중: 누른 종목부터 다시
+      else if (on(a.id)) {
+        if (acts.length === 1) { if (!nogoOn) return; actsOff = true; }   // 마지막 종목을 끄면: 제한구역이 켜져 있을 때만(제한구역만 보기)
+        else { acts = acts.filter(x => x.id !== a.id); if (act.id === a.id) act = acts[0]; }
+      }
       else acts = [...acts, a];
+      store.set('ac:homeActsOff', actsOff ? 1 : 0);
       store.set('ac:homeActs', acts.map(x => x.id)); store.set('ac:homeAct', act.id);
       nightPick = null; drawActs(); refreshSpots(); applyAct();
       if (chosen) { if (state === 'place') history.replaceState({ home: 1 }, '', `#/map/p/${encodeURIComponent(chosen.id)}/${act.id}`); show(chosen, 'none'); }
