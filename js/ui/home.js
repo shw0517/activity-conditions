@@ -1,19 +1,19 @@
 // 첫 화면: 지구본에서 장소를 고르고(찍기·지명·주소·좌표) → 확대 전환 → 판정 카드 → 자세히 보기.
 // 지도 스타일은 하나(positron)를 쓰고 다크는 색만 바꾼다(라이트·다크에서 글씨 배치가 같다).
-import { placeHit, placeTime, searchHit } from '../stats.js?v=20261211084648';
-import { notifyHtml, wireNotify, bellBtn } from './notify.js?v=20261211084648';
-import { dayWx, wxCell, extCells } from '../engine/wx.js?v=20261211084648';
-import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261211084648';
-import { skillInfo } from '../engine/skill.js?v=20261211084648';
-import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261211084648';
-import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261211084648';
-import { mediaOf, photoStrip, wirePhotos, askHtml, wireAsk } from './placemedia.js?v=20261211084648';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261211084648';
-import { startTour } from './tour.js?v=20261211084648';
-import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261211084648';
-import { metaPills, statusBanner, noJudge, inNogo, areaPolygon, placeActs, coordPop } from './pointmeta.js?v=20261211084648';
-import { mountAdvisory } from './advisory.js?v=20261211084648';
-import { nearOf, kmText, safetyGlobe, sfHit, sfOpen } from './safety.js?v=20261211084648';
+import { placeHit, placeTime, searchHit } from '../stats.js?v=20261211094000';
+import { notifyHtml, wireNotify, bellBtn } from './notify.js?v=20261211094000';
+import { dayWx, wxCell, extCells } from '../engine/wx.js?v=20261211094000';
+import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261211094000';
+import { skillInfo } from '../engine/skill.js?v=20261211094000';
+import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261211094000';
+import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261211094000';
+import { mediaOf, photoStrip, wirePhotos, askHtml, wireAsk } from './placemedia.js?v=20261211094000';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261211094000';
+import { startTour } from './tour.js?v=20261211094000';
+import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261211094000';
+import { metaPills, statusBanner, noJudge, inNogo, areaPolygon, placeActs, coordPop } from './pointmeta.js?v=20261211094000';
+import { mountAdvisory } from './advisory.js?v=20261211094000';
+import { nearOf, kmText, safetyGlobe, sfHit, sfOpen } from './safety.js?v=20261211094000';
 
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
@@ -624,7 +624,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
       // 기대 단어(세계 3대 다이빙 · 혹등고래 …): 출처 있는 특징 문장에서 뽑은 것만. 자세한 건 '자세히'에서
       const tg = m?.tags?.length && box.querySelector('.hs-t'); if (tg && !tg.querySelector('.hs-tags')) tg.insertAdjacentHTML('beforeend', `<p class="hs-tags">${m.tags.slice(0, 5).map(t => `<span>${esc(t)}</span>`).join('')}</p>`);
       // 무엇으로 유명한가 한두 줄(12-11). 누르면 상세 '소개' 탭의 이야기로
-      const ht = m?.card && box.querySelector('.hs-t'), sa = p.acts?.includes(act.id) ? act.id : (p.acts?.[0] || act.id); if (ht && !ht.querySelector('.hs-why')) { ht.insertAdjacentHTML('beforeend', `<p class="hs-why"><span>${esc(m.card)}</span> <a href="#/detail/${encodeURIComponent(p.id)}/${sa}" data-story>이야기 ›</a></p>`); ht.querySelector('[data-story]').onclick = e => { e.preventDefault(); e.stopPropagation(); try { sessionStorage.setItem('ac:t3go', 'story'); } catch { /* */ } expandTo(`#/detail/${encodeURIComponent(p.id)}/${sa}`); }; }
+      const ht = m?.card && box.querySelector('.hs-t'), sa = p.acts?.includes(act.id) ? act.id : (p.acts?.[0] || act.id); if (ht && !ht.querySelector('.hs-why')) { ht.insertAdjacentHTML('beforeend', `<p class="hs-why"><span>${esc(m.card)}</span> <a href="#/detail/${encodeURIComponent(p.id)}/${sa}" data-story>소개 ›</a></p>`); ht.querySelector('[data-story]').onclick = e => { e.preventDefault(); e.stopPropagation(); try { sessionStorage.setItem('ac:t3go', 'story'); } catch { /* */ } expandTo(`#/detail/${encodeURIComponent(p.id)}/${sa}`); }; }
       const el = box.querySelector('[data-ph]'); if (!el) return; const reg = p.id && !String(p.id).startsWith('pt:') && p.acts?.length; if (!m?.photos?.length && !reg) return; el.innerHTML = photoStrip(m) + (reg ? askHtml(m) : ''); wirePhotos(el, m); wireAsk(el, p.id); if (!wide() && stageNow >= 1) requestAnimationFrame(() => setStage(stageNow)); });
     requestAnimationFrame(() => requestAnimationFrame(() => $('.h2-body').classList.add('in')));
     if (!wide() && stageNow >= 1) requestAnimationFrame(() => setStage(stageNow));   // 내용이 바뀌면 같은 단계의 높이를 다시 맞춤
