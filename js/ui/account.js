@@ -1,9 +1,9 @@
 // 계정·설정(12-11): 구글 로그인 · 닉네임 · 여권 국가 · 기본 실력 · 내 알림 · 이 기기 알림 · 로그아웃 · 계정 삭제.
 // 로그인은 선택이다. 안 해도 모든 판정·안전 정보는 그대로 쓴다(설정은 이 기기에만 저장).
 // 로그인하면 내 장소·여권 국가·실력 기준을 계정에 저장해 다른 기기에서도 같게 보이고, '갈 만해지면 알림'을 걸 수 있다.
-import { passport, openPassport } from './advisory.js?v=20261211182700';
-import { SKILLS, skillOf, setSkill } from '../engine/skill.js?v=20261211182700';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261211182700';
+import { passport, openPassport } from './advisory.js?v=20261211183756';
+import { SKILLS, skillOf, setSkill } from '../engine/skill.js?v=20261211183756';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261211183756';
 
 const T = s => (window.__tr || (x => x))(s);   // 확인 창·알림 창 글도 고른 언어로
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -131,6 +131,11 @@ export async function renderAccount(main, { icon, placeName = id => id, langs = 
       <div class="ac-row ac-col"><span>판정 기준(모든 종목)</span><div class="ac-seg" role="group">${SKILLS.map(s => `<button type="button" data-skill="${s.id}" class="${defSkill === s.id ? 'on' : ''}" aria-pressed="${defSkill === s.id}">${esc(s.name)}</button>`).join('')}</div></div>
       <p class="ac-sub">${defSkill ? esc(SKILLS.find(s => s.id === defSkill).note) : '종목마다 다르게 골라 두었습니다. 여기서 고르면 모든 종목이 같은 기준이 됩니다.'}</p>
     </section>
+    <section class="panel ac-sec"><h2>${icon('clock-counter-clockwise')}내 활동</h2>
+      <a class="ac-row ac-link" href="#/settings/activity/posts"><span>내 후기·글</span><b></b>${icon('caret-right')}</a>
+      <a class="ac-row ac-link" href="#/settings/activity/likes"><span>좋아요 누른 장소</span><b></b>${icon('caret-right')}</a>
+      <p class="ac-sub">${u ? '계정과 이 기기에서 남긴 기록입니다.' : '이 기기에서 남긴 기록입니다. 로그인하면 다른 기기에서 쓴 글도 함께 보입니다.'}</p>
+    </section>
     ${c.google && u ? `<section class="panel ac-sec"><h2>${icon('bell-ringing')}알림</h2><div class="ac-push"></div><div class="ac-alerts"><p class="ac-msg">불러오는 중…</p></div></section>` : ''}
     <section class="ac-links">
       <a href="#/together/rules">${icon('shield-check')}이용 규칙 · 개인정보 처리방침</a>
@@ -169,4 +174,30 @@ async function paintAlerts(box, icon, placeName) {
   box.innerHTML = alerts.length ? `<p class="ac-sub">걸어 둔 알림 ${alerts.length}/${max}곳 · 베타 기간에는 ${max}곳까지 무료입니다.</p><ul class="ac-list">${alerts.map(a => `<li><a href="#/detail/${encodeURIComponent(a.place)}/${a.act}" data-noi18n>${esc(placeName(a.place))}</a><small>${esc(activityById(a.act)?.short || a.act)} · ${a.lvl === 0 ? '최적일 때만' : '가능 이상'}${a.days === 'weekend' ? ' · 주말만' : ''}</small><button type="button" class="linkish" data-adel="${a.id}" aria-label="알림 풀기">${icon('x')}</button></li>`).join('')}</ul>`
     : '<p class="ac-sub">아직 걸어 둔 알림이 없습니다. 장소 카드의 종 단추를 누르면 여기에 모입니다.</p>';
   box.querySelectorAll('[data-adel]').forEach(b => b.onclick = async () => { await fetch(`/api/alerts?id=${b.dataset.adel}`, { method: 'DELETE', credentials: 'same-origin' }); paintAlerts(box, icon, placeName); dispatchEvent(new Event('gonogo:alerts')); });
+}
+
+// ---------- 내 활동(12-11): 내 후기·글 / 좋아요 누른 장소 ----------
+const BOARD_NAME = { free: '자유게시판', trip: '장소 후기', feedback: '오류·피드백' };
+const agoTxt = t => { const m = Math.round((Date.now() - t) / 60000); return m < 1 ? '방금' : m < 60 ? `${m}분 전` : m < 1440 ? `${Math.round(m / 60)}시간 전` : `${Math.round(m / 1440)}일 전`; };
+export async function renderMyActivity(main, { icon, tab = 'posts', placeById = () => null }) {
+  const T2 = [['posts', '내 후기·글', 'chats-circle'], ['likes', '좋아요', 'heart']];
+  main.innerHTML = `<nav class="tg-tabs ac-tabs" role="tablist">${T2.map(([id, n, ic]) => `<a role="tab" href="#/settings/activity/${id}" class="${id === tab ? 'on' : ''}" aria-selected="${id === tab}">${icon(ic)}${n}</a>`).join('')}</nav><div class="ac-act"><p class="ac-msg">불러오는 중…</p></div>`;
+  const box = main.querySelector('.ac-act');
+  const pname = id => placeById(id)?.name || id;
+  const detail = id => { const p = placeById(id); return p ? `#/detail/${encodeURIComponent(id)}/${p.acts?.[0] || ''}` : null; };
+  if (tab === 'likes') {
+    let dev = ''; try { dev = localStorage.getItem('ac:dev') || ''; } catch { /* */ }
+    const j = dev ? await fetch(`/api/want?mine=1&dev=${encodeURIComponent(dev)}`).then(r => (r.ok ? r.json() : { likes: [] })).catch(() => ({ likes: [] })) : { likes: [] };
+    const L = (j.likes || []).filter(x => placeById(x.place));
+    box.innerHTML = L.length ? `<ul class="ac-list ac-big">${L.map(x => { const p = placeById(x.place); return `<li><a href="${detail(x.place)}"><span data-noi18n>${esc(p.name)}</span><small>${esc([p.region].filter(Boolean).join(' · '))}</small></a><time>${agoTxt(x.created)}</time></li>`; }).join('')}</ul>`
+      : '<p class="ac-sub ac-empty">아직 좋아요를 누른 장소가 없습니다. 장소 카드의 하트를 누르면 여기에 모입니다.</p>';
+    return;
+  }
+  let ids = []; try { ids = JSON.parse(localStorage.getItem('ac:myposts') || '[]'); } catch { /* */ }
+  const j = await fetch(`/api/posts?mine=1${ids.length ? `&ids=${ids.slice(-200).join(',')}` : ''}&lang=${window.__lang || 'ko'}`, { credentials: 'same-origin' }).then(r => (r.ok ? r.json() : { posts: [] })).catch(() => ({ posts: [] }));
+  const P = j.posts || [];
+  box.innerHTML = P.length ? `<ul class="ac-list ac-big">${P.map(x => { const first = String(x.body || '').split('\n').find(l => l.trim()) || ''; const href = x.place && detail(x.place) ? detail(x.place) : `#/together/${x.board || 'free'}`;
+      return `<li><a href="${href}" data-rv="${x.place && detail(x.place) ? 1 : ''}"><span data-noi18n>${esc(first)}</span><small>${esc(BOARD_NAME[x.board] || '')}${x.act && activityById(x.act) ? ` · ${esc(activityById(x.act).short)}` : ''}${x.place ? ` · ${esc(pname(x.place))}` : ''}</small></a><time>${agoTxt(x.created)}</time></li>`; }).join('')}</ul>`
+    : '<p class="ac-sub ac-empty">아직 남긴 후기·글이 없습니다.</p>';
+  box.querySelectorAll('a[data-rv="1"]').forEach(a => a.addEventListener('click', () => { try { sessionStorage.setItem('ac:t3go', 'reviews'); } catch { /* */ } }));
 }

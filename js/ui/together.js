@@ -1,9 +1,9 @@
 // '같이 만들기' 화면: 공지·업데이트(운영자) · 오류·피드백 게시판 · 제보하기(운영자에게만 감).
 // 글쓰기는 본문 하나만 필수. 닉네임·비밀번호·사진은 원하는 사람만. 서버는 Cloudflare Pages Functions(/api/*) + D1 + R2.
 // 서버가 아직 준비 안 됐으면(설정 전) '준비 중'으로 보인다.
-import { waitingTeaser } from './waiting.js?v=20261211182700';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261211182700';
-import { me, loginReady, googleButton } from './account.js?v=20261211182700';
+import { waitingTeaser } from './waiting.js?v=20261211183756';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261211183756';
+import { me, loginReady, googleButton } from './account.js?v=20261211183756';
 const T = s => (window.__tr || (x => x))(s);   // 확인 창·알림 창 글도 고른 언어로
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const BOARDS = [['notice', '공지·업데이트', 'megaphone-simple'], ['free', '자유게시판', 'chats-circle'], ['trip', '장소 후기', 'map-pin-line'], ['feedback', '오류·피드백', 'bug-beetle']];
@@ -204,6 +204,7 @@ async function openForm(main, { kind, board, icon, place: givenPlace, act: given
       const r = await fetch(tip ? '/api/tip' : '/api/posts', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload) });
       const j = await r.json().catch(() => ({}));
       if (!r.ok) throw new Error(j.error || '보내지 못했습니다');
+      if (!tip && j.id) { try { const L = JSON.parse(localStorage.getItem('ac:myposts') || '[]'); L.push(j.id); localStorage.setItem('ac:myposts', JSON.stringify(L.slice(-200))); } catch { /* */ } }   // 내 활동(12-11): 이 기기에서 쓴 글
       msg.textContent = photoMode ? '고맙습니다! 확인 후 이 포인트 사진으로 실립니다.' : tip ? '고맙습니다! 운영자에게 전달됐어요.' : '올렸어요.';
       if (onDone) { setTimeout(() => { f.remove(); onDone(); }, 900); return; }
       setTimeout(() => { f.remove(); if (!tip) location.hash = `#/together/${board}`; }, 900);

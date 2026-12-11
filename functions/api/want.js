@@ -4,6 +4,10 @@ const who = async (request, env, dev) => sha(`${env.SALT || 'gonogo'}|want|${cle
 export async function onRequestGet({ request, env }) {
   if (!env.DB) return json({ n: 0, mine: false });
   const q = new URL(request.url).searchParams, place = clean(q.get('place'), 80);
+  if (q.get('mine') === '1') {   // 내 활동(12-11): 이 기기가 좋아요 누른 장소 목록
+    try { const { results } = await env.DB.prepare('SELECT place, created FROM wants WHERE who=? ORDER BY created DESC LIMIT 500').bind(await who(request, env, q.get('dev'))).all(); return json({ likes: results }); }
+    catch { return json({ likes: [] }); }
+  }
   if (!place) return bad('place');
   try {
     const n = await env.DB.prepare('SELECT COUNT(*) c FROM wants WHERE place=?').bind(place).first();

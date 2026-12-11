@@ -12,19 +12,29 @@ export async function onRequestGet({ request, env }) {
   const q = new URL(request.url).searchParams;
   const board = q.get('board'), act = ACTS.includes(q.get('act')) || q.get('act') === 'etc' ? q.get('act') : null;   // etc = 잡담(종목 없는 글)
   const places = (q.get('places') || '').split(',').map(s => clean(s, 80)).filter(Boolean).slice(0, 60);
-  if (!places.length && !BOARDS.includes(board)) return bad('board');
+  const ids = (q.get('ids') || '').split(',').map(Number).filter(n => n > 0).slice(0, 200);
+  const mineOnly = q.get('mine') === '1';
+  if (!places.length && !ids.length && !mineOnly && !BOARDS.includes(board)) return bad('board');
   const lang = (q.get('lang') || '').slice(0, 5);
   const me = await userOf(request, env);
+  if (mineOnly && !me && !ids.length) return json({ posts: [], acts: null });
   const run = async v2 => {
-    const cols = v2 ? `${COLS}, p.act, p.uid` : COLS;
+    const cols = v2 ? `${COLS}, p.act, p.uid, p.board` : `${COLS}, p.board`;
     let where, args;
-    if (places.length) { where = `p.place IN (${places.map(() => '?').join(',')}) AND p.board<>'notice'`; args = places; }
+    if (mineOnly || ids.length) {   // 내 활동(12-11): 로그인한 사람은 계정 글, 아니면 이 기기에서 쓴 글 번호들(공지 빼고)
+      const c = []; args = [];
+      if (mineOnly && me && v2) { c.push('p.uid=?'); args.push(me.id); }
+      if (ids.length) { c.push(`p.id IN (${ids.map(() => '?').join(',')})`); args.push(...ids); }
+      if (!c.length) return { posts: [], acts: null };
+      where = `(${c.join(' OR ')}) AND p.board<>'notice'`;
+    }
+    else if (places.length) { where = `p.place IN (${places.map(() => '?').join(',')}) AND p.board<>'notice'`; args = places; }
     else if (act === 'etc' && v2) { where = 'p.board=? AND p.act IS NULL'; args = [board]; }
     else if (act && v2) { where = 'p.board=? AND p.act=?'; args = [board, act]; }
     else { where = 'p.board=?'; args = [board]; }
     const { results } = await env.DB.prepare(`SELECT ${cols} FROM posts p LEFT JOIN tr t ON t.post = p.id AND t.lang = ? WHERE ${where} AND p.hidden=0 ORDER BY p.created DESC LIMIT 50`).bind(lang, ...args).all();
     let acts = null;
-    if (v2 && !places.length) { const r = await env.DB.prepare('SELECT act, COUNT(*) c FROM posts WHERE board=? AND hidden=0 GROUP BY act').bind(board).all(); acts = Object.fromEntries(r.results.map(x => [x.act || 'etc', x.c])); }
+    if (v2 && !places.length && !ids.length && !mineOnly) { const r = await env.DB.prepare('SELECT act, COUNT(*) c FROM posts WHERE board=? AND hidden=0 GROUP BY act').bind(board).all(); acts = Object.fromEntries(r.results.map(x => [x.act || 'etc', x.c])); }
     return { posts: results.map(({ uid, ...p }) => ({ ...p, verified: !!p.verified, hasPw: !!p.hasPw, mine: !!(me && uid && uid === me.id) })), acts };
   };
   try { return json(await run(true)); }
