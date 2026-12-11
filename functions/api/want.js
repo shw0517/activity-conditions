@@ -1,5 +1,5 @@
 import { json, bad, now, clean, iphOf, sha } from '../_lib.js';
-// 못 가는 곳 '가고 싶어요': 장소마다 숫자 하나. 같은 기기(또는 접속 값)는 한 번만, 다시 누르면 취소
+// 제한구역 '가고 싶어요': 장소마다 숫자 하나. 같은 기기(또는 접속 값)는 한 번만, 다시 누르면 취소
 const who = async (request, env, dev) => sha(`${env.SALT || 'gonogo'}|want|${clean(dev, 64) || await iphOf(request, env)}`);
 export async function onRequestGet({ request, env }) {
   if (!env.DB) return json({ n: 0, mine: false });

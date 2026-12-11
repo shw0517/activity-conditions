@@ -235,7 +235,7 @@ export async function mountMap(el, { places = [], dark, onPick, onPlace, center,
   let placeList = places, placeFilter = null;
   const toFeatures = () => ({ type: 'FeatureCollection', features: placeList.filter(p => !placeFilter || (p.acts || []).some(a => placeFilter.includes(a))).map(p => {
     const acts = p.acts || [], main = (placeFilter && acts.find(a => placeFilter.includes(a))) || acts[0];
-    return { type: 'Feature', properties: { id: p.id, name: (window.__tr || (x => x))(p.name), color: ['banned', 'closed', 'suspended'].includes(p.status?.type) ? '#8a8f98' : ACT_COLOR[main] || '#5f6368' }, geometry: { type: 'Point', coordinates: [p.lon, p.lat] } };
+    return { type: 'Feature', properties: { id: p.id, name: (window.__tr || (x => x))(p.name), color: ['banned', 'closed', 'suspended'].includes(p.status?.type) || p.nogo === true ? '#8a8f98' : ACT_COLOR[main] || '#5f6368' }, geometry: { type: 'Point', coordinates: [p.lon, p.lat] } };
   }) });
   function addPlaceLayers() {
     if (map.getSource('places')) return;

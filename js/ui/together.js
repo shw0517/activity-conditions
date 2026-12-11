@@ -1,9 +1,9 @@
 // '같이 만들기' 화면: 공지·업데이트(운영자) · 오류·피드백 게시판 · 제보하기(운영자에게만 감).
 // 글쓰기는 본문 하나만 필수. 닉네임·비밀번호·사진은 원하는 사람만. 서버는 Cloudflare Pages Functions(/api/*) + D1 + R2.
 // 서버가 아직 준비 안 됐으면(설정 전) '준비 중'으로 보인다.
-import { waitingTeaser } from './waiting.js?v=20261211184507';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261211184507';
-import { me, loginReady, googleButton } from './account.js?v=20261211184507';
+import { waitingTeaser } from './waiting.js?v=20261211185732';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261211185732';
+import { me, loginReady, googleButton } from './account.js?v=20261211185732';
 const T = s => (window.__tr || (x => x))(s);   // 확인 창·알림 창 글도 고른 언어로
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const BOARDS = [['notice', '공지·업데이트', 'megaphone-simple'], ['free', '자유게시판', 'chats-circle'], ['trip', '장소 후기', 'map-pin-line'], ['feedback', '오류·피드백', 'bug-beetle']];
@@ -235,7 +235,7 @@ export function renderRules(main) {
 }
 
 // 장소 후기(12-11): 장소 화면 소개 탭 '다녀온 사람들'. 이 장소 글 → 없으면 가까운 곳(30km) → 같은 나라·지역 글로 넓혀 보여 준다(빈 칸 대신).
-// 후기와 게시판은 같은 글이다(장소·종목 꼬리표가 붙은 '장소 후기' 글). 못 가는 곳도 똑같이 후기(12-11 사용자).
+// 후기와 게시판은 같은 글이다(장소·종목 꼬리표가 붙은 '장소 후기' 글). 제한구역도 똑같이 후기(12-11 사용자).
 export function mountReviews(host, p, { icon, nearIds = [], regionIds = [], after = null, act = '' }) {
   host.querySelector(':scope .rv')?.remove();
   const sec = document.createElement('section'); sec.className = 'rv panel'; sec.dataset.g3 = 'here';

@@ -2682,3 +2682,12 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .ac-big li time { flex: none; color: var(--fg-3); font-size: 11.5px; padding-top: 2px; }
 .ac-empty { padding: 24px 4px; text-align: center; }
 .tg-tabs.ac-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 420px; }
+/* 제한구역만 보기(12-11): 종목 칩은 흐리게 */
+.h2-acts.nogo-only > button:not(.nogo):not([data-all]) { opacity: .4; }
+.h2-acts-hint a { color: var(--accent); }
+/* 레이어 지도(12-11): 검색·종목 줄 접기 단추, 접으면 지도만 */
+.map-ui.top { align-items: center; gap: 8px; }
+.ui-tog { flex: none; display: inline-flex; align-items: center; gap: 5px; height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--fg-2); font: 600 12.5px var(--font); cursor: pointer; box-shadow: var(--shadow); }
+.ui-tog[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
+.mapwrap.home.ui-min .map-ui.search, .mapwrap.home.ui-min .map-ui.filters { display: none; }
+.actfilter .nogo.on { background: #8a8f98; border-color: #8a8f98; color: #0b1118; }
