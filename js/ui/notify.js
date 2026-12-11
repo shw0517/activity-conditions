@@ -1,9 +1,9 @@
 // 갈 만해지면 알림(12-11 실제 알림). 장소 카드·상세의 종 단추와 카드 아래 큰 단추가 같은 상태를 쓴다.
 // - 알림이 켜진 사이트(구글 로그인 + 웹 푸시 공개 키 설정): 로그인 → 이 기기 알림 켜기 → 이 장소·종목 알림 걸기(계정에 저장).
 // - 아직 설정 전: 예전처럼 '알림 신청'만 이 기기에 기억(ac:want)하고 수요 통계(want:<장소>)만 보낸다. 연락처는 받지 않는다.
-import { hit } from '../stats.js?v=20261211175853';
-import { alertsReady, me, myAlerts, enablePush, pushState } from './account.js?v=20261211175853';
-import { skillOf } from '../engine/skill.js?v=20261211175853';
+import { hit } from '../stats.js?v=20261211182155';
+import { alertsReady, me, myAlerts, enablePush, pushState } from './account.js?v=20261211182155';
+import { skillOf } from '../engine/skill.js?v=20261211182155';
 
 const KEY = 'ac:want';
 const list = () => { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch { return []; } };
@@ -57,7 +57,7 @@ async function toggleLive(p, b) {
   if (!m.user) {
     try { sessionStorage.setItem('ac:pendingAlert', JSON.stringify({ place: id, act: actOf(p) })); } catch { /* */ }
     toast('로그인하면 알림을 걸 수 있습니다');
-    location.hash = '#/account';
+    location.hash = '#/settings';
     return;
   }
   if (!on) {

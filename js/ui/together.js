@@ -1,9 +1,9 @@
 // '같이 만들기' 화면: 공지·업데이트(운영자) · 오류·피드백 게시판 · 제보하기(운영자에게만 감).
 // 글쓰기는 본문 하나만 필수. 닉네임·비밀번호·사진은 원하는 사람만. 서버는 Cloudflare Pages Functions(/api/*) + D1 + R2.
 // 서버가 아직 준비 안 됐으면(설정 전) '준비 중'으로 보인다.
-import { waitingTeaser } from './waiting.js?v=20261211175853';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261211175853';
-import { me, loginReady, googleButton } from './account.js?v=20261211175853';
+import { waitingTeaser } from './waiting.js?v=20261211182155';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261211182155';
+import { me, loginReady, googleButton } from './account.js?v=20261211182155';
 const T = s => (window.__tr || (x => x))(s);   // 확인 창·알림 창 글도 고른 언어로
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const BOARDS = [['notice', '공지·업데이트', 'megaphone-simple'], ['free', '자유게시판', 'chats-circle'], ['trip', '장소 후기', 'map-pin-line'], ['feedback', '오류·피드백', 'bug-beetle']];
@@ -37,8 +37,9 @@ async function tsToken(box) {
 // 종목 탭(12-11): 자유게시판·장소 후기는 글마다 종목 꼬리표. 위에 '전체 · 종목들' 탭으로 거른다(사람이 적을 땐 전체가, 많아지면 종목 탭이 쓸모)
 const ACT_BOARDS = ['free', 'trip'];
 const tgAct = { get: () => { try { return sessionStorage.getItem('ac:tgAct') || ''; } catch { return ''; } }, set: v => { try { sessionStorage.setItem('ac:tgAct', v); } catch { /* */ } } };
-const actChips = (cur, counts, icon) => `<div class="tg-acts" role="tablist" aria-label="종목">${[['', '전체'], ...ACTIVITIES.map(a => [a.id, a.short])].map(([id, n]) => `<button type="button" role="tab" data-tact="${id}" class="${id === cur ? 'on' : ''}${id && counts && !counts[id] ? ' zero' : ''}" aria-selected="${id === cur}">${esc(n)}${id && counts?.[id] ? `<small>${counts[id]}</small>` : ''}</button>`).join('')}</div>`;
+const actChips = (cur, counts, icon) => `<div class="tg-acts" role="tablist" aria-label="종목">${[['', '전체'], ['etc', '잡담'], ...ACTIVITIES.map(a => [a.id, a.short])].map(([id, n]) => `<button type="button" role="tab" data-tact="${id}" class="${id === cur ? 'on' : ''}${id && counts && !counts[id] ? ' zero' : ''}" aria-selected="${id === cur}">${esc(n)}${id && counts?.[id] ? `<small>${counts[id]}</small>` : ''}</button>`).join('')}</div>`;
 const actTag = id => { const a = activityById(id); return a ? `<em class="tg-act">${esc(a.short)}</em>` : ''; };
+const actName = id => (id === 'etc' ? '잡담' : activityById(id)?.short || '');
 
 // compact: 오른쪽 아래 커뮤니티 창용(소개글 없이, 제보·글쓰기 단추는 창 아래 줄에)
 export function renderTogether(main, { icon, board = 'free', compact = false }) {
@@ -75,7 +76,7 @@ async function load(main, board, icon) {
   catch { box.innerHTML = '<p class="tg-empty">게시판을 준비하고 있습니다. 제보는 조금만 기다려 주세요.</p>'; return; }
   const posts = data.posts || [];
   if (data.acts) { const bar = main.querySelector('.tg-actbar'); if (bar) { bar.innerHTML = actChips(act, data.acts, icon); bar.querySelectorAll('[data-tact]').forEach(b => b.onclick = () => { tgAct.set(b.dataset.tact); load(main, board, icon); }); } }
-  if (!posts.length) { box.innerHTML = `<p class="tg-empty">${act ? `${esc(activityById(act)?.short || '')} 글은 아직 없습니다. 첫 글을 남겨 주세요.` : EMPTY[board] || EMPTY.free}</p>`; return; }
+  if (!posts.length) { box.innerHTML = `<p class="tg-empty">${act ? `${esc(actName(act))} 글은 아직 없습니다. 첫 글을 남겨 주세요.` : EMPTY[board] || EMPTY.free}</p>`; return; }
   rowsInto(box, posts, icon, p => showPost(main, p, board, icon));
 }
 // 글 목록 줄(게시판·장소 후기 공용)
@@ -148,11 +149,11 @@ async function openForm(main, { kind, board, icon, place: givenPlace, act: given
   f.innerHTML = `<h2>${photoMode ? '사진 보내기' : tip ? '제보하기' : `글쓰기 · ${(BOARDS.find(b => b[0] === board) || BOARDS[1])[1]}`}</h2>
     ${photoMode ? '<p class="tg-note">직접 찍은 사진을 보내 주시면 확인 후 이 포인트 사진으로 이름과 함께 실립니다.</p>' : tip ? '<p class="tg-note">운영자에게만 전달되고 게시판에는 올라가지 않습니다.</p>' : ''}
     ${photoMode ? '' : `<textarea name="body" rows="5" required maxlength="4000" placeholder="${tip ? '하고 싶은 말을 편하게 적어 주세요' : HINT[board] || HINT.free}"></textarea>`}
-    ${!tip && ACT_BOARDS.includes(board) ? `<div class="tg-actpick"><span>종목</span>${ACTIVITIES.map(a => `<button type="button" data-pact="${a.id}">${esc(a.short)}</button>`).join('')}</div>` : ''}
+    ${!tip && ACT_BOARDS.includes(board) ? `<div class="tg-actpick"><span>종목 (안 고르면 잡담)</span>${ACTIVITIES.map(a => `<button type="button" data-pact="${a.id}">${esc(a.short)}</button>`).join('')}</div>` : ''}
     <label class="tg-file${photoMode ? ' big' : ''}">${icon('image')}<span>${photoMode ? '사진 고르기 (여러 장 가능)' : `사진 ${tip ? '(여러 장 가능)' : '(선택)'}`}</span><input type="file" name="photo" accept="image/*" ${tip ? 'multiple' : ''}></label>
     ${photoMode ? '<input name="credit" maxlength="30" placeholder="사진에 표시할 이름 (비우면 \'방문자\')"><input name="caption" maxlength="80" placeholder="어떤 장면인지 한 줄 (선택)">' : ''}
     <label class="tg-consent" hidden><input type="checkbox" name="consent"> 제가 찍은 사진이고, GONOGO에 이름과 함께 게시하는 데 동의해요. 언제든 내려달라고 할 수 있어요.</label>
-    ${!tip && user ? `<p class="tg-note">${esc(user.nick || '손님')}(으)로 올립니다</p>${user.nick ? '' : '<p class="tg-note"><a href="#/account">닉네임 정하기</a></p>'}` : `<details class="tg-more"><summary>${tip ? '답장 받을 연락처 (선택)' : '닉네임·비밀번호 (선택)'}</summary>
+    ${!tip && user ? `<p class="tg-note">${esc(user.nick || '손님')}(으)로 올립니다</p>${user.nick ? '' : '<p class="tg-note"><a href="#/settings">닉네임 정하기</a></p>'}` : `<details class="tg-more"><summary>${tip ? '답장 받을 연락처 (선택)' : '닉네임·비밀번호 (선택)'}</summary>
       ${tip ? '<input name="contact" maxlength="120" placeholder="이메일 등. 비워 두어도 됩니다">' : '<input name="nick" maxlength="20" placeholder="닉네임 (비우면 손님)"><input name="pw" type="password" maxlength="40" placeholder="비밀번호 (글 지우기·닉네임 지키기용)">'}</details>`}
     <div class="tg-ts"></div>
     <div class="tg-row"><button type="button" class="linkish" data-cancel>닫기</button><button class="tg-btn primary" type="submit">${tip ? '보내기' : '올리기'}</button></div>
@@ -179,6 +180,7 @@ async function openForm(main, { kind, board, icon, place: givenPlace, act: given
   f.scrollIntoView?.({ block: 'start' });
   f.querySelector('textarea')?.focus();
   let act = givenAct || (ACT_BOARDS.includes(board) ? tgAct.get() : '') || '';
+  if (act === 'etc') act = '';
   if (!act && place) act = (window.__placeActs?.(place) || [])[0] || '';
   const paintAct = () => f.querySelectorAll('[data-pact]').forEach(b => { b.classList.toggle('on', b.dataset.pact === act); b.setAttribute('aria-pressed', b.dataset.pact === act); });
   f.querySelectorAll('[data-pact]').forEach(b => b.onclick = () => { act = act === b.dataset.pact ? '' : b.dataset.pact; paintAct(); });
@@ -232,12 +234,11 @@ export function renderRules(main) {
 }
 
 // 장소 후기(12-11): 장소 화면 소개 탭 '다녀온 사람들'. 이 장소 글 → 없으면 가까운 곳(30km) → 같은 나라·지역 글로 넓혀 보여 준다(빈 칸 대신).
-// 후기와 게시판은 같은 글이다(장소·종목 꼬리표가 붙은 '장소 후기' 글). 못 가는 곳은 후기 대신 '가고 싶어요' 숫자.
-export function mountReviews(host, p, { icon, nearIds = [], regionIds = [], nogo = false, after = null, act = '' }) {
+// 후기와 게시판은 같은 글이다(장소·종목 꼬리표가 붙은 '장소 후기' 글). 못 가는 곳도 똑같이 후기(12-11 사용자).
+export function mountReviews(host, p, { icon, nearIds = [], regionIds = [], after = null, act = '' }) {
   host.querySelector(':scope .rv')?.remove();
   const sec = document.createElement('section'); sec.className = 'rv panel'; sec.dataset.g3 = 'here';
   after ? after.after(sec) : host.append(sec);
-  if (nogo) return mountWant(sec, p, icon);
   sec.innerHTML = `<div class="rv-h"><h3>${icon('chats-circle')}다녀온 사람들</h3><button type="button" class="tg-btn" data-rvw>${icon('pencil-simple-line')}후기 쓰기</button></div><div class="tg-list"><p class="tg-empty">불러오는 중…</p></div>`;
   const list = sec.querySelector('.tg-list'), lang = window.__lang || 'ko';
   const get = async ids => { const r = await fetch(`/api/posts?places=${ids.map(encodeURIComponent).join(',')}&lang=${lang}`); if (!r.ok) throw new Error('x'); return (await r.json()).posts || []; };
@@ -260,11 +261,21 @@ export function mountReviews(host, p, { icon, nearIds = [], regionIds = [], nogo
   draw();
   return sec;
 }
-function mountWant(sec, p, icon) {
-  sec.innerHTML = `<div class="rv-h"><h3>${icon('heart')}가고 싶어요</h3></div><p class="tg-note">지금은 갈 수 없는 곳이라 후기 대신, 언젠가 가 보고 싶은 사람의 수를 셉니다.</p><button type="button" class="rv-want" data-wantgo aria-pressed="false">${icon('heart')}<span>가고 싶어요</span><b>·</b></button>`;
-  const b = sec.querySelector('[data-wantgo]'), dev = devId();
-  const paint = j => { b.classList.toggle('on', !!j.mine); b.setAttribute('aria-pressed', !!j.mine); b.querySelector('b').textContent = j.n ?? 0; };
-  fetch(`/api/want?place=${encodeURIComponent(p.id)}&dev=${encodeURIComponent(dev)}`).then(r => (r.ok ? r.json() : null)).then(j => { if (j) paint(j); else b.querySelector('b').textContent = ''; }).catch(() => {});
-  b.onclick = async () => { b.disabled = true; try { const r = await fetch('/api/want', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ place: p.id, dev }) }); if (r.ok) paint(await r.json()); } finally { b.disabled = false; } };
-  return sec;
+
+// 카드 후기(12-11): 장소 카드에 테두리 상자 하나, 이 장소 후기 최대 3개(한 줄씩). 오른쪽 위 '더보기 ›'는 상세 소개 탭의 후기 칸으로.
+// 후기가 없으면 상자 대신 한 줄('첫 후기 남기기 ›')만 — 카드는 빨리 훑는 곳이라 빈 상자를 크게 두지 않는다.
+export async function cardReviews(slot, p, { icon, onMore, onWrite, onSize }) {
+  if (!slot || !p?.id || String(p.id).startsWith('pt:')) return;
+  let posts = [];
+  try { const r = await fetch(`/api/posts?places=${encodeURIComponent(p.id)}&lang=${window.__lang || 'ko'}`); if (!r.ok) return; posts = (await r.json()).posts || []; } catch { return; }
+  if (!slot.isConnected) return;
+  const shown = p2 => (p2.tr && (p2.lang || 'ko') !== (window.__lang || 'ko') ? p2.tr : p2.body);
+  slot.innerHTML = posts.length
+    ? `<div class="hs-rv"><div class="hs-rv-h"><b>${icon('chats-circle')}후기 <small>${posts.length >= 50 ? '50+' : posts.length}</small></b><button type="button" class="hs-rv-more" data-rvmore>더보기 ›</button></div>
+       <ul>${posts.slice(0, 3).map(x => `<li>${actTag(x.act)}<span data-noi18n>${esc(firstLine(shown(x)))}</span><time>${ago(x.created)}</time></li>`).join('')}</ul></div>`
+    : `<button type="button" class="hs-rv-empty" data-rvwrite>${icon('chats-circle')}<span>아직 후기가 없습니다</span><b>첫 후기 남기기 ›</b></button>`;
+  slot.querySelector('[data-rvmore]')?.addEventListener('click', e => { e.stopPropagation(); onMore?.(); });
+  slot.querySelector('.hs-rv ul')?.addEventListener('click', e => { e.stopPropagation(); onMore?.(); });
+  slot.querySelector('[data-rvwrite]')?.addEventListener('click', e => { e.stopPropagation(); onWrite?.(); });
+  onSize?.();
 }

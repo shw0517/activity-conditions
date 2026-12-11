@@ -1,9 +1,9 @@
 // 계정·설정(12-11): 구글 로그인 · 닉네임 · 여권 국가 · 기본 실력 · 내 알림 · 이 기기 알림 · 로그아웃 · 계정 삭제.
 // 로그인은 선택이다. 안 해도 모든 판정·안전 정보는 그대로 쓴다(설정은 이 기기에만 저장).
 // 로그인하면 내 장소·여권 국가·실력 기준을 계정에 저장해 다른 기기에서도 같게 보이고, '갈 만해지면 알림'을 걸 수 있다.
-import { passport, openPassport } from './advisory.js?v=20261211175853';
-import { SKILLS, skillOf, setSkill } from '../engine/skill.js?v=20261211175853';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261211175853';
+import { passport, openPassport } from './advisory.js?v=20261211182155';
+import { SKILLS, skillOf, setSkill } from '../engine/skill.js?v=20261211182155';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261211182155';
 
 const T = s => (window.__tr || (x => x))(s);   // 확인 창·알림 창 글도 고른 언어로
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -109,7 +109,7 @@ let alertsP = null;
 export const myAlerts = (force = false) => { if (force || !alertsP) alertsP = fetch('/api/alerts', { credentials: 'same-origin' }).then(r => (r.ok ? r.json() : { alerts: [] })).catch(() => ({ alerts: [] })); return alertsP; };
 
 // ---------- 화면 ----------
-export async function renderAccount(main, { icon, placeName = id => id }) {
+export async function renderAccount(main, { icon, placeName = id => id, langs = [], themes = [], theme = 'auto', setTheme = null }) {
   main.innerHTML = '<p class="ac-msg">불러오는 중…</p>';
   const [c, m] = await Promise.all([config(), me(true)]);
   const u = m.user;
@@ -126,6 +126,8 @@ export async function renderAccount(main, { icon, placeName = id => id }) {
       <h2>${icon('sliders-horizontal')}설정</h2>
       <div class="ac-row"><span>여권 국가</span><b data-noi18n>${pp ? esc(cname(pp)) : '고르지 않음'}</b><button type="button" class="linkish" data-pass>바꾸기</button></div>
       <p class="ac-sub">여행경보를 이 나라 정부 기준으로 보여 줍니다.</p>
+      ${langs.length ? `<div class="ac-row ac-col"><span>언어</span><div class="ac-seg wrap" role="group" data-noi18n>${langs.map(([c, n]) => `<button type="button" data-lang="${c}" class="${c === (window.__lang || 'ko') ? 'on' : ''}" aria-pressed="${c === (window.__lang || 'ko')}">${esc(n)}</button>`).join('')}</div></div>` : ''}
+      ${themes.length ? `<div class="ac-row ac-col"><span>화면 모드</span><div class="ac-seg" role="group">${themes.map(t => `<button type="button" data-settheme="${t.id}" class="${t.id === theme ? 'on' : ''}" aria-pressed="${t.id === theme}">${icon(t.icon)} ${esc(t.name)}</button>`).join('')}</div></div>` : ''}
       <div class="ac-row ac-col"><span>판정 기준(모든 종목)</span><div class="ac-seg" role="group">${SKILLS.map(s => `<button type="button" data-skill="${s.id}" class="${defSkill === s.id ? 'on' : ''}" aria-pressed="${defSkill === s.id}">${esc(s.name)}</button>`).join('')}</div></div>
       <p class="ac-sub">${defSkill ? esc(SKILLS.find(s => s.id === defSkill).note) : '종목마다 다르게 골라 두었습니다. 여기서 고르면 모든 종목이 같은 기준이 됩니다.'}</p>
     </section>
@@ -134,9 +136,10 @@ export async function renderAccount(main, { icon, placeName = id => id }) {
       <a href="#/together/rules">${icon('shield-check')}이용 규칙 · 개인정보 처리방침</a>
       ${u ? `<button type="button" class="linkish" data-logout>${icon('sign-out')}로그아웃</button><button type="button" class="linkish ac-danger" data-delete>${icon('trash')}계정 삭제</button>` : ''}
     </section>`;
-  const again = () => renderAccount(main, { icon, placeName });
+  const again = () => renderAccount(main, { icon, placeName, langs, themes, theme, setTheme });
   if (c.google && !u) googleButton(main.querySelector('.ac-google'), { onDone: again });
   main.querySelector('[data-pass]').onclick = () => { openPassport(); const on = () => { removeEventListener('gonogo:passport', on); again(); }; addEventListener('gonogo:passport', on); };
+  main.querySelectorAll('[data-settheme]').forEach(b => b.onclick = () => setTheme?.(b.dataset.settheme));
   main.querySelectorAll('[data-skill]').forEach(b => b.onclick = () => { ACTIVITIES.forEach(a => setSkill(a.id, b.dataset.skill)); again(); });
   main.querySelector('[data-nick]')?.addEventListener('click', async () => {
     const n = prompt(T('닉네임(2~20자)'), u.nick || ''); if (n == null) return;

@@ -10,7 +10,7 @@ const COLS = 'p.id, p.nick, p.tag, p.verified, p.body, p.lang, p.place, p.img, p
 export async function onRequestGet({ request, env }) {
   if (!env.DB) return bad('not ready', 503);
   const q = new URL(request.url).searchParams;
-  const board = q.get('board'), act = ACTS.includes(q.get('act')) ? q.get('act') : null;
+  const board = q.get('board'), act = ACTS.includes(q.get('act')) || q.get('act') === 'etc' ? q.get('act') : null;   // etc = 잡담(종목 없는 글)
   const places = (q.get('places') || '').split(',').map(s => clean(s, 80)).filter(Boolean).slice(0, 60);
   if (!places.length && !BOARDS.includes(board)) return bad('board');
   const lang = (q.get('lang') || '').slice(0, 5);
@@ -19,11 +19,12 @@ export async function onRequestGet({ request, env }) {
     const cols = v2 ? `${COLS}, p.act, p.uid` : COLS;
     let where, args;
     if (places.length) { where = `p.place IN (${places.map(() => '?').join(',')}) AND p.board<>'notice'`; args = places; }
+    else if (act === 'etc' && v2) { where = 'p.board=? AND p.act IS NULL'; args = [board]; }
     else if (act && v2) { where = 'p.board=? AND p.act=?'; args = [board, act]; }
     else { where = 'p.board=?'; args = [board]; }
     const { results } = await env.DB.prepare(`SELECT ${cols} FROM posts p LEFT JOIN tr t ON t.post = p.id AND t.lang = ? WHERE ${where} AND p.hidden=0 ORDER BY p.created DESC LIMIT 50`).bind(lang, ...args).all();
     let acts = null;
-    if (v2 && !places.length) { const r = await env.DB.prepare('SELECT act, COUNT(*) c FROM posts WHERE board=? AND hidden=0 AND act IS NOT NULL GROUP BY act').bind(board).all(); acts = Object.fromEntries(r.results.map(x => [x.act, x.c])); }
+    if (v2 && !places.length) { const r = await env.DB.prepare('SELECT act, COUNT(*) c FROM posts WHERE board=? AND hidden=0 GROUP BY act').bind(board).all(); acts = Object.fromEntries(r.results.map(x => [x.act || 'etc', x.c])); }
     return { posts: results.map(({ uid, ...p }) => ({ ...p, verified: !!p.verified, hasPw: !!p.hasPw, mine: !!(me && uid && uid === me.id) })), acts };
   };
   try { return json(await run(true)); }

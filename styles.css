@@ -336,7 +336,7 @@ figcaption { padding-right: 32px; }
 .g-dayl { font: 600 11px var(--font); fill: var(--fg-2); }
 .map-legend[hidden] { display: none; }
 .chipbtn .ph { font-size: 15px; line-height: 1; }
-.tabbar { grid-template-columns: repeat(4, 1fr); }
+.tabbar { grid-template-columns: repeat(5, 1fr); }
 .chipbtn.big { justify-content: center; padding: 12px 16px; font-size: var(--fs-md); font-weight: 650; color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
 /* 활동 허브 */
 .hub { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -399,7 +399,7 @@ figcaption { padding-right: 32px; }
 .photo figcaption a { text-decoration: underline; }
 .hero .photo img { max-height: 220px; border-radius: var(--r-card); }
 .pager { display: flex; justify-content: space-between; }
-.tabbar { grid-template-columns: repeat(4, 1fr); }
+.tabbar { grid-template-columns: repeat(5, 1fr); }
 .list-link { display: flex; align-items: center; gap: 12px; padding: 14px 16px; }
 .list-link > .ph:first-child { font-size: 24px; color: var(--accent); }
 .list-link span { flex: 1; } .list-link b { display: block; } .list-link small { color: var(--fg-3); font-size: var(--fs-sm); }
@@ -983,7 +983,7 @@ body.is-home .tabbar { background: var(--glass); backdrop-filter: blur(14px); bo
   .h2[data-state="flying"] .h2-sheet { transform: translateX(-115%); }
   .h2:not(.tall) .hs-more { display: block; }
   .h2-grip { display: none; }
-  .h2-body { padding-top: 14px; }
+  .h2-body { padding-top: 14px; --hpt: 14px; }
   .h2 .maplibregl-ctrl-bottom-right { bottom: 0; }
   body.is-home .tabbar { position: fixed; top: calc(8px + env(safe-area-inset-top)); right: 16px; left: auto; bottom: auto; width: auto; border: 1px solid var(--line); border-radius: 12px; padding: 0 6px; z-index: 60; }
 }
@@ -2614,3 +2614,47 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .rv-want.on .ph { color: var(--bad); }
 /* 마우스(PC)는 옆으로 밀 수 없으니 종목 칩을 줄바꿈해 전부 보이게(12-11) */
 @media (hover: hover) and (pointer: fine) { .tg-acts { flex-wrap: wrap; overflow: visible; } }
+/* 커뮤니티 창 로고(12-11): 크게 보기에서만. 누르면 창을 닫고 지도 첫 화면으로 */
+.dock-h .dock-logo { display: none; width: auto; height: 36px; padding: 0 8px 0 2px; }
+.dock-h .dock-logo .logo-mk { width: 40px; height: 20px; }
+.dock-win.full .dock-h .dock-logo { display: grid; }
+/* 카드 머리 고정(12-11): PC 카드는 본문 위 여백(14px)이 있어 고정된 머리 위로 내용이 비쳤다 → 머리가 그 여백까지 덮게 */
+.h2-sheet .hs-head { top: calc(-1 * var(--hpt, 0px)); padding-top: var(--hpt, 0px); margin-top: calc(-1 * var(--hpt, 0px)); }
+.hs-head.stuck .hs-why { display: none; }
+.hs-head { transition: box-shadow .2s; }
+/* 좋아요 알약(12-11): 이름 아래 알약 줄 맨 앞. 숫자는 모두에게 같다. 켜지면 빨강 */
+.like-pill { display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 9px 0 7px; margin: 0 6px 0 8px; vertical-align: middle; border-radius: 999px; border: 1px solid var(--line-strong); background: none; color: var(--fg-2); font: inherit; font-size: 12px; font-weight: 650; cursor: pointer; }
+.like-pill .ph { font-size: 14px; }
+.like-pill b { font-variant-numeric: tabular-nums; font-weight: 650; }
+.like-pill.on { border-color: color-mix(in srgb, var(--bad) 60%, transparent); color: var(--bad); background: color-mix(in srgb, var(--bad) 10%, transparent); }
+.d-meta .like-pill { margin-left: 0; }
+/* 카드 후기(12-11): 테두리 상자, 한 줄씩 최대 3개, 오른쪽 위 작은 '더보기' */
+.hs-rvslot:empty { display: none; }
+.hs-rv { margin: 12px 0 4px; padding: 10px 12px 6px; border: 1px solid var(--line); border-radius: 12px; }
+.hs-rv-h { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+.hs-rv-h b { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-sm); }
+.hs-rv-h b .ph { color: var(--accent); font-size: 15px; }
+.hs-rv-h small { color: var(--fg-3); font-weight: 500; }
+.hs-rv-more { border: 0; background: none; padding: 2px 0 2px 8px; color: var(--fg-3); font: inherit; font-size: 11.5px; cursor: pointer; }
+.hs-rv-more:hover { color: var(--accent); }
+.hs-rv ul { list-style: none; margin: 0; padding: 0; cursor: pointer; }
+.hs-rv li { display: flex; align-items: center; gap: 6px; padding: 6px 0; font-size: 12.5px; color: var(--fg-2); }
+.hs-rv li + li { border-top: 1px solid var(--line); }
+.hs-rv li span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--fg); }
+.hs-rv li time { flex: none; font-size: 11px; color: var(--fg-3); }
+.hs-rv-empty { display: flex; align-items: center; gap: 6px; width: 100%; margin: 10px 0 2px; padding: 8px 2px; border: 0; border-top: 1px solid var(--line); background: none; color: var(--fg-3); font: inherit; font-size: 12.5px; text-align: left; cursor: pointer; }
+.hs-rv-empty .ph { font-size: 15px; }
+.hs-rv-empty span { flex: 1; }
+.hs-rv-empty b { color: var(--accent); font-weight: 650; }
+
+/* PC 머리줄(12-11): 언어·화면 모드 단추가 가운데 떠 있던 것 → 오른쪽 위 탭 바로 왼쪽에 붙게(탭과 같은 높이) */
+@media (min-width: 900px) {
+  .bar .bar-r { position: fixed; top: calc(8px + env(safe-area-inset-top)); right: calc(var(--tabw, 440px) + 24px); height: 46px; display: flex; align-items: center; gap: 2px; z-index: 61; }
+  .bar { padding-right: calc(var(--tabw, 440px) + 128px); }
+}
+/* 아래 탭 다섯 개(설정 추가): 폰에서 글자가 넘치지 않게 */
+@media (max-width: 899px) { .tabbar a span { font-size: 11px; white-space: nowrap; } }
+/* 설정 탭 · 언어·화면 모드 고르기 */
+.ac-seg.wrap { flex-wrap: wrap; border-radius: 14px; }
+/* 카드 머리 접힘 보정은 직접 한다 — 크롬의 자동 스크롤 고정과 겹치면 두 번 빠져 맨 위로 튀었다(사파리는 자동 고정 없음) */
+.h2-body { overflow-anchor: none; }
