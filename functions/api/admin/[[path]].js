@@ -8,10 +8,7 @@ import { ensurePhotos } from '../../_photos.js';
 //  GET  stats?days=28    방문 통계(하루 합계) + 같이 만들기 숫자
 //  GET  visits?from=YYYY-MM-DD&to=YYYY-MM-DD   방문 한 줄 기록(최근 것부터 300줄)
 export async function onRequest({ request, env, params }) {
-  // 임시: 잠금 설정 전까지 통계만 보는 열쇠(주소 # 뒤에 붙여 씀, 해시만 여기). 잠금 설정 후 지운다
-  const VIEW = '82e0500e7ff94d827113edd4429f502474732dcf2b8e31cac1096b6234615929', view = request.headers.get('x-view') || '';
-  const viewOk = view && ['stats', 'visits'].includes((params.path || [])[0]) && request.method === 'GET' && [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(view)))].map(b => b.toString(16).padStart(2, '0')).join('') === VIEW;
-  if (!viewOk && !(await isAdmin(request, env))) return bad('forbidden', 403);
+  if (!(await isAdmin(request, env)))   // Cloudflare Access 잠금(12-13) — 임시 조회 열쇠는 지움 return bad('forbidden', 403);
   if (!env.DB) return bad('not ready', 503);
   const [a, b, c] = params.path || [], m = request.method;
   if (m === 'GET' && a === 'tips') { const { results } = await env.DB.prepare('SELECT * FROM tips ORDER BY done, created DESC LIMIT 200').all(); return json({ tips: results }); }
