@@ -2736,3 +2736,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   #app.app-wide main > .list.panel > li > a { padding: 16px; min-height: 76px; }
   #app.app-wide main > .ac-nudge { max-width: none; }
 }
+/* 처음 로그인: 닉네임 정하기 */
+.login-nick { display: flex; gap: 8px; margin: 4px 0 6px; }
+.login-nick input { flex: 1; min-width: 0; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--surface-2); color: var(--fg); font: inherit; font-size: var(--fs-md); }
+.login-skip { margin-top: 4px; font-size: var(--fs-xs); color: var(--fg-3); }

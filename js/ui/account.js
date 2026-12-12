@@ -1,9 +1,9 @@
 // 계정·설정(12-11): 구글 로그인 · 닉네임 · 여권 국가 · 기본 실력 · 내 알림 · 이 기기 알림 · 로그아웃 · 계정 삭제.
 // 로그인은 선택이다. 안 해도 모든 판정·안전 정보는 그대로 쓴다(설정은 이 기기에만 저장).
 // 로그인하면 내 장소·여권 국가·실력 기준을 계정에 저장해 다른 기기에서도 같게 보이고, '갈 만해지면 알림'을 걸 수 있다.
-import { passport, openPassport } from './advisory.js?v=20261213011121';
-import { SKILLS, skillOf, setSkill } from '../engine/skill.js?v=20261213011121';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261213011121';
+import { passport, openPassport } from './advisory.js?v=20261213011749';
+import { SKILLS, skillOf, setSkill } from '../engine/skill.js?v=20261213011749';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261213011749';
 
 const T = s => (window.__tr || (x => x))(s);   // 확인 창·알림 창 글도 고른 언어로
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -222,6 +222,23 @@ export function openLoginModal({ icon, reason = '', onDone } = {}) {
   el.onclick = e => { if (e.target === el) close(); };
   el.querySelector('.login-x').onclick = close;
   document.body.append(el);
-  googleButton(el.querySelector('.login-g'), { onDone: async j => { close(); await onDone?.(j); } }).then(ok => { if (!ok) el.querySelector('.login-g').innerHTML = `<p class="ac-msg">${esc(T('로그인을 준비하고 있습니다'))}</p>`; });
+  // 처음 로그인(닉네임 없음)이면 닫지 않고 '닉네임 정하기' 단계로(12-13 사용자). 추천 이름을 미리 채워 '시작하기'만 눌러도 된다
+  const askNick = j => new Promise(res => {
+    const card = el.querySelector('.login-card'), sug = `${T('탐험가')}${Math.floor(1000 + Math.random() * 9000)}`;
+    card.innerHTML = `<h3>${esc(T('닉네임 정하기'))}</h3><p>${esc(T('글·후기에 이 이름이 표시됩니다. 나중에 설정에서 바꿀 수 있습니다.'))}</p>
+      <form class="login-nick"><input name="nick" maxlength="20" required value="${esc(sug)}" aria-label="닉네임" autocomplete="nickname"><button class="tg-btn primary" type="submit">${esc(T('시작하기'))}</button></form>
+      <p class="ac-msg" role="status"></p><button type="button" class="linkish login-skip">${esc(T('나중에 정하기'))}</button>`;
+    const f = card.querySelector('form'), msg = card.querySelector('.ac-msg');
+    f.nick.focus(); f.nick.select();
+    f.onsubmit = async e => {
+      e.preventDefault(); msg.textContent = '';
+      const r = await fetch('/api/me', { method: 'PUT', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ nick: f.nick.value }) });
+      const jj = await r.json().catch(() => ({}));
+      if (!r.ok) { msg.textContent = T(jj.error || '바꾸지 못했습니다'); return; }
+      await me(true); res();
+    };
+    card.querySelector('.login-skip').onclick = () => res();
+  });
+  googleButton(el.querySelector('.login-g'), { onDone: async j => { if (!j?.nick) await askNick(j); close(); await onDone?.(j); } }).then(ok => { if (!ok) el.querySelector('.login-g').innerHTML = `<p class="ac-msg">${esc(T('로그인을 준비하고 있습니다'))}</p>`; });
   return close;
 }
