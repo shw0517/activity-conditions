@@ -31,5 +31,24 @@ export async function rateOk(env, iph, kind, rules) {
   if (Math.random() < 0.02) await env.DB.prepare('DELETE FROM hits WHERE ts<?').bind(t - 30 * 864e5).run();
   return true;
 }
-export const isAdmin = (req, env) => !!env.ADMIN_EMAIL && (req.headers.get('cf-access-authenticated-user-email') || '').toLowerCase() === env.ADMIN_EMAIL.toLowerCase();
+// 운영자 확인(12-13): 메일 머리글만 믿으면 잠금이 안 걸린 주소(pages.dev 등)에서 머리글을 꾸며 넣을 수 있다
+// → Cloudflare Access 가 서명한 출입증(cf-access-jwt-assertion)을 팀 공개 열쇠로 확인하고, 이 앱(AUD)용인지·만료·메일까지 본다.
+// 필요한 설정: ADMIN_EMAIL · ACCESS_TEAM(예: gonogo → gonogo.cloudflareaccess.com) · ACCESS_AUD(앱의 Application Audience 태그). 하나라도 없으면 운영자 아님
+let certs = null, certsAt = 0;
+const b64u = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((s.length + 3) % 4)), c => c.charCodeAt(0));
+export async function isAdmin(req, env) {
+  if (!env.ADMIN_EMAIL || !env.ACCESS_TEAM || !env.ACCESS_AUD) return false;
+  const tok = req.headers.get('cf-access-jwt-assertion') || ''; const [h, p, sg] = tok.split('.'); if (!sg) return false;
+  try {
+    const head = JSON.parse(new TextDecoder().decode(b64u(h))), body = JSON.parse(new TextDecoder().decode(b64u(p)));
+    const team = String(env.ACCESS_TEAM).replace(/\.cloudflareaccess\.com$/, '');
+    if (!certs || Date.now() - certsAt > 3600e3) { certs = (await fetch(`https://${team}.cloudflareaccess.com/cdn-cgi/access/certs`).then(r => r.json())).keys || []; certsAt = Date.now(); }
+    const jwk = certs.find(k => k.kid === head.kid); if (!jwk) { certs = null; return false; }
+    const key = await crypto.subtle.importKey('jwk', jwk, { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['verify']);
+    if (!(await crypto.subtle.verify('RSASSA-PKCS1-v1_5', key, b64u(sg), new TextEncoder().encode(`${h}.${p}`)))) return false;
+    const aud = Array.isArray(body.aud) ? body.aud : [body.aud];
+    if (!aud.includes(env.ACCESS_AUD) || !(body.exp * 1000 > Date.now()) || body.iss !== `https://${team}.cloudflareaccess.com`) return false;
+    return String(body.email || '').toLowerCase() === env.ADMIN_EMAIL.toLowerCase();
+  } catch { return false; }
+}
 export const clean = (s, n) => String(s ?? '').replace(/\r/g, '').trim().slice(0, n);

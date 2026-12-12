@@ -47,7 +47,7 @@ export async function onRequestPost({ request, env }) {
   if (!env.DB) return bad('not ready', 503);
   const b = await request.json().catch(() => ({}));
   const board = BOARDS.includes(b.board) ? b.board : 'free';
-  const admin = isAdmin(request, env);
+  const admin = await isAdmin(request, env);
   if (board === 'notice' && !admin) return bad('공지는 운영자만 쓸 수 있어요', 403);
   const me = await userOf(request, env);
   if (board === 'trip' && loginOn(env) && !me && !admin) return bad('후기는 로그인한 뒤에 쓸 수 있어요', 401);
