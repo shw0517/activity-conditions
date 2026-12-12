@@ -1,22 +1,22 @@
 // 첫 화면: 지구본에서 장소를 고르고(찍기·지명·주소·좌표) → 확대 전환 → 판정 카드 → 자세히 보기.
 // 지도 스타일은 하나(positron)를 쓰고 다크는 색만 바꾼다(라이트·다크에서 글씨 배치가 같다).
-import { placeHit, placeTime, searchHit } from '../stats.js?v=20261213053920';
-import { placeMatch, regionMatch } from '../searchkey.js?v=20261213053920';
-import { notifyHtml, wireNotify, bellBtn } from './notify.js?v=20261213053920';
-import { dayWx, wxCell, extCells } from '../engine/wx.js?v=20261213053920';
-import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261213053920';
-import { skillInfo } from '../engine/skill.js?v=20261213053920';
-import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261213053920';
-import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261213053920';
-import { mediaOf, photoStrip, wirePhotos, askHtml, wireAsk } from './placemedia.js?v=20261213053920';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261213053920';
-import { startTour } from './tour.js?v=20261213053920';
-import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261213053920';
-import { metaPills, statusBanner, noJudge, inNogo, areaPolygon, placeActs, coordPop } from './pointmeta.js?v=20261213053920';
-import { likeBig, wireLike } from './like.js?v=20261213053920';
-import { cardReviews } from './together.js?v=20261213053920';
-import { mountAdvisory } from './advisory.js?v=20261213053920';
-import { nearOf, kmText, safetyGlobe, sfHit, sfOpen } from './safety.js?v=20261213053920';
+import { placeHit, placeTime, searchHit } from '../stats.js?v=20261213054215';
+import { placeMatch, regionMatch } from '../searchkey.js?v=20261213054215';
+import { notifyHtml, wireNotify, bellBtn } from './notify.js?v=20261213054215';
+import { dayWx, wxCell, extCells } from '../engine/wx.js?v=20261213054215';
+import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261213054215';
+import { skillInfo } from '../engine/skill.js?v=20261213054215';
+import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261213054215';
+import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261213054215';
+import { mediaOf, photoStrip, wirePhotos, askHtml, wireAsk } from './placemedia.js?v=20261213054215';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261213054215';
+import { startTour } from './tour.js?v=20261213054215';
+import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261213054215';
+import { metaPills, statusBanner, noJudge, inNogo, areaPolygon, placeActs, coordPop } from './pointmeta.js?v=20261213054215';
+import { likeBig, wireLike } from './like.js?v=20261213054215';
+import { cardReviews } from './together.js?v=20261213054215';
+import { mountAdvisory } from './advisory.js?v=20261213054215';
+import { nearOf, kmText, safetyGlobe, sfHit, sfOpen } from './safety.js?v=20261213054215';
 
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
@@ -74,7 +74,9 @@ function keyItem(h) {
 function limText(it, act) {
   if (!it?.lim || it.num == null) return ['좋음', '보통', '주의', '나쁨'][it?.level ?? 0];
   const [x, y, z] = it.lim, u = it.unit || '', sk = skillInfo(act.id).name;
-  return it.num <= x ? `${sk} 기준 ${x}${u}까지 좋음` : it.num <= y ? `${sk} 기준 ${x}${u} 넘음` : it.num <= z ? `${sk} 기준 ${y}${u} 넘음` : `${sk} 기준 ${z}${u} 넘음`;
+  // 기준선 바로 위(12-13 평가 "0.04m 넘었다고 비권장"): 판정은 그대로, 표현으로 '살짝 넘음'을 알린다(예보 오차보다 작은 차이)
+  const over = L => { const d = it.num - L; return d > 0 && d <= Math.max(Math.abs(L) * 0.05, 0.05) ? ` 살짝 넘음(+${+d.toFixed(2)}${u})` : ' 넘음'; };
+  return it.num <= x ? `${sk} 기준 ${x}${u}까지 좋음` : it.num <= y ? `${sk} 기준 ${x}${u}${over(x)}` : it.num <= z ? `${sk} 기준 ${y}${u}${over(y)}` : `${sk} 기준 ${z}${u}${over(z)}`;
 }
 function gauge(it) {
   if (!it?.lim || it.num == null) return '';
