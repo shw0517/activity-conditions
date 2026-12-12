@@ -2892,3 +2892,15 @@ html.al-lock, html.al-lock body { overflow: hidden; overscroll-behavior: none; }
 .al-r1 { min-width: 0; }
 .al-r1 a { flex: 1 1 auto; }
 .al-sum { overflow-wrap: anywhere; }
+/* 폰 검색(12-13 평가 "문섬을 눌렀는데 섶섬이 열림"): 결과 목록은 검색칸 위로 자라서, 지명이 늦게 붙으면 위쪽 장소가 밀려 올라가 엉뚱한 걸 눌렀다
+   → 폰에선 아래(검색칸 쪽)부터 쌓아 먼저 나온 등록 장소는 제자리에 있고, 늦게 오는 지명은 그 위에 붙는다 */
+@media (max-width: 759px) {
+  .h2-res:not([hidden]) { display: flex; flex-direction: column-reverse; }
+  .h2-res .note { border-top: 0; border-bottom: 1px solid var(--line); }
+}
+body.h2-searching .dock-fab { opacity: 0; pointer-events: none; }
+/* PC 머리줄(12-13 평가 "영어 제목이 F.. 로 잘림"): 탭 칸이 넓은 언어에선 제목 자리가 손톱만 해진다 → 너무 좁으면 제목을 아예 숨김(본문 큰 제목이 대신) */
+@media (min-width: 760px) {
+  .bar .title { min-width: 0; container-type: inline-size; }
+  @container (max-width: 110px) { .title h1, .title small { display: none; } }
+}

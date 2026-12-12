@@ -14,7 +14,7 @@
   window.__tr = s => s;
   window.__langHref = code => {   // 같은 화면을 다른 언어 주소로
     if (/^(localhost|127\.)/.test(location.hostname) || location.hostname.endsWith('.localhost')) { const u = new URL(location.href); code === 'ko' ? u.searchParams.delete('lang') : u.searchParams.set('lang', code); return u.toString(); }
-    return (code === 'ko' ? '/' : `/${code}/`) + location.hash;
+    return (code === 'ko' ? '/' : `/${code}/`) + location.search.replace(/([?&])lang=[^&]*&?/, '$1').replace(/[?&]$/, '') + location.hash;   // ?nostat=1 등은 그대로(12-13)
   };
   if (L === 'ko') return;
   const root = document.documentElement;
@@ -32,6 +32,9 @@
   // 요일은 번역 사전(X)에 두지 않는다: 사전에서 '월'이 '달(Month/mes)'로, '일'이 'Day'로 섞여 있었음
   const WDX = { en: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], ja: ['日', '月', '火', '水', '木', '金', '土'], zh: ['周日', '周一', '周二', '周三', '周四', '周五', '周六'], es: ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'] }[L];
   const wd = w => (WDX && WD.includes(w)) ? WDX[WD.indexOf(w)] : (X[w] ?? w);
+  // 숫자 1 뒤 복수형 고치기(12-13 평가 "1 places"): 번역 틀이 복수형 하나라서
+  const ONE = { en: [[/(^|[^\d.,])1 (place|spot|day|post|review|like|alert|area)s\b/g, '$11 $2']], es: [[/(^|[^\d.,])1 lugares\b/g, '$11 lugar'], [/(^|[^\d.,])1 días\b/g, '$11 día']] }[L] || [];
+  const one = t => ONE.reduce((a, [re, rep]) => a.replace(re, rep), t);
   function tr(s, top = true) {
     if (s == null || !HANG.test(s)) return s;
     if (top && cache.has(s)) return cache.get(s);
@@ -69,6 +72,7 @@
       if (parts.every(x => !HANG.test(x))) out = parts.join(sep);
     }
     if (out == null) { if (top) missing.add(k.replace(/-?\d+(?:[.,:]\d+)*/g, d => `\u0001${d}\u0002`)); out = k; }
+    if (out !== k) out = one(out);
     const r = lead + out + tail; if (top) cache.set(s, r); return r;
   }
   window.__tr = tr;

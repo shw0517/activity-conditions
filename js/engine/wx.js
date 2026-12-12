@@ -1,6 +1,6 @@
 // 하루 기본 날씨(판정과 별개로 보여 주는 값): 하늘 모양·최고/최저 기온·비·눈·바람.
 // data 는 sources/openmeteo.js 가 돌려준 모양(times, offset, v.temp/wcode/cloud/rain/snow/wind).
-import { local } from './engine.js?v=20261213052037';
+import { local } from './engine.js?v=20261213053920';
 
 export const WX = {
   sun: { icon: 'sun', word: '맑음' },
@@ -49,9 +49,10 @@ export const wxLine = w => (w ? [w.word, `${w.tmax}° / ${w.tmin}°`, w.snow >= 
 // 자세히 화면: 그날 기본 날씨를 날짜 칸과 같은 모양의 작은 칸들로(하늘 · 최고 · 최저 · 눈/비 · 바람)
 export const wxTiles = (w, ico) => {
   if (!w) return '';
-  const wet = w.snow >= 0.1 ? ['적설', `${w.snow}cm`] : w.rain >= 0.1 ? ['비', `${w.rain}mm`] : ['비·눈', '없음'];
+  // 이 칸은 '그날 하루' 값(합계·최대)이다. 위 판정 줄은 '판정한 그 시각' 값이라 숫자가 달라 보여서(12-13 평가) 이름에 하루를 붙인다
+  const wet = w.snow >= 0.1 ? ['하루 적설', `${w.snow}cm`] : w.rain >= 0.1 ? ['하루 비', `${w.rain}mm`] : ['하루 비·눈', '없음'];
   const cell = (k, v, cls = '') => `<span class="${cls}"><small>${k}</small><b>${v}</b></span>`;
-  return `<div class="wx-tiles" role="group" aria-label="그날 날씨"><span class="sky"><em>${ico(w.icon)}</em><b>${w.word}</b></span>${cell('최고', `${w.tmax}°`, 'hi')}${cell('최저', `${w.tmin}°`, 'lo')}${cell(wet[0], wet[1])}${cell('바람', `${Math.round(w.wind)}m/s`)}</div>`;
+  return `<div class="wx-tiles" role="group" aria-label="그날 하루 날씨"><span class="sky"><em>${ico(w.icon)}</em><b>${w.word}</b></span>${cell('최고', `${w.tmax}°`, 'hi')}${cell('최저', `${w.tmin}°`, 'lo')}${cell(wet[0], wet[1])}${cell('최대 바람', `${Math.round(w.wind)}m/s`)}</div>`;
 };
 
 // 8~16일 경향(서버 ext: GFS 6시간 간격). 판정은 하지 않고 날마다 하늘·최고/최저·비·바람만. skip: 이미 판정 칸이 있는 날짜 key
