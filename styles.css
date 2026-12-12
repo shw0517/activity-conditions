@@ -2870,3 +2870,9 @@ body.al-open .al-bell { visibility: hidden; }
 .al-lvs.dim { opacity: .4; pointer-events: none; }
 .al-gh { display: flex; align-items: center; gap: 6px; margin: 14px 0 8px; font-size: var(--fs-sm); color: var(--fg-2); }
 .al-gh .ph { color: var(--accent); }
+.al-step { display: inline-flex; align-items: center; gap: 4px; width: fit-content; padding: 3px; border-radius: 12px; border: 1px solid var(--line-strong); }
+.al-step button { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 9px; color: var(--fg); background: var(--surface-2); }
+.al-step button:disabled { opacity: .3; }
+.al-step b { min-width: 92px; text-align: center; font-size: var(--fs-sm); }
+.al-prev { pointer-events: none; min-height: 0; }
+.al-sheet [data-pa] { display: grid; gap: 8px; } .al-sheet [data-pa][hidden] { display: none; }

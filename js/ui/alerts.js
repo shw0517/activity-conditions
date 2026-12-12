@@ -1,12 +1,12 @@
 // 알림 창·알림 설정(12-13)
 // - 오른쪽 위 종(모든 화면에 고정) → 오른쪽에서 덮는 알림 창: 받은 알림 · 걸어 둔 곳(지금 7일 판정 줄) · 주말 브리핑
-// - 장소의 종 단추 → 알림 설정 창: 받을 판정(여러 개) · 기간(앞으로 며칠 / 날짜 지정) · 요일 · 받는 방식
+// - 장소의 종 단추 → 알림 설정 창: 받을 판정(여러 개) · 기간(날짜 고르기 / 계속 보기) · 요일 · 받는 방식
 // - 받는 시간·주말 브리핑은 사람마다 하나(알림 창에서)
-import { me, myAlerts, enablePush, pushState, isIOS, standalone } from './account.js?v=20261213030517';
-import { skillOf } from '../engine/skill.js?v=20261213030517';
-import { getTrip } from '../engine/climate.js?v=20261213030517';
-import { placeById } from '../places.js?v=20261213030517';
-import { activityById } from '../activities/index.js?v=20261213030517';
+import { me, myAlerts, enablePush, pushState, isIOS, standalone } from './account.js?v=20261213031407';
+import { skillOf } from '../engine/skill.js?v=20261213031407';
+import { getTrip } from '../engine/climate.js?v=20261213031407';
+import { placeById } from '../places.js?v=20261213031407';
+import { activityById } from '../activities/index.js?v=20261213031407';
 
 const T = s => (window.__tr || (x => x))(s);
 const ico = n => `<i class="ph ph-${n}" aria-hidden="true"></i>`;
@@ -193,7 +193,7 @@ export async function openSheet(p, act, a = null) {
   const { prefs = {} } = await myAlerts();
   const trip = getTrip(), today = ymd(new Date());
   const st = {
-    lv: a ? lvOf(a) : [0, 1], dates: !!a?.d_from, ahead: a?.ahead || 7,
+    lv: a ? lvOf(a) : [0, 1], dates: a ? !!a.d_from : !!(trip && (trip.to || trip.from) >= today), ahead: a?.ahead || 7,   // 여행 날짜가 있으면 처음부터 날짜 고르기
     picks: a ? (datesOf(a).length ? datesOf(a) : a.d_from ? tripDays({ from: a.d_from, to: a.d_to }) : []) : [],
     cal: trip && (trip.to || trip.from) >= today ? 'trip' : 'cal',
     after: a?.after_end || 'stop', days: a?.days || 'all', mode: a?.mode || 'run', act,
@@ -207,8 +207,8 @@ export async function openSheet(p, act, a = null) {
     ${acts.length > 1 ? `<section><h4>${T('종목')}</h4><div class="seg" data-g="act">${acts.map(x => `<button type="button" data-v="${x}">${esc(T(actShort(x)))}</button>`).join('')}</div></section>` : ''}
     <section><h4>${T('알림 받을 판정')}</h4><div class="al-lvs">${LV.map((l, i) => `<button type="button" class="al-lvb" data-lv="${i}"><span class="al-c" data-l="${i}"><i></i></span>${T(l)}</button>`).join('')}</div>
       <small data-lvnote></small></section>
-    <section><h4>${T('기간')}</h4><div class="seg" data-g="per"><button type="button" data-v="ahead">${T('앞으로 며칠')}</button><button type="button" data-v="dates">${T('날짜 고르기')}</button></div>
-      <div data-pa><div class="al-pick" data-pick></div><small data-anote></small></div>
+    <section><h4>${T('기간')}</h4><div class="seg" data-g="per"><button type="button" data-v="dates">${T('날짜 고르기')}</button><button type="button" data-v="ahead">${T('계속 보기')}</button></div>
+      <div data-pa><div class="al-step"><button type="button" data-am aria-label="${T('하루 줄이기')}">${ico('minus')}</button><b data-anum></b><button type="button" data-ap aria-label="${T('하루 늘리기')}">${ico('plus')}</button></div><div class="al-strip7 al-prev" data-pick aria-hidden="true"></div><small>${T('날짜를 정하지 않고 늘 오늘부터 이만큼을 봅니다. 자주 가는 곳에 맞습니다.')}</small></div>
       <div data-pd hidden>${trip && (trip.to || trip.from) >= today ? `<div class="seg sm" data-g="cal"><button type="button" data-v="trip">${T('여행 날짜')} ${md(trip.from)}~${md(trip.to || trip.from)}</button><button type="button" data-v="cal">${T('달력')}</button></div>` : ''}
         <div class="al-grid" data-grid></div><small data-dnote></small>
         <div class="al-after"><span>${T('날짜가 끝나면')}</span><div class="seg sm" data-g="after"><button type="button" data-v="stop">${T('멈춤')}</button><button type="button" data-v="keep">${T('계속 받기')}</button></div></div>
@@ -226,15 +226,14 @@ export async function openSheet(p, act, a = null) {
   $('[data-x]').onclick = close;
   const seg = (g, v) => w.querySelectorAll(`[data-g="${g}"] button`).forEach(b => { const on = b.dataset.v === v; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
   let days7 = null;
+  // 계속 보기(12-13): 날짜 칸처럼 생겨 헷갈리던 것 → [−] 앞으로 N일 [+] 와 누를 수 없는 판정 색 줄
   const paintPick = () => {
-    const base = new Date();
-    $('[data-pick]').innerHTML = [...Array(7)].map((_, i) => {
-      const d = new Date(base.getFullYear(), base.getMonth(), base.getDate() + i), x = days7?.[i];
-      return `<button type="button" class="al-pd${i < st.ahead ? ' in' : ''}${i === st.ahead - 1 ? ' end' : ''}" data-i="${i}" aria-pressed="${i < st.ahead}"><small>${i === 0 ? T('오늘') : T(WD[d.getDay()])}</small><b>${d.getDate()}</b><span class="al-c" data-l="${x ? x.level : ''}"><i></i></span></button>`;
-    }).join('');
-    w.querySelectorAll('.al-pd').forEach(b => b.onclick = () => { st.ahead = +b.dataset.i + 1; paintPick(); });
-    $('[data-anote]').textContent = T(`오늘부터 ${st.ahead}일 동안 · 끝 날짜를 누르세요`);
+    $('[data-anum]').textContent = T(`앞으로 ${st.ahead}일`);
+    $('[data-pick]').innerHTML = [...Array(7)].map((_, i) => { const x = days7?.[i]; return x ? cell(x, i < st.ahead) : `<span class="al-c" data-l=""${i < st.ahead ? '' : ' data-off'}><small></small><i></i></span>`; }).join('');
+    $('[data-am]').disabled = st.ahead <= 1; $('[data-ap]').disabled = st.ahead >= 7;
   };
+  $('[data-am]').onclick = () => { st.ahead = Math.max(1, st.ahead - 1); paintPick(); };
+  $('[data-ap]').onclick = () => { st.ahead = Math.min(7, st.ahead + 1); paintPick(); };
   const paint = () => {
     w.querySelectorAll('[data-lv]').forEach(b => { const on = st.lv.includes(+b.dataset.lv); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
     $('[data-lvnote]').textContent = st.lv.includes(3) ? T('비권장도 고르면 거의 매일 알림이 갈 수 있습니다.') : T('여러 개 고를 수 있습니다. 고른 판정인 날만 알려 드립니다.');
