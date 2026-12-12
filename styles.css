@@ -2703,3 +2703,10 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .hs-t:has(> .like-big) > .pacts { grid-column: 1 / -1; grid-row: 1; justify-self: end; }
 .hs-t:has(> .like-big) > .eyebrow { align-self: center; }
 .hs-head.stuck .hs-t:has(> .like-big) > .pacts { grid-column: 2; }   /* 접힌 한 줄 막대: 이름 | 단추 */
+/* 구글 로그인 단추(12-13): 다크 모드에서 단추 틀(iframe)이 흰 배경으로 칠해지던 것 → 투명 */
+.ac-google iframe, .tg-google iframe { color-scheme: light; }
+/* 내 장소: 로그인 권하는 한 줄 */
+.ac-nudge { display: flex; align-items: center; gap: 10px; padding: 12px 14px; margin: 0 0 12px; text-decoration: none; color: var(--fg-2); font-size: var(--fs-sm); }
+.ac-nudge .ph:first-child { color: var(--accent); font-size: 20px; }
+.ac-nudge span { flex: 1; }
+.ac-nudge b { color: var(--accent); font-weight: 650; white-space: nowrap; }
