@@ -2876,3 +2876,8 @@ body.al-open .al-bell { visibility: hidden; }
 .al-step b { min-width: 92px; text-align: center; font-size: var(--fs-sm); }
 .al-prev { pointer-events: none; min-height: 0; }
 .al-sheet [data-pa] { display: grid; gap: 8px; } .al-sheet [data-pa][hidden] { display: none; }
+/* 알림 창·설정 창이 열린 동안(12-13): 뒤 화면과 창 밖은 끌어도 안 움직이고, 창 안만 위아래로 */
+html.al-lock, html.al-lock body { overflow: hidden; overscroll-behavior: none; }
+.al-pop, .al-wrap, .al-dim { touch-action: none; overscroll-behavior: none; }
+.al-sheet, .al-body { touch-action: pan-y; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+.al-sheet .al-grid { touch-action: none; }

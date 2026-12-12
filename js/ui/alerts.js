@@ -2,11 +2,11 @@
 // - 오른쪽 위 종(모든 화면에 고정) → 오른쪽에서 덮는 알림 창: 받은 알림 · 걸어 둔 곳(지금 7일 판정 줄) · 주말 브리핑
 // - 장소의 종 단추 → 알림 설정 창: 받을 판정(여러 개) · 기간(예보 7일 / 달력) · 요일 · 받는 방식
 // - 받는 시간·주말 브리핑은 사람마다 하나(알림 창에서)
-import { me, myAlerts, enablePush, pushState, isIOS, standalone } from './account.js?v=20261213050902';
-import { skillOf } from '../engine/skill.js?v=20261213050902';
-import { getTrip } from '../engine/climate.js?v=20261213050902';
-import { placeById } from '../places.js?v=20261213050902';
-import { activityById } from '../activities/index.js?v=20261213050902';
+import { me, myAlerts, enablePush, pushState, isIOS, standalone } from './account.js?v=20261213051652';
+import { skillOf } from '../engine/skill.js?v=20261213051652';
+import { getTrip } from '../engine/climate.js?v=20261213051652';
+import { placeById } from '../places.js?v=20261213051652';
+import { activityById } from '../activities/index.js?v=20261213051652';
 
 const T = s => (window.__tr || (x => x))(s);
 const ico = n => `<i class="ph ph-${n}" aria-hidden="true"></i>`;
@@ -22,6 +22,10 @@ const lvOf = a => (a.lv ? String(a.lv).split(',').map(Number) : (+a.lvl === 0 ? 
 const nameOf = id => placeById(id)?.name || id;
 const actShort = id => activityById(id)?.short || id;
 const hh = h => `${String(h).padStart(2, '0')}시`;
+// 창이 열린 동안 뒤 화면 고정(12-13 "모바일에서 알림 설정이 제멋대로 움직인다"): 아이폰은 뒤 화면이 끌리면 고정된 창까지 같이 출렁인다
+let locks = 0, lockY = 0;
+const lockScroll = () => { if (locks++) return; lockY = scrollY; const b = document.body.style; b.position = 'fixed'; b.top = `-${lockY}px`; b.left = b.right = '0'; b.width = '100%'; document.documentElement.classList.add('al-lock'); };
+const unlockScroll = () => { if (!locks || --locks) return; const b = document.body.style; b.position = b.top = b.left = b.right = b.width = ''; document.documentElement.classList.remove('al-lock'); scrollTo(0, lockY); };
 const datesOf = a => (a.dates ? String(a.dates).split(',') : []);
 const addDays = (s, n) => { const d = new Date(`${s}T00:00`); d.setDate(d.getDate() + n); return ymd(d); };
 const tripDays = t => { if (!t?.from) return []; const out = []; for (let d = t.from; d <= (t.to || t.from) && out.length < 30; d = addDays(d, 1)) out.push(d); return out; };
@@ -72,16 +76,16 @@ export async function openPanel(tab) {
   const m = await me();
   if (!m.user) { window.__openLogin?.('알림을 받고 받은 알림을 보려면 로그인해 주세요.'); return; }
   if (tab) panelTab = tab;
-  document.querySelector('.al-wrap')?.remove();
+  { const old = document.querySelector('.al-wrap'); if (old) { old.remove(); document.body.classList.remove('al-open'); unlockScroll(); } }
   const w = document.createElement('div'); w.className = 'al-wrap';
   w.innerHTML = `<div class="al-dim" data-alx></div><aside class="al-panel" role="dialog" aria-modal="true" aria-label="${T('알림')}">
     <header class="al-h"><h2>${T('알림')}</h2><button type="button" class="icon-btn" data-alx aria-label="${T('닫기')}">${ico('x')}</button></header>
     <div class="al-push"></div>
     <nav class="al-tabs" role="tablist"><button type="button" data-tab="inbox">${T('받은 알림')}</button><button type="button" data-tab="places">${T('걸어 둔 곳')}</button><button type="button" data-tab="brief">${T('주말 브리핑')}</button></nav>
     <div class="al-body"></div></aside>`;
-  document.body.appendChild(w); document.body.classList.add('al-open');
+  document.body.appendChild(w); document.body.classList.add('al-open'); lockScroll();
   requestAnimationFrame(() => w.classList.add('in'));
-  const close = () => { w.classList.remove('in'); document.body.classList.remove('al-open'); setTimeout(() => w.remove(), 260); removeEventListener('keydown', onKey); if (/^#\/alerts/.test(location.hash)) history.replaceState(null, '', '#/map'); };
+  const close = () => { w.classList.remove('in'); document.body.classList.remove('al-open'); unlockScroll(); setTimeout(() => w.remove(), 260); removeEventListener('keydown', onKey); if (/^#\/alerts/.test(location.hash)) history.replaceState(null, '', '#/map'); };
   const onKey = e => { if (e.key === 'Escape' && !document.querySelector('.al-pop')) close(); };
   addEventListener('keydown', onKey);
   w.querySelectorAll('[data-alx]').forEach(x => x.onclick = close);
@@ -198,7 +202,7 @@ export async function openSheet(p, act, a = null) {
     cal: trip && (trip.to || trip.from) >= today ? 'trip' : 'cal',
     after: a?.after_end || 'stop', days: a?.days || 'all', mode: a?.mode || 'run', act,
   };
-  document.querySelector('.al-pop')?.remove();
+  { const old = document.querySelector('.al-pop'); if (old) { old.remove(); unlockScroll(); } }
   const w = document.createElement('div'); w.className = 'login-pop al-pop';
   const acts = (p.acts || [act]).filter(x => activityById(x));
   if (acts.length && !acts.includes(st.act)) st.act = acts[0];
@@ -217,9 +221,9 @@ export async function openSheet(p, act, a = null) {
     <section><h4>${T('받는 방식')}</h4><div class="seg" data-g="mode"><button type="button" data-v="run">${T('바뀔 때만')}</button><button type="button" data-v="daily">${T('매일 아침')}</button><button type="button" data-v="all">${T('매일 그날 판정')}</button></div><small data-mnote></small></section>
     <p class="al-hint">${ico('clock')}<span>${T(`받는 시간 ${hh(prefs.hour ?? 7)}`)} · ${T('알림 창에서 바꿀 수 있습니다')}</span></p>
     <footer>${a ? `<button type="button" class="al-off" data-off>${T('알림 풀기')}</button>` : ''}<button type="button" class="go" data-save>${T(a ? '저장' : '알림 걸기')}</button></footer></div>`;
-  document.body.appendChild(w);
+  document.body.appendChild(w); lockScroll();
   const $ = s => w.querySelector(s);
-  const close = () => { w.remove(); removeEventListener('keydown', onKey); };
+  const close = () => { if (!w.isConnected) return; w.remove(); unlockScroll(); removeEventListener('keydown', onKey); };
   const onKey = e => { if (e.key === 'Escape') close(); };
   addEventListener('keydown', onKey);
   w.addEventListener('click', e => { if (e.target === w) close(); });
