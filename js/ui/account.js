@@ -1,9 +1,9 @@
 // 계정·설정(12-11): 구글 로그인 · 닉네임 · 여권 국가 · 기본 실력 · 내 알림 · 이 기기 알림 · 로그아웃 · 계정 삭제.
 // 로그인은 선택이다. 안 해도 모든 판정·안전 정보는 그대로 쓴다(설정은 이 기기에만 저장).
 // 로그인하면 내 장소·여권 국가·실력 기준을 계정에 저장해 다른 기기에서도 같게 보이고, '갈 만해지면 알림'을 걸 수 있다.
-import { passport, openPassport } from './advisory.js?v=20261213010023';
-import { SKILLS, skillOf, setSkill } from '../engine/skill.js?v=20261213010023';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261213010023';
+import { passport, openPassport } from './advisory.js?v=20261213010258';
+import { SKILLS, skillOf, setSkill } from '../engine/skill.js?v=20261213010258';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261213010258';
 
 const T = s => (window.__tr || (x => x))(s);   // 확인 창·알림 창 글도 고른 언어로
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -203,4 +203,23 @@ export async function renderMyActivity(main, { icon, tab = 'posts', placeById = 
       return `<li><a href="${href}" data-rv="${x.place && detail(x.place) ? 1 : ''}"><span data-noi18n>${esc(first)}</span><small>${esc(BOARD_NAME[x.board] || '')}${x.act && activityById(x.act) ? ` · ${esc(activityById(x.act).short)}` : ''}${x.place ? ` · ${esc(pname(x.place))}` : ''}</small></a><time>${agoTxt(x.created)}</time></li>`; }).join('')}</ul>`
     : '<p class="ac-sub ac-empty">아직 남긴 후기·글이 없습니다.</p>';
   box.querySelectorAll('a[data-rv="1"]').forEach(a => a.addEventListener('click', () => { try { sessionStorage.setItem('ac:t3go', 'reviews'); } catch { /* */ } }));
+}
+
+// ---------- 작은 로그인 창(12-13 사용자): '로그인' 탭·종 단추·내 장소 권유에서 연다. 설정 화면은 로그인한 사람만 ----------
+export function openLoginModal({ icon, reason = '', onDone } = {}) {
+  document.querySelector('.login-pop')?.remove();
+  const el = document.createElement('div'); el.className = 'login-pop'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', '로그인');
+  el.innerHTML = `<div class="login-card"><button type="button" class="login-x" aria-label="닫기">${icon('x')}</button>
+    <h3>GONOGO 로그인</h3>
+    <p>${esc(reason || '로그인하면 내 장소와 설정이 기기를 바꿔도 남고, 갈 만해지면 알림을 받을 수 있습니다.')}</p>
+    <div class="ac-google login-g"></div>
+    <small>로그인하지 않아도 판정·안전 정보는 모두 볼 수 있습니다. 이메일은 다른 사람에게 보이지 않습니다.</small></div>`;
+  const close = () => { el.remove(); removeEventListener('keydown', onKey); };
+  const onKey = e => { if (e.key === 'Escape') close(); };
+  addEventListener('keydown', onKey);
+  el.onclick = e => { if (e.target === el) close(); };
+  el.querySelector('.login-x').onclick = close;
+  document.body.append(el);
+  googleButton(el.querySelector('.login-g'), { onDone: async j => { close(); await onDone?.(j); } }).then(ok => { if (!ok) el.querySelector('.login-g').innerHTML = `<p class="ac-msg">${esc(T('로그인을 준비하고 있습니다'))}</p>`; });
+  return close;
 }

@@ -2718,3 +2718,12 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .ac-mail .ph { font-size: 15px; color: var(--fg-3); }
 /* 구글 단추 바깥 사각 틀(12-13 다시): 단추 모양(알약)만 남기고 잘라 낸다 */
 .ac-google, .tg-google { width: fit-content; max-width: 100%; border-radius: 999px; overflow: hidden; line-height: 0; }
+/* 작은 로그인 창(12-13) */
+.login-pop { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 16px; background: rgb(0 0 0 / .5); }
+.login-card { position: relative; width: min(380px, 100%); padding: 22px 20px 18px; border-radius: 16px; border: 1px solid var(--line); background: var(--surface); box-shadow: 0 12px 40px rgb(0 0 0 / .35); text-align: center; }
+.login-card h3 { margin: 0 0 8px; font-size: var(--fs-lg); }
+.login-card p { margin: 0 0 16px; color: var(--fg-2); font-size: var(--fs-sm); line-height: 1.55; }
+.login-card small { display: block; margin-top: 14px; color: var(--fg-3); font-size: var(--fs-xs); line-height: 1.5; }
+.login-card .login-g { margin: 0 auto; }
+.login-x { position: absolute; top: 10px; right: 10px; width: 32px; height: 32px; display: grid; place-items: center; border: 0; border-radius: 8px; background: none; color: var(--fg-3); font-size: 18px; cursor: pointer; }
+.ac-nudge { width: 100%; border: 1px solid var(--line); font: inherit; text-align: left; cursor: pointer; }
