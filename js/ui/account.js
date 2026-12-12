@@ -1,9 +1,9 @@
 // 계정·설정(12-11): 구글 로그인 · 닉네임 · 여권 국가 · 기본 실력 · 내 알림 · 이 기기 알림 · 로그아웃 · 계정 삭제.
 // 로그인은 선택이다. 안 해도 모든 판정·안전 정보는 그대로 쓴다(설정은 이 기기에만 저장).
 // 로그인하면 내 장소·여권 국가·실력 기준을 계정에 저장해 다른 기기에서도 같게 보이고, '갈 만해지면 알림'을 걸 수 있다.
-import { passport, openPassport } from './advisory.js?v=20261213005719';
-import { SKILLS, skillOf, setSkill } from '../engine/skill.js?v=20261213005719';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261213005719';
+import { passport, openPassport } from './advisory.js?v=20261213010023';
+import { SKILLS, skillOf, setSkill } from '../engine/skill.js?v=20261213010023';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261213010023';
 
 const T = s => (window.__tr || (x => x))(s);   // 확인 창·알림 창 글도 고른 언어로
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -59,7 +59,9 @@ export function watchPrefs() {
 
 // ---------- 구글 로그인 단추 ----------
 let gisP = null;
-const gis = () => (gisP ||= new Promise(res => { const s = document.createElement('script'); s.src = 'https://accounts.google.com/gsi/client'; s.async = true; s.onload = () => res(window.google?.accounts?.id || null); s.onerror = () => res(null); document.head.append(s); }));
+// 구글 단추 글자 언어(12-13): 단추 설정의 locale 만으로는 브라우저 언어(한국어)로 나오는 경우가 있어 스크립트 주소에도 hl 을 붙인다
+const gLang = () => ({ zh: 'zh-CN' }[window.__lang] || window.__lang || 'ko');
+const gis = () => (gisP ||= new Promise(res => { const s = document.createElement('script'); s.src = `https://accounts.google.com/gsi/client?hl=${gLang()}`; s.async = true; s.onload = () => res(window.google?.accounts?.id || null); s.onerror = () => res(null); document.head.append(s); }));
 export async function googleButton(box, { onDone } = {}) {
   const c = await config(); if (!c.google) return false;
   const id = await gis(); if (!id) { box.innerHTML = '<p class="ac-msg">구글 로그인 창을 불러오지 못했습니다. 잠시 뒤 다시 시도해 주십시오.</p>'; return false; }
@@ -70,7 +72,7 @@ export async function googleButton(box, { onDone } = {}) {
     await me(true); await syncPrefs(true); onDone?.(j);
   } });
   const dark = document.documentElement.dataset.theme === 'dark' || (document.documentElement.dataset.theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
-  id.renderButton(box, { theme: dark ? 'filled_black' : 'outline', size: 'large', shape: 'pill', text: 'continue_with', locale: window.__lang || 'ko', width: Math.min(320, box.clientWidth || 320) });
+  id.renderButton(box, { theme: dark ? 'filled_black' : 'outline', size: 'large', shape: 'pill', text: 'continue_with', locale: gLang(), width: Math.min(320, box.clientWidth || 320) });
   return true;
 }
 
