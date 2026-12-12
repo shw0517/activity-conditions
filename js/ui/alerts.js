@@ -1,12 +1,12 @@
 // 알림 창·알림 설정(12-13)
 // - 오른쪽 위 종(모든 화면에 고정) → 오른쪽에서 덮는 알림 창: 받은 알림 · 걸어 둔 곳(지금 7일 판정 줄) · 주말 브리핑
-// - 장소의 종 단추 → 알림 설정 창: 받을 판정(여러 개) · 기간(앞으로 며칠 / 날짜 고르기) · 요일 · 받는 방식
+// - 장소의 종 단추 → 알림 설정 창: 받을 판정(여러 개) · 기간(예보 7일 / 달력) · 요일 · 받는 방식
 // - 받는 시간·주말 브리핑은 사람마다 하나(알림 창에서)
-import { me, myAlerts, enablePush, pushState, isIOS, standalone } from './account.js?v=20261213031939';
-import { skillOf } from '../engine/skill.js?v=20261213031939';
-import { getTrip } from '../engine/climate.js?v=20261213031939';
-import { placeById } from '../places.js?v=20261213031939';
-import { activityById } from '../activities/index.js?v=20261213031939';
+import { me, myAlerts, enablePush, pushState, isIOS, standalone } from './account.js?v=20261213034327';
+import { skillOf } from '../engine/skill.js?v=20261213034327';
+import { getTrip } from '../engine/climate.js?v=20261213034327';
+import { placeById } from '../places.js?v=20261213034327';
+import { activityById } from '../activities/index.js?v=20261213034327';
 
 const T = s => (window.__tr || (x => x))(s);
 const ico = n => `<i class="ph ph-${n}" aria-hidden="true"></i>`;
@@ -207,9 +207,9 @@ export async function openSheet(p, act, a = null) {
     ${acts.length > 1 ? `<section><h4>${T('종목')}</h4><div class="seg" data-g="act">${acts.map(x => `<button type="button" data-v="${x}">${esc(T(actShort(x)))}</button>`).join('')}</div></section>` : ''}
     <section><h4>${T('알림 받을 판정')}</h4><div class="al-lvs">${LV.map((l, i) => `<button type="button" class="al-lvb" data-lv="${i}"><span class="al-c" data-l="${i}"><i></i></span>${T(l)}</button>`).join('')}</div>
       <small data-lvnote></small></section>
-    <section><h4>${T('기간')}</h4><div class="seg" data-g="per"><button type="button" data-v="ahead">${T('앞으로 며칠')}</button><button type="button" data-v="dates">${T('날짜 고르기')}</button></div>
+    <section><h4>${T('기간')}</h4><div class="seg" data-g="per"><button type="button" data-v="ahead">${T('예보 7일')}</button><button type="button" data-v="dates">${T('달력')}</button></div>
       <div data-pa><div class="al-grid" data-pick></div><small data-anote></small></div>
-      <div data-pd hidden>${trip && (trip.to || trip.from) >= today ? `<div class="seg sm" data-g="cal"><button type="button" data-v="trip">${T('여행 날짜')} ${md(trip.from)}~${md(trip.to || trip.from)}</button><button type="button" data-v="cal">${T('달력')}</button></div>` : ''}
+      <div data-pd hidden>${trip && (trip.to || trip.from) >= today ? `<div class="seg sm" data-g="cal"><button type="button" data-v="trip">${T('여행 날짜')} ${md(trip.from)}~${md(trip.to || trip.from)}</button><button type="button" data-v="cal">${T('전체')}</button></div>` : ''}
         <div class="al-grid" data-grid></div><small data-dnote></small>
         <div class="al-after"><span>${T('날짜가 끝나면')}</span><div class="seg sm" data-g="after"><button type="button" data-v="stop">${T('멈춤')}</button><button type="button" data-v="keep">${T('계속 받기')}</button></div></div>
         <small>${T('판정은 7일 앞까지 나옵니다. 먼 날짜는 7일 안으로 들어오는 날부터 알려 드립니다.')}</small></div></section>
