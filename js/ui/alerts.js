@@ -2,11 +2,11 @@
 // - 오른쪽 위 종(모든 화면에 고정) → 오른쪽에서 덮는 알림 창: 받은 알림 · 걸어 둔 곳(지금 7일 판정 줄) · 주말 브리핑
 // - 장소의 종 단추 → 알림 설정 창: 받을 판정(여러 개) · 기간(예보 7일 / 달력) · 요일 · 받는 방식
 // - 받는 시간·주말 브리핑은 사람마다 하나(알림 창에서)
-import { me, myAlerts, enablePush, pushState, isIOS, standalone } from './account.js?v=20261213061559';
-import { skillOf } from '../engine/skill.js?v=20261213061559';
-import { getTrip } from '../engine/climate.js?v=20261213061559';
-import { placeById } from '../places.js?v=20261213061559';
-import { activityById } from '../activities/index.js?v=20261213061559';
+import { me, myAlerts, enablePush, pushState, isIOS, standalone } from './account.js?v=20261213061756';
+import { skillOf } from '../engine/skill.js?v=20261213061756';
+import { getTrip } from '../engine/climate.js?v=20261213061756';
+import { placeById } from '../places.js?v=20261213061756';
+import { activityById } from '../activities/index.js?v=20261213061756';
 
 const T = s => (window.__tr || (x => x))(s);
 const ico = n => `<i class="ph ph-${n}" aria-hidden="true"></i>`;
@@ -184,15 +184,33 @@ async function paintBrief(body) {
   });
 }
 
+// 로그인 전에 종을 누르면(12-13 평가: 바로 로그인 창이 떠서 무엇을 받는지 모름) 받게 될 알림 예시부터 보여 준다
+function previewBeforeLogin(p, act) {
+  { const old = document.querySelector('.al-pop'); if (old) { old.remove(); unlockScroll(); } }
+  const w = document.createElement('div'); w.className = 'login-pop al-pop';
+  const name = p.name || nameOf(p.id), d = new Date(), d2 = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 2);
+  w.innerHTML = `<div class="al-sheet al-pre" role="dialog" aria-modal="true" aria-label="${T('알림 미리 보기')}">
+    <header><div><h3>${T('이런 알림이 와요')}</h3><small data-noi18n>${esc(name)}</small></div><button type="button" class="icon-btn" data-x aria-label="${T('닫기')}">${ico('x')}</button></header>
+    <div class="al-demo"><span class="al-demo-ic">${ico('bell-ringing')}</span><span><b data-noi18n>${esc(name)}</b><span>${d2.getMonth() + 1}/${d2.getDate()} ${T(LV[0])} · ${T('06~11시')}</span><small>GONOGO · ${T('오늘 아침 7시')}</small></span></div>
+    <ul class="al-pre-l"><li>${ico('check')}${T('적합·가능처럼 받고 싶은 판정만 골라요')}</li><li>${ico('check')}${T('앞으로 7일, 또는 여행 날짜만 골라요')}</li><li>${ico('check')}${T('좋은 날이 이어지면 처음 한 번만 와요')}</li><li>${ico('check')}${T('일주일에 한 번 주말 브리핑도 받을 수 있어요')}</li></ul>
+    <footer><button type="button" class="go" data-login>${T('로그인하고 알림 걸기')}</button></footer>
+    <small class="al-pre-n">${T('구글 계정으로 1초면 됩니다. 메일 주소는 알림과 계정에만 씁니다.')}</small></div>`;
+  document.body.appendChild(w); lockScroll();
+  const close = () => { if (!w.isConnected) return; w.remove(); unlockScroll(); };
+  w.addEventListener('click', e => { if (e.target === w) close(); });
+  w.querySelector('[data-x]').onclick = close;
+  w.querySelector('[data-login]').onclick = () => {
+    try { sessionStorage.setItem('ac:pendingAlert', JSON.stringify({ place: String(p.id), act })); } catch { /* */ }
+    close();
+    window.__openLogin?.('로그인하면 이 장소 알림 설정이 바로 열립니다.');
+  };
+}
+
 // ---------- 알림 설정 창(장소의 종 단추) ----------
 // a: 이미 걸어 둔 알림(바꾸기) 또는 없음(새로 걸기)
 export async function openSheet(p, act, a = null) {
   const m = await me();
-  if (!m.user) {
-    try { sessionStorage.setItem('ac:pendingAlert', JSON.stringify({ place: String(p.id), act })); } catch { /* */ }
-    window.__openLogin?.('갈 만해지면 알림을 받으려면 로그인해 주세요. 로그인하면 이 장소 알림 설정이 바로 열립니다.');
-    return;
-  }
+  if (!m.user) { previewBeforeLogin(p, act); return; }
   if (!a) { const { alerts = [] } = await myAlerts(); a = alerts.find(x => x.place === String(p.id) && x.act === act) || alerts.find(x => x.place === String(p.id)) || null; if (a) act = a.act; }
   const { prefs = {} } = await myAlerts();
   const trip = getTrip(), today = ymd(new Date());

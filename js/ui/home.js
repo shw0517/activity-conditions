@@ -1,22 +1,22 @@
 // 첫 화면: 지구본에서 장소를 고르고(찍기·지명·주소·좌표) → 확대 전환 → 판정 카드 → 자세히 보기.
 // 지도 스타일은 하나(positron)를 쓰고 다크는 색만 바꾼다(라이트·다크에서 글씨 배치가 같다).
-import { placeHit, placeTime, searchHit } from '../stats.js?v=20261213061559';
-import { placeMatch, regionMatch } from '../searchkey.js?v=20261213061559';
-import { notifyHtml, wireNotify, bellBtn } from './notify.js?v=20261213061559';
-import { dayWx, wxCell, extCells } from '../engine/wx.js?v=20261213061559';
-import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261213061559';
-import { skillInfo } from '../engine/skill.js?v=20261213061559';
-import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261213061559';
-import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261213061559';
-import { mediaOf, photoStrip, wirePhotos, askHtml, wireAsk } from './placemedia.js?v=20261213061559';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261213061559';
-import { startTour } from './tour.js?v=20261213061559';
-import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261213061559';
-import { metaPills, statusBanner, noJudge, inNogo, areaPolygon, placeActs, coordPop } from './pointmeta.js?v=20261213061559';
-import { likeBig, wireLike } from './like.js?v=20261213061559';
-import { cardReviews } from './together.js?v=20261213061559';
-import { mountAdvisory } from './advisory.js?v=20261213061559';
-import { nearOf, kmText, safetyGlobe, sfHit, sfOpen } from './safety.js?v=20261213061559';
+import { placeHit, placeTime, searchHit } from '../stats.js?v=20261213061756';
+import { placeMatch, regionMatch } from '../searchkey.js?v=20261213061756';
+import { notifyHtml, wireNotify, bellBtn } from './notify.js?v=20261213061756';
+import { dayWx, wxCell, extCells } from '../engine/wx.js?v=20261213061756';
+import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261213061756';
+import { skillInfo } from '../engine/skill.js?v=20261213061756';
+import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261213061756';
+import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261213061756';
+import { mediaOf, photoStrip, wirePhotos, askHtml, wireAsk } from './placemedia.js?v=20261213061756';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261213061756';
+import { startTour } from './tour.js?v=20261213061756';
+import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261213061756';
+import { metaPills, statusBanner, noJudge, inNogo, areaPolygon, placeActs, coordPop } from './pointmeta.js?v=20261213061756';
+import { likeBig, wireLike } from './like.js?v=20261213061756';
+import { cardReviews } from './together.js?v=20261213061756';
+import { mountAdvisory } from './advisory.js?v=20261213061756';
+import { nearOf, kmText, safetyGlobe, sfHit, sfOpen } from './safety.js?v=20261213061756';
 
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
@@ -248,7 +248,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
       { sel: '.h2-acts', title: '활동 고르기', text: '고른 활동의 포인트만 지도에 떠요. 여러 개 골라도 되고, 숫자는 포인트 수예요.' },
       { rect: globeSpot, round: true, pad: 0, tip: 'auto', title: '포인트 누르기', text: '지구본을 돌리다가 점을 누르면 그 포인트의 7일 날씨 판정과 가기 좋은 시간이 나와요.' },
       { sel: '.h2-search', title: '검색', text: '지명·주소·좌표로 바로 찾을 수도 있어요. 등록 안 된 곳도 날씨는 볼 수 있어요.' },
-      { sel: '.h2-top .bar-chip', title: '레이어 지도', text: '광해(밤하늘 밝기)·바다 상태·구름을 지도로 겹쳐 볼 수 있어요.' },
+      { sel: wide() ? '.h2-top .bar-chip' : '.h2-layer', title: '날씨 지도', text: '광해(밤하늘 밝기)·바다 상태·구름을 큰 지도로 볼 수 있어요.' },   // 폰은 오른쪽 단추 줄의 단추(위쪽 단추는 숨겨져 말풍선이 엉뚱한 곳을 가리키던 것)
       { sel: '.tabbar', pad: 4, title: wide() ? '메뉴' : '아래 메뉴', text: '활동별 규정·장비·시뮬레이션은 "활동"에, 저장한 포인트는 "내 장소"에 있어요.' },
     ], { onDone: () => store.set('ac:toured', 1) });
   }
