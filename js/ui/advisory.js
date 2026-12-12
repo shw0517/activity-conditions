@@ -3,7 +3,7 @@
 // 기준 = 보는 사람의 '여권 국가'(설정·기기에 저장). 공식 경보를 내는 정부는 그 경보를, 안 내는 나라는 '공개 경보 없음' + 다른 나라 참고.
 // 여러 정부(3곳 이상)가 나라 전체를 최고 단계로 두면 판정 대신 정보만(noJudge 의 advStop).
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const BUILD = '20261213005550';   // tools/stamp.py 가 바꾼다
+const BUILD = '20261213005719';   // tools/stamp.py 가 바꾼다
 const icon = n => `<i class="ph ph-${n}" aria-hidden="true"></i>`;
 
 export const GOV = {
@@ -112,7 +112,7 @@ export function openPassport() {
   el.innerHTML = `<div class="pass-card"><button type="button" class="pass-x" aria-label="닫기">${icon('x')}</button>
     <h3>어느 나라 여권 기준으로 볼까요?</h3><p>그 나라 정부가 낸 여행경보를 보여 드려요. 이 기기에 저장됩니다.</p>
     <div class="pass-chips">${top.map(cc => `<button type="button" data-cc="${cc}" class="${cur === cc ? 'on' : ''}">${esc(cname(cc))}</button>`).join('')}</div>
-    <label class="pass-sel"><span>다른 나라·지역</span><select data-noi18n><option value="">고르기</option>${opts.map(([cc, n]) => `<option value="${cc}" ${cur === cc && !top.includes(cc) ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></label>
+    <label class="pass-sel"><span>다른 나라·지역</span><select data-noi18n><option value="">${esc((window.__tr || (x => x))('고르기'))}</option>${opts.map(([cc, n]) => `<option value="${cc}" ${cur === cc && !top.includes(cc) ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></label>
     <small>공식 경보를 내는 정부(한국·미국·영국·일본·캐나다·독일)는 그 경보를, 그 밖의 나라는 '공개 경보 없음'과 다른 나라 기준을 보여 드려요. 퀴라소·홍콩 같은 지역은 해당 여권 국가로 이어집니다.</small></div>`;
   const close = () => el.remove();
   el.onclick = e => { if (e.target === el) close(); };

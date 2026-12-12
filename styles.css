@@ -2716,3 +2716,5 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .ac-sec h2 .ac-logout:hover { color: var(--fg); border-color: var(--fg-3); }
 .ac-mail { display: inline-flex; align-items: center; gap: 6px; font-weight: 500 !important; color: var(--fg-2); }
 .ac-mail .ph { font-size: 15px; color: var(--fg-3); }
+/* 구글 단추 바깥 사각 틀(12-13 다시): 단추 모양(알약)만 남기고 잘라 낸다 */
+.ac-google, .tg-google { width: fit-content; max-width: 100%; border-radius: 999px; overflow: hidden; line-height: 0; }
