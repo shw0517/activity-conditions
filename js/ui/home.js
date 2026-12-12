@@ -1,21 +1,21 @@
 // 첫 화면: 지구본에서 장소를 고르고(찍기·지명·주소·좌표) → 확대 전환 → 판정 카드 → 자세히 보기.
 // 지도 스타일은 하나(positron)를 쓰고 다크는 색만 바꾼다(라이트·다크에서 글씨 배치가 같다).
-import { placeHit, placeTime, searchHit } from '../stats.js?v=20261211193944';
-import { notifyHtml, wireNotify, bellBtn } from './notify.js?v=20261211193944';
-import { dayWx, wxCell, extCells } from '../engine/wx.js?v=20261211193944';
-import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261211193944';
-import { skillInfo } from '../engine/skill.js?v=20261211193944';
-import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261211193944';
-import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261211193944';
-import { mediaOf, photoStrip, wirePhotos, askHtml, wireAsk } from './placemedia.js?v=20261211193944';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261211193944';
-import { startTour } from './tour.js?v=20261211193944';
-import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261211193944';
-import { metaPills, statusBanner, noJudge, inNogo, areaPolygon, placeActs, coordPop } from './pointmeta.js?v=20261211193944';
-import { likeBig, wireLike } from './like.js?v=20261211193944';
-import { cardReviews } from './together.js?v=20261211193944';
-import { mountAdvisory } from './advisory.js?v=20261211193944';
-import { nearOf, kmText, safetyGlobe, sfHit, sfOpen } from './safety.js?v=20261211193944';
+import { placeHit, placeTime, searchHit } from '../stats.js?v=20261212224437';
+import { notifyHtml, wireNotify, bellBtn } from './notify.js?v=20261212224437';
+import { dayWx, wxCell, extCells } from '../engine/wx.js?v=20261212224437';
+import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261212224437';
+import { skillInfo } from '../engine/skill.js?v=20261212224437';
+import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261212224437';
+import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261212224437';
+import { mediaOf, photoStrip, wirePhotos, askHtml, wireAsk } from './placemedia.js?v=20261212224437';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261212224437';
+import { startTour } from './tour.js?v=20261212224437';
+import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261212224437';
+import { metaPills, statusBanner, noJudge, inNogo, areaPolygon, placeActs, coordPop } from './pointmeta.js?v=20261212224437';
+import { likeBig, wireLike } from './like.js?v=20261212224437';
+import { cardReviews } from './together.js?v=20261212224437';
+import { mountAdvisory } from './advisory.js?v=20261212224437';
+import { nearOf, kmText, safetyGlobe, sfHit, sfOpen } from './safety.js?v=20261212224437';
 
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
@@ -524,7 +524,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
   }
 
   // ---------- 판정 카드 ----------
-  const head = p => `<header class="hs-head"><button class="hs-back" aria-label="뒤로" data-back>${ico('arrow-left')}</button><div class="hs-t has-co">${placeActs(p, { fav: fav ? `<button class="pa pa-fav ${fav.is(p.id) ? 'on' : ''}" data-hfav aria-pressed="${fav.is(p.id)}" aria-label="내 장소에 저장" title="내 장소에 저장">${ico('star')}</button>` : '', bell: noJudge(p) ? '' : bellBtn(p) })}<p class="eyebrow" data-co>${(() => { const reg = !!(p.id && !String(p.id).startsWith('pt:') && p.acts?.length); const L = reg ? ACTIVITIES.filter(a => fitsOne(a, p)) : acts; return L.length > 3 ? `${L.slice(0, 2).map(a => esc(a.short)).join(' · ')} 외 ${L.length - 2}개` : L.length > 1 ? L.map(a => esc(a.short)).join(' · ') : esc((L[0] || act).name); })()}${p.id && !String(p.id).startsWith('pt:') && p.acts?.length ? '' : `<em class="co">${p.lat.toFixed(3)}°, ${p.lon.toFixed(3)}°</em>`}</p><h2 data-co>${esc(p.name)}</h2>${coordPop(p)}<p class="sub">${esc([p.area, p.region].filter(Boolean).join(' · '))}${metaPills(p)}</p>${likeBig(p)}</div></header><div class="hs-ph" data-ph></div>`;
+  const head = p => `<header class="hs-head"><button class="hs-back" aria-label="뒤로" data-back>${ico('arrow-left')}</button><div class="hs-t has-co">${placeActs(p, { fav: fav ? `<button class="pa pa-fav ${fav.is(p.id) ? 'on' : ''}" data-hfav aria-pressed="${fav.is(p.id)}" aria-label="내 장소에 저장" title="내 장소에 저장">${ico('star')}</button>` : '', bell: bellBtn(p) })}<p class="eyebrow" data-co>${(() => { const reg = !!(p.id && !String(p.id).startsWith('pt:') && p.acts?.length); const L = reg ? ACTIVITIES.filter(a => fitsOne(a, p)) : acts; return L.length > 3 ? `${L.slice(0, 2).map(a => esc(a.short)).join(' · ')} 외 ${L.length - 2}개` : L.length > 1 ? L.map(a => esc(a.short)).join(' · ') : esc((L[0] || act).name); })()}${p.id && !String(p.id).startsWith('pt:') && p.acts?.length ? '' : `<em class="co">${p.lat.toFixed(3)}°, ${p.lon.toFixed(3)}°</em>`}</p><h2 data-co>${esc(p.name)}</h2>${coordPop(p)}<p class="sub">${esc([p.area, p.region].filter(Boolean).join(' · '))}${metaPills(p)}</p>${likeBig(p)}</div></header><div class="hs-ph" data-ph></div>`;
   const skeleton = p => `${head(p)}<div class="hs-sk"><span></span><span></span><span></span></div>`;
   function render(p, r, single = false) {
     const box = $('#h2sheet');

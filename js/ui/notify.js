@@ -1,9 +1,10 @@
 // 갈 만해지면 알림(12-11 실제 알림). 장소 카드·상세의 종 단추와 카드 아래 큰 단추가 같은 상태를 쓴다.
 // - 알림이 켜진 사이트(구글 로그인 + 웹 푸시 공개 키 설정): 로그인 → 이 기기 알림 켜기 → 이 장소·종목 알림 걸기(계정에 저장).
 // - 아직 설정 전: 예전처럼 '알림 신청'만 이 기기에 기억(ac:want)하고 수요 통계(want:<장소>)만 보낸다. 연락처는 받지 않는다.
-import { hit } from '../stats.js?v=20261211193944';
-import { alertsReady, me, myAlerts, enablePush, pushState } from './account.js?v=20261211193944';
-import { skillOf } from '../engine/skill.js?v=20261211193944';
+import { hit } from '../stats.js?v=20261212224437';
+import { alertsReady, me, myAlerts, enablePush, pushState } from './account.js?v=20261212224437';
+import { noJudge } from './pointmeta.js?v=20261212224437';
+import { skillOf } from '../engine/skill.js?v=20261212224437';
 
 const KEY = 'ac:want';
 const list = () => { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch { return []; } };
@@ -30,7 +31,8 @@ const label = on => LIVE
         : `${bell(false)}<span><b>이 장소가 갈 만해지면 알림 받기</b><small>오늘·내일·모레 중 '가능' 이상이 되면 알려 드립니다.</small></span>`)
   : (on ? `${bell(true)}<span><b>알림 신청됨</b><small>알림 기능이 나오면 이 장소부터 켜 드립니다. 다시 누르면 취소됩니다.</small></span>`
         : `${bell(false)}<span><b>이 장소가 갈 만해지면 알림 받기</b><small>준비 중입니다. 원하시면 눌러 두세요.</small></span>`);
-const title = () => (LIVE ? '갈 만해지면 알림 받기' : '갈 만해지면 알림 받기(준비 중)');
+// 제한구역(12-12): 종도 똑같이. 판정이 없는 동안은 울리지 않고, 제한이 풀린 뒤 갈 만해지면 알림
+const title = p => (p && noJudge(p) ? (LIVE ? '제한이 풀리고 갈 만해지면 알림 받기' : '제한이 풀리고 갈 만해지면 알림 받기(준비 중)') : LIVE ? '갈 만해지면 알림 받기' : '갈 만해지면 알림 받기(준비 중)');
 export function notifyHtml(p) {
   if (!ok(p)) return '';
   const on = isOn(p.id);
@@ -40,12 +42,12 @@ export function notifyHtml(p) {
 export function bellBtn(p) {
   if (!ok(p)) return '';
   const on = isOn(p.id);
-  return `<button type="button" class="pa pa-bell${on ? ' on' : ''}" data-want="${String(p.id).replace(/"/g, '')}" aria-pressed="${on}" aria-label="${title()}" title="${title()}">${bell(on)}</button>`;
+  return `<button type="button" class="pa pa-bell${on ? ' on' : ''}" data-want="${String(p.id).replace(/"/g, '')}" aria-pressed="${on}" aria-label="${title(p)}" title="${title(p)}">${bell(on)}</button>`;
 }
 const toast = (msg, ms = 2600) => { const t = document.createElement('div'); t.className = 'share-toast'; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), ms); };
 function paintBtn(b, on) {
   b.classList.toggle('on', on); b.setAttribute('aria-pressed', on);
-  if (b.classList.contains('pa-bell')) { b.innerHTML = bell(on); b.setAttribute('aria-label', title()); b.title = title(); } else b.innerHTML = label(on);
+  if (b.classList.contains('pa-bell')) b.innerHTML = bell(on); else b.innerHTML = label(on);   // 제목(제한구역이면 '제한이 풀리고…')은 그릴 때 정한 것 그대로
 }
 const paint = (id, on) => document.querySelectorAll(`[data-want="${CSS.escape(id)}"]`).forEach(b => paintBtn(b, on));
 // 지금 보고 있는 종목: 주소(#/detail/장소/종목, #/map/p/장소/종목)에 있으면 그것, 아니면 이 장소의 첫 종목
