@@ -54,7 +54,7 @@ img{max-width:180px;max-height:140px;border-radius:8px;margin:4px 6px 0 0;vertic
   <div id="sumbody"><p class="meta">불러오는 중…</p></div>
 </section>
 <section id="stats" hidden>
-  <div class="top"><h2>통계</h2><div class="seg" id="range"><button data-r="today">오늘</button><button data-r="yesterday">어제</button><button data-r="7">7일</button><button data-r="28" class="on">28일</button><button data-r="90">90일</button><button data-r="all">전체</button></div><span class="dr" title="날짜를 골라 보기"><input type="date" id="rf"> ~ <input type="date" id="rt"></span></div>
+  <div class="top"><h2>통계</h2><div class="seg" id="range"><button data-r="today">오늘</button><button data-r="yesterday">어제</button><button data-r="7">7일</button><button data-r="28" class="on">28일</button><button data-r="90">90일</button><button data-r="all">전체</button></div><span class="dr" title="날짜를 골라 보기"><input type="date" id="rf"> ~ <input type="date" id="rt"></span><label class="dr" title="12/12 이전은 시험·점검 흔적이 섞여 있어 기본으로 숨겨요"><input type="checkbox" id="showtest"> 시험 기간(12/11까지)도 보기</label></div>
   <div id="statbody"><p class="meta">불러오는 중…</p></div>
 </section>
 <section id="tips" hidden><div class="top"><h2>제보함</h2></div><div id="tipl" class="meta">불러오는 중…</div></section>
@@ -104,7 +104,11 @@ document.addEventListener('click', e => { const t = e.target.closest('[data-go]'
 
 // ── 자료: 하루 합계 행 → { 날짜: { 키: 수 } }
 const DAY = d => new Date(Date.now() + 9 * 3600e3 - d * 864e5).toISOString().slice(0, 10);
-let ROWS = [], CNT = {}, FIRST = DAY(0);
+let ROWS = [], CNT = {}, FIRST = DAY(0), ALL = [];
+// 시험 기간(12-13): 공개 전 시험·점검 흔적이 섞인 날은 기본으로 숨긴다(지우지 않음, '시험 기간도 보기'로 다시 보임)
+const TEST_END = '2026-12-12';
+let SHOWTEST = (() => { try { return localStorage.getItem('st:showtest') === '1'; } catch { return false; } })();
+function applyTest() { ROWS = SHOWTEST || DEMO ? ALL : ALL.filter(r => r.day >= TEST_END); FIRST = ROWS.length ? ROWS[0].day : DAY(0); index(); }
 function demoRows() {
   const rows = [], ids = ['jukdo-yangyang', 'kurodake-daisetsu', 'anbandegi', 'moalboal', 'woljeong'], refs = ['google.com', 'search.naver.com', 'threads.net', 'direct', 'blog.naver.com', 'instagram.com', 'surfline.com'];
   for (let i = 120; i >= 0; i--) {
@@ -128,7 +132,7 @@ function demoRows() {
 async function loadAll() {
   try {
     const d = DEMO ? demoRows() : await api('stats?from=2026-01-01&days=30');
-    ROWS = d.rows || []; CNT = d.cnt || {}; FIRST = ROWS.length ? ROWS[0].day : DAY(0); index();
+    ALL = d.rows || []; CNT = d.cnt || {}; applyTest();
     await named; drawSummary(); drawStats();
   } catch (e) {
     const msg = e.status === 403
@@ -263,6 +267,7 @@ let VSEQ = 0;
 async function loadVisits(from, to, multi) {
   const box = $('#vtbody'), seq = ++VSEQ; if (!box) return;
   let v = [];
+  if (!SHOWTEST && from < TEST_END) from = TEST_END;
   try { v = DEMO ? [] : (await api(`visits?from=${from}&to=${to}`)).visits || []; } catch (e) { if (seq === VSEQ) box.innerHTML = `<p class="empty">불러오지 못했어요 ${esc(e.message)}</p>`; return; }
   if (seq !== VSEQ || !$('#vtbody')) return;
   if (!v.length) { box.innerHTML = '<p class="empty">아직 기록이 없어요. 이 기능은 12월 9일부터 쌓여요.</p>'; return; }
@@ -282,6 +287,7 @@ async function loadVisits(from, to, multi) {
   const pick = () => { let f = $('#rf').value, t = $('#rt').value || f; if (!f) f = t; if (!f) return; if (t < f) [f, t] = [t, f];
     CUSTOM = [ago(f), ago(t), f, t]; RANGE = 'custom'; document.querySelectorAll('#range button').forEach(x => x.classList.remove('on')); drawStats(); };
   ['#rf', '#rt'].forEach(q => { const el = $(q); if (el) { el.max = DAY(0); el.onchange = pick; } }); }
+{ const st = $('#showtest'); if (st) { st.checked = SHOWTEST; st.onchange = () => { SHOWTEST = st.checked; try { localStorage.setItem('st:showtest', SHOWTEST ? '1' : '0'); } catch { /* */ } applyTest(); drawSummary(); drawStats(); }; } }
 $('#range').onclick = e => { const b = e.target.closest('button'); if (!b) return; RANGE = b.dataset.r; $('#rf').value = $('#rt').value = ''; document.querySelectorAll('#range button').forEach(x => x.classList.toggle('on', x === b)); drawStats(); };
 
 // ── 선 그래프(이번 기간 실선·채움, 지난 기간 점선, 마우스·손가락으로 그날 숫자)
