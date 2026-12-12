@@ -2881,3 +2881,14 @@ html.al-lock, html.al-lock body { overflow: hidden; overscroll-behavior: none; }
 .al-pop, .al-wrap, .al-dim { touch-action: none; overscroll-behavior: none; }
 .al-sheet, .al-body { touch-action: pan-y; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
 .al-sheet .al-grid { touch-action: none; }
+/* 알림 창은 위아래로만(12-13 "옆으로 끌었더니 칸이 통째로 움직인다") */
+.al-panel, .al-body, .al-sheet { overflow-x: hidden; max-width: 100vw; }
+.al-body *, .al-sheet * { max-width: 100%; }
+.al-btab { table-layout: fixed; }
+.al-btab tbody th a, .al-btab tbody th small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* 긴 장소 이름이 목록 폭을 밀어 창 안이 옆으로 밀리던 것(12-13 폰 캡처): 칸 폭을 화면 안으로 묶고 이름은 … */
+.al-list, .al-notes { grid-template-columns: minmax(0, 1fr); }
+.al-list > li, .al-notes > li { min-width: 0; }
+.al-r1 { min-width: 0; }
+.al-r1 a { flex: 1 1 auto; }
+.al-sum { overflow-wrap: anywhere; }
