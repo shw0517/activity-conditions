@@ -1,6 +1,6 @@
 // 하루 기본 날씨(판정과 별개로 보여 주는 값): 하늘 모양·최고/최저 기온·비·눈·바람.
 // data 는 sources/openmeteo.js 가 돌려준 모양(times, offset, v.temp/wcode/cloud/rain/snow/wind).
-import { local } from './engine.js?v=20261213061405';
+import { local } from './engine.js?v=20261213061559';
 
 export const WX = {
   sun: { icon: 'sun', word: '맑음' },
@@ -88,7 +88,9 @@ export function extStrip(data, days, ico) {
 // 8~16일 경향 칸을 7일 판정 칸과 같은 줄에(점선, 판정 대신 날씨 한 단어). kind: 'detail' | 'card'
 export function extCells(data, days, ico, kind = 'detail') {
   const L = extDays(data, new Set((days || []).map(d => d.label.key)));
-  return L.map(d => {
+  // 판정 칸과 날씨 칸 사이에 이름표(12-13 평가: 단어가 판정에서 날씨로 바뀌는데 설명이 없었다)
+  const lab = L.length ? (kind === 'card' ? '<span class="ext-lab" title="7일 뒤로는 판정 없이 날씨 경향만 보여 드립니다"><b>여기부터</b><small>날씨만</small></span>' : '<div class="day ext-lab" title="7일 뒤로는 판정 없이 날씨 경향만 보여 드립니다"><b>여기부터</b><small>날씨 경향만<br>(판정 아님)</small></div>') : '';
+  return lab + L.map(d => {
     const day = `${d.label.m}/${d.label.d}`, tip = `${day} 경향(판정 아님) · ${d.trend} · 비 ${d.rain}mm · 바람 최대 ${d.wind}m/s`;
     return kind === 'card'
       ? `<span class="ext far" title="${tip}"><small>${day}</small>${wxCell(d, ico)}<i></i><b>${d.trend}</b></span>`
