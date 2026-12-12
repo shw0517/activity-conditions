@@ -1,21 +1,21 @@
 // 첫 화면: 지구본에서 장소를 고르고(찍기·지명·주소·좌표) → 확대 전환 → 판정 카드 → 자세히 보기.
 // 지도 스타일은 하나(positron)를 쓰고 다크는 색만 바꾼다(라이트·다크에서 글씨 배치가 같다).
-import { placeHit, placeTime, searchHit } from '../stats.js?v=20261213011749';
-import { notifyHtml, wireNotify, bellBtn } from './notify.js?v=20261213011749';
-import { dayWx, wxCell, extCells } from '../engine/wx.js?v=20261213011749';
-import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261213011749';
-import { skillInfo } from '../engine/skill.js?v=20261213011749';
-import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261213011749';
-import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261213011749';
-import { mediaOf, photoStrip, wirePhotos, askHtml, wireAsk } from './placemedia.js?v=20261213011749';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261213011749';
-import { startTour } from './tour.js?v=20261213011749';
-import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261213011749';
-import { metaPills, statusBanner, noJudge, inNogo, areaPolygon, placeActs, coordPop } from './pointmeta.js?v=20261213011749';
-import { likeBig, wireLike } from './like.js?v=20261213011749';
-import { cardReviews } from './together.js?v=20261213011749';
-import { mountAdvisory } from './advisory.js?v=20261213011749';
-import { nearOf, kmText, safetyGlobe, sfHit, sfOpen } from './safety.js?v=20261213011749';
+import { placeHit, placeTime, searchHit } from '../stats.js?v=20261213024258';
+import { notifyHtml, wireNotify, bellBtn } from './notify.js?v=20261213024258';
+import { dayWx, wxCell, extCells } from '../engine/wx.js?v=20261213024258';
+import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261213024258';
+import { skillInfo } from '../engine/skill.js?v=20261213024258';
+import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261213024258';
+import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261213024258';
+import { mediaOf, photoStrip, wirePhotos, askHtml, wireAsk } from './placemedia.js?v=20261213024258';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261213024258';
+import { startTour } from './tour.js?v=20261213024258';
+import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261213024258';
+import { metaPills, statusBanner, noJudge, inNogo, areaPolygon, placeActs, coordPop } from './pointmeta.js?v=20261213024258';
+import { likeBig, wireLike } from './like.js?v=20261213024258';
+import { cardReviews } from './together.js?v=20261213024258';
+import { mountAdvisory } from './advisory.js?v=20261213024258';
+import { nearOf, kmText, safetyGlobe, sfHit, sfOpen } from './safety.js?v=20261213024258';
 
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
@@ -131,8 +131,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
       </div>
       <button class="h2-reset" hidden aria-label="지구본으로 돌아가기" title="지구본으로"><span class="gl" aria-hidden="true"></span></button><button class="h2-locate" type="button" aria-label="내 위치로" title="내 위치로">${ico('crosshair-simple')}</button>
       <div class="h2-top"><a class="bar-chip" href="#/map/layers" title="광해·바다·구름 레이어 지도">${ico('stack')}<span>레이어</span></a>${topRight}</div>
-      <button class="h2-night" aria-pressed="false" title="광해 지도(밤 위성 불빛) 켜고 끄기">${ico('lightbulb')}<span>광해 지도</span></button><button class="h2-safe" type="button" aria-pressed="false" title="감압챔버·응급실 위치 켜고 끄기">${ico('first-aid')}<span>안전 시설</span></button>
-      <p class="h2-legend" aria-hidden="true"><i></i>밤 위성 불빛 · 밝을수록 광해, 어두운 곳의 보라 점이 별 사진 장소</p>
+      <a class="h2-layer" href="#/map/layers" title="광해·바다·구름 레이어 지도">${ico('stack')}<span>레이어</span></a><button class="h2-night" aria-pressed="false" title="광해 지도(밤 위성 불빛) 켜고 끄기">${ico('lightbulb')}<span>광해 지도</span></button><button class="h2-safe" type="button" aria-pressed="false" title="감압챔버·응급실 위치 켜고 끄기">${ico('first-aid')}<span>안전 시설</span></button>
       <aside class="h2-sheet" aria-live="polite" aria-label="고른 장소의 판정"><button class="h2-grip" aria-label="크게/작게"></button><div class="h2-body" id="h2sheet"></div></aside>
     </div>`;
   const $ = s => root.querySelector(s), app = $('.h2');
@@ -253,9 +252,10 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
   // 종목에 따라 바뀌는 지도: 별 사진이면 밤의 지구
   // 밤 지구본(밤 위성 불빛 + 보라 점): 별 사진 하나만 골랐을 때 저절로. 섞어 고르면 보통 지구본이고 "밤 불빛" 단추로 켠다.
   // 광해 범례는 '언제 가요?' 버튼 바로 아래(PC·모바일)(제목 크기가 화면마다 달라 고정 위치면 겹친다)
-  const placeLegend = () => { const lg = $('.h2-legend'), h = $('.h2-hero'); if (!lg || !h) return; const t = h.offsetTop + h.offsetHeight + (innerWidth >= 760 ? 8 : 18); lg.style.top = `${t}px`; lg.style.transformOrigin = `0 ${h.offsetTop - t}px`;
+  // 광해 안내 줄은 뺐다(12-13 "거슬린다"). PC 검색·종목 묶음 자리 맞추기만 남김
+  const placeLegend = () => { const lg = $('.h2-legend'), h = $('.h2-hero'); if (!h) return; const t = h.offsetTop + h.offsetHeight + (innerWidth >= 760 ? 8 : 18); if (lg) { lg.style.top = `${t}px`; lg.style.transformOrigin = `0 ${h.offsetTop - t}px`; }
     // PC: 검색·종목 묶음은 범례 자리(켜져 있든 아니든)까지 비우고 그 아래에. 제목 줄이 길어져도 안 겹치게
-    if (innerWidth >= 760) { const ct = Math.max(300, t + (lg.offsetHeight || 31) + 12); app.style.setProperty('--ctl-top', `${ct}px`); app.style.setProperty('--ctl-origin', `0 ${h.offsetTop - ct}px`); }
+    if (innerWidth >= 760) { const ct = Math.max(300, t + (lg?.offsetHeight || 0) + 12); app.style.setProperty('--ctl-top', `${ct}px`); app.style.setProperty('--ctl-origin', `0 ${h.offsetTop - ct}px`); }
   };
   // 설명 줄은 무조건 한 줄, 제목 폭을 넘지 않게(넘으면 글씨를 줄인다). 윗줄도 같은 크기
   let fitBusy = false;
@@ -279,8 +279,11 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
       l.style.fontSize = e.style.fontSize = `${f}px`;
       if (f === 12 && w(l) > lim + 1) { l.style.whiteSpace = 'normal'; l.style.maxWidth = `${Math.round(room)}px`; }
     } };
+  // 모바일(12-13): 레이어 단추는 위쪽 바에서 빼서 오른쪽 단추 줄 맨 위(광해 지도 바로 위)에. 위쪽 바 오른쪽 구석은 알림 종 자리
+  function placeLayer() { const lb = $('.h2-layer'), nb = $('.h2-night'); if (!lb || !nb || innerWidth >= 760) return; const ar = app.getBoundingClientRect(), r = nb.getBoundingClientRect(); if (!r.width) return;
+    lb.style.top = `${Math.round(r.top - ar.top - lb.offsetHeight - 8)}px`; lb.style.right = `${Math.round(ar.right - r.right)}px`; }
   // 안전 시설 단추는 광해 지도 단추 바로 아래(그 단추 자리가 화면 크기마다 달라서 따라간다)
-  function placeSafe() { const sb = $('.h2-safe'); if (!sb) return; const ar = app.getBoundingClientRect(); let bot = 0, right = 12;   // 오른쪽 단추 줄(광해 지도·지구본·내 위치) 맨 아래에 붙인다
+  function placeSafe() { placeLayer(); const sb = $('.h2-safe'); if (!sb) return; const ar = app.getBoundingClientRect(); let bot = 0, right = 12;   // 오른쪽 단추 줄(광해 지도·지구본·내 위치) 맨 아래에 붙인다
     for (const e of app.querySelectorAll('.h2-night, .h2-reset, .h2-locate')) { const r = e.getBoundingClientRect(); if (!r.width || getComputedStyle(e).display === 'none' || r.left < ar.left + ar.width / 2) continue; if (r.bottom > bot) { bot = r.bottom; right = ar.right - r.right; } }
     if (!bot) return; sb.style.top = `${Math.round(bot - ar.top + 8)}px`; sb.style.right = `${Math.round(right)}px`; }
   // 지구본 단추(돌아가기)가 확대하면 새로 나타나므로, 오른쪽 단추가 보이고 숨을 때마다 안전 시설 단추 자리를 다시 잡는다(내 위치 단추를 덮던 것, 12-10)

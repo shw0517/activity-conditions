@@ -1,5 +1,6 @@
 import { json, bad, clean } from '../_lib.js';
 import { userOf, endSession, loginOn } from '../_auth.js';
+import { ensureAlertDb } from '../_alertdb.js';
 // 내 계정: 보기 · 설정 저장(내 장소·여권 국가·실력 기준 등) · 닉네임 · 계정 삭제
 const prefsOf = s => { try { const o = JSON.parse(s || '{}'); return o && typeof o === 'object' ? o : {}; } catch { return {}; } };
 
@@ -36,8 +37,11 @@ export async function onRequestPut({ request, env }) {
 export async function onRequestDelete({ request, env }) {
   const u = await userOf(request, env); if (!u) return bad('로그인이 필요합니다', 401);
   const db = env.DB;
+  await ensureAlertDb(env).catch(() => {});
   await db.batch([
     db.prepare('DELETE FROM alerts WHERE uid=?').bind(u.id),
+    db.prepare('DELETE FROM alert_prefs WHERE uid=?').bind(u.id),
+    db.prepare('DELETE FROM notes WHERE uid=?').bind(u.id),
     db.prepare('DELETE FROM push_subs WHERE uid=?').bind(u.id),
     db.prepare('DELETE FROM sessions WHERE uid=?').bind(u.id),
     db.prepare('UPDATE posts SET uid=NULL, nick=NULL, verified=0 WHERE uid=?').bind(u.id),
