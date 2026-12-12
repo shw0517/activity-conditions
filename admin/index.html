@@ -14,7 +14,7 @@ nav button.on{color:var(--fg);border-bottom-color:var(--ac);font-weight:650}nav 
 .badge{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--down);color:#fff;font-size:11px;margin-left:4px}.badge[hidden]{display:none}
 main{max-width:1100px;margin:0 auto;padding:20px 20px 60px}section[hidden]{display:none}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px;flex-wrap:wrap}.top h2{margin:0;font-size:20px}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}.seg button{border:0;background:none;color:var(--fg2);padding:6px 11px}.seg button.on{background:var(--ac2);color:var(--fg);font-weight:650}
+.dr{display:inline-flex;align-items:center;gap:4px;margin-left:8px;color:var(--fg2);font-size:13px}.dr input{background:none;border:1px solid var(--line);border-radius:8px;color:var(--fg);padding:5px 6px;font:inherit;color-scheme:dark}.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}.seg button{border:0;background:none;color:var(--fg2);padding:6px 11px}.seg button.on{background:var(--ac2);color:var(--fg);font-weight:650}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(122px,1fr));border-bottom:1px solid var(--line)}
 .tile{border:0;background:none;color:inherit;text-align:left;padding:14px 16px;border-bottom:3px solid transparent;border-right:1px solid var(--line)}
@@ -54,7 +54,7 @@ img{max-width:180px;max-height:140px;border-radius:8px;margin:4px 6px 0 0;vertic
   <div id="sumbody"><p class="meta">불러오는 중…</p></div>
 </section>
 <section id="stats" hidden>
-  <div class="top"><h2>통계</h2><div class="seg" id="range"><button data-r="today">오늘</button><button data-r="yesterday">어제</button><button data-r="7">7일</button><button data-r="28" class="on">28일</button><button data-r="90">90일</button><button data-r="all">전체</button></div></div>
+  <div class="top"><h2>통계</h2><div class="seg" id="range"><button data-r="today">오늘</button><button data-r="yesterday">어제</button><button data-r="7">7일</button><button data-r="28" class="on">28일</button><button data-r="90">90일</button><button data-r="all">전체</button></div><span class="dr" title="날짜를 골라 보기"><input type="date" id="rf"> ~ <input type="date" id="rt"></span></div>
   <div id="statbody"><p class="meta">불러오는 중…</p></div>
 </section>
 <section id="tips" hidden><div class="top"><h2>제보함</h2></div><div id="tipl" class="meta">불러오는 중…</div></section>
@@ -192,7 +192,7 @@ function drawSummary() {
 
 // ── 통계
 const RANGES = { today: [0, 0, '어제'], yesterday: [1, 1, '그제'], 7: [6, 0, '그 전 7일'], 28: [27, 0, '그 전 28일'], 90: [89, 0, '그 전 90일'], all: [null, 0, ''] };
-let RANGE = '28', METRIC = 'uv';
+let RANGE = '28', METRIC = 'uv', CUSTOM = null;   // CUSTOM: 날짜 고르기(12-13) [며칠 전 시작, 며칠 전 끝, 시작일, 끝일]
 const METRICS = [
   ['uv', '방문자', t => t.uv || 0],
   ['views', '페이지 열림', t => views(t)],
@@ -210,11 +210,12 @@ function checkPriority(t) {
   return rows.sort((a, b) => b[1] - a[1]);
 }
 function drawStats() {
-  let [a, b, prevLabel] = RANGES[RANGE];
+  let [a, b, prevLabel] = RANGE === 'custom' && CUSTOM ? [CUSTOM[0], CUSTOM[1], '그 전 같은 기간'] : RANGES[RANGE];
   if (a == null) a = Math.max(0, Math.round((Date.parse(DAY(0)) - Date.parse(FIRST)) / 864e5));
   const span = a - b + 1, cur = agg(a, b), prev = RANGE === 'all' ? null : agg(a + span, b + span), single = span === 1;
   const tiles = METRICS.map(([id, name, f, fmt]) => `<button class="tile ${id === METRIC ? 'on' : ''}" data-m="${id}"><small>${name}</small><b>${(fmt || nf)(f(cur))}</b>${prev ? delta(f(cur), f(prev), prevLabel) : '<span class="d">전체 기간</span>'}${id === 'go' && cur.spv ? ` <span class="d">· ${pc(cur.go, cur.spv)}% 이동</span>` : ''}</button>`).join('');
-  const sub = RANGE === 'today' ? '오늘' : RANGE === 'yesterday' ? '어제' : RANGE === 'all' ? '전체' : `최근 ${span}일`;
+  const md = d => `${+d.slice(5, 7)}/${+d.slice(8)}`;
+  const sub = RANGE === 'custom' && CUSTOM ? (CUSTOM[2] === CUSTOM[3] ? md(CUSTOM[2]) : `${md(CUSTOM[2])}~${md(CUSTOM[3])}`) : RANGE === 'today' ? '오늘' : RANGE === 'yesterday' ? '어제' : RANGE === 'all' ? '전체' : `최근 ${span}일`;
   const L = (id, title, rows, fmt) => { const max = Math.max(1, ...rows.map(r => r[1])), tot = rows.reduce((s, r) => s + r[1], 0);
     return `<div class="card list"><h3>${title}<span>${sub}</span></h3>${rows.length ? rows.slice(0, 10).map(([k, n]) => `<div class="row"><div class="bar" style="width:${Math.max(2, n / max * 100)}%"></div><span title="${esc(k)}">${esc(k)}</span>${fmt === 'none' ? '' : `<em>${(fmt || nf)(n)}${fmt === secs ? '' : `<small>${pc(n, tot)}%</small>`}</em>`}</div>`).join('') : '<p class="empty">아직 숫자가 없어요</p>'}</div>`; };
   const b2 = Object.fromEntries((CNT.boards || []).map(x => [x.board, x.n]));
@@ -276,7 +277,12 @@ async function loadVisits(from, to, multi) {
       <td>${r.ref && r.ref !== 'direct' ? esc(r.ref) : '직접'}${r.src ? `<small>?s=${esc(r.src)}</small>` : ''}</td>
       <td>${r.pages || 0}</td><td>${pl(r.places) || '–'}</td><td>${esc((r.qs || '').split('|').filter(Boolean).join(', ')) || '–'}</td><td>${secs(r.dur)}</td></tr>`; }).join('')}</tbody></table>`;
 }
-$('#range').onclick = e => { const b = e.target.closest('button'); if (!b) return; RANGE = b.dataset.r; document.querySelectorAll('#range button').forEach(x => x.classList.toggle('on', x === b)); drawStats(); };
+// 날짜 고르기: 시작·끝을 고르면 그 기간(하나만 고르면 그 하루)
+{ const ago = d => Math.max(0, Math.round((Date.parse(DAY(0)) - Date.parse(d)) / 864e5));
+  const pick = () => { let f = $('#rf').value, t = $('#rt').value || f; if (!f) f = t; if (!f) return; if (t < f) [f, t] = [t, f];
+    CUSTOM = [ago(f), ago(t), f, t]; RANGE = 'custom'; document.querySelectorAll('#range button').forEach(x => x.classList.remove('on')); drawStats(); };
+  ['#rf', '#rt'].forEach(q => { const el = $(q); if (el) { el.max = DAY(0); el.onchange = pick; } }); }
+$('#range').onclick = e => { const b = e.target.closest('button'); if (!b) return; RANGE = b.dataset.r; $('#rf').value = $('#rt').value = ''; document.querySelectorAll('#range button').forEach(x => x.classList.toggle('on', x === b)); drawStats(); };
 
 // ── 선 그래프(이번 기간 실선·채움, 지난 기간 점선, 마우스·손가락으로 그날 숫자)
 function chart(sel, pts, prev, o = {}) {
