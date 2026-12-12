@@ -2,11 +2,11 @@
 // - 오른쪽 위 종(모든 화면에 고정) → 오른쪽에서 덮는 알림 창: 받은 알림 · 걸어 둔 곳(지금 7일 판정 줄) · 주말 브리핑
 // - 장소의 종 단추 → 알림 설정 창: 받을 판정(여러 개) · 기간(앞으로 며칠 / 날짜 지정) · 요일 · 받는 방식
 // - 받는 시간·주말 브리핑은 사람마다 하나(알림 창에서)
-import { me, myAlerts, enablePush, pushState, isIOS, standalone } from './account.js?v=20261213024258';
-import { skillOf } from '../engine/skill.js?v=20261213024258';
-import { getTrip } from '../engine/climate.js?v=20261213024258';
-import { placeById } from '../places.js?v=20261213024258';
-import { activityById } from '../activities/index.js?v=20261213024258';
+import { me, myAlerts, enablePush, pushState, isIOS, standalone } from './account.js?v=20261213030517';
+import { skillOf } from '../engine/skill.js?v=20261213030517';
+import { getTrip } from '../engine/climate.js?v=20261213030517';
+import { placeById } from '../places.js?v=20261213030517';
+import { activityById } from '../activities/index.js?v=20261213030517';
 
 const T = s => (window.__tr || (x => x))(s);
 const ico = n => `<i class="ph ph-${n}" aria-hidden="true"></i>`;
@@ -22,6 +22,10 @@ const lvOf = a => (a.lv ? String(a.lv).split(',').map(Number) : (+a.lvl === 0 ? 
 const nameOf = id => placeById(id)?.name || id;
 const actShort = id => activityById(id)?.short || id;
 const hh = h => `${String(h).padStart(2, '0')}시`;
+const datesOf = a => (a.dates ? String(a.dates).split(',') : []);
+const addDays = (s, n) => { const d = new Date(`${s}T00:00`); d.setDate(d.getDate() + n); return ymd(d); };
+const tripDays = t => { if (!t?.from) return []; const out = []; for (let d = t.from; d <= (t.to || t.from) && out.length < 30; d = addDays(d, 1)) out.push(d); return out; };
+const nth = (t, d) => { const L = tripDays(t); const i = L.indexOf(d); return i < 0 ? '' : T(`${i + 1}일차`); };
 
 // 판정 7일(같은 엔진). 장소·종목마다 한 번만 받아 둔다
 const JC = new Map();
@@ -29,10 +33,12 @@ const judge7 = (pid, aid) => { const k = `${pid}|${aid}`; if (!JC.has(k)) JC.set
 const cell = (d, on = true) => `<span class="al-c" data-l="${d ? d.level : ''}"${on ? '' : ' data-off'} title="${d ? `${keyDate(d.key).getMonth() + 1}/${keyDate(d.key).getDate()} ${T(LV[d.level])}` : ''}"><small>${d ? `${keyDate(d.key).getDate()}` : ''}</small><i></i></span>`;
 
 // 걸어 둔 기준 한 줄 요약
-export function summary(a) {
-  const lv = lvOf(a).map(l => T(LV[l])).join('·');
-  const per = a.d_from ? `${md(a.d_from)}~${md(a.d_to)}` : T(`앞으로 ${a.ahead || 7}일`);
-  return [lv, per, a.days === 'weekend' ? T('주말만') : '', a.mode === 'daily' ? T('매일 아침') : T('바뀔 때만'), +a.paused ? T('멈춤') : ''].filter(Boolean).join(' · ');
+export function summary(a, trip = null) {
+  const lv = a.mode === 'all' ? '' : lvOf(a).map(l => T(LV[l])).join('·');
+  const ds = datesOf(a);
+  const dl = d => (trip && nth(trip, d)) || md(d);
+  const per = ds.length ? (ds.length > 3 ? `${ds.slice(0, 3).map(dl).join(', ')} ${T(`외 ${ds.length - 3}일`)}` : ds.map(dl).join(', ')) : a.d_from ? `${md(a.d_from)}~${md(a.d_to)}` : T(`앞으로 ${a.ahead || 7}일`);
+  return [per, lv, a.days === 'weekend' ? T('주말만') : '', a.mode === 'all' ? T('매일 그날 판정') : a.mode === 'daily' ? T('매일 아침') : T('바뀔 때만'), +a.paused ? T('멈춤') : ''].filter(Boolean).join(' · ');
 }
 
 // ---------- 오른쪽 위 종 ----------
@@ -114,14 +120,19 @@ async function paintInbox(body) {
 
 async function paintPlaces(body) {
   const { alerts = [], max = 20, prefs = {} } = await myAlerts(true);
+  const trip = getTrip(), tEnd = trip ? (trip.to || trip.from) : '';
+  const inTrip = a => trip && a.d_from && a.d_from >= trip.from && a.d_to <= tEnd;
+  alerts.sort((x, y) => (inTrip(y) ? 1 : 0) - (inTrip(x) ? 1 : 0));   // 여행 묶음을 위로
+  const nTrip = alerts.filter(inTrip).length;
   const row = a => `<li data-aid="${a.id}"><div class="al-r1"><a href="#/detail/${encodeURIComponent(a.place)}/${a.act}" data-noi18n>${esc(nameOf(a.place))}</a><small>${esc(T(actShort(a.act)))}</small><button type="button" class="linkish" data-edit="${a.id}">${T('바꾸기')}</button></div>
-      <p class="al-sum">${summary(a)}</p><div class="al-strip7" data-strip="${a.id}">${'<span class="al-c" data-l=""><small></small><i></i></span>'.repeat(7)}</div></li>`;
+      <p class="al-sum">${summary(a, inTrip(a) ? trip : null)}</p><div class="al-strip7" data-strip="${a.id}">${'<span class="al-c" data-l=""><small></small><i></i></span>'.repeat(7)}</div></li>`;
   const SHOW = 5;
   body.innerHTML = alerts.length
     ? `<p class="al-sub">${T(`걸어 둔 곳 ${alerts.length}/${max}`)} · ${T(`베타 기간에는 ${max}곳까지 무료입니다.`)}</p>
        <p class="al-legend"><span class="al-c" data-l="0"><i></i></span>${T('적합')}<span class="al-c" data-l="1"><i></i></span>${T('가능')}<span class="al-c" data-l="2"><i></i></span>${T('주의')}<span class="al-c" data-l="3"><i></i></span>${T('비권장')} · ${T('오늘부터 7일, 지금 판정')}</p>
-       <ul class="al-list">${alerts.slice(0, SHOW).map(row).join('')}</ul>
-       ${alerts.length > SHOW ? `<button type="button" class="al-more" data-more>${T(`${alerts.length - SHOW}곳 더 보기`)}</button><ul class="al-list" hidden data-rest>${alerts.slice(SHOW).map(row).join('')}</ul>` : ''}`
+       ${nTrip ? `<h3 class="al-gh">${ico('suitcase-rolling')}${T('여행')} ${md(trip.from)}~${md(tEnd)}</h3><ul class="al-list">${alerts.slice(0, nTrip).map(row).join('')}</ul>${alerts.length > nTrip ? `<h3 class="al-gh">${T('그 밖에')}</h3>` : ''}` : ''}
+       <ul class="al-list">${alerts.slice(nTrip, Math.max(SHOW, nTrip)).map(row).join('')}</ul>
+       ${alerts.length > Math.max(SHOW, nTrip) ? `<button type="button" class="al-more" data-more>${T(`${alerts.length - Math.max(SHOW, nTrip)}곳 더 보기`)}</button><ul class="al-list" hidden data-rest>${alerts.slice(Math.max(SHOW, nTrip)).map(row).join('')}</ul>` : ''}`
     : `<div class="al-empty">${ico('bell-simple')}<p>${T('아직 걸어 둔 곳이 없습니다.')}</p><small>${T('장소 카드나 상세 화면의 종 단추를 누르면 여기에 모입니다.')}</small></div>`;
   body.insertAdjacentHTML('beforeend', `<section class="al-set"><h3>${T('받는 시간')}</h3><label class="al-sel">${ico('clock')}<select data-hour>${[...Array(24)].map((_, h) => `<option value="${h}"${h === +prefs.hour ? ' selected' : ''}>${T(hh(h))}</option>`).join('')}</select></label>
     <small>${T('매일 이 시간쯤 한 번 판정해서 보냅니다. 걸어 둔 곳 모두 같은 시간입니다.')} (${esc(prefs.tz || tz())})</small></section>`);
@@ -132,8 +143,9 @@ async function paintPlaces(body) {
     const el = body.querySelector(`[data-strip="${a.id}"]`); if (!el) return;
     if (!r?.days?.length) { el.innerHTML = `<small class="al-na">${T(r?.none ? '지금은 판정이 없습니다' : '판정을 불러오지 못했습니다')}</small>`; return; }
     const lv = lvOf(a), t0 = keyDate(r.days[0].key);
-    const inWin = d => { const k = keyDate(d.key); if (a.d_from) return k >= new Date(`${a.d_from}T00:00`) && k <= new Date(`${a.d_to}T00:00`); return (k - t0) / 864e5 < (a.ahead || 7); };
-    el.innerHTML = r.days.slice(0, 7).map(d => cell(d, inWin(d) && lv.includes(d.level) && (a.days !== 'weekend' || [0, 6].includes(keyDate(d.key).getDay())))).join('');
+    const ds = new Set(datesOf(a));
+    const inWin = d => { const k = keyDate(d.key); if (ds.size) return ds.has(ymd(k)); if (a.d_from) return k >= new Date(`${a.d_from}T00:00`) && k <= new Date(`${a.d_to}T00:00`); return (k - t0) / 864e5 < (a.ahead || 7); };
+    el.innerHTML = r.days.slice(0, 7).map(d => cell(d, inWin(d) && (a.mode === 'all' || lv.includes(d.level)) && (a.days !== 'weekend' || [0, 6].includes(keyDate(d.key).getDay())))).join('');
   });
 }
 
@@ -182,7 +194,8 @@ export async function openSheet(p, act, a = null) {
   const trip = getTrip(), today = ymd(new Date());
   const st = {
     lv: a ? lvOf(a) : [0, 1], dates: !!a?.d_from, ahead: a?.ahead || 7,
-    from: a?.d_from || (trip && trip.from >= today ? trip.from : ''), to: a?.d_to || (trip && trip.from >= today ? (trip.to || trip.from) : ''),
+    picks: a ? (datesOf(a).length ? datesOf(a) : a.d_from ? tripDays({ from: a.d_from, to: a.d_to }) : []) : [],
+    cal: trip && (trip.to || trip.from) >= today ? 'trip' : 'cal',
     after: a?.after_end || 'stop', days: a?.days || 'all', mode: a?.mode || 'run', act,
   };
   document.querySelector('.al-pop')?.remove();
@@ -194,13 +207,14 @@ export async function openSheet(p, act, a = null) {
     ${acts.length > 1 ? `<section><h4>${T('종목')}</h4><div class="seg" data-g="act">${acts.map(x => `<button type="button" data-v="${x}">${esc(T(actShort(x)))}</button>`).join('')}</div></section>` : ''}
     <section><h4>${T('알림 받을 판정')}</h4><div class="al-lvs">${LV.map((l, i) => `<button type="button" class="al-lvb" data-lv="${i}"><span class="al-c" data-l="${i}"><i></i></span>${T(l)}</button>`).join('')}</div>
       <small data-lvnote></small></section>
-    <section><h4>${T('기간')}</h4><div class="seg" data-g="per"><button type="button" data-v="ahead">${T('앞으로 며칠')}</button><button type="button" data-v="dates">${T('날짜 지정')}</button></div>
+    <section><h4>${T('기간')}</h4><div class="seg" data-g="per"><button type="button" data-v="ahead">${T('앞으로 며칠')}</button><button type="button" data-v="dates">${T('날짜 고르기')}</button></div>
       <div data-pa><div class="al-pick" data-pick></div><small data-anote></small></div>
-      <div data-pd hidden><div class="al-dates"><label>${T('시작')}<input type="date" data-from min="${today}"></label><label>${T('끝')}<input type="date" data-to min="${today}"></label></div>
+      <div data-pd hidden>${trip && (trip.to || trip.from) >= today ? `<div class="seg sm" data-g="cal"><button type="button" data-v="trip">${T('여행 날짜')} ${md(trip.from)}~${md(trip.to || trip.from)}</button><button type="button" data-v="cal">${T('달력')}</button></div>` : ''}
+        <div class="al-grid" data-grid></div><small data-dnote></small>
         <div class="al-after"><span>${T('날짜가 끝나면')}</span><div class="seg sm" data-g="after"><button type="button" data-v="stop">${T('멈춤')}</button><button type="button" data-v="keep">${T('계속 받기')}</button></div></div>
         <small>${T('판정은 7일 앞까지 나옵니다. 먼 날짜는 7일 안으로 들어오는 날부터 알려 드립니다.')}</small></div></section>
     <section><h4>${T('요일')}</h4><div class="seg" data-g="days"><button type="button" data-v="all">${T('매일')}</button><button type="button" data-v="weekend">${T('주말만')}</button></div></section>
-    <section><h4>${T('받는 방식')}</h4><div class="seg" data-g="mode"><button type="button" data-v="run">${T('바뀔 때만')}</button><button type="button" data-v="daily">${T('매일 아침')}</button></div><small data-mnote></small></section>
+    <section><h4>${T('받는 방식')}</h4><div class="seg" data-g="mode"><button type="button" data-v="run">${T('바뀔 때만')}</button><button type="button" data-v="daily">${T('매일 아침')}</button><button type="button" data-v="all">${T('매일 그날 판정')}</button></div><small data-mnote></small></section>
     <p class="al-hint">${ico('clock')}<span>${T(`받는 시간 ${hh(prefs.hour ?? 7)}`)} · ${T('알림 창에서 바꿀 수 있습니다')}</span></p>
     <footer>${a ? `<button type="button" class="al-off" data-off>${T('알림 풀기')}</button>` : ''}<button type="button" class="go" data-save>${T(a ? '저장' : '알림 걸기')}</button></footer></div>`;
   document.body.appendChild(w);
@@ -226,12 +240,32 @@ export async function openSheet(p, act, a = null) {
     $('[data-lvnote]').textContent = st.lv.includes(3) ? T('비권장도 고르면 거의 매일 알림이 갈 수 있습니다.') : T('여러 개 고를 수 있습니다. 고른 판정인 날만 알려 드립니다.');
     seg('act', st.act); seg('per', st.dates ? 'dates' : 'ahead'); seg('after', st.after); seg('days', st.days); seg('mode', st.mode);
     $('[data-pa]').hidden = st.dates; $('[data-pd]').hidden = !st.dates;
-    $('[data-mnote]').textContent = st.mode === 'run' ? T('좋은 날이 이어지면 처음 한 번만 알리고, 새로 좋아지거나 나빠질 때만 다시 알립니다.') : T('고른 판정인 날이 있으면 매일 아침 한 번 요약해서 보냅니다.');
+    seg('cal', st.cal); paintGrid();
+    w.querySelector('.al-lvs').classList.toggle('dim', st.mode === 'all');
+    if (st.mode === 'all') $('[data-lvnote]').textContent = T('"매일 그날 판정"은 판정 단계와 상관없이 보냅니다.');
+    $('[data-mnote]').textContent = st.mode === 'all' ? T('고른 날의 판정을 좋든 나쁘든 매일 아침 보냅니다. 어제와 달라지면 같이 알려 드립니다.') : st.mode === 'run' ? T('좋은 날이 이어지면 처음 한 번만 알리고, 새로 좋아지거나 나빠질 때만 다시 알립니다.') : T('고른 판정인 날이 있으면 매일 아침 한 번 요약해서 보냅니다.');
     paintPick();
   };
-  $('[data-from]').value = st.from; $('[data-to]').value = st.to;
-  $('[data-from]').onchange = e => { st.from = e.target.value; if (!st.to || st.to < st.from) { st.to = st.from; $('[data-to]').value = st.to; } };
-  $('[data-to]').onchange = e => { st.to = e.target.value; };
+  // 날짜 칸: 누르면 하루씩 켜고 끔, 누른 채 끌면 지나간 날을 한꺼번에(첫 칸이 꺼져 있었으면 켜기, 켜져 있었으면 끄기). 손가락·마우스 같음
+  const gridDays = () => (st.cal === 'trip' ? tripDays(trip) : [...Array(28)].map((_, i) => addDays(today, i)));
+  const paintGrid = () => {
+    const L = gridDays(), g = $('[data-grid]');
+    g.innerHTML = L.map((d, i) => { const dt = new Date(`${d}T00:00`), x = days7?.find(y => ymd(keyDate(y.key)) === d), on = st.picks.includes(d), past = d < today;
+      return `<button type="button" class="al-gd${on ? ' on' : ''}" data-d="${d}" data-i="${i}" aria-pressed="${on}"${past ? ' disabled' : ''}><small>${st.cal === 'trip' ? T(`${i + 1}일차`) : i === 0 ? T('오늘') : T(WD[dt.getDay()])}</small><b>${st.cal === 'trip' || dt.getDate() === 1 || i === 0 ? `${dt.getMonth() + 1}/${dt.getDate()}` : dt.getDate()}</b><span class="al-c" data-l="${x ? x.level : ''}"><i></i></span></button>`; }).join('');
+    const n = st.picks.filter(d => d >= today).length, far = st.picks.filter(d => d > addDays(today, 6)).length;
+    $('[data-dnote]').textContent = n ? `${T(`${n}일 골랐습니다`)}${far ? ` · ${T('7일보다 먼 날은 7일 안으로 들어오면 알려 드립니다.')}` : ''}` : T('날짜를 누르거나, 누른 채 끌어서 여러 날을 고르세요.');
+  };
+  { const g = $('[data-grid]'); let drag = null;
+    const apply = i => { const L = gridDays(), lo = Math.min(drag.start, i), hi = Math.max(drag.start, i), set = new Set(drag.base);
+      L.slice(lo, hi + 1).filter(d => d >= today).forEach(d => (drag.on ? set.add(d) : set.delete(d))); st.picks = [...set].sort();
+      g.querySelectorAll('[data-d]').forEach(b => { const on = st.picks.includes(b.dataset.d); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); };
+    g.addEventListener('pointerdown', e => { const c = e.target.closest('[data-d]'); if (!c || c.disabled) return; e.preventDefault(); g.setPointerCapture?.(e.pointerId);
+      drag = { on: !st.picks.includes(c.dataset.d), start: +c.dataset.i, base: [...st.picks] }; apply(+c.dataset.i); });
+    g.addEventListener('pointermove', e => { if (!drag) return; const c = document.elementFromPoint(e.clientX, e.clientY)?.closest('[data-d]'); if (c && g.contains(c)) apply(+c.dataset.i); });
+    const end = () => { if (drag) { drag = null; paintGrid(); } };
+    g.addEventListener('pointerup', end); g.addEventListener('pointercancel', end);
+    g.addEventListener('click', e => e.preventDefault());
+  }
   w.querySelectorAll('[data-lv]').forEach(b => b.onclick = () => { const v = +b.dataset.lv; st.lv = st.lv.includes(v) ? st.lv.filter(x => x !== v) : [...st.lv, v].sort(); paint(); });
   w.querySelectorAll('[data-g] button').forEach(b => b.onclick = () => {
     const g = b.closest('[data-g]').dataset.g, v = b.dataset.v;
@@ -240,19 +274,20 @@ export async function openSheet(p, act, a = null) {
     paint();
   });
   paint();
-  judge7(p.id, st.act).then(r => { days7 = r?.days || null; if (document.body.contains(w)) paintPick(); });
+  judge7(p.id, st.act).then(r => { days7 = r?.days || null; if (document.body.contains(w)) { paintPick(); paintGrid(); } });
   $('[data-off]')?.addEventListener('click', async () => {
     await fetch(`/api/alerts?id=${a.id}`, { method: 'DELETE', credentials: 'same-origin' });
     await myAlerts(true); dispatchEvent(new Event('gonogo:alerts')); toast('알림을 풀었습니다'); close();
   });
   $('[data-save]').onclick = async e => {
     if (!st.lv.length) { toast('알림 받을 판정을 하나 이상 골라 주세요'); return; }
-    if (st.dates && (!st.from || !st.to)) { toast('시작과 끝 날짜를 골라 주세요'); return; }
+    const picks = st.picks.filter(d => d >= today);
+    if (st.dates && !picks.length) { toast('알림 받을 날짜를 골라 주세요'); return; }
     const btn = e.currentTarget; btn.disabled = true;
     try {
       let note = '';
       if ((await pushState()) !== 'on') { const r = await enablePush(); if (!r.ok) note = r.why; }
-      const body = { place: String(p.id), act: st.act, lv: st.lv, skill: skillOf(st.act), days: st.days, mode: st.mode, lang: window.__lang || 'ko', tz: tz(), ...(st.dates ? { d_from: st.from, d_to: st.to, after_end: st.after } : { ahead: st.ahead }) };
+      const body = { place: String(p.id), act: st.act, lv: st.lv, skill: skillOf(st.act), days: st.days, mode: st.mode, lang: window.__lang || 'ko', tz: tz(), ...(st.dates ? { dates: picks, after_end: st.after } : { ahead: st.ahead }) };
       if (a && a.act !== st.act) await fetch(`/api/alerts?id=${a.id}`, { method: 'DELETE', credentials: 'same-origin' });
       const res = await fetch('/api/alerts', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
       const j = await res.json().catch(() => ({}));

@@ -2859,3 +2859,14 @@ body.al-open .al-bell { visibility: hidden; }
   .al-pop { place-items: end center; padding: 0; }
   .al-sheet { width: 100%; border-radius: 18px 18px 0 0; max-height: 92dvh; padding-bottom: calc(14px + env(safe-area-inset-bottom)); }
 }
+/* 알림 날짜 칸(12-13): 누르기·누른 채 끌기 */
+.al-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; touch-action: none; user-select: none; -webkit-user-select: none; }
+.al-gd { display: grid; justify-items: center; gap: 3px; padding: 7px 0 8px; border-radius: 10px; border: 1px solid var(--line); color: var(--fg-3); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.al-gd small { font-size: 10px; white-space: nowrap; } .al-gd b { font-size: var(--fs-xs); color: var(--fg-2); } .al-gd .al-c { width: 64%; }
+.al-gd .al-c[data-l=""] i { background: transparent; border: 1px dashed var(--line-strong); height: 6px; }
+.al-gd.on { background: var(--accent-soft); border-color: var(--accent); } .al-gd.on b { color: var(--fg); font-weight: 750; } .al-gd.on small { color: var(--accent); }
+.al-gd:disabled { opacity: .35; cursor: default; }
+.al-sheet [data-pd] { display: grid; gap: 8px; } .al-sheet [data-pd][hidden] { display: none; }
+.al-lvs.dim { opacity: .4; pointer-events: none; }
+.al-gh { display: flex; align-items: center; gap: 6px; margin: 14px 0 8px; font-size: var(--fs-sm); color: var(--fg-2); }
+.al-gh .ph { color: var(--accent); }

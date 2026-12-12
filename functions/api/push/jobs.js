@@ -5,7 +5,7 @@ import { ensureAlertDb } from '../../_alertdb.js';
 export async function onRequestGet({ request, env }) {
   if (!cronOk(request, env)) return bad('no', 403);
   await ensureAlertDb(env);
-  const { results: alerts } = await env.DB.prepare('SELECT id, uid, place, act, lvl, lv, skill, days, mode, ahead, d_from, d_to, after_end, state, lang FROM alerts WHERE COALESCE(paused,0)=0').all();
+  const { results: alerts } = await env.DB.prepare('SELECT id, uid, place, act, lvl, lv, skill, days, mode, ahead, d_from, d_to, dates, after_end, state, lang FROM alerts WHERE COALESCE(paused,0)=0').all();
   const { results: prefs } = await env.DB.prepare('SELECT uid, hour, tz, brief, brief_dow, brief_hour, last_run, brief_last FROM alert_prefs').all();
   const { results: subs } = await env.DB.prepare('SELECT uid, endpoint, p256dh, auth FROM push_subs WHERE uid IN (SELECT DISTINCT uid FROM alerts)').all();
   return json({ alerts, prefs, subs });
@@ -18,7 +18,7 @@ export async function onRequestPost({ request, env }) {
   const db = env.DB, st = [];
   for (const s of (b.upd || []).slice(0, 5000)) {
     if (s.stop) st.push(db.prepare('UPDATE alerts SET paused=1, state=NULL WHERE id=?').bind(+s.id));
-    else if (s.keep) st.push(db.prepare('UPDATE alerts SET ahead=7, d_from=NULL, d_to=NULL, state=NULL WHERE id=?').bind(+s.id));
+    else if (s.keep) st.push(db.prepare('UPDATE alerts SET ahead=7, d_from=NULL, d_to=NULL, dates=NULL, state=NULL WHERE id=?').bind(+s.id));
     else st.push(db.prepare('UPDATE alerts SET state=?, last_sent=COALESCE(?, last_sent) WHERE id=?').bind(clean(JSON.stringify(s.state || {}), 4000), s.sent ? clean(s.sent, 10) : null, +s.id));
   }
   for (const r of (b.runs || []).slice(0, 5000)) {

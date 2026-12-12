@@ -1,6 +1,6 @@
 // 알림 기준(12-13) 표 준비: 처음 부르면 빠진 칸·표를 만든다(한 번 확인하면 이 워커가 살아 있는 동안 다시 안 본다)
 let ready = null;
-const COLS = [['lv', 'TEXT'], ['mode', 'TEXT'], ['ahead', 'INTEGER'], ['d_from', 'TEXT'], ['d_to', 'TEXT'], ['after_end', 'TEXT'], ['state', 'TEXT'], ['paused', 'INTEGER DEFAULT 0']];
+const COLS = [['lv', 'TEXT'], ['mode', 'TEXT'], ['ahead', 'INTEGER'], ['d_from', 'TEXT'], ['d_to', 'TEXT'], ['after_end', 'TEXT'], ['state', 'TEXT'], ['paused', 'INTEGER DEFAULT 0'], ['dates', 'TEXT']];
 export function ensureAlertDb(env) {
   if (!env.DB) return Promise.resolve();
   return (ready ||= (async () => {
