@@ -30514,5 +30514,49 @@
   "note": "칸데에서 출발, 하이캠프(약 3,600m)에서 새벽에 뷰포인트(약 4,200m)·베이스캠프(약 4,500m)를 다녀오는 길, 마차푸차레 정면 조망",
   "coord_src": "https://www.openstreetmap.org/?mlat=28.4600&mlon=83.8950 (Mardi Himal Base Camp (lower))",
   "src": "https://www.openstreetmap.org/?mlat=28.4600&mlon=83.8950 (Mardi Himal Base Camp (lower))"
+ },
+ {
+  "id": "phewa-peace-pagoda",
+  "name": "페와 호수 · 월드 피스 파고다 하이킹 (World Peace Pagoda)",
+  "aliases": [
+   "Phewa Lake",
+   "Fewa Lake",
+   "World Peace Pagoda",
+   "Shanti Stupa",
+   "Peace Pagoda Pokhara",
+   "페와 호수",
+   "페와호",
+   "평화의 탑",
+   "샨티 스투파"
+  ],
+  "region": "네팔",
+  "area": "간다키 · 포카라",
+  "lat": 28.201,
+  "lon": 83.9447,
+  "sea": false,
+  "kind": "point",
+  "radius_km": 0,
+  "acts": [
+   "hike"
+  ],
+  "acts_src": {
+   "hike": "https://www.theoutbound.com/nepal/canoeing/canoe-and-hike-to-the-world-peace-pagoda"
+  },
+  "tier": 1,
+  "tier_src": [
+   "https://www.theoutbound.com/nepal/canoeing/canoe-and-hike-to-the-world-peace-pagoda",
+   "https://www.experiencetravelgroup.com/destinations/nepal/experiences/peace-pagoda-hike",
+   "https://www.gonomad.com/?p=204003"
+  ],
+  "rules": [
+   {
+    "kind": "etiquette",
+    "text": "불교 탑이라 탑 둘레에서는 신발을 벗고 조용히 둘러봄(현지 안내 글, 출발 전 재확인)",
+    "src": "https://www.gonomad.com/?p=204003"
+   }
+  ],
+  "note": "레이크사이드에서 배로 호수를 건너 숲길로 약 1시간~1시간 반 오르면 탑(약 1,100m), 호수·포카라·안나푸르나 산군 조망. 반대편 길로 걸어 내려올 수도 있음",
+  "coord_src": "https://www.openstreetmap.org/way/596603713",
+  "src": "https://www.openstreetmap.org/way/596603713"
  }
 ]
