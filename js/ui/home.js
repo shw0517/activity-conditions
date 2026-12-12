@@ -1,22 +1,22 @@
 // 첫 화면: 지구본에서 장소를 고르고(찍기·지명·주소·좌표) → 확대 전환 → 판정 카드 → 자세히 보기.
 // 지도 스타일은 하나(positron)를 쓰고 다크는 색만 바꾼다(라이트·다크에서 글씨 배치가 같다).
-import { placeHit, placeTime, searchHit } from '../stats.js?v=20261213061117';
-import { placeMatch, regionMatch } from '../searchkey.js?v=20261213061117';
-import { notifyHtml, wireNotify, bellBtn } from './notify.js?v=20261213061117';
-import { dayWx, wxCell, extCells } from '../engine/wx.js?v=20261213061117';
-import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261213061117';
-import { skillInfo } from '../engine/skill.js?v=20261213061117';
-import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261213061117';
-import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261213061117';
-import { mediaOf, photoStrip, wirePhotos, askHtml, wireAsk } from './placemedia.js?v=20261213061117';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261213061117';
-import { startTour } from './tour.js?v=20261213061117';
-import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261213061117';
-import { metaPills, statusBanner, noJudge, inNogo, areaPolygon, placeActs, coordPop } from './pointmeta.js?v=20261213061117';
-import { likeBig, wireLike } from './like.js?v=20261213061117';
-import { cardReviews } from './together.js?v=20261213061117';
-import { mountAdvisory } from './advisory.js?v=20261213061117';
-import { nearOf, kmText, safetyGlobe, sfHit, sfOpen } from './safety.js?v=20261213061117';
+import { placeHit, placeTime, searchHit } from '../stats.js?v=20261213061405';
+import { placeMatch, regionMatch } from '../searchkey.js?v=20261213061405';
+import { notifyHtml, wireNotify, bellBtn } from './notify.js?v=20261213061405';
+import { dayWx, wxCell, extCells } from '../engine/wx.js?v=20261213061405';
+import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261213061405';
+import { skillInfo } from '../engine/skill.js?v=20261213061405';
+import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261213061405';
+import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261213061405';
+import { mediaOf, photoStrip, wirePhotos, askHtml, wireAsk } from './placemedia.js?v=20261213061405';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261213061405';
+import { startTour } from './tour.js?v=20261213061405';
+import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261213061405';
+import { metaPills, statusBanner, noJudge, inNogo, areaPolygon, placeActs, coordPop } from './pointmeta.js?v=20261213061405';
+import { likeBig, wireLike } from './like.js?v=20261213061405';
+import { cardReviews } from './together.js?v=20261213061405';
+import { mountAdvisory } from './advisory.js?v=20261213061405';
+import { nearOf, kmText, safetyGlobe, sfHit, sfOpen } from './safety.js?v=20261213061405';
 
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
@@ -376,7 +376,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
       map.addSource('spots', { type: 'geojson', data: spotsGeo() });
       const c = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#35d0c4';
       map.addLayer({ id: 'spots-glow', type: 'circle', source: 'spots', paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 1, 6, 8, 16], 'circle-color': c, 'circle-opacity': 0.2, 'circle-blur': 0.7 } });
-      map.addLayer({ id: 'spots', type: 'circle', source: 'spots', paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 1, 2.4, 8, 6.5], 'circle-color': c, 'circle-stroke-width': 1.2, 'circle-stroke-color': dark() ? '#05090d' : '#ffffff' } });
+      map.addLayer({ id: 'spots', type: 'circle', source: 'spots', paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 1, 2.4, 8, 6.5], 'circle-color': c, 'circle-stroke-width': dark() ? 1.2 : 1.5, 'circle-stroke-color': dark() ? '#05090d' : '#13232c' } });   // 라이트: 흰 테두리는 밝은 땅에 묻혀(12-13 평가) 진한 테두리로
       applyAct();
     });
     map.setPadding(homePad());
@@ -395,7 +395,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
       // 처음 모습으로: 위도·확대·기울기·방향을 처음 값으로(경도는 지금 그대로 두어 크게 휙 돌지 않게). flyTo는 중간에 줌이 출렁여서 easeTo
       map.stop(); const c0 = map.getCenter();
       map.easeTo({ center: [c0.lng, 24], zoom: homeZ(), pitch: 0, bearing: 0, padding: homePad(), duration: reduce() ? 0 : 1100, easing: easeIO });
-      map.once('moveend', () => { zoomUi(); spinning = !reduce(); spin(); });
+      map.once('moveend', () => { zoomUi(); spinning = !reduce() && !touched; spin(); });
     };
     map.on('load', () => { $('#h2map').classList.add('ready'); if (!initial?.place) spin(); });
     setTimeout(() => $('#h2map')?.classList.add('ready'), 6000);   // 느린 연결에서도 언젠가는 보이게
@@ -405,8 +405,8 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     // 지구본 밖(우주)인지: 화면 좌표가 지구본 원 바깥이면 true(확대해서 지구본이 화면을 채우면 항상 false)
     const inSpace = ev => { if (map.getZoom() >= 3) return false; const t = ev.touches?.[0] || ev, rc = box.getBoundingClientRect(), c = map.project(map.getCenter()), r = 512 * 2 ** map.getZoom() / (2 * Math.PI); return Math.hypot(t.clientX - rc.left - c.x, t.clientY - rc.top - c.y) > r * 0.97; };
     // 우주를 누르면: 회전도 안 멈추고, 두 번 눌러도 확대하지 않는다(지구본 위에서는 두 번 눌러 확대 그대로)
-    ['pointerdown', 'touchstart', 'mousedown'].forEach(ev => box.addEventListener(ev, e => { const sp = inSpace(e); if (sp) map.doubleClickZoom.disable(); else { map.doubleClickZoom.enable(); userBusy = true; pauseSpin(); } }, { passive: true, capture: true }));
-    box.addEventListener('wheel', () => { userBusy = true; pauseSpin(); }, { passive: true, capture: true });
+    ['pointerdown', 'touchstart', 'mousedown'].forEach(ev => box.addEventListener(ev, e => { const sp = inSpace(e); if (sp) map.doubleClickZoom.disable(); else { map.doubleClickZoom.enable(); touched = true; userBusy = true; pauseSpin(); } }, { passive: true, capture: true }));
+    box.addEventListener('wheel', () => { touched = true; userBusy = true; pauseSpin(); }, { passive: true, capture: true });
     ['pointerup', 'touchend', 'touchcancel', 'mouseup'].forEach(ev => addEventListener(ev, () => { userBusy = false; }, { passive: true }));
     // 점 누르기: 손가락 둘레(폰 22px, PC 14px) 안에 점이 있으면 빈 땅보다 점을 먼저 잡는다(가장 가까운 점)
     $('#h2map').__map = map;   // 점검용(작은 지도와 같은 방식)
@@ -433,7 +433,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     map.on('mouseleave', 'spots', () => (map.getCanvas().style.cursor = ''));
   }).catch(e => { $('#h2map').innerHTML = `<p class="err" style="padding:24px">${esc(e.message)}</p>`; });
   // 저절로 도는 지구본: 이어 붙인 easeTo 대신 프레임마다 조금씩 돌린다(사용자 조작과 부딪치지 않게, 조작 중·움직이는 중엔 쉼)
-  let spinRaf = 0, spinLast = 0, userBusy = false, parked = false;   // parked: 다른 화면에 가 있는 동안(지구본은 살려 두고 쉼)
+  let spinRaf = 0, spinLast = 0, userBusy = false, parked = false, touched = false;   // touched(12-13 평가): 한 번 손대면 저절로 돌기는 멈춘다(휠 확대 중 회전이 끼어들어 엉뚱한 곳으로 튀던 것)   // parked: 다른 화면에 가 있는 동안(지구본은 살려 두고 쉼)
   function spin() {
     if (spinRaf || destroyed || parked) return;
     const step = now => {
@@ -444,7 +444,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     };
     spinRaf = requestAnimationFrame(step);
   }
-  function pauseSpin() { spinning = false; clearTimeout(idleT); idleT = setTimeout(() => { if (state === 'globe' && !reduce() && !popup?.isOpen() && !userBusy) { spinning = true; spin(); } else if (state === 'globe') pauseSpin(); }, 6000); }
+  function pauseSpin() { spinning = false; clearTimeout(idleT); if (touched) return; idleT = setTimeout(() => { if (state === 'globe' && !reduce() && !popup?.isOpen() && !userBusy) { spinning = true; spin(); } else if (state === 'globe') pauseSpin(); }, 6000); }
   addEventListener('resize', onResize);
   function onResize() { if (!map || parked) return; map.setPadding(state === 'globe' ? homePad() : sheetPad()); }
 
@@ -528,12 +528,13 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     placeTime(null);   // 장소별 머문 시간: 지구본으로 돌아가면 끝
     req++; chosen = null; state = 'globe'; app.dataset.state = 'globe'; marker?.remove(); popup?.remove(); setStage(0, { pad: false });
     if (reduce()) map.jumpTo({ pitch: 0, bearing: 0, padding: homePad() }); else map.easeTo({ pitch: 0, bearing: 0, padding: homePad(), duration: 700, easing: easeIO });
-    map.once('moveend', () => { map.fire('zoomend'); spinning = !reduce(); spin(); });
+    map.once('moveend', () => { map.fire('zoomend'); spinning = !reduce() && !touched; spin(); });
   }
 
   // ---------- 판정 카드 ----------
   const head = p => `<header class="hs-head"><button class="hs-back" aria-label="뒤로" data-back>${ico('arrow-left')}</button><div class="hs-t has-co">${placeActs(p, { fav: fav ? `<button class="pa pa-fav ${fav.is(p.id) ? 'on' : ''}" data-hfav aria-pressed="${fav.is(p.id)}" aria-label="내 장소에 저장" title="내 장소에 저장">${ico('star')}</button>` : '', bell: bellBtn(p) })}<p class="eyebrow" data-co>${(() => { const reg = !!(p.id && !String(p.id).startsWith('pt:') && p.acts?.length); const L = reg ? ACTIVITIES.filter(a => fitsOne(a, p)) : acts; return L.length > 3 ? `${L.slice(0, 2).map(a => esc(a.short)).join(' · ')} 외 ${L.length - 2}개` : L.length > 1 ? L.map(a => esc(a.short)).join(' · ') : esc((L[0] || act).name); })()}${p.id && !String(p.id).startsWith('pt:') && p.acts?.length ? '' : `<em class="co">${p.lat.toFixed(3)}°, ${p.lon.toFixed(3)}°</em>`}</p><h2 data-co>${esc(p.name)}</h2>${coordPop(p)}<p class="sub">${esc([p.area, p.region].filter(Boolean).join(' · '))}${metaPills(p)}</p>${likeBig(p)}</div></header><div class="hs-ph" data-ph></div>`;
-  const skeleton = p => `${head(p)}<div class="hs-sk"><span></span><span></span><span></span></div>`;
+  // 판정을 불러오는 2~4초 동안 카드 모양 자리를 보여 준다(12-13 평가: 비어 보여 멈춘 줄 알았다)
+  const skeleton = p => `${head(p)}<div class="hs-sk" aria-busy="true"><b></b><i></i><div>${'<em></em>'.repeat(5)}</div><span></span><span></span></div>`;
   function render(p, r, single = false) {
     const box = $('#h2sheet');
     if (r.statusOnly) {   // 제한구역·중단 등: 판정은 없어도 상세(사진·이야기·날씨 값)로 가는 길은 다른 장소와 똑같이(12-11)

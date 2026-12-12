@@ -2904,3 +2904,24 @@ body.h2-searching .dock-fab { opacity: 0; pointer-events: none; }
   .bar .title { min-width: 0; container-type: inline-size; }
   @container (max-width: 110px) { .title h1, .title small { display: none; } }
 }
+/* 확대할 때 머리글(12-13 평가 "지명 글자와 겹치고, 폰 375에서 6.7px까지 줄어듦")
+   → 바탕을 반투명으로 깔아 지도 글자가 비치지 않게, 폰은 설명 두 줄을 접고 제목·날짜만 덜 줄인다(글씨 11px 아래로 안 감) */
+.h2.zoomed[data-state="globe"] .h2-hero { background: color-mix(in srgb, var(--bg) 82%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-radius: 16px; box-shadow: 0 0 0 10px color-mix(in srgb, var(--bg) 82%, transparent); }
+@media (max-width: 759px) {
+  .h2.zoomed[data-state="globe"] .h2-hero { transform: scale(.74); }
+  .h2.zoomed[data-state="globe"] .h2-hero .lede, .h2.zoomed[data-state="globe"] .h2-hero .eyebrow { display: none; }
+  .h2.zoomed[data-state="globe"] .h2-hero h1, .h2.zoomed[data-state="globe"] .h2-hero .lede, .h2.zoomed[data-state="globe"] .h2-hero .eyebrow { text-shadow: none; }
+}
+/* 판정 불러오는 동안 카드 모양 자리(12-13) */
+.hs-sk b, .hs-sk i, .hs-sk em { display: block; border-radius: 10px; background: linear-gradient(90deg, var(--line) 25%, var(--line-strong) 50%, var(--line) 75%) 0 0 / 300% 100%; animation: h2sh 1.2s linear infinite; }
+.hs-sk b { height: 34px; width: 55%; }
+.hs-sk i { height: 14px; width: 80%; }
+.hs-sk > div { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 4px 0; }
+.hs-sk em { height: 64px; }
+/* 지구본이 뜨기 전(12-13 평가 "폰에서 빈 화면"): 지구 자리에 은은한 원이 숨 쉬듯 */
+.h2 .h2-map:not(.ready)::before { content: ''; position: absolute; left: 50%; top: 52%; width: min(70vw, 420px); aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--accent) 18%, var(--surface-2)), var(--surface) 70%); box-shadow: 0 0 60px color-mix(in srgb, var(--accent) 12%, transparent); animation: h2globe 1.6s ease-in-out infinite alternate; pointer-events: none; }
+@keyframes h2globe { from { opacity: .35; } to { opacity: .8; } }
+@media (prefers-reduced-motion: reduce) { .h2 .h2-map:not(.ready)::before { animation: none; opacity: .5; } }
+/* 확대해 머리글이 줄어도 날짜 고르는 창은 원래 크기로(폰 375에서 너무 작던 것) */
+.h2.zoomed[data-state="globe"] .h2-when-pop { transform-origin: 0 0; transform: scale(1.47); }
+@media (max-width: 759px) { .h2.zoomed[data-state="globe"] .h2-when-pop { transform: scale(1.35); } }
