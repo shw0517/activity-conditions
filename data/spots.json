@@ -30419,5 +30419,100 @@
    "src": "https://trektajikistan.com/blog/wakhan-valley"
   },
   "src": "위키백과 보자이 굼바드 좌표 37.1333, 74.0(https://en.wikipedia.org/wiki/Bozai_Gumbad), 사르하드 36.9833, 73.45"
+ },
+ {
+  "id": "machapuchare",
+  "name": "마차푸차레 (Machapuchare)",
+  "aliases": [
+   "Machapuchare",
+   "Machhapuchhre",
+   "Machhapuchchhre",
+   "Fishtail",
+   "Fish Tail",
+   "피시테일",
+   "마차푸츠레",
+   "마차뿌차레"
+  ],
+  "region": "네팔",
+  "area": "간다키 · 안나푸르나 산군",
+  "lat": 28.495,
+  "lon": 83.9492,
+  "sea": false,
+  "kind": "point",
+  "radius_km": 0,
+  "acts": [
+   "hike"
+  ],
+  "acts_src": {
+   "hike": "https://www.himalayanclub.org/hj/20/5/machhapuchhare/"
+  },
+  "tier": 2,
+  "tier_src": [
+   "https://en.wikipedia.org/wiki/Machapuchare",
+   "https://explorersweb.com/mountains-climbed-just-once-or-not-at-all/"
+  ],
+  "rules": [
+   {
+    "kind": "entry",
+    "text": "네팔 정부가 1960년대부터 등반 허가를 내주지 않음(시바 신의 산으로 모시는 성산)",
+    "src": "https://nepalitimes.com/to-open-machapuchre-for-mountaineering-or-not"
+   }
+  ],
+  "status": {
+   "type": "banned",
+   "since": "1964",
+   "reason": "1957년 영국 원정대가 '정상은 밟지 않는다'는 조건으로 허가받아 정상 50m 아래에서 돌아섰고, 그 뒤 국왕 명령으로 등반이 막혔습니다. 현지 구룽족이 시바 신의 산으로 모십니다",
+   "src": "https://nepalitimes.com/to-open-machapuchre-for-mountaineering-or-not"
+  },
+  "note": "해발 6,993m, 공식 등정 기록이 없는 미답봉",
+  "coord_src": "https://www.wikidata.org/wiki/Q1051394",
+  "nogo": true,
+  "nogo_kind": "미답",
+  "hook": "포카라 어디서나 보이는 물고기 꼬리 봉우리, 신의 산이라 아무도 정상에 서지 않았습니다.",
+  "alt": {
+   "name": "마르디 히말 베이스캠프·안나푸르나 베이스캠프 트레킹",
+   "reason": "마르디 히말 능선은 마차푸차레를 정면으로, 안나푸르나 베이스캠프 길은 바로 아래를 지나며 봅니다",
+   "src": "https://gearjunkie.com/outdoor/how-to-hike-mardi-himal-nepal"
+  },
+  "src": "https://www.wikidata.org/wiki/Q1051394"
+ },
+ {
+  "id": "mardi-himal-base-camp",
+  "name": "마르디 히말 베이스캠프 트레킹 (Mardi Himal)",
+  "aliases": [
+   "Mardi Himal",
+   "Mardi Himal Base Camp",
+   "Mardi Himal Trek",
+   "마르디히말",
+   "마르디 히말 하이캠프"
+  ],
+  "region": "네팔",
+  "area": "간다키 · 포카라 북쪽",
+  "lat": 28.46,
+  "lon": 83.895,
+  "sea": false,
+  "kind": "point",
+  "radius_km": 0,
+  "acts": [
+   "hike"
+  ],
+  "acts_src": {
+   "hike": "https://gearjunkie.com/outdoor/how-to-hike-mardi-himal-nepal"
+  },
+  "tier": 2,
+  "tier_src": [
+   "https://gearjunkie.com/outdoor/how-to-hike-mardi-himal-nepal",
+   "https://stingynomads.com/mardi-himal-trek-itinerary-nepal/"
+  ],
+  "rules": [
+   {
+    "kind": "permit",
+    "text": "안나푸르나 보전지역(ACAP) 퍼밋 필요(여행사 글, 요금·TIMS 여부는 출발 전 재확인)",
+    "src": "https://www.nepalhikingteam.com/a-complete-guide-of-mardi-himal-trek"
+   }
+  ],
+  "note": "칸데에서 출발, 하이캠프(약 3,600m)에서 새벽에 뷰포인트(약 4,200m)·베이스캠프(약 4,500m)를 다녀오는 길, 마차푸차레 정면 조망",
+  "coord_src": "https://www.openstreetmap.org/?mlat=28.4600&mlon=83.8950 (Mardi Himal Base Camp (lower))",
+  "src": "https://www.openstreetmap.org/?mlat=28.4600&mlon=83.8950 (Mardi Himal Base Camp (lower))"
  }
 ]
