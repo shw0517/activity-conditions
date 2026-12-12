@@ -1,9 +1,9 @@
 // 계정·설정(12-11): 구글 로그인 · 닉네임 · 여권 국가 · 기본 실력 · 내 알림 · 이 기기 알림 · 로그아웃 · 계정 삭제.
 // 로그인은 선택이다. 안 해도 모든 판정·안전 정보는 그대로 쓴다(설정은 이 기기에만 저장).
 // 로그인하면 내 장소·여권 국가·실력 기준을 계정에 저장해 다른 기기에서도 같게 보이고, '갈 만해지면 알림'을 걸 수 있다.
-import { passport, openPassport } from './advisory.js?v=20261213004730';
-import { SKILLS, skillOf, setSkill } from '../engine/skill.js?v=20261213004730';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261213004730';
+import { passport, openPassport } from './advisory.js?v=20261213005550';
+import { SKILLS, skillOf, setSkill } from '../engine/skill.js?v=20261213005550';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261213005550';
 
 const T = s => (window.__tr || (x => x))(s);   // 확인 창·알림 창 글도 고른 언어로
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -116,11 +116,12 @@ export async function renderAccount(main, { icon, placeName = id => id, langs = 
   const pp = passport(), defSkill = (() => { const s = ACTIVITIES.map(a => skillOf(a.id)); return s.every(x => x === s[0]) ? s[0] : null; })();
   main.innerHTML = `
     <section class="panel ac-sec">
-      <h2>${icon(c.google && !u ? 'sign-in' : 'user-circle')}${c.google && !u ? '로그인' : '계정'}</h2>
+      <h2>${icon(c.google && !u ? 'sign-in' : 'user-circle')}${c.google && !u ? '로그인' : u ? '내 정보' : '계정'}${u ? `<button type="button" class="ac-logout" data-logout>${icon('sign-out')}로그아웃</button>` : ''}</h2>
       ${!c.google ? '<p class="ac-note">로그인은 준비 중입니다. 지금은 설정이 이 기기에만 저장됩니다.</p>'
         : !u ? `<p class="ac-note">로그인하지 않아도 판정·안전 정보는 모두 볼 수 있습니다. 로그인하면 내 장소와 설정이 기기를 바꿔도 남고, 갈 만해지면 알림을 받을 수 있습니다.</p><div class="ac-google"></div>`
         : `<div class="ac-row"><span>닉네임</span><b data-noi18n>${esc(u.nick || '정하지 않음')}</b><button type="button" class="linkish" data-nick>${u.nick ? '바꾸기' : '정하기'}</button></div>
-           <p class="ac-sub">글·후기에 이 닉네임이 표시됩니다. 로그인한 이메일은 공개하지 않습니다.</p>`}
+           <div class="ac-row"><span>계정</span><b class="ac-mail" data-noi18n>${icon('google-logo')}${esc(u.email || '')}</b></div>
+           <p class="ac-sub">글·후기에는 닉네임만 표시됩니다. 계정 이메일은 다른 사람에게 보이지 않습니다.</p>`}
     </section>
     <section class="panel ac-sec">
       <h2>${icon('sliders-horizontal')}설정</h2>
@@ -139,7 +140,7 @@ export async function renderAccount(main, { icon, placeName = id => id, langs = 
     ${c.google && u ? `<section class="panel ac-sec"><h2>${icon('bell-ringing')}알림</h2><div class="ac-push"></div><div class="ac-alerts"><p class="ac-msg">불러오는 중…</p></div></section>` : ''}
     <section class="ac-links">
       <a href="#/together/rules">${icon('shield-check')}이용 규칙 · 개인정보 처리방침</a>
-      ${u ? `<button type="button" class="linkish" data-logout>${icon('sign-out')}로그아웃</button><button type="button" class="linkish ac-danger" data-delete>${icon('trash')}계정 삭제</button>` : ''}
+      ${u ? `<button type="button" class="linkish ac-danger" data-delete>${icon('trash')}계정 삭제</button>` : ''}
     </section>`;
   const again = () => { onAuth?.(); return renderAccount(main, { icon, placeName, langs, themes, theme, setTheme, onAuth }); };
   if (c.google && !u) googleButton(main.querySelector('.ac-google'), { onDone: again });

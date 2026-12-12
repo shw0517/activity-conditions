@@ -2710,3 +2710,9 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .ac-nudge .ph:first-child { color: var(--accent); font-size: 20px; }
 .ac-nudge span { flex: 1; }
 .ac-nudge b { color: var(--accent); font-weight: 650; white-space: nowrap; }
+/* 내 정보(12-13): 제목 줄 오른쪽 끝 로그아웃, 닉네임·계정(구글 메일) 줄 */
+.ac-sec h2 .ac-logout { margin-left: auto; display: inline-flex; align-items: center; gap: 5px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line-strong); background: none; color: var(--fg-2); font: inherit; font-size: var(--fs-xs); font-weight: 600; cursor: pointer; }
+.ac-sec h2 .ac-logout .ph { color: inherit; font-size: 14px; }
+.ac-sec h2 .ac-logout:hover { color: var(--fg); border-color: var(--fg-3); }
+.ac-mail { display: inline-flex; align-items: center; gap: 6px; font-weight: 500 !important; color: var(--fg-2); }
+.ac-mail .ph { font-size: 15px; color: var(--fg-3); }
