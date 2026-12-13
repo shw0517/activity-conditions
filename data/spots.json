@@ -30558,5 +30558,65 @@
   "note": "레이크사이드에서 배로 호수를 건너 숲길로 약 1시간~1시간 반 오르면 탑(약 1,100m), 호수·포카라·안나푸르나 산군 조망. 반대편 길로 걸어 내려올 수도 있음",
   "coord_src": "https://www.openstreetmap.org/way/596603713",
   "src": "https://www.openstreetmap.org/way/596603713"
+ },
+ {
+  "id": "maya-bay",
+  "name": "마야베이 (Maya Bay)",
+  "aliases": [
+   "Maya Bay",
+   "Ao Maya",
+   "Maya Beach",
+   "อ่าวมาหยา",
+   "마야 베이",
+   "마야만",
+   "아오 마야",
+   "마야 비치",
+   "The Beach",
+   "더 비치"
+  ],
+  "region": "태국",
+  "area": "끄라비 · 피피레섬",
+  "lat": 7.67688,
+  "lon": 98.76617,
+  "sea": true,
+  "kind": "point",
+  "radius_km": 0,
+  "acts": [
+   "scuba"
+  ],
+  "acts_src": {
+   "scuba": "https://sawasdee-divers.com/krabi-dive-sites/phi-phi-islands-dive-sites"
+  },
+  "tier": 2,
+  "tier_src": [
+   "https://sawasdee-divers.com/krabi-dive-sites/phi-phi-islands-dive-sites",
+   "https://www.phuket101.net/diving-phi-phi-island"
+  ],
+  "rules": [
+   {
+    "kind": "season",
+    "text": "해마다 8월 1일~9월 30일 마야베이·로사마 만·로코 만을 닫음(산호·해변 회복과 남서 계절풍 안전, 2026년 관보)",
+    "src": "https://ratchakitcha.soc.go.th/documents/100162.pdf"
+   },
+   {
+    "kind": "entry",
+    "text": "만 안 수영 금지, 배는 만에 들어가지 못하고 뒤편 로사마 만 부두에 댐(2026년 2월 수영한 관광객 벌금, 최대 10만 바트)",
+    "src": "https://thethaiger.com/news/krabi/french-tourists-fined-maya-bay-swimming"
+   },
+   {
+    "kind": "permit",
+    "text": "국립공원 입장권은 2025년 10월부터 전자 티켓(미리 구매, 여권 지참)",
+    "src": "https://tatnews.org/2026/10/the-andaman-opens-its-doors-again/"
+   }
+  ],
+  "status": {
+   "type": "restricted",
+   "since": "2022",
+   "reason": "2018년 6월부터 3년 반 닫았다가 2022년 1월 다시 열었습니다. 지금은 해마다 8~9월에 닫고, 열린 기간에도 만 안에서는 수영할 수 없습니다. 스쿠버는 만 입구 바깥 벽(마야 코너·마야 월)에서 합니다.",
+   "src": "https://thethaiger.com/news/krabi/french-tourists-fined-maya-bay-swimming"
+  },
+  "note": "영화 「더 비치」(2000) 촬영지. 해변은 걸어서 보기만, 다이빙은 만 입구 양쪽 벽",
+  "coord_src": "https://www.wikidata.org/wiki/Q13024284",
+  "src": "https://www.wikidata.org/wiki/Q13024284"
  }
 ]
