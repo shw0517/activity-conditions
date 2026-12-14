@@ -20,7 +20,7 @@ export const noJudge = p => ['banned', 'closed', 'suspended'].includes(p?.status
 // '제한구역' 모음에 넣을지(12-11): 판정 안 하는 곳 중 장소 자료에 nogo:false 가 없는 곳(문 닫은 착륙장처럼 '명소'가 아닌 곳은 뺌)
 export const inNogo = p => noJudge(p) && p?.nogo !== false;
 // 판정 대신 맨 위에 고정해 보일 말(12-11 사용자와 정함): 아래 항목 값·색은 그대로 보여 준다
-export const lockOf = p => (!noJudge(p) ? '' : p?.nogoKind === '미답' ? '미답 · 아무도 오르지 못한 곳' : p?.nogoKind === '위험' ? '위험 · 갈 수 없는 곳' : p?.status?.type === 'restricted' ? '제한 · 허가 없이 갈 수 없음' : p?.status?.type === 'banned' ? '금지 · 들어갈 수 없음' : p?.status?.type === 'closed' ? '폐쇄 · 들어갈 수 없음' : p?.status?.type === 'suspended' ? '중단 · 지금은 갈 수 없음' : '여행 금지 권고 지역');
+export const lockOf = p => (!noJudge(p) ? '' : p?.status?.lock || (p?.nogoKind === '미답' ? '미답 · 아무도 오르지 못한 곳' : p?.nogoKind === '위험' ? '위험 · 갈 수 없는 곳' : p?.status?.type === 'restricted' ? '제한 · 허가 없이 갈 수 없음' : p?.status?.type === 'banned' ? '금지 · 들어갈 수 없음' : p?.status?.type === 'closed' ? '폐쇄 · 들어갈 수 없음' : p?.status?.type === 'suspended' ? '중단 · 지금은 갈 수 없음' : '여행 금지 권고 지역'));
 
 // 이름 옆 작은 표식들(등급·일대·대략 위치). 아무것도 없으면 빈 문자열.
 // 누르면 설명 카드가 뜨는 작은 표시(출처·위치·상태 공통 모양)
@@ -28,7 +28,7 @@ const infoPill = (cls, label, title, desc, link = '') => `<span class="mp-src ha
 export function metaPills(p) {
   if (!p) return '';
   const out = [];
-  if (p.status?.type) { const t = STATUS[p.status.type] || '확인 필요'; out.push(infoPill(`st st-${esc(p.status.type)}`, t, `상태: ${t}`, esc(p.status.reason || (p.status.type === 'restricted' ? '허가나 예약이 필요한 곳입니다.' : '지금은 할 수 없는 곳입니다.')), `<a href="#/sources/${encodeURIComponent(p.id)}">근거 보기 ›</a>`)); }
+  if (p.status?.type) { const t = p.status.lock?.split(' · ')[0] || STATUS[p.status.type] || '확인 필요'; out.push(infoPill(`st st-${esc(p.status.type)}`, t, `상태: ${t}`, esc(p.status.reason || (p.status.type === 'restricted' ? '허가나 예약이 필요한 곳입니다.' : '지금은 할 수 없는 곳입니다.')), `<a href="#/sources/${encodeURIComponent(p.id)}">근거 보기 ›</a>`)); }
   for (const k of p.srcKinds || []) out.push(srcPill(p, k));
   if (p.checked) { const [y, m, d] = String(p.checked).split('-'); out.push(infoPill('loc', `AI 확인 ${y}.${+m}.${+d}`, 'AI 확인 날짜', '웹 검색으로 운영·규정 정보를 다시 확인한 날입니다. 사람이 현장에서 확인한 것은 아닙니다.')); }
   if (p.kind === 'area') out.push(infoPill('loc', '일대', '위치: 일대', `정확한 한 점이 아니라 이 주변(반경 약 ${p.radius_km || 3}km)을 함께 부르는 곳입니다. 판정은 가운데 지점 날씨로 합니다.`));
@@ -40,7 +40,7 @@ const since = s => { if (!s) return ''; const [y, m] = String(s).split('-'); ret
 // 금지·폐업 같은 상태 안내(판정 자리 위에 따로 띄운다)
 export function statusBanner(st) {
   if (!st?.type) return '';
-  const t = STATUS[st.type] || '확인 필요', s = since(st.since);
+  const t = st.lock || STATUS[st.type] || '확인 필요', s = since(st.since);   // lock: 장소마다 고정 문구(하니파루 '스쿠버 금지 · 스노클링만')
   const msg = st.type === 'restricted' ? '허가·예약이 필요한 곳이에요. 판정은 날씨만 본 값이에요.' : '지금은 할 수 없는 곳이라 판정하지 않아요. 아래 날씨 값은 참고로만 보세요.';
   return `<div class="st-banner" data-type="${esc(st.type)}" role="note"><i class="ph ph-${st.type === 'restricted' ? 'warning' : 'prohibit'}" aria-hidden="true"></i><div><b>${t}${s ? ` · ${s}` : ''}</b><span>${esc(st.reason || '')}</span><small>${msg}${st.src ? ` <a href="${esc(st.src)}" target="_blank" rel="noopener">출처</a>` : ''}</small></div></div>`;
 }

@@ -3287,8 +3287,8 @@
   ],
   "region": "몰디브",
   "area": "바 환초",
-  "lat": 5.15,
-  "lon": 73.0,
+  "lat": 5.18274,
+  "lon": 73.13306,
   "sea": true,
   "acts": [
    "scuba"
@@ -3299,19 +3299,35 @@
   "rules": [
    {
     "kind": "diving",
-    "text": "프리다이빙·플래시·셀카봉 금지, 방문 45분 제한, 시즌 중 스쿠버 금지 여부 업체 확인",
-    "src": "https://www.cms.int/sites/default/files/publication/Elasmobranch%20Tourism_Factsheets_Hanifaru%20Bay.pdf"
+    "text": "스쿠버·수중 스쿠터 금지, 스노클링만 가능(2012년 규정)",
+    "src": "https://protectedareas.environment.gov.mv/storage/uploads/07YVgqVd/xhhgnlbm.pdf"
+   },
+   {
+    "kind": "permit",
+    "text": "출입 허가(토큰)를 업체·숙소가 미리 사서 데려감, 한 번 45분·한 번만 입장, 물속 최대 80명",
+    "src": "https://protectedareas.environment.gov.mv/storage/uploads/vgo0zDYZ/9knmcz6i.pdf"
    },
    {
     "kind": "entry",
-    "text": "업체가 입장 허가 필요, 인원 제한",
-    "src": "https://www.padi.com/dive-site/maldives/hanifaru-bay/"
+    "text": "환경청 인증 가이드 동행 필수(가이드 1명당 10명, 물이 거칠면 5명), 만타와 3m 이상 거리",
+    "src": "https://protectedareas.environment.gov.mv/storage/uploads/vgo0zDYZ/9knmcz6i.pdf"
+   },
+   {
+    "kind": "entry",
+    "text": "저녁 6시~아침 6시, 금요일 낮 12~2시, 하지 기간·라마단 첫날 출입 금지",
+    "src": "https://protectedareas.environment.gov.mv/storage/uploads/vgo0zDYZ/9knmcz6i.pdf"
    }
   ],
-  "note": "만타 집단 먹이 활동, 시즌 중엔 스노클링만",
-  "coord_src": "https://www.openstreetmap.org/?mlat=5.15&mlon=73.0#map=14/5.15/73.0 (ODbL, 좌표는 기억 기반 근사값이라 확인 필요)",
-  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
-  "src": "https://www.openstreetmap.org/?mlat=5.15&mlon=73.0#map=14/5.15/73.0 (ODbL, 좌표는 기억 기반 근사값이라 확인 필요)"
+  "note": "만타 집단 먹이 활동(5~11월, 절정 7~10월), 스노클링만 가능",
+  "coord_src": "https://www.openstreetmap.org/way/19879457",
+  "src": "https://protectedareas.environment.gov.mv/en/protected-areas/hanifaru-region",
+  "status": {
+   "type": "banned",
+   "since": "2012",
+   "lock": "스쿠버 금지 · 스노클링만",
+   "reason": "2012년 규정으로 만 안 스쿠버를 금지했습니다. 허가받은 업체의 인증 가이드와 함께 스노클링만 할 수 있고, 한 번에 45분, 물속에는 최대 80명까지입니다.",
+   "src": "https://protectedareas.environment.gov.mv/storage/uploads/07YVgqVd/xhhgnlbm.pdf"
+  }
  },
  {
   "id": "dahab-blue-hole",

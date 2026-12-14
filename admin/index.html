@@ -373,7 +373,7 @@ $('#ns').onclick = async () => {
   catch (e) { $('#nm').textContent = '실패: ' + e.message; }
 };
 // 이 기기 통계에서 빼기(앱과 같은 주소라 같은 기기 기록을 씀)
-const ns = () => { let on = false; try { on = localStorage.getItem('ac:nostat') === '1'; } catch { /* */ } $('#nostat').innerHTML = `<i class="ph ph-${on ? 'eye-slash' : 'eye'}"></i> 이 기기 ${on ? '통계에서 빠짐' : '통계에 포함'}`; $('#nostat').style.borderColor = on ? 'var(--ac)' : ''; };
+const ns = () => { let on = false; try { on = localStorage.getItem('ac:nostat') === '1'; } catch { /* */ } $('#nostat').innerHTML = on ? '<i class="ph ph-eye-slash"></i> 이 기기 빠짐 · <u>다시 세기</u>' : '<i class="ph ph-eye"></i> 이 기기도 세는 중 · <u>빼기</u>'; $('#nostat').style.borderColor = on ? 'var(--ac)' : '#e5484d'; $('#nostat').style.color = on ? '' : '#ff8a8d'; $('#nostat').title = on ? '지금 이 기기 방문은 통계에 안 들어갑니다. 누르면 다시 셉니다.' : '지금 이 기기 방문도 통계에 들어갑니다. 누르면 뺍니다.'; };   // 12-14: '통계에 포함'이 누를 단추처럼 읽혀 빠진 줄 알았던 일 → 지금 상태 · 누르면 할 일
 $('#nostat').onclick = () => { try { localStorage.setItem('ac:nostat', localStorage.getItem('ac:nostat') === '1' ? '0' : '1'); } catch { /* */ } ns(); };
 ns();
 addEventListener('hashchange', () => location.reload());
