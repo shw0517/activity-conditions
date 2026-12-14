@@ -3971,7 +3971,7 @@
  },
  {
   "id": "oludeniz-babadag",
-  "name": "욜루데니즈 바바다으",
+  "name": "외루데니즈 바바다으 (Ölüdeniz · Babadağ)",
   "aliases": [
    "Ölüdeniz",
    "Oludeniz",
@@ -3979,12 +3979,23 @@
    "Fethiye",
    "파라글라이딩 튀르키예",
    "페티예",
-   "블루라군"
+   "블루라군",
+   "욜루데니즈",
+   "욀뤼데니즈",
+   "외뤼데니즈",
+   "올루데니즈",
+   "외루데니즈",
+   "바바다으",
+   "바바닥",
+   "블루 라군",
+   "Blue Lagoon",
+   "Belcekız",
+   "벨제크즈 해변"
   ],
   "region": "튀르키예",
   "area": "페티예",
-  "lat": 36.533,
-  "lon": 29.15,
+  "lat": 36.53032,
+  "lon": 29.18093,
   "sea": false,
   "acts": [
    "paraglide"
@@ -3994,15 +4005,29 @@
   },
   "rules": [
    {
+    "kind": "safety",
+    "text": "승객을 태운 탠덤은 이륙장 지상풍이 25km/h를 넘으면 비행 금지(학생 단독은 15km/h), 빨간 깃발이 오르면 비행 금지",
+    "src": "https://shmfethiye.kapadokya.edu.tr/Fethiye-Babadag-Yeni-Yonerge-en.pdf"
+   },
+   {
+    "kind": "safety",
+    "text": "해 뜬 뒤부터 해 지기 전까지만, 마지막 이륙은 일몰 30분 전, 비·눈·안개 땐 금지",
+    "src": "https://shmfethiye.kapadokya.edu.tr/Fethiye-Babadag-Yeni-Yonerge-en.pdf"
+   },
+   {
+    "kind": "permit",
+    "text": "착륙은 벨제크즈 해변 지정 구역, 혼자 나는 외국인 조종사는 P3 이상 자격과 슬롯 서비스 센터 등록 필요",
+    "src": "https://shmfethiye.kapadokya.edu.tr/Fethiye-Babadag-Yeni-Yonerge-en.pdf"
+   },
+   {
     "kind": "entry",
-    "text": "약 1,700~2,000m 여러 이륙장 중 당일 바람에 맞춰 선택, 탠덤은 몸무게 100kg 상한 안내 있음",
+    "text": "1,700~1,965m 여러 이륙장 중 당일 바람에 맞춰 선택, 탠덤은 몸무게 100kg 상한 안내 있음",
     "src": "https://www.headout.com/outdoor-activities/fethiye-tandem-paragliding-flight-from-babadag-e-51723/"
    }
   ],
-  "note": "약 2,000m에서 블루라군 위를 날아 해변에 착륙",
-  "coord_src": "https://www.openstreetmap.org/#map=14/36.533/29.15 (ODbL, 근사)",
-  "coord_note": "좌표는 조사 값(근사). 출처 지도와 대조 전",
-  "src": "https://www.openstreetmap.org/#map=14/36.533/29.15 (ODbL, 근사)"
+  "note": "해발 1,969m 바바다으에서 뛰어 블루 라군 위를 날아 벨제크즈 해변에 착륙",
+  "coord_src": "https://www.wikidata.org/wiki/Q4837427",
+  "src": "https://www.wikidata.org/wiki/Q4837427"
  },
  {
   "id": "interlaken-beatenberg",
@@ -30001,7 +30026,7 @@
   "nogo_kind": "위험",
   "hook": "세계에서 두 곳뿐이라는 상승 기류의 활공장, 지금은 전쟁과 점령으로 갈 수 없습니다.",
   "alt": {
-   "name": "욜루데니즈 바바다으 (튀르키예)",
+   "name": "외루데니즈 바바다으 (튀르키예)",
    "id": "oludeniz-babadag",
    "why": "해발 약 2,000m에서 바다 위로 날아가는 세계적 패러글라이딩 명소입니다.",
    "src": "https://www.headout.com/outdoor-activities/fethiye-tandem-paragliding-flight-from-babadag-e-51723/"
