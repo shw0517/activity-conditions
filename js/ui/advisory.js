@@ -3,7 +3,7 @@
 // 기준 = 보는 사람의 '여권 국가'(설정·기기에 저장). 공식 경보를 내는 정부는 그 경보를, 안 내는 나라는 '공개 경보 없음' + 다른 나라 참고.
 // 여러 정부(3곳 이상)가 나라 전체를 최고 단계로 두면 판정 대신 정보만(noJudge 의 advStop).
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const BUILD = '20261215101804';   // tools/stamp.py 가 바꾼다
+const BUILD = '20261215101936';   // tools/stamp.py 가 바꾼다
 const icon = n => `<i class="ph ph-${n}" aria-hidden="true"></i>`;
 
 export const GOV = {
@@ -39,6 +39,7 @@ export function setPassport(cc) { try { localStorage.setItem('ac:passport', cc |
 
 const isoOf = (d, p) => d?.r?.[p.region] || null;
 // 여러 정부 공통 최고 단계(나라 전체): 3곳 이상
+const got = (d, g) => !!(d?.gov && (Array.isArray(d.gov) ? d.gov.includes(g) : d.gov[g]));   // 그 정부 자료를 오늘 받았는지
 export const stopCount = (d, iso) => Object.values(d?.c?.[iso] || {}).filter(v => v[0] === 4 && !v[1]).length;
 export async function markStops(places) {
   const d = await advisoryData(); if (!d) return;
@@ -84,9 +85,9 @@ export async function advisoryHtml(p) {
   } else if (mine && hi.length && gov !== iso) {   // 내 정부는 낮은 단계인데 다른 나라들은 경고(12-10: 띠가 사라져 여권을 못 바꾸던 것)
     out.push(band('gry', 'info', `${esc(GOV[gov].n)}: ${esc(lvTxt(gov, mine) || GOV[gov].lv[1])}${adjTag(d, iso, gov)}`,
       `<p>다른 나라 정부들은 더 높은 경보를 냈습니다. 참고하십시오.</p>${refRows(hi)}<p><a href="${esc(mine[2] || GOV[gov].src)}" target="_blank" rel="noopener">${esc(GOV[gov].n)} 안내 보기</a></p>${whose}`));
-  } else if (gov && !row[gov] && gov !== iso && hi.length) {   // 그 정부 자료를 아직 못 받음(한국 외교부: 공공데이터 활용신청 전)
+  } else if (gov && !row[gov] && gov !== iso && hi.length) {   // 그 정부 목록에 이 나라가 없음(자료를 받았으면 '경보 없음', 못 받았으면 '아직 못 받음')
     out.push(band('gry', 'info', `${esc(GOV[gov].n)} 경보는 공식 사이트에서 확인`,
-      `<p><span>${esc(GOV[gov].n)} 경보는 아직 자동으로 받아 오지 못합니다.</span> <a href="${esc(GOV[gov].src)}" target="_blank" rel="noopener">공식 사이트</a><span>에서 확인하십시오. 아래는 참고용 다른 나라 기준입니다.</span></p>${refRows(hi)}${whose}`));
+      `<p><span>${esc(GOV[gov].n)} ${got(d, gov) ? '공개 목록에는 이 나라 경보가 없습니다. 출발 전' : '경보는 아직 자동으로 받아 오지 못합니다.'}</span> <a href="${esc(GOV[gov].src)}" target="_blank" rel="noopener">공식 사이트</a><span>에서 확인하십시오. 아래는 참고용 다른 나라 기준입니다.</span></p>${refRows(hi)}${whose}`));
   } else if (pp && !gov && hi.length) {
     out.push(band('gry', 'info', `${esc(cname(pp))} 정부: 공개 여행경보 없음`,
       `<p>이 여권 국가 정부는 공개 여행경보를 내지 않습니다. 출발 전 자국 외교부·대사관에 확인하십시오. 아래는 참고용 다른 나라 기준입니다.</p>${refRows(hi)}${whose}`));
