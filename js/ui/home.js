@@ -1,22 +1,22 @@
 // 첫 화면: 지구본에서 장소를 고르고(찍기·지명·주소·좌표) → 확대 전환 → 판정 카드 → 자세히 보기.
 // 지도 스타일은 하나(positron)를 쓰고 다크는 색만 바꾼다(라이트·다크에서 글씨 배치가 같다).
-import { placeHit, placeTime, searchHit } from '../stats.js?v=20261215213903';
-import { placeMatch, regionMatch } from '../searchkey.js?v=20261215213903';
-import { notifyHtml, wireNotify, bellBtn } from './notify.js?v=20261215213903';
-import { dayWx, wxCell, extCells } from '../engine/wx.js?v=20261215213903';
-import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261215213903';
-import { skillInfo } from '../engine/skill.js?v=20261215213903';
-import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261215213903';
-import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261215213903';
-import { mediaOf, photoStrip, wirePhotos, askHtml, wireAsk } from './placemedia.js?v=20261215213903';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261215213903';
-import { startTour } from './tour.js?v=20261215213903';
-import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261215213903';
-import { metaPills, statusBanner, noJudge, inNogo, areaPolygon, placeActs, coordPop } from './pointmeta.js?v=20261215213903';
-import { likeBig, wireLike } from './like.js?v=20261215213903';
-import { cardReviews } from './together.js?v=20261215213903';
-import { mountAdvisory } from './advisory.js?v=20261215213903';
-import { nearOf, kmText, safetyGlobe, sfHit, sfOpen } from './safety.js?v=20261215213903';
+import { placeHit, placeTime, searchHit } from '../stats.js?v=20261215214810';
+import { placeMatch, regionMatch } from '../searchkey.js?v=20261215214810';
+import { notifyHtml, wireNotify, bellBtn } from './notify.js?v=20261215214810';
+import { dayWx, wxCell, extCells } from '../engine/wx.js?v=20261215214810';
+import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261215214810';
+import { skillInfo } from '../engine/skill.js?v=20261215214810';
+import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261215214810';
+import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261215214810';
+import { mediaOf, photoStrip, wirePhotos, askHtml, wireAsk } from './placemedia.js?v=20261215214810';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261215214810';
+import { startTour } from './tour.js?v=20261215214810';
+import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261215214810';
+import { metaPills, statusBanner, noJudge, inNogo, areaPolygon, placeActs, coordPop } from './pointmeta.js?v=20261215214810';
+import { likeBig, wireLike } from './like.js?v=20261215214810';
+import { cardReviews } from './together.js?v=20261215214810';
+import { mountAdvisory } from './advisory.js?v=20261215214810';
+import { nearOf, kmText, safetyGlobe, sfHit, sfOpen } from './safety.js?v=20261215214810';
 
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
@@ -258,7 +258,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
   // 광해 안내 줄은 뺐다(12-13 "거슬린다"). PC 검색·종목 묶음 자리 맞추기만 남김
   const placeLegend = () => { const lg = $('.h2-legend'), h = $('.h2-hero'); if (!h) return; const t = h.offsetTop + h.offsetHeight + (innerWidth >= 760 ? 8 : 18); if (lg) { lg.style.top = `${t}px`; lg.style.transformOrigin = `0 ${h.offsetTop - t}px`; }
     // PC: 검색·종목 묶음은 범례 자리(켜져 있든 아니든)까지 비우고 그 아래에. 제목 줄이 길어져도 안 겹치게
-    if (innerWidth >= 760) { const ct = Math.max(300, t + (lg?.offsetHeight || 0) + 12); app.style.setProperty('--ctl-top', `${ct}px`); app.style.setProperty('--ctl-origin', `0 ${h.offsetTop - ct}px`); }
+    if (innerWidth >= 760) { const ct = Math.max(170, t + (lg?.offsetHeight || 0) + 20); /* 12-15: 제목이 작아져서 최소 300 → 170(여행 날짜와 검색칸 사이가 벌어지던 것) */ app.style.setProperty('--ctl-top', `${ct}px`); app.style.setProperty('--ctl-origin', `0 ${h.offsetTop - ct}px`); }
   };
   // 설명 줄은 무조건 한 줄, 제목 폭을 넘지 않게(넘으면 글씨를 줄인다). 윗줄도 같은 크기
   let fitBusy = false;

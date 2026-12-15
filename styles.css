@@ -2733,9 +2733,13 @@ body.al-open .al-bell { visibility: hidden; }
 }
 @media (min-width: 760px) {
   .al-bell { top: calc(8px + env(safe-area-inset-top)); right: 16px; width: 46px; height: 44px; border-radius: 12px; }
-  .tabbar, body.is-home .tabbar { right: 70px; }
-  .bar .bar-r { right: calc(var(--tabw, 440px) + 78px); }
-  .bar { padding-right: calc(var(--tabw, 440px) + 182px); }
+  /* 위 메뉴는 오른쪽 끝(아래 지도 도구 판과 같은 16px)에 붙인다. 알림 종이 있을 때만(로그인) 종 자리 54px를 비운다(12-15) */
+  .tabbar, body.is-home .tabbar { right: 16px; }
+  body.has-bell .tabbar, body.has-bell.is-home .tabbar { right: 70px; }
+  .bar .bar-r { right: calc(var(--tabw, 440px) + 24px); }
+  .bar { padding-right: calc(var(--tabw, 440px) + 128px); }
+  body.has-bell .bar .bar-r { right: calc(var(--tabw, 440px) + 78px); }
+  body.has-bell .bar { padding-right: calc(var(--tabw, 440px) + 182px); }
 }
 
 .al-wrap { position: fixed; inset: 0; z-index: 180; }
@@ -3004,7 +3008,6 @@ html:not(.js) .pre-js, html:not(.js) .pre-skel, html.js .pre-nojs { display: non
   .h2-tools > * { position: relative; display: flex; align-items: center; gap: 8px; height: 40px; margin-top: -1px; padding: 0 14px 0 12px; border: 1px solid var(--line); background: var(--surface); color: var(--fg-2); font-size: var(--fs-sm); font-weight: 600; text-align: left; white-space: nowrap; text-decoration: none; transition: background .2s, color .2s; }
   .h2-tools > :first-child { margin-top: 0; border-radius: 12px 12px 0 0; }
   .h2-tools > :last-child { border-radius: 0 0 12px 12px; }
-  .h2-tool > span { max-width: 200px; overflow: hidden; text-overflow: ellipsis; }
   /* 지구본·내 위치: 세로 3줄 판 바로 아래 세로 두 개(66 + 판 118 + 12). 장소 고른 상태는 판이 빠지므로 원래 자리 */
   .h2[data-state="globe"] .h2-reset, .h2.zoomed[data-state="globe"] .h2-reset { top: 196px; right: 16px; left: auto; }
   .h2[data-state="globe"] .h2-locate { top: 248px; right: 16px; }
