@@ -475,7 +475,7 @@ figcaption { padding-right: 32px; }
 .book .inp input { border: 0; background: transparent; padding: 9px 0; border-radius: 0; font-size: var(--fs-md); font-weight: 600; }
 .book .tool-in { grid-template-columns: 1fr 1fr; }
 /* 지도 바탕: 라이트·다크·위성 모두 우주 */
-.map, .mapbox .map, .mapwrap .map { background: radial-gradient(1px 1px at 12% 22%, #fff9, transparent 60%), radial-gradient(1px 1px at 72% 14%, #fff8, transparent 60%), radial-gradient(1.2px 1.2px at 38% 68%, #fffa, transparent 60%), radial-gradient(1px 1px at 86% 58%, #fff7, transparent 60%), radial-gradient(1px 1px at 58% 88%, #fff8, transparent 60%), radial-gradient(1px 1px at 22% 82%, #fff6, transparent 60%), radial-gradient(1.3px 1.3px at 92% 30%, #fff9, transparent 60%), radial-gradient(ellipse at 50% 50%, #0b0b0b 0%, #05070d 70%) !important; }
+.map, .mapbox .map, .mapwrap .map { background: radial-gradient(1px 1px at 12% 22%, #fff9, transparent 60%), radial-gradient(1px 1px at 72% 14%, #fff8, transparent 60%), radial-gradient(1.2px 1.2px at 38% 68%, #fffa, transparent 60%), radial-gradient(1px 1px at 86% 58%, #fff7, transparent 60%), radial-gradient(1px 1px at 58% 88%, #fff8, transparent 60%), radial-gradient(1px 1px at 22% 82%, #fff6, transparent 60%), radial-gradient(1.3px 1.3px at 92% 30%, #fff9, transparent 60%), radial-gradient(ellipse at 50% 50%, #070707 0%, #05070d 70%) !important; }
 .maplibregl-canvas { background: transparent !important; }
 .map-ui.search { top: 56px; right: 56px; }
 .search.small { height: 40px; padding: 0 12px; box-shadow: var(--shadow); width: 100%; max-width: 360px; }

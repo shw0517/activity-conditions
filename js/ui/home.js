@@ -1,22 +1,22 @@
 // 첫 화면: 지구본에서 장소를 고르고(찍기·지명·주소·좌표) → 확대 전환 → 판정 카드 → 자세히 보기.
 // 지도 스타일은 하나(positron)를 쓰고 다크는 색만 바꾼다(라이트·다크에서 글씨 배치가 같다).
-import { placeHit, placeTime, searchHit } from '../stats.js?v=20261215202759';
-import { placeMatch, regionMatch } from '../searchkey.js?v=20261215202759';
-import { notifyHtml, wireNotify, bellBtn } from './notify.js?v=20261215202759';
-import { dayWx, wxCell, extCells } from '../engine/wx.js?v=20261215202759';
-import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261215202759';
-import { skillInfo } from '../engine/skill.js?v=20261215202759';
-import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261215202759';
-import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261215202759';
-import { mediaOf, photoStrip, wirePhotos, askHtml, wireAsk } from './placemedia.js?v=20261215202759';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261215202759';
-import { startTour } from './tour.js?v=20261215202759';
-import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261215202759';
-import { metaPills, statusBanner, noJudge, inNogo, areaPolygon, placeActs, coordPop } from './pointmeta.js?v=20261215202759';
-import { likeBig, wireLike } from './like.js?v=20261215202759';
-import { cardReviews } from './together.js?v=20261215202759';
-import { mountAdvisory } from './advisory.js?v=20261215202759';
-import { nearOf, kmText, safetyGlobe, sfHit, sfOpen } from './safety.js?v=20261215202759';
+import { placeHit, placeTime, searchHit } from '../stats.js?v=20261215210751';
+import { placeMatch, regionMatch } from '../searchkey.js?v=20261215210751';
+import { notifyHtml, wireNotify, bellBtn } from './notify.js?v=20261215210751';
+import { dayWx, wxCell, extCells } from '../engine/wx.js?v=20261215210751';
+import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261215210751';
+import { skillInfo } from '../engine/skill.js?v=20261215210751';
+import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261215210751';
+import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261215210751';
+import { mediaOf, photoStrip, wirePhotos, askHtml, wireAsk } from './placemedia.js?v=20261215210751';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261215210751';
+import { startTour } from './tour.js?v=20261215210751';
+import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261215210751';
+import { metaPills, statusBanner, noJudge, inNogo, areaPolygon, placeActs, coordPop } from './pointmeta.js?v=20261215210751';
+import { likeBig, wireLike } from './like.js?v=20261215210751';
+import { cardReviews } from './together.js?v=20261215210751';
+import { mountAdvisory } from './advisory.js?v=20261215210751';
+import { nearOf, kmText, safetyGlobe, sfHit, sfOpen } from './safety.js?v=20261215210751';
 
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
@@ -45,7 +45,7 @@ const labelExpr = (kr => LBL ? ['coalesce', ['get', LBL], ['get', 'name:en'], ['
 function paint(map, dark) {
   const cc = map.getCenter(), kr = inKR(cc.lng, cc.lat); map.__kr = kr;
   const P = dark
-    ? { bg: '#141414', land: '#1c1c1c', park: '#1b201b', water: '#0f1113', road: '#2f2f2f', road2: '#262626', border: '#4a4a4a', text: '#c4c4c4', halo: '#141414', build: '#232323' }   // 12-15 다크 ② 중립 회색에 맞춤(남색 뺌)
+    ? { bg: '#1c1f22', land: '#2e3032', park: '#2c332c', water: '#1c1f22', road: '#44474a', road2: '#3a3d40', border: '#62666a', text: '#d0d0d0', halo: '#1c1f22', build: '#36383a' }   // 12-15 지구본이 우주 바탕(#070707)에 묻히지 않게 바다·땅을 한 단계씩 밝힘   // 12-15 다크 ② 중립 회색에 맞춤(남색 뺌)
     : { bg: '#eef2f0', land: '#e9eeec', park: '#dfe9e2', water: '#c9dbe3', road: '#ffffff', road2: '#f6f8f7', border: '#9aa9ad', text: '#2c3c43', halo: '#f7f9f8', build: '#dde3e1' };
   for (const l of map.getStyle().layers) {
     try {
@@ -60,7 +60,7 @@ function paint(map, dark) {
       }
     } catch { /* 스타일 층마다 속성이 달라도 넘어간다 */ }
   }
-  try { map.setSky(dark ? { 'sky-color': '#0b0b0b', 'horizon-color': '#4a4f53', 'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, 1, 5, 1, 7, 0] } : { 'sky-color': '#cfe0e6', 'horizon-color': '#ffffff', 'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, 1, 5, 1, 7, 0] }); } catch { /* */ }
+  try { map.setSky(dark ? { 'sky-color': '#070707', 'horizon-color': '#8a9298', 'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, 1, 5, 1, 7, 0] } : { 'sky-color': '#cfe0e6', 'horizon-color': '#ffffff', 'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, 1, 5, 1, 7, 0] }); } catch { /* */ }
 }
 
 // ---------- 판정 계산·글자 ----------
