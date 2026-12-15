@@ -2,11 +2,11 @@
 // - 오른쪽 위 종(모든 화면에 고정) → 오른쪽에서 덮는 알림 창: 받은 알림 · 걸어 둔 곳(지금 7일 판정 줄) · 주말 브리핑
 // - 장소의 종 단추 → 알림 설정 창: 받을 판정(여러 개) · 기간(예보 7일 / 달력) · 요일 · 받는 방식
 // - 받는 시간·주말 브리핑은 사람마다 하나(알림 창에서)
-import { me, myAlerts, enablePush, pushState, isIOS, standalone } from './account.js?v=20261215213508';
-import { skillOf } from '../engine/skill.js?v=20261215213508';
-import { getTrip } from '../engine/climate.js?v=20261215213508';
-import { placeById } from '../places.js?v=20261215213508';
-import { activityById } from '../activities/index.js?v=20261215213508';
+import { me, myAlerts, enablePush, pushState, isIOS, standalone } from './account.js?v=20261215213024';
+import { skillOf } from '../engine/skill.js?v=20261215213024';
+import { getTrip } from '../engine/climate.js?v=20261215213024';
+import { placeById } from '../places.js?v=20261215213024';
+import { activityById } from '../activities/index.js?v=20261215213024';
 
 const T = s => (window.__tr || (x => x))(s);
 const ico = n => `<i class="ph ph-${n}" aria-hidden="true"></i>`;
@@ -64,7 +64,7 @@ export function mountBell() {
   b.type = 'button'; b.className = 'al-bell'; b.title = T('알림');
   b.innerHTML = `${ico('bell')}<em aria-hidden="true"></em>`;
   b.onclick = () => openPanel();
-  document.body.appendChild(b); paintBell();
+  document.body.appendChild(b); document.body.classList.add('has-bell'); paintBell();   // has-bell: 폰 지구본 첫 화면에서 맨 윗줄 막대 끝 칸으로 붙인다(12-15)
   refreshBell();
   addEventListener('gonogo:alerts', refreshBell);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshBell(); });
