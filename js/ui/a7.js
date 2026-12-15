@@ -1,10 +1,10 @@
 /* 7안(12-16 사용자 확정) 공유 부품: 지도 카드(home.js)와 자세히 보기(app.js)가 같은 마크업을 쓴다.
    정답 시안: reports/GONOGO 디자인 시안 3차/만져보기 묶음/a7 (a7.js · detail.js). 모양은 styles.css 맨 끝 '7안' 묶음(.a7 안쪽).
    판정 부품(DJI) · 날짜 7칸 · 15일 달력 · 판정 근거 두 줄 · 한눈에 칸 · 시간별 판 · 사진 넘기기 · 아래 바 · QR. */
-import { local, hhmm, agreement, farLabel } from '../engine/engine.js?v=20261215234318';
-import { dayWx, extDays } from '../engine/wx.js?v=20261215234318';
-import { skillInfo } from '../engine/skill.js?v=20261215234318';
-import { easyFeels, easyAction } from './easy.js?v=20261215234318';
+import { local, hhmm, agreement, farLabel } from '../engine/engine.js?v=20261216042435';
+import { dayWx, extDays } from '../engine/wx.js?v=20261216042435';
+import { skillInfo } from '../engine/skill.js?v=20261216042435';
+import { easyFeels, easyAction } from './easy.js?v=20261216042435';
 
 export const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 export const ic = (n, c) => `<i class="ph ph-${n}${c ? ` ${c}` : ''}" aria-hidden="true"></i>`;
@@ -167,7 +167,7 @@ export function glanceHtml(a, p, data, h, day) {
   return `<div class="glance">${cells}</div><div class="gds">${det}</div>`;
 }
 /* 왜? 한 줄 */
-export function whyLine(a, h) { const k = keyItem(h); if (!k) return ''; const lt = limText(k, a); return `<p class="why-line num">왜? <b>${esc(k.label)} ${esc(fmtIt(k))}</b>${lt ? ` · ${esc(lt)}` : ''} · 칸을 누르면 막대와 숫자 풀이가 열립니다</p>`; }
+export function whyLine(a, h) { const k = keyItem(h); if (!k) return ''; const lt = limText(k, a); return `<p class="why-line num"><span>왜?</span> <b>${esc(k.label)} ${esc(fmtIt(k))}</b>${lt ? ` <span>· ${esc(lt)}</span>` : ''} <span>· 칸을 누르면 막대와 숫자 풀이가 열립니다</span></p>`; }
 export function sayLine(a, h, best, data) {
   const t = best && best.level < 3 ? `${hhmm(best.from, data.offset)}~${hhmm(best.to, data.offset)}` : null;
   try { return esc(easyAction(a, Math.max(0, Math.min(3, h.level)), t)); } catch { return ''; }
@@ -186,7 +186,7 @@ export function hourRow(a, data, day, hi) {
 export function hourPick(a, data, h) {
   const L = local(h.ms, data.offset), blk = h.blockedAt === 0;
   const parts = h.gates.map(g => g.items.length ? g.items.reduce((x, y) => (y.level > x.level ? y : x)) : null).filter(Boolean).slice(0, 4).map(it => `${esc(it.label)} ${esc(fmtIt(it))}`);
-  return `<b>${String(L.h).padStart(2, '0')}시 </b>${blk ? `<b class="v-bad">${esc(h.gates[0].name)} 관문에서 막힘</b>` : `<b class="${VC[h.level]}">${esc(a.verdicts[h.level])}</b>`} · ${parts.join(' · ')}`;
+  return `<b>${String(L.h).padStart(2, '0')}시 </b>${blk ? `<b class="v-bad">${esc(h.gates[0].name)} 관문에서 막힘</b>` : `<b class="${VC[h.level]}">${esc(a.verdicts[h.level])}</b>`}${parts.map(x => ` <span>· ${x}</span>`).join('')}`;
 }
 export const hourLegend = a => `<div class="legend">${a.verdicts.map((w, k) => `<span><i style="background:var(--${['ok', 'fair', 'warn', 'bad'][k]})"></i>${esc(w)}</span>`).join('')}<span><i class="blk"></i>${esc(a.gates[0].name)} 관문에서 막힘</span></div>`;
 
