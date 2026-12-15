@@ -1,22 +1,22 @@
 // 첫 화면: 지구본에서 장소를 고르고(찍기·지명·주소·좌표) → 확대 전환 → 판정 카드 → 자세히 보기.
 // 지도 스타일은 하나(positron)를 쓰고 다크는 색만 바꾼다(라이트·다크에서 글씨 배치가 같다).
-import { placeHit, placeTime, searchHit } from '../stats.js?v=20261215214810';
-import { placeMatch, regionMatch } from '../searchkey.js?v=20261215214810';
-import { notifyHtml, wireNotify, bellBtn } from './notify.js?v=20261215214810';
-import { dayWx, wxCell, extCells } from '../engine/wx.js?v=20261215214810';
-import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261215214810';
-import { skillInfo } from '../engine/skill.js?v=20261215214810';
-import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261215214810';
-import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261215214810';
-import { mediaOf, photoStrip, wirePhotos, askHtml, wireAsk } from './placemedia.js?v=20261215214810';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261215214810';
-import { startTour } from './tour.js?v=20261215214810';
-import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261215214810';
-import { metaPills, statusBanner, noJudge, inNogo, areaPolygon, placeActs, coordPop } from './pointmeta.js?v=20261215214810';
-import { likeBig, wireLike } from './like.js?v=20261215214810';
-import { cardReviews } from './together.js?v=20261215214810';
-import { mountAdvisory } from './advisory.js?v=20261215214810';
-import { nearOf, kmText, safetyGlobe, sfHit, sfOpen } from './safety.js?v=20261215214810';
+import { placeHit, placeTime, searchHit } from '../stats.js?v=20261215215548';
+import { placeMatch, regionMatch } from '../searchkey.js?v=20261215215548';
+import { notifyHtml, wireNotify, bellBtn } from './notify.js?v=20261215215548';
+import { dayWx, wxCell, extCells } from '../engine/wx.js?v=20261215215548';
+import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261215215548';
+import { skillInfo } from '../engine/skill.js?v=20261215215548';
+import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261215215548';
+import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261215215548';
+import { mediaOf, photoStrip, wirePhotos, askHtml, wireAsk } from './placemedia.js?v=20261215215548';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261215215548';
+import { startTour } from './tour.js?v=20261215215548';
+import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261215215548';
+import { metaPills, statusBanner, noJudge, inNogo, areaPolygon, placeActs, coordPop } from './pointmeta.js?v=20261215215548';
+import { likeBig, wireLike } from './like.js?v=20261215215548';
+import { cardReviews } from './together.js?v=20261215215548';
+import { mountAdvisory } from './advisory.js?v=20261215215548';
+import { nearOf, kmText, safetyGlobe, sfHit, sfOpen } from './safety.js?v=20261215215548';
 
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
@@ -127,7 +127,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     <div class="h2" data-state="globe">
       <div class="h2-map" id="h2map" aria-label="지구본. 끌어서 돌리고 눌러서 장소를 고릅니다"></div>
       <div class="h2-scrim" aria-hidden="true"></div>
-      <a class="h2-logo logo" href="#/map" aria-label="GONOGO"><svg class="logo-mk" viewBox="0 0 96 48" aria-hidden="true"><circle cx="24" cy="24" r="17" fill="var(--logo-go)"/><circle cx="70" cy="24" r="13.5" fill="none" stroke="var(--logo-no)" stroke-width="5"/></svg><b class="wm">G<i class="d"></i>N<i class="r"></i>G<i class="d"></i></b></a><section class="h2-hero"><p class="eyebrow"><span>01</span> 어디로 갈까요?</p><h1>액티비티 포인트 찾기</h1><p class="lede">날씨, 시기, 볼거리, 주의할 점까지 한번에 알아보기</p><div class="h2-when-wrap"><button type="button" class="h2-when" data-when aria-haspopup="dialog">${ico('calendar-blank')}<span>언제 가요?</span></button><div class="h2-when-pop" hidden role="dialog" aria-label="여행 날짜"><label>가는 날<input type="date" data-wf></label><label>오는 날<input type="date" data-wt></label><div class="row"><button type="button" data-wclear>이번 주로</button><button type="button" class="go" data-wok>적용</button></div><small>16일 넘게 남은 날짜는 예보가 아니라 지난 5년 기록으로 봐요.</small></div></div></section>
+      <a class="h2-logo logo" href="#/map" aria-label="GONOGO"><svg class="logo-mk" viewBox="0 0 96 48" aria-hidden="true"><circle cx="24" cy="24" r="17" fill="var(--logo-go)"/><circle cx="70" cy="24" r="13.5" fill="none" stroke="var(--logo-no)" stroke-width="5"/></svg><b class="wm">G<i class="d"></i>N<i class="r"></i>G<i class="d"></i></b></a><section class="h2-hero"><h1>액티비티 포인트 찾기</h1><p class="lede">날씨, 시기, 볼거리, 주의할 점까지 한번에 알아보기</p><div class="h2-when-wrap"><button type="button" class="h2-when" data-when aria-haspopup="dialog">${ico('calendar-blank')}<span>언제 가요?</span></button><div class="h2-when-pop" hidden role="dialog" aria-label="여행 날짜"><label>가는 날<input type="date" data-wf></label><label>오는 날<input type="date" data-wt></label><div class="row"><button type="button" data-wclear>이번 주로</button><button type="button" class="go" data-wok>적용</button></div><small>16일 넘게 남은 날짜는 예보가 아니라 지난 5년 기록으로 봐요.</small></div></div></section>
       <div class="h2-ctl">
         <form class="h2-search" role="search" autocomplete="off"><label>${ico('magnifying-glass')}<input id="h2q" type="search" enterkeyhint="search" placeholder="지명·주소·좌표 (예: 울진, 우도, 33.25 126.56)"></label><ul class="h2-res" id="h2res" hidden></ul></form>
         <nav class="h2-acts" aria-label="종목"></nav>
@@ -263,7 +263,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
   // 설명 줄은 무조건 한 줄, 제목 폭을 넘지 않게(넘으면 글씨를 줄인다). 윗줄도 같은 크기
   let fitBusy = false;
   const fitLede = () => { if (fitBusy) return; fitBusy = true; try { fitLede0(); } finally { fitBusy = false; } };
-  const fitLede0 = () => { const l = $('.h2-hero .lede'), t = $('.h2-hero h1'), e = $('.h2-hero .eyebrow'); if (!l || !t || app.classList.contains('zoomed')) return;   // 확대 중엔 묶음이 축소돼 있어 재지 않는다 l.style.fontSize = e.style.fontSize = t.style.fontSize = t.style.maxWidth = '';
+  const fitLede0 = () => { const l = $('.h2-hero .lede'), t = $('.h2-hero h1'); if (!l || !t || app.classList.contains('zoomed')) return;   // 확대 중엔 묶음이 축소돼 있어 재지 않는다 l.style.fontSize = e.style.fontSize = t.style.fontSize = t.style.maxWidth = '';
     const w = el => { const r = document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect().width; };
     // 제목도 한 줄: 오른쪽 단추(광해 지도 등)와 같은 높이에 걸치면 그 앞까지만 쓰고, 넘치면 글씨를 줄인다(언어마다 길이가 달라서)
     // 12-15: 폰은 제목 묶음 오른쪽(.h2-hero right)이 지구본·내 위치 단추 기둥 앞에서 끝나므로 묶음 폭이 곧 쓸 수 있는 폭
@@ -280,7 +280,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     const lim = room, lw = w(l), k = lim / lw;   // 12-15: 제목이 작아져서(폰 24px) 설명 줄은 제목 폭이 아니라 묶음 폭까지 쓴다
     if (k < 1) {   // 한 줄로 줄이되 12px 아래로는 안 줄인다. 그래도 길면(긴 언어) 두 줄로 접는다
       const f0 = parseFloat(getComputedStyle(l).fontSize), f = Math.max(12, Math.floor(f0 * k * 10) / 10);
-      l.style.fontSize = e.style.fontSize = `${f}px`;
+      l.style.fontSize = `${f}px`;
       if (f === 12 && w(l) > lim + 1) { l.style.whiteSpace = 'normal'; l.style.maxWidth = `${Math.round(room)}px`; }
     } };
   // 12-15: 날씨 지도·광해 지도·안전 시설은 .h2-top 안의 .h2-tools 묶음으로 옮겼다 → 예전 placeLayer/placeSafe(자바스크립트로 자리 잡기)는 뺐다.
