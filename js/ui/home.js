@@ -1,22 +1,22 @@
 // 첫 화면: 지구본에서 장소를 고르고(찍기·지명·주소·좌표) → 확대 전환 → 판정 카드 → 자세히 보기.
 // 지도 스타일은 하나(positron)를 쓰고 다크는 색만 바꾼다(라이트·다크에서 글씨 배치가 같다).
-import { placeHit, placeTime, searchHit } from '../stats.js?v=20261215200702';
-import { placeMatch, regionMatch } from '../searchkey.js?v=20261215200702';
-import { notifyHtml, wireNotify, bellBtn } from './notify.js?v=20261215200702';
-import { dayWx, wxCell, extCells } from '../engine/wx.js?v=20261215200702';
-import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261215200702';
-import { skillInfo } from '../engine/skill.js?v=20261215200702';
-import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261215200702';
-import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261215200702';
-import { mediaOf, photoStrip, wirePhotos, askHtml, wireAsk } from './placemedia.js?v=20261215200702';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261215200702';
-import { startTour } from './tour.js?v=20261215200702';
-import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261215200702';
-import { metaPills, statusBanner, noJudge, inNogo, areaPolygon, placeActs, coordPop } from './pointmeta.js?v=20261215200702';
-import { likeBig, wireLike } from './like.js?v=20261215200702';
-import { cardReviews } from './together.js?v=20261215200702';
-import { mountAdvisory } from './advisory.js?v=20261215200702';
-import { nearOf, kmText, safetyGlobe, sfHit, sfOpen } from './safety.js?v=20261215200702';
+import { placeHit, placeTime, searchHit } from '../stats.js?v=20261215202228';
+import { placeMatch, regionMatch } from '../searchkey.js?v=20261215202228';
+import { notifyHtml, wireNotify, bellBtn } from './notify.js?v=20261215202228';
+import { dayWx, wxCell, extCells } from '../engine/wx.js?v=20261215202228';
+import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261215202228';
+import { skillInfo } from '../engine/skill.js?v=20261215202228';
+import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261215202228';
+import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261215202228';
+import { mediaOf, photoStrip, wirePhotos, askHtml, wireAsk } from './placemedia.js?v=20261215202228';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261215202228';
+import { startTour } from './tour.js?v=20261215202228';
+import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261215202228';
+import { metaPills, statusBanner, noJudge, inNogo, areaPolygon, placeActs, coordPop } from './pointmeta.js?v=20261215202228';
+import { likeBig, wireLike } from './like.js?v=20261215202228';
+import { cardReviews } from './together.js?v=20261215202228';
+import { mountAdvisory } from './advisory.js?v=20261215202228';
+import { nearOf, kmText, safetyGlobe, sfHit, sfOpen } from './safety.js?v=20261215202228';
 
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
@@ -508,13 +508,13 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
       return acts.length > 1 ? { multi: acts.map(a => ({ a, r: judgeFrom(d, a, p) })), data: d } : judgeFrom(d, act, p); }).catch(e => ({ err: e.message }));
     const padNow = () => (wide() ? sheetPad() : { left: 0, top: 70, right: 0, bottom: (wasPlace ? stageH(keepStage) : PEEK) + 8 });
     const cam = { center: [p.lon, p.lat], zoom: p.custom ? (p.name === '고른 지점' ? 6.5 : 9.6) : 11, pitch: wide() ? 50 : 42, bearing: -14, padding: padNow() };
-    // 1단계: 줌인이 거의 끝날 때(70%) 카드가 살짝 나온다. 이미 카드가 떠 있으면(옆 장소로 옮김) 그 높이를 유지.
-    const peekAt = ms => { if (wasPlace) return; setTimeout(() => { if (my === req && !destroyed && stageNow < 2) setStage(1, { pad: false }); }, ms); };
+    // 이미 카드가 떠 있으면(옆 장소로 옮김) 그 높이를 유지.
+    const peekAt = () => {};   // 12-15: 이름만 살짝 보이는 단계 없앰(내용이 그려지면 바로 2단계)
     if (how === 'fly' && !reduce()) { peekAt(1800); map.flyTo({ ...cam, duration: 2600, curve: 1.6, easing: easeIO }); await new Promise(r => map.once('moveend', r)); }
     else if (how === 'none') { /* 종목만 바꿈: 지도는 그대로 */ }
     else if (how === 'hop' && !reduce() && km({ lat: map.getCenter().lat, lon: map.getCenter().lng }, p) > 250) { peekAt(1200); map.flyTo({ ...cam, duration: 1800, curve: 1.5, easing: easeIO }); await new Promise(r => map.once('moveend', r)); }
     else if (how === 'hop' && !reduce()) { peekAt(500); map.easeTo({ ...cam, zoom: map.getZoom() > 8 ? map.getZoom() : cam.zoom, duration: 900, easing: easeIO }); await new Promise(r => map.once('moveend', r)); }
-    else { map.jumpTo(cam); if (!wasPlace) setStage(1, { pad: false }); }
+    else { map.jumpTo(cam); }
     const r = await job;
     if (my !== req || destroyed) return;
     app.dataset.state = 'place';
@@ -669,8 +669,9 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     setTimeout(() => { location.hash = href; }, 520);
   }
   // ---------- 폰 카드 단계 ----------
-  // 0 = 닫힘(끝까지 내리면 선택 해제), 1 = 장소 이름까지(지도를 보며 다른 곳 고르기), 2 = 판정~날짜 줄(처음 열 때), 3 = 자세히 보기까지.
-  // 2와 3은 손잡이·머리를 끌어서 오간다. 카드는 장소를 닫기(← 또는 점 다시 누르기) 전엔 2보다 작아지지 않는다.
+  // 0 = 닫힘(끝까지 내리면 선택 해제), 1 = 장소 이름·칩·소개까지(지도를 보며 다른 곳 고르기), 2 = 사진~날짜 줄(처음 열 때).
+  // 12-15 사용자 지시로 두 단계만 둔다: 카드를 더 키우는 3단계는 없애고, 2단계 높이 그대로 카드 안에서 스크롤(스크롤 막대는 숨김).
+  // 장소를 열 때도 이름만 살짝 보이는 중간 단계 없이, 내용이 그려지면 바로 2단계로 올라온다.
   const sheet = $('.h2-sheet');
   let stageNow = 0;
   const PEEK = 118, TAB = 70;
@@ -678,47 +679,41 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
   const contentH = () => { const b = $('.h2-body'), l = b?.lastElementChild; if (!l) return 26;
     const pb = parseFloat(getComputedStyle(b).paddingBottom) || 0;
     return Math.round(l.getBoundingClientRect().bottom - b.getBoundingClientRect().top + b.scrollTop + pb) + 26; };
-  // 2 = 판정부터 날짜 줄까지 딱 맞게, 3 = 자세히 보기까지 내용 높이만큼(빈 칸 없이). 날짜 줄이 없는 카드(여러 종목·바다 아님 등)는 화면 반까지.
-  const fullH = () => Math.min(contentH(), innerHeight - TAB - 64);
-  const compactH = () => {
-    const body = $('.h2-body'), d = body?.querySelector('.hs-season') || body?.querySelector('.hs-days');
-    if (!d) return Math.min(contentH(), Math.round(innerHeight * 0.5));
-    const y = d.getBoundingClientRect().bottom - body.getBoundingClientRect().top + body.scrollTop;
-    return Math.min(fullH(), Math.round(y + 26 + 14));
-  };
+  // 2단계(12-15 사용자 지시, 첨7): 위에 지도가 조금(약 150px, 위 단추 줄 포함)만 남을 만큼 높이. 내용이 짧으면 내용만큼. 넘치는 건 카드 안 스크롤.
+  const compactH = () => Math.min(contentH(), innerHeight - TAB - 150);
   const nameH = () => {
     const body = $('.h2-body'), h = body?.querySelector('.hs-head');
     if (!h) return PEEK;
     return Math.round(h.getBoundingClientRect().bottom - body.getBoundingClientRect().top + body.scrollTop + 26 + 10);
   };
-  const stageH = n => n === 0 ? 0 : n === 1 ? nameH() : n === 2 ? compactH() : fullH();
+  const stageH = n => n === 0 ? 0 : n === 1 ? nameH() : compactH();
   const padTo = h => { if (!map || wide()) return; map.easeTo({ padding: { left: 0, top: 70, right: 0, bottom: h + 8 }, duration: reduce() ? 0 : 480, easing: easeIO }); };
   function setStage(n, { pad = true } = {}) {
     if (wide()) { stageNow = n; return; }
-    stageNow = n; app.dataset.stage = n;
-    if (n <= 2) { const b = $('.h2-body'); if (b) b.scrollTop = 0; }
+    n = Math.min(n, 2);
+    const changed = n !== stageNow; stageNow = n; app.dataset.stage = n;
+    if (changed || n <= 1) { const b = $('.h2-body'); if (b) b.scrollTop = 0; }   // 같은 단계에서 내용만 바뀔 땐 읽던 자리 유지
     const h = stageH(n); sheet.style.setProperty('--sh', `${h}px`);
     if (pad && n >= 1) padTo(Math.max(h, PEEK));
   }
-  const setTall = on => setStage(on ? 3 : 2);
-  // 끌기: 카드가 손가락을 그대로 따라가고, 놓으면 가장 가까운 단계로 붙는다(빠르게 튕기면 그 방향 다음 단계).
-  // 맨 아래(0)까지 내리면 카드가 사라지며 장소 선택이 풀린다. 1·2단계는 카드 어디서나, 3단계는 머리·손잡이 또는 안쪽이 맨 위일 때 아래로.
+    // 끌기: 카드가 손가락을 그대로 따라가고, 놓으면 가장 가까운 단계로 붙는다(빠르게 튕기면 그 방향 다음 단계).
+  // 맨 아래(0)까지 내리면 카드가 사라지며 장소 선택이 풀린다. 1단계는 카드 어디서나, 2단계는 머리·손잡이 또는 안쪽이 맨 위일 때 아래로(그 밖엔 카드 안 스크롤).
   let drag = null, dragMoved = false;
-  $('.h2-grip').onclick = () => { if (!dragMoved && state === 'place') setStage(stageNow >= 3 ? 2 : stageNow + 1); };
+  $('.h2-grip').onclick = () => { if (!dragMoved && state === 'place') setStage(stageNow >= 2 ? 1 : 2); };
   const dragStart = (x, y, extra) => { const t = performance.now(); drag = { x, y, h: sheet.offsetHeight, moved: false, ly: y, lt: t, v: 0, ...extra }; dragMoved = false; };
   function dragMove(y) {
     const dy = y - drag.y;
     if (!drag.moved) { if (Math.abs(dy) < 6) return; drag.moved = dragMoved = true; sheet.classList.add('dragging'); }
     const t = performance.now(); if (t > drag.lt) { drag.v = drag.v * 0.4 + ((y - drag.ly) / (t - drag.lt)) * 0.6; drag.ly = y; drag.lt = t; }
-    sheet.style.setProperty('--sh', `${Math.max(0, Math.min(stageH(3) + 24, drag.h - dy))}px`);
+    sheet.style.setProperty('--sh', `${Math.max(0, Math.min(stageH(2) + 24, drag.h - dy))}px`);
   }
   function dragEnd() {
     const d = drag; drag = null; if (!d?.moved) return;
     sheet.classList.remove('dragging');
-    const cur = sheet.offsetHeight, hs = [0, stageH(1), stageH(2), stageH(3)];
+    const cur = sheet.offsetHeight, hs = [0, stageH(1), stageH(2)];
     let i = hs.reduce((bi, h, k) => (Math.abs(h - cur) < Math.abs(hs[bi] - cur) ? k : bi), 0);
-    if (d.v > 0.5) { i = 0; for (let k = 3; k >= 0; k--) if (hs[k] < cur - 4) { i = k; break; } }        // 아래로 튕김
-    else if (d.v < -0.5) { i = 3; for (let k = 0; k <= 3; k++) if (hs[k] > cur + 4) { i = k; break; } }  // 위로 튕김
+    if (d.v > 0.5) { i = 0; for (let k = 2; k >= 0; k--) if (hs[k] < cur - 4) { i = k; break; } }        // 아래로 튕김
+    else if (d.v < -0.5) { i = 2; for (let k = 0; k <= 2; k++) if (hs[k] > cur + 4) { i = k; break; } }  // 위로 튕김
     if (i === 0) { sheet.style.setProperty('--sh', '0px'); back(); }
     else requestAnimationFrame(() => setStage(i));
     setTimeout(() => { dragMoved = false; }, 60);
@@ -727,7 +722,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
   // 손가락(폰)
   sheet.addEventListener('touchstart', e => {
     if (wide() || state !== 'place' || e.touches.length > 1 || e.target.closest('input')) return;
-    const head = !!e.target.closest('.h2-grip, .hs-head');
+    const head = !!e.target.closest(stageNow >= 2 ? '.h2-grip' : '.h2-grip, .hs-head');   // 2단계에선 머리를 밀어도 카드 안이 스크롤되게(끌기는 손잡이, 또는 맨 위에서 아래로)
     if (!head && !e.target.closest('.h2-body')) return;
     const t = e.touches[0]; dragStart(t.clientX, t.clientY, { touch: true, head, top: bodyEl().scrollTop <= 0 });
   }, { passive: true });
@@ -737,7 +732,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     const t = e.touches[0], dx = t.clientX - drag.x, dy = t.clientY - drag.y;
     if (!drag.moved) {
       if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 6) { drag = null; return; }                      // 가로(사진 줄 넘기기)는 그대로
-      if (stageNow >= 3 && !drag.head && !(drag.top && dy > 0 && bodyEl().scrollTop <= 0)) { if (Math.abs(dy) > 6) drag = null; return; }   // 안쪽 스크롤 우선
+      if (stageNow >= 2 && !drag.head && !(drag.top && dy > 0 && bodyEl().scrollTop <= 0)) { if (Math.abs(dy) > 6) drag = null; return; }   // 안쪽 스크롤 우선
     }
     e.preventDefault(); dragMove(t.clientY);
   }, { passive: false });
@@ -746,7 +741,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
   // 마우스(폰 크기로 줄인 PC 창)
   sheet.addEventListener('pointerdown', e => {
     if (e.pointerType === 'touch' || wide() || state !== 'place' || e.button > 0) return;
-    if (!e.target.closest('.h2-grip, .hs-head') && !(stageNow <= 2 && e.target.closest('.h2-body'))) return;
+    if (!e.target.closest('.h2-grip, .hs-head') && !(stageNow <= 1 && e.target.closest('.h2-body'))) return;
     if (e.target.closest('button:not(.h2-grip), a, input')) return;
     dragStart(e.clientX, e.clientY, { id: e.pointerId });
   });

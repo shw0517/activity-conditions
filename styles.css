@@ -13,18 +13,18 @@
   --shadow: 0 1px 2px rgb(16 28 34 / .08), 0 2px 8px rgb(16 28 34 / .06);
 }
 :root[data-theme="dark"] {
-  --bg: #080d13; --surface: #0f1720; --surface-2: #16212c; --glass: rgba(14, 20, 30, .86); --fg: #eef4f6; --fg-2: #b4c3ca; --fg-3: #7d909a;
-  --line: #1e2b36; --line-strong: #2f4150; --accent: #35d0c4; --accent-soft: #0f3433; --on-accent: #062224;
+  --bg: #131313; --surface: #1f1f1f; --surface-2: #2a2a2a; --glass: rgba(31, 31, 31, .9); --fg: #e8e8e8; --fg-2: #b0b0b0; --fg-3: #949494;   /* 12-15 다크 ② 중립 회색(파란 기 0) */
+  --line: #2e2e2e; --line-strong: #4a4a4a; --accent: #35d0c4; --accent-soft: #0f3433; --on-accent: #062224;
   --ok: #3ddc97; --fair: #e3cf5f; --warn: #ff9a3c; --bad: #ff5a5f;
-  --ok-bg: #0f2a22; --fair-bg: #2a2712; --warn-bg: #2f1e10; --bad-bg: #321417;
+  --ok-bg: #1d2b1c; --fair-bg: #31270f; --warn-bg: #352110; --bad-bg: #371a16;
   --shadow: 0 1px 3px rgb(0 0 0 / .5);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-  --bg: #080d13; --surface: #0f1720; --surface-2: #16212c; --glass: rgba(14, 20, 30, .86); --fg: #eef4f6; --fg-2: #b4c3ca; --fg-3: #7d909a;
-  --line: #1e2b36; --line-strong: #2f4150; --accent: #35d0c4; --accent-soft: #0f3433; --on-accent: #062224;
+  --bg: #131313; --surface: #1f1f1f; --surface-2: #2a2a2a; --glass: rgba(31, 31, 31, .9); --fg: #e8e8e8; --fg-2: #b0b0b0; --fg-3: #949494;   /* 12-15 다크 ② 중립 회색(파란 기 0) */
+  --line: #2e2e2e; --line-strong: #4a4a4a; --accent: #35d0c4; --accent-soft: #0f3433; --on-accent: #062224;
   --ok: #3ddc97; --fair: #e3cf5f; --warn: #ff9a3c; --bad: #ff5a5f;
-  --ok-bg: #0f2a22; --fair-bg: #2a2712; --warn-bg: #2f1e10; --bad-bg: #321417;
+  --ok-bg: #1d2b1c; --fair-bg: #31270f; --warn-bg: #352110; --bad-bg: #371a16;
   --shadow: 0 1px 3px rgb(0 0 0 / .5);
   }
 }
@@ -920,7 +920,7 @@ body.is-home #app { max-width: none; }
 
 /* 판정 카드: 폰은 아래 작은 카드(위로 펼침), 넓은 화면은 왼쪽 판 */
 .h2-sheet { position: absolute; z-index: 7; left: 8px; right: 8px; bottom: calc(70px + env(safe-area-inset-bottom)); max-height: calc(100dvh - 150px); background: var(--glass); border: 1px solid var(--line-strong); border-radius: 18px; backdrop-filter: blur(18px); transform: translateY(calc(100% + 90px)); transition: transform .7s var(--ease), max-height .45s var(--ease); display: flex; flex-direction: column; box-shadow: 0 -10px 40px rgb(0 0 0 / .28); overflow: hidden; }
-:root[data-theme="dark"] .h2-sheet, :root:not([data-theme="light"]) .h2-sheet { background: linear-gradient(180deg, rgba(20, 30, 44, .9), rgba(12, 18, 27, .92)); border-color: rgba(120, 170, 200, .22); box-shadow: 0 -10px 40px rgb(0 0 0 / .45), inset 0 1px 0 rgba(160, 220, 255, .08); }
+:root[data-theme="dark"] .h2-sheet, :root:not([data-theme="light"]) .h2-sheet { background: var(--surface); border-color: var(--line);   /* 12-15 남색 반투명 → ② 판 색 */ box-shadow: 0 -10px 40px rgb(0 0 0 / .45), inset 0 1px 0 rgba(255, 255, 255, .05); }
 @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .h2-sheet { background: var(--glass); border-color: var(--line-strong); } }
 :root[data-theme="light"] .h2-sheet { background: var(--glass); border-color: var(--line-strong); }
 .h2[data-state="flying"] .h2-sheet { transform: translateY(calc(100% - 96px)); }
@@ -1342,7 +1342,7 @@ html, body { overflow-x: clip; }
 .cmp-grid > .cmp-k { position: sticky; left: 0; z-index: 1; background: var(--surface); }
 main { grid-template-columns: minmax(0, 1fr); }
 
-/* 폰 카드 3단계: 높이(--sh)로 움직인다. 1 살짝 · 2 반 화면(넘치면 카드 안 스크롤) · 3 크게. 끌 때는 손가락을 그대로 따라간다. */
+/* 폰 카드 단계: 높이(--sh)로 움직인다. 1 이름·소개 · 2 사진~날짜 줄(넘치면 카드 안 스크롤). 끌 때는 손가락을 그대로 따라간다. */
 @media (max-width: 759px) {
   .h2-sheet { transform: none !important; height: var(--sh, 0px); max-height: none !important; transition: height .5s cubic-bezier(.22, 1, .36, 1), opacity .3s; }
   .h2[data-state="globe"] .h2-sheet { opacity: 0; pointer-events: none; }
@@ -1407,8 +1407,13 @@ button, a, [role="tab"], [role="radio"], .day, .hr { touch-action: manipulation;
 .h2:not([data-state="globe"]) .h2-top .bar-chip { opacity: 0; pointer-events: none; }
 /* PC: 지구본 화면은 메뉴(탭)가 오른쪽 위에 있어서 그 왼쪽에 붙인다 */
 @media (min-width: 760px) { .h2-top { top: 14px; right: 284px; height: 44px; align-items: center; } }
-/* 폰 카드 2단계: 판정~날짜 줄만. 안쪽 스크롤 없이 위로 밀면 3단계(가로 사진 줄은 그대로 넘김) */
-@media (max-width: 759px) { .h2[data-stage="1"] .h2-body, .h2[data-stage="2"] .h2-body { overflow: hidden; touch-action: pan-x; } }
+/* 폰 카드는 두 단계(12-15): 1단계는 안쪽 스크롤 없이 끌기만, 2단계는 높이 그대로 카드 안에서 스크롤. 스크롤 막대는 안 보이게 */
+@media (max-width: 759px) {
+  .h2[data-stage="1"] .h2-body { overflow: hidden; touch-action: pan-x; }
+  .h2[data-stage="2"] .h2-body { overflow-y: auto; touch-action: pan-x pan-y; scrollbar-width: none; }
+  .h2[data-stage="2"] .h2-body::-webkit-scrollbar { display: none; }
+  .h2[data-stage="2"] .h2-sheet .hs-head { touch-action: pan-x pan-y; }
+}
 
 /* 활동 화면: 사진이 타일에서 날아와 커지는 동안 제목도 사진 위 층에서 함께 떠오른다(전환이 끝난 뒤 늦게 뜨지 않게) */
 .mag-txt { view-transition-name: act-title; }
