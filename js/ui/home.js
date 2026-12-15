@@ -1,22 +1,22 @@
 // 첫 화면: 지구본에서 장소를 고르고(찍기·지명·주소·좌표) → 확대 전환 → 판정 카드 → 자세히 보기.
 // 지도 스타일은 하나(positron)를 쓰고 다크는 색만 바꾼다(라이트·다크에서 글씨 배치가 같다).
-import { placeHit, placeTime, searchHit } from '../stats.js?v=20261215202228';
-import { placeMatch, regionMatch } from '../searchkey.js?v=20261215202228';
-import { notifyHtml, wireNotify, bellBtn } from './notify.js?v=20261215202228';
-import { dayWx, wxCell, extCells } from '../engine/wx.js?v=20261215202228';
-import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261215202228';
-import { skillInfo } from '../engine/skill.js?v=20261215202228';
-import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261215202228';
-import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261215202228';
-import { mediaOf, photoStrip, wirePhotos, askHtml, wireAsk } from './placemedia.js?v=20261215202228';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261215202228';
-import { startTour } from './tour.js?v=20261215202228';
-import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261215202228';
-import { metaPills, statusBanner, noJudge, inNogo, areaPolygon, placeActs, coordPop } from './pointmeta.js?v=20261215202228';
-import { likeBig, wireLike } from './like.js?v=20261215202228';
-import { cardReviews } from './together.js?v=20261215202228';
-import { mountAdvisory } from './advisory.js?v=20261215202228';
-import { nearOf, kmText, safetyGlobe, sfHit, sfOpen } from './safety.js?v=20261215202228';
+import { placeHit, placeTime, searchHit } from '../stats.js?v=20261215202429';
+import { placeMatch, regionMatch } from '../searchkey.js?v=20261215202429';
+import { notifyHtml, wireNotify, bellBtn } from './notify.js?v=20261215202429';
+import { dayWx, wxCell, extCells } from '../engine/wx.js?v=20261215202429';
+import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261215202429';
+import { skillInfo } from '../engine/skill.js?v=20261215202429';
+import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261215202429';
+import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261215202429';
+import { mediaOf, photoStrip, wirePhotos, askHtml, wireAsk } from './placemedia.js?v=20261215202429';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261215202429';
+import { startTour } from './tour.js?v=20261215202429';
+import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261215202429';
+import { metaPills, statusBanner, noJudge, inNogo, areaPolygon, placeActs, coordPop } from './pointmeta.js?v=20261215202429';
+import { likeBig, wireLike } from './like.js?v=20261215202429';
+import { cardReviews } from './together.js?v=20261215202429';
+import { mountAdvisory } from './advisory.js?v=20261215202429';
+import { nearOf, kmText, safetyGlobe, sfHit, sfOpen } from './safety.js?v=20261215202429';
 
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
@@ -45,7 +45,7 @@ const labelExpr = (kr => LBL ? ['coalesce', ['get', LBL], ['get', 'name:en'], ['
 function paint(map, dark) {
   const cc = map.getCenter(), kr = inKR(cc.lng, cc.lat); map.__kr = kr;
   const P = dark
-    ? { bg: '#0a1118', land: '#0e1820', park: '#0f1d1c', water: '#0b2030', road: '#22323d', road2: '#1a2731', border: '#3b5060', text: '#c3d2d9', halo: '#0a1118', build: '#121d26' }
+    ? { bg: '#141414', land: '#1c1c1c', park: '#1b201b', water: '#0f1113', road: '#2f2f2f', road2: '#262626', border: '#4a4a4a', text: '#c4c4c4', halo: '#141414', build: '#232323' }   // 12-15 다크 ② 중립 회색에 맞춤(남색 뺌)
     : { bg: '#eef2f0', land: '#e9eeec', park: '#dfe9e2', water: '#c9dbe3', road: '#ffffff', road2: '#f6f8f7', border: '#9aa9ad', text: '#2c3c43', halo: '#f7f9f8', build: '#dde3e1' };
   for (const l of map.getStyle().layers) {
     try {
@@ -54,13 +54,13 @@ function paint(map, dark) {
       else if (l.type === 'fill') map.setPaintProperty(id, 'fill-color', /water/.test(id) ? P.water : /park|wood|grass|landcover/.test(id) ? P.park : /building/.test(id) ? P.build : P.land);
       else if (l.type === 'line') map.setPaintProperty(id, 'line-color', /water|river|stream/.test(id) ? P.water : /boundary|admin/.test(id) ? P.border : /minor|service|path|track/.test(id) ? P.road2 : P.road);
       else if (l.type === 'symbol' && l.layout?.['text-field']) {
-        map.setPaintProperty(id, 'text-color', /shield/.test(id) ? '#2c3c43' : /water|ocean|sea|marine/.test(id) ? (dark ? '#5f8aa3' : '#5a7f92') : P.text);
+        map.setPaintProperty(id, 'text-color', /shield/.test(id) ? '#2c3c43' : /water|ocean|sea|marine/.test(id) ? (dark ? '#7d878d' : '#5a7f92') : P.text);
         map.setPaintProperty(id, 'text-halo-color', /shield/.test(id) ? 'rgba(0,0,0,0)' : P.halo);
         if (/name/.test(JSON.stringify(l.layout['text-field'])) && !/housenumber|ref/.test(id)) map.setLayoutProperty(id, 'text-field', labelExpr(kr));
       }
     } catch { /* 스타일 층마다 속성이 달라도 넘어간다 */ }
   }
-  try { map.setSky(dark ? { 'sky-color': '#05090d', 'horizon-color': '#2a6f8f', 'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, 1, 5, 1, 7, 0] } : { 'sky-color': '#cfe0e6', 'horizon-color': '#ffffff', 'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, 1, 5, 1, 7, 0] }); } catch { /* */ }
+  try { map.setSky(dark ? { 'sky-color': '#0b0b0b', 'horizon-color': '#4a4f53', 'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, 1, 5, 1, 7, 0] } : { 'sky-color': '#cfe0e6', 'horizon-color': '#ffffff', 'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, 1, 5, 1, 7, 0] }); } catch { /* */ }
 }
 
 // ---------- 판정 계산·글자 ----------

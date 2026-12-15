@@ -1323,7 +1323,7 @@ main > * { animation: none; }
 @media (min-width: 760px) { .h2-reset, .h2.zoomed .h2-reset { top: 62px; right: 16px; left: auto; } .h2[data-state="place"] .h2-reset { top: 68px; right: 16px; } }
 /* 카드: 크게 펼쳐 스크롤해도 머리(이름·뒤로)는 위에 붙어 있어 잡고 내릴 수 있게 */
 .h2-sheet .hs-head { position: sticky; top: 0; z-index: 3; background: inherit; margin: 0 -16px; padding-left: 16px; padding-right: 16px; }
-:root:not([data-theme="light"]) .h2-sheet .hs-head, :root[data-theme="dark"] .h2-sheet .hs-head { background: rgb(18, 27, 39); }
+:root:not([data-theme="light"]) .h2-sheet .hs-head, :root[data-theme="dark"] .h2-sheet .hs-head { background: var(--surface); }   /* 12-15: 남색 박힌 값 → 판 색 */
 @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .h2-sheet .hs-head { background: var(--surface); } }
 :root[data-theme="light"] .h2-sheet .hs-head { background: var(--surface); }
 /* 사진 핀: 점 위로 띄워 점이 보이게(꼬리가 점을 가리킴) */
@@ -1589,7 +1589,7 @@ button, a, [role="tab"], [role="radio"], .day, .hr { touch-action: manipulation;
 .hs-t .hs-fav { position: absolute; top: 14px; right: -4px; margin: 0; }
 /* 기대 단어는 작은 알약으로(줄이 바뀌어도 점이 줄 앞에 매달리지 않게) */
 .hs-tags { gap: 4px; max-height: none; }
-.hs-tags span { padding: 2px 8px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--fg); font-weight: 600; font-size: 11.5px; }
+.hs-tags span { padding: 2px 8px; border-radius: 999px; background: var(--surface-2); color: var(--fg); font-weight: 600; font-size: 11.5px; }   /* 12-15: 청록 물 뺌(장소 특징 칩은 회색) */
 .hs-tags span + span::before { content: none; }
 .hs-t h2 { word-break: keep-all; overflow-wrap: anywhere; }
 .chipbtn i.ph { width: auto; height: auto; border-radius: 0; display: inline-block; font-size: 16px; line-height: 1; }   /* 범례 색띠용 i 규칙이 아이콘까지 4px로 눌러 아래로 처지던 문제 */
@@ -2911,7 +2911,8 @@ body.h2-searching .dock-fab { opacity: 0; pointer-events: none; }
 }
 /* 확대할 때 머리글(12-13 평가 "지명 글자와 겹치고, 폰 375에서 6.7px까지 줄어듦")
    → 바탕을 반투명으로 깔아 지도 글자가 비치지 않게, 폰은 설명 두 줄을 접고 제목·날짜만 덜 줄인다(글씨 11px 아래로 안 감) */
-.h2.zoomed[data-state="globe"] .h2-hero { background: color-mix(in srgb, var(--bg) 82%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-radius: 16px; box-shadow: 0 0 0 10px color-mix(in srgb, var(--bg) 82%, transparent); }
+/* 12-15: 확대했을 때 제목 뒤에 깔던 반투명 상자(바탕색과 지도색이 달라지며 테두리처럼 보임)를 없애고, 글자 둘레 번짐으로만 읽히게 */
+.h2.zoomed[data-state="globe"] .h2-hero h1 { text-shadow: 0 0 14px var(--bg), 0 0 4px var(--bg), 0 1px 2px var(--bg); }
 @media (max-width: 759px) {
   .h2.zoomed[data-state="globe"] .h2-hero { transform: scale(.74); }
   .h2.zoomed[data-state="globe"] .h2-hero .lede, .h2.zoomed[data-state="globe"] .h2-hero .eyebrow { display: none; }
