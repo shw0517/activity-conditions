@@ -3584,8 +3584,15 @@ html:not(.js) .pre-js, html:not(.js) .pre-skel, html.js .pre-nojs { display: non
 .h2-lgd .erdot { width: 9px; height: 9px; border-width: 2px; }
 .h2[data-stage="2"] .h2-lgd { display: none; }
 @media (min-width: 760px) {
-  .h2-sheet { width: clamp(720px, 50vw, 880px); top: 70px; bottom: 16px; max-height: none; }
+  /* 12-16: 예전 PC 카드 확대(zoom 1.14)가 남아 카드가 720 → 821px로 커지던 것. 7안 카드는 확대 없이 명세 폭 그대로 */
+  .h2-sheet, .h2[data-state] .h2-sheet { zoom: 1; width: clamp(720px, 50vw, 880px); left: 16px; top: 70px; bottom: 16px; max-height: none; }
   .h2-sheet .h2-body { padding: 0 20px 24px; }
+  /* 12-16: PC 머리는 시안처럼 한 줄 — [뒤로] 종목 …… [☆][🔔][길찾기][공유][좋아요] */
+  .h2-sheet .hs-head .hs-t > .like-big { top: 12px; min-width: 84px; justify-content: center; }
+  .h2-sheet .hs-head .hs-t > .pacts { right: 108px; }
+  .h2-sheet .hs-head.stuck .hs-t > .pacts { right: 16px; }
+  .h2-sheet .hs-head .hs-t > .eyebrow { padding-right: 300px; }
+  .h2-sheet .hs-head .hs-t > h2, .h2-sheet .hs-head .hs-t > .sub { margin-right: 0; }
   .h2-lgd { left: auto; right: 92px; top: auto; bottom: 44px; }
   .h2[data-stage="2"] .h2-lgd { display: grid; }
 }
