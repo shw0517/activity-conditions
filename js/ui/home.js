@@ -1,22 +1,22 @@
 // 첫 화면: 지구본에서 장소를 고르고(찍기·지명·주소·좌표) → 확대 전환 → 판정 카드 → 자세히 보기.
 // 지도 스타일은 하나(positron)를 쓰고 다크는 색만 바꾼다(라이트·다크에서 글씨 배치가 같다).
-import { placeHit, placeTime, searchHit } from '../stats.js?v=20261215223747';
-import { placeMatch, regionMatch } from '../searchkey.js?v=20261215223747';
-import { notifyHtml, wireNotify, bellBtn } from './notify.js?v=20261215223747';
-import { dayWx, wxCell, extCells } from '../engine/wx.js?v=20261215223747';
-import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261215223747';
-import { skillInfo } from '../engine/skill.js?v=20261215223747';
-import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261215223747';
-import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261215223747';
-import { mediaOf, photoStrip, wirePhotos, askHtml, wireAsk } from './placemedia.js?v=20261215223747';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261215223747';
-import { startTour } from './tour.js?v=20261215223747';
-import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261215223747';
-import { metaPills, statusBanner, noJudge, inNogo, areaPolygon, placeActs, coordPop } from './pointmeta.js?v=20261215223747';
-import { likeBig, wireLike } from './like.js?v=20261215223747';
-import { cardReviews } from './together.js?v=20261215223747';
-import { mountAdvisory } from './advisory.js?v=20261215223747';
-import { nearOf, kmText, safetyGlobe, sfHit, sfOpen } from './safety.js?v=20261215223747';
+import { placeHit, placeTime, searchHit } from '../stats.js?v=20261215234318';
+import { placeMatch, regionMatch } from '../searchkey.js?v=20261215234318';
+import { notifyHtml, wireNotify, bellBtn } from './notify.js?v=20261215234318';
+import { dayWx, wxCell, extCells } from '../engine/wx.js?v=20261215234318';
+import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261215234318';
+import { skillInfo } from '../engine/skill.js?v=20261215234318';
+import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261215234318';
+import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261215234318';
+import { mediaOf, photoStrip, wirePhotos, askHtml, wireAsk } from './placemedia.js?v=20261215234318';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261215234318';
+import { startTour } from './tour.js?v=20261215234318';
+import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261215234318';
+import { metaPills, statusBanner, noJudge, inNogo, areaPolygon, placeActs, coordPop } from './pointmeta.js?v=20261215234318';
+import { likeBig, wireLike } from './like.js?v=20261215234318';
+import { cardReviews } from './together.js?v=20261215234318';
+import { mountAdvisory } from './advisory.js?v=20261215234318';
+import { nearOf, kmText, safetyGlobe, sfHit, sfOpen } from './safety.js?v=20261215234318';
 
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
@@ -495,12 +495,15 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     const wasPlace = state === 'place' && stageNow >= 1, keepStage = stageNow;
     state = 'place'; app.dataset.state = how === 'fly' ? 'flying' : 'place';
     $('#h2sheet').innerHTML = skeleton(p); $('.h2-body').classList.remove('in');
+    extras($('#h2sheet'), p, { loading: true, statusOnly: noJudge(p) });   // 장소 자료는 날씨를 기다리지 않고 바로
+    requestAnimationFrame(() => $('.h2-body').classList.add('in'));
+    if (!wide() && !wasPlace) setStage(2, { pad: false });
     pin(p);
     const job = loadPlace(p).then(d => { lastData = d; if (noJudge(p)) return { statusOnly: true, data: d }; const reg = !!(p.id && !String(p.id).startsWith('pt:') && p.acts?.length);
       // 등록 포인트인데 고른 종목이 여기 등록돼 있지 않으면(검색으로 들어온 경우 등) 그곳에 등록된 종목들로 보여 준다
       if (acts.length === 1 && reg && !fitsOne(act, p)) { const own = ACTIVITIES.filter(a => fitsOne(a, p)); if (own.length) return { multi: own.map(a => ({ a, r: judgeFrom(d, a, p) })), data: d }; }
       return acts.length > 1 ? { multi: acts.map(a => ({ a, r: judgeFrom(d, a, p) })), data: d } : judgeFrom(d, act, p); }).catch(e => ({ err: e.message }));
-    const padNow = () => (wide() ? sheetPad() : { left: 0, top: 70, right: 0, bottom: (wasPlace ? stageH(keepStage) : PEEK) + 8 });
+    const padNow = () => (wide() ? sheetPad() : { left: 0, top: 70, right: 0, bottom: stageH(wasPlace ? keepStage : 2) + 8 });
     const cam = { center: [p.lon, p.lat], zoom: p.custom ? (p.name === '고른 지점' ? 6.5 : 9.6) : 11, pitch: wide() ? 50 : 42, bearing: -14, padding: padNow() };
     // 이미 카드가 떠 있으면(옆 장소로 옮김) 그 높이를 유지.
     const peekAt = () => {};   // 12-15: 이름만 살짝 보이는 단계 없앰(내용이 그려지면 바로 2단계)
@@ -528,12 +531,20 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
   // ---------- 판정 카드 ----------
   const head = p => `<header class="hs-head"><button class="hs-back" aria-label="뒤로" data-back>${ico('arrow-left')}</button><div class="hs-t has-co">${placeActs(p, { fav: fav ? `<button class="pa pa-fav ${fav.is(p.id) ? 'on' : ''}" data-hfav aria-pressed="${fav.is(p.id)}" aria-label="내 장소에 저장" title="내 장소에 저장">${ico('star')}</button>` : '', bell: bellBtn(p) })}<p class="eyebrow" data-co>${(() => { const reg = !!(p.id && !String(p.id).startsWith('pt:') && p.acts?.length); const L = reg ? ACTIVITIES.filter(a => fitsOne(a, p)) : acts; return L.length > 3 ? `${L.slice(0, 2).map(a => esc(a.short)).join(' · ')} 외 ${L.length - 2}개` : L.length > 1 ? L.map(a => esc(a.short)).join(' · ') : esc((L[0] || act).name); })()}${p.id && !String(p.id).startsWith('pt:') && p.acts?.length ? '' : `<em class="co">${p.lat.toFixed(3)}°, ${p.lon.toFixed(3)}°</em>`}</p><h2 data-co>${esc(p.name)}</h2>${coordPop(p)}<p class="sub">${esc([p.area, p.region].filter(Boolean).join(' · '))}${metaPills(p)}</p>${likeBig(p)}</div></header><div class="hs-ph" data-ph></div>`;
   // 판정을 불러오는 2~4초 동안 카드 모양 자리를 보여 준다(12-13 평가: 비어 보여 멈춘 줄 알았다)
-  const skeleton = p => `${head(p)}<div class="hs-sk" aria-busy="true"><b></b><i></i><div>${'<em></em>'.repeat(5)}</div><span></span><span></span></div>`;
+  // 12-15 2차 수정안 2-4: 점을 누르면 카드를 바로 연다. 장소 자료(이름·사진·시기·응급실·후기·알림)는 먼저, 판정·날짜·근거 자리만 같은 모양의 회색 자리 잡기.
+  // 비교에 담기·자세히 보기는 판정이 오기 전에도 누를 수 있다.
+  const actsHtml = p => `<div class="hs-acts">${onCompare ? `<button class="hs-cmp" data-cmp>${ico('plus-square')}비교에 담기</button>` : ''}<a class="hs-go" href="#/detail/${encodeURIComponent(p.id)}/${act.id}" data-detail>자세히 보기 ${ico('arrow-right')}</a></div>`;
+  const skDay = '<span class="sk-day"><i class="sk" style="width:34px;height:12px"></i><i class="sk" style="width:22px;height:22px;border-radius:50%"></i><i class="sk" style="width:30px;height:16px"></i><i class="sk" style="width:24px;height:3px"></i><i class="sk" style="width:30px;height:12px"></i></span>';
+  const skeleton = p => noJudge(p) ? `${head(p)}<div class="hs-stack is-loading"><section class="hs-pv hs-pv-lock">${statusBanner(p.status)}</section></div>`
+    : `${head(p)}<div class="hs-stack is-loading"><section class="hs-pv hs-pv-sk" aria-busy="true"><div class="hs-band"><i class="sk" style="width:132px;height:30px"></i><i class="sk" style="width:240px;height:15px;margin-top:12px"></i><i class="sk" style="width:200px;height:20px;margin-top:10px"></i></div><div class="hs-pvb"><div class="hs-days hs-days-sk">${skDay.repeat(6)}</div>${actsHtml(p)}</div></section>
+      <section class="hs-pn hs-pn-sk" aria-hidden="true"><i class="sk" style="width:90px;height:15px"></i>${'<i class="sk sk-ln"></i>'.repeat(4)}</section>
+      <section class="hs-pn hs-seasonp"></section><section class="hs-pn hs-rows"><div class="hs-rvslot"></div></section>${notifyHtml(p)}</div>`;
   function render(p, r, single = false) {
     const box = $('#h2sheet');
     if (r.statusOnly) {   // 제한구역·중단 등: 판정은 없어도 상세(사진·이야기·날씨 값)로 가는 길은 다른 장소와 똑같이(12-11)
       const sa = p.acts?.includes(act.id) ? act.id : (p.acts?.[0] || act.id), href = `#/detail/${encodeURIComponent(p.id)}/${sa}`;
-      box.innerHTML = `${head(p)}${statusBanner(p.status)}${p.id && !String(p.id).startsWith('pt:') ? `<div class="hs-rvslot"></div><div class="hs-acts"><a class="hs-go" href="${href}" data-detail>자세히 보기 ${ico('arrow-right')}</a></div>` : ''}`;
+      const reg0 = p.id && !String(p.id).startsWith('pt:');
+      box.innerHTML = `${head(p)}<div class="hs-stack"><section class="hs-pv hs-pv-lock">${statusBanner(p.status)}${reg0 ? `<div class="hs-pvb"><div class="hs-acts"><a class="hs-go" href="${href}" data-detail>자세히 보기 ${ico('arrow-right')}</a></div></div>` : ''}</section>${reg0 ? '<section class="hs-pn hs-rows"><div class="hs-rvslot"></div></section>' : ''}</div>`;
       box.querySelector('[data-detail]')?.addEventListener('click', e => { e.preventDefault(); expandTo(href); }); }
     else if (r.multi) {
       const lvWord = (a, x) => x.blocked ? '판정 안 함' : x.noSea ? '바다 아님' : x.none ? '-' : (x.check?.note ? `날씨 ${['좋음', '괜찮음', '주의', '나쁨'][x.h.level]}` : (a.verdicts[x.h.level].split(' ').slice(1).join(' ') || a.verdicts[x.h.level]));
@@ -566,21 +577,25 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     } else {
       const { h, days, data, best } = r, L = local(h.ms, data.offset), hdIdx = days.slice(0, 7).findIndex(x => x.label.m === L.m && x.label.d === L.d), hdDay = hdIdx === 0 ? '오늘' : hdIdx === 1 ? '내일' : `${L.m}/${L.d}`, k = keyItem(h), ag = agreement(data, h.i, ['astrophoto', 'skydive', 'aviation', 'paraglide', 'camping'].includes(act.id));
       const gates = h.gates.map((g, n) => { const skip = h.blockedAt >= 0 && n > h.blockedAt; const w = g.items.length ? g.items.reduce((a, b) => (b.level > a.level || (b.level === a.level && b.lim && !a.lim) ? b : a)) : null;
-        return `<li data-lv="${skip ? '' : g.level}"><span class="gn">${esc(g.name)}</span><span class="gv">${w ? `${esc(w.label)} <b>${esc(fmtIt(w))}</b>` : '-'}</span><span class="gs">${skip ? '참고' : ['통과', '참고', '주의', '막힘'][g.level]}</span>${w && !skip ? gauge(w) : ''}</li>`; }).join('');
-      box.innerHTML = `${head(p)}
+        return `<li data-lv="${skip ? '' : g.level}"><span class="gn">${ico(skip ? 'info' : ['check-circle', 'info', 'warning', 'x-circle'][g.level])}${esc(g.name)}</span><span class="gv">${w ? `${esc(w.label)} <b>${esc(fmtIt(w))}</b>` : '-'}</span><span class="gs">${skip ? '참고' : ['통과', '참고', '주의', '막힘'][g.level]}</span>${w && !skip ? gauge(w) : ''}</li>`; }).join('');
+      box.innerHTML = `${head(p)}<div class="hs-stack">
         ${r.check?.note ? `<p class="hs-note">${ico('info')}<span>${r.check.note}</span></p>` : ''}
+        <section class="hs-pv" data-lv="${h.level}"><div class="hs-band">
         <div class="hs-v" data-lv="${h.level}"><b>${esc(r.check?.note ? `날씨 ${['좋음', '괜찮음', '주의', '나쁨'][h.level]}` : act.verdicts[h.level])}</b><span>${hdDay} ${String(L.h).padStart(2, '0')}:00 기준</span></div>
         ${r.now && r.now.ms !== h.ms && r.now.level !== h.level && !r.check?.note ? (() => { const n = local(r.now.ms, data.offset), nk = keyItem(r.now); return `<p class="hs-nowline" data-lv="${r.now.level}">지금(${String(n.h).padStart(2, '0')}:00)은 ${esc(act.verdicts[r.now.level])}${nk ? ` · ${esc(nk.label)} ${esc(fmtIt(nk))}` : ''}</p>`; })() : ''}
         ${k ? `<p class="hs-key">${esc(k.label)} <b>${esc(fmtIt(k))}</b> <span>· ${esc(limText(k, act))}</span></p>` : ''}
+        </div><div class="hs-pvb">
         <div class="hs-days-wrap"><button type="button" class="hs-nav-btn prev" data-hscroll="-1" aria-label="앞 날짜" hidden>${ico('caret-left')}</button><div class="hs-days">${days.slice(0, 7).map((d, n) => `<button type="button" data-hday="${n}" data-lv="${d.best.level}" class="${n >= 3 ? 'far' : ''}${tripDays(getTrip()).has(n) ? ' trip' : ''}${n === hdIdx ? ' cur' : ''}" aria-label="${n === 0 ? '오늘' : `${d.label.m}/${d.label.d}`} 자세히 보기"><small>${n === 0 ? '오늘' : n === 1 ? '내일' : `${d.label.m}/${d.label.d}`}</small>${wxCell(dayWx(data, d.label.key), ico)}<i></i><b>${esc(act.verdicts[d.best.level].split(' ')[1])}</b></button>`).join('')}${extCells(data, days, ico, 'card')}</div><button type="button" class="hs-nav-btn next" data-hscroll="1" aria-label="다음 날짜" hidden>${ico('caret-right')}</button></div>
-        <div class="hs-more">
+        ${actsHtml(p)}</div></section>
+        <section class="hs-pn hs-more">
           <div class="hs-more-h"><h3>판정 근거</h3><small>관문 순서대로 확인합니다</small></div>
           <ul class="hs-gates">${gates}</ul>
           <p class="hs-best">${best.level >= 3 ? '오늘은 계속 좋지 않습니다.' : `오늘 최적 <b>${hhmm(best.from, data.offset)}–${hhmm(best.to, data.offset)}</b> · ${esc(act.verdicts[best.level])}`}</p>
           ${ag ? `<p class="hs-trust" data-lv="${ag.level}">${ico(ag.level ? 'git-fork' : 'check-circle')} ${esc(ag.word)} <small>${esc(ag.names)} · ${esc(ag.text)}</small></p>` : ''}
-        </div>
-        <div class="hs-rvslot"></div>
-        <div class="hs-acts">${onCompare ? `<button class="hs-cmp" data-cmp>${ico('plus-square')}비교에 담기</button>` : ''}<a class="hs-go" href="#/detail/${encodeURIComponent(p.id)}/${act.id}" data-detail>자세히 보기 ${ico('arrow-right')}</a></div>${notifyHtml(p)}`;
+        </section>
+        <section class="hs-pn hs-seasonp"></section>
+        <section class="hs-pn hs-rows"><div class="hs-rvslot"></div></section>
+        ${notifyHtml(p)}</div>`;
       wireNotify(box, p);
       // 날짜 줄(7일 + 8~16일 경향): 오른쪽에 더 있으면 흐리게 가리고, PC 는 ‹ › 단추로 넘긴다(폰은 손가락으로)
       { const hd = box.querySelector('.hs-days'), wrap = box.querySelector('.hs-days-wrap');
@@ -598,6 +613,16 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
       box.querySelector('[data-detail]').onclick = e => { e.preventDefault(); try { localStorage.setItem('ac:easy', '1'); } catch { /* */ } expandTo(`#/detail/${encodeURIComponent(p.id)}/${act.id}`); };
       box.querySelector('[data-cmp]')?.addEventListener('click', () => onCompare({ p, act, r }));
     }
+    extras(box, p, r, single);
+  }
+  // 판정과 상관없는 장소 자료(경보 띠·좋아요·후기·여행 줄·시기·안전 한 줄·사진·태그·소개)와 단추 연결.
+  // 12-15 2-4: 판정을 받기 전(r.loading)에도 같은 것을 먼저 붙인다. 판정이 오면 render 가 다시 그리며 한 번 더 부른다.
+  function extras(box, p, r, single = false) {
+    if (r.loading) {
+      wireNotify(box, p);
+      box.querySelector('[data-detail]')?.addEventListener('click', e => { e.preventDefault(); const href = e.currentTarget.getAttribute('href'); if (!r.statusOnly) try { localStorage.setItem('ac:easy', '1'); } catch { /* */ } expandTo(href); });
+      box.querySelector('[data-cmp]')?.addEventListener('click', () => onCompare({ p, act }));
+    }
     // 이 장소 날씨·환경 자료: 종목과 상관없이 모든 값을 겹치지 않게 묶어 맨 아래 접어 둔다(장소 화면·판정 화면과 같은 규칙)
     if (p.id && !String(p.id).startsWith('pt:')) mountAdvisory(box, p, '.hs-head');   // 여행경보 띠(12-10)
     wireLike(box, p);   // 좋아요(12-11)
@@ -606,13 +631,14 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
         cardReviews(rvs, p, { icon: ico, onMore: () => go('reviews'), onWrite: () => go('reviewsw'), onSize: () => { if (box === $('#h2sheet') && !wide() && stageNow >= 1) requestAnimationFrame(() => setStage(stageNow)); } }); } }
     if (p.status && !r.statusOnly) box.querySelector('.hs-head')?.insertAdjacentHTML('afterend', statusBanner(p.status));   // 제한(허가 필요) 같은 상태는 판정 위에 안내만
     const envData = r.data || (r.multi ? lastData : null);
-    if (envHtml && envData && !r.err) box.insertAdjacentHTML('beforeend', envHtml(envData));
+    if (envHtml && envData && !r.err) (box.querySelector('.hs-stack') || box).insertAdjacentHTML('beforeend', envHtml(envData));
     box.querySelector('[data-hfav]')?.addEventListener('click', e => { e.stopPropagation(); const b = e.currentTarget, on = fav.toggle(p); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
     box.querySelector('[data-back]').onclick = single && acts.length > 1 && lastData ? () => render(p, { multi: acts.map(a => ({ a, r: judgeFrom(lastData, a, p) })), data: lastData }) : back;
     box.querySelector('[data-retry]')?.addEventListener('click', () => show(p, 'hop'));
     // 여행 날짜(고른 경우): 판정 바로 위에 한 줄 — 멀면 지난 기록, 이번 주면 날짜 칸 표시. 자료가 아직 없어도 날짜는 늘 보인다.
     const anchor = box.querySelector('[data-ph]');
-    if (!r.statusOnly && anchor) { anchor.insertAdjacentHTML('afterend', `<div class="trip-slot">${tripLine(null, getTrip())}</div>`); if (getTrip() && daysUntil(getTrip().from) > 6) (box.querySelector('.hs-days-wrap') || box.querySelector('.hs-days'))?.insertAdjacentHTML('beforebegin', '<p class="days-cap">이번 주 예보</p>'); }
+    const seaP = box.querySelector('.hs-seasonp');   // 2차 수정안: 여행 줄·시기 줄과 12달 막대는 시기 판 하나에
+    if (!r.statusOnly && anchor) { const tsl = `<div class="trip-slot">${tripLine(null, getTrip())}</div>`; if (seaP) seaP.insertAdjacentHTML('afterbegin', tsl); else anchor.insertAdjacentHTML('afterend', tsl); if (getTrip() && daysUntil(getTrip().from) > 6) (box.querySelector('.hs-days-wrap') || box.querySelector('.hs-days'))?.insertAdjacentHTML('beforebegin', '<p class="days-cap">이번 주 예보</p>'); }
     // 여러 종목 카드: 여행 줄은 이 장소에서 되는 첫 종목의 지난 기록으로
     if (r.multi) { const fa = (r.multi.find(x => !x.r?.err)?.a) || act; climOf(p.id, fa).then(c => { const sl = box.querySelector('.trip-slot'); if (sl && box === $('#h2sheet')) sl.innerHTML = tripLine(c, getTrip()); }); }
     // 12달 막대(지난 기록): 날짜 줄 바로 아래(단계 2 안)
@@ -625,7 +651,8 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
       const html = `<div class="hs-season"><div class="ms" role="img" aria-label="달마다 갈 만했던 날 비율(지난 기록)">${M.map((v, m) => `<button type="button" class="${m === now ? 'now' : ''}${tm.has(m) ? ' trip' : ''}" data-m="${m}" data-b="${band(v)}" title="${m + 1}월 · 갈 만한 날 ${v ?? '-'}%"><i style="--h:${v ?? 0}%"></i><small>${m + 1}</small></button>`).join('')}</div>
         <div class="ms-pc" aria-hidden="true">${M.map((v, m) => `<span class="${m === now ? 'now' : ''}">${v ?? '-'}</span>`).join('')}</div>
         <p class="ms-say" aria-live="polite"><span class="vh">월별 갈 만한 날 · 지난 5년간 기록${c.wave ? '' : ' · 날씨만'}</span></p></div>`;   // 12-15 P5: 달마다 % 숫자 줄 · D3: 위 시기 줄과 같은 설명은 화면에서 빼고 읽어 주기에만
-      (box.querySelector('.hs-days-wrap') || box.querySelector('.hs-days') || box.querySelector('.hs-head')).insertAdjacentHTML('afterend', html);   // 7일 → 8~16일 경향 → 12달 막대 순
+      const sp2 = box.querySelector('.hs-seasonp'); if (sp2) sp2.insertAdjacentHTML('beforeend', html);   // 시기 판: 시기 줄 → 12달 막대 → % 줄
+      else (box.querySelector('.hs-days-wrap') || box.querySelector('.hs-days') || box.querySelector('.hs-head')).insertAdjacentHTML('afterend', html);   // 7일 → 8~16일 경향 → 12달 막대 순
       const say = box.querySelector('.ms-say');
       box.querySelectorAll('.ms [data-m]').forEach(bt => bt.onclick = e => { e.stopPropagation(); const m = +bt.dataset.m, v = M[m]; box.querySelectorAll('.ms .sel').forEach(x => x.classList.remove('sel')); bt.classList.add('sel'); sstOf(p.id).then(T => { say.innerHTML = `<b>${m + 1}월</b> · ${BAND_WORD[band(v)]} · 갈 만한 날 ${v ?? '-'}%${T?.[m] != null ? ` · 수온 ${T[m]}℃` : ''} <small>지난 5년간 기록</small>`; }); });
       if (!wide() && stageNow >= 1) requestAnimationFrame(() => setStage(stageNow));
@@ -643,8 +670,9 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
       const sub = dv ? (hosLine[1] == null ? '' : `<span>${hosLine[0].replace('가장 가까운 ', '')}</span><i>·</i><span>직선 ${kmText(hosLine[1])}</span>${hosLine[2] ? `<i>·</i><span>${hosLine[2]}</span>` : ''}`) : `${hosLine[2] ? `<span>${hosLine[2]}</span><i>·</i>` : ''}<span>목록·지도 보기</span>`;
       el.innerHTML = `${ico('first-aid')}<span class="hs-sf-t"><b><span>${title[0]}</span> <span>직선 ${kmText(title[1])}</span></b><small>${sub}</small></span>${ico('caret-right')}`;
       el.onclick = e => { e.stopPropagation(); try { sessionStorage.setItem('ac:t3go', 'safety'); } catch { /* */ } expandTo(`#/detail/${encodeURIComponent(p.id)}/${goAct}`); };
+      const rowsP = box.querySelector('.hs-rows');   // 2차 수정안: 응급실·후기는 한 판 안의 두 줄
       const after = box.querySelector('.hs-season') || box.querySelector('.hs-days-wrap') || box.querySelector('.hs-days') || box.querySelector('.trip-slot');
-      if (after) after.after(el); else return;
+      if (rowsP) rowsP.prepend(el); else if (after) after.after(el); else return;
       if (!wide() && stageNow >= 1) requestAnimationFrame(() => setStage(stageNow));
     });
     // 장소 사진 줄(등록 장소만)
