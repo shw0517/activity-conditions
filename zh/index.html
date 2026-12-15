@@ -11,7 +11,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <title>GONOGO · 户外活动天气判定</title>
   <meta name="description" content="在地图上选择水肺、自由潜水、冲浪、跳伞、星空摄影等户外活动地点,用7天天气判断去不去。">
-  <meta name="theme-color" content="#0b1118">
+  <meta name="theme-color" content="#131313">
   <!-- 링크 미리보기(카톡·문자·SNS·검색) -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="GONOGO">
@@ -41,7 +41,7 @@
   <link rel="apple-touch-icon" href="img/brand/icon-180.png">
   <style>
     /* 시작 화면: ●○ → ○● → ●○ (고·노·고) 한 번 깜빡인 뒤 글자 로고 G●N○G● 가 한 자씩 */
-    #splash { --sp-bg: #080d13; --sp-fg: #eef4f6; --sp-go: #35d0c4; --sp-go0: rgba(53,208,196,0); --sp-no: #eef4f6; --sp-o: #5c7186; }
+    #splash { --sp-bg: #131313; --sp-fg: #e8e8e8; --sp-go: #35d0c4; --sp-go0: rgba(53,208,196,0); --sp-no: #eef4f6; --sp-o: #5c7186; }
     :root[data-theme="light"] #splash { --sp-bg: #e9eeec; --sp-fg: #101c22; --sp-go: #12a597; --sp-go0: rgba(18,165,151,0); --sp-no: #101c22; --sp-o: #8597a8; }
     @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) #splash { --sp-bg: #e9eeec; --sp-fg: #101c22; --sp-go: #12a597; --sp-go0: rgba(18,165,151,0); --sp-no: #101c22; --sp-o: #8597a8; } }
     #splash { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; background: var(--sp-bg); color: var(--sp-fg); transition: opacity .45s ease, visibility .45s; }
@@ -69,8 +69,8 @@
   </style>
   <link rel="preconnect" href="https://api.open-meteo.com" crossorigin><link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin><link rel="preconnect" href="https://unpkg.com" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="vendor/phosphor/style.css?v=20261215202429">
-  <link rel="stylesheet" href="styles.css?v=20261215202429">
+  <link rel="stylesheet" href="vendor/phosphor/style.css?v=20261215202759">
+  <link rel="stylesheet" href="styles.css?v=20261215202759">
   <script>
     // 주소에 ?first 를 붙이면 이 브라우저에 남은 기록(고른 종목·본 안내·즐겨찾기 등)을 지우고 처음 온 사람처럼 시작한다(시연용).
     try { if (/[?&]first\b/.test(location.search)) { for (const st of [localStorage, sessionStorage]) Object.keys(st).filter(k => k.startsWith('ac:')).forEach(k => st.removeItem(k)); history.replaceState(null, '', location.pathname + location.hash); } } catch {}
@@ -95,8 +95,8 @@
     <p>水肺潜水、自由潜水、冲浪、跳伞、星空·银河摄影、无人机、滑翔伞、轻型飞机、登山、钓鱼、露营。在地图上选择全球户外活动地点,根据7天天气·海况·天空预报判断去不去。几个月后的旅行日期,则根据过去5年的天气记录告诉你那个时期是否合适。</p>
     <p>此应用需要 JavaScript。</p>
   </main></noscript>
-  <script src="vendor/astronomy.browser.min.js?v=20261215202429"></script>
-  <script src="js/i18n.js?v=20261215202429"></script>
-  <script type="module" src="js/app.js?v=20261215202429"></script>
+  <script src="vendor/astronomy.browser.min.js?v=20261215202759"></script>
+  <script src="js/i18n.js?v=20261215202759"></script>
+  <script type="module" src="js/app.js?v=20261215202759"></script>
 </body>
 </html>

@@ -59,8 +59,8 @@ function dest(lat, lon, az, km) {
 function tuneDark(map) {
   for (const l of map.getStyle().layers) {
     try {
-      if (l.type === 'background') map.setPaintProperty(l.id, 'background-color', '#24272b');
-      if (l.type === 'fill' && /water|ocean/.test(l.id)) map.setPaintProperty(l.id, 'fill-color', '#16283a');
+      if (l.type === 'background') map.setPaintProperty(l.id, 'background-color', '#1c1c1c');
+      if (l.type === 'fill' && /water|ocean/.test(l.id)) map.setPaintProperty(l.id, 'fill-color', '#0f1113');
     } catch { /* 스타일마다 이름이 달라도 넘어간다 */ }
   }
 }
@@ -68,7 +68,7 @@ function setSky(map, base) {
   try {
     map.setSky(base === 'light'
       ? { 'sky-color': '#cfe3ff', 'horizon-color': '#ffffff', 'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, 1, 5, 1, 7, 0] }
-      : { 'sky-color': '#0d1a2b', 'horizon-color': '#5a7fae', 'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, 1, 5, 1, 7, 0] });
+      : { 'sky-color': '#0b0b0b', 'horizon-color': '#4a4f53', 'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, 1, 5, 1, 7, 0] });
   } catch { /* 대기 효과를 못 쓰는 브라우저 */ }
 }
 
@@ -159,17 +159,17 @@ export async function mountMap(el, { places = [], dark, onPick, onPlace, center,
     // 흐름: 선을 따라 움직이는 점과 화살촉(바람·파도는 지점 쪽으로, 해류는 지점에서 바깥으로)
     if (!map.getSource('dirs-flow')) map.addSource('dirs-flow', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
     map.addLayer({ id: 'dirs-arrow', type: 'line', source: 'dirs-flow', filter: ['==', ['get', 'k'], 'arrow'], layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': ['get', 'color'], 'line-width': 4 } });
-    map.addLayer({ id: 'dirs-dot', type: 'circle', source: 'dirs-flow', filter: ['==', ['get', 'k'], 'dot'], paint: { 'circle-color': ['get', 'color'], 'circle-radius': ['get', 'r'], 'circle-opacity': ['get', 'o'], 'circle-stroke-width': 1, 'circle-stroke-color': base === 'light' ? '#ffffff' : '#0b1118', 'circle-stroke-opacity': ['get', 'o'] } });
+    map.addLayer({ id: 'dirs-dot', type: 'circle', source: 'dirs-flow', filter: ['==', ['get', 'k'], 'dot'], paint: { 'circle-color': ['get', 'color'], 'circle-radius': ['get', 'r'], 'circle-opacity': ['get', 'o'], 'circle-stroke-width': 1, 'circle-stroke-color': base === 'light' ? '#ffffff' : '#141414', 'circle-stroke-opacity': ['get', 'o'] } });
     // 하늘 원(별 사진): 가운데 = 머리 위, 바깥 원 = 지평선. 오늘 밤 은하수 중심·달이 지나가는 길.
     if (!map.getSource('sky')) map.addSource('sky', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
     if (!map.getSource('sky-anim')) map.addSource('sky-anim', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
     map.addLayer({ id: 'sky-ring', type: 'line', source: 'sky', filter: ['==', ['get', 'k'], 'ring'], paint: { 'line-color': ['get', 'color'], 'line-width': ['get', 'w'], 'line-opacity': ['get', 'o'], 'line-dasharray': [2, 3] } });
     map.addLayer({ id: 'sky-path', type: 'line', source: 'sky', filter: ['==', ['get', 'k'], 'path'], layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': ['get', 'color'], 'line-width': 4, 'line-opacity': 0.85 } });
     map.addLayer({ id: 'sky-hit', type: 'line', source: 'sky', filter: ['==', ['get', 'k'], 'path'], paint: { 'line-color': '#000', 'line-opacity': 0.01, 'line-width': 26 } });
-    map.addLayer({ id: 'sky-tick', type: 'circle', source: 'sky', filter: ['==', ['get', 'k'], 'tick'], paint: { 'circle-radius': 3, 'circle-color': ['get', 'color'], 'circle-stroke-width': 1, 'circle-stroke-color': '#0b1118' } });
-    map.addLayer({ id: 'sky-dot', type: 'circle', source: 'sky-anim', paint: { 'circle-radius': 7, 'circle-color': ['get', 'color'], 'circle-blur': 0.2, 'circle-stroke-width': 2, 'circle-stroke-color': '#0b1118' } });
+    map.addLayer({ id: 'sky-tick', type: 'circle', source: 'sky', filter: ['==', ['get', 'k'], 'tick'], paint: { 'circle-radius': 3, 'circle-color': ['get', 'color'], 'circle-stroke-width': 1, 'circle-stroke-color': '#141414' } });
+    map.addLayer({ id: 'sky-dot', type: 'circle', source: 'sky-anim', paint: { 'circle-radius': 7, 'circle-color': ['get', 'color'], 'circle-blur': 0.2, 'circle-stroke-width': 2, 'circle-stroke-color': '#141414' } });
     map.addLayer({ id: 'sky-now', type: 'circle', source: 'sky', filter: ['==', ['get', 'k'], 'now'], paint: { 'circle-radius': 9, 'circle-color': ['get', 'color'], 'circle-stroke-width': 3, 'circle-stroke-color': '#ffffff' } });
-    map.addLayer({ id: 'sky-text', type: 'symbol', source: 'sky', filter: ['has', 'text'], layout: { 'text-field': ['get', 'text'], 'text-size': ['get', 'size'], 'text-font': ['Noto Sans Bold'], 'text-offset': ['get', 'off'], 'text-allow-overlap': true, 'text-ignore-placement': true }, paint: { 'text-color': ['get', 'color'], 'text-halo-color': base === 'light' ? '#ffffff' : '#0b1118', 'text-halo-width': 2 } });
+    map.addLayer({ id: 'sky-text', type: 'symbol', source: 'sky', filter: ['has', 'text'], layout: { 'text-field': ['get', 'text'], 'text-size': ['get', 'size'], 'text-font': ['Noto Sans Bold'], 'text-offset': ['get', 'off'], 'text-allow-overlap': true, 'text-ignore-placement': true }, paint: { 'text-color': ['get', 'color'], 'text-halo-color': base === 'light' ? '#ffffff' : '#141414', 'text-halo-width': 2 } });
     if (!map.getSource('field-flow')) map.addSource('field-flow', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
     map.addLayer({ id: 'field-flow', type: 'line', source: 'field-flow', layout: { 'line-cap': 'round' }, paint: { 'line-color': '#ffffff', 'line-width': 1.6, 'line-opacity': ['get', 'o'] } });
     map.addLayer({ id: 'dirs-label', type: 'symbol', source: 'dirs', filter: ['==', ['get', 'end'], true], layout: {
