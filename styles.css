@@ -2946,7 +2946,7 @@ body.h2-searching .dock-fab { opacity: 0; pointer-events: none; }
 /* ── 장소 페이지(/p/<id>/, 12-15): 빌드(tools/build_static.py)가 앱 자세히 보기 모양으로 미리 넣은 글(data-pre). 앱은 그 위에 판정 칸·예보를 이어 그린다 ── */
 #app [data-pre] { animation: none !important; }
 html.i18n-wait #app [data-pre] { visibility: visible; }   /* 다른 언어: 번역 사전을 받는 동안에도 미리 넣은 글(이미 번역됨)은 보인다 */
-html:not(.js) #d .dr > [data-g3] { display: block !important; }   /* 자바스크립트가 없으면 탭으로 가리지 않고 세 탭 글을 다 보인다 */
+html:not(.js) #d .dr > [data-g3]:not(.p3tabs) { display: block !important; }   /* 자바스크립트가 없으면 탭으로 가리지 않고 세 탭 글을 다 보인다 */
 html:not(.js) .p3tabs { position: static; }
 html:not(.js) .pre-js, html:not(.js) .pre-skel, html.js .pre-nojs { display: none; }
 .p3tabs a { display: grid; justify-items: center; gap: 2px; padding: 8px 4px; border-radius: 12px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--fg-2); text-decoration: none; min-height: 58px; align-content: center; place-items: center; }
