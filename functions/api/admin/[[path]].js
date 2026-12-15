@@ -8,7 +8,7 @@ import { ensurePhotos } from '../../_photos.js';
 //  GET  stats?days=28    방문 통계(하루 합계) + 같이 만들기 숫자
 //  GET  visits?from=YYYY-MM-DD&to=YYYY-MM-DD   방문 한 줄 기록(최근 것부터 300줄)
 export async function onRequest({ request, env, params }) {
-  if (!(await isAdmin(request, env)))   // Cloudflare Access 잠금(12-13) — 임시 조회 열쇠는 지움 return bad('forbidden', 403);
+  if (!(await isAdmin(request, env))) return bad('forbidden', 403);   // Cloudflare Access 잠금(12-13) 뒤 두 번째 잠금. 12-15: 이 줄 '거부'가 주석 안에 들어가 꺼져 있던 것 고침
   if (!env.DB) return bad('not ready', 503);
   const [a, b, c] = params.path || [], m = request.method;
   if (m === 'GET' && a === 'tips') { const { results } = await env.DB.prepare('SELECT * FROM tips ORDER BY done, created DESC LIMIT 200').all(); return json({ tips: results }); }
