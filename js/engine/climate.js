@@ -58,7 +58,8 @@ export function seasonHtml(c) {
   const M = months(c.bins), now = new Date().getMonth(), t = getTrip(), tm = new Set();
   if (t) for (let d = new Date(t.from + 'T00:00'), e = new Date((t.to || t.from) + 'T00:00'); d <= e && tm.size < 13; d.setDate(d.getDate() + 1)) tm.add(d.getMonth());
   return `<div class="hs-season"><div class="ms" role="img" aria-label="달마다 갈 만했던 날 비율(지난 기록)">${M.map((v, m) => `<button type="button" class="${m === now ? 'now' : ''}${tm.has(m) ? ' trip' : ''}" data-m="${m}" data-b="${band(v)}" title="${m + 1}월 · 갈 만한 날 ${v ?? '-'}%"><i style="--h:${v ?? 0}%"></i><small>${m + 1}</small></button>`).join('')}</div>
-    <p class="ms-say" aria-live="polite"><span>월별 갈 만한 날 · 지난 5년간 기록${c.wave ? '' : ' · 날씨만'}</span></p></div>`;
+    <div class="ms-pc" aria-hidden="true">${M.map((v, m) => `<span class="${m === now ? 'now' : ''}">${v ?? '-'}</span>`).join('')}</div>
+    <p class="ms-say" aria-live="polite"><span class="vh">월별 갈 만한 날 · 지난 5년간 기록${c.wave ? '' : ' · 날씨만'}</span></p></div>`;   // 12-15 P5 % 숫자 줄 · D3 같은 설명은 읽어 주기에만
 }
 export function wireSeason(root, c, id) {
   if (!root || !c) return;

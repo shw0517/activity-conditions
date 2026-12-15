@@ -13,8 +13,11 @@ export const SRC = {
   report: ['제보', 'GONOGO 사용자가 알려 준 장소입니다. 다른 출처로는 아직 확인하지 못했습니다.'],
   pending: ['근거 확인 중', '출처 종류를 아직 나누지 못한 장소입니다.'],
 };
+// 칩 아이콘(12-15 색 역할): 공식 = 인증 표시, 안내 자료 = 문서. 나머지(커뮤니티·제보 등)는 아이콘 없이 회색
+const SRC_IC = { official: 'seal-check', guide: 'file-text' };
+const pIc = n => (n ? `<i class="ph ph-${n}" aria-hidden="true"></i>` : '');
 const srcPill = (p, kind) => { const s = SRC[kind]; if (!s) return '';
-  return `<span class="mp-src has-co"><button type="button" class="mp src-${esc(kind)}" data-co aria-label="출처 ${s[0]}, 설명 보기">${s[0]}</button><span class="cpop src-pop" role="note"><span><b>출처: ${s[0]}</b><small>${s[1]}</small></span><a href="#/sources/${encodeURIComponent(p.id)}">출처 모두 보기 ›</a></span></span>`; };
+  return `<span class="mp-src has-co"><button type="button" class="mp src-${esc(kind)}" data-co aria-label="출처 ${s[0]}, 설명 보기">${pIc(SRC_IC[kind])}${s[0]}</button><span class="cpop src-pop" role="note"><span><b>출처: ${s[0]}</b><small>${s[1]}</small></span><a href="#/sources/${encodeURIComponent(p.id)}">출처 모두 보기 ›</a></span></span>`; };
 export const STATUS = { banned: '금지', closed: '폐업', suspended: '일시 중단', restricted: '제한' };
 export const noJudge = p => ['banned', 'closed', 'suspended'].includes(p?.status?.type) || !!p?.advStop || p?.nogo === true;   // nogo:true = 허가 등으로 사실상 제한구역을 '제한구역' 모음에 넣음(12-11)   // advStop: 여러 나라 정부가 나라 전체 최고 단계(advisory.js)
 // '제한구역' 모음에 넣을지(12-11): 판정 안 하는 곳 중 장소 자료에 nogo:false 가 없는 곳(문 닫은 착륙장처럼 '명소'가 아닌 곳은 뺌)
@@ -24,11 +27,11 @@ export const lockOf = p => (!noJudge(p) ? '' : p?.status?.lock || (p?.nogoKind =
 
 // 이름 옆 작은 표식들(등급·일대·대략 위치). 아무것도 없으면 빈 문자열.
 // 누르면 설명 카드가 뜨는 작은 표시(출처·위치·상태 공통 모양)
-const infoPill = (cls, label, title, desc, link = '') => `<span class="mp-src has-co"><button type="button" class="mp ${cls}" data-co aria-label="${esc(label)}, 설명 보기">${esc(label)}</button><span class="cpop src-pop" role="note"><span><b>${esc(title)}</b><small>${desc}</small></span>${link}</span></span>`;
+const infoPill = (cls, label, title, desc, link = '', ic = '') => `<span class="mp-src has-co"><button type="button" class="mp ${cls}" data-co aria-label="${esc(label)}, 설명 보기">${pIc(ic)}${esc(label)}</button><span class="cpop src-pop" role="note"><span><b>${esc(title)}</b><small>${desc}</small></span>${link}</span></span>`;
 export function metaPills(p) {
   if (!p) return '';
   const out = [];
-  if (p.status?.type) { const t = p.status.lock?.split(' · ')[0] || STATUS[p.status.type] || '확인 필요'; out.push(infoPill(`st st-${esc(p.status.type)}`, t, `상태: ${t}`, esc(p.status.reason || (p.status.type === 'restricted' ? '허가나 예약이 필요한 곳입니다.' : '지금은 할 수 없는 곳입니다.')), `<a href="#/sources/${encodeURIComponent(p.id)}">근거 보기 ›</a>`)); }
+  if (p.status?.type) { const t = p.status.lock?.split(' · ')[0] || STATUS[p.status.type] || '확인 필요'; out.push(infoPill(`st st-${esc(p.status.type)}`, t, `상태: ${t}`, esc(p.status.reason || (p.status.type === 'restricted' ? '허가나 예약이 필요한 곳입니다.' : '지금은 할 수 없는 곳입니다.')), `<a href="#/sources/${encodeURIComponent(p.id)}">근거 보기 ›</a>`, p.status.type === 'restricted' ? 'warning' : 'prohibit')); }
   for (const k of p.srcKinds || []) out.push(srcPill(p, k));
   if (p.checked) { const [y, m, d] = String(p.checked).split('-'); out.push(infoPill('loc', `AI 확인 ${y}.${+m}.${+d}`, 'AI 확인 날짜', '웹 검색으로 운영·규정 정보를 다시 확인한 날입니다. 사람이 현장에서 확인한 것은 아닙니다.')); }
   if (p.kind === 'area') out.push(infoPill('loc', '일대', '위치: 일대', `정확한 한 점이 아니라 이 주변(반경 약 ${p.radius_km || 3}km)을 함께 부르는 곳입니다. 판정은 가운데 지점 날씨로 합니다.`));
@@ -38,11 +41,16 @@ export function metaPills(p) {
 
 const since = s => { if (!s) return ''; const [y, m] = String(s).split('-'); return m ? `${y}년 ${+m}월부터` : `${y}년부터`; };
 // 금지·폐업 같은 상태 안내(판정 자리 위에 따로 띄운다)
+// 상태 안내 글 조각: 상태 띠(statusBanner)와 상세 판정 띠(12-15 P2, app.js topBlock)가 같은 글을 쓴다
+export const LOCK_MSG = '지금은 할 수 없는 곳이라 판정하지 않아요. 아래 날씨 값은 참고로만 보세요.';
+export function statusParts(st) {
+  if (!st?.type) return null;
+  return { type: st.type, title: st.lock || STATUS[st.type] || '확인 필요', since: since(st.since), reason: st.reason || '', src: st.src || '',   // lock: 장소마다 고정 문구(하니파루 '스쿠버 금지 · 스노클링만')
+    msg: st.type === 'restricted' ? '허가·예약이 필요한 곳이에요. 판정은 날씨만 본 값이에요.' : LOCK_MSG };
+}
 export function statusBanner(st) {
-  if (!st?.type) return '';
-  const t = st.lock || STATUS[st.type] || '확인 필요', s = since(st.since);   // lock: 장소마다 고정 문구(하니파루 '스쿠버 금지 · 스노클링만')
-  const msg = st.type === 'restricted' ? '허가·예약이 필요한 곳이에요. 판정은 날씨만 본 값이에요.' : '지금은 할 수 없는 곳이라 판정하지 않아요. 아래 날씨 값은 참고로만 보세요.';
-  return `<div class="st-banner" data-type="${esc(st.type)}" role="note"><i class="ph ph-${st.type === 'restricted' ? 'warning' : 'prohibit'}" aria-hidden="true"></i><div><b>${t}${s ? ` · ${s}` : ''}</b><span>${esc(st.reason || '')}</span><small>${msg}${st.src ? ` <a href="${esc(st.src)}" target="_blank" rel="noopener">출처</a>` : ''}</small></div></div>`;
+  const x = statusParts(st); if (!x) return '';
+  return `<div class="st-banner" data-type="${esc(x.type)}" role="note"><i class="ph ph-${x.type === 'restricted' ? 'warning' : 'prohibit'}" aria-hidden="true"></i><div><b>${x.title}${x.since ? ` · ${x.since}` : ''}</b><span>${esc(x.reason)}</span><small>${x.msg}${x.src ? ` <a href="${esc(x.src)}" target="_blank" rel="noopener">출처</a>` : ''}</small></div></div>`;
 }
 
 // 일대 포인트의 원(지도용 GeoJSON 다각형)

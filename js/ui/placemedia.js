@@ -33,7 +33,7 @@ export function photoStrip(m, { big = false } = {}) {
   return `<div class="pm-strip ${big ? 'big' : ''}" data-pm>${ph.map((x, i) => `<button class="pm-th" data-pi="${i}" aria-label="${esc(x.caption || '사진')} 크게 보기"><img src="${esc(x.url)}" alt="${esc(x.caption || '')}" loading="lazy"${fpos(x)}></button>`).join('')}</div>`;
 }
 // 상세 머리: 큰 사진 + 사진 설명·출처, 그 아래 볼거리·시기(작은 글씨 나열)
-export function heroHtml(m) {
+export function heroHtml(m, { lock = false } = {}) {
   const ph = m?.photos || [];
   const hl = m?.highlights || [], se = m?.season;
   if (!ph.length && !hl.length && !se && !m?.card) return '';
@@ -42,7 +42,7 @@ export function heroHtml(m) {
       <figcaption><span>${esc(ph[0].caption || '')}</span><a href="${esc(ph[0].page)}" target="_blank" rel="noopener">${credit(ph[0])}</a></figcaption>
       ${ph.length > 1 ? `<div class="pm-more">${ph.slice(1, 5).map((x, i) => `<button class="pm-th" data-pi="${i + 1}"><img src="${esc(x.url)}" alt="${esc(x.caption || '')}"></button>`).join('')}</div>` : ''}</figure>` : ''}
     <div class="ps-slot" data-story></div>
-    ${highlights(m)}
+    ${highlights(m, lock)}
   </section>`;
 }
 // 기대 단어 알약(카드와 같은 tags). 상세 맨 위에 짧게.
@@ -59,11 +59,12 @@ if (typeof document !== 'undefined') document.addEventListener('click', e => {  
   box.querySelectorAll('[data-hlt]').forEach(x => x.setAttribute('aria-selected', String(on && x === b)));
   box.querySelectorAll('.pm-hl-p').forEach((pnl, i) => { pnl.hidden = !(on && String(i) === b.dataset.hlt); });
 });
-export function highlights(m) {
+export function highlights(m, lock = false) {
   const hl = m?.highlights || [], se = m?.season;
   if (!hl.length && !se) return '';
   const see = hl.filter(h => !BEFORE.test(h.t)), pre = hl.filter(h => BEFORE.test(h.t));
-  const li = h => `<li>${esc(h.t)}${h.src ? ` <a href="${esc(h.src)}" target="_blank" rel="noopener">출처</a>` : ''}</li>`;
+  // 12-15 P2: 판정 안 하는 곳은 판정 띠와 겹치는 문장을 '금지 내용은 위 판정 띠 · (여기에만 있는 조각)'으로(자료의 band), 출처는 그대로
+  const li = h => `<li>${lock && h.band ? `<span class="rb">금지 내용은 위 판정 띠</span> · <span>${esc(h.band)}</span>` : esc(h.t)}${h.src ? ` <a href="${esc(h.src)}" target="_blank" rel="noopener">출처</a>` : ''}</li>`;
   const lines = se ? se.t.split(/\s*·\s*/).filter(Boolean) : [];
   // 탭 방식(12-11 사용자): 버튼 줄은 고정, 누른 것 하나만 버튼 아래에 펼친다(다시 누르면 접힘). 예전 접기는 연 칸이 한 줄을 차지해 나머지가 밀려 들썩였다.
   const T = [];

@@ -3300,7 +3300,8 @@
    {
     "kind": "diving",
     "text": "스쿠버·수중 스쿠터 금지, 스노클링만 가능(2012년 규정)",
-    "src": "https://protectedareas.environment.gov.mv/storage/uploads/07YVgqVd/xhhgnlbm.pdf"
+    "src": "https://protectedareas.environment.gov.mv/storage/uploads/07YVgqVd/xhhgnlbm.pdf",
+    "band": "수중 스쿠터도 금지(2012년 규정)"
    },
    {
     "kind": "permit",
@@ -10163,7 +10164,8 @@
    {
     "kind": "entry",
     "text": "2019년 10월 26일부터 정상 등반 영구 폐쇄, 오르면 환경보호·생물다양성법(EPBC) 위반으로 벌금",
-    "src": "https://uluru.gov.au/discover/history/uluru-climb-closure"
+    "src": "https://uluru.gov.au/discover/history/uluru-climb-closure",
+    "band": "오르면 환경보호·생물다양성법(EPBC) 위반으로 벌금"
    }
   ],
   "note": "울루루 실루엣과 은하수를 담는 호주 대표 별 사진",
@@ -29165,7 +29167,8 @@
    {
     "kind": "entry",
     "text": "정상 등반은 허가되지 않음. 산 둘레를 도는 순례(코라)만 이어짐",
-    "src": "https://www.worldatlas.com/articles/the-forbidden-mountains-of-the-world.html"
+    "src": "https://www.worldatlas.com/articles/the-forbidden-mountains-of-the-world.html",
+    "band": "산 둘레를 도는 순례(코라)만 이어짐"
    },
    {
     "kind": "permit",

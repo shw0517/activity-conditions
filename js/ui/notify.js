@@ -1,10 +1,10 @@
 // 갈 만해지면 알림(12-11 실제 알림). 장소 카드·상세의 종 단추와 카드 아래 큰 단추가 같은 상태를 쓴다.
 // - 알림이 켜진 사이트(구글 로그인 + 웹 푸시 공개 키 설정): 로그인 → 이 기기 알림 켜기 → 이 장소·종목 알림 걸기(계정에 저장).
 // - 아직 설정 전: 예전처럼 '알림 신청'만 이 기기에 기억(ac:want)하고 수요 통계(want:<장소>)만 보낸다. 연락처는 받지 않는다.
-import { hit } from '../stats.js?v=20261215215548';
-import { alertsReady, me, myAlerts, enablePush, pushState } from './account.js?v=20261215215548';
-import { noJudge } from './pointmeta.js?v=20261215215548';
-import { openSheet } from './alerts.js?v=20261215215548';
+import { hit } from '../stats.js?v=20261215222903';
+import { alertsReady, me, myAlerts, enablePush, pushState } from './account.js?v=20261215222903';
+import { noJudge } from './pointmeta.js?v=20261215222903';
+import { openSheet } from './alerts.js?v=20261215222903';
 
 const KEY = 'ac:want';
 const list = () => { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch { return []; } };
@@ -26,17 +26,19 @@ refreshLive();
 addEventListener('gonogo:alerts', refreshLive);
 const isOn = id => (LIVE ? liveOn.has(id) : list().includes(id));
 
+// 12-15 D1(사용자 승인): 큰 단추는 버튼만. 설명 글은 알림 설정 창 맨 위로 옮기고(alerts.js openSheet), 단추엔 마우스를 올리면 보이는 설명(title)으로만 남긴다
+const desc = on => LIVE
+  ? (on ? '고른 판정이 되면 알려 드립니다. 누르면 기준을 바꾸거나 끕니다.' : '받을 판정·기간·요일을 정해 두면 그날이 오기 전에 알려 드립니다.')
+  : (on ? '알림 기능이 나오면 이 장소부터 켜 드립니다. 다시 누르면 취소됩니다.' : '준비 중입니다. 원하시면 눌러 두세요.');
 const label = on => LIVE
-  ? (on ? `${bell(true)}<span><b>알림 켜짐</b><small>고른 판정이 되면 알려 드립니다. 누르면 기준을 바꾸거나 끕니다.</small></span>`
-        : `${bell(false)}<span><b>이 장소가 갈 만해지면 알림 받기</b><small>받을 판정·기간·요일을 정해 두면 그날이 오기 전에 알려 드립니다.</small></span>`)
-  : (on ? `${bell(true)}<span><b>알림 신청됨</b><small>알림 기능이 나오면 이 장소부터 켜 드립니다. 다시 누르면 취소됩니다.</small></span>`
-        : `${bell(false)}<span><b>이 장소가 갈 만해지면 알림 받기</b><small>준비 중입니다. 원하시면 눌러 두세요.</small></span>`);
+  ? (on ? `${bell(true)}<span><b>알림 켜짐</b></span>` : `${bell(false)}<span><b>이 장소가 갈 만해지면 알림 받기</b></span>`)
+  : (on ? `${bell(true)}<span><b>알림 신청됨</b></span>` : `${bell(false)}<span><b>이 장소가 갈 만해지면 알림 받기</b></span>`);
 // 제한구역(12-12): 종도 똑같이. 판정이 없는 동안은 울리지 않고, 제한이 풀린 뒤 갈 만해지면 알림
 const title = p => (p && noJudge(p) ? (LIVE ? '제한이 풀리고 갈 만해지면 알림 받기' : '제한이 풀리고 갈 만해지면 알림 받기(준비 중)') : LIVE ? '갈 만해지면 알림 받기' : '갈 만해지면 알림 받기(준비 중)');
 export function notifyHtml(p) {
   if (!ok(p)) return '';
   const on = isOn(p.id);
-  return `<button type="button" class="want${on ? ' on' : ''}" data-want="${String(p.id).replace(/"/g, '')}" aria-pressed="${on}">${label(on)}</button>`;
+  return `<button type="button" class="want${on ? ' on' : ''}" data-want="${String(p.id).replace(/"/g, '')}" aria-pressed="${on}" title="${desc(on)}">${label(on)}</button>`;
 }
 // 장소 단추 묶음에 들어가는 종 단추(같은 상태를 쓴다)
 export function bellBtn(p) {
@@ -47,7 +49,7 @@ export function bellBtn(p) {
 const toast = (msg, ms = 2600) => { const t = document.createElement('div'); t.className = 'share-toast'; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), ms); };
 function paintBtn(b, on) {
   b.classList.toggle('on', on); b.setAttribute('aria-pressed', on);
-  if (b.classList.contains('pa-bell')) b.innerHTML = bell(on); else b.innerHTML = label(on);   // 제목(제한구역이면 '제한이 풀리고…')은 그릴 때 정한 것 그대로
+  if (b.classList.contains('pa-bell')) b.innerHTML = bell(on); else { b.innerHTML = label(on); b.title = desc(on); }   // 제목(제한구역이면 '제한이 풀리고…')은 그릴 때 정한 것 그대로
 }
 const paint = (id, on) => document.querySelectorAll(`[data-want="${CSS.escape(id)}"]`).forEach(b => paintBtn(b, on));
 // 지금 보고 있는 종목: 주소(#/detail/장소/종목, #/map/p/장소/종목)에 있으면 그것, 아니면 이 장소의 첫 종목
@@ -60,7 +62,7 @@ export async function finishPendingAlert() {
   let p = null; try { p = JSON.parse(sessionStorage.getItem('ac:pendingAlert') || 'null'); } catch { /* */ }
   if (!p?.place || !p.act || !(await alertsReady()) || !(await me()).user) return false;
   try { sessionStorage.removeItem('ac:pendingAlert'); } catch { /* */ }
-  const { placeById } = await import('../places.js?v=20261215215548');
+  const { placeById } = await import('../places.js?v=20261215222903');
   openSheet(placeById(p.place) || { id: p.place, name: p.place, acts: [p.act] }, p.act);
   return p;
 }

@@ -3035,3 +3035,118 @@ html:not(.js) .pre-js, html:not(.js) .pre-skel, html.js .pre-nojs { display: non
 .h2-search label { border-radius: 12px; }
 /* 청록을 뺀 뒤 링크가 글과 구분되게 밑줄 */
 .hs-why a, .src-pop a, .h2-acts-hint a, .h2-acts-hint .h2-wait, .sf a.tel, .panel.safety a.tel { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+
+/* ===== 디자인 개편 1차 묶음(12-15): 지도 카드 · 자세히 보기 ===== */
+:root { --trust: #1f5fa6; --trust-bg: #e6eef8; }   /* 파랑 = 공식·안내 자료(믿을 근거 표시). 판정 녹색과 겹치지 않게 */
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --trust: #8ab4f8; --trust-bg: #1d2735; } }
+:root[data-theme="dark"] { --trust: #8ab4f8; --trust-bg: #1d2735; }
+
+/* 1. 자세히 보기 머리 = 지도 카드 머리 모양: 종목 이름 … ☆ 🔔 길찾기 공유 / 장소 이름 … 좋아요 / 지역 글 + 칩 */
+.d-title.d-head { display: block; }
+.d-head .dh-r1 { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 36px; }
+.d-head .dh-act { margin: 0; min-width: 0; font: 600 13px/1.4 var(--font); color: var(--fg-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.d-head .dh-r1 > .pacts { margin: 0; flex: 0 0 auto; }
+.d-head .dh-r2 { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-top: 6px; }
+.d-head .dh-r2 > h2 { min-width: 0; word-break: keep-all; overflow-wrap: anywhere; }
+.d-head .dh-r2 > .like-big { flex: 0 0 auto; display: inline-grid; justify-items: center; align-content: center; gap: 1px; height: auto; min-width: 52px; padding: 6px 6px 5px; border-radius: 14px; }
+.d-head .dh-r2 > .like-big .ph { font-size: 24px; } .d-head .dh-r2 > .like-big b { font-size: 11.5px; }
+.d-head .dh-r3 { margin: 2px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; color: var(--fg-3); font-size: var(--fs-sm); line-height: 1.4; }
+.d-head .dh-r3 .mps { margin-left: 0; }
+.d-head .dh-r3:empty { display: none; }
+.d-head small.d-co { margin-top: 4px; }
+/* 조건 화면(#nowbox): 이름·단추는 위 장소 고르기 칸에 있어 칩 줄 + 좋아요 한 줄만(지역 글도 위 칸에 있음) */
+#nowbox .d-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+#nowbox .d-head .dh-r1, #nowbox .d-head .dh-r2 > h2, #nowbox .d-head .d-co, #nowbox .d-head .dh-r3 > span:not(.mps) { display: none; }
+#nowbox .d-head .dh-r3 { order: 1; margin: 0; } #nowbox .d-head .dh-r2 { order: 2; margin: 0; }
+
+/* 2. 칩 색: 공식 = 파랑 꽉 참 + 인증, 안내 자료 = 파랑 테두리 + 문서, 금지류 = 빨강 + 금지, 판정이 아닌 칩 = 회색 */
+.mps .mp .ph { font-size: 13px; margin-right: 3px; vertical-align: -2px; }
+.mps .mp.src-official { background: var(--trust-bg); color: var(--trust); font-weight: 700; box-shadow: none; }
+.mps .mp.src-guide { background: transparent; color: var(--trust); box-shadow: inset 0 0 0 1px currentColor; font-weight: 650; }
+.mps .mp.st { background: var(--bad-bg); color: var(--bad); font-weight: 700; box-shadow: none; }
+.mps .mp.st.st-restricted { background: var(--warn-bg); color: var(--warn); }
+.mps .mp.src-community, .mps .mp.src-report, .mps .mp.src-pending, .mps .mp.loc { background: var(--surface-2); color: var(--fg-2); box-shadow: none; }
+
+/* 3. 금지 띠 빨강: 상태 띠와 판정 자리 머리 띠(P2) = 빨강 바탕 + 빨강 제목 + 왼쪽 3px 빨간 줄 */
+.st-banner:not([data-type="restricted"]) { background: var(--bad-bg); border: 0; box-shadow: inset 3px 0 0 var(--bad); }
+.st-banner:not([data-type="restricted"]) > .ph, .st-banner:not([data-type="restricted"]) b { color: var(--bad); }
+.panel.verdict .v-band { display: grid; gap: 8px; margin: 0 -4px; padding: 12px 14px 12px 15px; border-radius: 10px; background: var(--bad-bg); box-shadow: inset 3px 0 0 var(--bad); }
+.panel.verdict .v-band .v-icon { background: none; width: 28px; height: 28px; color: var(--bad); }
+.panel.verdict .v-band .v-word { color: var(--bad); }
+.panel.verdict .v-band .v-when { color: var(--fg-2); }
+.panel.verdict .v-band .v-reason { margin: 0; font-size: var(--fs-sm); line-height: 1.55; color: var(--fg); }
+.panel.verdict .v-band .v-msg { margin: 0; font-size: var(--fs-xs); line-height: 1.5; color: var(--fg-2); }
+.panel.verdict .v-band .v-msg a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.panel.verdict .v-band .v-key { margin: 0; padding-top: 8px; border-top: 1px solid color-mix(in srgb, var(--bad) 30%, transparent); }
+.rules .rb, .pm-hl .rb { color: var(--fg-3); }
+
+/* 4. 지도 카드 "자세히 보기": 잉크로 꽉 찬 버튼(라이트 잉크 + 흰 글, 다크 밝은 회색 + 검정 글) */
+.hs-go { background: var(--fg); color: #fff; border: 0; box-shadow: none; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hs-go { background: #e8e8e8; color: #141414; } }
+:root[data-theme="dark"] .hs-go { background: #e8e8e8; color: #141414; }
+
+/* 5·6. 판정 근거 판(P1·L1): 처음엔 요약 한 줄, 누르면 관문 줄, 관문 줄을 누르면 그 자리에서 설명 */
+.v-why { border: 1px solid var(--line); border-radius: var(--r-ctl); }
+.v-why > summary { list-style: none; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; align-items: center; padding: 10px 12px; cursor: pointer; }
+.v-why > summary::-webkit-details-marker { display: none; }
+.v-why > summary .vw-h { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 8px; }
+.v-why > summary .vw-h b { font-size: var(--fs-sm); font-weight: 700; color: var(--fg); }
+.v-why > summary .vw-h small { font-size: var(--fs-xs); color: var(--fg-3); }
+.v-why > summary .vw-sum { grid-column: 1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; font-size: var(--fs-sm); color: var(--fg-2); }
+.v-why > summary .vw-sum .vs > i { font-style: normal; color: var(--fg-3); margin: 0 1px; }
+.v-why > summary .vw-sum .vs em { font-style: normal; font-weight: 700; color: var(--c); }
+.v-why > summary .vw-sum .sep { font-style: normal; color: var(--fg-3); }
+.v-why > summary > .caret { grid-column: 2; grid-row: 1 / span 2; color: var(--fg-3); transition: transform .2s; }
+.v-why[open] > summary > .caret { transform: rotate(180deg); }
+.v-why[open] > summary .vw-sum { display: none; }
+.v-why > .check { border: 0; border-top: 1px solid var(--line); border-radius: 0 0 var(--r-ctl) var(--r-ctl); }
+.v-why .check.gauged li { display: block; padding: 0; cursor: default; }
+.v-why .check.gauged li:hover { background: none; }
+.v-why .gate-in > summary { list-style: none; display: grid; grid-template-columns: 20px 56px minmax(0, 1fr) auto 14px; gap: 6px 10px; align-items: center; padding: 10px 12px; cursor: pointer; }
+.v-why .gate-in > summary::-webkit-details-marker { display: none; }
+.v-why .gate-in > summary:hover { background: var(--surface-2); }
+.v-why .gate-in > summary .gauge { grid-column: 2 / -1; }
+.v-why .gate-in > summary > .caret { font-size: 13px; color: var(--fg-3); transition: transform .2s; }
+.v-why .gate-in[open] > summary > .caret { transform: rotate(180deg); }
+.v-why .gate-in > .note-skip { margin: 0 12px 8px 42px; }
+.v-why .gate-in > .items { margin: 0 12px 10px 42px; }
+.easy-on .verdict .v-why { display: none !important; }
+
+/* 7. 시간별 값 그림(L2): 펼침 줄 하나 */
+.figs-fold > summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; border-radius: var(--r-card); background: var(--surface); border: 1px solid var(--line); cursor: pointer; }
+.figs-fold > summary::-webkit-details-marker { display: none; }
+.figs-fold > summary .sec-title { margin: 0; font-size: var(--fs-md, 15px); font-weight: 700; color: var(--fg); }
+.figs-fold > summary .caret { color: var(--fg-3); transition: transform .2s; }
+.figs-fold[open] > summary { margin-bottom: 12px; }
+.figs-fold[open] > summary .caret { transform: rotate(180deg); }
+
+/* 8. 출처(P4): 한 줄 + 출처 더 보기 */
+.cr-more { margin: 2px 0 0; }
+.cr-more > summary { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; color: var(--fg-3); text-decoration: underline; text-underline-offset: 2px; list-style: none; }
+.cr-more > summary::-webkit-details-marker { display: none; }
+.cr-more > summary::after { content: '›'; transition: transform .2s; }
+.cr-more[open] > summary::after { transform: rotate(90deg); }
+.cr-more > p { margin: 4px 0 0; }
+.wx-credit > p { margin: 0; }
+
+/* 9. 달별 % 숫자 줄(P5) · D3 같은 설명은 읽어 주기에만 */
+.ms-pc { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3px; margin-top: -4px; text-align: center; font: 600 10.5px/1.2 var(--font); font-variant-numeric: tabular-nums; color: var(--fg-2); }
+.ms-pc .now { color: var(--fg); font-weight: 800; }
+.ms-say .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.ms-say { position: relative; }
+.ms-say:has(> .vh:only-child) { height: 0; margin-top: -8px; overflow: hidden; }
+
+/* 10. 카드 "판정 근거" 제목(P6) */
+.hs-more-h { display: flex; align-items: baseline; gap: 8px; margin: 0 0 6px; }
+.hs-more-h h3 { margin: 0; font-size: var(--fs-sm); font-weight: 700; color: var(--fg); }
+.hs-more-h small { font-size: var(--fs-xs); color: var(--fg-3); }
+
+/* 11. 알림 받기는 버튼만(D1): 설명 글은 알림 설정 창 맨 위(.al-lede) */
+.want { border-style: solid; border-color: var(--line-strong); background: var(--surface-2); }
+.al-lede { margin: 0 0 12px; font-size: var(--fs-sm); line-height: 1.5; color: var(--fg-2); }
+
+/* 12. PC 자세히: 오른쪽 칸 첫 요소(높이 0 앵커)의 칸 간격 16 + 탭 줄 위 여백 8 만큼 탭이 내려가 있던 것 → 왼쪽 판 윗선과 맞춤(앵커는 그대로)
+   그리드 칸 간격은 높이 0 칸의 음수 여백으로는 안 줄어서 탭 줄을 24px 올린다(붙어 있을 때 위치는 sticky top 이라 그대로) */
+@media (min-width: 1100px) {
+  .p3 .dr > .p3anchor + .p3tabs { margin-top: -24px; }
+}
