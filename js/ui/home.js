@@ -1,22 +1,22 @@
 // 첫 화면: 지구본에서 장소를 고르고(찍기·지명·주소·좌표) → 확대 전환 → 판정 카드 → 자세히 보기.
 // 지도 스타일은 하나(positron)를 쓰고 다크는 색만 바꾼다(라이트·다크에서 글씨 배치가 같다).
-import { placeHit, placeTime, searchHit } from '../stats.js?v=20261215213024';
-import { placeMatch, regionMatch } from '../searchkey.js?v=20261215213024';
-import { notifyHtml, wireNotify, bellBtn } from './notify.js?v=20261215213024';
-import { dayWx, wxCell, extCells } from '../engine/wx.js?v=20261215213024';
-import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261215213024';
-import { skillInfo } from '../engine/skill.js?v=20261215213024';
-import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261215213024';
-import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261215213024';
-import { mediaOf, photoStrip, wirePhotos, askHtml, wireAsk } from './placemedia.js?v=20261215213024';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261215213024';
-import { startTour } from './tour.js?v=20261215213024';
-import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261215213024';
-import { metaPills, statusBanner, noJudge, inNogo, areaPolygon, placeActs, coordPop } from './pointmeta.js?v=20261215213024';
-import { likeBig, wireLike } from './like.js?v=20261215213024';
-import { cardReviews } from './together.js?v=20261215213024';
-import { mountAdvisory } from './advisory.js?v=20261215213024';
-import { nearOf, kmText, safetyGlobe, sfHit, sfOpen } from './safety.js?v=20261215213024';
+import { placeHit, placeTime, searchHit } from '../stats.js?v=20261215213903';
+import { placeMatch, regionMatch } from '../searchkey.js?v=20261215213903';
+import { notifyHtml, wireNotify, bellBtn } from './notify.js?v=20261215213903';
+import { dayWx, wxCell, extCells } from '../engine/wx.js?v=20261215213903';
+import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261215213903';
+import { skillInfo } from '../engine/skill.js?v=20261215213903';
+import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261215213903';
+import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261215213903';
+import { mediaOf, photoStrip, wirePhotos, askHtml, wireAsk } from './placemedia.js?v=20261215213903';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261215213903';
+import { startTour } from './tour.js?v=20261215213903';
+import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261215213903';
+import { metaPills, statusBanner, noJudge, inNogo, areaPolygon, placeActs, coordPop } from './pointmeta.js?v=20261215213903';
+import { likeBig, wireLike } from './like.js?v=20261215213903';
+import { cardReviews } from './together.js?v=20261215213903';
+import { mountAdvisory } from './advisory.js?v=20261215213903';
+import { nearOf, kmText, safetyGlobe, sfHit, sfOpen } from './safety.js?v=20261215213903';
 
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
@@ -133,7 +133,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
         <nav class="h2-acts" aria-label="종목"></nav>
       </div>
       <button class="h2-reset" hidden aria-label="지구본으로 돌아가기" title="지구본으로"><span class="gl" aria-hidden="true"></span></button><button class="h2-locate" type="button" aria-label="내 위치로" title="내 위치로">${ico('crosshair-simple')}</button>
-      <div class="h2-top"><a class="h2-layer h2-tool" href="#/map/layers" title="광해·바다·구름을 크게 보는 날씨 지도">${ico('stack')}<span>날씨 지도</span></a><button class="h2-night h2-tool" type="button" aria-pressed="false" title="광해 지도(밤 위성 불빛) 켜고 끄기">${ico('lightbulb')}<span>광해 지도</span></button><button class="h2-safe h2-tool" type="button" aria-pressed="false" title="감압챔버·응급실 위치 켜고 끄기">${ico('first-aid')}<span>안전 시설</span></button>${topRight}</div>
+      <div class="h2-top"><div class="h2-tools"><a class="h2-layer h2-tool" href="#/map/layers" title="광해·바다·구름을 크게 보는 날씨 지도">${ico('stack')}<span>날씨 지도</span></a><button class="h2-night h2-tool" type="button" aria-pressed="false" title="광해 지도(밤 위성 불빛) 켜고 끄기">${ico('lightbulb')}<span>광해 지도</span></button><button class="h2-safe h2-tool" type="button" aria-pressed="false" title="감압챔버·응급실 위치 켜고 끄기">${ico('first-aid')}<span>안전 시설</span></button></div>${topRight}</div>
       <aside class="h2-sheet" aria-live="polite" aria-label="고른 장소의 판정"><button class="h2-grip" aria-label="크게/작게"></button><div class="h2-body" id="h2sheet"></div></aside>
     </div>`;
   const $ = s => root.querySelector(s), app = $('.h2');
@@ -269,7 +269,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     // 12-15: 폰은 제목 묶음 오른쪽(.h2-hero right)이 지구본·내 위치 단추 기둥 앞에서 끝나므로 묶음 폭이 곧 쓸 수 있는 폭
     const tr0 = t.getBoundingClientRect(), lr0 = l.getBoundingClientRect(), hr = $('.h2-hero').getBoundingClientRect(); let room = Math.min(app.getBoundingClientRect().right - 12, hr.right) - tr0.left;
     // 제목~설명 줄 높이에 걸친 오른쪽 단추들(맨 윗줄 막대·지구본·내 위치) 앞까지가 쓸 수 있는 폭
-    app.querySelectorAll('.h2-top, .h2-reset:not([hidden]), .h2-locate').forEach(b => { const r = b.getBoundingClientRect(); if (r.width && r.bottom > tr0.top + 4 && r.top < lr0.bottom - 2 && r.left > tr0.left) room = Math.min(room, r.left - tr0.left - 10); });
+    app.querySelectorAll('.h2-top, .h2-tools, .h2-reset:not([hidden]), .h2-locate').forEach(b => { const r = b.getBoundingClientRect(); if (r.width && r.bottom > tr0.top + 4 && r.top < lr0.bottom - 2 && r.left > tr0.left) room = Math.min(room, r.left - tr0.left - 10); });
     t.style.maxWidth = ''; t.style.whiteSpace = 'nowrap';   // 한 줄로 폈을 때 길이로 잰다
     const tw = w(t); t.style.whiteSpace = '';
     if (tw > room && room > 80) {   // 한 줄로 줄여 보고, 20px 아래로 가야 하면(일본어처럼 긴 제목) 20px 로 두 줄
@@ -283,8 +283,9 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
       l.style.fontSize = e.style.fontSize = `${f}px`;
       if (f === 12 && w(l) > lim + 1) { l.style.whiteSpace = 'normal'; l.style.maxWidth = `${Math.round(room)}px`; }
     } };
-  // 12-15: 날씨 지도·광해 지도·안전 시설은 맨 윗줄 막대(.h2-top) 안으로 옮겨 흐름대로 붙는다 → 예전 placeLayer/placeSafe(자바스크립트로 자리 잡기)는 뺐다.
-  // 지구본·내 위치 둥근 단추는 CSS로 막대 바로 아래 오른쪽(폰) / 오른쪽 위(PC)에 고정
+  // 12-15: 날씨 지도·광해 지도·안전 시설은 .h2-top 안의 .h2-tools 묶음으로 옮겼다 → 예전 placeLayer/placeSafe(자바스크립트로 자리 잡기)는 뺐다.
+  //  폰: 묶음이 풀려(display: contents) 맨 윗줄 한 막대의 앞 3칸. PC: 오른쪽 위 글자 있는 세로 3줄 판(CSS).
+  // 지구본·내 위치 둥근 단추는 CSS로 막대 바로 아래 오른쪽(폰) / 세로 3줄 판 바로 아래(PC)에 고정
   addEventListener('resize', fitLede); document.fonts?.ready.then(fitLede); requestAnimationFrame(fitLede);
   addEventListener('i18n-ready', () => setTimeout(() => { fitLede(); placeLegend(); }, 30));   // 번역이 글을 바꾼 뒤 다시 맞춤
   // 제목·설명 글이 바뀌면(번역 등) 다시 맞추고, 단추 자리가 늦게 잡히는 경우를 위해 몇 번 더

@@ -2956,43 +2956,58 @@ html:not(.js) .pre-js, html:not(.js) .pre-skel, html.js .pre-nojs { display: non
 .pre-credits .pre-list { font-size: var(--fs-xs); }
 .pre-anchor { height: 0; margin-top: -16px; }
 
-/* ===== 초기 화면 개편(12-15, 사용자가 그림 보고 고른 ①안 + E안) =====
-   맨 윗줄 오른쪽 한 막대: [날씨 지도│광해 지도│안전 시설 ┃ 언어│화면 모드](+로그인하면 알림 종 칸).
-   지구본·내 위치 둥근 단추는 폰에선 막대 바로 아래 오른쪽 세로 두 개(지구본 원 밖), PC는 오른쪽 위 그대로. */
+/* ===== 초기 화면 개편(12-15, 사용자가 그림 보고 고른 ①안 + E안, PC는 12-15 명세 변경) =====
+   폰: 맨 윗줄 오른쪽 한 막대 [날씨 지도│광해 지도│안전 시설 ┃ 언어│화면 모드](+로그인하면 알림 종 칸),
+       그 바로 아래 오른쪽에 지구본·내 위치 둥근 단추 세로 두 개(지구본 원 밖).
+   PC: 언어·화면 모드는 맨 윗줄(위 메뉴 탭 왼쪽) 그대로, 지도 도구 3개는 오른쪽 위 글자 있는 세로 3줄 판, 그 아래 지구본·내 위치. */
 :root { --h2cw: 40px; }
 @media (max-width: 400px) { :root { --h2cw: 36px; } }
-@media (min-width: 760px) { :root { --h2cw: 44px; } }
 .h2-top { position: absolute; z-index: 6; top: calc(10px + env(safe-area-inset-top)); right: 12px; display: flex; align-items: stretch; gap: 0; }
-.h2-top > * { flex: 0 0 auto; position: relative; box-sizing: border-box; width: var(--h2cw); height: var(--h2cw); margin: 0 0 0 -1px; padding: 0; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 0; background: var(--surface); color: var(--fg-2); box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; text-decoration: none; transition: background .2s, color .2s; }
-.h2-top > :first-child { margin-left: 0; border-radius: 12px 0 0 12px; }
-.h2-top > :last-child { border-radius: 0 12px 12px 0; }
-.h2-top > :hover { background: var(--surface-2); }
-.h2-top > :focus-visible, .h2-top > .on { z-index: 1; }
-/* 지도 도구 3칸과 설정 2칸 사이만 2px 진한 선 */
-.h2-top > .lang-pick { display: block; border-left: 2px solid var(--line-strong); }
-.h2-top .lang-pick > summary { width: 100%; height: 100%; padding: 0; border: 0; border-radius: inherit; background: transparent; display: flex; align-items: center; justify-content: center; }
-.h2-top .icon-btn { width: var(--h2cw); height: var(--h2cw); }
-.h2-top .ph { font-size: 20px; margin: 0; color: var(--fg-2); }
-@media (max-width: 400px) { .h2-top .ph { font-size: 18px; } }
-/* 도구 칸은 아이콘만. 글자는 화면에서 숨기고 화면 읽기용으로 남긴다(title 유지) */
-.h2-tool > span { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-.h2-top .h2-safe .ph { color: var(--bad); }
-.h2-top .h2-night.on { background: var(--fg); border-color: var(--fg); }
-.h2-top .h2-night.on .ph { color: var(--bg); }
-.h2-top .h2-safe.on { background: var(--bad-bg); border-color: var(--bad); }
-/* 지구본이 아닐 때(장소 카드·날아가는 중): 지도 도구 3칸은 빼고 언어·화면 모드만 */
-.h2:not([data-state="globe"]) .h2-tool { display: none; }
-.h2:not([data-state="globe"]) .h2-top > .lang-pick { margin-left: 0; border-left-width: 1px; border-radius: 12px 0 0 12px; }
-/* PC: 메뉴(탭) 왼쪽, 탭과 같은 높이(자리는 home.js placeTop이 탭 폭에 맞춰 right를 잡는다) */
-@media (min-width: 760px) { .h2-top { top: calc(8px + env(safe-area-inset-top)); right: 284px; } }
-/* 폰: 로그인해서 알림 종이 생기면 막대 끝에 같은 칸으로 붙인다(종은 body에 붙는 고정 단추라 칸 모양만 맞춤) */
+.h2-tool .ph { font-size: 18px; margin: 0; color: var(--fg-2); }
+.h2-tool.h2-safe .ph { color: var(--bad); }
+.h2-tool.h2-night.on { background: var(--fg); border-color: var(--fg); color: var(--bg); }
+.h2-tool.h2-night.on .ph { color: var(--bg); }
+.h2-tool.h2-safe.on { background: var(--bad-bg); border-color: var(--bad); color: var(--fg); }
+.h2-tool:hover { background: var(--surface-2); }
+.h2-tool:focus-visible, .h2-tool.on { z-index: 1; }
+/* 지구본이 아닐 때(장소 카드·날아가는 중): 지도 도구는 뺀다(전에도 이 상태에선 안 보였음) */
+.h2:not([data-state="globe"]) .h2-tools { display: none; }
 @media (max-width: 759px) {
+  .h2-tools { display: contents; }
+  .h2-tools > *, .h2-top > :not(.h2-tools) { flex: 0 0 auto; position: relative; box-sizing: border-box; width: var(--h2cw); height: var(--h2cw); margin: 0 0 0 -1px; padding: 0; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 0; background: var(--surface); color: var(--fg-2); box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; text-decoration: none; transition: background .2s, color .2s; }
+  .h2-tools > :first-child { margin-left: 0; border-radius: 12px 0 0 12px; }
+  .h2-top > :last-child { border-radius: 0 12px 12px 0; }
+  .h2-top > :not(.h2-tools):hover { background: var(--surface-2); }
+  /* 지도 도구 3칸과 설정 2칸 사이만 2px 진한 선 */
+  .h2-top > .lang-pick { display: block; border-left: 2px solid var(--line-strong); }
+  .h2-top .lang-pick > summary { width: 100%; height: 100%; padding: 0; border: 0; border-radius: inherit; background: transparent; display: flex; align-items: center; justify-content: center; }
+  .h2-top .icon-btn { width: var(--h2cw); height: var(--h2cw); }
+  .h2-top .ph { font-size: 20px; }
+  /* 도구 칸은 아이콘만. 글자는 화면에서 숨기고 화면 읽기용으로 남긴다(title 유지) */
+  .h2-tool > span { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  .h2:not([data-state="globe"]) .h2-top > .lang-pick { margin-left: 0; border-left-width: 1px; border-radius: 12px 0 0 12px; }
+  /* 로그인해서 알림 종이 생기면 막대 끝에 같은 칸으로 붙인다(종은 body에 붙는 고정 단추라 칸 모양만 맞춤) */
   body.is-home.has-bell .h2-top { right: calc(12px + var(--h2cw) - 1px); }
   body.is-home.has-bell .h2-top > :last-child { border-radius: 0; }
   body.is-home .al-bell { top: calc(10px + env(safe-area-inset-top)); right: 12px; width: var(--h2cw); height: var(--h2cw); border-radius: 0 12px 12px 0; background: var(--surface); border: 1px solid var(--line); backdrop-filter: none; -webkit-backdrop-filter: none; }
   /* 지구본·내 위치: 막대 바로 아래 오른쪽 세로 두 개 */
   .h2 .h2-reset, .h2.zoomed .h2-reset, .h2[data-state="place"] .h2-reset { top: calc(env(safe-area-inset-top) + 18px + var(--h2cw)); right: 12px; left: auto; bottom: auto; margin: 0; }
   .h2 .h2-locate { top: calc(env(safe-area-inset-top) + 70px + var(--h2cw)); right: 12px; left: auto; bottom: auto; margin: 0; }
+}
+@media (max-width: 400px) { .h2-top .ph { font-size: 18px; } }
+@media (min-width: 760px) {
+  /* 언어·화면 모드: 원래 자리(맨 윗줄, 위 메뉴 탭 왼쪽 — right는 home.js placeTop이 탭 폭에 맞춰 잡음), 원래 모양 */
+  .h2-top { top: 14px; right: 284px; height: 44px; align-items: center; gap: 2px; }
+  .h2-top .icon-btn { background: var(--glass); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  /* 지도 도구: 오른쪽 위 글자 있는 세로 3줄 판(같은 폭, 줄 사이 선, 바깥 모서리 12px). .h2가 화면 전체 고정이라 fixed = .h2 기준 */
+  .h2-tools { position: fixed; z-index: 6; top: 66px; right: 16px; display: grid; grid-auto-rows: 40px; min-width: 128px; }
+  .h2-tools > * { position: relative; display: flex; align-items: center; gap: 8px; height: 40px; margin-top: -1px; padding: 0 14px 0 12px; border: 1px solid var(--line); background: var(--surface); color: var(--fg-2); font-size: var(--fs-sm); font-weight: 600; text-align: left; white-space: nowrap; text-decoration: none; transition: background .2s, color .2s; }
+  .h2-tools > :first-child { margin-top: 0; border-radius: 12px 12px 0 0; }
+  .h2-tools > :last-child { border-radius: 0 0 12px 12px; }
+  .h2-tool > span { max-width: 200px; overflow: hidden; text-overflow: ellipsis; }
+  /* 지구본·내 위치: 세로 3줄 판 바로 아래 세로 두 개(66 + 판 118 + 12). 장소 고른 상태는 판이 빠지므로 원래 자리 */
+  .h2[data-state="globe"] .h2-reset, .h2.zoomed[data-state="globe"] .h2-reset { top: 196px; right: 16px; left: auto; }
+  .h2[data-state="globe"] .h2-locate { top: 248px; right: 16px; }
 }
 /* 커뮤니티: 글자 없이 말풍선 아이콘만 44px 둥근 단추(이름은 aria-label로 남음) */
 .dock-fab { width: 44px; height: 44px; padding: 0; gap: 0; justify-content: center; border-radius: 50%; border: 1px solid var(--line); }
