@@ -8,15 +8,23 @@
   const fromQuery = new URLSearchParams(location.search).get('lang');
   let saved = null; try { saved = localStorage.getItem('ac:lang'); } catch { /* */ }
   // getgonogo.com(해외용 주소)으로 처음 온 사람은 영어로
-  if (!fromPath && !fromQuery && !saved && /getgonogo\.com$/.test(location.hostname)) { location.replace('/en/' + location.hash); return; }
+  // 장소 페이지(/p/<id>/)는 그 장소 그대로 영어 주소로(12-15: 전에는 첫 화면으로 가서 장소를 잃었다)
+  if (!fromPath && !fromQuery && !saved && /getgonogo\.com$/.test(location.hostname)) { location.replace('/en' + (/^\/p\/[^/]+\/?$/.test(location.pathname) ? location.pathname : '/') + location.hash); return; }
   const L = LANGS.includes(fromPath) ? fromPath : LANGS.includes(fromQuery) ? fromQuery : 'ko';
   window.__lang = L;
   window.__tr = s => s;
+  // 앱 안 주소(12-15): 장소 자세히 보기는 주소창에 /p/<id>/ 만 남기고 # 주소는 history.state.r 에 둔다. 화면 코드는 location.hash 대신 이걸 읽는다
+  window.__hash = () => location.hash || (history.state && history.state.r) || '';
+  // 장소 페이지 주소: /p/<id>/ 또는 /<언어>/p/<id>/ → id
+  window.__placePath = () => (location.pathname.match(/^(?:\/(?:en|ja|zh|es))?\/p\/([^/]+)\/?$/) || [])[1] || null;
+  let readyOk; window.__i18nReady = new Promise(r => { readyOk = r; });   // 번역 사전을 다 받았을 때(한국어는 바로)
   window.__langHref = code => {   // 같은 화면을 다른 언어 주소로
+    const pid = window.__placePath();   // 장소 페이지는 그 언어의 같은 장소 페이지로(로컬도 진짜 파일이 있다)
+    if (pid) return (code === 'ko' ? '' : `/${code}`) + `/p/${pid}/` + location.search.replace(/([?&])lang=[^&]*&?/, '$1').replace(/[?&]$/, '');
     if (/^(localhost|127\.)/.test(location.hostname) || location.hostname.endsWith('.localhost')) { const u = new URL(location.href); code === 'ko' ? u.searchParams.delete('lang') : u.searchParams.set('lang', code); return u.toString(); }
     return (code === 'ko' ? '/' : `/${code}/`) + location.search.replace(/([?&])lang=[^&]*&?/, '$1').replace(/[?&]$/, '') + location.hash;   // ?nostat=1 등은 그대로(12-13)
   };
-  if (L === 'ko') return;
+  if (L === 'ko') { readyOk(); return; }
   const root = document.documentElement;
   root.lang = L === 'zh' ? 'zh-Hans' : L;
   root.classList.add('i18n-wait');
@@ -98,15 +106,16 @@
     }
   }).observe(root, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTRS });
   const V = (document.querySelector('script[src*="i18n.js"]')?.src.match(/v=(\d+)/) || [])[1] || '';
-  const done = () => { root.classList.remove('i18n-wait'); };
+  const done = () => { root.classList.remove('i18n-wait'); readyOk(); };
   setTimeout(done, 5000);
   fetch(`/data/i18n/${L}.json?v=${V}`).then(r => r.json()).then(d => {
     Object.assign(X, d.x || {}); for (const p of d.p || []) P.push(compile(p));
     ready = true; walk(root);
     const meta = (sel, attr = 'content') => { const e = document.querySelector(sel); if (e) e.setAttribute(attr, tr(e.getAttribute(attr))); };
     ['meta[name="description"]', 'meta[property="og:title"]', 'meta[property="og:description"]', 'meta[name="twitter:title"]', 'meta[name="twitter:description"]'].forEach(s => meta(s));
-    const can = document.querySelector('link[rel="canonical"]'); if (can) can.href = `https://gonogo.kr/${L}/`;
-    const ou = document.querySelector('meta[property="og:url"]'); if (ou) ou.content = `https://gonogo.kr/${L}/`;
+    // 정식 주소는 빌드가 언어마다 바르게 넣어 둔다. 한국어 첫 화면을 ?lang= 으로 볼 때(로컬)만 고친다. 장소 페이지(/p/<id>/)의 정식 주소는 절대 건드리지 않는다(12-15)
+    const can = document.querySelector('link[rel="canonical"]'), canFix = can && !window.__placePath() && !/\/(en|ja|zh|es)\//.test(can.href);
+    if (canFix) { can.href = `https://gonogo.kr/${L}/`; const ou = document.querySelector('meta[property="og:url"]'); if (ou) ou.content = `https://gonogo.kr/${L}/`; }
     done(); window.dispatchEvent(new Event('i18n-ready'));
   }).catch(done);
 })();

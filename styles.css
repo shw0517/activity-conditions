@@ -2942,3 +2942,44 @@ body.h2-searching .dock-fab { opacity: 0; pointer-events: none; }
 .sf-emb .sf-b2 { margin-top: 8px; }
 .sf-emb a.tel2 b { font-weight: 600; white-space: nowrap; }
 .sf-emb a.tel2 span { color: var(--fg-2); }
+
+/* ── 장소 페이지(/p/<id>/, 12-15): 빌드(tools/build_static.py)가 앱 자세히 보기 모양으로 미리 넣은 글(data-pre). 앱은 그 위에 판정 칸·예보를 이어 그린다 ── */
+#app [data-pre] { animation: none !important; }
+html.i18n-wait #app [data-pre] { visibility: visible; }   /* 다른 언어: 번역 사전을 받는 동안에도 미리 넣은 글(이미 번역됨)은 보인다 */
+html:not(.js) #d .dr > [data-g3] { display: block !important; }   /* 자바스크립트가 없으면 탭으로 가리지 않고 세 탭 글을 다 보인다 */
+html:not(.js) .p3tabs { position: static; }
+html:not(.js) .pre-js, html:not(.js) .pre-skel, html.js .pre-nojs { display: none; }
+.p3tabs a { display: grid; justify-items: center; gap: 2px; padding: 8px 4px; border-radius: 12px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--fg-2); text-decoration: none; min-height: 58px; align-content: center; place-items: center; }
+.p3tabs a > span { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-md, 15px); }
+.p3tabs a .ph { font-size: 17px; }
+.p3tabs a.on { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.pre-sec { padding-bottom: 12px; }
+.pre-sec > h3, .pre-when > h2 { margin: 14px 16px 4px; font-size: var(--fs-sm); font-weight: 700; color: var(--fg-2); }
+.pre-when > h2 { font-size: var(--fs-md); color: var(--fg); }
+.pre-sec > p { margin: 6px 16px; font-size: var(--fs-sm); line-height: 1.7; color: var(--fg-2); }
+.pre-sec > h4 { margin: 12px 16px 6px; font-size: var(--fs-sm); font-weight: 650; }
+.pre-sec > h4 small { display: block; font-weight: 400; color: var(--fg-3); font-size: var(--fs-xs); }
+.pre-list { margin: 8px 16px 4px; padding-left: 18px; font-size: var(--fs-sm); line-height: 1.65; color: var(--fg-2); }
+.pre-list li { margin: 3px 0; }
+.pre-list li.src { list-style: none; }
+.pre-list a { color: var(--fg-3); }
+.pre-note { margin: 8px 16px; font-size: var(--fs-sm); color: var(--fg-2); line-height: 1.6; }
+.pm-hero .pre-note { margin: 10px 4px 0; }
+.pre-verdicts { color: var(--fg-3) !important; font-size: var(--fs-xs) !important; }
+.ps .pre-h, .pre-h { margin: 0 0 8px; font-size: var(--fs-lg); font-weight: 700; color: var(--fg); }
+.pre-tw { overflow-x: auto; margin: 0 16px 4px; }
+.pre-tbl { border-collapse: collapse; width: 100%; font-size: 11px; font-variant-numeric: tabular-nums; }
+.pre-tbl td, .pre-tbl th { border: 1px solid var(--line); padding: 4px 2px; text-align: center; white-space: nowrap; }
+.pre-tbl th a { color: var(--fg-2); }
+.pre-tbl td[data-b="good"] { background: color-mix(in srgb, var(--ok, #2fbf71) 18%, transparent); }
+.pre-tbl td[data-b="mid"] { background: color-mix(in srgb, var(--fair, #9bd35a) 16%, transparent); }
+.pre-tbl td[data-b="low"] { background: color-mix(in srgb, var(--bad, #e25b4b) 12%, transparent); }
+.pre-wait { padding-bottom: 12px; }
+.pre-wait .hs-season { margin: 10px 16px 0; }
+.pre-wait .ms button { cursor: default; }
+.pre-skel { display: grid; gap: 8px; margin: 10px 16px; }
+.pre-skel span { height: 14px; border-radius: 6px; background: var(--line); animation: pulse 1.2s ease-in-out infinite; }
+.pre-skel span:nth-child(2) { width: 82%; } .pre-skel span:nth-child(3) { width: 64%; }
+@media (prefers-reduced-motion: reduce) { .pre-skel span { animation: none; } }
+.pre-credits .pre-list { font-size: var(--fs-xs); }
+.pre-anchor { height: 0; margin-top: -16px; }

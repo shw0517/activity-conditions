@@ -1,9 +1,9 @@
 // '같이 만들기' 화면: 공지·업데이트(운영자) · 오류·피드백 게시판 · 제보하기(운영자에게만 감).
 // 글쓰기는 본문 하나만 필수. 닉네임·비밀번호·사진은 원하는 사람만. 서버는 Cloudflare Pages Functions(/api/*) + D1 + R2.
 // 서버가 아직 준비 안 됐으면(설정 전) '준비 중'으로 보인다.
-import { waitingTeaser } from './waiting.js?v=20261215130018';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261215130018';
-import { me, loginReady, googleButton } from './account.js?v=20261215130018';
+import { waitingTeaser } from './waiting.js?v=20261215135933';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261215135933';
+import { me, loginReady, googleButton } from './account.js?v=20261215135933';
 const T = s => (window.__tr || (x => x))(s);   // 확인 창·알림 창 글도 고른 언어로
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const BOARDS = [['notice', '공지·업데이트', 'megaphone-simple'], ['free', '자유게시판', 'chats-circle'], ['trip', '장소 후기', 'map-pin-line'], ['feedback', '오류·피드백', 'bug-beetle']];
@@ -159,7 +159,7 @@ async function openForm(main, { kind, board, icon, place: givenPlace, act: given
     <div class="tg-row"><button type="button" class="linkish" data-cancel>닫기</button><button class="tg-btn primary" type="submit">${tip ? '보내기' : '올리기'}</button></div>
     <p class="tg-msg" role="status"></p>`;
   // 붙일 장소: 장소 화면에서 열었으면 그 장소. 아니면 '다녀왔어요'에서만 마지막에 본 장소를 제안. 칩으로 보여 주고 지울 수 있게.
-  const hashPlace = (location.hash.match(/#\/(?:map\/p|detail|place)\/([^/?]+)/) || [])[1];
+  const hashPlace = ((window.__hash?.() ?? location.hash).match(/#\/(?:map\/p|detail|place)\/([^/?]+)/) || [])[1];
   let place = givenPlace || (hashPlace ? decodeURIComponent(hashPlace) : (!tip && board === 'trip' ? (sessionStorage.getItem('ac:lastPlace') || '') : ''));
   const pname = place && window.__placeName?.(place);
   if (!pname) place = '';

@@ -1,10 +1,10 @@
 // 갈 만해지면 알림(12-11 실제 알림). 장소 카드·상세의 종 단추와 카드 아래 큰 단추가 같은 상태를 쓴다.
 // - 알림이 켜진 사이트(구글 로그인 + 웹 푸시 공개 키 설정): 로그인 → 이 기기 알림 켜기 → 이 장소·종목 알림 걸기(계정에 저장).
 // - 아직 설정 전: 예전처럼 '알림 신청'만 이 기기에 기억(ac:want)하고 수요 통계(want:<장소>)만 보낸다. 연락처는 받지 않는다.
-import { hit } from '../stats.js?v=20261215130018';
-import { alertsReady, me, myAlerts, enablePush, pushState } from './account.js?v=20261215130018';
-import { noJudge } from './pointmeta.js?v=20261215130018';
-import { openSheet } from './alerts.js?v=20261215130018';
+import { hit } from '../stats.js?v=20261215135933';
+import { alertsReady, me, myAlerts, enablePush, pushState } from './account.js?v=20261215135933';
+import { noJudge } from './pointmeta.js?v=20261215135933';
+import { openSheet } from './alerts.js?v=20261215135933';
 
 const KEY = 'ac:want';
 const list = () => { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch { return []; } };
@@ -51,7 +51,7 @@ function paintBtn(b, on) {
 }
 const paint = (id, on) => document.querySelectorAll(`[data-want="${CSS.escape(id)}"]`).forEach(b => paintBtn(b, on));
 // 지금 보고 있는 종목: 주소(#/detail/장소/종목, #/map/p/장소/종목)에 있으면 그것, 아니면 이 장소의 첫 종목
-const actOf = p => { const m = location.hash.match(/#\/(?:detail|map\/p)\/[^/]+\/([a-z]+)/); const a = m?.[1]; return a && p.acts?.includes(a) ? a : (p.acts?.[0] || a); };
+const actOf = p => { const m = (window.__hash?.() ?? location.hash).match(/#\/(?:detail|map\/p)\/[^/]+\/([a-z]+)/); const a = m?.[1]; return a && p.acts?.includes(a) ? a : (p.acts?.[0] || a); };
 
 // 종을 누르면 알림 설정 창(12-13): 받을 판정·기간·요일·받는 방식을 고르고 걸기/바꾸기/풀기
 const toggleLive = p => openSheet(p, actOf(p));
@@ -60,7 +60,7 @@ export async function finishPendingAlert() {
   let p = null; try { p = JSON.parse(sessionStorage.getItem('ac:pendingAlert') || 'null'); } catch { /* */ }
   if (!p?.place || !p.act || !(await alertsReady()) || !(await me()).user) return false;
   try { sessionStorage.removeItem('ac:pendingAlert'); } catch { /* */ }
-  const { placeById } = await import('../places.js?v=20261215130018');
+  const { placeById } = await import('../places.js?v=20261215135933');
   openSheet(placeById(p.place) || { id: p.place, name: p.place, acts: [p.act] }, p.act);
   return p;
 }

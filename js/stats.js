@@ -74,7 +74,7 @@ export function pageHit(first, extra = []) {
 // 처음 도착한 곳: 장소 소개 페이지는 그 장소, 앱은 주소(#/...)로 장소·화면 이름
 function landKey(first, extra) {
   const sp = (extra || []).find(x => x.startsWith('sp:')); if (sp) return 'p:' + sp.slice(3);
-  const h = decodeURIComponent(location.hash || '');
+  const h = decodeURIComponent((window.__hash?.() ?? location.hash) || '');   // 장소 자세히 보기는 주소창에 # 이 없다(12-15)
   const m = h.match(/^#\/(?:map\/p|detail|place)\/([^/?]+)/); if (m) return 'a:' + m[1].toLowerCase().slice(0, 70);
   const r = (h.match(/^#\/([a-z-]+)/) || [])[1]; return 'r:' + (r || 'home');
 }
