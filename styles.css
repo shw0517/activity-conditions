@@ -2938,3 +2938,7 @@ body.h2-searching .dock-fab { opacity: 0; pointer-events: none; }
 .al-pre-l li { display: flex; gap: 8px; align-items: flex-start; } .al-pre-l .ph { color: var(--accent); margin-top: 2px; }
 .al-pre footer .go { width: 100%; }
 .al-pre-n { color: var(--fg-3); font-size: 11px; text-align: center; }
+.adv-adj { font-weight: 500; font-size: 11px; opacity: .75; white-space: nowrap; }   /* 한국 외교부 최근 30일 단계 조정 날짜(12-15) */
+.sf-emb .sf-b2 { margin-top: 8px; }
+.sf-emb a.tel2 b { font-weight: 600; white-space: nowrap; }
+.sf-emb a.tel2 span { color: var(--fg-2); }

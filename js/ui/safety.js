@@ -1,13 +1,13 @@
 // 안전 묶음(12-09): 긴급번호 · 작은 지도(장소 + 챔버·응급실·대피소…) · 시설 목록(주소·전화·길찾기·출처).
 // 자료: data/safety/p/<id>.json (tools/safety/build.py). 시설은 OpenStreetMap(© 기여자, ODbL) + 사람이 조사한 감압챔버.
 // 거리는 직선. 이동 시간은 출처가 있을 때만(손으로 넣은 지역 자료).
-import { navMenu } from './pointmeta.js?v=20261215094420';
-import { passportLine } from './advisory.js?v=20261215094420';
-import { mountMini } from './map.js?v=20261215094420';
+import { navMenu } from './pointmeta.js?v=20261215101804';
+import { passportLine, passport, advisoryData } from './advisory.js?v=20261215101804';
+import { mountMini } from './map.js?v=20261215101804';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const icon = n => `<i class="ph ph-${n}" aria-hidden="true"></i>`;
-const BUILD = '20261215094420';   // tools/stamp.py 가 바꾼다
+const BUILD = '20261215101804';   // tools/stamp.py 가 바꾼다
 const ver = () => BUILD;
 
 export const SF_T = {
@@ -137,6 +137,44 @@ function apRow(x, a) {
     <div class="sf-act">${navMenu({ name: x.n, lat: x.lat, lon: x.lon, region: a?.country })}</div></li>`;
 }
 
+// 가까운 한국 공관(12-15): 외교부 재외공관 정보(공공데이터포털, .github/advisory/fetch.py 가 주 1회 data/embassy.json 으로).
+// 한국 여권 기준일 때만(경보와 같은 '여권 국가' 원칙), 한국·북한 장소는 뺀다. 같은 나라 공관 중 가장 가까운 곳, 그 나라에 공관이 없으면 전체에서 가장 가까운 곳.
+const CONSUL = '+82-2-3210-0404';   // 영사콜센터(24시간)
+const EMB_T = { e: '대한민국 대사관', g: '대한민국 총영사관', o: '대한민국 공관' };
+let embP;
+const embData = () => (embP ||= fetch(`data/embassy.json?v=${ver()}`).then(r => (r.ok ? r.json() : null)).catch(() => null));
+const regionName = cc => { try { return new Intl.DisplayNames([window.__lang || 'ko'], { type: 'region' }).of(cc) || cc; } catch { return cc; } };
+const telBtn = (label, n) => `<a class="tel2" href="tel:${esc(telHref(n))}">${icon('phone')}<span>${label}</span><b data-noi18n>${esc(String(n).split(/[;,]/)[0].trim())}</b></a>`;
+async function embassyHtml(p, d) {
+  if (passport() !== 'KR' || p.lat == null) return '';
+  const [E, adv] = await Promise.all([embData(), advisoryData()]);
+  const iso = adv?.r?.[p.region] || null;
+  if (!E?.e?.length || iso === 'KR' || iso === 'KP' || p.region === '한국' || d?.country === '한국') return '';
+  const rows = E.e.map(r => ({ r, km: kmBetween(p.lat, p.lon, r[0], r[1]) }));
+  const same = iso ? rows.filter(x => x.r[6] === iso) : [];
+  const best = (same.length ? same : rows).sort((x, y) => x.km - y.km)[0]; if (!best) return '';
+  const [lat, lon, nm, t, tl, urg, cc, addr] = best.r, ko = !window.__lang || window.__lang === 'ko';
+  return `<h3 class="sf-h">${icon('flag')}가까운 한국 공관<small>여권 분실, 사건·사고 때 도움을 받을 수 있습니다.</small></h3>
+    <ol class="sf-fl"><li class="sf-f sf-ap sf-emb">
+    <span class="sf-no sf-ico" style="--c:var(--fg-2)">${icon('flag')}</span>
+    <div class="sf-m">
+      <p class="sf-n"><b>${ko ? esc(nm) : EMB_T[t] || EMB_T.o}</b></p>
+      <p class="sf-d"><span>직선 ${kmTxt(best.km)}</span>${cc ? ` · <span data-noi18n>${esc(regionName(cc))}</span>` : ''}</p>
+      ${addr ? `<p class="sf-a" data-noi18n>${esc(addr)}</p>` : ''}
+      <div class="sf-b2">${tl ? telBtn('대표 전화', tl) : ''}${urg ? telBtn('긴급 전화', urg) : ''}${telBtn('영사콜센터(24시간)', CONSUL)}</div>
+      ${same.length ? '' : '<p class="sf-c">이 나라에는 한국 공관이 없어 가장 가까운 공관을 보여 드립니다. 관할 공관은 영사콜센터에 확인하십시오.</p>'}
+      <p class="sf-s">${srcLink(E.src, '외교부 재외공관 정보')}${E.updated ? ` <span>확인 ${esc(E.updated.replace(/-/g, '.'))}</span>` : ''}</p>
+    </div>
+    <div class="sf-act">${navMenu({ name: nm, lat, lon, region: d?.country })}</div></li></ol>`;
+}
+function mountEmbassy(body, p, d) {
+  const slot = body.querySelector('.sf-emb-slot'); if (!slot) return;
+  const put = () => embassyHtml(p, d).then(h => { if (slot.isConnected) slot.innerHTML = h; });
+  put();
+  const on = () => { if (!slot.isConnected) return removeEventListener('gonogo:passport', on); put(); };
+  addEventListener('gonogo:passport', on);
+}
+
 export async function wireSafety(sec, p, a, { dark } = {}) {
   if (!sec) return;
   const body = sec.querySelector('.sf-body'), hand = HAND[p.id];
@@ -149,6 +187,7 @@ export async function wireSafety(sec, p, a, { dark } = {}) {
   const em = [...(d?.em || []), ...(diveish ? d?.hot || [] : [])];
   let html = '';
   if (em.length) html += `<h3 class="sf-h">${icon('phone-call')}긴급 번호<small>${esc(d.country || '')}</small></h3><ul class="sf-em">${em.map(e => `<li><span>${esc(e.k)}</span>${tel(e.n)}${e.note ? `<small>${esc(e.note)}</small>` : ''}${srcLink(e.src)}</li>`).join('')}</ul>`;
+  html += '<div class="sf-emb-slot"></div>';   // 가까운 한국 공관(한국 여권일 때, 비동기로 채움)
   if (fac.length) {
     html += `<div class="sf-mapbox"><div class="sf-map" role="img" aria-label="이 장소와 가까운 안전 시설 지도"></div><div class="sf-leg">${order.filter(t => fac.some(f => f.t === t) || (order.includes('er') && (t === 'er' || t === 'hos'))).map(t => `<span><i style="--c:${SF_T[t].c}"></i>${SF_T[t].n}</span>`).join('')}${order.includes('er') ? '<span class="sf-leg-n">번호 없는 점: 근처 다른 응급실·병원 (테두리 굵은 점은 큰 병원)</span>' : ''}</div></div>`;
     for (const t of order) {
@@ -168,6 +207,7 @@ export async function wireSafety(sec, p, a, { dark } = {}) {
   html += `<p class="sf-note">응급이면 먼저 현지 긴급번호. ${diveish ? '챔버는 가기 전에 전화로 받아 주는지 확인하세요. ' : ''}거리는 직선 거리입니다. 시설 위치: © OpenStreetMap 기여자${diveish ? ', 감압챔버는 출처별 조사' : ''}${d?.ap?.length ? ', 공항은 OurAirports' : ''}.</p>`;
   body.innerHTML = html;
   passportLine(body);   // 여행경보 기준 여권 · 바꾸기(12-10)
+  mountEmbassy(body, p, d);
   if (!fac.length) return;
   // 지도는 화면에 보일 때 만든다(준비 탭이 닫혀 있으면 크기 0)
   const mapEl = body.querySelector('.sf-map');

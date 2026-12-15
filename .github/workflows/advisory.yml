@@ -1,5 +1,6 @@
 # 매일 각국 정부 공식 여행경보를 받아 data/advisory.json 으로 올린다(12-10). 바뀐 게 있을 때만 커밋·배포.
 # 정부: 미국·영국·캐나다·독일·일본(키 없음) + 한국 외교부(공공데이터포털 '외교부_국가·지역별 여행경보' 활용신청이 된 DATA_GO_KR_KEY 일 때만)
+# 한국: 특별여행주의보·여행경보 조정도 같이, 재외공관 목록(data/embassy.json)은 7일에 한 번(12-15)
 name: travel-advisory
 on:
   schedule:
@@ -29,13 +30,16 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           python - <<'PY'
           import json, subprocess
-          # 날짜(updated)만 바뀐 건 올리지 않는다
-          try: old = json.loads(subprocess.check_output(["git", "show", "HEAD:data/advisory.json"]))
-          except Exception: old = {}
-          new = json.load(open("data/advisory.json"))
-          same = {k: v for k, v in old.items() if k != "updated"} == {k: v for k, v in new.items() if k != "updated"}
-          open("/tmp/same", "w").write("1" if same else "0")
+          # 날짜(updated)만 바뀐 건 올리지 않는다. 재외공관(embassy.json)은 7일에 한 번 새로 받는다(12-15)
+          ch = []
+          for f in ["data/advisory.json", "data/embassy.json"]:
+              try: old = json.loads(subprocess.check_output(["git", "show", "HEAD:" + f], stderr=subprocess.DEVNULL))
+              except Exception: old = {}
+              try: new = json.load(open(f))
+              except Exception: continue
+              if {k: v for k, v in old.items() if k != "updated"} != {k: v for k, v in new.items() if k != "updated"}: ch.append(f)
+          open("/tmp/changed", "w").write(" ".join(ch))
           PY
-          if [ "$(cat /tmp/same)" = "1" ]; then echo "바뀐 경보 없음"; exit 0; fi
-          git add data/advisory.json
+          if [ -z "$(cat /tmp/changed)" ]; then echo "바뀐 경보 없음"; exit 0; fi
+          git add $(cat /tmp/changed)
           git commit -m "여행경보 갱신(자동)" && git pull --rebase && git push

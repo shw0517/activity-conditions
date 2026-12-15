@@ -3,7 +3,7 @@
 // 기준 = 보는 사람의 '여권 국가'(설정·기기에 저장). 공식 경보를 내는 정부는 그 경보를, 안 내는 나라는 '공개 경보 없음' + 다른 나라 참고.
 // 여러 정부(3곳 이상)가 나라 전체를 최고 단계로 두면 판정 대신 정보만(noJudge 의 advStop).
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const BUILD = '20261215094420';   // tools/stamp.py 가 바꾼다
+const BUILD = '20261215101804';   // tools/stamp.py 가 바꾼다
 const icon = n => `<i class="ph ph-${n}" aria-hidden="true"></i>`;
 
 export const GOV = {
@@ -45,7 +45,16 @@ export async function markStops(places) {
   for (const p of places) { const iso = isoOf(d, p); if (iso && stopCount(d, iso) >= 3) p.advStop = 1; }
 }
 
-const XTXT = { adv: '여행 만류', jsk: '도항 자제 요청', stop: '도항 중지 요청' };   // 단계표 밖 조치(독일 본문 '만류', 일본 '渡航を自粛')
+const XTXT = { adv: '여행 만류', jsk: '도항 자제 요청', stop: '도항 중지 요청', sp: '특별여행주의보' };   // 단계표 밖 조치(독일 본문 '만류', 일본 '渡航を自粛', 한국 특별여행주의보 = 단계 2.5)
+// 한국 특별여행주의보(12-15): 외교부 훈령 「여행경보제도 운영지침」 — 단기적으로 긴급한 위험, 행동요령은 2단계(여행자제) 이상 3단계(출국권고) 이하. fetch.py 가 단계 2.5 + x='sp' 로 넣는다
+const SP_SRC = 'https://www.0404.go.kr/travelAlert/apntStatus/specialTravelCutn';
+const SP_TXT = '<p>특별여행주의보는 단기적으로 긴급한 위험이 있을 때 외교부가 내리는 경보로, 2단계(여행자제)와 3단계(출국권고) 사이에 해당합니다. 긴요한 용무가 아니면 여행을 취소하거나 미루도록 권고합니다.</p>';
+// 한국 외교부가 최근 30일 안에 단계를 바꾼 나라(fetch.py adj): 띠 제목 옆에 작게 'N월 N일 조정'
+function adjTag(d, iso, g) {
+  const dt = g === 'KR' && d?.adj?.[iso]; if (!dt) return '';
+  const t = new Date(dt + 'T00:00:00'); if (isNaN(t) || Date.now() - t > 31 * 864e5) return '';
+  return ` <small class="adv-adj">${t.getMonth() + 1}월 ${t.getDate()}일 조정</small>`;
+}
 const lvTxt = (g, v) => `${v[1] ? '일부 지역 ' : ''}${XTXT[v[3]] || GOV[g].lv[v[0]] || ''}`;
 const others = (row, skip) => Object.entries(row).filter(([g, v]) => g !== skip && v[0] >= 3).sort((a, b) => b[1][0] - a[1][0]);
 const refRows = list => list.map(([g, v]) => `<span class="adv-r"><span>${esc(GOV[g].n)}</span><span><a href="${esc(v[2] || GOV[g].src)}" target="_blank" rel="noopener">${esc(lvTxt(g, v))}</a></span></span>`).join('');
@@ -59,20 +68,21 @@ export async function advisoryHtml(p) {
   const mine = gov && gov !== iso ? row[gov] : null;
   // 참고 경보는 2개 정부 이상이 3단계 넘게 둔 곳만(독일 한 곳만 일본 일부 지역을 경고하는 것 같은 건 띠를 안 붙인다)
   const hi0 = others(row, null), hi = hi0.length >= 2 ? hi0 : [], stop = stopCount(d, iso) >= 3;
-  if (!law && !stop && !hi.length && !(mine && mine[0] >= 3)) return '';   // 높은 경보가 없으면 아무것도 붙이지 않는다
+  if (!law && !stop && !hi.length && !(mine && mine[0] >= 2.5)) return '';   // 높은 경보가 없으면 아무것도 붙이지 않는다(2.5 = 한국 특별여행주의보)
   const whose = `<p class="adv-who"><span>경보 기준: ${pp ? esc(cname(pp)) + ' 여권' : '여권 국가 고르지 않음'}</span> · <button type="button" class="linkish" data-pass>바꾸기</button></p>`;
   const out = [];
   if (law) out.push(band('red', 'prohibit', esc(law.t), `<p>${esc(law.d)}</p><p><a href="${esc(law.src)}" target="_blank" rel="noopener">근거 보기</a></p>${whose}`));
   if (stop) out.push(band('red', 'prohibit', '여러 나라 정부: 모든 여행 자제 권고',
     `<p>여러 나라 정부가 나라 전체에 최고 단계 경보를 낸 곳입니다. 이곳은 판정 대신 정보만 보여 드립니다.</p>${refRows(hi)}`));
-  if (mine && mine[0] >= 3 && gov !== iso) {
+  if (mine && mine[0] >= 2.5 && gov !== iso) {
     const red = mine[0] === 4 && !mine[1];
+    const sp = mine[3] === 'sp' ? `${SP_TXT}` : gov === 'KR' && d.sp?.[iso] != null ? `<p><span>이 나라의 다른 일부 지역에는 특별여행주의보(2단계와 3단계 사이)도 발령되어 있습니다.</span> <a href="${SP_SRC}" target="_blank" rel="noopener">특별여행주의보 안내</a></p>` : '';
     const law = gov === 'KR' && mine[0] === 4 ? (mine[1] ? '<p>여행금지 지역에 허가 없이 들어가면 여권법에 따라 처벌될 수 있습니다.</p>' : '<p>허가 없이 방문하면 여권법에 따라 처벌될 수 있습니다.</p>') : mine[0] === 4 ? '<p>법적 금지가 아닌 정부 권고입니다. 현지에서 영사 도움을 받기 어려울 수 있습니다.</p>' : '';
     const part = mine[1] ? '<p>나라 일부 지역에만 해당하는 경보입니다. 이 포인트가 그 지역에 드는지 공식 안내에서 확인하십시오.</p>' : '';
-    out.push(band(red ? 'red' : 'amb', red ? 'prohibit' : 'warning', `${esc(GOV[gov].n)}: ${esc(lvTxt(gov, mine))}`,
-      `${law}${part}<p><a href="${esc(mine[2] || GOV[gov].src)}" target="_blank" rel="noopener">${esc(GOV[gov].n)} 안내 보기</a></p>${others(row, gov).length ? `<p class="adv-h">다른 나라 기준</p>${refRows(others(row, gov))}` : ''}${whose}`));
+    out.push(band(red ? 'red' : 'amb', red ? 'prohibit' : 'warning', `${esc(GOV[gov].n)}: ${esc(lvTxt(gov, mine))}${adjTag(d, iso, gov)}`,
+      `${law}${sp}${part}<p><a href="${esc(mine[2] || GOV[gov].src)}" target="_blank" rel="noopener">${esc(GOV[gov].n)} 안내 보기</a></p>${others(row, gov).length ? `<p class="adv-h">다른 나라 기준</p>${refRows(others(row, gov))}` : ''}${whose}`));
   } else if (mine && hi.length && gov !== iso) {   // 내 정부는 낮은 단계인데 다른 나라들은 경고(12-10: 띠가 사라져 여권을 못 바꾸던 것)
-    out.push(band('gry', 'info', `${esc(GOV[gov].n)}: ${esc(lvTxt(gov, mine) || GOV[gov].lv[1])}`,
+    out.push(band('gry', 'info', `${esc(GOV[gov].n)}: ${esc(lvTxt(gov, mine) || GOV[gov].lv[1])}${adjTag(d, iso, gov)}`,
       `<p>다른 나라 정부들은 더 높은 경보를 냈습니다. 참고하십시오.</p>${refRows(hi)}<p><a href="${esc(mine[2] || GOV[gov].src)}" target="_blank" rel="noopener">${esc(GOV[gov].n)} 안내 보기</a></p>${whose}`));
   } else if (gov && !row[gov] && gov !== iso && hi.length) {   // 그 정부 자료를 아직 못 받음(한국 외교부: 공공데이터 활용신청 전)
     out.push(band('gry', 'info', `${esc(GOV[gov].n)} 경보는 공식 사이트에서 확인`,

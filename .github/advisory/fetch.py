@@ -3,10 +3,11 @@
   1 = 보통 주의 / 2 = 각별한 주의 / 3 = 필요 없는 여행 자제·출국 권고 / 4 = 여행 금지·모든 여행 자제
   part = 나라 일부 지역에만 그 단계(나머지는 더 낮음)
 정부(키): US 미국 국무부 · GB 영국 외무부 · CA 캐나다 · DE 독일 외무부 · JP 일본 외무성 · KR 한국 외교부(공공데이터포털 키가 이 API에 등록돼 있을 때만)
+  한국은 특별여행주의보(2.5, x=sp)·최근 30일 조정 날짜(adj)도 싣고, 재외공관 목록을 data/embassy.json 으로(7일에 한 번) 따로 쓴다(12-15)
 사용: python3 .github/advisory/fetch.py  (site 저장소 안에서. 매일 .github/workflows/advisory.yml 이 돌린다)
      키: 환경변수 DATA_GO_KR_KEY(GitHub 비밀값) 또는 프로젝트 keys.env. 값은 출력하지 않는다
 """
-import json, os, re, sys, time, unicodedata, urllib.parse, urllib.request
+import html, json, os, re, sys, time, unicodedata, urllib.parse, urllib.request
 import xml.etree.ElementTree as ET
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -167,18 +168,29 @@ def lv_jp(need):
     return out, names
 
 
-def lv_kr():
+def kr_key():
     key = os.environ.get("DATA_GO_KR_KEY")
     if not key:
         try:
             for ln in open(os.path.join(ROOT, "keys.env")):
                 if ln.startswith("DATA_GO_KR_KEY="): key = ln.split("=", 1)[1].strip()
         except Exception: pass
-    if not key: return {}
-    q = urllib.parse.urlencode({"serviceKey": key, "returnType": "JSON", "numOfRows": 300, "pageNo": 1})
-    d = get("https://apis.data.go.kr/1262000/TravelAlarmService2/getTravelAlarmList2?" + q)
+    return key
+
+
+def kr_items(key, path, n=300):
+    """외교부 공공데이터(apis.data.go.kr/1262000/…) 목록 받기. 실패면 None"""
+    q = urllib.parse.urlencode({"serviceKey": key, "returnType": "JSON", "numOfRows": n, "pageNo": 1})
+    d = get(f"https://apis.data.go.kr/1262000/{path}?" + q)
+    if not d: return None
     items = (((d or {}).get("response") or {}).get("body") or {}).get("items", {})
     items = items.get("item", []) if isinstance(items, dict) else items
+    return items if isinstance(items, list) else [items] if items else []
+
+
+def lv_kr(key):
+    if not key: return {}
+    items = kr_items(key, "TravelAlarmService2/getTravelAlarmList2")
     if not items: print("  한국 외교부: 자료 없음(공공데이터포털에서 '외교부_국가·지역별 여행경보' 활용신청 필요)", file=sys.stderr); return {}
     out = {}
     for it in items:
@@ -191,21 +203,152 @@ def lv_kr():
     return out
 
 
+# 특별여행주의보(12-15): 외교부 훈령 「여행경보제도 운영지침」 — 단기적으로 긴급한 위험이 있을 때, 행동요령은 '2단계 이상 3단계 이하에 준함'(외교부 보도자료 표현 '2.5단계').
+# 그래서 단계 값을 2.5 로 두고 4번째 칸에 'sp'(단계 이름 대신 '특별여행주의보'). 더 높은 단계(3·4)가 이미 걸린 나라는 그 단계를 두고 sp 목록에만 적는다.
+SP_URL = "https://www.0404.go.kr/travelAlert/apntStatus/specialTravelCutn"
+def sp_kr(key):
+    """특보가 걸린 나라 {ISO: part}. part=1 이면 일부 지역. 받기 실패면 None"""
+    if not key: return None
+    items = kr_items(key, "SptravelWarningServiceV2/getSptravelWarningListV2")
+    if items is None: print("  한국 외교부 특별여행주의보: 받기 실패", file=sys.stderr); return None
+    out = {}
+    for it in items:
+        iso = it.get("country_iso_alp2")
+        ty, rm = (it.get("evacuate_region_ty") or "").strip(), (it.get("evacuate_rcmnd_remark") or "").strip()   # 필드 이름은 '철수권고'지만 실제로는 특보 지역유형·지역
+        if it.get("forbidden_region_ty") or it.get("forbidden_rcmnd_remark"):
+            print("  특보 목록에 '즉시대피' 칸이 찬 나라(코드 확인 필요):", iso, file=sys.stderr)
+        if not iso or not (ty or rm): continue
+        whole = ty.replace(" ", "") in ("전지역", "전체") or rm.replace(" ", "") in ("전지역", "전체")
+        out[iso] = 0 if whole else 1
+    return out
+
+
+# 여행경보 조정(12-15): 최근 30일 안에 단계가 바뀐 나라 {ISO: 'YYYY-MM-DD'}.
+# 한 공지에 여러 나라가 묶이면(예: '12개국 특별여행주의보 연장 또는 해제') 본문에서 그 나라가 처음 나오는 대목이 '연장'뿐이면 뺀다.
+KO_NAMES = {}
+for _k, _v in NM["ko"].items(): KO_NAMES.setdefault(_v, set()).add(_k)
+CHG = re.compile(r"해제|상향|하향|발령|격상|완화|지정|추가|조정")
+def adj_kr(key, days=30):
+    if not key: return None
+    items = kr_items(key, "CountryHistoryService2/getCountryHistoryList2", n=1000)
+    if items is None: print("  한국 외교부 여행경보 조정: 받기 실패", file=sys.stderr); return None
+    today = time.strftime("%Y-%m-%d"); lim = time.strftime("%Y-%m-%d", time.localtime(time.time() - days * 86400))
+    out = {}
+    for it in items:
+        dt = (it.get("wrt_dt") or "")[:10]
+        if not (lim <= dt <= today): continue
+        title = it.get("title") or ""
+        body = re.sub(r"&[a-z]+;", " ", it.get("txt_origin_cn") or "")
+        segs = [x.strip() for x in re.split(r"[▲☐□\n]|(?<=다)\.", title + "\n" + body) if x.strip()]
+        main = it.get("country_iso_alp2")
+        isos = [main] + [x.strip() for x in (it.get("other_country_iso_alp2") or "").split(",") if x.strip()]
+        for iso in dict.fromkeys(isos):
+            if not iso: continue
+            names = set(KO_NAMES.get(iso, ())) | {re.sub(r"(연방|공화국)$", "", it.get("country_nm") or "")} if iso == main else set(KO_NAMES.get(iso, ()))
+            names = {n for n in names if n}
+            seg = next((x for x in segs if any(n in x for n in names)), None)
+            if seg is None: ok = iso == main and not ("연장" in title and not CHG.search(title))
+            else: ok = bool(CHG.search(seg)) or ("연장" not in seg and iso == main)
+            if ok and dt > out.get(iso, ""): out[iso] = dt
+    return out
+
+
+# 재외공관(12-15): 전 세계 한국 대사관·총영사관 → data/embassy.json. 자주 안 바뀌어 7일에 한 번만 받는다(--embassy 면 바로)
+CENTER = "232100404"   # 영사콜센터 +82-2-3210-0404 (화면에 따로 늘 보임)
+def _ph(s):
+    """전화 표기를 '+국가번호 나머지'로 맞춘다(원자료가 (1) 202…, (+977-1) 537…, +504) 2235…, 1-416…, +41-(0)31… 처럼 제각각)"""
+    s = (s or "").replace("（", "(").replace("）", ")")
+    s = re.sub(r"\((국가번호|지역번호)\)", "", s)
+    s = re.split(r"[,~/]", s.strip())[0].strip()   # 여러 번호(…9036~9038, …6488/9)는 첫 번호만
+    s = s.replace("(0)", " ")
+    m = re.match(r"^\+?\(\+?(\d{1,4})(?:[-\s]?(\d{1,4}))?\)\s*-?\s*(.+)$", s)
+    if m: s = f"+{m.group(1)} " + (m.group(2) + " " if m.group(2) else "") + m.group(3)
+    m = re.match(r"^\+(\d{1,4})\)\s*(.+)$", s)
+    if m: s = f"+{m.group(1)} {m.group(2)}"
+    if re.match(r"^[1-9]\d{0,2}-\d", s): s = "+" + s
+    s = re.sub(r"^\+(\d{1,4})[\s-]+", r"+\1 ", s)
+    s = re.sub(r"\s*-\s*", "-", s)
+    s = re.sub(r"\s{2,}", " ", s).strip(" -")
+    s = re.sub(r"^\+(\d{1,4}) 0(?=\d)", lambda m: m.group(0) if m.group(1) == "39" else f"+{m.group(1)} ", s)   # 국가번호 뒤 앞자리 0 빼기(이탈리아 +39 는 0 을 그대로 건다)
+    return s if re.search(r"\d{3}", s) else ""
+# 원자료가 틀린 공관(12-15 확인): 주멕시코 대사관 칸에 쿠바(아바나) 사무소 전화·주소가 들어 있음 → 전화·주소만 뺀다(이름·좌표는 멕시코시티로 맞음)
+BAD = {"주 멕시코 대한민국 대사관": ("tel", "urg", "addr")}
+def _addr(s):
+    s = html.unescape(s or "")
+    s = re.sub(r"[가-힣]+", "", s)   # 주소 끝·앞의 한국어 나라 이름(… 10310 태국)은 외국어 화면에서 섞여 보여 뺀다
+    return re.sub(r"\s*,\s*(,\s*)+", ", ", re.sub(r"\s{2,}", " ", s)).strip(" ,")
+def _cc(s): m = re.match(r"^\+(\d{1,4})", s or ""); return m.group(1) if m else None
+def embassies(key, force=False):
+    path = os.path.join(SITE, "data", "embassy.json")
+    try: old = json.load(open(path))
+    except Exception: old = {}
+    if not force and old.get("updated") and time.time() - time.mktime(time.strptime(old["updated"], "%Y-%m-%d")) < 7 * 86400:
+        print("재외공관: 7일 안에 받음 → 건너뜀"); return
+    if not key: return
+    items = kr_items(key, "EmbassyService2/getEmbassyList2", n=1000)
+    if not items: print("  재외공관: 받기 실패 → 전 파일 유지", file=sys.stderr); return
+    rows, seen = [], set()
+    for it in items:
+        lat, lon, nm = it.get("embassy_lat"), it.get("embassy_lng"), (it.get("embassy_kor_nm") or "").strip()
+        if lat in (None, "") or lon in (None, "") or not nm or nm in seen: continue
+        iso = "HK" if "홍콩" in nm else "MO" if "마카오" in nm else it.get("country_iso_alp2") or ""   # 홍콩 총영사관이 중국으로도 한 번 더 와서
+        seen.add(nm)
+        ty = it.get("embassy_ty_cd_nm") or ""
+        t = "o" if ("분관" in ty or "출장소" in ty) else "g" if ty.startswith("총영사관") else "e" if ty.startswith("대사관") else "o"
+        tel, urg = _ph(it.get("tel_no")), _ph(it.get("urgency_tel_no"))
+        if re.sub(r"\D", "", urg).endswith(CENTER) or urg == tel: urg = ""
+        addr = _addr(it.get("emblgbd_addr"))
+        bad = BAD.get(nm, ())
+        if "tel" in bad: tel = ""
+        if "urg" in bad: urg = ""
+        if "addr" in bad: addr = ""
+        rows.append([round(float(lat), 4), round(float(lon), 4), nm, t, tel, urg, iso, addr])
+    # 원자료에서 두 공관의 전화·주소가 서로 뒤바뀐 곳(12-15 확인: 하노이 대사관 칸에 다낭 주소·0236 번호). 주소로 확인될 때만 바꾼다(원자료가 고쳐지면 그대로 둠)
+    by = {r[2]: r for r in rows}
+    for a_, b_, mark in [("주 베트남 대한민국 대사관", "주 다낭 대한민국 총영사관", "Da Nang")]:
+        ra, rb = by.get(a_), by.get(b_)
+        if ra and rb and mark in ra[7] and mark not in rb[7]: ra[4:6], rb[4:6], (ra[7], rb[7]) = rb[4:6], ra[4:6], (rb[7], ra[7])
+    # 같은 나라 공관 대부분과 국가번호가 다른 전화(예: 청두 총영사관에 칠레 +56)는 잘못 들어간 값이라 뺀다. 긴급 전화의 한국 번호(+82)는 둔다
+    from collections import Counter
+    for iso in {r[6] for r in rows}:
+        g = [r for r in rows if r[6] == iso]
+        cnt = Counter(_cc(r[4]) for r in g if _cc(r[4]))
+        if len(g) < 3 or not cnt: continue
+        top, n = cnt.most_common(1)[0]
+        if n < 2: continue
+        for r in g:
+            if _cc(r[4]) and _cc(r[4]) != top: print("  재외공관 전화 국가번호 이상 → 뺌:", r[2], file=sys.stderr); r[4] = ""; r[5] = r[5] if _cc(r[5]) in (top, "82") else ""; r[7] = ""   # 주소도 같이 잘못 들어간 경우(청두에 칠레 산티아고 주소)
+    rows.sort(key=lambda r: (r[6], r[2]))
+    new = {"updated": time.strftime("%Y-%m-%d"), "src": "https://www.data.go.kr/data/15075354/openapi.do", "k": ["lat", "lon", "name", "type(e대사관 g총영사관 o분관·출장소·대표부)", "tel", "urgent", "iso", "addr"], "e": rows}
+    json.dump(new, open(path, "w"), ensure_ascii=False, separators=(",", ":"))
+    print("재외공관", len(rows), "곳")
+
+
 def main():
     print("목적지", len(CC))
     G = {"US": lv_us(), "GB": lv_gb(CC), "CA": lv_ca(), "DE": lv_de()}
     de_text(G["DE"], CC)
     G["JP"], jpn = lv_jp(CC)
-    kr = lv_kr()
-    if kr: G["KR"] = kr
+    key = kr_key()
+    kr, sp, adj = lv_kr(key), sp_kr(key), adj_kr(key)
     try: prev = json.load(open(os.path.join(SITE, "data", "advisory.json")))
     except Exception: prev = {}
+    if sp is None: sp = prev.get("sp") or {}     # 그날 받기 실패면 전날 값
+    if adj is None: adj = prev.get("adj") or {}
+    for iso, part in sp.items():   # 특보를 한국 단계에 합친다(2.5 = 2단계와 3단계 사이)
+        if not kr: break
+        o = kr.get(iso)
+        if not o: kr[iso] = {"lv": 2.5, "part": part, "url": SP_URL, "x": "sp"}
+        elif o["lv"] < 2.5: o.update(lv=2.5, part=part, url=SP_URL, x="sp")
+    if kr: G["KR"] = kr
+    embassies(key, "--embassy" in sys.argv)
     for g, n in (prev.get("gov") or {}).items():   # 그날 받기 실패(예: 미국 API 503)로 한 정부가 반 넘게 비면 전날 값을 그대로 둔다
         if n and len(G.get(g) or {}) < n / 2:
             print(f"  {g}: {len(G.get(g) or {})}곳만 받음 → 전날 값 유지", file=sys.stderr)
             G[g] = {iso: {"lv": r[g][0], "part": r[g][1], "url": r[g][2], **({"x": r[g][3]} if len(r[g]) > 3 else {})} for iso, r in (prev.get("c") or {}).items() if g in r}
             G[g]["_n"] = n
-    out = {"updated": time.strftime("%Y-%m-%d"), "gov": {k: v.pop("_n", None) or len(v) for k, v in G.items()}, "r": REG, "c": {}}
+    out = {"updated": time.strftime("%Y-%m-%d"), "gov": {k: v.pop("_n", None) or len(v) for k, v in G.items()}, "r": REG, "c": {},
+           "sp": {k: v for k, v in sorted(sp.items()) if k in CC}, "adj": {k: v for k, v in sorted(adj.items()) if k in CC}}   # sp: 한국 특별여행주의보(1=일부 지역) · adj: 한국 외교부가 최근 30일 안에 단계를 바꾼 날
     for iso in CC:
         row = {g: [v[iso]["lv"], v[iso]["part"], v[iso]["url"]] + ([v[iso]["x"]] if v[iso].get("x") else []) for g, v in G.items() if iso in v and iso != g}   # 4번째 = 단계 대신 보일 말(adv 독일 본문 만류, jsk 일본 도항 자제 요청)
         if row: out["c"][iso] = row
