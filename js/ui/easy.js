@@ -211,3 +211,8 @@ export function easyCard(a, p, data, top, hhmm) {
     <button class="ez-more" data-ez-more>${ico('list-magnifying-glass')}자세히 보기</button>
   </section>`;
 }
+
+/* 7안(12-16): 판정 근거 두 줄·한눈에 칸·시간별 판이 같은 낱말을 쓰도록 꺼내 쓰는 길 */
+export const easyFeels = (a, p, data, h, day) => feelsOf(a, p, data, { h, day });
+export const easyGuide = (a, data, h) => guideOf(a, data, { h });
+export const easyAction = (a, lv, t) => actionLine(a, lv, t);

@@ -52,7 +52,7 @@ export function mountDock(icon, logo = '') {
   function place() {
     if (fab.hidden) return;
     const fr = fab.getBoundingClientRect(), L = fr.left - 8, R = fr.right + 8;
-    const els = [...document.querySelectorAll('.h2-ctl, .tabbar, #h2map .maplibregl-ctrl-bottom-right, .h2-sheet')];
+    const els = [...document.querySelectorAll('.h2-ctl, .tabbar, #h2map .maplibregl-ctrl-bottom-right, .h2-sheet, body > .a7dbar')];   /* 7안 자세히 아래 바 위로 */
     const tops = els.filter(el => el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden').map(el => el.getBoundingClientRect())
       .filter(r => r.width && r.height && r.top > innerHeight * 0.5 && r.left < R && r.right > L).map(r => r.top);
     const top = tops.length ? Math.min(...tops) : innerHeight - 6;
