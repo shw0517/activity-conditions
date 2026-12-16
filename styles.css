@@ -5561,3 +5561,10 @@ body:has(.s5ly) .dock-fab { right: 16px; bottom: 16px !important; }   /* dock.js
   .lys-card .lyc-go { padding: 0 12px; }
 }
 @media (prefers-reduced-motion: reduce) { .lys-line .cu { transition: none; } }
+
+/* ===== 5차 합치기 공통 마무리(12-16) ===== */
+/* 유리 흐림 금지(공통 결정): 판 색(--glass)이 이미 꽉 찬 색이라 남은 흐림을 모두 끔 */
+* { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+/* 첫 방문 '어떤 활동 하세요?' 창: 뒤는 흐림 대신 어둡게만, 그 위로 종 단추가 뜨지 않게 */
+.h2-welcome { background: color-mix(in srgb, var(--bg) 82%, transparent); }
+body:has(.h2-welcome.in) .al-bell { visibility: hidden; }

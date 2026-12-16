@@ -2055,7 +2055,9 @@ const stillHere = n => n === NAV;
 const jsonCache = new Map();
 const getJSON = url => { if (!jsonCache.has(url)) jsonCache.set(url, fetch(url).then(r => { if (!r.ok) throw new Error(String(r.status)); return r.json(); }).catch(e => { jsonCache.delete(url); throw e; })); return jsonCache.get(url); };
 // 위 막대가 오른쪽 위 탭 칸만큼 비켜 서게: 탭 칸 너비를 --tabw 로
-function trackTabW() { const t = document.querySelector('#app .tabbar, #homekeep:not([hidden]) .tabbar'); if (t) document.documentElement.style.setProperty('--tabw', `${Math.ceil(t.getBoundingClientRect().width)}px`); }
+const tabRO = window.ResizeObserver ? new ResizeObserver(() => requestAnimationFrame(trackTabW)) : null, tabSeen = new WeakSet();
+function trackTabW() { const t = document.querySelector('#app .tabbar, #homekeep:not([hidden]) .tabbar'); if (!t) return; if (tabRO && !tabSeen.has(t)) { tabSeen.add(t); tabRO.observe(t); } document.documentElement.style.setProperty('--tabw', `${Math.ceil(t.getBoundingClientRect().width)}px`); }   /* 12-16: 딱지 숫자·글꼴이 늦게 붙어 탭 칸이 넓어지면 다시 잼(KO·◐가 '지도' 탭과 겹치던 것) */
+addEventListener('gonogo:waiting', () => requestAnimationFrame(trackTabW));
 addEventListener('resize', () => requestAnimationFrame(trackTabW)); setTimeout(trackTabW, 300); document.fonts?.ready.then(trackTabW);
 new MutationObserver(() => requestAnimationFrame(trackTabW)).observe($app, { childList: true });
 function homeKeep() { let k = document.getElementById('homekeep'); if (!k) { k = document.createElement('div'); k.id = 'homekeep'; $app.before(k); } return k; }
