@@ -191,19 +191,33 @@ function ctx(ce) {
     if (f === 'runs') return B.runs || [];
     if (f === 'item') return B.items[i] || [];
     if (f === 'text') return B.text ? [{ text: B.text }] : [];
-    if (f === 'cell') { const v = r < 0 ? B.header[c] : B.rows[r][c]; return v ? [{ text: v }] : []; }
+    if (f === 'cell') return cellRuns(r < 0 ? B.header[c] : B.rows[r][c]);
+    if (f === 'lead') { const P = panel(); return P.lead_runs?.length ? P.lead_runs : P.lead ? [{ text: P.lead }] : []; }
+    if (f === 'fact') { const F = panel().facts[i] || {}, ff = ce.dataset.ff; return F[ff + '_runs']?.length ? F[ff + '_runs'] : F[ff] ? [{ text: F[ff] }] : []; }
     return [];
   };
   const set = runs => {
     if (f === 'runs') B.runs = runs;
     else if (f === 'item') B.items[i] = runs;
     else if (f === 'text') B.text = rtext(runs).replace(/\n/g, ' ');
-    else if (f === 'cell') { const v = rtext(runs).replace(/\n/g, ' '); if (r < 0) B.header[c] = v; else B.rows[r][c] = v; }
+    else if (f === 'cell') { const v = packRuns(runs.map(x => ({ ...x, text: x.text.replace(/\n/g, ' ') }))); if (r < 0) B.header[c] = v; else B.rows[r][c] = v; }
+    else if (f === 'lead') { const P = panel(); P.lead = rtext(runs); if (runs.some(hasAttr) || P.lead.includes('\n')) P.lead_runs = runs; else delete P.lead_runs; }
+    else if (f === 'fact') {
+      const P = panel(), ff = ce.dataset.ff; P.facts = [0, 1, 2].map(j => P.facts[j] || { label: '', value: '', sub: '' });
+      const F = P.facts[i], one = runs.map(x => ({ ...x, text: x.text.replace(/\n/g, ' ') }));
+      F[ff] = rtext(one); if (one.some(hasAttr)) F[ff + '_runs'] = one; else delete F[ff + '_runs'];
+      if (P.facts.every(x => !x.label && !x.value && !x.sub)) P.facts = [];
+    }
   };
-  return { B, f, get, set, plain: f === 'text' || f === 'cell' };
+  return { B, f, get, set, plain: f === 'text', single: ['text', 'cell', 'fact'].includes(f) };
 }
-function fillCE(ce, runs) { ce.innerHTML = ce.dataset.f === 'text' || ce.dataset.f === 'cell' ? esc(rtext(runs)) : runsHTML(runs); }
-const ceHTML = (f, runs, ph, extra = '') => `<div class="ce" contenteditable="true" spellcheck="true" data-f="${f}" data-ph="${esc(ph)}" ${extra}>${f === 'text' || f === 'cell' ? esc(rtext(runs)) : runsHTML(runs)}</div>`;
+function fillCE(ce, runs) { ce.innerHTML = ce.dataset.f === 'text' ? esc(rtext(runs)) : runsHTML(runs); }
+const ceHTML = (f, runs, ph, extra = '') => `<div class="ce" contenteditable="true" spellcheck="true" data-f="${f}" data-ph="${esc(ph)}" ${extra}>${f === 'text' ? esc(rtext(runs)) : runsHTML(runs)}</div>`;
+const hasAttr = x => ATTRS.some(k => x[k]);
+/* 표 칸 = 글자(서식 없을 때) 또는 runs(서식 있을 때). 계약 3-2 표 */
+const cellRuns = v => (Array.isArray(v) ? v : v ? [{ text: String(v) }] : []);
+const packRuns = runs => { const r = norm(runs); return r.some(hasAttr) ? r : rtext(r); };
+const cellText = v => (Array.isArray(v) ? rtext(v) : String(v ?? ''));
 
 /* ================= 화면 뼈대 ================= */
 const APP = $('#app');
@@ -410,17 +424,21 @@ function drawTabs() {
 function drawHead() {
   const P = panel(), H = $('#head'); if (!H) return;
   const facts = [0, 1, 2].map(i => P.facts[i] || { label: '', value: '', sub: '' });
+  const fr = (F, ff) => (F[ff + '_runs']?.length ? F[ff + '_runs'] : F[ff] ? [{ text: F[ff] }] : []);
+  const box = P.lead_off
+    ? `<div class="ansoff"><span class="hint">짧은 답 상자를 뺐습니다. 글은 제목 다음 바로 본문으로 시작합니다.</span><button class="btn" data-a="lead-on">${ico('plus')}짧은 답 넣기</button></div>`
+    : `<section class="pan wcard ansbox" style="margin:8px 0 20px">
+      <div class="wh" style="font-size:13px;color:var(--fg3);justify-content:space-between"><span>짧은 답 <small style="font-weight:400;font-size:12px">글 맨 위 상자 · 선택</small></span><button class="btn" data-a="lead-off">${ico('minus')}짧은 답 빼기</button></div>
+      ${ceHTML('lead', P.lead_runs?.length ? P.lead_runs : P.lead ? [{ text: P.lead }] : [], '몇 월에 가면 되는지, 가도 되는지 한두 문장으로 답합니다.', 'aria-label="짧은 답"')}
+      ${P.facts_off ? `<div class="ansoff"><span class="hint">숫자 칸을 뺐습니다.</span><button class="btn" data-a="facts-on">${ico('plus')}숫자 칸 넣기</button></div>`
+      : `<details class="facts"${P.facts.length ? ' open' : ''}><summary>숫자 칸 3개 <small>선택 · 비우면 서버가 채움</small></summary><div class="row2" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-top:8px">${facts.map((F, i) => `
+        <div class="fld fact" style="gap:4px">${ceHTML('fact', fr(F, 'label'), '칸 이름', `data-i="${i}" data-ff="label" aria-label="숫자 칸 ${i + 1} 이름"`)}${ceHTML('fact', fr(F, 'value'), '값', `data-i="${i}" data-ff="value" aria-label="숫자 칸 ${i + 1} 값"`)}${ceHTML('fact', fr(F, 'sub'), '아래 글', `data-i="${i}" data-ff="sub" aria-label="숫자 칸 ${i + 1} 아래 글"`)}</div>`).join('')}</div>
+      <p class="wnote">숫자 칸 3개를 비우면 서버가 월별 기록으로 채웁니다(가장 좋은 달·가장 어려운 달·1년 평균).</p></details>
+      <button class="btn" data-a="facts-off" style="justify-self:start">${ico('minus')}숫자 칸 빼기</button>`}
+    </section>`;
   H.innerHTML = `
     <textarea class="title-in" rows="1" data-pf="title" placeholder="${S.lang === 'en' ? 'Title' : '제목'}" aria-label="제목">${esc(P.title)}</textarea>
-    <section class="pan wcard ansbox" style="margin:8px 0 20px">
-      <div class="wh" style="font-size:13px;color:var(--fg3)">짧은 답 <small style="font-weight:400;font-size:12px">글 맨 위 상자 · 필수</small></div>
-      <textarea class="inp" data-pf="lead" rows="3" placeholder="몇 월에 가면 되는지, 가도 되는지 한두 문장으로 답합니다." aria-label="짧은 답">${esc(P.lead)}</textarea>
-      <details class="facts"${P.facts.length ? ' open' : ''}><summary>숫자 칸 3개 <small>선택 · 비우면 서버가 채움</small></summary><div class="row2" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-top:8px">${facts.map((f, i) => `
-        <div class="fld" style="gap:4px"><input class="inp" data-fact="${i}" data-ff="label" placeholder="칸 이름" value="${esc(f.label)}" aria-label="숫자 칸 ${i + 1} 이름" style="font-size:12px;min-height:40px">
-        <input class="inp" data-fact="${i}" data-ff="value" placeholder="값" value="${esc(f.value)}" aria-label="숫자 칸 ${i + 1} 값" style="font-weight:700">
-        <input class="inp" data-fact="${i}" data-ff="sub" placeholder="아래 글" value="${esc(f.sub)}" aria-label="숫자 칸 ${i + 1} 아래 글" style="font-size:13px"></div>`).join('')}</div>
-      <p class="wnote">숫자 칸 3개를 비우면 서버가 월별 기록으로 채웁니다(가장 좋은 달·가장 어려운 달·1년 평균).</p></details>
-    </section>`;
+    ${box}`;
   grow($('.title-in'));
 }
 const grow = t => { if (!t) return; t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; };
@@ -475,8 +493,8 @@ function tableBody(B) {
     <input class="inp" data-bf="caption" value="${esc(B.caption || '')}" placeholder="표 제목(위에 보임)" aria-label="표 제목">
     <div class="seg" role="radiogroup" aria-label="표 모양">${[['plain', '기본'], ['band', '판정 색'], ['bars', '막대']].map(([k, n]) => `<button type="button" data-bv="style:${k}" class="${(B.style || 'plain') === k ? 'on' : ''}">${n}</button>`).join('')}</div>
     <div class="tw"><table><tbody>
-      <tr>${B.header.map((v, c) => `<td>${ceHTML('cell', v ? [{ text: v }] : [], '머리칸', `data-r="-1" data-c="${c}"`)}</td>`).join('')}</tr>
-      ${B.rows.map((row, r) => `<tr>${row.map((v, c) => `<td>${ceHTML('cell', v ? [{ text: v }] : [], '', `data-r="${r}" data-c="${c}"`)}</td>`).join('')}</tr>`).join('')}
+      <tr>${B.header.map((v, c) => `<td>${ceHTML('cell', cellRuns(v), '머리칸', `data-r="-1" data-c="${c}"`)}</td>`).join('')}</tr>
+      ${B.rows.map((row, r) => `<tr>${row.map((v, c) => `<td>${ceHTML('cell', cellRuns(v), '', `data-r="${r}" data-c="${c}"`)}</td>`).join('')}</tr>`).join('')}
     </tbody></table></div>
     <div class="tops"><button class="btn" data-tb="row+">${ico('plus')}줄</button><button class="btn" data-tb="row-" ${B.rows.length < 2 ? 'disabled' : ''}>${ico('minus')}줄</button><button class="btn" data-tb="col+" ${cols >= 12 ? 'disabled' : ''}>${ico('plus')}칸</button><button class="btn" data-tb="col-" ${cols < 2 ? 'disabled' : ''}>${ico('minus')}칸</button></div>
     <input class="inp" data-bf="note" value="${esc(B.note || '')}" placeholder="표 아래 설명(선택)" aria-label="표 아래 설명">
@@ -550,7 +568,7 @@ function widgetBody(B) {
   fillActs();
   if (t === 'graph') {
     body.append(el(`<div class="row2"><label class="fld"><span>그래프 제목 <small>선택</small></span><input class="inp" data-bf="title" value="${esc(B.title || '')}" placeholder="비우면 서버 기본 제목"></label>
-      <label class="fld"><span>칸 나누기</span><span class="seg"><button type="button" data-bv="half:" class="${B.half ? '' : 'on'}">달별 12칸</button><button type="button" data-bv="half:1" class="${B.half ? 'on' : ''}">반달 24칸</button></span></label></div>`));
+      <label class="fld"><span>칸 나누기</span><span class="seg"><button type="button" data-bv="half:" class="${B.half ? '' : 'on'}">달별 12칸</button><button type="button" data-bv="half:1" class="${B.half ? 'on' : ''}">보름별 24칸</button></span></label></div>`));
     spark = el('<div class="spk" aria-label="그래프 미리 보기"></div>'); body.append(spark);
   }
   const drawSpark = async () => {
@@ -658,7 +676,7 @@ function drawSide() {
     </div>
     <div class="sec">
       <h3>${LANG_T[S.lang]} 판 정보</h3>
-      <label class="fld" data-field="summary"><span>요약 <small>목록 요약·검색 설명 · 필수 · 160자 안쪽</small></span><textarea class="inp" data-pf="summary" rows="3">${esc(P.summary)}</textarea><span class="cnt" id="sumc"></span></label>
+      <label class="fld" data-field="summary"><span>요약 <small>목록 요약·검색 설명 · 160자 안쪽 · 비우면 짧은 답이나 본문 첫 문단</small></span><textarea class="inp" data-pf="summary" rows="3">${esc(P.summary)}</textarea><span class="cnt" id="sumc"></span></label>
       <button class="btn" data-a="sum-from-lead" style="justify-self:start">${ico('arrow-down')}짧은 답에서 가져오기</button>
       <label class="fld"><span>장소 글 <small>목록 줄 아래 회색 · 비우면 첫 장소 이름</small></span><input class="inp" data-pf="place_label" value="${esc(P.place_label || '')}"></label>
       <label class="fld"><span>답 아래 줄 <small>비우면 기본 문구</small></span><textarea class="inp" data-pf="note_line" rows="2" placeholder="${esc(S.lang === 'en' ? 'Default line' : NOTE_LINE)}">${esc(P.note_line || '')}</textarea></label>
@@ -683,14 +701,22 @@ function drawSources() {
     <div style="display:grid;gap:6px"><input class="inp" data-src="name" data-i="${i}" value="${esc(s.name)}" placeholder="자료 이름" aria-label="출처 ${i + 1} 이름"><input class="inp" data-src="url" data-i="${i}" value="${esc(s.url || '')}" placeholder="https://" inputmode="url" aria-label="출처 ${i + 1} 주소" style="font-size:13px"></div>
     <button class="ib" data-a="src-del" data-i="${i}" aria-label="출처 ${i + 1} 지우기">${ico('trash')}</button></div>`).join('') || '<span class="hint">출처가 없습니다(발행은 되지만 알림이 뜹니다).</span>';
 }
+/* 서버 sumOf() 와 같음: 요약 → (뺀 게 아니면) 짧은 답 → 본문 첫 문단, 160자 */
+function sumOfP(P) {
+  const cut = x => { x = String(x || '').replace(/\s+/g, ' ').trim(); return x.length > 160 ? x.slice(0, 158).replace(/\s+\S*$/, '') + '…' : x; };
+  if (P.summary?.trim()) return P.summary;
+  if (P.lead?.trim() && !P.lead_off) return cut(P.lead);
+  const b = P.blocks.find(x => x.type === 'paragraph' && rtext(x.runs).trim());
+  return b ? cut(rtext(b.runs)) : '';
+}
 let MEAS = null;
 function textPx(s, font) { MEAS = MEAS || document.createElement('canvas').getContext('2d'); MEAS.font = font; return Math.round(MEAS.measureText(s).width); }
 function drawSerp() {
   const box = $('#serp'); if (!box) return; const P = panel(), D = S.doc;
   const host = S.lang === 'en' ? 'getgonogo.com › en › blog' : 'gonogo.kr › blog';
-  const t = P.title || '(제목 없음)', d = P.summary || P.lead || '';
+  const t = P.title || '(제목 없음)', d = sumOfP(P);
   const tw = textPx(t, '20px Arial'), dw = textPx(d, '14px Arial');
-  box.innerHTML = `<span class="u">${esc(host)} › ${esc(D.slug)}</span><span class="t">${esc(t)}</span><span class="d">${esc(d) || '<span style="color:var(--bad)">요약이 비었습니다.</span>'}</span>`;
+  box.innerHTML = `<span class="u">${esc(host)} › ${esc(D.slug)}</span><span class="t">${esc(t)}</span><span class="d">${esc(d) || '<span style="color:var(--fg3)">요약도 본문도 없습니다.</span>'}</span>`;
   $('#serpn').innerHTML = `<span class="cnt${tw > 600 ? ' over' : ''}">제목 ${t.length}자 · ${tw}/600px${tw > 600 ? ' · 뒤가 잘림' : ''}</span><span class="cnt${dw > 920 ? ' over' : ''}">설명 ${d.length}자 · ${dw}/920px${dw > 920 ? ' · 뒤가 잘림' : ''}</span>`;
   const sc = $('#sumc'); if (sc) { const n = (P.summary || '').length; sc.textContent = `${n}/160자`; sc.classList.toggle('over', n > 160); }
 }
@@ -708,8 +734,6 @@ function localCheck(lang) {
   if (!SLUG_RX.test(D.slug)) add('slug', '주소(slug) 형식이 맞지 않습니다.');
   if (!P) return probs;
   if (!P.title.trim()) add('title', '제목이 비었습니다.');
-  if (!P.summary.trim()) add('summary', '요약이 비었습니다.');
-  if (!P.lead.trim()) add('lead', '짧은 답이 비었습니다.');
   if (D.cover) { if (!D.cover.credit?.trim()) add('cover.credit', '대표 사진 출처가 비었습니다.'); if (!D.cover.alt?.[lang]?.trim()) add('cover.alt', '대표 사진 설명이 비었습니다.'); }
   let notes = 0;
   P.blocks.forEach((b, i) => {
@@ -758,7 +782,7 @@ function goProblem(p) {
     if (nb) return goProblem({ ...p, block: blocks().indexOf(nb), field: 'note-block' });
     insertBlock(newBlock('note'), blocks().length - 1, true); return;
   }
-  const sel = { title: '.title-in', lead: '[data-pf="lead"]', summary: '[data-pf="summary"]', slug: '[data-df="slug"]', 'cover.credit': '[data-cv="credit"]', 'cover.alt': `[data-cv="alt.${p.lang || S.lang}"]` }[p.field];
+  const sel = { title: '.title-in', lead: '#head .ce[data-f="lead"]', summary: '[data-pf="summary"]', slug: '[data-df="slug"]', 'cover.credit': '[data-cv="credit"]', 'cover.alt': `[data-cv="alt.${p.lang || S.lang}"]` }[p.field];
   const f = sel && $(sel);
   if (f) { if (f.closest('.side')) openSide(); f.scrollIntoView({ block: 'center', behavior: 'smooth' }); setTimeout(() => f.focus({ preventScroll: true }), 300); }
 }
@@ -929,7 +953,7 @@ function fmt(kind, val) {
   const L = S.lastSel;
   if (!L || !L.el.isConnected) return toast('바꿀 글자를 먼저 고르십시오');
   const c = ctx(L.el);
-  if (c.plain) return toast(L.el.dataset.f === 'text' ? '소제목은 글자 서식을 쓰지 않습니다' : '표 칸은 글자 서식을 쓰지 않습니다');
+  if (c.plain) return toast('소제목은 글자 서식을 쓰지 않습니다');
   let { s, e } = L;
   if (kind === 'link' && val === undefined) return linkDlg();
   if (s === e) return toast('바꿀 글자를 먼저 고르십시오');
@@ -1244,6 +1268,7 @@ function wireEditor() {
   if (!APP.dataset.wired) { APP.dataset.wired = '1'; APP.addEventListener('click', e => S.view === 'edit' && onClick(e)); APP.addEventListener('input', e => S.view === 'edit' && onInput(e)); APP.addEventListener('change', e => S.view === 'edit' && onChange(e)); APP.addEventListener('keydown', e => { if (S.view === 'edit' && e.target.matches?.('.title-in') && e.key === 'Enter' && !e.isComposing) { e.preventDefault(); writeAt(0, true); } }); }
   const bx = $('#blocks');
   bx.addEventListener('keydown', onKey);
+  const hd = $('#head'); hd.addEventListener('keydown', onKey); hd.addEventListener('beforeinput', onBeforeInput); hd.addEventListener('paste', onPaste);
   bx.addEventListener('beforeinput', onBeforeInput);
   bx.addEventListener('paste', onPaste);
   bx.addEventListener('focusin', e => { const b = e.target.closest('.blk'); if (b) setCur(b.dataset.k); keepCaret(); });
@@ -1265,7 +1290,7 @@ function wireEditor() {
 document.addEventListener('selectionchange', () => {
   if (S.view !== 'edit') return;
   const a = getSelection().anchorNode, ce = a && (a.nodeType === 1 ? a : a.parentElement)?.closest?.('.ce');
-  if (!ce || !$('#blocks')?.contains(ce)) return;
+  if (!ce || !$('.canvas')?.contains(ce)) return;
   const c = caretOf(ce); if (c) { S.lastSel = { el: ce, ...c }; syncFmt(); }
 });
 document.addEventListener('keydown', e => {
@@ -1296,6 +1321,12 @@ async function onClick(e) {
     if (a === 'src-add') { panel().sources.push({ name: '', url: '' }); drawSources(); $$('[data-src="name"]').pop()?.focus(); return changed(); }
     if (a === 'src-del') { panel().sources.splice(+t.closest('[data-a]').dataset.i, 1); drawSources(); return changed(); }
     if (a === 'cover-pick') return coverPicker();
+    if (['lead-off', 'lead-on', 'facts-off', 'facts-on'].includes(a)) {
+      const P = panel(), [w, v] = a.split('-');
+      if (w === 'lead') { if (v === 'off') P.lead_off = true; else delete P.lead_off; } else if (v === 'off') P.facts_off = true; else delete P.facts_off;
+      drawHead(); runChecks(); drawSerp(); changed();
+      return toast({ 'lead-off': '짧은 답 상자를 뺐습니다', 'lead-on': '짧은 답 상자를 넣었습니다', 'facts-off': '숫자 칸을 뺐습니다', 'facts-on': '숫자 칸을 넣었습니다' }[a]);
+    }
     if (a === 'cover-off') { S.doc.cover = null; drawSide(); drawBlocks(); return changed(); }
   }
   const lt = t.closest('[data-lang]');
@@ -1357,10 +1388,7 @@ function onInput(e) {
   const t = e.target;
   if (t.matches('.title-in')) { panel().title = t.value.replace(/\n/g, ' '); grow(t); document.title = (t.value || '새 글') + ' · 블로그 편집기'; return changed(); }
   if (t.dataset.pf) { const v = t.value; panel()[t.dataset.pf] = t.dataset.pf === 'note_line' ? (v.trim() ? v : null) : v; if (t.dataset.pf === 'summary') drawSerp(); return changed(); }
-  if (t.dataset.fact != null) {
-    const P = panel(), i = +t.dataset.fact; const f = [0, 1, 2].map(j => P.facts[j] || { label: '', value: '', sub: '' }); f[i][t.dataset.ff] = t.value;
-    P.facts = f.filter(x => x.label || x.value || x.sub); return changed();
-  }
+  if (t.classList.contains('ce') && (t.dataset.f === 'lead' || t.dataset.f === 'fact')) { ctx(t).set(parseCE(t)); if (t.dataset.f === 'lead') drawSerp(); return changed(); }
   if (t.dataset.df === 'slug') { S.doc.slug = t.value.trim().toLowerCase(); slugHint(); drawSerp(); return changed(); }
   if (t.dataset.cv) { const [a, b] = t.dataset.cv.split('.'); if (b) S.doc.cover.alt[b] = t.value; else S.doc.cover[a] = t.value; t.classList.toggle('err', !t.value.trim()); return changed(); }
   if (t.dataset.src) { panel().sources[+t.dataset.i][t.dataset.src] = t.value; return changed(); }
@@ -1393,6 +1421,7 @@ function onKey(e) {
   const mod = e.metaKey || e.ctrlKey, k = e.key.toLowerCase();
   if (mod && ['b', 'i', 'u', 'k'].includes(k)) { e.preventDefault(); const c = caretOf(ce); if (c) S.lastSel = { el: ce, ...c }; return fmt({ b: 'bold', i: 'italic', u: 'underline', k: 'link' }[k]); }
   if (e.isComposing || e.keyCode === 229) return;
+  if (!ce.closest('#blocks')) return;
   const c = caretOf(ce); if (!c) return;
   const len = rtext(ctx(ce).get()).length;
   if (e.key === 'Backspace' && c.s === 0 && c.e === 0) { if (backspaceAtStart(ce)) e.preventDefault(); return; }
@@ -1402,7 +1431,7 @@ function onKey(e) {
 function onBeforeInput(e) {
   const ce = e.target.closest?.('.ce'); if (!ce) return;
   if (e.inputType === 'insertParagraph') { e.preventDefault(); if (!e.isComposing) doEnter(ce); return; }
-  if (e.inputType === 'insertLineBreak') { e.preventDefault(); if (ctx(ce).plain) return doEnter(ce); return insertText(ce, '\n'); }
+  if (e.inputType === 'insertLineBreak') { e.preventDefault(); if (ctx(ce).single) return doEnter(ce); return insertText(ce, '\n'); }
   if (/^format/.test(e.inputType)) { e.preventDefault(); const c = caretOf(ce); if (c) S.lastSel = { el: ce, ...c }; const m = { formatBold: 'bold', formatItalic: 'italic', formatUnderline: 'underline' }[e.inputType]; if (m) fmt(m); }
   if (e.inputType === 'insertFromDrop') e.preventDefault();
 }
@@ -1410,6 +1439,8 @@ function neighborCE(ce, d) { const all = $$('#blocks .ce'); return all[all.index
 function doEnter(ce) {
   if (MENU_ST?.replaceK) return chooseMenu(MENU_ST.hi);
   const c = ctx(ce), B = c.B, sel = caretOf(ce) || { s: 0, e: 0 };
+  if (c.f === 'lead') return insertText(ce, '\n');
+  if (c.f === 'fact') { const all = $$('#head .ce[data-f="fact"]'), n = all[all.indexOf(ce) + 1]; if (n) { n.focus(); setCaret(n, 0); } else ce.blur(); return; }
   if (c.f === 'cell') { const r = +ce.dataset.r, col = +ce.dataset.c; const nx = $(`.blk[data-k="${B._k}"] .ce[data-r="${r + 1}"][data-c="${col}"]`); if (nx) { nx.focus(); setCaret(nx, 0); } else { B.rows.push(Array(B.header.length).fill('')); redrawBlock(B._k); const n2 = $(`.blk[data-k="${B._k}"] .ce[data-r="${r + 1}"][data-c="${col}"]`); n2?.focus(); changed(); } return; }
   const runs = c.plain ? (B.text ? [{ text: B.text }] : []) : parseCE(ce);
   const [a, , b] = slice3(runs, sel.s, sel.e);
@@ -1450,11 +1481,12 @@ function onPaste(e) {
   const ce = e.target.closest?.('.ce'); if (!ce) return;
   const files = [...(e.clipboardData?.files || [])].filter(f => /^image\//.test(f.type));
   e.preventDefault();
-  if (files.length) return imagesAt(idxOf(ctx(ce).B._k), files);
+  if (files.length) { if (!ctx(ce).B) return toast('사진은 본문에 붙여 넣으십시오'); return imagesAt(idxOf(ctx(ce).B._k), files); }
   const t = (e.clipboardData?.getData('text/plain') || '').replace(/\r\n?/g, '\n').replace(/ /g, ' ').replace(/\t/g, ' ');
   if (!t) return;
   const c = ctx(ce);
-  if (c.plain) return insertText(ce, t.replace(/\s*\n\s*/g, ' ').trim());
+  if (c.single) return insertText(ce, t.replace(/\s*\n\s*/g, ' ').trim());
+  if (c.f === 'lead') return insertText(ce, t.replace(/\n{2,}/g, '\n').trim());
   const parts = t.split(/\n+/).map(x => x.replace(/\s+$/, '')).filter(x => x.trim());
   if (parts.length <= 1 || c.B.type === 'quote' || c.B.type === 'note') return insertText(ce, c.B.type === 'quote' || c.B.type === 'note' ? t.replace(/\n{2,}/g, '\n').trim() : t.trim());
   const sel = caretOf(ce) || { s: 0, e: 0 }, runs = parseCE(ce), [a, , b] = slice3(runs, sel.s, sel.e), B = c.B;
@@ -1572,26 +1604,52 @@ function delSelected() {
 }
 function blkAt(x, y) { const e = document.elementFromPoint(x, y)?.closest?.('#blocks .blk'); return e ? e.dataset.k : null; }
 function onCanvasDown(e) {
-  if (e.button !== 0 || !isPC() || e.target.closest('.hdl, .ops, input, select, textarea, button, .fmt, .addline')) return;
-  if (!e.target.closest('#blocks')) return;
-  if (!e.shiftKey && SEL.keys.size && !SEL.mode) clearSel();
-  SEL.drag = { start: blkAt(e.clientX, e.clientY), y: e.clientY, on: false };
+  if (e.button !== 0 || SEL.mode || e.sourceCapabilities?.firesTouchEvents) return;
+  const t = e.target;
+  if (!t.closest('.canvas') || t.closest('.hdl, .ops, input, select, textarea, button, a, .fmt, .addline, .menu, .langtabs, #head, .tail, .bodylab, .pk')) return;
+  const body = t.closest('#blocks .blk .body');
+  if (!e.shiftKey && SEL.keys.size) clearSel();
+  const mode = body ? 'text' : 'rect';
+  if (mode === 'rect') { e.preventDefault(); document.activeElement?.blur?.(); }
+  SEL.drag = { mode, start: body ? body.closest('.blk').dataset.k : null, x: e.clientX, y: e.clientY, on: false, base: e.shiftKey ? new Set(SEL.keys) : new Set() };
+  const pick = list => { SEL.keys = new Set(SEL.drag.base); list.forEach(k => SEL.keys.add(k)); drawSel(); };
   const move = ev => {
     const D = SEL.drag; if (!D) return;
-    const k = blkAt(ev.clientX, ev.clientY);
-    if (!D.on && k && D.start && k !== D.start && Math.abs(ev.clientY - D.y) > 6) D.on = true;
-    if (!D.on) return;
+    if (D.mode === 'text') {
+      const k = blkAt(ev.clientX, ev.clientY);
+      if (!D.on && k && k !== D.start) { D.on = true; document.body.classList.add('blockdrag'); document.activeElement?.blur?.(); }
+      if (!D.on) return;
+      ev.preventDefault(); dropTextSel();
+      const a = idxOf(D.start), b = k ? idxOf(k) : (D.last ?? a); if (a < 0 || b < 0) return; D.last = b;
+      pick(blocks().slice(Math.min(a, b), Math.max(a, b) + 1).map(x => x._k));
+      return;
+    }
+    if (!D.on && Math.hypot(ev.clientX - D.x, ev.clientY - D.y) < 6) return;
+    if (!D.on) { D.on = true; document.body.classList.add('blockdrag'); D.box = el('<div class="rubber" aria-hidden="true"></div>'); document.body.append(D.box); }
     ev.preventDefault(); dropTextSel();
-    const a = idxOf(D.start), b = idxOf(k || D.start); if (a < 0 || b < 0) return;
-    SEL.keys.clear(); blocks().slice(Math.min(a, b), Math.max(a, b) + 1).forEach(x => SEL.keys.add(x._k)); SEL.anchor = D.start; drawSel();
+    const x1 = Math.min(D.x, ev.clientX), x2 = Math.max(D.x, ev.clientX), y1 = Math.min(D.y, ev.clientY), y2 = Math.max(D.y, ev.clientY);
+    Object.assign(D.box.style, { left: x1 + 'px', top: y1 + 'px', width: x2 - x1 + 'px', height: y2 - y1 + 'px' });
+    pick($$('#blocks .blk').filter(b => { const r = b.getBoundingClientRect(); return r.top < y2 && r.bottom > y1 && r.left < x2 && r.right > x1 - 400; }).map(b => b.dataset.k));
   };
   const up = () => {
     removeEventListener('mousemove', move); removeEventListener('mouseup', up);
-    if (SEL.drag?.on) { SEL.justDragged = true; document.activeElement?.blur?.(); setTimeout(() => { SEL.justDragged = false; }, 50); }
-    SEL.drag = null;
+    const D = SEL.drag; SEL.drag = null; document.body.classList.remove('blockdrag'); D?.box?.remove();
+    if (D?.on) { SEL.justDragged = true; document.activeElement?.blur?.(); dropTextSel(); setTimeout(() => { SEL.justDragged = false; }, 50); }
   };
   addEventListener('mousemove', move); addEventListener('mouseup', up);
 }
+document.addEventListener('selectstart', e => { if (SEL.drag?.on) e.preventDefault(); });
+/* ⌘A·Ctrl+A: 글자 칸 안에서 한 번 = 그 칸 글자 전부, 두 번(또는 이미 전부 골랐을 때) = 모든 블록 */
+document.addEventListener('keydown', e => {
+  if (S.view !== 'edit' || !(e.metaKey || e.ctrlKey) || e.key.toLowerCase() !== 'a') return;
+  const ae = document.activeElement, inBlk = ae?.classList?.contains('ce') && $('#blocks')?.contains(ae);
+  if (ae && ae !== document.body && !inBlk) return;
+  const c = inBlk ? caretOf(ae) : null, all = inBlk && c && c.s === 0 && c.e === rtext(parseCE(ae)).length;
+  if (!inBlk || all || Date.now() - (SEL.lastA || 0) < 1200) {
+    e.preventDefault(); SEL.lastA = 0; SEL.keys = new Set(blocks().map(b => b._k)); ae?.blur?.(); dropTextSel(); drawSel(); return;
+  }
+  SEL.lastA = Date.now();
+}, true);
 function onTouchStart(e) {
   const b = e.target.closest('.blk'); if (!b || SEL.mode || e.target.closest('.ops')) return;
   clearTimeout(SEL.lp);

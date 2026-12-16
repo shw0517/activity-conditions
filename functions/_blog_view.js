@@ -3,7 +3,7 @@
 //   reports/GONOGO 블로그/블로그 시안 (2026-12-16)/만져보기/{a2,a3,a4,blog,shared}/
 // 서버(Pages Functions)가 완성된 HTML 을 내준다(구글이 읽게). 기기 모양(폰·PC)은 머리 스크립트가 html[data-device] 로 정하고,
 // 폰·PC 에서만 보이는 조각은 .only-phone / .only-pc 로 같이 넣어 둔다.
-import { TYPES, pathOf, urlOf, BASE, climOf, spots, safetyOf, embassies, dictEn, published } from './_blog.js';
+import { TYPES, pathOf, urlOf, BASE, climOf, spots, safetyOf, embassies, dictEn, published, sumOf } from './_blog.js';
 
 export const BLOG_V = '20261216c';   /* /blog-assets/ 파일을 고치면 올린다(브라우저 캐시 꼬리) */
 /* 가이드북 첫 화면 맨 위 '게시판 | 블로그 | 사진을 기다리는 곳' 탭 줄(시안 2안 그대로). 사용자 결정 대기 — 빼려면 false */
@@ -119,6 +119,8 @@ function runsHtml(runs) {
   }).join('');
 }
 const plainRuns = runs => (runs || []).map(r => r.text).join('');
+const rich = (r, s) => (Array.isArray(r) && r.length ? runsHtml(r) : esc(s ?? ''));   /* 12-16: 서식 있는 칸(runs)이 있으면 그것, 없으면 글자 */
+const cellTxt = x => (Array.isArray(x) ? plainRuns(x) : String(x ?? ''));
 
 /* 월별 막대(7안 시기 부품, 시안 blog.js chart() 그대로) */
 function chart(o) {
@@ -308,13 +310,14 @@ function imageHtml(b, lang) {
 }
 function tableHtml(b) {
   const pct = s => { const m = String(s).match(/^(\d+(?:\.\d+)?)\s*%?$/); return m ? +m[1] : null; };
-  const cell = (s, ci) => {
-    if (ci > 0 && b.style === 'band' && pct(s) != null) return `<td class="v-${band(pct(s))}-t">${esc(s)}</td>`;
-    if (ci > 0 && b.style === 'bars' && /%\s*$/.test(s) && pct(s) != null) return `<td><span class="hb"><i style="width:${Math.min(100, pct(s))}%"></i></span>${esc(s)}</td>`;
-    return `<td>${esc(s)}</td>`;
+  const cell = (x, ci) => {
+    const s = cellTxt(x), h = rich(x, s);
+    if (ci > 0 && b.style === 'band' && pct(s) != null) return `<td class="v-${band(pct(s))}-t">${h}</td>`;
+    if (ci > 0 && b.style === 'bars' && /%\s*$/.test(s) && pct(s) != null) return `<td><span class="hb"><i style="width:${Math.min(100, pct(s))}%"></i></span>${h}</td>`;
+    return `<td>${h}</td>`;
   };
   return `<div class="tbl"><table class="dt num${b.style === 'band' ? ' yr' : ''}${b.style === 'bars' ? ' fl' : ''}">${b.caption ? `<caption>${esc(b.caption)}</caption>` : ''}` +
-    (b.header?.length ? `<thead><tr>${b.header.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead>` : '') +
+    (b.header?.length ? `<thead><tr>${b.header.map(h => `<th>${rich(h, cellTxt(h))}</th>`).join('')}</tr></thead>` : '') +
     `<tbody>${b.rows.map(r => `<tr>${r.map(cell).join('')}</tr>`).join('')}</tbody></table>${b.note ? `<p class="cnote">${esc(b.note)}</p>` : ''}</div>`;
 }
 
@@ -368,14 +371,14 @@ const credit = (d, lang) => (d.cover?.key ? `${T[lang].photoBy}${d.cover.credit}
 function card(ctx, it) {
   const d = it.doc, P = d[ctx.lang], L = T[ctx.lang];
   return `<li><a href="${pathOf(ctx.lang, it.slug)}" class="g-card"><span class="im has-tb">${thumb(ctx, it)}${badge(d, ctx.lang, it.stats)}</span>` +
-    `<span class="kick">${typeChip(d.type, ctx.lang, true)}</span><b>${esc(P.title)}</b><small>${esc(P.summary)}</small>` +
+    `<span class="kick">${typeChip(d.type, ctx.lang, true)}</span><b>${esc(P.title)}</b><small>${esc(sumOf(P))}</small>` +
     (d.cover?.key ? `<small class="cr">${esc(credit(d, ctx.lang))}</small>` : '') + '</a></li>';
 }
 function row(ctx, it, i) {
   const d = it.doc, P = d[ctx.lang], L = T[ctx.lang];
   const th = d.cover?.key ? `<img src="${imgUrl(d.cover.key)}" alt="${esc(d.cover.alt?.[ctx.lang] || '')}" loading="lazy">` : it.stats?.months ? `<span class="cth">${chart({ months: it.stats.months, lang: ctx.lang, h: 56, neutral: it.stats.unit === '곳', unit: it.stats.unit, max: it.stats.max || undefined })}</span>` : '';
   return `<li><a href="${pathOf(ctx.lang, it.slug)}" class="mrow-a"><span class="no num">${String(i + 1).padStart(2, '0')}</span>` +
-    `<span class="tx"><span class="kick">${typeChip(d.type, ctx.lang, true)}${actDot(d.act, ctx.lang)}</span><b>${esc(P.title)}</b><small>${esc(P.summary)}</small>` +
+    `<span class="tx"><span class="kick">${typeChip(d.type, ctx.lang, true)}${actDot(d.act, ctx.lang)}</span><b>${esc(P.title)}</b><small>${esc(sumOf(P))}</small>` +
     `<small class="pl">${esc(it.placeLabel)}${d.cover?.key ? ` · ${esc(credit(d, ctx.lang))}` : it.stats?.months ? ` · ${esc(L.ourGraph)}` : ''}</small></span>` +
     `<span class="th has-tb">${th}${badge(d, ctx.lang, it.stats)}</span></a></li>`;
 }
@@ -411,7 +414,7 @@ export async function renderHome(ctx, { view, filter }) {
       const lead = list[0], rest = list.slice(1), d = lead.doc, P = d[lang];
       const lth = d.cover?.key ? `<img src="${imgUrl(d.cover.key)}" alt="${esc(d.cover.alt?.[lang] || '')}"${d.cover.focus ? ` style="object-position:${esc(d.cover.focus)}"` : ''}>` : lead.stats?.months ? `<span class="cth big">${chart({ months: lead.stats.months, lang, h: 160, neutral: lead.stats.unit === '곳', unit: lead.stats.unit, max: lead.stats.max || undefined, vals: true })}</span>` : '';
       main = `<a href="${pathOf(lang, lead.slug)}" class="m-lead"><span class="im has-tb">${lth}${badge(d, lang, lead.stats)}</span>` +
-        `<span class="tx"><span class="kick">${typeChip(d.type, lang)}${actDot(d.act, lang)}</span><b class="ttl">${esc(P.title)}</b><span class="sm">${esc(P.summary)}</span>` +
+        `<span class="tx"><span class="kick">${typeChip(d.type, lang)}${actDot(d.act, lang)}</span><b class="ttl">${esc(P.title)}</b><span class="sm">${esc(sumOf(P))}</span>` +
         `<small class="pl">${esc(lead.placeLabel)}${d.cover?.key ? ` · ${esc(credit(d, lang))}` : ''}</small></span></a>` +
         (rest.length ? `<ol class="m-list">${rest.map((it, i) => row(ctx, it, i + 1)).join('')}</ol>` : '');
     }
@@ -435,7 +438,7 @@ export async function renderHome(ctx, { view, filter }) {
       if (f === 'all') {
         const fig = d.cover?.key ? `<figure class="pic has-tb"><img src="${imgUrl(d.cover.key)}" alt="${esc(d.cover.alt?.[lang] || '')}"${d.cover.focus ? ` style="object-position:${esc(d.cover.focus)}"` : ''}><figcaption>${esc(d.cover.alt?.[lang] || '')}${L.sep}${esc(credit(d, lang))}</figcaption>${badge(d, lang, lead.stats)}</figure>`
           : `<figure class="pic has-tb"><span class="chart-th hero-chart">${lead.stats?.months ? chart({ months: lead.stats.months, lang, h: 200, neutral: lead.stats.unit === '곳', unit: lead.stats.unit, max: lead.stats.max || undefined, vals: true }) : ''}</span>${badge(d, lang, lead.stats)}</figure>`;
-        h += `<a href="${pathOf(lang, lead.slug)}" class="g-hero">${fig}<span class="hx"><span class="kick">${typeChip(d.type, lang)}${actDot(d.act, lang)}</span><b class="ttl">${esc(P.title)}</b><span class="lead">${esc(P.summary)}</span><span class="go">${esc(L.read)} ${ico('arrow-right')}</span></span></a>`;
+        h += `<a href="${pathOf(lang, lead.slug)}" class="g-hero">${fig}<span class="hx"><span class="kick">${typeChip(d.type, lang)}${actDot(d.act, lang)}</span><b class="ttl">${esc(P.title)}</b><span class="lead">${esc(sumOf(P))}</span><span class="go">${esc(L.read)} ${ico('arrow-right')}</span></span></a>`;
       }
       h += `<div class="head"><h2>${esc(L.recent)}</h2><small>${esc(L.newest)}</small><div class="right g-flt">${keys.map(k => `<a href="${q({ view, f: k })}" class="act${f === k ? ' on' : ''}" aria-pressed="${f === k}">${esc(L.types[k])} <span class="n">${count(k)}</span></a>`).join('')}</div></div>`;
       const rest = list.filter(it => f !== 'all' || it !== lead);
@@ -463,8 +466,8 @@ export async function renderPost(ctx, it, { preview = false, snap = false, sibli
   const lang = ctx.lang, L = T[lang], d = it.doc, P = d[lang];
   ctx.doc = d;
   const st = await statsFor(ctx, d), bw = st?.months && st.unit !== '곳' ? bestWorst(st.months) : null;
-  const facts = P.facts?.length ? P.facts : bw ? [{ label: L.bestM, value: `${bw.bestP}%`, sub: L.mo(bw.best) }, { label: L.worstM, value: `${bw.worstP}%`, sub: L.mo(bw.worst) }, { label: L.avg, value: `${bw.avg}%`, sub: L.months12 }] : [];
-  const box = `<section class="pan ansbox"><b class="lbl">${esc(L.shortAns)}</b><p>${esc(P.lead)}</p>${facts.length ? `<ul>${facts.map(s => `<li><small>${esc(s.label)}</small><b class="num">${esc(s.value)}</b><span>${esc(s.sub)}</span></li>`).join('')}</ul>` : ''}</section>`;
+  const facts = P.facts_off || P.lead_off ? [] : P.facts?.length ? P.facts : bw ? [{ label: L.bestM, value: `${bw.bestP}%`, sub: L.mo(bw.best) }, { label: L.worstM, value: `${bw.worstP}%`, sub: L.mo(bw.worst) }, { label: L.avg, value: `${bw.avg}%`, sub: L.months12 }] : [];
+  const box = P.lead_off || (!P.lead && !facts.length) ? '' : `<section class="pan ansbox"><b class="lbl">${esc(L.shortAns)}</b><p>${rich(P.lead_runs, P.lead)}</p>${facts.length ? `<ul>${facts.map(s => `<li><small>${rich(s.label_runs, s.label)}</small><b class="num">${rich(s.value_runs, s.value)}</b><span>${rich(s.sub_runs, s.sub)}</span></li>`).join('')}</ul>` : ''}</section>`;
   const cov = d.cover?.key ? `<figure class="pic g-mid"><img src="${imgUrl(d.cover.key)}" alt="${esc(d.cover.alt?.[lang] || '')}"${d.cover.w && d.cover.h ? ` width="${d.cover.w}" height="${d.cover.h}"` : ''} fetchpriority="high"${d.cover.focus ? ` style="object-position:${esc(d.cover.focus)}"` : ''}><figcaption>${esc(d.cover.alt?.[lang] || '')}${L.sep}${esc(L.photoBy)}${esc(d.cover.credit)}</figcaption></figure>` : '';
   const B = await blocksHtml(ctx, P);
   const date = dateStr(it.first, lang), mod = it.mod && it.first && it.mod - it.first > 864e5 ? dateStr(it.mod, lang) : '';
@@ -491,12 +494,12 @@ export async function renderPost(ctx, it, { preview = false, snap = false, sibli
   const canon = urlOf(lang, d.slug), img = d.cover?.key ? `${BASE[lang]}${imgUrl(d.cover.key)}` : null;
   const alts = { [lang]: canon };
   if (it.other) { const o = lang === 'en' ? 'ko' : 'en'; alts[o] = urlOf(o, d.slug); alts['x-default'] = urlOf('en', d.slug); }
-  const ld = { '@context': 'https://schema.org', '@type': 'Article', headline: P.title, description: P.summary, inLanguage: lang, mainEntityOfPage: canon, url: canon,
+  const ld = { '@context': 'https://schema.org', '@type': 'Article', headline: P.title, description: sumOf(P), inLanguage: lang, mainEntityOfPage: canon, url: canon,
     datePublished: it.first ? new Date(it.first).toISOString() : undefined, dateModified: new Date(it.mod || it.first || Date.now()).toISOString(),
     author: { '@type': 'Organization', name: 'GONOGO', url: BASE[lang] }, publisher: { '@type': 'Organization', name: 'GONOGO', url: BASE[lang], logo: { '@type': 'ImageObject', url: `${BASE[lang]}/img/brand/icon-180.png` } },
     ...(img ? { image: [img] } : {}), ...(main ? { about: { '@type': 'Place', name: main.name, geo: { '@type': 'GeoCoordinates', latitude: main.lat, longitude: main.lon } } } : {}) };
   return page({
-    lang, cls: 'post', title: `${P.title} | ${L.name}`, desc: P.summary, canonical: preview ? null : canon, alts: preview ? null : alts, robots: preview ? 'noindex, nofollow' : null,
+    lang, cls: 'post', title: `${P.title} | ${L.name}`, desc: sumOf(P), canonical: preview ? null : canon, alts: preview ? null : alts, robots: preview ? 'noindex, nofollow' : null,
     og: { type: 'article', title: P.title, image: img }, ld: preview ? null : ld,
     body: frame(lang, { text: L.blog, sub: L.taglineShort, back: pathOf(lang) }, it.other ? pathOf(lang === 'en' ? 'ko' : 'en', d.slug) : pathOf(lang === 'en' ? 'ko' : 'en')) + `<main id="pg"><div class="a2 post pa">${article}</div></main>`,
     data: { lang, slug: d.slug, ...(preview && snap ? { admin: '1' } : {}) },   /* 12-16 편집기: 미리보기 다시 그리기는 판정 값 저장 안 함, 발행 때(snap=1)만 */

@@ -4,7 +4,7 @@
 import { json, bad, clean, now } from '../../_lib.js';
 import { cronOk } from '../../_auth.js';
 import { ensureAlertDb } from '../../_alertdb.js';
-import { ensureBlog, parse, pathOf } from '../../_blog.js';
+import { ensureBlog, parse, pathOf, sumOf } from '../../_blog.js';
 const STALE = 3 * 864e5;   /* 사흘 넘게 지난 발행(예약 작업이 오래 멈췄던 때)은 알리지 않고 표시만 */
 export async function onRequestGet({ request, env }) {
   if (!cronOk(request, env)) return bad('no', 403);
@@ -15,7 +15,7 @@ export async function onRequestGet({ request, env }) {
     for (const r of results) {
       if (t - r.pub > STALE) { stale.push({ id: r.id, lang: L }); continue; }
       const d = parse(r.live); if (!d?.[L]) continue;
-      posts.push({ id: r.id, lang: L, slug: r.slug, act: d.act || null, title: d[L].title, summary: d[L].summary, url: pathOf(L, r.slug) });
+      posts.push({ id: r.id, lang: L, slug: r.slug, act: d.act || null, title: d[L].title, summary: sumOf(d[L]), url: pathOf(L, r.slug) });
     }
   }
   for (const s of stale) await env.DB.prepare(`UPDATE blog_posts SET ${s.lang}_sent=? WHERE id=?`).bind(t, s.id).run();

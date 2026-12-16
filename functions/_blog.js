@@ -38,6 +38,9 @@ const runs = a => (Array.isArray(a) ? a : []).slice(0, 200).map(r => ({
   text: String(r?.text ?? '').replace(/\r/g, '').slice(0, 4000), bold: bool(r?.bold), italic: bool(r?.italic), underline: bool(r?.underline),
   color: COLORS.includes(r?.color) ? r.color : undefined, link: okLink(r?.link),
 })).filter(r => r.text);
+/* 12-16 편집기: 표 칸·짧은 답·숫자 칸도 글자 서식(runs). 표 칸은 글자 또는 runs, 판 글자는 *_runs 를 같이 둠(글자는 검색·요약·검사용) */
+const cellOf = (x, n) => { if (Array.isArray(x)) { const r = runs(x).map(y => ({ ...y, text: y.text.slice(0, n) })); return r.length ? r : ''; } return str(x, n); };
+const runsOpt = (a, n) => { const r = runs(a); return r.length ? r.map(y => ({ ...y, text: y.text.slice(0, n) })) : undefined; };
 const placeId = s => str(s, 80).replace(/[^a-z0-9_-]/gi, '');
 const actId = s => str(s, 20).replace(/[^a-z]/g, '');
 function block(b) {
@@ -48,8 +51,8 @@ function block(b) {
     case 'quote': return { type: t, runs: runs(b.runs), cite: str(b.cite, 200) || undefined };
     case 'list': return { type: t, style: b.style === 'number' ? 'number' : 'bullet', items: (Array.isArray(b.items) ? b.items : []).slice(0, 100).map(runs).filter(x => x.length) };
     case 'divider': return { type: t };
-    case 'table': return { type: t, caption: str(b.caption, 200), header: (Array.isArray(b.header) ? b.header : []).slice(0, 12).map(x => str(x, 200)),
-      rows: (Array.isArray(b.rows) ? b.rows : []).slice(0, 100).map(r => (Array.isArray(r) ? r : []).slice(0, 12).map(x => str(x, 500))),
+    case 'table': return { type: t, caption: str(b.caption, 200), header: (Array.isArray(b.header) ? b.header : []).slice(0, 12).map(x => cellOf(x, 200)),
+      rows: (Array.isArray(b.rows) ? b.rows : []).slice(0, 100).map(r => (Array.isArray(r) ? r : []).slice(0, 12).map(x => cellOf(x, 500))),
       style: ['band', 'bars'].includes(b.style) ? b.style : 'plain', note: str(b.note, 500) || undefined };
     case 'image': return { type: t, size: ['wide', 'pair'].includes(b.size) ? b.size : 'body', caption: str(b.caption, 300) || undefined,
       images: (Array.isArray(b.images) ? b.images : []).slice(0, 2).map(m => ({ key: KEY_RX.test(m?.key) ? m.key : '', alt: str(m?.alt, 300), credit: str(m?.credit, 200),
@@ -65,8 +68,10 @@ function block(b) {
 function page(p) {
   if (!p || typeof p !== 'object') return null;
   return {
-    title: str(p.title, 200), summary: str(p.summary, 400), lead: str(p.lead, 1500),
-    facts: (Array.isArray(p.facts) ? p.facts : []).slice(0, 3).map(f => ({ label: str(f?.label, 40), value: str(f?.value, 20), sub: str(f?.sub, 40) })).filter(f => f.label || f.value),
+    title: str(p.title, 200), summary: str(p.summary, 400), lead: str(p.lead, 1500), lead_runs: runsOpt(p.lead_runs, 1500),
+    facts: (Array.isArray(p.facts) ? p.facts : []).slice(0, 3).map(f => ({ label: str(f?.label, 40), value: str(f?.value, 20), sub: str(f?.sub, 40),
+      label_runs: runsOpt(f?.label_runs, 40), value_runs: runsOpt(f?.value_runs, 20), sub_runs: runsOpt(f?.sub_runs, 40) })).filter(f => f.label || f.value),
+    facts_off: p.facts_off ? true : undefined, lead_off: p.lead_off ? true : undefined,
     place_label: str(p.place_label, 100), note_line: p.note_line == null ? null : str(p.note_line, 300),
     blocks: (Array.isArray(p.blocks) ? p.blocks : []).slice(0, 400).map(block).filter(Boolean),
     sources: (Array.isArray(p.sources) ? p.sources : []).slice(0, 40).map(s => ({ name: str(s?.name, 300), url: okLink(s?.url) || str(s?.url, 300) })).filter(s => s.name),
@@ -124,8 +129,8 @@ export async function checkDoc(env, origin, doc, lang) {
   if (!SLUG_RX.test(doc.slug)) add('slug', '주소(slug)는 소문자·숫자·하이픈 3~80자입니다.');
   if (!P) { add('lang', lang === 'en' ? '영어 판이 없습니다.' : '한국어 판이 없습니다.'); return { problems, warnings }; }
   if (!P.title) add('title', '제목이 비었습니다.');
-  if (!P.summary) add('summary', '요약이 비었습니다.');
-  if (!P.lead) add('lead', '짧은 답 문단이 비었습니다.');
+  /* 12-16 사용자: 짧은 답·요약은 필수 아님(짧은 답 상자를 통째로 뺄 수 있음). 요약이 비면 sumOf() 가 본문 첫 문단으로 */
+  if (!sumOf(P)) warnings.push({ lang, msg: '요약도 본문 문단도 없어 검색 설명이 비었습니다.' });
   if (doc.cover) {
     if (!doc.cover.credit) add('cover.credit', '대표 사진 출처가 비었습니다.');
     if (!doc.cover.alt?.[lang]) add('cover.alt', '대표 사진 설명이 비었습니다.');
@@ -151,6 +156,15 @@ export async function checkDoc(env, origin, doc, lang) {
 }
 
 // ---------------- 발행 글 읽기 ----------------
+/* 목록 요약·검색 설명: 요약 칸 → (짧은 답을 뺀 게 아니면) 짧은 답 → 본문 첫 문단, 160자 */
+export function sumOf(P) {
+  if (!P) return '';
+  const cut = s => { s = String(s || '').replace(/\s+/g, ' ').trim(); return s.length > 160 ? s.slice(0, 158).replace(/\s+\S*$/, '') + '…' : s; };
+  if (P.summary) return P.summary;
+  if (P.lead && !P.lead_off) return cut(P.lead);
+  const b = (P.blocks || []).find(x => x.type === 'paragraph' && x.runs?.some(r => r.text.trim()));
+  return b ? cut(b.runs.map(r => r.text).join('')) : '';
+}
 export const parse = s => { try { return s ? JSON.parse(s) : null; } catch { return null; } };
 export async function published(env, lang, { limit = 200 } = {}) {
   await ensureBlog(env);

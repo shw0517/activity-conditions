@@ -85,8 +85,6 @@ async function check(doc, lang) {
   if (!/^[a-z0-9](?:[a-z0-9-]{1,78})[a-z0-9]$/.test(doc.slug || '')) add('slug', '주소(slug)는 소문자·숫자·하이픈 3~80자입니다.');
   if (!P) { add('lang', '판이 없습니다.'); return { problems, warnings }; }
   if (!P.title?.trim()) add('title', '제목이 비었습니다.');
-  if (!P.summary?.trim()) add('summary', '요약이 비었습니다.');
-  if (!P.lead?.trim()) add('lead', '짧은 답 문단이 비었습니다.');
   if (doc.cover) { if (!doc.cover.credit) add('cover.credit', '대표 사진 출처가 비었습니다.'); if (!doc.cover.alt?.[lang]) add('cover.alt', '대표 사진 설명이 비었습니다.'); }
   const S = new Set((await spots()).map(s => s.id));
   let notes = 0, figs = 0;
@@ -118,13 +116,15 @@ function runsHTML(rs) {
     return t;
   }).join('');
 }
+const cellTxt = x => (Array.isArray(x) ? x.map(r => r.text).join('') : String(x ?? ''));
+const rich = (r, t) => (Array.isArray(r) && r.length ? runsHTML(r) : esc(t ?? ''));
 const MO = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12'];
 const band = v => (v >= 70 ? 'ok' : v >= 45 ? 'fair' : 'bad');
 async function render(doc, lang) {
   const P = doc[lang] || doc.ko, en = lang === 'en', S = new Map((await spots()).map(s => [s.id, s])), C = await climate();
   const pname = id => S.get(id)?.name || id;
   const TT = { GO: 'GO', NOGO: 'NO-GO', when: en ? 'When to go' : '언제 갈까', safety: en ? 'Safety' : '안전·규정' };
-  const facts = P.facts?.length ? P.facts : (() => {
+  const facts = P.facts_off || P.lead_off ? [] : P.facts?.length ? P.facts : (() => {
     const b = C[doc.places[0]]?.a?.[doc.act]; if (!b) return [];
     const m = MO.map((_, i) => Math.round((b[i * 2] + b[i * 2 + 1]) / 2)), mx = Math.max(...m), mn = Math.min(...m);
     return [{ label: en ? 'Best' : '가장 좋은 달', value: mx + '%', sub: (m.indexOf(mx) + 1) + (en ? '' : '월') }, { label: en ? 'Hardest' : '가장 어려운 달', value: mn + '%', sub: (m.indexOf(mn) + 1) + (en ? '' : '월') }, { label: en ? 'Average' : '1년 평균', value: Math.round(m.reduce((a, c) => a + c, 0) / 12) + '%', sub: en ? 'all year' : '12개월' }];
@@ -137,7 +137,7 @@ async function render(doc, lang) {
       case 'quote': return `<blockquote>${runsHTML(b.runs)}${b.cite ? `<cite>${esc(b.cite)}</cite>` : ''}</blockquote>`;
       case 'list': { const t = b.style === 'number' ? 'ol' : 'ul'; return `<${t}>${(b.items || []).map(i => `<li>${runsHTML(i)}</li>`).join('')}</${t}>`; }
       case 'divider': return '<hr>';
-      case 'table': return `<div class="tbl"><table class="dt"><caption>${esc(b.caption)}</caption><thead><tr>${(b.header || []).map(x => `<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${(b.rows || []).map(row => `<tr>${row.map((x, i) => { const n = parseFloat(x); return `<td class="${b.style === 'band' && i && !isNaN(n) ? 'v-' + band(n) : ''}">${b.style === 'bars' && i && !isNaN(n) ? `<span class="hb"><i style="width:${n}%"></i></span>` : ''}${esc(x)}</td>`; }).join('')}</tr>`).join('')}</tbody></table>${b.note ? `<p class="cnote">${esc(b.note)}</p>` : ''}</div>`;
+      case 'table': return `<div class="tbl"><table class="dt"><caption>${esc(b.caption)}</caption><thead><tr>${(b.header || []).map(x => `<th>${rich(x, cellTxt(x))}</th>`).join('')}</tr></thead><tbody>${(b.rows || []).map(row => `<tr>${row.map((x, i) => { const n = parseFloat(cellTxt(x)); return `<td class="${b.style === 'band' && i && !isNaN(n) ? 'v-' + band(n) : ''}">${b.style === 'bars' && i && !isNaN(n) ? `<span class="hb"><i style="width:${n}%"></i></span>` : ''}${rich(x, cellTxt(x))}</td>`; }).join('')}</tr>`).join('')}</tbody></table>${b.note ? `<p class="cnote">${esc(b.note)}</p>` : ''}</div>`;
       case 'image': return `<figure class="pic ${b.size}"><div class="ims">${(b.images || []).filter(m => m.key).map(m => `<div><img src="${esc(img(m.key))}" alt="${esc(m.alt)}" style="object-position:${esc(m.focus || '50% 50%')}"><figcaption>${esc(m.alt)} · ${en ? 'Photo: ' : '사진 '}${esc(m.credit)}</figcaption></div>`).join('')}</div>${b.caption ? `<figcaption>${esc(b.caption)}</figcaption>` : ''}</figure>`;
       case 'graph': {
         const bins = C[b.place]?.a?.[b.act]; if (!bins) return `<div class="fig">${en ? 'No records' : '기록 없음'}</div>`;
@@ -186,7 +186,7 @@ figcaption{font-size:12px;color:var(--fg3);margin-top:8px;line-height:1.5}.wide{
 </style></head><body><div class="top">GONOGO <small>${en ? 'Blog' : '블로그'} · ${en ? 'local mock preview' : '로컬 가짜 미리보기'}</small></div>
 <div class="wrap"><article><span class="chip ${doc.type === 'NOGO' ? 'ban' : doc.type === 'safety' ? 'limit' : ''}">${TT[doc.type] || 'GO'}</span>
 <h1>${esc(P.title) || (en ? '(no title)' : '(제목 없음)')}</h1><div class="meta">${esc(P.place_label || pname(doc.places[0] || ''))}</div>
-<section class="pan ans"><b class="l">${en ? 'Short answer' : '짧은 답'}</b><p>${esc(P.lead)}</p>${facts.length ? `<ul>${facts.map(f => `<li><small>${esc(f.label)}</small><b>${esc(f.value)}</b><span>${esc(f.sub)}</span></li>`).join('')}</ul>` : ''}</section>
+${P.lead_off ? '' : `<section class="pan ans"><b class="l">${en ? 'Short answer' : '짧은 답'}</b><p>${rich(P.lead_runs, P.lead)}</p>${facts.length ? `<ul>${facts.map(f => `<li><small>${rich(f.label_runs, f.label)}</small><b>${rich(f.value_runs, f.value)}</b><span>${rich(f.sub_runs, f.sub)}</span></li>`).join('')}</ul>` : ''}</section>`}
 ${cov}<p class="nl">${esc(P.note_line || (en ? 'Not a trip report: compiled from official sources and five years of weather records.' : '직접 다녀온 곳이 아니라 공식 자료와 지난 5년 날씨 기록으로 정리했습니다.'))}</p>
 <div class="art">${body}</div>
 ${(P.sources || []).length ? `<section class="srcs"><h2>${en ? 'Sources' : '출처'}</h2><ol>${P.sources.map(s => `<li>${esc(s.name)}<small>${esc(s.url)}</small></li>`).join('')}</ol></section>` : ''}

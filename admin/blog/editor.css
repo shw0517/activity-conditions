@@ -386,3 +386,15 @@ textarea.inp { resize: vertical; min-height: 72px; }
 }
 .selmode .toast { bottom: calc(96px + var(--kb)); }
 @media (max-width: 899px) { .selmode .toast { bottom: calc(var(--tool-h) + 84px + var(--kb)); } }
+
+/* 12-16 피드백 2차: 짧은 답·숫자 칸 글자 칸, 빼기·넣기, 블록 끌어 선택 사각형 */
+#head .ce[data-f="lead"] { min-height: 72px; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--line2); background: var(--card); font-size: 15px; line-height: 1.6; }
+#head .fact .ce { min-height: 40px; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line2); background: var(--card); font-size: 13px; line-height: 1.45; }
+#head .fact .ce[data-ff="value"] { font-size: 15px; font-weight: 700; }
+#head .fact .ce[data-ff="label"] { font-size: 12px; }
+#head .ce:focus { outline: 2px solid var(--ink); outline-offset: 1px; }
+.ansoff { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 10px 12px; margin: 8px 0 16px; border: 1px dashed var(--line2); border-radius: 12px; }
+.ansbox .ansoff { margin: 0; }
+.rubber { position: fixed; z-index: 70; border: 1.5px solid var(--ink); background: var(--cell); opacity: .35; border-radius: 4px; pointer-events: none; }
+.blockdrag, .blockdrag * { -webkit-user-select: none !important; user-select: none !important; cursor: default; }
+.blockdrag ::selection { background: transparent; }
