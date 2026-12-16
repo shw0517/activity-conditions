@@ -1,0 +1,153 @@
+/* 시안 blog/blog.css 사본(12-16) — 시안이 바뀌면 이 파일을 통째로 다시 복사 */
+/* GONOGO 블로그 시안 · 공통 부품 (frame.css·page.css 위에 얹음)
+   - 글 본문만 읽기용 17(폰 16), 제목 26 이하(폰 22), 소제목 = 본문 크기 굵게 + 위 묶음 선, 12 미만 없음
+   - 판 12 + 선, 칩 6, 단추 8, 청록 없음(로고 점만), 유리 흐림·그라데이션 없음 */
+:root { --read: 17px; --col: 680px; }
+[data-device="phone"] { --read: 16px; }
+
+/* 6칸 아래 탭(a1: 블로그를 메뉴에 붙임) */
+.tabs6 .gn-tab { grid-template-columns: repeat(6, 1fr); }
+.tabs6 .gn-tab a.on::before { left: 10px; right: 10px; }
+.tabs6 .gn-tab a span { white-space: nowrap; }
+
+/* 작은 표시 */
+.mark.ex { background: transparent; box-shadow: inset 0 0 0 1px var(--line2); color: var(--fg3); font-weight: 600; }
+.actl { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--fg2); white-space: nowrap; }
+.actl .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.kick { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+.meta { font-size: 13px; color: var(--fg3); }
+
+/* ===== 글 ===== */
+.ttl { font-size: 26px; font-weight: 700; line-height: 1.32; letter-spacing: -0.3px; margin: 12px 0 8px; }
+[data-device="phone"] .ttl { font-size: 22px; }
+.lead { font-size: var(--read); line-height: 1.75; color: var(--fg); margin: 0 0 12px; font-weight: 600; }
+.note-line { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; color: var(--fg3); line-height: 1.55; margin: 0; padding: 10px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.note-line .ph { font-size: 16px; margin-top: 1px; flex: none; }
+.art { font-size: var(--read); line-height: 1.8; color: var(--fg); }
+.art > p { margin: 0 0 18px; }
+.art h2 { font-size: var(--read); font-weight: 700; line-height: 1.45; margin: 40px 0 14px; padding-top: 20px; border-top: 1px solid var(--line2); scroll-margin-top: calc(var(--bar-h) + 16px); }
+[data-device="phone"] .art h2 { scroll-margin-top: calc(var(--ptop-h) + 12px); }
+.art a.more { display: inline-flex; align-items: center; gap: 4px; font-size: 15px; font-weight: 600; color: var(--fg); text-decoration: underline; text-underline-offset: 3px; }
+.art a.more .ph { font-size: 14px; }
+.langsw { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--line2); font-size: 13px; font-weight: 600; color: var(--fg); text-decoration: none; white-space: nowrap; }
+.langsw .ph { font-size: 15px; color: var(--fg2); }
+
+/* 사진: 판 밖으로 넓게(.wide), 출처 줄 필수 */
+figure { margin: 0; }
+figure.pic { margin: 24px 0; }
+figure.pic img { width: 100%; height: auto; border-radius: 12px; background: var(--cell); }
+figure.pic figcaption { font-size: 12px; color: var(--fg3); line-height: 1.5; margin-top: 8px; }
+figure.pic.wide { width: min(100vw - 48px, 960px); margin-left: 50%; transform: translateX(-50%); }
+figure.pic.wide img { max-height: 560px; object-fit: cover; }
+figure.pic.wide figcaption { max-width: var(--col); margin-left: auto; margin-right: auto; }
+[data-device="phone"] figure.pic.wide { width: 100vw; }
+[data-device="phone"] figure.pic.wide img { border-radius: 0; max-height: 520px; }
+[data-device="phone"] figure.pic.wide figcaption { padding: 0 16px; }
+
+/* 월별 막대 (7안 시기 부품: 막대 + 달 + % 줄) */
+.fig { margin: 20px 0 24px; padding: 16px; background: var(--card); border: 1px solid var(--line2); border-radius: 12px; }
+:root[data-theme="light"] .fig { border-color: var(--line); box-shadow: var(--shadow); }
+.season-top { display: flex; align-items: baseline; gap: 6px 10px; flex-wrap: wrap; font-size: 15px; line-height: 1.4; }
+.season-top b { font-weight: 700; }
+.season-top .pct { margin-left: auto; font-size: 13px; color: var(--fg2); }
+.season-top .pct .num { color: var(--fg); font-weight: 700; }
+.mchart { margin-top: 14px; }
+.months { display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 4px; align-items: end; height: var(--mh); }
+.mchart.half .months { gap: 2px; }
+.months i { display: block; position: relative; border-radius: 3px 3px 0 0; opacity: .85; }
+.months i.b-ok { background: var(--ok); } .months i.b-fair { background: var(--fair); } .months i.b-bad { background: var(--bad); }
+.months i.b-nt { background: var(--fg3); }
+.months i.best, .months i.cur { opacity: 1; outline: 2px solid var(--ink); outline-offset: 1px; }
+.months i.worst { opacity: 1; box-shadow: inset 0 0 0 1.5px var(--card); outline: 1px dashed var(--fg2); outline-offset: 1px; }
+.months i em { position: absolute; left: 50%; bottom: 100%; transform: translate(-50%, -4px); font-style: normal; font-size: 12px; font-weight: 700; color: var(--fg); }
+.mlab { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; text-align: center; margin-top: 6px; font-size: 12px; color: var(--fg3); line-height: 1.3; }
+.mlab.pcts { color: var(--fg); font-weight: 600; margin-top: 2px; }
+.mlab .cur { color: var(--fg); font-weight: 700; }
+.cnote { font-size: 12px; color: var(--fg3); line-height: 1.6; margin: 10px 0 0; }
+.cnote .lg { display: inline-flex; align-items: center; gap: 5px; margin-right: 12px; white-space: nowrap; }
+.cnote .lg i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+.cnote .lg i.b-ok { background: var(--ok); } .cnote .lg i.b-fair { background: var(--fair); } .cnote .lg i.b-bad { background: var(--bad); }
+
+/* 이번 주 판정 카드 */
+.vcard { padding: 16px; margin: 16px 0 24px; font-size: 15px; line-height: 1.5; }
+.vcard .vh { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.vcard .vh b { font-size: 15px; font-weight: 700; }
+.vcard .vh .mark { margin-left: auto; }
+.vcard .vp { margin: 2px 0 12px; font-size: 13px; color: var(--fg3); }
+.vdays { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border: 1px solid var(--line2); border-radius: 8px; overflow: hidden; }
+:root[data-theme="light"] .vdays { border-color: var(--line); }
+.vdays li { display: grid; justify-items: center; gap: 2px; padding: 10px 2px; text-align: center; min-width: 0; }
+.vdays li + li { border-left: 1px solid var(--line); }
+.vdays li.now { background: var(--cell); box-shadow: inset 0 2px 0 var(--ink); }
+.vdays small { font-size: 12px; color: var(--fg3); white-space: nowrap; }
+.vdays li.now small { color: var(--fg); font-weight: 700; }
+.vdays b { font-size: 15px; font-weight: 700; white-space: nowrap; }
+.vdays span { font-size: 12px; color: var(--fg2); white-space: nowrap; }
+.vcard .vwhy { margin: 12px 0; font-size: 13px; color: var(--fg2); line-height: 1.6; }
+.vcard .vwhy b { font-weight: 700; }
+.vcard .vgo { width: 100%; }
+.vcard .vnote { margin: 10px 0 0; font-size: 12px; color: var(--fg3); line-height: 1.55; }
+[data-device="phone"] .vdays b { font-size: 13px; }
+:lang(en) .vdays b { font-size: 13px; }
+
+/* 표 */
+.tbl { margin: 16px 0 24px; overflow-x: auto; }
+.dt { width: 100%; border-collapse: collapse; font-size: 13px; line-height: 1.5; }
+.dt caption { text-align: left; font-size: 13px; font-weight: 700; color: var(--fg); padding: 0 0 8px; caption-side: top; }
+.dt th { text-align: left; font-weight: 600; color: var(--fg3); font-size: 12px; padding: 8px 10px; border-bottom: 1px solid var(--line2); white-space: nowrap; }
+.dt td { padding: 9px 10px; border-bottom: 1px solid var(--line); color: var(--fg); vertical-align: top; }
+.dt td:first-child { color: var(--fg2); white-space: nowrap; }
+.dt.yr td, .dt.yr th { text-align: center; }
+.dt.yr td:first-child, .dt.yr th:first-child { text-align: left; }
+.dt .v-ok-t { color: var(--ok); font-weight: 700; } .dt .v-fair-t { color: var(--fair); font-weight: 700; } .dt .v-bad-t { color: var(--fg); }
+.dt.fl td { white-space: nowrap; }
+.hb { display: inline-block; width: 56px; height: 6px; border-radius: 3px; background: var(--cell); margin-right: 8px; vertical-align: middle; overflow: hidden; }
+.hb i { display: block; height: 100%; background: var(--fg3); }
+[data-device="phone"] .hb { width: 36px; margin-right: 6px; }
+
+/* 가기 전 확인 */
+.before { list-style: none; margin: 16px 0 0; padding: 0; }
+.before li + li { border-top: 1px solid var(--line); }
+.before .r { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 0 12px; align-items: start; padding: 12px 14px; }
+.before .r > .ph { font-size: 19px; color: var(--fg2); margin-top: 2px; }
+.before .r > .red-ico { color: var(--cross); }
+.before b { display: block; font-size: 15px; font-weight: 700; line-height: 1.4; }
+.before small { display: block; font-size: 13px; color: var(--fg3); line-height: 1.45; }
+.before em { font-style: normal; font-size: 15px; font-weight: 700; white-space: nowrap; }
+
+/* 한마디 자리 */
+.hanmadi { display: flex; gap: 12px; align-items: flex-start; padding: 16px; border: 1px dashed var(--line2); border-radius: 12px; margin: 8px 0 24px; }
+.hanmadi > .ph { font-size: 22px; color: var(--fg3); flex: none; }
+.hanmadi b { display: block; font-size: 15px; font-weight: 700; line-height: 1.45; }
+.hanmadi small { display: block; font-size: 13px; color: var(--fg3); line-height: 1.55; margin-top: 2px; }
+
+/* 관련 장소 */
+.rel { list-style: none; margin: 16px 0 24px; padding: 0; display: grid; gap: 8px; }
+.rel a { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 12px 10px 10px; text-decoration: none; color: var(--fg); }
+.rel img, .rel .noimg { width: 56px; height: 56px; border-radius: 8px; object-fit: cover; background: var(--cell); }
+.rel .noimg { display: grid; place-items: center; font-size: 22px; color: var(--fg3); }
+.rel .tx { min-width: 0; display: grid; }
+.rel b { font-size: 15px; font-weight: 700; line-height: 1.4; }
+.rel small { font-size: 13px; color: var(--fg3); line-height: 1.45; }
+.rel > li > a > .ph { color: var(--fg3); font-size: 17px; }
+
+/* 글 끝 GONOGO 링크 */
+.endlink { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 14px 16px; text-decoration: none; color: var(--fg); margin: 24px 0; }
+.endlink .gnmark { width: 40px; height: 40px; border-radius: 8px; background: var(--cell); display: grid; place-items: center; }
+.endlink .gnmark svg { width: 28px; height: 14px; }
+.endlink b { display: block; font-size: 15px; font-weight: 700; line-height: 1.4; }
+.endlink small { display: block; font-size: 13px; color: var(--fg3); }
+.endlink > .ph { font-size: 18px; color: var(--fg2); }
+
+/* 출처 목록 */
+.srcs { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--line2); }
+.srcs h2 { font-size: 15px; font-weight: 700; margin: 0 0 10px; padding: 0; border: 0; scroll-margin-top: calc(var(--bar-h) + 16px); }
+.srcs ol { margin: 0; padding-left: 20px; display: grid; gap: 8px; font-size: 13px; line-height: 1.5; color: var(--fg2); }
+.srcs small { display: block; font-size: 12px; color: var(--fg3); word-break: break-all; }
+
+/* 목록 공통: 썸네일 미니 막대 */
+.spark { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; align-items: end; height: 28px; }
+.spark i { display: block; border-radius: 1px; opacity: .85; }
+.spark i.b-ok { background: var(--ok); } .spark i.b-fair { background: var(--fair); } .spark i.b-bad { background: var(--bad); } .spark i.b-nt { background: var(--fg3); }
+.spark i.best { opacity: 1; }
+.vdays b { white-space: normal; line-height: 1.25; }

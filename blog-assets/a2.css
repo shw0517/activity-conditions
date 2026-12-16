@@ -1,0 +1,73 @@
+/* 시안 a2/a2.css 사본(12-16) — 시안이 바뀌면 이 파일을 통째로 다시 복사 */
+/* a2 · 가이드북형 배치 */
+.a2.home { padding: calc(var(--bar-h) + 12px) 24px 48px; max-width: 1120px; margin: 0 auto; }
+[data-device="phone"] .a2.home { padding: calc(var(--ptop-h) + 4px) 16px calc(var(--tab-h) + 32px); }
+.a2-tabs { margin-bottom: 20px; }
+[data-device="phone"] .a2-tabs { overflow-x: auto; scrollbar-width: none; margin: 0 -16px 16px; padding: 0 16px; }
+
+/* 큰 사진 머리 글 */
+.g-hero { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 32px; align-items: center; text-decoration: none; color: var(--fg); padding-bottom: 28px; border-bottom: 1px solid var(--line2); }
+[data-device="phone"] .g-hero { grid-template-columns: 1fr; gap: 14px; }
+.g-hero figure.pic { margin: 0; }
+.g-hero img { aspect-ratio: 16 / 10; object-fit: cover; }
+[data-device="phone"] .g-hero figure.pic { margin: 0 -16px; }
+[data-device="phone"] .g-hero img { border-radius: 0; aspect-ratio: 4 / 3; }
+[data-device="phone"] .g-hero figcaption { padding: 0 16px; }
+.g-hero .hx { display: grid; gap: 10px; }
+.g-hero .ttl { margin: 0; display: block; }
+.g-hero .lead { font-weight: 400; color: var(--fg2); margin: 0; }
+.g-hero .go { display: inline-flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 700; }
+.g-flt { display: flex; gap: 6px; flex-wrap: wrap; }
+.g-flt .act { height: 32px; text-decoration: none; }
+[data-device="phone"] .head { flex-direction: column; align-items: flex-start; }
+[data-device="phone"] .g-flt { margin-left: 0; overflow-x: auto; flex-wrap: nowrap; max-width: calc(100vw - 32px); scrollbar-width: none; }
+
+/* 사진 카드 */
+.g-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 20px; }
+[data-device="phone"] .g-grid { grid-template-columns: 1fr; gap: 24px; }
+.g-card { display: grid; gap: 8px; text-decoration: none; color: var(--fg); align-content: start; }
+.g-card .im { display: block; aspect-ratio: 3 / 2; border-radius: 12px; overflow: hidden; background: var(--card); border: 1px solid var(--line2); }
+:root[data-theme="light"] .g-card .im { border-color: var(--line); }
+.g-card .im img { width: 100%; height: 100%; object-fit: cover; }
+.g-card .kick { margin-top: 4px; }
+.g-card b { font-size: 15px; font-weight: 700; line-height: 1.45; }
+.g-card small { font-size: 13px; color: var(--fg3); line-height: 1.55; }
+.g-card small.cr { font-size: 12px; }
+.chart-th { display: grid; align-content: end; height: 100%; padding: 14px 14px 10px; }
+.chart-th .mchart { margin: 0; }
+.chart-th .mlab.pcts { display: none; }
+.chart-th small { font-size: 12px; color: var(--fg3); margin-top: 6px; }
+.g-intro { margin-bottom: 16px; }
+.g-intro p { color: var(--fg2); margin: 0; }
+.g-note { margin-top: 28px; }
+
+/* ===== 글 ===== */
+.a2.post { padding-top: var(--bar-h); }
+[data-device="phone"] .a2.post { padding: var(--ptop-h) 0 calc(var(--tab-h) + 32px); }
+.g-top { margin: 0; }
+.g-top img { width: 100%; height: 520px; object-fit: cover; border-radius: 0; }
+[data-device="phone"] .g-top img { height: 300px; }
+.g-top figcaption { max-width: calc(var(--col) + 360px); margin: 8px auto 0; padding: 0 24px; }
+[data-device="phone"] .g-top figcaption { padding: 0 16px; }
+.g-wrap { display: grid; grid-template-columns: minmax(0, var(--col)) 320px; justify-content: center; gap: 56px; padding: 28px 24px 64px; }
+[data-device="phone"] .g-wrap { display: block; padding: 16px 16px 0; }
+.a2 .col { min-width: 0; }
+.a2 .mrow { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+.a2 .mrow .langsw { margin-left: auto; }
+.ansbox { padding: 16px 18px; margin-bottom: 16px; }
+.ansbox .lbl { font-size: 13px; font-weight: 700; color: var(--fg3); }
+.ansbox p { font-size: var(--read); line-height: 1.75; margin: 6px 0 14px; }
+.ansbox ul { list-style: none; margin: 0; padding: 12px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+.ansbox li { display: grid; gap: 2px; }
+.ansbox li + li { padding-left: 14px; border-left: 1px solid var(--line); }
+.ansbox small { font-size: 12px; color: var(--fg3); }
+.ansbox b { font-size: 17px; font-weight: 700; }
+.ansbox span { font-size: 13px; color: var(--fg2); }
+.a2 .art figure.pic.wide { width: 100%; margin-left: 0; transform: none; }
+[data-device="phone"] .a2 .art figure.pic.wide { width: 100vw; margin-left: -16px; }
+.rail { position: sticky; top: calc(var(--bar-h) + 24px); align-self: start; display: grid; gap: 12px; }
+.rail .vcard { margin: 0; }
+.rtoc { display: grid; padding: 12px 0; }
+.rtoc b { font-size: 13px; font-weight: 700; padding: 0 16px 6px; }
+.rtoc a { font-size: 13px; color: var(--fg2); text-decoration: none; padding: 6px 16px; }
+.rtoc a:hover { color: var(--fg); background: var(--cell); }
