@@ -13,7 +13,9 @@ export async function climOf(id, act) {
   return null;
 }
 // 12달 값: 반달 두 칸 평균
-export const months = bins => Array.from({ length: 12 }, (_, m) => { const v = [bins[m * 2], bins[m * 2 + 1]].filter(x => x != null); return v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length) : null; });
+// 6차: .5 는 짝수 쪽으로(검색용 장소 페이지 tools/build_static.py 의 파이썬 round 와 같게). 전에는 테카포 9월이 카드 21% · 장소 페이지 20% 로 달랐다
+const roundEven = x => { const f = Math.floor(x), d = x - f; return Math.abs(d - 0.5) < 1e-9 ? (f % 2 ? f + 1 : f) : Math.round(x); };
+export const months = bins => Array.from({ length: 12 }, (_, m) => { const v = [bins[m * 2], bins[m * 2 + 1]].filter(x => x != null); return v.length ? roundEven(v.reduce((a, b) => a + b, 0) / v.length) : null; });
 const halfOf = d => d.getMonth() * 2 + (d.getDate() <= 15 ? 0 : 1);
 // 날짜 범위(연도 무관)의 갈 만했던 날 비율: 날마다 그 반달 칸 값을 평균
 export function rangePct(bins, from, to) {

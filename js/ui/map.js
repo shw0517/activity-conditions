@@ -87,12 +87,26 @@ function koreanLabels(map) {
     try { map.setLayoutProperty(l.id, 'text-field', labelExpr(kr)); } catch { /* 그대로 */ }
   }
 }
+/* 6차: 확대한 곳의 타일이 늦게 오면 빈 바탕만 보이던 것. 0.4초 넘게 못 받으면 지도 위에 '지도 불러오는 중'을 띄우고, 다 받으면 지운다 */
+export function tileWait(map, host = map?.getContainer()) {
+  if (!map || !host) return;
+  let t = 0, el = null;
+  const hide = () => { clearTimeout(t); t = 0; el?.remove(); };
+  const show = () => {
+    if (!el) { el = document.createElement('div'); el.className = 'map-wait'; el.setAttribute('role', 'status'); el.innerHTML = '<i aria-hidden="true"></i><span>지도 불러오는 중</span>'; }
+    if (!el.isConnected) host.appendChild(el);
+  };
+  map.on('dataloading', () => { if (t || el?.isConnected || map.getZoom() < 4) return; t = setTimeout(() => { t = 0; try { if (!map.areTilesLoaded()) show(); } catch { /* */ } }, 400); });
+  const check = () => { try { if (map.areTilesLoaded()) hide(); } catch { hide(); } };
+  map.on('sourcedata', check); map.on('idle', hide); map.on('remove', hide);
+}
 // 작은 지도(안전 묶음): 평면, 두 손가락으로만 움직임(화면 스크롤을 뺏지 않게), 글자는 한국어 먼저
 export async function mountMini(el, { center, dark, zoom = 10 }) {
   await loadLib();
   const map = new window.maplibregl.Map({ container: el, style: STYLES[dark ? 'dark' : 'light'], center: [center.lon, center.lat], zoom,
     attributionControl: { compact: true }, cooperativeGestures: true, maxPitch: 0, dragRotate: false });
   el.__map = map; // 디버그용
+  tileWait(map, el);
   map.touchZoomRotate.disableRotation();
   map.addControl(new window.maplibregl.NavigationControl({ showCompass: false }), 'top-right');
   // 내 위치: 지금 있는 곳에서 가까운 챔버·응급실을 보려고(12-10)
@@ -118,6 +132,7 @@ export async function mountMap(el, { places = [], dark, onPick, onPlace, center,
     attributionControl: { compact: true }, maxPitch: 80,
   });
   el.__map = map; // 디버그용
+  tileWait(map, el);
   // 출처(i)를 사람이 눌렀을 때만 펼친다(폰). 지도가 바탕을 바꿀 때 저절로 펼치는 것은 CSS 로 막는다
   el.addEventListener('click', e => { const b = e.target.closest('.maplibregl-ctrl-attrib'); if (b && !e.target.closest('a')) b.classList.toggle('user-open');   /* 5차 13: 출처 한 줄 글을 누르면 다 펼침(단추 없음) */ });
   map.addControl(new window.maplibregl.NavigationControl({ visualizePitch: true }), 'top-right');
