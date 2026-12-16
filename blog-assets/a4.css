@@ -1,0 +1,27 @@
+/* 시안 a4/a4.css 사본(12-16) — 시안이 바뀌면 이 파일을 통째로 다시 복사 */
+/* a4 · 합친 안: 2안·3안 css 그대로 위에 전환 단추 · 썸네일 칩 · 글 순서만 */
+/* 전환 = 두 첫 화면 모두 맨 위 오른쪽 같은 자리 */
+.a4-sw { display: flex; justify-content: flex-end; margin: 0 0 12px; }
+.a4-sw .seg button { cursor: pointer; }
+[data-device="phone"] .a4-sw .seg { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+[data-device="phone"] .a4-sw .seg > * { justify-content: center; }
+.a2.home.a4v { padding-top: calc(var(--bar-h) + 16px); }
+[data-device="phone"] .a2.home.a4v { padding-top: calc(var(--ptop-h) + 12px); }
+
+/* 썸네일 오른쪽 위 안쪽 종류 칩 (판 색 바탕 + 1px 선, 모서리 6, 글 12) */
+.has-tb { position: relative; }
+.tb { position: absolute; top: 8px; right: 8px; z-index: 1; display: inline-flex; align-items: center; height: 24px; padding: 0 8px; border-radius: 6px; background: var(--card); border: 1px solid var(--line2); font-size: 12px; font-weight: 700; color: var(--fg2); white-space: nowrap; line-height: 1; }
+.tb b { font-weight: 700; }
+.tb.ban { background: var(--ban-bg); color: var(--ban-fg); }
+.tb.limit { background: var(--lim-bg); color: var(--lim-fg); }
+[data-device="phone"] .mrow-a .tb { top: 6px; right: 6px; padding: 0 5px; height: 22px; }
+[data-device="phone"] .g-hero figure.pic .tb { right: 24px; }
+
+/* 글: 제목 → 짧은 답 → 사진(낮게) */
+.a2.post.pa .g-wrap { padding-top: 28px; }
+[data-device="phone"] .a2.post.pa .g-wrap { padding-top: 16px; }
+.g-mid { margin: 0 0 16px; }
+.g-mid img { width: 100%; height: 400px; object-fit: cover; }
+[data-device="phone"] .g-mid { margin: 0 -16px 16px; }
+[data-device="phone"] .g-mid img { height: auto; aspect-ratio: 16 / 9; border-radius: 0; }
+[data-device="phone"] .g-mid figcaption { padding: 0 16px; }

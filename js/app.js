@@ -265,6 +265,7 @@ const TABS = [
   { id: 'map', name: '지도', icon: 'map-trifold', href: '#/map' },
   { id: 'acts', name: '활동', icon: 'squares-four', href: '#/activities' },
   { id: 'together', name: '같이 만들기', icon: 'users-three', href: '#/together' },
+  { id: 'blog', name: '블로그', icon: 'article', href: '/blog/' },   /* 12-16 블로그 탭(시안 4안): 서버가 그리는 /blog/ 로 감. 한국어 말고는 영어 블로그 */
   { id: 'mine', name: '내 장소', icon: 'star', href: '#/mine' },
   { id: 'settings', name: '설정', icon: 'gear-six', href: '#/settings' },   // 12-11: 모두의 것(지도·활동·같이 만들기) → 내 것(내 장소·설정)
 ];
@@ -272,7 +273,8 @@ const TABS = [
 // 설정 탭(12-13): 로그인 안 한 사람한테는 '로그인'으로 보인다(로그인 기능이 켜진 사이트만). 지난 상태를 기억해 처음부터 맞게 그린다
 const authOut = () => store.get('authState') === 'out';
 const tabLook = x => (x.id === 'settings' && authOut() ? { ...x, name: '로그인', icon: 'sign-in' } : x);
-const tabbarHtml = tab => `<nav class="tabbar" aria-label="메뉴">${TABS.map(tabLook).map(x => `<a href="${x.href}" class="${tab === x.id ? 'on' : ''}" ${tab === x.id ? 'aria-current="page"' : ''}>${icon(x.icon)}<span>${x.name}</span></a>`).join('')}<a class="tab-about${tab === 'about' ? ' on' : ''}" href="#/about">운영 정보</a></nav>`;   /* 6차: PC 막대 메뉴 끝 작은 글(폰 아래 탭에서는 숨김) */
+const tabHref = x => (x.id === 'blog' && (window.__lang || 'ko') !== 'ko' ? '/en/blog/' : x.href);
+const tabbarHtml = tab => `<nav class="tabbar" aria-label="메뉴">${TABS.map(tabLook).map(x => `<a href="${tabHref(x)}" class="${tab === x.id ? 'on' : ''}" ${tab === x.id ? 'aria-current="page"' : ''}>${icon(x.icon)}<span>${x.name}</span></a>`).join('')}<a class="tab-about${tab === 'about' ? ' on' : ''}" href="#/about">운영 정보</a></nav>`;   /* 6차: PC 막대 메뉴 끝 작은 글(폰 아래 탭에서는 숨김) */
 async function refreshAuth(force = false) {
   const m = await meNow(force);
   const st = !m.login ? 'na' : m.user ? 'in' : 'out';
@@ -1442,7 +1444,7 @@ async function mountDetail(root, p, a, o = {}) {
       </div>${status(data)}`);
     const season = `<section class="a7s" id="season" data-jump="season">${noJudge(p) ? '' : '<div class="trip-slot" data-trip></div>'}</section>`;
     /* 소개 */
-    const intro = sec7('intro', '소개', '', `<div class="ps-slot" data-story></div>${highlights(media, !!lock)}${p.custom || !p.acts?.length ? '' : ''}`);
+    const intro = sec7('intro', '소개', '', `<div class="ps-slot" data-story></div>${highlights(media, !!lock)}<div class="bp-slot" data-blogposts hidden></div>${p.custom || !p.acts?.length ? '' : ''}`);
     /* 현장: (별 사진) 카메라 타일 → 하늘 보기 → 현장 지도 → 움직임 → 현장 영상 → 바다 단면 */
     const arTile = astro && !lock ? `<div class="artile" id="arcam" data-jump="arcam"><div class="ar-tx"><p class="ar-k">${icon('camera')}하늘 보기 · 카메라</p><h3 class="ar-h">카메라로 은하수 찾기</h3><p class="ar-d">휴대폰을 하늘에 비추면 은하수 중심·달 위치가 겹쳐 보입니다.</p><button type="button" class="ar-go" data-ar>${icon('camera')}카메라 열기</button><p class="ar-msg t-small" data-armsg hidden></p></div><div class="ar-fig" aria-hidden="true"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><span class="ar-mw">은하수</span><span class="ar-tag">카메라 보기</span></div></div>` : '';
     const field = sec7('field', '현장', '', `<div class="fpanel">${arTile}<div id="slot-sky"></div><div id="slot-map"></div>${motionPanel(a, data, h)}<div id="slot-cam"></div><div id="slot-beach"></div></div>`);
@@ -1509,6 +1511,7 @@ async function mountDetail(root, p, a, o = {}) {
       put(preKeep.credits, host.querySelector('#src'));
       if (preKeep.safe) host.querySelector('#prep .safe-slot')?.replaceChildren(preKeep.safe);
     }
+    { const bs = host.querySelector('[data-blogposts]'); if (bs && !p.custom) import('./ui/blogposts.js?v=20261216151609').then(m => m.fillBlogPosts(bs, p.id)).catch(() => {}); }   /* 12-16 이 장소 블로그 글(발행 글이 있을 때만) */
     { const safeEl = host.querySelector('#prep .safe-slot > .safety');
       if (safeEl && !safeEl.__wired && (safeEl.__wired = 1)) wireSafety(safeEl, p, a, { dark: isDark() }).then(() => { const ap = [...safeEl.querySelectorAll('.sf-h')].find(x => /공항/.test(x.textContent)); if (ap) { host.querySelector('#travel')?.removeAttribute('id'); ap.id = 'travel'; } });
       if (!host.querySelector('#travel')) { const r0 = host.querySelector('#prep .rules, #prep .pre-rules'); if (r0) { r0.id = 'travel'; } } }

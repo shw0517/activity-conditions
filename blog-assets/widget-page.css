@@ -1,0 +1,38 @@
+/* 업체용 위젯 견본 페이지(/widget/, 12-16). frame·page·site css 위에 얹음 */
+.wg { padding: calc(var(--bar-h) + 24px) 24px 48px; max-width: 1120px; margin: 0 auto; }
+[data-device="phone"] .wg { padding: calc(var(--ptop-h) + 16px) 16px calc(var(--tab-h) + 32px); }
+.wg-hd h1 { font-size: 26px; font-weight: 700; line-height: 1.3; letter-spacing: -0.3px; margin: 8px 0 8px; }
+[data-device="phone"] .wg-hd h1 { font-size: 22px; }
+.wg-hd p { margin: 0; font-size: 15px; color: var(--fg2); max-width: 680px; line-height: 1.6; }
+.wg-body { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 32px; margin-top: 24px; align-items: start; }
+[data-device="phone"] .wg-body { display: block; }
+.wg-side { display: grid; gap: 12px; }
+[data-device="phone"] .wg-side { margin-top: 24px; }
+.wg-side .pan { padding: 14px 16px; }
+.wg-side h2 { font-size: 15px; font-weight: 700; margin: 0 0 8px; }
+.wg-side ul { margin: 0; padding-left: 18px; font-size: 13px; color: var(--fg2); line-height: 1.6; }
+.wg-side li + li { margin-top: 4px; }
+.wg-side p { margin: 0; font-size: 13px; color: var(--fg2); line-height: 1.6; }
+.wg-side p + p { margin-top: 8px; }
+.wg-side a { color: var(--fg); text-underline-offset: 3px; }
+.wg-build { padding: 16px; display: grid; gap: 16px; }
+.wg-step { display: grid; gap: 8px; }
+.wg-step > b { font-size: 13px; font-weight: 700; color: var(--fg3); }
+.wg-step .seg { flex-wrap: wrap; max-width: 100%; }
+.wg-step .seg > button { cursor: pointer; }
+.wg-q { height: 40px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--line2); background: var(--card); color: var(--fg); font-size: 15px; width: 100%; }
+.wg-res { list-style: none; margin: 0; padding: 0; max-height: 220px; overflow: auto; border: 1px solid var(--line); border-radius: 8px; }
+.wg-res:empty { display: none; }
+.wg-res li + li { border-top: 1px solid var(--line); }
+.wg-res button { width: 100%; display: flex; align-items: baseline; gap: 8px; padding: 10px 12px; text-align: left; font-size: 13px; color: var(--fg); }
+.wg-res button small { color: var(--fg3); font-size: 12px; }
+.wg-res button.on { background: var(--cell); font-weight: 700; }
+.wg-pick { font-size: 13px; color: var(--fg2); }
+.wg-pick b { color: var(--fg); }
+.wg-prev { border: 1px dashed var(--line2); border-radius: 12px; padding: 16px; overflow: hidden; background: var(--bg); }
+.wg-prev.light { background: #f1f3f4; } .wg-prev.dark { background: #131313; }
+.wg-prev iframe { display: block; border: 0; width: 100%; max-width: 320px; height: 380px; margin: 0 auto; }
+.wg-prev.wide iframe { max-width: 600px; }
+.wg-code { width: 100%; min-height: 96px; resize: vertical; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--line2); background: var(--cell); color: var(--fg); font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; word-break: break-all; }
+.wg-copy { justify-self: start; }
+.wg-note { font-size: 12px; color: var(--fg3); line-height: 1.55; margin: 0; }
