@@ -1,0 +1,10 @@
+{
+  "_설명": "운영 정보 화면(앱 #/about, 정적 /about/ · /en/about/)에 보이는 값. 빈 칸(\"\")은 화면에서 줄째 숨긴다. 사업자 등록 뒤 채우고 status 도 바꾼다. 값은 지어내지 않는다.",
+  "status": "개인 운영 · 사업자 등록 준비 중",
+  "status_en": "Run by an individual · business registration in progress",
+  "bizName": "",
+  "bizNo": "",
+  "owner": "",
+  "address": "",
+  "email": ""
+}

@@ -5764,3 +5764,77 @@ button.al-count:hover { border-color: var(--fg3); }
 .vf-line .t b { font-size: 13px; font-weight: 700; }
 .vf-line .t small { font-size: 12px; color: var(--fg3); line-height: 1.5; }
 .vf-line a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+
+/* ===== 6차 onboard ===== */
+/* 첫 방문 고르기 창: 첫 화면 제목·소개를 가리지 않게(덮는 범위는 home.js fitW 가 정함: PC = 왼쪽 판 오른쪽, 폰 = 아래 소개 줄 위까지). 흐림 없음 */
+.h2-welcome { backdrop-filter: none; -webkit-backdrop-filter: none; }
+.hw-card { border-radius: 12px; box-shadow: var(--pop); }
+body:has(.h2-welcome.in) .dock-fab { visibility: hidden; }
+@media (max-width: 759px) {
+  .h2-welcome { place-items: center; padding: calc(56px + env(safe-area-inset-top)) 12px 10px; }
+  .hw-card { padding: 16px 14px 8px; }
+  .hw-card h2 { font-size: 20px; }
+  .hw-card > p { margin: 4px 0 12px; }
+  .hw-grid { gap: 6px; }
+  .hw-grid button { padding: 8px 4px; gap: 4px; border-radius: 8px; }
+  .hw-grid button .ph { font-size: 20px; }
+  .hw-go { height: 44px; margin-top: 12px; border-radius: 8px; font-size: 15px; }
+  .hw-alt { margin-top: 2px; }
+}
+@media (min-width: 760px) { .hw-go { border-radius: 8px; } .hw-grid button { border-radius: 8px; } }
+
+/* 그 자리 한 줄 안내(한 번 보면 안 뜸, 닫기) */
+.s6-hint { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; padding: 4px 4px 4px 12px; min-height: 40px; border-radius: 8px; background: var(--cell); color: var(--fg2); font-size: 13px; line-height: 1.45; }
+.s6-hint > .ph { flex: none; font-size: 16px; color: var(--fg3); }
+.s6-hint > span { flex: 1; min-width: 0; padding: 4px 0; }
+.s6-hint-x { flex: none; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 8px; color: var(--fg3); }
+.s6-hint-x .ph { font-size: 16px; }
+.s6-hint-x:hover { background: var(--line); color: var(--fg); }
+.s6-hint.on-map, .s6-hint.on-stage { position: absolute; z-index: 8; margin: 0; background: var(--card); border: 1px solid var(--pan-bd); box-shadow: var(--lift); }
+.s6-hint.on-map { top: calc(60px + env(safe-area-inset-top)); left: 12px; right: 64px; }
+.s6-hint.on-stage { top: 12px; left: 12px; right: 60px; max-width: 440px; }
+@media (max-width: 759px) { .s6-hint.on-stage { top: calc(128px + env(safe-area-inset-top)); right: 12px; } }   /* 폰 날씨 지도: 윗줄 단추·지도 출처 줄 아래 */
+@media (min-width: 760px) { .s6-hint.on-map { top: calc(var(--bar-h) + 16px + env(safe-area-inset-top)); left: 416px; right: auto; max-width: 440px; } }
+
+/* PC 막대 메뉴 끝 작은 글 '운영 정보'(폰 아래 탭에는 없음) · 바닥 면책 줄 옆 */
+.tabbar .tab-about { display: none; }
+@media (min-width: 900px) { .tabbar .tab-about { display: flex; align-items: center; padding: 0 4px 0 10px; font-size: 12px; font-weight: 400; color: var(--fg3); white-space: nowrap; } }
+@media (min-width: 760px) { body.is-home .tabbar .tab-about { display: flex; align-items: center; padding: 0 4px 0 10px; font-size: 12px; font-weight: 400; color: var(--fg3); white-space: nowrap; } }
+.tabbar .tab-about:hover { color: var(--fg); }
+.foot .foot-about { margin-left: 8px; color: var(--fg2); white-space: nowrap; }
+
+/* 사용법 다시 보기 */
+.s6-sheet { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 16px; background: rgb(0 0 0 / .45); opacity: 0; transition: opacity .2s var(--ease); }
+.s6-sheet.in { opacity: 1; }
+.s6-sh-card { width: min(560px, 100%); max-height: min(760px, calc(100dvh - 32px)); display: flex; flex-direction: column; overflow: hidden; background: var(--card); color: var(--fg); border: 1px solid var(--pan-bd); border-radius: 12px; box-shadow: var(--pop); }
+.s6-sh-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 8px 8px 20px; border-bottom: 1px solid var(--line); }
+.s6-sh-h h2 { margin: 0; font-size: 17px; font-weight: 700; }
+.s6-sh-body { overflow: auto; padding: 0 20px 8px; overscroll-behavior: contain; }
+.s6-sh-body section + section { border-top: 1px solid var(--line); }
+.s6-sh-body h3 { margin: 14px 0 8px; font-size: 15px; font-weight: 700; }
+.s6-sh-body ol { margin: 0; padding: 0 0 12px; list-style: none; display: grid; gap: 8px; }
+.s6-sh-body li { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 2px 12px; font-size: 13px; line-height: 1.5; }
+.s6-sh-body li b { font-weight: 650; }
+.s6-sh-body li p { margin: 0; color: var(--fg2); }
+.s6-sh-f { display: grid; gap: 6px; padding: 12px 20px 16px; border-top: 1px solid var(--line); }
+.s6-sh-f .btn-ink { height: 40px; padding: 0 16px; border-radius: 8px; background: var(--ink); color: var(--on-ink); font-size: 15px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.s6-sh-f p { margin: 0; font-size: 12px; color: var(--fg3); }
+@media (max-width: 420px) { .s6-sh-body li { grid-template-columns: minmax(0, 1fr); } }
+
+/* 운영 정보(#/about) */
+.ab { display: grid; gap: 12px; width: 100%; max-width: 720px; margin: 0 auto; }
+.ab-sec { padding: 16px; display: grid; gap: 8px; }
+.ab-sec h2 { margin: 0 0 4px; display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700; }
+.ab-sec h2 .ph { font-size: 18px; color: var(--fg3); }
+.ab-lead p { margin: 0; font-size: 15px; line-height: 1.55; }
+.ab-row { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 12px; padding: 8px 0 0; border-top: 1px solid var(--line); font-size: 13px; }
+.ab-row span { color: var(--fg3); }
+.ab-row b { font-weight: 650; overflow-wrap: anywhere; }
+.ab-row a { text-decoration: underline; text-underline-offset: 2px; }
+.ab-p { margin: 0; font-size: 13px; line-height: 1.55; color: var(--fg2); }
+.ab-sub { margin: 0; font-size: 12px; line-height: 1.5; color: var(--fg3); }
+.ab-link { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 0 12px; border-radius: 8px; background: var(--cell); color: var(--fg); font-size: 13px; font-weight: 650; text-align: left; }
+.ab-link > span { flex: 1; min-width: 0; }
+.ab-link .ph { font-size: 18px; color: var(--fg3); }
+.ab-src { margin: 0; padding: 0 0 0 18px; display: grid; gap: 4px; font-size: 12px; line-height: 1.5; color: var(--fg2); overflow-wrap: anywhere; }
+.ab-src a { text-decoration: underline; text-underline-offset: 2px; }

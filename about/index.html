@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>운영 정보 | GONOGO</title>
+  <meta name="description" content="GONOGO 운영 주체, 문의, 이용 규칙·개인정보 처리방침, 계정 삭제, 면책, 자료 출처.">
+  <link rel="canonical" href="https://gonogo.kr/about/">
+  <link rel="alternate" hreflang="ko" href="https://gonogo.kr/about/"><link rel="alternate" hreflang="en" href="https://getgonogo.com/en/about/"><link rel="alternate" hreflang="x-default" href="https://getgonogo.com/en/about/">
+  <meta property="og:type" content="website"><meta property="og:site_name" content="GONOGO"><meta property="og:title" content="운영 정보 | GONOGO"><meta property="og:description" content="GONOGO 운영 주체, 문의, 이용 규칙·개인정보 처리방침, 계정 삭제, 면책, 자료 출처."><meta property="og:url" content="https://gonogo.kr/about/"><meta property="og:locale" content="ko_KR">
+  <link rel="icon" href="/img/brand/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <script>try { const t = JSON.parse(localStorage.getItem('ac:theme')); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) { /* */ }</script>
+  <style>
+    /* 운영 정보(정적, 6차 12-16): 사이트 5차 공통 틀 값(라이트 잉크 #1b1d1f · 다크 ② 중립 회색, 판 12 · 단추 8, 글자 12/13/15/17/24) */
+    :root { --bg: #f1f3f4; --card: #ffffff; --cell: #e8eaed; --fg: #1f1f1f; --fg2: #474747; --fg3: #6b6b6b; --line: #e3e3e3; --ink: #1b1d1f; --on-ink: #ffffff; --bar: #ffffff; }
+    :root[data-theme="dark"] { --bg: #131313; --card: #1f1f1f; --cell: #2a2a2a; --fg: #e8e8e8; --fg2: #b0b0b0; --fg3: #949494; --line: #2e2e2e; --ink: #e8e8e8; --on-ink: #131313; --bar: #131313; }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #131313; --card: #1f1f1f; --cell: #2a2a2a; --fg: #e8e8e8; --fg2: #b0b0b0; --fg3: #949494; --line: #2e2e2e; --ink: #e8e8e8; --on-ink: #131313; --bar: #131313; } }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: var(--bg); color: var(--fg); }
+    body { font: 400 15px/1.55 "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; }
+    .top { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 56px; padding: 0 16px; background: var(--bar); border-bottom: 1px solid var(--line); }
+    .logo { display: inline-flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 800; letter-spacing: .02em; text-decoration: none; }
+    .open { display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border-radius: 8px; background: var(--ink); color: var(--on-ink); font-size: 15px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+    main { max-width: 720px; margin: 0 auto; padding: 20px 16px 32px; display: grid; gap: 12px; }
+    h1 { margin: 4px 0 0; font-size: 24px; font-weight: 700; letter-spacing: -.01em; }
+    .lead { margin: 0 0 4px; color: var(--fg2); }
+    section { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: grid; gap: 8px; }
+    h2 { margin: 0 0 4px; font-size: 15px; font-weight: 700; }
+    p { margin: 0; font-size: 13px; line-height: 1.55; color: var(--fg2); }
+    .sub { font-size: 12px; color: var(--fg3); }
+    dl { margin: 0; display: grid; }
+    dl > div { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 13px; }
+    dl > div[hidden] { display: none; }
+    dt { color: var(--fg3); } dd { margin: 0; font-weight: 650; overflow-wrap: anywhere; }
+    .lk { display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 8px; background: var(--cell); font-size: 13px; font-weight: 650; text-decoration: none; }
+    ul { margin: 0; padding: 0 0 0 18px; display: grid; gap: 4px; font-size: 12px; line-height: 1.5; color: var(--fg2); overflow-wrap: anywhere; }
+    ul a, dd a, footer a { text-underline-offset: 2px; }
+    footer { max-width: 720px; margin: 0 auto; padding: 0 16px 32px; font-size: 12px; color: var(--fg3); }
+    @media (max-width: 420px) { dl > div { grid-template-columns: 112px minmax(0, 1fr); } }
+  </style>
+</head>
+<body>
+  <header class="top"><a class="logo" href="/"><img src="/img/brand/icon.svg" width="24" height="24" alt="">GONOGO</a><a class="open" href="/">GONOGO 열기</a></header>
+  <main>
+    <h1>운영 정보</h1>
+    <p class="lead">GONOGO는 야외 활동 장소의 날씨·바다 조건을 판정해 보여 주는 서비스입니다.</p>
+    <section><h2>운영 주체</h2><dl>
+      <div><dt>서비스 이름</dt><dd>GONOGO</dd></div>
+      <div><dt>운영</dt><dd data-status>개인 운영 · 사업자 등록 준비 중</dd></div>
+      <div data-row="bizName" hidden><dt>상호</dt><dd></dd></div><div data-row="bizNo" hidden><dt>사업자 등록 번호</dt><dd></dd></div><div data-row="owner" hidden><dt>대표자</dt><dd></dd></div><div data-row="address" hidden><dt>주소</dt><dd></dd></div>
+    </dl></section>
+    <section><h2>문의</h2><p>오류·불편한 점·틀린 정보는 오류·피드백 게시판에 남겨 주십시오. 확인한 뒤 답합니다.</p><a class="lk" href="/#/together/feedback">같이 만들기 › 오류·피드백</a><dl><div data-row="email" hidden><dt>메일</dt><dd></dd></div></dl></section>
+    <section><h2>이용 규칙 · 개인정보</h2><a class="lk" href="/#/together/rules">이용 규칙 · 개인정보 처리방침</a><a class="lk" href="/#/settings/delete">계정 삭제</a><p class="sub">로그인한 계정은 설정 맨 아래 '계정 삭제'에서 바로 지울 수 있습니다. 계정·설정·알림은 바로 지워집니다.</p></section>
+    <section><h2>면책</h2><p>정보 제공용 추정치입니다. 안전 판단의 단독 근거로 사용하지 마십시오.</p><p>판정은 공개 예보·관측 자료를 계산한 값이며 현장 상황과 다를 수 있습니다. 규정·통제 정보는 출발 전 현지 기관에 확인하십시오.</p></section>
+    <section><h2>자료 출처</h2><ul><li><a href="https://www.ecmwf.int/en/forecasts/datasets/open-data" target="_blank" rel="noopener">Weather: ECMWF open data (CC BY 4.0, processed by GONOGO) · DWD ICON · NOAA GFS</a></li><li>KMA 기상청 단기예보 (KOGL Type 1)</li><li><a href="https://atmosphere.copernicus.eu/" target="_blank" rel="noopener">Air quality: Copernicus Atmosphere Monitoring Service (CAMS)</a></li><li><a href="https://marine.copernicus.eu/" target="_blank" rel="noopener">Marine: Copernicus Marine Service (E.U. Copernicus Marine Service Information)</a></li><li><a href="https://cds.climate.copernicus.eu/" target="_blank" rel="noopener">Past records: Copernicus Climate Change Service (ERA5)</a></li><li>Astronomy: astronomy-engine</li><li>Map: OpenFreeMap · OpenMapTiles · © OpenStreetMap contributors</li><li>Satellite: We acknowledge the use of imagery provided by services from NASA's Global Imagery Browse Services (GIBS)</li><li>Cloud satellite: JMA Himawari (processed) · NOAA GOES</li><li>Tropical cyclones: GDACS (EC JRC)</li><li>Terrain: Mapzen Terrain Tiles</li></ul><p class="sub">장소별 근거 자료는 장소 화면 맨 아래 '출처'에 있습니다.</p></section>
+  </main>
+  <footer>GONOGO · <a href="https://getgonogo.com/en/about/" hreflang="en">English</a></footer>
+  <script>
+    /* 운영 주체·메일 칸: /data/operator.json 값이 있을 때만 보인다(앱 #/about 과 같은 파일) */
+    fetch('/data/operator.json', { cache: 'no-cache' }).then(r => (r.ok ? r.json() : {})).then(op => {
+      const v = k => (typeof op[k] === 'string' ? op[k].trim() : '');
+      if (v('status')) document.querySelector('[data-status]').textContent = v('status');
+      for (const k of ['bizName', 'bizNo', 'owner', 'address', 'email']) {
+        const row = document.querySelector(`[data-row="${k}"]`), x = v(k); if (!row || !x) continue;
+        const dd = row.querySelector('dd');
+        if (k === 'email') { const a = document.createElement('a'); a.href = 'mailto:' + x; a.textContent = x; dd.append(a); } else dd.textContent = x;
+        row.hidden = false;
+      }
+    }).catch(() => { /* 값을 못 읽으면 빈 칸은 숨긴 그대로 */ });
+  </script>
+</body>
+</html>
