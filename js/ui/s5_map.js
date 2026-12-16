@@ -4,9 +4,9 @@
 //  PC: 왼쪽 떠 있는 판(검색 → 제목·여행 날짜 → 종목 → 오늘 좋은 곳 → 최근 본 곳 → 범례) + 판 접기. 점을 누르면 판 자리에 7안 카드
 // 지구본 화면(home.js)의 검색칸·여행 날짜·제목·종목 칩은 새로 만들지 않고 그 요소를 판 안으로 옮긴다(동작·저장·번역은 그대로).
 // '오늘 좋은 곳'은 지금 고른 종목(앞에서 3개까지)마다 4곳만 판정한다(내 장소 → 마지막으로 본 곳 → 최근 본 곳 → 등록 장소 순).
-import { activityById } from '../activities/index.js?v=20261216211515';
-import { mediaOf } from './placemedia.js?v=20261216211515';
-import { verdictText, VC, quickV } from './a7.js?v=20261216211515';
+import { activityById } from '../activities/index.js?v=20261217014102';
+import { mediaOf } from './placemedia.js?v=20261217014102';
+import { verdictText, VC, quickV } from './a7.js?v=20261217014102';
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ico = n => `<i class="ph ph-${n}" aria-hidden="true"></i>`;
@@ -14,7 +14,7 @@ const store = { get: k => { try { return JSON.parse(localStorage.getItem(k)); } 
 const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const PER_ACT = 4, MAX_ACTS = 3, RECENT = 'ac:s5recent', FOLD = 'ac:s5fold';
 const STAGES = ['peek', 'half', 'full'], STAGE_NAME = { peek: '살짝', half: '반', full: '전체' };
-const PEEK = 76, HALF = 212;
+const PEEK = 118, HALF = 212;   /* 12-17: 살짝 = 검색 + '오늘 좋은 곳' 머리 줄(처음 화면), 반 = 카드 줄까지 */
 const short = p => String(p.name || '').replace(/\s*\([^)]*\)/g, '').trim() || p.name || '';
 const where = p => p.area || p.region || '';
 
@@ -23,7 +23,7 @@ export function mountS5Map(c) {
   const W = () => innerWidth >= 760;
   app.classList.add('s5');
   const pnl = document.createElement('section');
-  pnl.className = 's5p'; pnl.dataset.s = 'half'; pnl.setAttribute('aria-label', '장소 찾기');
+  pnl.className = 's5p'; pnl.dataset.s = 'peek'; pnl.setAttribute('aria-label', '장소 찾기');
   pnl.innerHTML = `
     <button type="button" class="s5-grip" aria-label="판 높이: 반"></button>
     <div class="s5-head"><div class="s5-hr"><button type="button" class="s5-sq s5-fold" aria-label="판 접기" title="판 접기">${ico('sidebar-simple')}</button></div></div>
@@ -232,8 +232,10 @@ export function mountS5Map(c) {
     }, 140);
   }, { passive: true });
   const step = d => { const k = items.findIndex(x => x.p.id === cur), n = items[Math.max(0, Math.min(items.length - 1, (k < 0 ? -1 : k) + d))]; if (n) toCard(n.p.id, true, true); };
-  P('[data-prev]').onclick = () => step(-1);
-  P('[data-next]').onclick = () => step(1);
+  /* 살짝 단계(카드 줄이 숨은 처음 화면)에서 < > 를 누르면 반으로 펴고 지금 번호(처음엔 1/N)의 카드를 보여 준다(다음으로 넘기지 않음) */
+  const go = d => { if (!W() && pnl.dataset.s === 'peek') { const id = cur || items[0]?.p.id; setStage('half', { scroll: false }); if (id) setTimeout(() => toCard(id, true, true), 280); } else step(d); };
+  P('[data-prev]').onclick = () => go(-1);
+  P('[data-next]').onclick = () => go(1);
   function open(id) { const p = byId(id); if (!p) return; mk?.remove(); c.go(p); }
 
   // ---------- 최근 본 곳(이 기기에만, 3곳) ----------
@@ -251,7 +253,7 @@ export function mountS5Map(c) {
   new MutationObserver(() => { hint(); refresh(); }).observe($('.h2-acts'), { childList: true });
   addEventListener('resize', () => { if (!app.isConnected) return; layout(); drawRows(); });
   addEventListener('gonogo:prefs', () => { if (app.isConnected) refresh(true); });
-  layout(); hint(); setStage('half', { scroll: false }); onState(); drawRecent(); refresh(true);
+  layout(); hint(); setStage('peek', { scroll: false }); onState(); drawRecent(); refresh(true);
   // 지도가 준비되면 지금 장소 라벨을 붙인다
   const wait = setInterval(() => { const m = c.getMap(); if (!app.isConnected) return clearInterval(wait); if (m && window.maplibregl) { clearInterval(wait); m.once('idle', () => { onState(); m.triggerRepaint(); }); m.on('zoomend', () => { if (c.isGlobe()) mark(cur ? itemOf(cur) : null); }); } }, 300);
 

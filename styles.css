@@ -5677,7 +5677,7 @@ body:has(.h2-welcome.in) .al-bell { visibility: hidden; }
 @media (max-width: 759px) {
   .s5p { position: fixed; left: 0; right: 0; bottom: var(--s5tab, 64px); z-index: 30; border-bottom: 0; border-radius: 12px 12px 0 0; transition: top .25s ease; }
   :root[data-theme="light"] .s5p { border-color: var(--line); box-shadow: 0 -2px 12px rgba(0, 0, 0, .08); }
-  .s5p[data-s="peek"] { top: calc(100% - var(--s5tab, 64px) - 76px); }
+  .s5p[data-s="peek"] { top: calc(100% - var(--s5tab, 64px) - 118px); }   /* 12-17: 살짝 = 검색 줄 + '오늘 좋은 곳 · 1/12 < >' 줄까지(처음 화면). 카드는 반에서 */
   .s5p[data-s="half"] { top: calc(100% - var(--s5tab, 64px) - 212px); }
   .s5p[data-s="full"] { top: calc(env(safe-area-inset-top) + 56px); }
   .s5-grip { flex: none; position: relative; width: 100%; height: 20px; padding: 0; border: 0; background: none; cursor: grab; touch-action: none; }
@@ -5689,7 +5689,7 @@ body:has(.h2-welcome.in) .al-bell { visibility: hidden; }
   .s5p[data-s="full"] .h2-when-pop { top: calc(100% + 8px); bottom: auto; }
   .s5p .h2-res { max-height: calc(100dvh - 240px) !important; }
   .s5p[data-s="half"] .s5-body, .s5p[data-s="peek"] .s5-body { overflow: hidden; }
-  .s5p[data-s="peek"] .s5-body { visibility: hidden; }
+  .s5p[data-s="peek"] .s5-strip { visibility: hidden; }
   .s5p[data-s="full"] .s5-car { display: none; }
   .s5p:not([data-s="full"]) .s5-list { display: none; }
   .s5p .s5-body { overscroll-behavior: contain; scrollbar-width: none; }
