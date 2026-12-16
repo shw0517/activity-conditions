@@ -1,24 +1,24 @@
 // 첫 화면: 지구본에서 장소를 고르고(찍기·지명·주소·좌표) → 확대 전환 → 판정 카드 → 자세히 보기.
 // 지도 스타일은 하나(positron)를 쓰고 다크는 색만 바꾼다(라이트·다크에서 글씨 배치가 같다).
-import { placeHit, placeTime, searchHit } from '../stats.js?v=20261216165621';
-import { placeMatch, regionMatch } from '../searchkey.js?v=20261216165621';
-import { notifyHtml, wireNotify, bellBtn, wantLine, alertHintOnce } from './notify.js?v=20261216165621';
-import { dayWx, wxCell, extCells } from '../engine/wx.js?v=20261216165621';
-import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261216165621';
-import { SKILLS, skillOf, setSkill, skillInfo, criteriaRows } from '../engine/skill.js?v=20261216165621';
-import { ACT_COLOR, MULTI_COLOR, tileWait } from './map.js?v=20261216165621';
-import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261216165621';
-import { mediaOf, photoStrip, wirePhotos, askHtml, wireAsk } from './placemedia.js?v=20261216165621';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261216165621';
-import { startTour } from './tour.js?v=20261216165621';
-import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261216165621';
-import { metaPills, statusBanner, noJudge, inNogo, lockOf, areaPolygon, placeActs, coordPop } from './pointmeta.js?v=20261216165621';
-import { likeBig, wireLike } from './like.js?v=20261216165621';
-import { cardReviews } from './together.js?v=20261216165621';
-import { mountAdvisory } from './advisory.js?v=20261216165621';
-import { nearOf, kmText, safetyGlobe, sfHit, sfOpen } from './safety.js?v=20261216165621';
-import { mountS5Map } from './s5_map.js?v=20261216165621';
-import { verdictCore as a7Verdict, bestLine as a7Best, modelLine as a7Model, vbLab as a7Lab, weekHtml as a7Week, gates2Html as a7Gates, whenText as a7When, verdictText as a7Word, VC as A7VC, photosPhone as a7Photos, photosGrid as a7Grid, wireSlides as a7Slides, qrPop as a7QrPop, wireQr as a7Qr, CROSS as A7CROSS } from './a7.js?v=20261216165621';
+import { placeHit, placeTime, searchHit } from '../stats.js?v=20261216170835';
+import { placeMatch, regionMatch } from '../searchkey.js?v=20261216170835';
+import { notifyHtml, wireNotify, bellBtn, wantLine, alertHintOnce } from './notify.js?v=20261216170835';
+import { dayWx, wxCell, extCells } from '../engine/wx.js?v=20261216170835';
+import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261216170835';
+import { SKILLS, skillOf, setSkill, skillInfo, criteriaRows } from '../engine/skill.js?v=20261216170835';
+import { ACT_COLOR, MULTI_COLOR, tileWait } from './map.js?v=20261216170835';
+import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261216170835';
+import { mediaOf, photoStrip, wirePhotos, askHtml, wireAsk } from './placemedia.js?v=20261216170835';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261216170835';
+import { startTour } from './tour.js?v=20261216170835';
+import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261216170835';
+import { metaPills, statusBanner, noJudge, inNogo, lockOf, areaPolygon, placeActs, coordPop } from './pointmeta.js?v=20261216170835';
+import { likeBig, wireLike } from './like.js?v=20261216170835';
+import { cardReviews } from './together.js?v=20261216170835';
+import { mountAdvisory } from './advisory.js?v=20261216170835';
+import { nearOf, kmText, safetyGlobe, sfHit, sfOpen } from './safety.js?v=20261216170835';
+import { mountS5Map } from './s5_map.js?v=20261216170835';
+import { verdictCore as a7Verdict, bestLine as a7Best, modelLine as a7Model, vbLab as a7Lab, weekHtml as a7Week, gates2Html as a7Gates, whenText as a7When, verdictText as a7Word, VC as A7VC, photosPhone as a7Photos, photosGrid as a7Grid, wireSlides as a7Slides, qrPop as a7QrPop, wireQr as a7Qr, CROSS as A7CROSS } from './a7.js?v=20261216170835';
 
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
@@ -645,7 +645,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     const my = req, mk = (cls, html, ll) => { const e = document.createElement('div'); e.className = `h2-nl ${cls}`; e.innerHTML = html; const m = new maplibregl.Marker({ element: e, anchor: 'left', offset: [-6, 0] }).setLngLat(ll).addTo(map); nearMk.push(m); return m; };
     const same = places.filter(x => x.id !== p.id && fitsAct(x) && x.lat != null).map(x => ({ x, d: km(x, p) })).filter(o => o.d <= 40).sort((m, n) => m.d - n.d).slice(0, 2);
     same.forEach(o => mk('sport', `<i style="background:${ACT_COLOR[act.id] || '#a99cf5'}"></i><span>${esc(o.x.name)} <small>${o.d < 10 ? o.d.toFixed(1) : Math.round(o.d)}km</small></span>`, [o.x.lon, o.x.lat]));
-    import('./safety.js?v=20261216165621').then(m => m.safetyOf(p.id)).then(sf => {
+    import('./safety.js?v=20261216170835').then(m => m.safetyOf(p.id)).then(sf => {
       if (my !== req || !sf?.f?.length) return;
       const er = sf.f.filter(f => f.t === 'er' && f.lat != null).map(f => ({ f, d: km(f, p) })).sort((m, n) => m.d - n.d)[0];
       if (er) mk('er', `<i class="erdot"></i><span>${esc((er.f.e || er.f.n || '').replace(/ (Medical Centre|Hospital|Clinic).*$/, ''))} 응급 <small>${er.d < 10 ? er.d.toFixed(1) : Math.round(er.d)}km</small></span>`, [er.f.lon, er.f.lat]);
