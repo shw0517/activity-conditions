@@ -244,7 +244,11 @@ function wireCam(root, cams) {
     const yt = c.src === 'yt', live = yt ? `https://www.youtube.com/channel/${c.cid}/live` : c.detail, watch = yt ? `https://www.youtube.com/watch?v=${c.id}` : c.detail;
     v.innerHTML = `<button class="cam-thumb" aria-label="${esc(c.name)} ${yt ? '영상 재생' : '타임랩스 보기'}"><img src="${yt ? `https://i.ytimg.com/vi/${c.id}/hqdefault.jpg` : esc(c.img)}" alt=""><span class="cam-play">${icon('play-circle')}</span><span class="cam-cap">${esc(c.name)} · ${esc(c.kind)}${yt ? ' · 라이브' : ' · 최신 사진'}</span></button>`;
     v.querySelector('.cam-thumb').onclick = () => { if (!c.embed) { window.open(watch, '_blank', 'noopener'); return; }
-      v.innerHTML = `<iframe src="${yt ? `https://www.youtube-nocookie.com/embed/${c.id}?autoplay=1&mute=1&playsinline=1` : esc(c.player)}" title="${esc(c.name)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`; };
+      v.innerHTML = `<iframe src="${yt ? `https://www.youtube-nocookie.com/embed/${c.id}?autoplay=1&mute=1&playsinline=1&enablejsapi=1` : esc(c.player)}" title="${esc(c.name)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+      /* 6차 perf: 누른 뒤에만 재생(자동 재생 없음). 화면 밖이면 멈추고, 멀리 벗어나면 다시 정지 그림으로 */
+      const fr = v.querySelector('iframe');
+      if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => { if (!fr.isConnected) return io.disconnect(); if (!es[0].isIntersecting && yt) fr.contentWindow?.postMessage('{"event":"command","func":"pauseVideo","args":""}', '*'); }); io.observe(fr);
+        let seen = false; const far = new IntersectionObserver(es => { if (!fr.isConnected) return far.disconnect(); if (es[0].isIntersecting) seen = true; else if (seen) { far.disconnect(); io.disconnect(); show(k); } }, { rootMargin: '200% 0px' }); far.observe(fr); } };
     el.querySelector('.cam-note').innerHTML = yt
       ? `유튜브 ${esc(c.ch)} 채널 · 장소에서 약 ${Math.round(c.km)}km${c.note ? ` · ${esc(c.note)}` : ''}. 방송이 끝났으면 <a href="${live}" target="_blank" rel="noopener">채널의 지금 라이브</a>에서 봅니다.${c.embed ? '' : ' 이 영상은 유튜브에서 열립니다.'}`
       : `실시간 영상이 아니라 웹캠이 몇 분~몇 시간 간격으로 찍어 올린 최신 사진입니다(웹캠마다 다름). 누르면 오늘 찍힌 사진을 이어 붙인 타임랩스. 장소에서 약 ${Math.round(c.km)}km. Webcams provided by <a href="https://www.windy.com/" target="_blank" rel="noopener">windy.com</a> · <a href="${esc(c.detail)}" target="_blank" rel="noopener">Windy에서 보기</a>`;
@@ -1751,7 +1755,9 @@ async function mountDetail(root, p, a, o = {}) {
   }
 
   // 지도·3D 하늘은 그 칸이 화면에 보일 때 만든다(12-15: 장소 페이지 첫 화면은 소개 탭이라, 안 보이는 지도 라이브러리·three.js 를 미리 받지 않게)
-  const whenSeen = (el, go) => { if (!('IntersectionObserver' in window)) return go(); const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); go(); } }, { rootMargin: '300px' }); io.observe(el); };
+  /* 6차 perf: 현장 칸의 3D(하늘·현장 지도)는 처음엔 정지 그림 + 켜기 단추, 누르면 만든다. 켠 뒤 화면에서 멀리(위아래 화면 2장 밖) 벗어나면 정리하고 정지 그림으로 */
+  const fxPoster = (img, label) => `<button type="button" class="fx-poster" data-fx-on><img src="${img}" alt="" loading="lazy" decoding="async"><span class="fx-on">${icon('play-circle')}<b>${label}</b><small>누르면 움직이는 3D로 봅니다.</small></span></button>`;
+  const whenFar = (el, go) => { if (!('IntersectionObserver' in window)) return null; let seen = false; const io = new IntersectionObserver(es => { const on = es[0].isIntersecting; if (on) seen = true; else if (seen) { io.disconnect(); go(); } }, { rootMargin: '200% 0px' }); io.observe(el); return io; };
   // 현장 영상은 한 번 만들어 두고 다시 그리지 않는다(재생이 끊기지 않게)
   let camEl;
   function camBox() { if (camEl) return camEl; const d = document.createElement('div'); d.innerHTML = camPanel(cams); camEl = d.firstElementChild || d; wireCam(d, cams); return camEl; }
@@ -1764,7 +1770,7 @@ async function mountDetail(root, p, a, o = {}) {
     skyEl.className = 'panel';
     skyEl.innerHTML = `<div class="panel-h"><h2>하늘 보기</h2><small>끌어서 둘러보기, 두 손가락으로 확대</small></div>
       <div class="skywrap">
-        <div class="sky3d"><div class="skel" style="padding:16px"><span></span></div></div>
+        <div class="sky3d">${fxPoster('vendor/sky/starmap_4k.jpg', '하늘 보기 켜기')}</div>
         <div class="map-ui top"><span class="seg" role="group" aria-label="하늘 보기 방식">
           <button data-mode="look" class="on">올려다보기</button><button data-mode="dome">하늘 전체</button><button data-mode="ar">${icon('camera')}카메라</button>
         </span></div>
@@ -1775,10 +1781,12 @@ async function mountDetail(root, p, a, o = {}) {
       <p class="note">선택한 시간의 하늘입니다. 지평선 아래 흙빛 부분은 땅에 가려 보이지 않는 하늘입니다. 카메라 보기는 휴대폰에서 방향 센서와 카메라 허락이 필요하며, 나침반 오차로 몇 도 어긋날 수 있습니다. 별 배경: NASA/GSFC Scientific Visualization Studio, Gaia DR2: ESA/Gaia/DPAC.</p>`;
     const wrap = skyEl.querySelector('.skywrap'), box = skyEl.querySelector('.sky3d');
     let skyGo = false;
-    const mountIt = () => { if (skyGo) return; skyGo = true; import('./ui/sky3d.js?v=20261216163000').then(m => m.mountSky(box, { lat: p.lat, lon: p.lon, ms: curMs }))
-      .then(c => { box.querySelector('.skel')?.remove(); skyCtl = c; c.setTime(curMs); if (wantAR) openAR(false); })
+    const skyPoster = () => { box.innerHTML = fxPoster('vendor/sky/starmap_4k.jpg', '하늘 보기 켜기'); box.querySelector('[data-fx-on]').onclick = mountIt; };
+    const mountIt = () => { if (skyGo) return; skyGo = true; box.innerHTML = '<div class="skel" style="padding:16px"><span></span></div>'; import('./ui/sky3d.js?v=20261216163000').then(m => m.mountSky(box, { lat: p.lat, lon: p.lon, ms: curMs }))
+      .then(c => { box.querySelector('.skel')?.remove(); skyCtl = c; c.setTime(curMs); if (wantAR) openAR(false);
+        whenFar(box, () => { if (skyCtl !== c || c.mode === 'ar' || wantAR) return; c.dispose(); skyCtl = null; skyGo = false; skyPoster(); }); })
       .catch(() => { skyFailed = true; skyEl?.remove(); skyEl = null; render(); }); };
-    whenSeen(box, mountIt); skyEl.addEventListener('a7:mount', mountIt);   /* 7안: 카메라 바로 열기(QR·아래 바)는 보이기 전에도 만든다 */
+    box.querySelector('[data-fx-on]').onclick = mountIt; skyEl.addEventListener('a7:mount', mountIt);   /* 7안: 카메라 바로 열기(QR·아래 바)는 보이기 전에도 만든다 */
     const modeBtns = skyEl.querySelectorAll('[data-mode]');
     const markMode = id => modeBtns.forEach(x => x.classList.toggle('on', x.dataset.mode === id));
     modeBtns.forEach(b => b.onclick = async () => {
@@ -1812,7 +1820,7 @@ async function mountDetail(root, p, a, o = {}) {
       : '움직이는 점이 흐르는 방향입니다(빠를수록 셈). 바람·파도 선은 바깥에서 지점 쪽으로 들어옵니다. 선이 시작되는 쪽에서 불어오고 밀려온다는 뜻입니다. 해류 점선은 지점에서 물이 흘러가는 쪽입니다. 포인트가 그 방향으로 열려 있으면 영향이 크고, 섬이나 곶 뒤라면 줄어듭니다.';
     mapEl.innerHTML = `<div class="panel-h"><h2>현장 지도</h2><small>${astro ? '선을 누르면 설명이 뜹니다' : '선·이름을 누르면 숫자가 뜹니다'}</small></div>
       <div class="mapbox">
-        <div class="map small"></div>
+        <div class="map small">${fxPoster(`img/covers/${a.id}-wide.jpg?v=${BUILD}`, '현장 지도 켜기')}</div>
         <div class="map-ui top"><span class="chips-row">${focus}${astro ? `<button class="chipbtn" data-ov="lights">${icon('lightbulb')}야간 불빛</button>` : ''}<button class="chipbtn" data-ov="clouds">${icon('cloud')}구름</button></span></div>
         <div class="map-ui bottom">
           <span class="baseslot"></span>
@@ -1822,8 +1830,9 @@ async function mountDetail(root, p, a, o = {}) {
       ${astro ? '<p class="sky-sum" id="skysum"></p>' : ''}
       <p class="note">${explain}</p>`;
     const mapDiv = mapEl.querySelector('.map'), box = mapEl.querySelector('.mapbox');
-    whenSeen(mapDiv, () => mountMap(mapDiv, { center: { lat: p.lat, lon: p.lon }, zoom: 10, dark: isDark(), pickable: false, places: [{ ...p, name: p.name }] }).then(c => {
+    const mapOn = () => { mapDiv.innerHTML = ''; mountMap(mapDiv, { center: { lat: p.lat, lon: p.lon }, zoom: 10, dark: isDark(), pickable: false, places: [{ ...p, name: p.name }], pixelRatio: Math.min(devicePixelRatio || 1, 1.5) }).then(c => {
       mapCtl = c; updateOverlays(curHour);
+      whenFar(mapDiv, () => { if (mapCtl !== c) return; try { c.map.remove(); } catch { /* */ } mapCtl = null; mkMoon = mkGc = null; box.querySelector('.baseslot').innerHTML = ''; const t = box.querySelector('[data-terrain]'); t.setAttribute('aria-pressed', false); t.classList.remove('on'); box.querySelectorAll('[data-ov]').forEach(x => x.classList.remove('on')); mapDiv.innerHTML = fxPoster(`img/covers/${a.id}-wide.jpg?v=${BUILD}`, '현장 지도 켜기'); mapDiv.querySelector('[data-fx-on]').onclick = mapOn; });
       // 내 위치: 사진 말풍선 핀(종목 사진 + 이름)
       const pin = document.createElement('div'); pin.className = 'photo-pin';
       pin.innerHTML = `<span class="pp-card"><span class="pp-img" style="background-image:url(img/covers/${a.id}.jpg?v=${BUILD})"></span><b>${esc((nm => nm.length > 14 ? nm.slice(0, 14) + '…' : nm)((window.__tr || (x => x))(p.name)))}</b></span><i class="pp-tip"></i>`;
@@ -1841,7 +1850,8 @@ async function mountDetail(root, p, a, o = {}) {
       c.ready?.then(() => { if (Math.abs(p.lat) > 70) return;   // 극지방은 지도 끝(85°)에서 3D 지형이 한 점으로 쏠려 부채꼴 줄무늬가 생긴다: 기본 3D 끔
         const on = c.toggleTerrain(true), t = box.querySelector('[data-terrain]'); t.setAttribute('aria-pressed', on); t.classList.toggle('on', on); });
       box.querySelectorAll('[data-focus]').forEach(b => b.onclick = () => (astro ? c.focusSky(b.dataset.focus) : c.focusDirection(b.dataset.focus)));
-    }).catch(err => { mapDiv.innerHTML = `<p class="err" style="padding:16px">${esc(err.message)}</p>`; }));
+    }).catch(err => { mapDiv.innerHTML = `<p class="err" style="padding:16px">${esc(err.message)}</p>`; }); };
+    mapDiv.querySelector('[data-fx-on]').onclick = mapOn;
     box.querySelector('[data-big]').onclick = () => openViewer({ title: `${p.name} 지도`, node: box, onResize: () => mapCtl?.resize() });
     return mapEl;
   }

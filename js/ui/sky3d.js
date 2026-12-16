@@ -70,7 +70,7 @@ export async function mountSky(el, { lat, lon, ms }) {
   const THREE = await import(THREE_URL);
   const A = window.Astronomy, obs = new A.Observer(lat, lon, 0);
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));   /* 6차 perf: 2 → 1.5 상한(스크롤 버벅임) */
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.setClearColor(0x05070b, 1);
   el.appendChild(renderer.domElement);
@@ -276,6 +276,6 @@ export async function mountSky(el, { lat, lon, ms }) {
     get mode() { return mode; },
     lookAt(alt, az) { if (mode === 'dome') { orbitAz = az + 180; } else { yaw = az; pitch = Math.max(5, Math.min(70, alt)); } aim(); draw(); },
     resize: size,
-    dispose() { stopAR(); ro.disconnect(); renderer.dispose(); el.innerHTML = ''; },
+    dispose() { stopAR(); ro.disconnect(); renderer.dispose(); renderer.forceContextLoss?.(); el.innerHTML = ''; },
   };
 }

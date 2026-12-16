@@ -18,6 +18,7 @@ import { cardReviews } from './together.js?v=20261216163000';
 import { mountAdvisory } from './advisory.js?v=20261216163000';
 import { nearOf, kmText, safetyGlobe, sfHit, sfOpen } from './safety.js?v=20261216163000';
 import { mountS5Map } from './s5_map.js?v=20261216163000';
+import { vword as a7Vw, quickV } from './a7.js?v=20261216163000';   /* 6차 perf */
 import { verdictCore as a7Verdict, bestLine as a7Best, modelLine as a7Model, vbLab as a7Lab, weekHtml as a7Week, gates2Html as a7Gates, whenText as a7When, verdictText as a7Word, VC as A7VC, photosPhone as a7Photos, photosGrid as a7Grid, wireSlides as a7Slides, qrPop as a7QrPop, wireQr as a7Qr, CROSS as A7CROSS } from './a7.js?v=20261216163000';
 
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
@@ -48,7 +49,7 @@ function paint(map, dark) {
   const cc = map.getCenter(), kr = inKR(cc.lng, cc.lat); map.__kr = kr;
   const P = dark
     ? { bg: '#2b2d30', land: '#2e3033', park: '#2c332c', water: '#15171a', road: '#46494c', road2: '#3b3e41', border: '#6a6e72', text: '#d0d0d0', halo: '#15171a', build: '#37393c' }   // 12-15 지구본이 우주 바탕(#070707)에 묻히지 않게 밝힘. 땅 바탕(bg)과 바다(water)는 반드시 다른 색(같으면 해안선이 사라짐)   // 12-15 다크 ② 중립 회색에 맞춤(남색 뺌)
-    : { bg: '#eef2f0', land: '#e9eeec', park: '#dfe9e2', water: '#c9dbe3', road: '#ffffff', road2: '#f6f8f7', border: '#9aa9ad', text: '#2c3c43', halo: '#f7f9f8', build: '#dde3e1' };
+    : { bg: '#eef2f0', land: '#e9eeec', park: '#dfe9e2', water: '#b8ced9', road: '#ffffff', road2: '#f6f8f7', border: '#9aa9ad', text: '#2c3c43', halo: '#f7f9f8', build: '#dde3e1' };
   for (const l of map.getStyle().layers) {
     try {
       const id = l.id;
@@ -128,6 +129,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
   let drawn = null;   /* 12-16: 마지막으로 그린 카드(장소·판정·폰/PC). 창 넓이가 760을 넘나들면 그 모양으로 다시 그린다 */
   let s5 = null;   /* 5차 지도 첫 화면 판(s5_map.js): 폰 아래 판 3단 · PC 왼쪽 판 */
   let state = 'globe', chosen = null, spinning = !reduce(), idleT, popup, marker, map, destroyed = false, req = 0;
+  let camBusy = false;   /* 6차 perf: 장소로 날아가는 중(이때 그린 카드는 지도 여백을 건드리지 않는다) */
   root.innerHTML = `
     <div class="h2" data-state="globe">
       <div class="h2-map" id="h2map" aria-label="지구본. 끌어서 돌리고 눌러서 장소를 고릅니다"></div>
@@ -188,7 +190,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
       acts = wasAll ? [act] : SHOW.map(id => activityById(id)).filter(Boolean);
       if (!acts.some(x => x.id === act.id)) act = acts[0];
       store.set('ac:homeActs', acts.map(x => x.id)); store.set('ac:homeAct', act.id);
-      nightPick = null; drawActs(); refreshSpots(); applyAct();
+      drawActs(); refreshSpots(); applyAct();
       if (chosen && state === 'place') show(chosen, 'none');
     };
     $('.h2-acts').querySelectorAll('[data-nogo]').forEach(b => b.onclick = () => {   // 제한구역 칩: 다른 종목 칩처럼 켜고 끔. 종목이 다 꺼진 채 이것까지 끄면 대표 종목으로 돌아감
@@ -204,7 +206,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
       else acts = [...acts, a];
       store.set('ac:homeActsOff', actsOff ? 1 : 0);
       store.set('ac:homeActs', acts.map(x => x.id)); store.set('ac:homeAct', act.id);
-      nightPick = null; drawActs(); refreshSpots(); applyAct();
+      drawActs(); refreshSpots(); applyAct();
       if (chosen) { if (state === 'place') history.replaceState({ home: 1 }, '', `#/map/p/${encodeURIComponent(chosen.id)}/${act.id}`); show(chosen, 'none'); }
     });
     requestAnimationFrame(actsFade);
@@ -272,7 +274,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     const finish = ids => {
       store.set('ac:welcomed', 1);
       setTimeout(runTour, 450);
-      if (ids?.length) { acts = ids.map(activityById).filter(Boolean); act = acts[0]; store.set('ac:homeActs', acts.map(x => x.id)); store.set('ac:homeAct', act.id); nightPick = null; drawActs(); refreshSpots(); applyAct(); }
+      if (ids?.length) { acts = ids.map(activityById).filter(Boolean); act = acts[0]; store.set('ac:homeActs', acts.map(x => x.id)); store.set('ac:homeAct', act.id); drawActs(); refreshSpots(); applyAct(); }
       w.classList.remove('in'); setTimeout(() => w.remove(), 350);
     };
     go.onclick = () => finish([...pick]);
@@ -347,11 +349,12 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
   addEventListener('resize', placeTop); addEventListener('i18n-ready', () => setTimeout(placeTop, 40)); [0, 300, 1200, 3000].forEach(ms => setTimeout(placeTop, ms));
   if (window.ResizeObserver) { const tb = document.querySelector('.tabbar'); if (tb) new ResizeObserver(() => placeTop()).observe(tb); }
   addEventListener('resize', placeLegend); document.fonts?.ready.then(placeLegend); if (window.ResizeObserver) new ResizeObserver(() => placeLegend()).observe($('.h2-hero'));
-  let nightPick = initial?.place ? null : true;   // null = 종목에 따라 저절로, true/false = 사용자가 고름. 5차(12-16 사용자): 처음 화면은 광해 지구본
+  let nightPick = store.get('ac:homeNight') ?? null;   /* null = 종목에 따라 저절로(별 사진 하나만 골랐을 때만 켬), true/false = 사용자가 단추로 직접 고름(이 기기에 기억). 6차(12-16 사용자): 저절로 켜지는 건 별 사진 하나일 때만 */
   const autoNight = () => acts.length === 1 && acts[0].id === 'astrophoto';
   let safeOn = false;   // 지구본 '안전 시설' 단추
   function applyAct() {
     const night = nightPick ?? autoNight();
+    if (state !== 'place') clearNear();   /* 6차: 고른 장소가 풀린 뒤 종목을 바꾸거나 전체 해제해도 근처·응급실 표시가 남던 것 */
     if (safeOn && map) safetyGlobe(map, true, acts.map(x => x.id));
     app.classList.toggle('night', night);
     placeLegend();
@@ -393,7 +396,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     sb.onclick = () => { safeOn = !safeOn; sb.classList.toggle('on', safeOn); sb.setAttribute('aria-pressed', safeOn); if (map) safetyGlobe(map, safeOn, acts.map(x => x.id)); };
     const again = () => { if (safeOn && map && !map.getSource('sf')) safetyGlobe(map, true, acts.map(x => x.id)); };
     setTimeout(() => map?.on('styledata', again), 1500); }
-  $('.h2-night').onclick = () => { nightPick = !(nightPick ?? autoNight()); applyAct(); };
+  $('.h2-night').onclick = () => { nightPick = !(nightPick ?? autoNight()); store.set('ac:homeNight', nightPick); applyAct(); };
   if (initial?.place) { state = 'place'; app.dataset.state = 'place'; $('#h2sheet').innerHTML = `<div class="hs-sk"><span></span><span></span><span></span></div>`; }
 
   // ---------- 지도 ----------
@@ -433,6 +436,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     $('.h2-reset').onclick = resetGlobe = () => {
       popup?.remove();
       if (state !== 'globe') { history.replaceState(null, '', '#/map'); req++; chosen = null; state = 'globe'; app.dataset.state = 'globe'; marker?.remove(); setStage(0, { pad: false }); }
+      camBusy = false; clearNear(); setDock(null, null);   /* 6차: 지구본 단추·로고로 풀 때도 근처·응급실 표시와 아래 바를 지움 */
       // 처음 모습으로: 위도·확대·기울기·방향을 처음 값으로(경도는 지금 그대로 두어 크게 휙 돌지 않게). flyTo는 중간에 줌이 출렁여서 easeTo
       map.stop(); const c0 = map.getCenter();
       map.easeTo({ center: [c0.lng, 24], zoom: homeZ(), pitch: 0, bearing: 0, padding: homePad(), duration: reduce() ? 0 : 1100, easing: easeIO });
@@ -444,25 +448,34 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     // 손가락·마우스가 닿는 순간(지도보다 먼저, 잡는 단계에서) 회전을 멈춘다. 떼고 6초 뒤 다시.
     const box = map.getCanvasContainer();
     // 지구본 밖(우주)인지: 화면 좌표가 지구본 원 바깥이면 true(확대해서 지구본이 화면을 채우면 항상 false)
-    const inSpace = ev => { if (map.getZoom() >= 3) return false; const t = ev.touches?.[0] || ev, rc = box.getBoundingClientRect(), c = map.project(map.getCenter()), r = 512 * 2 ** map.getZoom() / (2 * Math.PI); return Math.hypot(t.clientX - rc.left - c.x, t.clientY - rc.top - c.y) > r * 0.97; };
+    const inSpace = ev => { if (map.getZoom() >= 3) return false; const t = ev.touches?.[0] || ev, rc = box.getBoundingClientRect(), x = t.clientX - rc.left, y = t.clientY - rc.top; if (spotHit({ x, y })) return false; const c = map.project(map.getCenter()); return Math.hypot(x - c.x, y - c.y) > globeR() + 2; };
     // 우주를 누르면: 회전도 안 멈추고, 두 번 눌러도 확대하지 않는다(지구본 위에서는 두 번 눌러 확대 그대로)
     ['pointerdown', 'touchstart', 'mousedown'].forEach(ev => box.addEventListener(ev, e => { const sp = inSpace(e); if (sp) map.doubleClickZoom.disable(); else { map.doubleClickZoom.enable(); touched = true; userBusy = true; pauseSpin(); } }, { passive: true, capture: true }));
     box.addEventListener('wheel', () => { touched = true; userBusy = true; pauseSpin(); }, { passive: true, capture: true });
     ['pointerup', 'touchend', 'touchcancel', 'mouseup'].forEach(ev => addEventListener(ev, () => { userBusy = false; }, { passive: true }));
     // 점 누르기: 손가락 둘레(폰 22px, PC 14px) 안에 점이 있으면 빈 땅보다 점을 먼저 잡는다(가장 가까운 점)
     $('#h2map').__map = map;   // 점검용(작은 지도와 같은 방식)
-    const tapR = () => (matchMedia('(pointer: coarse)').matches ? 22 : 14);
+    const tapR = () => Math.max(matchMedia('(pointer: coarse)').matches ? 22 : 14, map.getZoom() < 3 ? 24 : 0);   /* 6차: 지구본 크기에선 최소 24px 둘레 */
     const spotHit = pt => { if (!map.getLayer('spots')) return null; const r = tapR();
       const fs = map.queryRenderedFeatures([[pt.x - r, pt.y - r], [pt.x + r, pt.y + r]], { layers: ['spots'] }); if (!fs.length) return null;
       let best = null, bd = Infinity; for (const f of fs) { const q = map.project(f.geometry.coordinates), d = Math.hypot(q.x - pt.x, q.y - pt.y); if (d < bd) { bd = d; best = f; } } return best && { f: best, d: bd }; };
     const nearSpot = pt => spotHit(pt)?.f || null;
+    const spotsNear = pt => { const r = tapR(); return new Set(map.queryRenderedFeatures([[pt.x - r, pt.y - r], [pt.x + r, pt.y + r]], { layers: ['spots'] }).map(f => f.properties.id)).size; };
+    /* 6차: 지구본 테두리 1px(바탕과 지구본 경계가 보이게). 반지름은 화면에서 지구본 표면이 끝나는 곳을 재서 쓴다(위도·여백에 따라 공식이 틀림) */
+    const rim = document.createElement('div'); rim.className = 'h2-rim'; rim.setAttribute('aria-hidden', 'true'); map.getContainer().appendChild(rim);
+    const placeRim = () => { if (destroyed) return; const z = map.getZoom(); if (z >= 3.2) { rim.hidden = true; return; } const c = map.project(map.getCenter()), R = globeR(); rim.hidden = false; rim.style.cssText = `left:${c.x - R}px;top:${c.y - R}px;width:${R * 2}px;height:${R * 2}px`; };
+    map.on('move', placeRim); map.on('resize', placeRim); map.on('load', placeRim); placeRim();
+    let hoverId = null;   /* 6차 perf: 점에 마우스를 올리면 그 장소 자료를 미리 받는다 */
+    map.on('mousemove', e => { const f = nearSpot(e.point), id = f?.properties.id || null; if (id && id !== hoverId) { const p = places.find(x => x.id === id); if (p) warm(p); } hoverId = id; });
     // 지도 누르기(12-11 사용자와 정함): 점→점은 옮겨 가고, 무엇이 떠 있을 때 빈 땅을 누르면 닫기만 한다. 아무것도 없을 때만 그 지점 날씨
     map.on('click', e => {
-      if (map.getZoom() < 3) {   // 지구본 밖(우주)을 누르면 아무것도 안 한다: 가장자리에 걸친 점이 잡히거나 지평선 끝 좌표로 날아가던 문제
-        const c = map.project(map.getCenter()), r = 512 * 2 ** map.getZoom() / (2 * Math.PI);
-        if (Math.hypot(e.point.x - c.x, e.point.y - c.y) > r * 0.97) return;
-      }
       const sh = sfHit(map, e.point, tapR()), sp = spotHit(e.point);
+      if (map.getZoom() < 3) {   /* 지구본 밖(우주)을 누르면 아무것도 안 한다. 6차: 반지름을 실제 지구본 경계로 재고(북쪽으로 돌린 지구본에서 가장자리 점이 안 눌리던 것), 점이 잡히면 우주 판정보다 점이 먼저 */
+        const c = map.project(map.getCenter()), R = globeR(), d = Math.hypot(e.point.x - c.x, e.point.y - c.y);
+        if (!sp && !sh && d > R + 2) return;
+        // 가장자리에 걸린 점이나 겹친 점 묶음: 장소를 바로 열지 않고 그 자리로 옮겨 확대(묶음이 펼쳐지게)
+        if (sp && state === 'globe' && (d > R * 0.8 || spotsNear(e.point) > 1)) { popup?.remove(); spinning = false; clearTimeout(idleT); touched = true; map.flyTo({ center: sp.f.geometry.coordinates, zoom: Math.min(6, Math.max(4, map.getZoom() + 2.4)), pitch: 0, bearing: 0, duration: reduce() ? 0 : 1100, essential: true }); return; }
+      }
       if (sh && (!sp || sh.d <= sp.d)) { popup?.remove(); return sfOpen(map, sh); }   // 안전 시설(병원·공항 등): 손가락 둘레 안 가장 가까운 것
       if (sp) { const p = places.find(x => x.id === sp.f.properties.id); if (p) { map.__sfPop?.remove(); if (state === 'globe' && s5?.spot(p)) return; return pick(p, true); } }   // 장소 점 → 그 장소로
       if (map.__sfPop) { map.__sfPop.remove(); map.__sfPop = null; return; }   // 안전 시설 말풍선이 떠 있으면 닫기만
@@ -485,6 +498,19 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     };
     spinRaf = requestAnimationFrame(step);
   }
+  /* 6차: 화면에서 지구본 표면 반지름(px). 지도 안쪽 함수(isPointOnMapSurface)로 가운데에서 오른쪽으로 찾아 나가고, 없으면 예전 공식 */
+  function globeR() {
+    const t = map?.transform, c = map.project(map.getCenter());
+    if (t?.isPointOnMapSurface && window.maplibregl?.Point) { let lo = 0, hi = 4000; for (let k = 0; k < 16; k++) { const m = (lo + hi) / 2; if (t.isPointOnMapSurface(new maplibregl.Point(c.x + m, c.y))) lo = m; else hi = m; } return lo; }
+    return 512 * 2 ** map.getZoom() / (2 * Math.PI) * Math.cos(map.getCenter().lat * Math.PI / 180);
+  }
+  /* 6차 perf: 장소 자료 미리 받기(점에 마우스 올림·카드 줄 넘김·검색 결과·근처 장소). 한 번에 3곳까지, 받은 것은 loadPlace 가 기억해 다시 쓴다 */
+  const warmQ = [], warmOn = new Set();
+  function warm(p) {
+    if (!p?.id || p.custom || String(p.id).startsWith('pt:') || warmOn.has(p.id) || warmQ.some(x => x.id === p.id)) return;
+    warmQ.unshift(p); if (warmQ.length > 6) warmQ.length = 6; pumpWarm();
+  }
+  function pumpWarm() { while (warmOn.size < 3 && warmQ.length) { const p = warmQ.shift(); warmOn.add(p.id); Promise.resolve(loadPlace(p)).catch(() => {}).finally(() => { warmOn.delete(p.id); pumpWarm(); }); } }
   function pauseSpin() { spinning = false; clearTimeout(idleT); if (touched) return; idleT = setTimeout(() => { if (state === 'globe' && !reduce() && !popup?.isOpen() && !userBusy) { spinning = true; spin(); } else if (state === 'globe') pauseSpin(); }, 6000); }
   addEventListener('resize', onResize);
   function onResize() { if (!map || parked) return; map.setPadding(state === 'globe' ? homePad() : sheetPad()); }
@@ -550,7 +576,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     const wasPlace = state === 'place' && stageNow >= 1, keepStage = stageNow;
     state = 'place'; app.dataset.state = how === 'fly' ? 'flying' : 'place';
     if (!wasPlace || prevId !== p.id) cardDi = 0; clearNear(); drawn = null;
-    $('#h2sheet').innerHTML = skeleton(p); $('.h2-body').classList.remove('in'); setDock(p, { loading: true, statusOnly: noJudge(p) });
+    $('#h2sheet').innerHTML = quick(p); $('.h2-body').classList.remove('in'); setDock(p, { loading: true, statusOnly: noJudge(p) });
     extras($('#h2sheet'), p, { loading: true, statusOnly: noJudge(p) });   // 장소 자료는 날씨를 기다리지 않고 바로
     requestAnimationFrame(() => $('.h2-body').classList.add('in'));
     if (!wide() && !wasPlace) setStage(2, { pad: false });
@@ -559,6 +585,9 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
       // 등록 포인트인데 고른 종목이 여기 등록돼 있지 않으면(검색으로 들어온 경우 등) 그곳에 등록된 종목들로 보여 준다
       if (acts.length === 1 && reg && !fitsOne(act, p)) { const own = ACTIVITIES.filter(a => fitsOne(a, p)); if (own.length) return { multi: own.map(a => ({ a, r: judgeFrom(d, a, p) })), data: d }; }
       return acts.length > 1 ? { multi: acts.map(a => ({ a, r: judgeFrom(d, a, p) })), data: d } : judgeFrom(d, act, p); }).catch(e => ({ err: e.message }));
+    /* 6차 perf: 자료가 오면 카메라 이동이 끝나기를 기다리지 않고 바로 판정을 그린다(지도 여백 맞추기만 이동 뒤에) */
+    let drawnBy = 0; camBusy = how !== 'none';
+    job.then(r => { if (my !== req || destroyed || !camBusy) return; drawnBy = my; render(p, r); nearLabels(p); });
     const padNow = () => (wide() ? sheetPad() : { left: 0, top: 70, right: 0, bottom: stageH(wasPlace ? keepStage : 2) + 8 });
     const cam = { center: [p.lon, p.lat], zoom: p.custom ? (p.name === '고른 지점' ? 6.5 : 9.6) : 11, pitch: wide() ? 50 : 42, bearing: -14, padding: padNow() };
     // 이미 카드가 떠 있으면(옆 장소로 옮김) 그 높이를 유지.
@@ -568,19 +597,21 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     else if (how === 'hop' && !reduce() && km({ lat: map.getCenter().lat, lon: map.getCenter().lng }, p) > 250) { peekAt(1200); map.flyTo({ ...cam, duration: 1800, curve: 1.5, easing: easeIO }); await new Promise(r => map.once('moveend', r)); }
     else if (how === 'hop' && !reduce()) { peekAt(500); map.easeTo({ ...cam, zoom: map.getZoom() > 8 ? map.getZoom() : cam.zoom, duration: 900, easing: easeIO }); await new Promise(r => map.once('moveend', r)); }
     else { map.jumpTo(cam); }
+    if (my === req) camBusy = false;
     const r = await job;
     if (my !== req || destroyed) return;
     app.dataset.state = 'place';
-    render(p, r); nearLabels(p);
+    if (drawnBy !== my) { render(p, r); nearLabels(p); }
     // 2단계: 줌인이 끝나고 내용이 그려지면 반 화면으로 스르륵(옆 장소로 옮긴 경우는 보던 단계 유지)
     requestAnimationFrame(() => requestAnimationFrame(() => { if (wide()) map.setPadding(sheetPad()); else setStage(wasPlace ? keepStage : 2); }));
   }
-  function back() { if (history.state?.home) history.back(); else { history.replaceState(null, '', '#/map'); toGlobe(); } }
+  /* 6차: 한 번에 닫기. 전엔 history.back() 의 주소 변화(#/map)가 이미 본 주소라 무시돼 카드가 남고 두 번 눌러야 닫혔다 */
+  function back() { if (history.state?.home) history.back(); else history.replaceState(null, '', '#/map'); if (state !== 'globe') toGlobe(); }
   // 장소를 닫아도 지금 보던 확대 상태는 그대로(줌아웃 안 함). 처음 지구본은 구석 지구본 단추로.
   function toGlobe() {
     placeTime(null);   // 장소별 머문 시간: 지구본으로 돌아가면 끝
     clearNear(); setDock(null, null);
-    req++; chosen = null; state = 'globe'; app.dataset.state = 'globe'; marker?.remove(); popup?.remove(); setStage(0, { pad: false });
+    req++; camBusy = false; chosen = null; state = 'globe'; app.dataset.state = 'globe'; marker?.remove(); popup?.remove(); setStage(0, { pad: false });
     if (reduce()) map.jumpTo({ pitch: 0, bearing: 0, padding: homePad() }); else map.easeTo({ pitch: 0, bearing: 0, padding: homePad(), duration: 700, easing: easeIO });
     map.once('moveend', () => { map.fire('zoomend'); spinning = !reduce() && !touched; spin(); });
   }
@@ -596,6 +627,27 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     : `${head(p)}<div class="hs-stack is-loading"><section class="hs-pv hs-pv-sk" aria-busy="true"><div class="hs-band"><i class="sk" style="width:132px;height:30px"></i><i class="sk" style="width:240px;height:15px;margin-top:12px"></i><i class="sk" style="width:200px;height:20px;margin-top:10px"></i></div><div class="hs-pvb"><div class="hs-days hs-days-sk">${skDay.repeat(6)}</div></div></section>
       <section class="hs-pn hs-pn-sk" aria-hidden="true"><i class="sk" style="width:90px;height:15px"></i>${'<i class="sk sk-ln"></i>'.repeat(4)}</section>
       <section class="hs-pn hs-seasonp"></section><section class="hs-pn hs-rows"><div class="hs-rvslot"></div></section>${notifyHtml(p)}</div>`;
+  /* 6차 perf: 판정 자료가 오기 전 카드. 회색 덩어리 대신 실제 7안 칸 모양 그대로 두고 값 자리만 얇은 '확인 중'.
+     지도 라벨·카드 줄에서 이미 받은 오늘 판정이 있으면 판정 자리에 먼저(오늘 · 확인 중). 날짜 7칸·근거는 자료가 오면 채운다 */
+  const hintOf = p => quickV.get(`${p.id}|${act.id}`) || null;
+  const QV = '<i class="qv" aria-hidden="true"></i>';
+  const quick = p => {
+    if (noJudge(p)) return skeleton(p);
+    const hv = hintOf(p), lv = hv && hv.word === act.verdicts[hv.lv] ? hv.lv : -1, night = act.window.to <= act.window.from;
+    const scale = `<span class="scale" aria-label="판정 단계">${[0, 1, 2, 3].map(k => `<span class="${k === lv ? `on ${A7VC[k]}` : ''}">${esc(a7Vw(act, k))}</span>`).join('')}</span>`;
+    const cell = (i, k) => `<div>${ico(i)}<span class="v">${QV}</span><span class="k">${k}</span></div>`;
+    const vb = `<p class="vb-lab"><span>${night ? '오늘 밤' : '오늘'}</span> 판정</p><div class="vd-r1">${scale}</div>
+      <div class="vd-w"><span class="t-verdict ${hv ? A7VC[hv.lv] : 'q-wait'}">${hv ? esc(hv.word) : '판정 확인 중'}</span><span class="t-sub num q-sub">${hv ? '오늘 · 확인 중' : ''}</span></div>
+      <p class="vc-reason num">${QV}</p><div class="wx5 ico" aria-hidden="true">${cell('cloud-sun', '날씨')}${cell('thermometer-hot', '최고')}${cell('thermometer-cold', '최저')}${cell('drop', '하루 비')}${cell('wind', '최대 바람')}</div>`;
+    const t0 = new Date(Date.now() + Math.round((p.lon || 0) / 15) * 3600e3), WD = ['일', '월', '화', '수', '목', '금', '토'];
+    const days = Array.from({ length: 7 }, (_, k) => { const d = new Date(t0.getTime() + k * 864e5); return `<span class="day q" aria-hidden="true"><span class="wd2">${WD[d.getUTCDay()]}</span><span class="d num">${k === 0 ? '오늘' : k === 1 ? '내일' : d.getUTCDate()}</span>${ico('minus')}<span class="w">${QV}</span><span class="t num">${QV}</span><span class="nae"></span></span>`; }).join('');
+    const wk = `<div class="sec-head wk-head"><h2 class="t-h2">날짜별 판정</h2><span class="t-sub">확인 중</span></div><div class="week">${days}</div>`;
+    const lower = `<section class="a7s a7g" data-gsec><div class="sec-head"><h2 class="t-h2">판정 근거</h2><span class="t-sub">확인 중</span></div><p class="q-ln">${QV}</p><p class="q-ln">${QV}</p></section>
+        <section class="hs-pn hs-seasonp"></section><section class="hs-pn hs-rows"><div class="hs-rvslot"></div></section>${notifyHtml(p)}`;
+    return wide() ? `${head(p)}<div class="hs-stack a7 a7c a7pc is-quick" aria-busy="true"><div class="pcols"><div class="pl"><div class="a7lead" data-lead></div>${lower}</div>
+        <aside class="pr" aria-label="판정"><div class="verdict-card vd"><div data-vbox>${vb}</div><div class="wk">${wk}</div></div></aside></div></div>`
+      : `${head(p)}<div class="hs-stack a7 a7c is-quick" aria-busy="true"><section class="a7s a7v"><div class="verdict-card vbox vd" data-vbox>${vb}</div></section><section class="a7s a7w">${wk}</section>${lower}</div>`;
+  };
   /* ---------- 7안 아래 바: [판정 낱말 + 기준] | [비교 40px] | [카메라(별 사진만)] | [자세히 보기(잉크)] ---------- */
   function setDock(p, r, k = 0) {
     const sh = $('.h2-sheet'); let d = sh?.querySelector(':scope > .a7bar');
@@ -605,7 +657,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     const sa = r.statusOnly ? (p.acts?.includes(act.id) ? act.id : (p.acts?.[0] || act.id)) : act.id;
     const href = `#/detail/${encodeURIComponent(p.id)}/${sa}`, astro = sa === 'astrophoto' && !r.statusOnly && !r.loading;
     let info;
-    if (r.loading) info = `<div class="w sk-w">판정 불러오는 중</div><p class="t-small num">${esc(act.name)}</p>`;
+    if (r.loading) { const hv = hintOf(p); info = hv ? `<div class="w ${A7VC[hv.lv]}">${esc(hv.word)}</div><p class="t-small num">오늘 · 확인 중</p>` : `<div class="w sk-w">판정 확인 중</div><p class="t-small num">${esc(act.name)}</p>`; }
     else if (r.statusOnly) info = `<div class="w v-bad">${esc(lockOf(p) || '판정하지 않는 곳')}</div><p class="t-small">판정하지 않는 곳입니다</p>`;
     else { const days = r.days, h = k === 0 ? r.h : (days[k].hours.find(x => x.ms === days[k].best.from) || days[k].hours[0]);
       info = `<div class="w ${A7VC[h.level]}">${esc(a7Word(act, h.level, !!r.check?.note))}</div><p class="t-small num"><span>${esc(a7When(days, r.data, h))}</span> · <span>${esc(skillInfo(act.id).name)}</span></p>`; }
@@ -625,7 +677,8 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     let lab = el.querySelector('.h2-lab'); if (!lab) { lab = document.createElement('span'); lab.className = 'h2-lab'; el.appendChild(lab); }
     let w = '', lv = '';
     if (r?.statusOnly) { w = lockOf(p) ? lockOf(p).split(' · ')[0] : '판정 안 함'; lv = 'lock'; }
-    else if (r?.days) { const d = r.days[k], h = k === 0 ? r.h : (d.hours.find(x => x.ms === d.best.from) || d.hours[0]); w = a7Word(act, h.level, !!r.check?.note); lv = String(h.level); }
+    else if (r?.days) { const d = r.days[k], h = k === 0 ? r.h : (d.hours.find(x => x.ms === d.best.from) || d.hours[0]); w = a7Word(act, h.level, !!r.check?.note); lv = String(h.level); if (k === 0) quickV.set(`${p.id}|${act.id}`, { lv: h.level, word: w }); }
+    else if (!r && hintOf(p)) { const hv = hintOf(p); w = hv.word; lv = String(hv.lv); }
     lab.innerHTML = `${esc(p.name)}${w ? ` <small data-lv="${lv}">${esc(w)}</small>` : ''}`;
   }
   function clearNear() { nearMk.forEach(m => m.remove()); nearMk = []; $('.h2-lgd')?.remove(); }
@@ -633,9 +686,10 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     clearNear(); if (!map || !window.maplibregl || !p?.id || String(p.id).startsWith('pt:')) return;
     const my = req, mk = (cls, html, ll) => { const e = document.createElement('div'); e.className = `h2-nl ${cls}`; e.innerHTML = html; const m = new maplibregl.Marker({ element: e, anchor: 'left', offset: [-6, 0] }).setLngLat(ll).addTo(map); nearMk.push(m); return m; };
     const same = places.filter(x => x.id !== p.id && fitsAct(x) && x.lat != null).map(x => ({ x, d: km(x, p) })).filter(o => o.d <= 40).sort((m, n) => m.d - n.d).slice(0, 2);
+    same.forEach(o => warm(o.x));   /* 6차 perf: 근처 같은 종목 장소 자료 미리 */
     same.forEach(o => mk('sport', `<i style="background:${ACT_COLOR[act.id] || '#a99cf5'}"></i><span>${esc(o.x.name)} <small>${o.d < 10 ? o.d.toFixed(1) : Math.round(o.d)}km</small></span>`, [o.x.lon, o.x.lat]));
     import('./safety.js?v=20261216163000').then(m => m.safetyOf(p.id)).then(sf => {
-      if (my !== req || !sf?.f?.length) return;
+      if (my !== req || state === 'globe' || chosen?.id !== p.id || !sf?.f?.length) return;
       const er = sf.f.filter(f => f.t === 'er' && f.lat != null).map(f => ({ f, d: km(f, p) })).sort((m, n) => m.d - n.d)[0];
       if (er) mk('er', `<i class="erdot"></i><span>${esc((er.f.e || er.f.n || '').replace(/ (Medical Centre|Hospital|Clinic).*$/, ''))} 응급 <small>${er.d < 10 ? er.d.toFixed(1) : Math.round(er.d)}km</small></span>`, [er.f.lon, er.f.lat]);
       const lg = document.createElement('div'); lg.className = 'h2-lgd';
@@ -817,7 +871,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     return Math.round(h.getBoundingClientRect().bottom - body.getBoundingClientRect().top + body.scrollTop + 26 + 10 + barH());
   };
   const stageH = n => n === 0 ? 0 : n === 1 ? nameH() : compactH();
-  const padTo = h => { if (!map || wide()) return; map.easeTo({ padding: { left: 0, top: 70, right: 0, bottom: h + 8 }, duration: reduce() ? 0 : 480, easing: easeIO }); };
+  const padTo = h => { if (!map || wide() || camBusy) return; map.easeTo({ padding: { left: 0, top: 70, right: 0, bottom: h + 8 }, duration: reduce() ? 0 : 480, easing: easeIO }); };
   function setStage(n, { pad = true } = {}) {
     if (wide()) { stageNow = n; return; }
     n = Math.min(n, 2);
@@ -895,6 +949,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
   new MutationObserver(() => { if (res.hidden) document.body.classList.remove('h2-searching'); }).observe(res, { attributes: true, attributeFilter: ['hidden'] });
   const list = (items, note = '') => {
     res.hidden = false; requestAnimationFrame(fitRes); document.body.classList.add('h2-searching');
+    items.filter(it => it.place).slice(0, 3).forEach(it => warm(it.place));   /* 6차 perf: 검색 결과 앞 3곳 자료 미리 */
     res.innerHTML = (items.length ? items.map((it, k) => `<li><button type="button" data-k="${k}">${ico(it.kind === 'spot' ? 'star-four' : it.kind === 'region' ? 'globe-hemisphere-east' : it.kind === 'coord' ? 'crosshair' : it.kind === 'addr' ? 'house-line' : 'map-pin')}<span><b>${esc(it.name)}</b><small>${esc(it.sub)}</small></span><em>${{ spot: '등록 장소', region: '지역', addr: '주소', coord: '좌표', name: '지명' }[it.kind]}</em></button></li>`).join('') : '<li class="none">찾지 못했습니다. 엔터를 누르면 주소로도 찾아봅니다.</li>') + (note ? `<li class="note">${note}</li>` : '');
     res.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { const it = items[+b.dataset.k]; res.hidden = true; q.value = ''; q.blur();
       if (it.kind === 'region') {   // 나라·지역: 그 포인트들이 지도에 다 보이게
@@ -949,7 +1004,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     list([...loc, ...(Array.isArray(r) ? r : []).map(x => ({ kind: 'addr', name: x.display_name.split(',')[0], sub: x.display_name.split(',').slice(1, 4).join(',').trim(), lat: +x.lat, lon: +x.lon })), ...n], '주소·지명 © OpenStreetMap');
   };
   root.addEventListener('click', e => { if (!e.target.closest('.h2-search')) res.hidden = true; });
-  s5 = mountS5Map({ root, app, places, loadPlace, judge: judgeFrom, fitsOne, go: p => go(p), getMap: () => map, isGlobe: () => state === 'globe', pad: () => homePad(), state: () => ({ act, acts, actsOff }),
+  s5 = mountS5Map({ root, app, places, loadPlace, warm: p => warm(p), judge: judgeFrom, fitsOne, go: p => go(p), getMap: () => map, isGlobe: () => state === 'globe', pad: () => homePad(), state: () => ({ act, acts, actsOff }),
     stopSpin: () => { spinning = false; clearTimeout(idleT); }, repad: () => { if (map && !parked && state === 'globe') map.easeTo({ padding: homePad(), duration: reduce() ? 0 : 400 }); } });
 
   return {

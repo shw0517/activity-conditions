@@ -108,14 +108,14 @@ export async function mountMini(el, { center, dark, zoom = 10 }) {
 // 종목 색: 11종목이 지도 위에서 서로 헷갈리지 않게 색상환을 고르게 나눴다. 여러 종목이 겹치는 장소는 MULTI_COLOR 하나로.
 export const ACT_COLOR = { paraglide: '#ef4444', camping: '#f97316', fishing: '#b45309', drone: '#facc15', surf: '#a3e635', hike: '#22c55e', scuba: '#22d3ee', diving: '#3b82f6', aviation: '#6366f1', astrophoto: '#a78bfa', skydive: '#e879f9' };
 export const MULTI_COLOR = '#ffffff';
-export async function mountMap(el, { places = [], dark, onPick, onPlace, center, zoom, pickable = true, cluster = false }) {
+export async function mountMap(el, { places = [], dark, onPick, onPlace, center, zoom, pickable = true, cluster = false, pixelRatio }) {
   await loadLib();
   let base = dark ? 'dark' : 'light', overlay = '', lightsOn = false, cloudTime = Date.now() - 60 * 60e3;
   let bubbleP = null, lastDirs = null, gridData = { type: 'FeatureCollection', features: [] }, field = null, stormData = { type: 'FeatureCollection', features: [] }, terrainOn = false;
   const map = new window.maplibregl.Map({
     container: el, style: STYLES[base],
     center: center ? [center.lon, center.lat] : [127.5, 34.5], zoom: zoom ?? (center ? 9 : 4.6),
-    attributionControl: { compact: true }, maxPitch: 80,
+    attributionControl: { compact: true }, maxPitch: 80, ...(pixelRatio ? { pixelRatio } : {}),   /* 6차 perf: 현장 지도는 픽셀 비율 1.5 상한 */
   });
   el.__map = map; // 디버그용
   // 출처(i)를 사람이 눌렀을 때만 펼친다(폰). 지도가 바탕을 바꿀 때 저절로 펼치는 것은 CSS 로 막는다

@@ -6,7 +6,7 @@
 // '오늘 좋은 곳'은 지금 고른 종목(앞에서 3개까지)마다 4곳만 판정한다(내 장소 → 마지막으로 본 곳 → 최근 본 곳 → 등록 장소 순).
 import { activityById } from '../activities/index.js?v=20261216163000';
 import { mediaOf } from './placemedia.js?v=20261216163000';
-import { verdictText, VC } from './a7.js?v=20261216163000';
+import { verdictText, VC, quickV } from './a7.js?v=20261216163000';
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ico = n => `<i class="ph ph-${n}" aria-hidden="true"></i>`;
@@ -179,7 +179,7 @@ export function mountS5Map(c) {
       const r = c.judge(d, it.a, it.p);
       if (r.blocked) it.st = 'lock';
       else if (r.noSea || r.none || !r.h) it.st = 'none';
-      else { it.st = 'ok'; it.lv = r.h.level; it.word = verdictText(it.a, r.h.level, !!r.check?.note); it.days = r.days.slice(0, 7).map(x => x.best.level); while (it.days.length < 7) it.days.push(null); }
+      else { it.st = 'ok'; it.lv = r.h.level; it.word = verdictText(it.a, r.h.level, !!r.check?.note); quickV.set(`${it.p.id}|${it.a.id}`, { lv: it.lv, word: it.word }); it.days = r.days.slice(0, 7).map(x => x.best.level); while (it.days.length < 7) it.days.push(null); }
       patch(it);
     }).catch(() => { if (my !== job) return; it.st = 'none'; patch(it); }))).then(() => {
       if (my !== job) return;
@@ -207,7 +207,7 @@ export function mountS5Map(c) {
   }
   function setCur(id, user) {
     const it = itemOf(id); if (!it) return; if (user) touched = true;
-    cur = id; markCur(); setCnt(); mark(it);
+    cur = id; markCur(); setCnt(); mark(it); c.warm?.(it.p);   /* 6차 perf: 넘긴 카드 장소 자료 미리(이미 받았으면 그대로) */
     if (user) fly(it.p);
   }
   // 사람이 넘기거나 누르면 그 점으로 지도를 옮긴다(지구본이면 지도 크기로)
