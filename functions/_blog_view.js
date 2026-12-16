@@ -5,7 +5,7 @@
 // 폰·PC 에서만 보이는 조각은 .only-phone / .only-pc 로 같이 넣어 둔다.
 import { TYPES, pathOf, urlOf, BASE, climOf, spots, safetyOf, embassies, dictEn, published } from './_blog.js';
 
-export const BLOG_V = '20261216d';   /* /blog-assets/ 파일을 고치면 올린다(브라우저 캐시 꼬리) */
+export const BLOG_V = '20261216e';   /* /blog-assets/ 파일을 고치면 올린다(브라우저 캐시 꼬리) */
 /* 가이드북 첫 화면 맨 위 '게시판 | 블로그 | 사진을 기다리는 곳' 탭 줄(시안 2안 그대로). 사용자 결정 대기 — 빼려면 false */
 export const SHOW_TOGETHER_TABS = true;
 
@@ -56,7 +56,7 @@ const T = {
     like: '좋아요', share: '공유', copied: '링크를 복사했습니다.', sub: '새 글 알림', subOn: '알림 받는 중',
     prev: '이전 글', next: '다음 글', related: '관련 글', other: '다른 글',
     foot: ['정보 제공용 추정치입니다. 안전 판단의 단독 근거로 사용하지 마십시오.', '자료: ECMWF (CC BY 4.0) · Copernicus Climate Change Service · OpenStreetMap'],
-    back: '뒤로', theme: '화면 모드', lang: '언어: 한국어', menu: '메뉴',
+    back: '뒤로', theme: '화면 모드', lang: '언어: 한국어', menu: '메뉴', about6: '운영 정보',
     tabs: { map: '지도', acts: '활동', together: '같이 만들기', blog: '블로그', mine: '내 장소', settings: '설정' },
     compare: n => `${n}곳 비교`, ban: '금지', limit: '제한', placesUnit: '곳', halfCount: n => `달마다 갈 만한 날이 절반 넘은 곳 수 · ${n}곳`,
   },
@@ -91,7 +91,7 @@ const T = {
     like: 'Like', share: 'Share', copied: 'Link copied.', sub: 'New post alerts', subOn: 'Alerts on',
     prev: 'Previous', next: 'Next', related: 'Related posts', other: 'More posts',
     foot: ['Estimates for information only. Do not use them as the sole basis for safety decisions.', 'Data: ECMWF (CC BY 4.0) · Copernicus Climate Change Service · OpenStreetMap'],
-    back: 'Back', theme: 'Theme', lang: 'Language: English', menu: 'Menu',
+    back: 'Back', theme: 'Theme', lang: 'Language: English', menu: 'Menu', about6: 'About',
     tabs: { map: 'Map', acts: 'Activity', together: 'Build together', blog: 'Blog', mine: 'My places', settings: 'Settings' },
     compare: n => `Compares ${n} places`, ban: 'Banned', limit: 'Restricted', placesUnit: '', halfCount: n => `Places with good days on over half the days, by month · ${n} places`,
   },
@@ -175,7 +175,7 @@ function frame(lang, title, alt) {
   const langBtn = cls => `<a class="${cls}" href="${esc(alt || pathOf(other))}" hreflang="${other}" aria-label="${esc(L.lang)}" title="${other === 'en' ? 'English' : '한국어'}">${lang.toUpperCase()}</a>`;
   const themeBtn = cls => `<button type="button" class="${cls}" data-theme-btn aria-label="${esc(L.theme)}">${ico('circle-half')}</button>`;
   return `<header class="gn-bar only-pc">${logo(lang)}<div class="gn-mid"><span class="vline"></span>${titleBlock(lang, title, false)}</div>` +
-    `<div class="gn-right">${langBtn('sq txt')}${themeBtn('sq')}<nav class="gn-nav" aria-label="${esc(L.menu)}">${navLinks(lang)}</nav></div></header>` +
+    `<div class="gn-right">${langBtn('sq txt')}${themeBtn('sq')}<nav class="gn-nav" aria-label="${esc(L.menu)}">${navLinks(lang)}<a class="tab-about" href="${lang === 'en' ? '/en/' : '/'}#/about">${esc(L.about6)}</a></nav></div></header>` +
     `<header class="gn-ptop solid only-phone">${titleBlock(lang, title, true)}<div class="sqg" role="group">${langBtn('txt')}${themeBtn('')}</div></header>` +
     `<nav class="gn-tab only-phone" aria-label="${esc(L.menu)}">${navLinks(lang)}</nav>`;
 }
