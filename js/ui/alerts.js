@@ -118,7 +118,7 @@ const ago = t => { const m = Math.round((Date.now() - t) / 60000); return m < 1 
 async function paintInbox(body) {
   const j = await fetch('/api/notes', { credentials: 'same-origin' }).then(r => (r.ok ? r.json() : { notes: [] })).catch(() => ({ notes: [] }));
   const L = j.notes || [];
-  body.innerHTML = L.length ? `<ul class="al-notes">${L.map(n => `<li class="${n.seen ? '' : 'new'}"><a href="${esc(String(n.url || '').replace(/^https?:\/\/[^/]+\/?/, '') || '#/map')}"><span class="k">${ico(n.kind === 'brief' ? 'calendar-check' : n.kind === 'info' ? 'info' : 'bell-ringing')}</span><span class="t"><b data-noi18n>${esc(n.title)}</b><span data-noi18n>${esc(n.body)}</span><small>${ago(n.created)}</small></span></a></li>`).join('')}</ul><p class="al-foot">${T('받은 알림은 30일 동안 모아 둡니다.')}</p>`
+  body.innerHTML = L.length ? `<ul class="al-notes">${L.map(n => `<li class="${n.seen ? '' : 'new'}"><a href="${esc(String(n.url || '').replace(/^https?:\/\/[^/]+\/?/, '') || '#/map')}"><span class="k">${ico(n.kind === 'brief' ? 'calendar-check' : n.kind === 'info' ? 'info' : n.kind === 'blog' ? 'article' : 'bell-ringing')}</span><span class="t"><b data-noi18n>${esc(n.title)}</b><span data-noi18n>${esc(n.body)}</span><small>${ago(n.created)}</small></span></a></li>`).join('')}</ul><p class="al-foot">${T('받은 알림은 30일 동안 모아 둡니다.')}</p>`
     : `<div class="al-empty">${ico('bell')}<p>${T('아직 받은 알림이 없습니다.')}</p><small>${T('장소의 종 단추로 알림을 걸면, 보낸 알림이 폰을 놓쳐도 여기에 쌓입니다.')}</small></div>`;
   if (L.some(n => !n.seen)) { fetch('/api/notes', { method: 'POST', credentials: 'same-origin' }).catch(() => {}); unread = 0; paintBell(); }
 }

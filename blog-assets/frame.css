@@ -1,0 +1,428 @@
+/* 시안 shared/frame.css 사본(12-16). 바깥 글꼴·아이콘 두 줄(@import phosphor, @font-face)만 뺌 — 사이트가 /vendor/phosphor 와 Pretendard 를 따로 싣는다 */
+/* GONOGO 시안 5차 · 공유 뼈대 (frame.css) — 12-16 공통 요소 42개 반영(기준서: 5차 폴더 DESIGN.md, 번호 = 결정 번호)
+   - 7안(3차 만져보기 묶음 a7) airbnb.css 토큰 + a7.css "공유 부품" 값을 그대로 옮김. 값을 바꾸면 모든 화면이 같이 바뀐다.
+   - 이 파일 하나만 걸면 글꼴(Pretendard)·아이콘(Phosphor)까지 같이 들어온다.
+   - 바깥 주소 없음. 모든 자원은 이 폴더 기준 상대 경로. */
+
+/* =========================================================================
+   1. 색 토큰 (시안 명세 · 4차 결정 ② 중립 회색)
+   ========================================================================= */
+:root {
+  --font: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  /* 다크 (기본) */
+  --bg: #131313;        /* 바탕 */
+  --bar: #131313;       /* 위 막대·폰 윗줄·아래 탭 바탕 (꽉 참, 흐림 없음) */
+  --card: #1f1f1f;      /* 판 */
+  --cell: #2a2a2a;      /* 칸 */
+  --line: #2e2e2e;      /* 줄 사이 가는 선 */
+  --line2: #4a4a4a;     /* 묶음 사이 선·판 테두리 */
+  --fg: #e8e8e8;
+  --fg2: #b0b0b0;
+  --fg3: #949494;
+  --ink: #e8e8e8;       /* 강조 = 잉크 (청록 금지) */
+  --on-ink: #131313;
+  /* 판정 4색 + 바탕 */
+  --ok: #52cf96;  --fair: #dcc35a;  --warn: #f0964b;  --bad: #f26a6a;
+  --ok-bg: #1d2b1c; --fair-bg: #31270f; --warn-bg: #352110; --bad-bg: #371a16;
+  /* 칩 색 역할: 파랑 = 공식·안내 자료 / 빨강 = 금지 / 주황 = 제한 */
+  --chip-fg: #8ab4f8;  --chip-bg: #1d2735;
+  --ban-fg: #f26a6a;   --ban-bg: #371a16;
+  --lim-fg: #f0964b;   --lim-bg: #352110;
+  --cross: #f26a6a;    /* 응급실 속 빈 십자 */
+  --shadow: 0 0 0 1px rgba(0,0,0,.25), 0 2px 6px rgba(0,0,0,.30), 0 4px 8px rgba(0,0,0,.40);
+  --pop: 0 8px 28px rgba(0,0,0,.45);   /* 떠 있는 판(알림 창·검색 결과·펼침 판) 한 단계 그림자 */
+  --lift: 0 1px 2px rgba(0,0,0,.30), 0 2px 8px rgba(0,0,0,.25);   /* 16 아이콘 단추 = 판 + 그림자 */
+  --map: #1c1f22;
+  /* 로고 (로고라서 그대로: 승인 없이 못 바꿈) */
+  --logo-go: #35d0c4; --logo-no: #eef4f6; --logo-o: #5c7186;
+  /* 종목 점 색 (지도 점·칩 점 = 사이트 ACT_COLOR 그대로) */
+  --c-diving: #3b82f6; --c-scuba: #22d3ee; --c-astrophoto: #a78bfa; --c-surf: #a3e635; --c-drone: #facc15;
+  --c-camping: #f97316; --c-hike: #22c55e; --c-fishing: #b45309; --c-paraglide: #ef4444; --c-skydive: #e879f9;
+  --c-aviation: #6366f1; --c-nogo: #8a8f98; --c-multi: #ffffff;
+  /* 크기 */
+  --bar-h: 56px;        /* PC 위 막대 높이 (900 높이에서 약 6%) */
+  --ptop-h: 56px;       /* 폰 윗줄 높이 */
+  --tab-h: 64px;        /* 폰 아래 탭 높이 */
+  --pw: clamp(720px, 50vw, 880px);   /* 7안 PC 카드 폭 */
+}
+:root[data-theme="light"] {
+  --bg: #f1f3f4; --bar: #ffffff; --card: #ffffff; --cell: #f1f3f4;
+  --line: #e3e3e3; --line2: #c4c4c4;
+  --fg: #1f1f1f; --fg2: #474747; --fg3: #6b6b6b;
+  --ink: #1b1d1f; --on-ink: #ffffff;   /* 34 라이트 잉크 #1b1d1f */
+  --ok: #1f7a50; --fair: #8a6400; --warn: #c2501a; --bad: #c0262d;
+  --ok-bg: #dcefe5; --fair-bg: #f5ecd0; --warn-bg: #f8e2d6; --bad-bg: #f6dada;
+  --chip-fg: #1a5bd6; --chip-bg: #e8f0fe;
+  --ban-fg: #c0262d; --ban-bg: #f6dada;
+  --lim-fg: #c2501a; --lim-bg: #f8e2d6;
+  --cross: #c0262d;
+  --shadow: 0 0 0 1px rgba(0,0,0,.02), 0 2px 6px rgba(0,0,0,.04), 0 4px 8px rgba(0,0,0,.10);
+  --pop: 0 8px 28px rgba(0,0,0,.16);
+  --lift: 0 1px 2px rgba(0,0,0,.08), 0 2px 8px rgba(0,0,0,.10);
+  --map: #dfe5e8;
+  --logo-go: #12a597; --logo-no: #101c22; --logo-o: #8597a8;
+  --c-multi: #1f1f1f;
+}
+/* ?bar=black : 라이트에서도 PC 위 막대를 검정으로(우버 원형 비교용 선택지). 기본은 끔 */
+:root[data-theme="light"][data-bar="black"] .gn-bar { --bar: #1f1f1f; --fg: #f1f1f1; --fg2: #c8c8c8; --fg3: #9a9a9a; --cell: #2e2e2e; --line: #3a3a3a; --line2: #4a4a4a; --ink: #f1f1f1; --on-ink: #1f1f1f; --logo-no: #eef4f6; }
+
+/* =========================================================================
+   2. 바탕
+   ========================================================================= */
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--fg); }
+/* 12-16 마무리: 오른쪽 스크롤 막대가 폭을 먹지 않게(폰 430·375, PC 1440 그대로). 6개 화면 page.css 에만 있던 줄을 뼈대로 올림 */
+html { scrollbar-width: none; }
+html::-webkit-scrollbar { display: none; }
+body { font-family: var(--font); font-size: 15px; line-height: 1.55; font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; word-break: keep-all; overflow-wrap: break-word; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+input { font: inherit; color: inherit; }
+.ph { line-height: 1; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+button:focus:not(:focus-visible), a:focus:not(:focus-visible) { outline: none; }
+
+/* =========================================================================
+   3. 글자 단계 — 12px 미만 금지
+   - 32 소제목은 15 하나(.t-h2 = .t-h3 = 15). 17은 막대·창 제목(.t-title)에만, 22는 장소 이름, 28은 판정 낱말
+   - 37 숫자: Pretendard 고정폭 숫자(tabular-nums)를 body 에 걸어 숫자 칸·판정 값·시간·개수가 모두 같은 폭
+   ========================================================================= */
+.t-name   { font-size: 22px; font-weight: 700; line-height: 1.3; letter-spacing: -0.2px; margin: 0; }
+.t-title  { font-size: 17px; font-weight: 700; line-height: 1.35; margin: 0; }   /* 막대·창 제목만 */
+.t-h2     { font-size: 15px; font-weight: 700; line-height: 1.4; margin: 0; }    /* 32 소제목 15 하나 */
+.t-h3     { font-size: 15px; font-weight: 700; line-height: 1.4; margin: 0; }
+.t-body   { font-size: 15px; line-height: 1.6; color: var(--fg); margin: 0; }
+.t-sub    { font-size: 13px; line-height: 1.5; color: var(--fg3); margin: 0; }
+.t-small  { font-size: 12px; line-height: 1.45; color: var(--fg3); margin: 0; }
+.t-verdict{ font-size: 28px; font-weight: 700; line-height: 1.15; letter-spacing: -0.3px; }
+.num      { font-variant-numeric: tabular-nums; }
+.b        { font-weight: 700; color: var(--fg); }
+.v-ok { color: var(--ok); } .v-fair { color: var(--fair); } .v-warn { color: var(--warn); } .v-bad { color: var(--bad); }
+.vb-ok { background: var(--ok-bg); } .vb-fair { background: var(--fair-bg); } .vb-warn { background: var(--warn-bg); } .vb-bad { background: var(--bad-bg); }
+
+/* =========================================================================
+   4. 판·칸·선 (상자는 한 겹)
+   ========================================================================= */
+.pan { background: var(--card); border: 1px solid var(--line2); border-radius: 12px; }
+:root[data-theme="light"] .pan { border-color: var(--line); box-shadow: var(--shadow); }
+.pan.pop { box-shadow: var(--pop); }
+.cellbox { background: var(--cell); border-radius: 10px; }
+.hr  { border: 0; border-top: 1px solid var(--line); margin: 0; }
+.hr2 { border: 0; border-top: 1px solid var(--line2); margin: 0; }
+.sec { padding: 20px 0; border-top: 1px solid var(--line2); }
+.sec:first-child { border-top: 0; }
+.sec-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+.sec-head .right { margin-left: auto; }
+
+/* =========================================================================
+   5. 단추
+   - .sq      : 아이콘 단추 40px 네모·모서리 8 (칸 바탕)
+   - .sq.on   : 켜짐 = 잉크 글자 + 잉크 테두리 (꽉 찬 잉크는 화면에 하나만이라 켜짐에는 안 씀)
+   - .sqg     : 네모 여러 칸을 한 판으로 묶음(사이 구분선). 폰 윗줄 [날씨│광해│안전 ┃ KO│◐│🔔]
+   - .btn     : 글 단추(테두리, 바탕 없음) 40px, 모서리 8 (15)
+   - .btn-ink : 잉크 꽉 참, 모서리 8 (14) — 한 화면에 하나만
+   - .sq      : 판 색 + 테두리 + 그림자 한 단계(16 D)
+   ========================================================================= */
+.sq { width: 40px; height: 40px; border-radius: 8px; background: var(--card); border: 1px solid var(--line2); box-shadow: var(--lift); display: inline-grid; place-items: center; font-size: 19px; color: var(--fg2); flex: none; position: relative; text-decoration: none; }
+/* 16 아이콘 단추 바탕 = D 판 + 그림자 (판 색 + 테두리 + 그림자 한 단계). .on-card 는 같은 값(옛 이름) */
+.sq.on-card { background: var(--card); border: 1px solid var(--line2); }
+:root[data-theme="light"] .sq, :root[data-theme="light"] .sq.on-card { border-color: var(--line); box-shadow: var(--lift); }
+.sq.txt { font-size: 13px; font-weight: 700; color: var(--fg); }
+.sq.on, :root[data-theme="light"] .sq.on { color: var(--fg); border-color: var(--ink); box-shadow: inset 0 0 0 .5px var(--ink), var(--lift); }
+.sq .ph-first-aid.red, .red-ico { color: var(--cross); }
+.sqg { display: inline-flex; background: var(--card); border: 1px solid var(--line2); border-radius: 8px; overflow: hidden; flex: none; box-shadow: var(--lift); }
+:root[data-theme="light"] .sqg { border-color: var(--line); }
+.sqg > * { width: 40px; height: 40px; display: grid; place-items: center; font-size: 19px; color: var(--fg2); position: relative; text-decoration: none; }
+.sqg > * + * { border-left: 1px solid var(--line); }
+.sqg > .gap { border-left: 1px solid var(--line2); }   /* ┃ 묶음 사이 진한 선 */
+.sqg > .txt { font-size: 13px; font-weight: 700; color: var(--fg); }
+.sqg > .on { color: var(--fg); background: var(--cell); box-shadow: inset 0 -2px 0 var(--ink); }
+.sqg.col { flex-direction: column; }
+.sqg.col > * + * { border-left: 0; border-top: 1px solid var(--line); }
+.btn { height: 40px; padding: 0 14px; border-radius: 8px; border: 1px solid var(--line2); display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--fg); white-space: nowrap; text-decoration: none; background: transparent; }
+.btn .ph { font-size: 17px; }
+.btn.fill { background: var(--card); }
+.btn-ink { height: 40px; padding: 0 16px; border-radius: 8px; background: var(--ink); color: var(--on-ink); font-size: 15px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap; text-decoration: none; }
+.btn-ink .ph { font-size: 17px; }
+.dot-badge { position: absolute; top: 3px; right: 3px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; background: var(--ink); color: var(--on-ink); font-size: 12px; font-weight: 700; line-height: 16px; text-align: center; font-variant-numeric: tabular-nums; }
+/* 숫자 딱지도 12px (12 미만 금지) */
+
+/* 17 세그(여럿 중 하나) = C 칸 바탕 고름: 고른 칸 = 칸 바탕 + 굵게. 잉크 세그는 없앰 */
+.seg { display: inline-flex; border: 1px solid var(--line2); border-radius: 8px; overflow: hidden; background: var(--card); }
+.seg > * { height: 34px; padding: 0 12px; display: inline-flex; align-items: center; gap: 5px; font-size: 13px; color: var(--fg2); white-space: nowrap; }
+.seg > * + * { border-left: 1px solid var(--line2); }
+.seg > .on { background: var(--cell); color: var(--fg); font-weight: 700; }
+.seg .ph { font-size: 15px; }
+/* .seg.quiet 는 옛 이름(이제 .seg 와 같음) */
+.seg.quiet > .on { background: var(--cell); color: var(--fg); }
+
+/* =========================================================================
+   6. 칩
+   - .chip           : 회색 (장소 특징 등). 28 정보 칩 모서리 6
+   - .chip.official  : 공식 = 파랑 꽉 참 + 인증 표시(ph-seal-check)
+   - .chip.guide     : 안내 자료 = 파랑 테두리
+   - .chip.ban       : 금지 = 빨강
+   - .chip.limit     : 제한 = 주황
+   - .act            : 종목 칩 (색 점 + 아이콘 + 이름 + 개수). 6 지금 칩 모양, 7 고름 = 칸 바탕 + 잉크 테두리 1.5 + 굵게
+                       8 종목 색은 점(.dot)에만 — 아이콘은 회색(--fg3), 글은 기본 글색
+   ========================================================================= */
+.chip { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 6px; background: var(--cell); font-size: 13px; font-weight: 600; color: var(--fg); white-space: nowrap; }
+.chip .ph { font-size: 14px; }
+.chip.sm { padding: 2px 8px; font-size: 12px; font-weight: 700; }
+.chip.official { background: var(--chip-bg); color: var(--chip-fg); }
+.chip.guide { background: transparent; color: var(--chip-fg); box-shadow: inset 0 0 0 1px var(--chip-fg); }
+.chip.ban { background: var(--ban-bg); color: var(--ban-fg); }
+.chip.limit { background: var(--lim-bg); color: var(--lim-fg); }
+
+.act { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border-radius: 8px; background: var(--card); border: 1px solid var(--line); font-size: 13px; color: var(--fg2); white-space: nowrap; }
+.act .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.act .ph { font-size: 15px; color: var(--fg3); }
+.act .n { font-size: 12px; color: var(--fg3); font-variant-numeric: tabular-nums; }
+.act.on { background: var(--cell); border-color: transparent; box-shadow: inset 0 0 0 1.5px var(--ink); color: var(--fg); font-weight: 700; }
+.act.on .ph { color: var(--fg2); }
+.act.on .n { color: var(--fg2); }
+.act.all { color: var(--fg); }
+.act.nogo .dot { background: var(--c-nogo); }
+
+/* =========================================================================
+   7. PC 위 막대 (우버식 꽉 찬 막대, 높이 56) — frame.js 가 그림
+   [로고] [전체 선택 | 종목 칩 줄 ‹ ›] ············ [KO][◐] [지도 활동 같이 만들기 내 장소 로그인] [🔔]
+   ========================================================================= */
+.gn-bar { position: fixed; left: 0; right: 0; top: 0; height: var(--bar-h); z-index: 40; display: flex; align-items: center; gap: 16px; padding: 0 16px 0 20px; background: var(--bar); border-bottom: 1px solid var(--line2); color: var(--fg); }
+:root[data-theme="light"] .gn-bar { border-bottom-color: var(--line); }
+.gn-logo { display: inline-flex; align-items: center; gap: 7px; color: var(--fg); text-decoration: none; flex: none; }
+.gn-logo svg { width: 30px; height: 15px; }
+.gn-logo .wm { display: inline-flex; align-items: center; gap: .06em; font: 900 17px/1 var(--font); letter-spacing: .02em; }
+.gn-logo .wm i { display: inline-block; width: .78em; height: .78em; border-radius: 50%; }
+.gn-logo .wm i.d { background: var(--logo-go); }
+.gn-logo .wm i.r { border: .15em solid var(--logo-o); }
+/* 막대 왼쪽 두 번째 칸: 종목 칩 줄 또는 화면 제목(뒤로·제목·부제) */
+.gn-mid { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; height: 100%; }
+.gn-mid .vline { width: 1px; height: 24px; background: var(--line2); flex: none; }
+.gn-acts { flex: 1; min-width: 0; position: relative; display: flex; align-items: center; }
+.gn-acts .row { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; scroll-behavior: smooth; padding: 2px 0; }
+.gn-acts .row::-webkit-scrollbar { display: none; }
+.gn-acts .act { height: 36px; }
+.gn-acts .more { flex: none; width: 32px; height: 36px; display: grid; place-items: center; color: var(--fg2); font-size: 16px; border-radius: 8px; background: var(--bar); }
+.gn-acts .more.l { position: absolute; left: 0; box-shadow: 12px 0 10px -4px var(--bar); }
+.gn-acts .more.r { position: absolute; right: 0; box-shadow: -12px 0 10px -4px var(--bar); }
+.gn-acts .more[hidden] { display: none; }
+.gn-title { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.gn-title .tt { display: grid; line-height: 1.25; min-width: 0; }
+.gn-title .tt b { font-size: 17px; font-weight: 700; }
+.gn-title .tt small { font-size: 12px; color: var(--fg3); }
+.gn-right { display: flex; align-items: center; gap: 8px; flex: none; }
+.gn-nav { display: flex; align-items: stretch; height: var(--bar-h); margin: 0 4px 0 8px; }
+.gn-nav a { display: inline-flex; align-items: center; gap: 6px; padding: 0 11px; font-size: 13px; color: var(--fg3); text-decoration: none; position: relative; white-space: nowrap; }
+.gn-nav a .ph { font-size: 17px; }
+.gn-nav a.on { color: var(--fg); font-weight: 700; box-shadow: inset 0 -2px 0 var(--ink); }
+.gn-nav a .dot-badge { position: static; margin-left: 2px; }
+
+/* =========================================================================
+   8. 폰 윗줄 (높이 56): 로고 ······ [날씨│광해│안전 ┃ KO│◐│🔔]
+   ========================================================================= */
+.gn-ptop { position: fixed; left: 0; right: 0; top: 0; height: var(--ptop-h); z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 12px 0 16px; pointer-events: none; }
+.gn-ptop > * { pointer-events: auto; }
+.gn-ptop.solid { background: var(--bar); border-bottom: 1px solid var(--line2); pointer-events: auto; }
+:root[data-theme="light"] .gn-ptop.solid { border-bottom-color: var(--line); }
+.gn-ptop .gn-title .tt b { font-size: 17px; }
+@media (max-width: 389px) { .gn-ptop .gn-logo .wm { display: none; } }   /* 375: 로고는 ●○ 표시만, 단추 칸은 그대로 40 */
+
+/* =========================================================================
+   9. 폰 아래 탭 (7안 + 3 고른 칸 위 잉크 선)
+   ========================================================================= */
+.gn-tab { position: fixed; left: 0; right: 0; bottom: 0; height: var(--tab-h); z-index: 40; display: grid; grid-template-columns: repeat(5, 1fr); background: var(--bar); border-top: 1px solid var(--line2); }
+:root[data-theme="light"] .gn-tab { border-top-color: var(--line); }
+.gn-tab a { display: grid; justify-items: center; align-content: center; gap: 2px; font-size: 12px; color: var(--fg3); text-decoration: none; position: relative; }
+.gn-tab a .ph { font-size: 22px; }
+.gn-tab a.on { color: var(--fg); font-weight: 700; }
+/* 3 고른 칸 = 칸 맨 위(탭 막대 윗선 자리)에 잉크 선 2 */
+.gn-tab a.on::before { content: ""; position: absolute; top: -1px; left: 14px; right: 14px; height: 2px; background: var(--ink); }
+.gn-tab .dot-badge { top: 6px; right: auto; left: 50%; margin-left: 4px; font-size: 12px; line-height: 18px; height: 18px; padding: 0 6px; border-radius: 999px; }
+
+/* =========================================================================
+   10. 지도 위 부품
+   ========================================================================= */
+.mapbg { position: fixed; inset: 0; overflow: hidden; background: var(--map); z-index: 0; }
+.mapbg > img.base { position: absolute; left: 0; top: 0; max-width: none; user-select: none; -webkit-user-drag: none; }
+.mattr { position: absolute; right: 8px; bottom: 8px; font-size: 12px; color: var(--fg2); background: var(--card); padding: 1px 6px; border-radius: 4px; z-index: 2; white-space: nowrap; }
+/* 점 = 종목 색 12px + 흰 테두리 2 (지금 사이트 점) */
+.mdot { position: absolute; width: 12px; height: 12px; border-radius: 99px; border: 2px solid #fff; z-index: 2; transform: translate(-50%, -50%); }
+:root[data-theme="light"] .mdot { border-color: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.25); }
+/* 점 라벨 = 이름 + 판정 (7안 .mcall) */
+.mcall { position: absolute; z-index: 4; background: var(--card); color: var(--fg); border: 1px solid var(--line2); border-radius: 6px; padding: 4px 8px; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px; white-space: nowrap; box-shadow: 0 1px 4px rgba(0,0,0,.35); }
+:root[data-theme="light"] .mcall { border-color: transparent; box-shadow: 0 1px 4px rgba(0,0,0,.18); }
+.mcall small { font-size: 12px; font-weight: 700; }
+.mcall small.v-none { color: var(--fg3); font-weight: 500; }
+/* 지구본 단추 안 작은 지구 */
+.globe-ico { width: 24px; height: 24px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #5e7f9c, #233448 60%, #0d1521); box-shadow: inset -2px -2px 4px rgba(0,0,0,.5); }
+:root[data-theme="light"] .globe-ico { background: radial-gradient(circle at 35% 35%, #e9f1f4, #b2cdd8 60%, #7fa3b3); }
+/* PC 지도 도구: 글자 있는 세로 3줄 판 [날씨 지도│광해 지도│안전 시설] (12-15 확정) */
+.tools-pc { display: grid; width: 140px; background: var(--card); border: 1px solid var(--line2); border-radius: 8px; overflow: hidden; }
+:root[data-theme="light"] .tools-pc { border-color: var(--line); box-shadow: var(--shadow); }
+.tools-pc > * { height: 40px; display: flex; align-items: center; gap: 8px; padding: 0 12px; font-size: 13px; color: var(--fg); text-decoration: none; }
+.tools-pc > * + * { border-top: 1px solid var(--line); }
+.tools-pc .ph { font-size: 18px; color: var(--fg2); }
+.tools-pc .on { font-weight: 700; background: var(--cell); box-shadow: inset 3px 0 0 var(--ink); }
+.tools-pc .on .ph { color: var(--fg); }
+
+/* =========================================================================
+   11. 검색 (입력 + 결과 목록)
+   ========================================================================= */
+.srch { display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 8px 0 14px; background: var(--card); border: 1px solid var(--line2); border-radius: 12px; }
+:root[data-theme="light"] .srch { border-color: var(--line); box-shadow: var(--shadow); }
+.srch .ph { font-size: 19px; color: var(--fg3); flex: none; }
+.srch input { flex: 1; min-width: 0; height: 100%; border: 0; background: transparent; outline: none; font-size: 15px; }
+.srch input::placeholder { color: var(--fg3); }
+.srch .clr { width: 32px; height: 32px; border-radius: 8px; display: grid; place-items: center; color: var(--fg2); font-size: 16px; }
+.srch.sm { height: 40px; border-radius: 8px; }
+.srch.sm input { font-size: 13px; }
+.srch.sm .ph { font-size: 17px; }
+.sres { background: var(--card); border: 1px solid var(--line2); border-radius: 12px; overflow: hidden; }
+:root[data-theme="light"] .sres { border-color: var(--line); box-shadow: var(--pop); }
+.sres .gh { display: flex; align-items: baseline; justify-content: space-between; padding: 12px 16px 6px; font-size: 12px; font-weight: 700; color: var(--fg3); }
+.sres .gh + .row { border-top: 0; }
+.sres .grp + .grp { border-top: 1px solid var(--line2); }
+.sres .row { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; align-items: center; gap: 0 12px; padding: 10px 16px; border-top: 1px solid var(--line); text-decoration: none; color: var(--fg); }
+.sres .row:hover, .sres .row.hl { background: var(--cell); }
+.sres .row > .ph { font-size: 19px; color: var(--fg2); }
+.sres .row b { display: block; font-size: 15px; font-weight: 700; line-height: 1.35; }
+.sres .row b mark { background: none; color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.sres .row span { display: block; font-size: 13px; color: var(--fg3); line-height: 1.4; }
+.sres .row .dots { display: inline-flex; gap: 3px; }
+.sres .row .dots i { width: 8px; height: 8px; border-radius: 50%; display: block; }
+.sres .foot { padding: 10px 16px; border-top: 1px solid var(--line2); font-size: 12px; color: var(--fg3); }
+
+/* =========================================================================
+   12. 알림: 종 딱지 · 작은 알림(토스트) · 알림 창
+   ========================================================================= */
+.toast { position: fixed; left: 50%; z-index: 90; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 8px; background: var(--ink); color: var(--on-ink); font-size: 13px; font-weight: 600; padding: 10px 14px; border-radius: 10px; white-space: nowrap; box-shadow: var(--pop); }
+.toast .ph { font-size: 17px; }
+.toast a { color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; margin-left: 4px; }
+.toast.phone { bottom: calc(var(--tab-h) + 16px); }
+.toast.pc { bottom: 24px; }
+
+/* 아무 데도 안 쓰는 화면 전체 감싸개(캡처용) */
+.full, .full body { height: auto; overflow: visible; }
+
+/* 안전 시설 십자는 빨강(지금 사이트 그대로) */
+.tools-pc .ph.red-ico, .sqg .ph.red-ico, .sq .ph.red-ico { color: var(--cross); }
+/* PC 막대 안 종목 칩은 조금 촘촘히 */
+.gn-acts .act { padding: 0 10px; gap: 5px; }
+.gn-mid > .act.all { height: 36px; }
+/* 폰 윗줄 제목: [←] ●○ 제목/부제 — 뒤로가 있으면 로고 글자는 빼고 ●○ 표시만 */
+.gn-title .sq + .gn-logo .wm { display: none; }
+.gn-title .gn-logo svg { width: 26px; height: 13px; }
+/* 단추 묶음 안 글자 칸 (예: 레이어 판 '지구본') */
+.sqg > .wide { width: auto; padding: 0 10px; display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 600; color: var(--fg); }
+.sqg > .wide .ph { font-size: 17px; color: var(--fg2); }
+/* 지도 오른쪽 위 확대·축소·북쪽 (레이어 판) */
+.zoomg { display: inline-flex; flex-direction: column; background: var(--card); border: 1px solid var(--line2); border-radius: 8px; overflow: hidden; box-shadow: var(--lift); }
+:root[data-theme="light"] .zoomg { border-color: var(--line); }
+.zoomg > * { width: 40px; height: 40px; display: grid; place-items: center; font-size: 18px; color: var(--fg); }
+.zoomg > * + * { border-top: 1px solid var(--line); }
+
+/* =========================================================================
+   13. 알림 창 (오른쪽 위 종 → PC 오른쪽 판 / 폰 전체 판). shared/alerts.js 가 내용을 그림
+   ========================================================================= */
+.al-dim { position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,.45); }
+:root[data-theme="light"] .al-dim { background: rgba(0,0,0,.25); }
+.al-panel { position: fixed; z-index: 61; background: var(--card); display: flex; flex-direction: column; overflow: hidden; }
+.al-panel.pc { top: calc(var(--bar-h) + 8px); right: 8px; bottom: 8px; width: 400px; border: 1px solid var(--line2); border-radius: 12px; box-shadow: var(--pop); }
+.al-panel.phone { inset: 0; }
+.al-h { display: flex; align-items: center; justify-content: space-between; padding: 12px 12px 8px 16px; }
+.al-push { display: flex; gap: 8px; margin: 0 16px 8px; padding: 10px 12px; border-radius: 10px; background: var(--cell); font-size: 13px; color: var(--fg2); line-height: 1.5; }
+.al-push .ph { font-size: 18px; color: var(--fg3); flex: none; margin-top: 1px; }
+.al-tabs { display: flex; gap: 18px; border-bottom: 1px solid var(--line2); padding: 0 16px; }
+.al-tabs button { height: 44px; padding: 0; font-size: 13px; color: var(--fg3); }
+.al-tabs button.on { color: var(--fg); font-weight: 700; box-shadow: inset 0 -2px 0 var(--ink); }
+.al-body { flex: 1; overflow-y: auto; padding: 4px 16px 24px; scrollbar-width: none; }
+.al-notes { list-style: none; margin: 0; padding: 0; }
+.al-notes li + li { border-top: 1px solid var(--line); }
+.al-notes a { display: grid; grid-template-columns: 22px minmax(0, 1fr) 8px; gap: 0 10px; padding: 12px 0; text-decoration: none; color: var(--fg); }
+.al-notes .ph { font-size: 19px; color: var(--fg2); margin-top: 1px; }
+.al-notes .t b { display: block; font-size: 15px; font-weight: 700; line-height: 1.4; }
+.al-notes .t span { display: block; font-size: 13px; color: var(--fg2); line-height: 1.5; margin-top: 2px; }
+.al-notes .t small { display: block; font-size: 12px; color: var(--fg3); margin-top: 4px; }
+.al-notes li:not(.new) .t b { font-weight: 600; color: var(--fg2); }
+.al-notes .nd { width: 8px; height: 8px; border-radius: 50%; background: var(--ink); margin-top: 7px; }
+.al-foot { margin-top: 8px; }
+.al-legend { display: flex; flex-wrap: wrap; gap: 4px 10px; margin: 8px 0 4px; }
+.al-legend span { display: inline-flex; align-items: center; gap: 4px; }
+.al-legend i, .al-c i { width: 8px; height: 8px; border-radius: 50%; display: block; }
+i.ok { background: var(--ok); } i.fair { background: var(--fair); } i.warn { background: var(--warn); } i.bad { background: var(--bad); }
+.al-list { list-style: none; margin: 8px 0 0; padding: 0; }
+.al-list li { padding: 12px 0; border-top: 1px solid var(--line); }
+.al-list .r1 { display: flex; align-items: baseline; gap: 8px; }
+.al-list .r1 a { font-size: 15px; text-decoration: none; }
+.al-list .lk { margin-left: auto; font-size: 13px; font-weight: 600; color: var(--fg); text-decoration: underline; text-underline-offset: 3px; }
+.al-strip7 { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; margin-top: 8px; }
+.al-c { display: grid; justify-items: center; gap: 3px; padding: 5px 0; border-radius: 6px; }
+.al-c small { font-size: 12px; color: var(--fg2); font-variant-numeric: tabular-nums; }
+.al-set { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line2); display: grid; gap: 8px; }
+.al-sel { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px; border: 1px solid var(--line2); border-radius: 8px; width: max-content; }
+.al-sel select { border: 0; background: transparent; color: var(--fg); font: inherit; font-size: 15px; }
+.al-sw { display: flex; align-items: center; gap: 10px; }
+.tg { width: 40px; height: 24px; border-radius: 999px; background: var(--line2); padding: 2px; display: flex; }
+.tg i { width: 20px; height: 20px; border-radius: 50%; background: var(--card); }
+/* 21 켜고 끄기 = C 회색 스위치(켜짐 = 진한 회색 --fg2, 손잡이 판 색) */
+.tg.on { background: var(--fg2); justify-content: flex-end; }
+.tg.on i { background: var(--card); }
+.al-btab { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; }
+.al-btab th, .al-btab td { padding: 10px 6px; border-top: 1px solid var(--line); text-align: left; }
+.al-btab thead th { border-top: 0; font-size: 12px; color: var(--fg3); font-weight: 600; }
+.al-btab tbody th a { display: block; font-size: 15px; font-weight: 700; text-decoration: none; }
+.al-btab tbody th small { font-size: 12px; color: var(--fg3); font-weight: 500; }
+.al-btab td { font-weight: 700; width: 64px; }
+
+/* =========================================================================
+   14. 5차 공통 요소 (12-16 사용자 확정 42개) 로 새로 생긴 부품
+   ========================================================================= */
+/* 9 PC 막대 종목 넘침 = D '종목 ▾' 펼침 판. 막대에는 [종목 N ▾] + 고른 종목 칩(× 로 빼기), 누르면 13칸 판 */
+.gn-dd { display: flex; align-items: center; gap: 6px; min-width: 0; flex: 1; }
+.gn-dd .dd-b { color: var(--fg); font-weight: 600; }
+.gn-dd .dd-b b { font-weight: 700; }
+.gn-dd .dd-b .ph-caret-down { color: var(--fg2); transition: transform .15s; }
+.gn-dd .dd-b[aria-expanded="true"] { background: var(--cell); }
+.gn-dd .dd-b[aria-expanded="true"] .ph-caret-down { transform: rotate(180deg); }
+.gn-dd .picked { display: flex; align-items: center; gap: 6px; min-width: 0; overflow: hidden; }
+.gn-dd .picked .act .ph-x { font-size: 13px; color: var(--fg2); margin-left: 2px; }
+.gn-dd .picked .more-n { flex: none; font-size: 13px; color: var(--fg3); padding: 0 4px; }
+.gn-ddp { position: fixed; z-index: 45; top: calc(var(--bar-h) + 8px); width: 600px; padding: 14px; }
+.gn-ddp[hidden] { display: none; }
+.gn-ddp .ddh { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.gn-ddp .ddh b { font-size: 13px; font-weight: 700; }
+.gn-ddp .ddg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.gn-ddp .ddg .act { width: 100%; }
+.gn-ddp .ddg .act .n { margin-left: auto; }
+
+/* 11 숫자 묶음 점 = B 판 색 원 + 진한 테두리 + 글자색 숫자. 크기는 --s 로(34~46) */
+.mcl { position: absolute; z-index: 3; width: var(--s, 40px); height: var(--s, 40px); transform: translate(-50%, -50%); display: grid; place-items: center; border-radius: 50%; background: var(--card); color: var(--fg); border: 2px solid var(--fg3); font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* 18 화면 안 탭 = B 글만 밑줄(왼쪽 정렬). 칸은 왼쪽부터, 밑줄은 글자 폭만큼 잉크 2 */
+.tabs-u { display: flex; gap: 18px; flex-wrap: wrap; border-bottom: 1px solid var(--line2); }
+.tabs-u > * { padding: 10px 0; font-size: 13px; color: var(--fg3); white-space: nowrap; text-decoration: none; }
+.tabs-u > .on, .tabs-u > [aria-selected="true"] { color: var(--fg); font-weight: 700; box-shadow: inset 0 -2px 0 var(--ink); }
+
+/* 21 체크 = 네모 체크(테두리 네모 22·모서리 4 + 체크 표시). 끔 = 회색 테두리, 체크 표시 없음 */
+.cbx { width: 22px; height: 22px; border-radius: 4px; border: 1.5px solid var(--fg); display: inline-grid; place-items: center; font-size: 15px; color: var(--fg); flex: none; }
+.cbx.off { border-color: var(--line2); color: transparent; }
+
+/* 31 불러오는 중 = B 자리 표시(판 모양 그대로 회색 줄·칸이 깜빡임) */
+@keyframes gn-pulse { 50% { opacity: .45; } }
+.sk { display: block; border-radius: 6px; background: var(--cell); animation: gn-pulse 1.2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .sk { animation: none; } }
+
+/* 38 비교 담기 판 = 지도에 남고, 아래 판에 담은 곳이 쌓임 */
+.tray { position: fixed; z-index: 35; left: 8px; right: 8px; bottom: calc(var(--tab-h) + 8px); padding: 12px; box-shadow: var(--pop); }
+[data-device="pc"] .tray { left: auto; right: 24px; bottom: 24px; width: 360px; }
+.tray .chip .ph { font-size: 13px; color: var(--fg3); }
+
+/* 40 첫 방문 종목 고르기 = C 타일 3열: 회색 아이콘 + 모서리 색 점, 고른 칸 = 테두리 + 체크 */
+.wt { position: relative; height: 72px; border-radius: 8px; background: var(--cell); border: 1px solid transparent; display: grid; justify-items: center; align-content: center; gap: 4px; font-size: 13px; color: var(--fg2); }
+.wt .ph { font-size: 22px; color: var(--fg2); }
+.wt .dot { position: absolute; left: 10px; top: 10px; width: 8px; height: 8px; border-radius: 50%; }
+.wt .ck { position: absolute; right: 8px; top: 8px; font-size: 16px; color: var(--fg); }
+.wt.on { border-color: var(--fg); color: var(--fg); font-weight: 700; }
+.wt.on .ph { color: var(--fg); }

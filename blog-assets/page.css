@@ -1,0 +1,68 @@
+/* 시안 shared/page.css 사본(12-16) — 시안이 바뀌면 이 파일을 통째로 다시 복사 */
+/* 5차 · 목록·설정형 화면 공통 쪽 틀 (12-16 공통 요소 반영: 23 창 종류 · 24 창 모서리 12 · 28 작은 표시 모서리 6)
+   4차 (12-16 마무리: 같은 사본 17개를 이 파일 하나로 합침. 스크롤 막대 숨김 줄은 frame.css 로 올림)
+   shared/frame.css 위에 얹는다. 새 부품: .nudge .rows .vl .kv .emp .foot .fab .pg-ph .pg-pc .head */
+html, body { min-height: 100%; }
+.pg-ph { padding: calc(var(--ptop-h) + 12px) 16px calc(var(--tab-h) + 88px); }
+.pg-pc { padding: calc(var(--bar-h) + 24px) 24px 48px; max-width: 1120px; margin: 0 auto; }
+.pg-pc.narrow { max-width: 720px; }
+/* 소제목 = 제목 + 회색 보조 한 줄 */
+.head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin: 24px 2px 10px; }
+.head h2 { font-size: 15px; font-weight: 700; margin: 0; }
+.head small { font-size: 13px; color: var(--fg3); }
+.head .right { margin-left: auto; }
+/* 로그인 권유 한 줄(판 한 겹) */
+.nudge { display: flex; align-items: center; gap: 10px; width: 100%; padding: 0 14px; min-height: 48px; text-align: left; font-size: 13px; color: var(--fg2); text-decoration: none; }
+.nudge > .ph { font-size: 19px; color: var(--fg3); flex: none; }
+.nudge span { flex: 1; min-width: 0; }
+.nudge b { flex: none; font-size: 13px; color: var(--fg); }
+/* 줄 목록(판 안, 줄 사이 가는 선) */
+.rows { list-style: none; margin: 0; padding: 0; }
+.rows > li + li { border-top: 1px solid var(--line); }
+.rows a.r, .rows .r { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 10px; align-items: center; padding: 14px 12px 14px 16px; text-decoration: none; color: var(--fg); }
+.rows .r b { display: block; font-size: 15px; font-weight: 700; line-height: 1.4; }
+.rows .r small { display: block; font-size: 13px; color: var(--fg3); line-height: 1.45; }
+.rows .r .end { display: inline-flex; align-items: center; gap: 6px; color: var(--fg3); }
+.rows .r .end > .ph { font-size: 17px; }
+/* 판정 줄: 종목 아이콘 + 종목 + 판정 낱말(판정 색) */
+.vl { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 8px; font-size: 13px; line-height: 1.5; }
+.vl span { display: inline-flex; align-items: center; gap: 4px; color: var(--fg2); white-space: nowrap; }
+.vl span .ph { font-size: 15px; color: var(--fg3); }
+.vl span b { font-weight: 700; }
+.vl .none { color: var(--fg3); }
+/* 이름 · 값 · 바꾸기 한 줄 (설정) */
+.kv { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 8px 16px; }
+.kv > span { font-size: 15px; color: var(--fg); flex: none; }
+.kv > b { margin-left: auto; font-size: 15px; font-weight: 600; color: var(--fg); display: inline-flex; align-items: center; gap: 6px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kv > b .ph { font-size: 17px; color: var(--fg2); }
+.kv > .lk, .lk { font-size: 13px; font-weight: 600; color: var(--fg); text-decoration: underline; text-underline-offset: 3px; flex: none; }
+.kv.col { flex-direction: column; align-items: flex-start; gap: 10px; padding: 14px 16px; }
+.kv.col .seg { max-width: 100%; flex-wrap: wrap; }
+.sub2 { padding: 0 16px 14px; font-size: 13px; color: var(--fg3); line-height: 1.5; margin: 0; }
+/* 빈 상태 */
+.emp { padding: 36px 24px; text-align: center; display: grid; justify-items: center; gap: 6px; }
+.emp > .ph { font-size: 32px; color: var(--fg3); margin-bottom: 4px; }
+.emp b { font-size: 15px; font-weight: 700; }
+.emp small { font-size: 13px; color: var(--fg3); max-width: 300px; }
+.emp .btn, .emp .btn-ink { margin-top: 12px; }
+/* 바닥 글(면책·자료 출처) */
+.foot { margin-top: 32px; padding: 16px 2px 0; border-top: 1px solid var(--line2); display: grid; gap: 4px; font-size: 12px; color: var(--fg3); line-height: 1.6; }
+.foot p { margin: 0; }
+.foot u { text-underline-offset: 2px; }
+.foot a { color: var(--fg2); }
+/* 커뮤니티 단추 */
+.fab { position: fixed; right: 12px; bottom: calc(var(--tab-h) + 12px); z-index: 30; }
+[data-device="pc"] .fab { right: 24px; bottom: 24px; }
+/* 작은 회색 표시(알림 걸림 등) */
+.mark { display: inline-flex; align-items: center; gap: 3px; height: 24px; padding: 0 8px; border-radius: 6px; background: var(--cell); font-size: 12px; font-weight: 700; color: var(--fg2); }
+.mark .ph { font-size: 14px; }
+/* 창(로그인·여권·확인): 판 한 겹 + 어둡게 깔기. 23 PC = 가운데 창, 폰 = 아래에서 올라오는 시트. 24 모서리 12(판과 같게) */
+.dim { position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,.5); }
+:root[data-theme="light"] .dim { background: rgba(0,0,0,.28); }
+.dlg { position: fixed; z-index: 61; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(400px, calc(100vw - 32px)); padding: 16px 16px 20px; box-shadow: var(--pop); border-radius: 12px; }
+[data-device="phone"] .dlg { left: 0; right: 0; top: auto; bottom: 0; transform: none; width: 100%; border-radius: 12px 12px 0 0; border-bottom: 0; padding: 8px 16px calc(20px + env(safe-area-inset-bottom)); }
+[data-device="phone"] .dlg::before { content: ""; display: block; width: 36px; height: 4px; border-radius: 2px; background: var(--line2); margin: 0 auto 10px; }
+.dlg .dh { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.dlg .dh h3 { flex: 1; font-size: 17px; /* 창 제목(.t-title) — 소제목 아님 */ font-weight: 700; margin: 0; }
+.dlg p { margin: 0 0 14px; font-size: 15px; color: var(--fg2); line-height: 1.55; }
+.dlg .note { display: block; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 12px; color: var(--fg3); line-height: 1.55; }

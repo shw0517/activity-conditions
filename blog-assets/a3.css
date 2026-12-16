@@ -1,0 +1,72 @@
+/* 시안 a3/a3.css 사본(12-16) — 시안이 바뀌면 이 파일을 통째로 다시 복사 */
+/* a3 · 매거진 목록형 배치 */
+.a3.home { padding: calc(var(--bar-h) + 24px) 24px 48px; max-width: 1120px; margin: 0 auto; }
+[data-device="phone"] .a3.home { padding: calc(var(--ptop-h) + 16px) 16px calc(var(--tab-h) + 32px); }
+.mast { display: flex; align-items: flex-end; gap: 16px; padding-bottom: 16px; }
+.mast h1 { font-size: 26px; font-weight: 700; line-height: 1.3; margin: 0 0 6px; letter-spacing: -0.3px; }
+[data-device="phone"] .mast h1 { font-size: 22px; }
+.mast p { margin: 0; font-size: 15px; color: var(--fg2); max-width: 620px; }
+.mast .btn { margin-left: auto; }
+[data-device="phone"] .mast { flex-direction: column; align-items: stretch; }
+[data-device="phone"] .mast .btn { margin-left: 0; }
+.m-tabs { margin-bottom: 20px; overflow-x: auto; scrollbar-width: none; }
+.m-tabs::-webkit-scrollbar { display: none; }
+.m-tabs a { white-space: nowrap; }
+.m-tabs a .num { color: var(--fg3); font-weight: 600; }
+
+.m-body { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 40px; }
+[data-device="phone"] .m-body { display: block; }
+.m-main { min-width: 0; }
+.m-lead { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 24px; text-decoration: none; color: var(--fg); padding-bottom: 24px; border-bottom: 1px solid var(--line2); align-items: start; }
+[data-device="phone"] .m-lead { grid-template-columns: 1fr; gap: 12px; }
+.m-lead .im { display: block; aspect-ratio: 4 / 3; border-radius: 12px; overflow: hidden; background: var(--card); border: 1px solid var(--line2); }
+.m-lead .im img { width: 100%; height: 100%; object-fit: cover; }
+.m-lead .tx { display: grid; gap: 10px; align-content: start; }
+.m-lead .ttl { margin: 0; display: block; font-size: 22px; }
+.m-lead .sm { font-size: 15px; color: var(--fg2); line-height: 1.6; }
+.m-lead .pl, .m-list .pl { font-size: 12px; color: var(--fg3); }
+.cth { display: grid; align-content: end; height: 100%; padding: 8px; }
+.cth.big { padding: 28px 16px 12px; }
+.cth .mlab.pcts { display: none; }
+
+/* 줄 목록 */
+.m-list { list-style: none; margin: 0; padding: 0; }
+.m-list > li { border-bottom: 1px solid var(--line); }
+.mrow-a { display: grid; grid-template-columns: 32px minmax(0, 1fr) 160px; gap: 16px; padding: 18px 0; text-decoration: none; color: var(--fg); align-items: start; }
+[data-device="phone"] .mrow-a { grid-template-columns: minmax(0, 1fr) 88px; gap: 12px; padding: 16px 0; }
+.mrow-a .no { font-size: 13px; font-weight: 700; color: var(--fg3); padding-top: 3px; }
+[data-device="phone"] .mrow-a .no { display: none; }
+.mrow-a .tx { display: grid; gap: 6px; min-width: 0; }
+.mrow-a b { font-size: 15px; font-weight: 700; line-height: 1.45; }
+.mrow-a small { font-size: 13px; color: var(--fg3); line-height: 1.55; }
+.mrow-a .th { display: block; aspect-ratio: 3 / 2; border-radius: 8px; overflow: hidden; background: var(--card); border: 1px solid var(--line); }
+.mrow-a .th img { width: 100%; height: 100%; object-fit: cover; }
+[data-device="phone"] .mrow-a .kick .actl { display: none; }
+
+.m-side { display: grid; gap: 12px; align-content: start; }
+[data-device="phone"] .m-side { margin-top: 28px; }
+.m-side .pan { overflow: hidden; }
+.m-side .sh { display: flex; align-items: baseline; gap: 8px; padding: 14px 16px 8px; }
+.m-side .sh b { font-size: 15px; font-weight: 700; }
+.m-side .sh small { font-size: 13px; color: var(--fg3); }
+.m-side p { margin: 0; padding: 0 16px 14px; font-size: 13px; color: var(--fg2); line-height: 1.6; }
+.m-side .rows .r { padding: 10px 12px 10px 16px; }
+.m-side .rows .r b { font-size: 13px; }
+.m-side .rows .r small { font-size: 12px; }
+.m-note { margin-top: 24px; }
+
+/* ===== 글: 단정한 한 칸 ===== */
+.a3.post { padding: calc(var(--bar-h) + 32px) 24px 64px; }
+[data-device="phone"] .a3.post { padding: calc(var(--ptop-h) + 16px) 16px calc(var(--tab-h) + 32px); }
+.a3 .col { max-width: var(--col); margin: 0 auto; }
+.crumb { font-size: 13px; color: var(--fg3); margin: 0; }
+.a3 .mrow { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+.a3 .mrow .langsw { margin-left: auto; }
+.a3 figure.pic.col-ph { margin: 16px 0 20px; }
+.a3 figure.pic.col-ph img { aspect-ratio: 3 / 2; object-fit: cover; }
+.a3 .art figure.pic.wide { width: 100%; margin-left: 0; transform: none; }
+.a3 .art figure.pic.wide img { max-height: 480px; border-radius: 12px; }
+[data-device="phone"] .a3 .art figure.pic.wide { width: 100%; }
+[data-device="phone"] .a3 .art figure.pic.wide figcaption { padding: 0; }
+.a3 .next { margin-top: 40px; }
+.cth:not(.big) .mlab { display: none; }

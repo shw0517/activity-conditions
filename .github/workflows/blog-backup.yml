@@ -1,0 +1,53 @@
+# 블로그 매일 백업(12-16) — 지금은 꺼 둠(사용자가 열쇠를 넣은 뒤 아래 schedule 두 줄의 # 를 지우면 켜짐).
+# 이 저장소는 공개라서 초안이 보이면 안 된다 → 백업은 사용자가 따로 만든 **비공개 저장소**에 올린다.
+# 필요한 저장소 비밀값(이 저장소 Settings → Secrets):
+#   CF_API_TOKEN       Cloudflare API 토큰(권한: Account · D1 · Read 하나만)
+#   CF_ACCOUNT_ID      Cloudflare 계정 ID
+#   CF_D1_DATABASE_ID  사이트 D1 데이터베이스 ID
+#   BACKUP_REPO        비공개 백업 저장소 이름(예: 계정이름/gonogo-blog-backup)
+#   BACKUP_REPO_TOKEN  그 저장소 하나에만 Contents 읽기·쓰기 권한을 준 GitHub 세분화 토큰
+# 코드: .github/scripts/blog_backup.py. 비밀값이 하나라도 없으면 아무것도 올리지 않고 끝난다.
+name: blog-backup
+on:
+  # schedule:
+  #   - cron: '40 18 * * *'
+  workflow_dispatch:
+concurrency:
+  group: blog-backup
+  cancel-in-progress: false
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      HAS: ${{ secrets.BACKUP_REPO != '' && secrets.BACKUP_REPO_TOKEN != '' && secrets.CF_API_TOKEN != '' }}
+    steps:
+      - name: 비밀값 확인
+        if: env.HAS != 'true'
+        run: echo "백업 비밀값이 없어 건너뜁니다"
+      - uses: actions/checkout@v4
+        if: env.HAS == 'true'
+        with:
+          sparse-checkout: .github/scripts
+          path: src
+      - uses: actions/checkout@v4
+        if: env.HAS == 'true'
+        with:
+          repository: ${{ secrets.BACKUP_REPO }}
+          token: ${{ secrets.BACKUP_REPO_TOKEN }}
+          path: bk
+      - name: D1 읽어 파일로
+        if: env.HAS == 'true'
+        env:
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_D1_DATABASE_ID: ${{ secrets.CF_D1_DATABASE_ID }}
+          OUT: bk/backup/blog
+        run: python3 src/.github/scripts/blog_backup.py
+      - name: 올리기
+        if: env.HAS == 'true'
+        working-directory: bk
+        run: |
+          git config user.name "gonogo-backup"; git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || (git commit -qm "블로그 백업 $(date -u +%F)" && git push -q)
