@@ -1,0 +1,35 @@
+# 판정 적중 기록(12-16): 하루 한 번 주요 장소 32곳(별 사진·등산·서핑·스쿠버 각 8곳)의 '내일 판정'을 사이트와 같은 예보·같은 엔진으로 저장하고,
+# 지난 판정은 그날이 지나면 실제에 가까운 값(Open-Meteo 과거 값 + Copernicus Marine·CAMS 분석)으로 같은 엔진을 다시 돌려 맞았는지 적는다.
+# 결과: data/verify/YYYY-MM.json(월 1파일) + data/verify/summary.json(지난 30일, 화면이 읽음). 코드: .github/verify/run.mjs. 비밀값 필요 없음.
+# 올리기: '공공데이터 갱신'·'여행경보'처럼 바뀐 것만 커밋하고 git pull --rebase 뒤 push(이 작업은 data/verify/ 만 건드려 메인 push 와 겹치지 않음).
+name: verdict-verify
+on:
+  schedule:
+    - cron: '35 22 * * *'   # 한국 07:35(어젯밤 별 사진 시간이 06시에 끝난 뒤)
+    - cron: '50 1 * * *'    # 예비(한국 10:50). 깃허브 예약이 가끔 통째로 빠진다. 같은 날 다시 돌아도 이미 적은 판정은 덮지 않는다
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: verify
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: 내일 판정 저장 · 지난 판정 채점
+        run: node .github/verify/run.mjs
+      - name: 바뀐 것만 올리기
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/verify
+          if git diff --cached --quiet; then echo "바뀐 것 없음"; exit 0; fi
+          git commit -m "판정 적중 기록(자동)"
+          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep $((i * 20)); done
+          exit 1

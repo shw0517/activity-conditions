@@ -9,7 +9,7 @@ import { judgeFrom } from './home.js?v=20261216151609';
 import { vword, verdictText, ic, esc } from './a7.js?v=20261216151609';
 import { local, hhmm } from '../engine/engine.js?v=20261216151609';
 import { dayWx, extDays } from '../engine/wx.js?v=20261216151609';
-import { bellBtn, wireNotify } from './notify.js?v=20261216151609';
+import { bellBtn, wireNotify, alertCountLine } from './notify.js?v=20261216151609';
 import { mountMini, ACT_COLOR } from './map.js?v=20261216151609';
 import { noJudge, lockOf } from './pointmeta.js?v=20261216151609';
 import { placeMatch, skey } from '../searchkey.js?v=20261216151609';
@@ -448,10 +448,10 @@ function placesView() {
 /* ---------- 장소별(기본) ---------- */
 function placeView() {
   const L = favList(), hd = headLine('종목마다 오늘 가장 좋은 때의 판정');
-  if (!isPC()) return nudge() + hd + (L.length ? list(0) : emptyPan(true));
-  if (!L.length) return `<div class="s5m-two"><aside class="side">${nudge()}${hd}<section class="panel s5m-empty sm">${ic('star')}<b>저장한 장소가 없습니다</b></section></aside><div class="main">${emptyPan(true)}</div></div>`;
+  if (!isPC()) return nudge() + alertCountLine() + hd + (L.length ? list(0) : emptyPan(true));
+  if (!L.length) return `<div class="s5m-two"><aside class="side">${nudge()}${alertCountLine()}${hd}<section class="panel s5m-empty sm">${ic('star')}<b>저장한 장소가 없습니다</b></section></aside><div class="main">${emptyPan(true)}</div></div>`;
   const c = byId(S.place) || L[0]; S.place = c.id;
-  return `<div class="s5m-two"><aside class="side">${nudge()}${hd}${list(0, c.id)}</aside><div class="main">${placeScreen(c)}</div></div>`;
+  return `<div class="s5m-two"><aside class="side">${nudge()}${alertCountLine()}${hd}${list(0, c.id)}</aside><div class="main">${placeScreen(c)}</div></div>`;
 }
 
 /* ---------- 그리기 ---------- */
