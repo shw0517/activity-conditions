@@ -1,25 +1,25 @@
 // 첫 화면: 지구본에서 장소를 고르고(찍기·지명·주소·좌표) → 확대 전환 → 판정 카드 → 자세히 보기.
 // 지도 스타일은 하나(positron)를 쓰고 다크는 색만 바꾼다(라이트·다크에서 글씨 배치가 같다).
-import { placeHit, placeTime, searchHit } from '../stats.js?v=20261216171217';
-import { placeMatch, regionMatch } from '../searchkey.js?v=20261216171217';
-import { notifyHtml, wireNotify, bellBtn, wantLine, alertHintOnce } from './notify.js?v=20261216171217';
-import { dayWx, wxCell, extCells } from '../engine/wx.js?v=20261216171217';
-import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261216171217';
-import { SKILLS, skillOf, setSkill, skillInfo, criteriaRows } from '../engine/skill.js?v=20261216171217';
-import { ACT_COLOR, MULTI_COLOR, tileWait } from './map.js?v=20261216171217';
-import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261216171217';
-import { mediaOf, photoStrip, wirePhotos, askHtml, wireAsk } from './placemedia.js?v=20261216171217';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261216171217';
-import { startTour } from './tour.js?v=20261216171217';
-import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261216171217';
-import { metaPills, statusBanner, noJudge, inNogo, lockOf, areaPolygon, placeActs, coordPop } from './pointmeta.js?v=20261216171217';
-import { likeBig, wireLike } from './like.js?v=20261216171217';
-import { cardReviews } from './together.js?v=20261216171217';
-import { mountAdvisory } from './advisory.js?v=20261216171217';
-import { nearOf, kmText, safetyGlobe, sfHit, sfOpen } from './safety.js?v=20261216171217';
-import { mountS5Map } from './s5_map.js?v=20261216171217';
-import { vword as a7Vw, quickV } from './a7.js?v=20261216171217';   /* 6차 perf */
-import { verdictCore as a7Verdict, bestLine as a7Best, modelLine as a7Model, vbLab as a7Lab, weekHtml as a7Week, gates2Html as a7Gates, whenText as a7When, verdictText as a7Word, VC as A7VC, photosPhone as a7Photos, photosGrid as a7Grid, wireSlides as a7Slides, qrPop as a7QrPop, wireQr as a7Qr, CROSS as A7CROSS } from './a7.js?v=20261216171217';
+import { placeHit, placeTime, searchHit } from '../stats.js?v=20261216202621';
+import { placeMatch, regionMatch } from '../searchkey.js?v=20261216202621';
+import { notifyHtml, wireNotify, bellBtn, wantLine, alertHintOnce } from './notify.js?v=20261216202621';
+import { dayWx, wxCell, extCells } from '../engine/wx.js?v=20261216202621';
+import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261216202621';
+import { SKILLS, skillOf, setSkill, skillInfo, criteriaRows } from '../engine/skill.js?v=20261216202621';
+import { ACT_COLOR, MULTI_COLOR, tileWait } from './map.js?v=20261216202621';
+import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261216202621';
+import { mediaOf, photoStrip, wirePhotos, askHtml, wireAsk } from './placemedia.js?v=20261216202621';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261216202621';
+import { startTour } from './tour.js?v=20261216202621';
+import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays, monthSay } from '../engine/climate.js?v=20261216202621';
+import { metaPills, statusBanner, noJudge, inNogo, lockOf, areaPolygon, placeActs, coordPop } from './pointmeta.js?v=20261216202621';
+import { likeBig, wireLike } from './like.js?v=20261216202621';
+import { cardReviews } from './together.js?v=20261216202621';
+import { mountAdvisory } from './advisory.js?v=20261216202621';
+import { nearOf, kmText, safetyGlobe, sfHit, sfOpen } from './safety.js?v=20261216202621';
+import { mountS5Map } from './s5_map.js?v=20261216202621';
+import { vword as a7Vw, quickV } from './a7.js?v=20261216202621';   /* 6차 perf */
+import { verdictCore as a7Verdict, bestLine as a7Best, modelLine as a7Model, vbLab as a7Lab, weekHtml as a7Week, gates2Html as a7Gates, whenText as a7When, verdictText as a7Word, VC as A7VC, photosPhone as a7Photos, photosGrid as a7Grid, wireSlides as a7Slides, qrPop as a7QrPop, wireQr as a7Qr, CROSS as A7CROSS } from './a7.js?v=20261216202621';
 
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
@@ -448,7 +448,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
       // 처음 모습으로: 위도·확대·기울기·방향을 처음 값으로(경도는 지금 그대로 두어 크게 휙 돌지 않게). flyTo는 중간에 줌이 출렁여서 easeTo
       map.stop(); const c0 = map.getCenter();
       map.easeTo({ center: [c0.lng, 24], zoom: homeZ(), pitch: 0, bearing: 0, padding: homePad(), duration: reduce() ? 0 : 1100, easing: easeIO });
-      map.once('moveend', () => { zoomUi(); spinning = !reduce() && !touched; spin(); });
+      map.once('moveend', () => { zoomUi(); touched = false; spinning = !reduce(); spin(); });   /* 12-16 저녁(사용자): 처음 크기로 되돌리면 다시 돈다(한 번 손댄 표시를 풀어 줌) */
     };
     map.on('load', () => { $('#h2map').classList.add('ready'); if (!initial?.place) spin(); });
     setTimeout(() => $('#h2map')?.classList.add('ready'), 6000);   // 느린 연결에서도 언젠가는 보이게
@@ -456,7 +456,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     // 손가락·마우스가 닿는 순간(지도보다 먼저, 잡는 단계에서) 회전을 멈춘다. 떼고 6초 뒤 다시.
     const box = map.getCanvasContainer();
     // 지구본 밖(우주)인지: 화면 좌표가 지구본 원 바깥이면 true(확대해서 지구본이 화면을 채우면 항상 false)
-    const inSpace = ev => { if (map.getZoom() >= 3) return false; const t = ev.touches?.[0] || ev, rc = box.getBoundingClientRect(), x = t.clientX - rc.left, y = t.clientY - rc.top; if (spotHit({ x, y })) return false; const c = map.project(map.getCenter()); return Math.hypot(x - c.x, y - c.y) > globeR() + 2; };
+    const inSpace = ev => { if (map.getZoom() >= 3) return false; const t = ev.touches?.[0] || ev, rc = box.getBoundingClientRect(), x = t.clientX - rc.left, y = t.clientY - rc.top; if (spotHit({ x, y })) return false; const g = globeC(); return Math.hypot(x - g.x, y - g.y) > g.r + 2; };
     // 우주를 누르면: 회전도 안 멈추고, 두 번 눌러도 확대하지 않는다(지구본 위에서는 두 번 눌러 확대 그대로)
     ['pointerdown', 'touchstart', 'mousedown'].forEach(ev => box.addEventListener(ev, e => { const sp = inSpace(e); if (sp) map.doubleClickZoom.disable(); else { map.doubleClickZoom.enable(); touched = true; userBusy = true; pauseSpin(); } }, { passive: true, capture: true }));
     box.addEventListener('wheel', () => { touched = true; userBusy = true; pauseSpin(); }, { passive: true, capture: true });
@@ -471,7 +471,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     const spotsNear = pt => { const r = tapR(); return new Set(map.queryRenderedFeatures([[pt.x - r, pt.y - r], [pt.x + r, pt.y + r]], { layers: ['spots'] }).map(f => f.properties.id)).size; };
     /* 6차: 지구본 테두리 1px(바탕과 지구본 경계가 보이게). 반지름은 화면에서 지구본 표면이 끝나는 곳을 재서 쓴다(위도·여백에 따라 공식이 틀림) */
     const rim = document.createElement('div'); rim.className = 'h2-rim'; rim.setAttribute('aria-hidden', 'true'); map.getContainer().appendChild(rim);
-    const placeRim = () => { if (destroyed) return; const z = map.getZoom(); if (z >= 3.2) { rim.hidden = true; return; } const c = map.project(map.getCenter()), R = globeR(); rim.hidden = false; rim.style.cssText = `left:${c.x - R}px;top:${c.y - R}px;width:${R * 2}px;height:${R * 2}px`; };
+    const placeRim = () => { if (destroyed) return; const z = map.getZoom(); if (z >= 3.2) { rim.hidden = true; return; } const g = globeC(); rim.hidden = false; rim.style.cssText = `left:${g.x - g.r}px;top:${g.y - g.r}px;width:${g.r * 2}px;height:${g.r * 2}px`; };
     map.on('move', placeRim); map.on('resize', placeRim); map.on('load', placeRim); placeRim();
     let hoverId = null;   /* 6차 perf: 점에 마우스를 올리면 그 장소 자료를 미리 받는다 */
     map.on('mousemove', e => { const f = nearSpot(e.point), id = f?.properties.id || null; if (id && id !== hoverId) { const p = places.find(x => x.id === id); if (p) warm(p); } hoverId = id; });
@@ -479,10 +479,11 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     map.on('click', e => {
       const sh = sfHit(map, e.point, tapR()), sp = spotHit(e.point);
       if (map.getZoom() < 3) {   /* 지구본 밖(우주)을 누르면 아무것도 안 한다. 6차: 반지름을 실제 지구본 경계로 재고(북쪽으로 돌린 지구본에서 가장자리 점이 안 눌리던 것), 점이 잡히면 우주 판정보다 점이 먼저 */
-        const c = map.project(map.getCenter()), R = globeR(), d = Math.hypot(e.point.x - c.x, e.point.y - c.y);
-        if (!sp && !sh && d > R + 2) return;
-        // 가장자리에 걸린 점이나 겹친 점 묶음: 장소를 바로 열지 않고 그 자리로 옮겨 확대(묶음이 펼쳐지게)
-        if (sp && state === 'globe' && (d > R * 0.8 || spotsNear(e.point) > 1)) { popup?.remove(); spinning = false; clearTimeout(idleT); touched = true; map.flyTo({ center: sp.f.geometry.coordinates, zoom: Math.min(6, Math.max(4, map.getZoom() + 2.4)), pitch: 0, bearing: 0, duration: reduce() ? 0 : 1100, essential: true }); return; }
+        const g = globeC(), d = Math.hypot(e.point.x - g.x, e.point.y - g.y);
+        if (!sp && !sh && d > g.r + 2) return;
+        /* 가장자리에 걸린 점이나 겹친 점 묶음: 장소를 바로 열지 않고 그 자리로 옮겨 확대(묶음이 펼쳐지게). 12-16 저녁 사용자: 이 동작은 그대로 두기로.
+           전엔 지구본 가운데를 잘못 재서(globeR) 가운데 점까지 확대만 됐다 */
+        if (sp && state === 'globe' && (d > g.r * 0.8 || spotsNear(e.point) > 1)) { popup?.remove(); spinning = false; clearTimeout(idleT); touched = true; map.flyTo({ center: sp.f.geometry.coordinates, zoom: Math.min(6, Math.max(4, map.getZoom() + 2.4)), pitch: 0, bearing: 0, duration: reduce() ? 0 : 1100, essential: true }); return; }
       }
       if (sh && (!sp || sh.d <= sp.d)) { popup?.remove(); return sfOpen(map, sh); }   // 안전 시설(병원·공항 등): 손가락 둘레 안 가장 가까운 것
       if (sp) { const p = places.find(x => x.id === sp.f.properties.id); if (p) { map.__sfPop?.remove(); if (state === 'globe' && s5?.spot(p)) return; return pick(p, true); } }   // 장소 점 → 그 장소로
@@ -506,11 +507,18 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     };
     spinRaf = requestAnimationFrame(step);
   }
-  /* 6차: 화면에서 지구본 표면 반지름(px). 지도 안쪽 함수(isPointOnMapSurface)로 가운데에서 오른쪽으로 찾아 나가고, 없으면 예전 공식 */
-  function globeR() {
-    const t = map?.transform, c = map.project(map.getCenter());
-    if (t?.isPointOnMapSurface && window.maplibregl?.Point) { let lo = 0, hi = 4000; for (let k = 0; k < 16; k++) { const m = (lo + hi) / 2; if (t.isPointOnMapSurface(new maplibregl.Point(c.x + m, c.y))) lo = m; else hi = m; } return lo; }
-    return 512 * 2 ** map.getZoom() / (2 * Math.PI) * Math.cos(map.getCenter().lat * Math.PI / 180);
+  /* 화면에서 지구본 원(가운데 x·y, 반지름 px). 12-16 저녁: 지도 가운데 점이 지구본 원의 가운데가 아닐 때가 있어(여백·위도) 테두리가 엇나가던 것.
+     가운데를 지나는 세로 줄의 지구본 구간 → 그 가운데 높이가 원의 가운데 높이, 그 높이의 가로 구간 → 가운데 x와 반지름 */
+  function globeC() {
+    const t = map?.transform, c = map.project(map.getCenter()), P = window.maplibregl?.Point;
+    const on = (x, y) => t.isPointOnMapSurface(new P(x, y));
+    if (t?.isPointOnMapSurface && P && on(c.x, c.y)) {
+      const edge = (dx, dy, x0, y0) => { let lo = 0, hi = 8000; for (let k = 0; k < 18; k++) { const m = (lo + hi) / 2; if (on(x0 + dx * m, y0 + dy * m)) lo = m; else hi = m; } return lo; };
+      const up = edge(0, -1, c.x, c.y), dn = edge(0, 1, c.x, c.y), cy = c.y + (dn - up) / 2;
+      const rt = edge(1, 0, c.x, cy), lf = edge(-1, 0, c.x, cy);
+      return { x: c.x + (rt - lf) / 2, y: cy, r: (rt + lf) / 2 };
+    }
+    return { x: c.x, y: c.y, r: 512 * 2 ** map.getZoom() / (2 * Math.PI) * Math.cos(map.getCenter().lat * Math.PI / 180) };
   }
   /* 6차 perf: 장소 자료 미리 받기(점에 마우스 올림·카드 줄 넘김·검색 결과·근처 장소). 한 번에 3곳까지, 받은 것은 loadPlace 가 기억해 다시 쓴다 */
   const warmQ = [], warmOn = new Set();
@@ -699,7 +707,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     const same = places.filter(x => x.id !== p.id && fitsAct(x) && x.lat != null).map(x => ({ x, d: km(x, p) })).filter(o => o.d <= 40).sort((m, n) => m.d - n.d).slice(0, 2);
     same.forEach(o => warm(o.x));   /* 6차 perf: 근처 같은 종목 장소 자료 미리 */
     same.forEach(o => mk('sport', `<i style="background:${ACT_COLOR[act.id] || '#a99cf5'}"></i><span>${esc(o.x.name)} <small>${o.d < 10 ? o.d.toFixed(1) : Math.round(o.d)}km</small></span>`, [o.x.lon, o.x.lat]));
-    import('./safety.js?v=20261216171217').then(m => m.safetyOf(p.id)).then(sf => {
+    import('./safety.js?v=20261216202621').then(m => m.safetyOf(p.id)).then(sf => {
       if (my !== req || state === 'globe' || chosen?.id !== p.id || !sf?.f?.length) return;
       const er = sf.f.filter(f => f.t === 'er' && f.lat != null).map(f => ({ f, d: km(f, p) })).sort((m, n) => m.d - n.d)[0];
       if (er) mk('er', `<i class="erdot"></i><span>${esc((er.f.e || er.f.n || '').replace(/ (Medical Centre|Hospital|Clinic).*$/, ''))} 응급 <small>${er.d < 10 ? er.d.toFixed(1) : Math.round(er.d)}km</small></span>`, [er.f.lon, er.f.lat]);
@@ -729,9 +737,10 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
         box.innerHTML = `${head(p)}<p class="hs-msg">${ico('info')}<span>고른 종목 중 이곳에서 할 수 있는 게 없어요.</span></p>${near.length ? `<p class="hs-lbl">가까운 장소</p><div class="hs-near">${near.map((o, k) => `<button data-near="${k}">${esc(o.x.name)}<small>${Math.round(o.d)}km</small></button>`).join('')}</div>` : ''}`;
         box.querySelectorAll('[data-near]').forEach(b => b.onclick = () => go(near[+b.dataset.near].x));
       } else
-      box.innerHTML = `${head(p)}<ul class="hs-multi">${ok.map(({ a, r: x, n }) => { const k = x.h ? keyItem(x.h) : null;
+      /* 12-16 저녁(사용자: 여러 종목 카드가 직관적이지 않음): 종목 줄을 이름 바로 아래로 올리고 소제목. 사진·시기·응급실은 그 아래 */
+      box.innerHTML = head(p).replace('<div class="hs-ph" data-ph></div>', () => `<section class="hs-mwrap"><p class="hs-lbl hs-mlbl">이 장소에서 하는 종목 ${ok.length}개</p><ul class="hs-multi">${ok.map(({ a, r: x, n }) => { const k = x.h ? keyItem(x.h) : null;
         return `<li><button data-pick="${n}" data-lv="${x.h && !x.blocked ? x.h.level : ''}" class="${a.id === act.id ? 'main' : ''}">${ico(a.icon)}<span class="mn">${esc(a.short)}</span><b>${esc(lvWord(a, x))}</b><small>${k && !x.blocked ? `<span>${esc(k.label)}</span> <span>${esc(fmtIt(k))}</span>` : x.blocked ? '등록 장소 아님' : ''}${x.best && !x.blocked ? ` · 최적 ${hhmm(x.best.from, x.data.offset)}–${hhmm(x.best.to, x.data.offset)}` : ''}</small>${ico('caret-right')}</button></li>`; }).join('')}</ul>
-        <p class="hs-lbl" style="margin-top:8px">줄을 누르면 그 종목만 자세히 봅니다</p>`;
+        <p class="hs-lbl hs-mhint">줄을 누르면 그 종목만 자세히 봅니다</p></section><div class="hs-ph" data-ph></div>`);
       box.querySelectorAll('[data-pick]').forEach(b => b.onclick = () => { const it = r.multi[+b.dataset.pick]; act = it.a; store.set('ac:homeAct', act.id); acts = [act, ...acts.filter(x => x.id !== act.id)]; drawActs(); history.replaceState({ home: 1 }, '', `#/map/p/${encodeURIComponent(p.id)}/${act.id}`); render(p, it.r, true); });
     } else if (r.err || r.none) box.innerHTML = `${head(p)}<p class="hs-msg">${r.err ? `자료를 받지 못했습니다. ${esc(r.err)} <button class="linkish" data-retry>다시 시도</button>` : '계산할 시간이 없습니다.'}</p>`;
     else if (r.blocked) {
@@ -823,9 +832,9 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
         <div class="ms-pc" aria-hidden="true">${M.map((v, m) => `<span class="${m === now ? 'now' : ''}">${v ?? '-'}</span>`).join('')}</div>
         <p class="ms-say" aria-live="polite"><span class="vh">월별 갈 만한 날 · 지난 5년간 기록${c.wave ? '' : ' · 날씨만'}</span></p></div>`;   // 12-15 P5: 달마다 % 숫자 줄 · D3: 위 시기 줄과 같은 설명은 화면에서 빼고 읽어 주기에만
       const sp2 = box.querySelector('.hs-seasonp'); if (sp2) sp2.insertAdjacentHTML('beforeend', html);   // 시기 판: 시기 줄 → 12달 막대 → % 줄
-      else (box.querySelector('.hs-days-wrap') || box.querySelector('.hs-days') || box.querySelector('.hs-head')).insertAdjacentHTML('afterend', html);   // 7일 → 8~16일 경향 → 12달 막대 순
+      else (box.querySelector('.hs-days-wrap') || box.querySelector('.hs-days') || box.querySelector('.hs-mwrap + .hs-ph') || box.querySelector('.hs-head')).insertAdjacentHTML('afterend', html);   // 7일 → 8~16일 경향 → 12달 막대 순
       const say = box.querySelector('.ms-say');
-      box.querySelectorAll('.ms [data-m]').forEach(bt => bt.onclick = e => { e.stopPropagation(); const m = +bt.dataset.m, v = M[m]; box.querySelectorAll('.ms .sel').forEach(x => x.classList.remove('sel')); bt.classList.add('sel'); sstOf(p.id).then(T => { say.innerHTML = `<b>${m + 1}월</b> · ${BAND_WORD[band(v)]} · 갈 만한 날 ${v ?? '-'}%${T?.[m] != null ? ` · 수온 ${T[m]}℃` : ''} <small>지난 5년간 기록</small>`; }); });
+      box.querySelectorAll('.ms [data-m]').forEach(bt => bt.onclick = e => { e.stopPropagation(); const m = +bt.dataset.m, v = M[m]; box.querySelectorAll('.ms .sel').forEach(x => x.classList.remove('sel')); bt.classList.add('sel'); sstOf(p.id).then(T => { say.innerHTML = monthSay(m, v, T?.[m]); }); });
       if (!wide() && stageNow >= 1) requestAnimationFrame(() => setStage(stageNow));
     });
     // 안전 한 줄(12-09): 가장 가까운 챔버(다이빙 종목) 또는 응급실 + 반경 50km 안 개수. 누르면 자세히 보기 '준비' 탭의 안전 묶음으로

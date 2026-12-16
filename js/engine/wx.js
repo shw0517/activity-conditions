@@ -1,6 +1,6 @@
 // 하루 기본 날씨(판정과 별개로 보여 주는 값): 하늘 모양·최고/최저 기온·비·눈·바람.
 // data 는 sources/openmeteo.js 가 돌려준 모양(times, offset, v.temp/wcode/cloud/rain/snow/wind).
-import { local } from './engine.js?v=20261216171217';
+import { local } from './engine.js?v=20261216202621';
 
 export const WX = {
   sun: { icon: 'sun', word: '맑음' },
@@ -60,6 +60,9 @@ export const wxTiles = (w, ico) => {
 export function extDays(data, skip = new Set()) {
   const e = data?.ext; if (!e?.t?.length) return [];
   const by = new Map();
+  /* 12-16 저녁: 시간별 자료 끝자락 날(판정 칸이 안 생기는 마지막 날)은 경향(6시간 간격)이 한두 칸뿐이라 빠지던 것 → 그날은 시간별 값으로 채운다 */
+  const hourly = new Map();
+  (data.times || []).forEach(ms => { if (ms < Date.now()) return; const L = local(ms, data.offset); if (!skip.has(L.key) && !hourly.has(L.key)) hourly.set(L.key, L); });
   e.t.forEach((_, k) => {
     const ms = e.t0Ms + k * e.dtMs, L = local(ms, data.offset);
     if (skip.has(L.key)) return;
@@ -70,12 +73,19 @@ export function extDays(data, skip = new Set()) {
     if (e.g?.[k] != null) d.g.push(e.g[k] / 10);
     if (e.c?.[k] != null) d.c.push(e.c[k]);
   });
-  return [...by.values()].filter(d => d.t.length >= 3).map(d => {
+  const list = [...by.values()].filter(d => d.t.length >= 3).map(d => {
     const tmax = Math.round(Math.max(...d.t)), tmin = Math.round(Math.min(...d.t)), cloud = avg(d.c), wind = d.w.length ? Math.max(...d.w) : 0, gust = d.g.length ? Math.max(...d.g) : 0;
     const kind = d.r >= 1 && tmax <= 1 ? 'snow' : d.r >= 1 ? 'rain' : cloud == null ? 'part' : cloud < 25 ? 'sun' : cloud < 70 ? 'part' : 'cloud';
     const trend = d.r >= 10 ? '비 많음' : gust >= 15 || wind >= 10 ? '바람 강함' : WX[kind].word;
     return { label: d.label, kind, ...WX[kind], trend, tmax, tmin, rain: Math.round(d.r * 10) / 10, wind: Math.round(wind), gust: Math.round(gust) };
-  }).slice(0, 10);
+  });
+  const have = new Set(list.map(d => d.label.key)), dn = L => Date.UTC(L.y, L.m - 1, L.d);
+  for (const [key, L] of hourly) {
+    if (have.has(key)) continue;
+    const w = dayWx(data, key); if (!w) continue;
+    list.push({ label: L, kind: w.kind, ...WX[w.kind], trend: w.word, tmax: w.tmax, tmin: w.tmin, rain: w.rain, wind: Math.round(w.wind), gust: 0 });
+  }
+  return list.sort((x, y) => dn(x.label) - dn(y.label)).slice(0, 10);
 }
 // 경향 칸 줄(카드·상세 공통)
 export function extStrip(data, days, ico) {

@@ -63,10 +63,12 @@ export function seasonHtml(c) {
     <div class="ms-pc" aria-hidden="true">${M.map((v, m) => `<span class="${m === now ? 'now' : ''}">${v ?? '-'}</span>`).join('')}</div>
     <p class="ms-say" aria-live="polite"><span class="vh">월별 갈 만한 날 · 지난 5년간 기록${c.wave ? '' : ' · 날씨만'}</span></p></div>`;   // 12-15 P5 % 숫자 줄 · D3 같은 설명은 읽어 주기에만
 }
+/* 12달 막대를 눌렀을 때 아래 한 줄. 12-16 저녁(사용자: 글씨가 이질감): 굵기·색을 시기 줄과 같게(달 굵게, 시기 낱말은 시기 색, 나머지 회색, 구분점 통일) */
+export const monthSay = (m, v, t) => `<b>${m + 1}월</b> <span class="ms-band" data-b="${band(v)}">${BAND_WORD[band(v)]}</span> · 갈 만한 날 ${v ?? '-'}%${t != null ? ` · 수온 ${t}℃` : ''} · 지난 5년간 기록`;
 export function wireSeason(root, c, id) {
   if (!root || !c) return;
   const M = months(c.bins), say = root.querySelector('.ms-say');
-  root.querySelectorAll('.ms [data-m]').forEach(bt => bt.onclick = e => { e.stopPropagation(); const m = +bt.dataset.m, v = M[m]; root.querySelectorAll('.ms .sel').forEach(x => x.classList.remove('sel')); bt.classList.add('sel'); sstOf(id).then(T => { if (say) say.innerHTML = `<b>${m + 1}월</b> · ${BAND_WORD[band(v)]} · 갈 만한 날 ${v ?? '-'}%${T?.[m] != null ? ` · 수온 ${T[m]}℃` : ''} <small>지난 5년간 기록</small>`; }); });
+  root.querySelectorAll('.ms [data-m]').forEach(bt => bt.onclick = e => { e.stopPropagation(); const m = +bt.dataset.m, v = M[m]; root.querySelectorAll('.ms .sel').forEach(x => x.classList.remove('sel')); bt.classList.add('sel'); sstOf(id).then(T => { if (say) say.innerHTML = monthSay(m, v, T?.[m]); }); });
 }
 
 // 반달 칸 이름: 0 → '1월 초'(1~15일), 1 → '1월 말'(16일~)

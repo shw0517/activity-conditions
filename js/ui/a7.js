@@ -1,10 +1,10 @@
 /* 7안(12-16 사용자 확정) 공유 부품: 지도 카드(home.js)와 자세히 보기(app.js)가 같은 마크업을 쓴다.
    정답 시안: reports/GONOGO 디자인 시안 3차/만져보기 묶음/a7 (a7.js · detail.js). 모양은 styles.css 맨 끝 '7안' 묶음(.a7 안쪽).
    판정 부품(DJI) · 날짜 7칸 · 15일 달력 · 판정 근거 두 줄 · 한눈에 칸 · 시간별 판 · 사진 넘기기 · 아래 바 · QR. */
-import { local, hhmm, agreement, farLabel } from '../engine/engine.js?v=20261216171217';
-import { dayWx, extDays } from '../engine/wx.js?v=20261216171217';
-import { skillInfo } from '../engine/skill.js?v=20261216171217';
-import { easyFeels, easyAction } from './easy.js?v=20261216171217';
+import { local, hhmm, agreement, farLabel } from '../engine/engine.js?v=20261216202621';
+import { dayWx, extDays } from '../engine/wx.js?v=20261216202621';
+import { skillInfo } from '../engine/skill.js?v=20261216202621';
+import { easyFeels, easyAction } from './easy.js?v=20261216202621';
 
 export const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 export const ic = (n, c) => `<i class="ph ph-${n}${c ? ` ${c}` : ''}" aria-hidden="true"></i>`;
@@ -111,12 +111,15 @@ export function calHtml(a, data, days, di, night, lock = false) {
       : `<div class="day past empty" aria-hidden="true"><span class="d num">${dt.getUTCDate()}</span></div>`);
   }
   const judged = days.map((_, k) => judgedCell(a, data, days, k, di, night, { wd: false, lock }));
-  const first = past.concat(judged).slice(0, 7), restJ = judged.slice(7 - past.length);
   const ext = extDays(data, new Set(days.map(d => d.label.key)));
+  /* 12-16 저녁(사용자): 판정 날 → 날씨만 날을 한 판에 요일 칸 그대로 이어 붙인다. 전엔 가운데 '여기부터 날씨만' 줄이 끼어 요일이 어긋나고 줄 끝이 비었다.
+     날씨만 첫 칸 왼쪽에 점선, 몇 일부터인지는 더보기 줄에 */
+  const seq = judged.concat(ext.map((x, k) => wonlyCell(x, false).replace('class="day wonly trend"', `class="day wonly trend${k === 0 ? ' wfirst' : ''}"`)));
+  const first = past.concat(seq).slice(0, 7), rest = seq.slice(7 - past.length);
   const last = ext.length ? ext[ext.length - 1].label : days[days.length - 1].label;
-  const more = restJ.join('') + (ext.length ? `<div class="cal-split">여기부터 날씨만</div>${ext.map(x => wonlyCell(x, false)).join('')}` : '');
   const open = di >= 7 - past.length;
-  return `<div class="cal">${head}${first.join('')}</div>${more ? `<details class="fold cal-more"${open ? ' open' : ''}><summary>더보기 · ${last.m}/${last.d}까지 ${ic('caret-down', 'fold-caret')}</summary><div class="cal">${more}</div></details>` : ''}`;
+  const from = ext.length && rest.length ? `<span class="cal-from">${ext[0].label.d}일부터 날씨만</span>` : '';   /* 번역이 토막마다 되도록 따로 감쌈, 앞 구분점은 css */
+  return `<div class="cal">${head}${first.join('')}</div>${rest.length ? `<details class="fold cal-more"${open ? ' open' : ''}><summary>더보기 · ${last.m}/${last.d}까지${from} ${ic('caret-down', 'fold-caret')}</summary><div class="cal">${rest.join('')}</div></details>` : ''}`;
 }
 
 /* ---------- 판정 근거: 관문마다 쉬운 판단 · 값과 세부 · 기준 ---------- */

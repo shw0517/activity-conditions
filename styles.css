@@ -5906,3 +5906,36 @@ body:has(.h2-welcome.in) .dock-fab { visibility: hidden; }
 .fx-poster:focus-visible { outline: 2px solid var(--fg); outline-offset: -4px; }
 .mapbox .map.small { position: relative; }
 .mapbox:has(.fx-poster) .map-ui, .skywrap:has(.fx-poster) .map-ui { display: none; }
+
+/* ===== 12-16 저녁 사용자 확인 고침 ===== */
+/* 날짜별 판정 더보기: 판정 날과 날씨만 날을 요일 칸 그대로 이어 붙임. 날씨만 첫 칸 왼쪽에 점선 */
+.a7d .cal .day.wfirst { position: relative; }
+.a7d .cal .day.wfirst::before { content: ""; position: absolute; left: -3px; top: 2px; bottom: 2px; border-left: 1px dashed var(--line-strong); }
+/* 구역 끝이 접는 줄(낱말 풀이·시간표 등)이면 아래 구역 여백을 빼서 줄 글이 위아래 선 가운데에 오게 */
+.a7d .a7s:has(> .folds:last-child), .a7d .a7s:has(> .hpanel:last-child > .folds:last-child) { padding-bottom: 0; }
+/* '쉽게' 보기에서도 펼친 시간표는 보이게(쉽게 보기의 [data-pane] 숨김이 접는 줄 안 표까지 숨기던 것) */
+.easy-on .row-fold > .fold-body > [data-pane] { display: block; }
+/* 챙길 것: 칸마다 아이콘 위, 이름 아래(7안 시안) */
+.a7d .inbox li { display: grid; justify-items: center; align-content: start; gap: 6px; text-align: center; padding: 12px 8px 10px; }
+.a7d .inbox li > .ph { font-size: 24px; color: var(--fg); }
+@media (min-width: 1100px) {
+  /* 시기 화면: PC는 넓게 두 칸(요약·월별 막대는 전체 폭) */
+  #app:has(#season) { max-width: 1200px; }
+  #season { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
+  #season > .sz-sum, #season > .sz-bars, #season > :not(.panel) { grid-column: 1 / -1; }
+  /* 활동 탭: 본문을 남은 폭 가운데로(오른쪽만 크게 비던 것) */
+  .s5a.is-pc .s5-main { margin: 0 auto; padding-left: 48px; padding-right: 48px; }
+  .s5a.is-pc.is-doc .s5-main { padding-left: 48px; }
+}
+/* 12달 막대 누른 줄: 12px 회색 한 가지, 달만 진하게, 시기 낱말은 시기 색(시기 줄과 같은 규칙) */
+.ms-say { font-size: 12px; color: var(--fg-3); line-height: 1.5; }
+.ms-say b { color: var(--fg); font-weight: 700; }
+.ms-say .ms-band { font-weight: 700; color: var(--fg-2); }
+.ms-say .ms-band[data-b="good"] { color: var(--ok); } .ms-say .ms-band[data-b="mid"] { color: var(--fair); } .ms-say .ms-band[data-b="low"] { color: var(--bad); }
+/* 여러 종목 카드: 종목 줄 묶음을 이름 바로 아래에 소제목과 함께 */
+.hs-mwrap { margin: 10px 0 12px; }
+.hs-mwrap .hs-mlbl { margin: 0 0 6px; font-size: 15px; font-weight: 700; color: var(--fg); }
+.hs-mwrap .hs-multi { margin: 0; }
+.hs-mwrap .hs-mhint { margin: 6px 0 0; }
+.a7d .cal-more > summary .cal-from { font-weight: 600; color: var(--fg-3); }
+.a7d .cal-more > summary .cal-from::before { content: "\00a0·\00a0"; }

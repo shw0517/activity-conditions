@@ -50,6 +50,11 @@ jobs:
           echo "WX_OUT=$RUNNER_TEMP/wxout" >> "$GITHUB_ENV"
           echo "WX_CACHE=$RUNNER_TEMP/wxcache" >> "$GITHUB_ENV"
           df -h "$RUNNER_TEMP" | tail -1; free -g | head -2
+      # 12-14~16 실행 대부분이 ECMWF 단계에서 '러너 종료 신호'로 죽음(메모리 F 5.5GB + C 1.1GB + 원자료). 스왑을 늘려 버티게 한다
+      - name: 메모리 여유(스왑 8GB 추가)
+        run: |
+          sudo fallocate -l 8G /wxswap && sudo chmod 600 /wxswap && sudo mkswap /wxswap >/dev/null && sudo swapon /wxswap || echo "스왑 추가 못 함"
+          free -g | head -3
       - name: 지난 실행 값(과거 48시간 칸·장소 고도) 되살리기
         uses: actions/cache/restore@v4
         with:
@@ -62,6 +67,14 @@ jobs:
           WX_SKIP_IF_DONE: ${{ github.event.inputs.force == '1' && '0' || '1' }}
           WX_EC_WORKERS: '2'   # 8이면 0.1° 조각을 한 번에 16개까지 메모리에 올려 러너가 죽음(12-08 두 번)
         run: python .github/wx/build.py ${{ github.event.inputs.run }}
+      # 12-16: 보관은 조각을 만든 바로 뒤에. 전엔 맨 끝(모든 단계 성공)에서만 저장해 뒤 단계가 죽으면 과거 칸 사슬이 끊겨
+      # 장소 화면 '지난 날' 칸이 비었다(12-14~16 실행 대부분이 러너 종료로 실패)
+      - name: 과거 칸 보관(다음 실행용)
+        if: always() && steps.build.outcome == 'success' && steps.build.outputs.skip != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/wxcache
+          key: wx-hist-${{ github.run_id }}
       - name: 8~16일 경향(GFS 168~384시간, 6시간 간격)
         if: steps.build.outputs.skip != 'true'
         continue-on-error: true
@@ -98,9 +111,3 @@ jobs:
             cat "$WX_OUT/verify_summary.json" 2>/dev/null; echo
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
-      - name: 과거 칸 보관(다음 실행용)
-        if: steps.build.outputs.skip != 'true' && success()
-        uses: actions/cache/save@v4
-        with:
-          path: ${{ runner.temp }}/wxcache
-          key: wx-hist-${{ github.run_id }}
