@@ -8,10 +8,10 @@ const T = s => (window.__tr || (x => x))(s);   // 확인 창·알림 창 글도 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const BOARDS = [['notice', '공지·업데이트', 'megaphone-simple'], ['free', '자유게시판', 'chats-circle'], ['trip', '장소 후기', 'map-pin-line'], ['feedback', '오류·피드백', 'bug-beetle']];
 export const BOARD_IDS = BOARDS.map(b => b[0]);
-const HINT = { free: '편하게 한 줄 남겨 주세요', trip: '언제 다녀왔는지, 그날 바람·파도·시야·하늘이 어땠는지, 다음 사람에게 줄 팁을 남겨 주세요', feedback: '틀린 정보나 불편한 점을 알려 주세요' };
-const EMPTY = { notice: '아직 공지가 없습니다.', free: '첫 글을 남겨 주세요. 한 줄이면 충분합니다.', trip: '다녀온 곳의 후기를 처음으로 남겨 주세요.', feedback: '첫 의견을 남겨 주세요. 한 줄이면 충분합니다.' };
-const INTRO = 'GONOGO는 여러분과 같이 채워가는 지도입니다. 나만의 혹은 내가 아는 포인트, 틀린 정보, 아이디어 어떤 것이든 편하게 공유해주시면 감사하겠습니다. 정보로 모은 포인트마다 사진이 부족합니다. 직접 찍은 사진을 보내주시면 그 장소에 성함(닉네임)과 함께 게시하겠습니다.';
-const ago = t => { const m = Math.round((Date.now() - t) / 60000); return m < 1 ? '방금' : m < 60 ? `${m}분 전` : m < 1440 ? `${Math.round(m / 60)}시간 전` : `${Math.round(m / 1440)}일 전`; };
+export const HINT = { free: '편하게 한 줄 남겨 주세요', trip: '언제 다녀왔는지, 그날 바람·파도·시야·하늘이 어땠는지, 다음 사람에게 줄 팁을 남겨 주세요', feedback: '틀린 정보나 불편한 점을 알려 주세요' };
+export const EMPTY = { notice: '아직 공지가 없습니다.', free: '첫 글을 남겨 주세요. 한 줄이면 충분합니다.', trip: '다녀온 곳의 후기를 처음으로 남겨 주세요.', feedback: '첫 의견을 남겨 주세요. 한 줄이면 충분합니다.' };
+export const INTRO = 'GONOGO는 여러분과 같이 채워가는 지도입니다. 나만의 혹은 내가 아는 포인트, 틀린 정보, 아이디어 어떤 것이든 편하게 공유해주시면 감사하겠습니다. 정보로 모은 포인트마다 사진이 부족합니다. 직접 찍은 사진을 보내주시면 그 장소에 성함(닉네임)과 함께 게시하겠습니다.';
+export const ago = t => { const m = Math.round((Date.now() - t) / 60000); return m < 1 ? '방금' : m < 60 ? `${m}분 전` : m < 1440 ? `${Math.round(m / 60)}시간 전` : `${Math.round(m / 1440)}일 전`; };
 // 기기 표시용 무작위 번호(브라우저에 저장). 서버는 이걸 그대로 믿지 않고 자기 쪽 값과 섞어 짧은 표시를 만든다
 const devId = () => { try { let d = localStorage.getItem('ac:dev'); if (!d) { d = crypto.randomUUID(); localStorage.setItem('ac:dev', d); } return d; } catch { return ''; } };
 
@@ -35,8 +35,8 @@ async function tsToken(box) {
 }
 
 // 종목 탭(12-11): 자유게시판·장소 후기는 글마다 종목 꼬리표. 위에 '전체 · 종목들' 탭으로 거른다(사람이 적을 땐 전체가, 많아지면 종목 탭이 쓸모)
-const ACT_BOARDS = ['free', 'trip'];
-const tgAct = { get: () => { try { return sessionStorage.getItem('ac:tgAct') || ''; } catch { return ''; } }, set: v => { try { sessionStorage.setItem('ac:tgAct', v); } catch { /* */ } } };
+export const ACT_BOARDS = ['free', 'trip'];
+export const tgAct = { get: () => { try { return sessionStorage.getItem('ac:tgAct') || ''; } catch { return ''; } }, set: v => { try { sessionStorage.setItem('ac:tgAct', v); } catch { /* */ } } };
 const actChips = (cur, counts, icon) => `<div class="tg-acts" role="tablist" aria-label="종목">${[['', '전체'], ['etc', '잡담'], ...ACTIVITIES.map(a => [a.id, a.short])].map(([id, n]) => `<button type="button" role="tab" data-tact="${id}" class="${id === cur ? 'on' : ''}${id && counts && !counts[id] ? ' zero' : ''}" aria-selected="${id === cur}">${esc(n)}${id && counts?.[id] ? `<small>${counts[id]}</small>` : ''}</button>`).join('')}</div>`;
 const actTag = id => { const a = activityById(id); return a ? `<em class="tg-act">${esc(a.short)}</em>` : ''; };
 const actName = id => (id === 'etc' ? '잡담' : activityById(id)?.short || '');
@@ -64,10 +64,10 @@ export function renderTogether(main, { icon, board = 'free', compact = false }) 
 export const openWrite = (main, { kind, board, icon, place, act, onDone }) => openForm(main, { kind, board: board === 'notice' ? 'free' : board, icon, place, act, onDone });
 
 // 글 제목: 첫 줄(길면 말줄임은 CSS가)
-const firstLine = t => String(t || '').split('\n').find(x => x.trim()) || '';
+export const firstLine = t => String(t || '').split('\n').find(x => x.trim()) || '';
 const titleOf = p => firstLine(p.body);
 // 보는 사람 언어와 글 언어가 다르고 번역해 둔 게 있으면 번역을 먼저 보여 준다(원문 보기로 되돌림)
-const shown = p => (p.tr && (p.lang || 'ko') !== (window.__lang || 'ko') ? p.tr : p.body);
+export const shown = p => (p.tr && (p.lang || 'ko') !== (window.__lang || 'ko') ? p.tr : p.body);
 async function load(main, board, icon) {
   const box = main.querySelector('.tg-list');
   let data;
@@ -89,7 +89,7 @@ function rowsInto(box, posts, icon, open, { place = true } = {}) {
 }
 
 // 글 하나 보기: 목록 자리에 펼친다(뒤로 → 목록)
-function showPost(main, p, board, icon, { onBack = null } = {}) {
+export function showPost(main, p, board, icon, { onBack = null } = {}) {
   const box = main.querySelector('.tg-list'), id = p.id;
   const split = text => { const lines = String(text || '').split('\n'), t = firstLine(text); return [t, lines.slice(lines.indexOf(t) + 1).join('\n').replace(/^\n+/, '')]; };
   const isTr = shown(p) !== p.body, [t, rest] = split(shown(p));
@@ -172,11 +172,11 @@ async function openForm(main, { kind, board, icon, place: givenPlace, act: given
   if (!tip && board === 'trip' && canLogin && !user) {   // 후기는 로그인한 사람만(가짜 후기 막기)
     f.innerHTML = `<h2>후기 쓰기</h2><p class="tg-note">후기는 로그인한 뒤에 쓸 수 있습니다. 가짜 후기를 막기 위해서입니다. 이메일은 공개되지 않습니다.</p><div class="tg-google"></div><div class="tg-row"><button type="button" class="linkish" data-cancel>닫기</button></div>`;
     f.querySelector('[data-cancel]').onclick = () => f.remove();
-    const hero0 = main.querySelector('.tg-hero, .rv-h'); if (hero0) hero0.after(f); else main.prepend(f);
+    const hero0 = main.querySelector('.tg-hero, .rv-h, .s5tg-fa'); if (hero0) hero0.after(f); else main.prepend(f);
     googleButton(f.querySelector('.tg-google'), { onDone: () => openForm(main, { kind, board, icon, place: givenPlace, act: givenAct, onDone }) });
     return;
   }
-  const hero = main.querySelector('.tg-hero, .rv-h'); if (hero) hero.after(f); else main.prepend(f);
+  const hero = main.querySelector('.tg-hero, .rv-h, .s5tg-fa'); if (hero) hero.after(f); else main.prepend(f);
   f.scrollIntoView?.({ block: 'start' });
   f.querySelector('textarea')?.focus();
   let act = givenAct || (ACT_BOARDS.includes(board) ? tgAct.get() : '') || '';

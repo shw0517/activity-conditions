@@ -24,6 +24,7 @@ import { droneGuideHtml, wireDroneGuide } from './ui/droneguide.js?v=20261216130
 import { pointCheck, SITE, forcedNote } from './engine/spotcheck.js?v=20261216130444';
 import { dayWx, wxCell, wxTiles, extCells, extDays } from './engine/wx.js?v=20261216130444';
 import { renderTogether, renderRules, BOARD_IDS, mountReviews } from './ui/together.js?v=20261216130444';
+import { renderTogether5 } from './ui/s5_together.js?v=20261216130444';
 import { renderAccount, renderMyActivity, openLoginModal, preloadLogin, me as meNow, syncPrefs, watchPrefs } from './ui/account.js?v=20261216130444';
 import { finishPendingAlert } from './ui/notify.js?v=20261216130444';
 import { mountBell, openPanel } from './ui/alerts.js?v=20261216130444';
@@ -705,10 +706,9 @@ function world(cont, country, actId) {
 }
 
 // 같이 만들기: 공지·업데이트 / 오류·피드백 / 제보하기 / 이용 규칙
-function togetherTab(sub) {
+function togetherTab(sub) {   /* 5차(12-16): 화면은 js/ui/s5_together.js (게시판 4 · 이용 규칙 · 정보 · 사진을 기다리는 곳) */
   frame('같이 만들기', '<div id="tg"></div>', { tab: 'together' });
-  const main = document.getElementById('tg');
-  if (sub === 'rules') renderRules(main); else if (sub === 'photos') renderWaiting(main, icon); else renderTogether(main, { icon, board: BOARD_IDS.includes(sub) ? sub : 'free' });
+  renderTogether5(document.getElementById('tg'), { icon, sub });
 }
 // 설정 탭(12-11): 로그인(선택)·계정·여권 국가·언어·화면 모드·판정 기준·알림. 로그인하고 돌아오면 누르려던 알림을 마저 걸고 그 장소로 돌아간다
 function myActivityTab(t) {   // 설정 → 내 활동(12-11): 내 후기·글 / 좋아요 누른 장소
