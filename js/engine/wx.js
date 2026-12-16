@@ -23,6 +23,7 @@ export function dayWx(data, key) {
   if (all.length < 6) return null;
   const pick = (k, ix = all) => ix.map(i => v[k]?.[i]);
   const temps = pick('temp').filter(x => x != null);
+  if (temps.length < 6) return null;   /* 기온이 거의 없는 날(지난 날 등)은 값 없음으로: 'null°'·지어낸 하늘 모양이 찍히던 것(12-16) */
   const rain = sum(pick('rain')), snow = sum(pick('snow')), codes = pick('wcode').filter(x => x != null);
   const cloud = avg(pick('cloud', day.length ? day : all));
   const fogH = codes.filter(c => c === 45 || c === 48).length;

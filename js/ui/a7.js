@@ -52,7 +52,7 @@ export function verdictCore({ a, data, days, di, h, weatherOnly = false, skillSe
   const scale = `<span class="scale" aria-label="판정 단계">${[0, 1, 2, 3].map(lv => `<span class="${!lock && lv === h.level ? `on ${VC[lv]}` : ''}">${esc(weatherOnly ? WO[lv] : vword(a, lv))}</span>`).join('')}</span>`;
   const head = lock ? band : `<div class="vd-r1">${scale}${skillSeg}</div>
     <div class="vd-w"><span class="t-verdict ${VC[h.level]}" data-b="word">${esc(verdictText(a, h.level, weatherOnly))}</span><span class="t-sub num">${esc(whenText(days, data, h))}</span></div>
-    ${k ? `<p class="vc-reason num"><span class="rz"><b>${esc(k.label)} ${esc(fmtIt(k))}</b></span>${lt ? ` <span class="rz">· ${esc(lt)}</span>` : ''}</p>` : ''}`;
+    ${k ? `<p class="vc-reason num"><span class="rz"><b><span>${esc(k.label)}</span> <span>${esc(fmtIt(k))}</span></b></span>${lt ? ` <span class="rz">· ${esc(lt)}</span>` : ''}</p>` : ''}`;
   const wet = w ? (w.snow >= 0.1 ? ['cloud-snow', `${w.snow}cm`, '하루 적설'] : ['drop', w.rain >= 0.1 ? `${w.rain}mm` : '없음', '하루 비']) : null;
   const wx = w ? `<div class="wx5 ico" role="group" aria-label="그날 하루 날씨">
       <div>${ic(w.icon)}<span class="v">${esc(w.word)}</span><span class="k">날씨</span></div>
@@ -129,9 +129,9 @@ export function gateInfo(a, p, data, h, day) {
     const w = g.items.reduce((x, y) => (y.level > x.level || (y.level === x.level && y.lim && !x.lim) ? y : x));
     const hit = it => feels.find(f => { const a1 = nk(f.k), b1 = nk(it.label); return a1 && b1 && (a1.includes(b1) || b1.includes(a1) || a1.slice(0, 2) === b1.slice(0, 2)); });
     const items = [w, ...g.items.filter(x => x !== w && x.lim && x.num != null)].slice(0, 2);
-    const easy = items.map(it => { const f = hit(it); return f ? [f.f[0], f.f[1]].filter(Boolean).join(', ') : ''; }).filter(Boolean);
+    const easy = items.map(it => { const f = hit(it); return f ? [f.f[0], f.f[1]].filter(Boolean).map(t => `<span>${esc(t)}</span>`).join(', ') : ''; }).filter(Boolean);   /* 6차: 쉬운 말 두 토막을 따로 감싼 html(다른 언어에서 토막마다 번역) */
     return { g, n: h.gates.indexOf(g) + 1, skip, icon: gIcon(g.name), name: g.name, lv: skip ? 1 : g.level, st: skip ? '참고' : ST[g.level], w, items,
-      easy: easy.length ? easy : [], val: items.map(it => { const v = String(it.value || ''), k = v.indexOf('('); return `<b>${esc(it.label)} ${esc(fmtIt(it))}</b>${k > 0 && v.length - k < 40 ? ` ${esc(v.slice(k))}` : ''}`; }), crit: items.map(it => limText(it, a) || critOf(it, a)).filter(Boolean) };
+      easy: easy.length ? easy : [], val: items.map(it => { const v = String(it.value || ''), k = v.indexOf('('), tail = k > 0 && v.length - k < 40 ? v.slice(k) : '', f = fmtIt(it), main = tail && f.endsWith(tail) ? f.slice(0, -tail.length) : f; return `<b><span>${esc(it.label)}</span> <span>${esc(main)}</span></b>${tail ? ` ${esc(tail)}` : ''}`; }), crit: items.map(it => limText(it, a) || critOf(it, a)).filter(Boolean) };
   });
 }
 /* 카드: 관문마다 두 줄. 구절(.c)은 inline-block 묶음이라 구절 사이에서만 줄이 바뀐다 */
@@ -139,7 +139,7 @@ const chunks = (arr, cls = '') => arr.map((t, i) => `<span class="c${i === 0 && 
 export function gates2Html(a, p, data, h, day) {
   const G = gateInfo(a, p, data, h, day);
   return `<div class="g2s">${G.map(x => `<div class="g2${x.skip ? ' skip' : ''}">${ic(x.icon)}<div class="g2t">
-    <div class="ln"><div class="in"><span class="c c0"><span class="gn">${esc(x.name)}</span> · <span class="gs ${VC[x.lv]}">${x.st}</span></span>${x.skip ? `<span class="c ge nd">${esc(h.gates[h.blockedAt].name)} 관문에서 막혀 참고만</span>` : chunks(x.easy.map(esc), 'ge nd').replace(/class="c"/g, 'class="c ge"')}</div></div>
+    <div class="ln"><div class="in"><span class="c c0"><span class="gn">${esc(x.name)}</span> · <span class="gs ${VC[x.lv]}">${x.st}</span></span>${x.skip ? `<span class="c ge nd">${esc(h.gates[h.blockedAt].name)} 관문에서 막혀 참고만</span>` : chunks(x.easy, 'ge nd').replace(/class="c"/g, 'class="c ge"')}</div></div>
     <div class="ln gv num"><div class="in">${chunks([x.val.join(' · '), ...x.crit.map(esc)], 'c0')}</div></div></div></div>`).join('')}</div>`;
 }
 /* 자세히: '한눈에' 칸 + 누르면 진한 4구간 막대와 기준선 */
@@ -157,17 +157,17 @@ export function glanceHtml(a, p, data, h, day) {
   const G = gateInfo(a, p, data, h, day);
   const cells = G.map((x, i) => `<button type="button" class="gc${G.length % 2 && i === G.length - 1 ? ' wide' : ''}" data-g="${i}" aria-expanded="false">
     <span class="gt">${ic(x.icon)}${x.n} ${esc(x.name)} <b class="${VC[x.lv]}">${x.st}</b></span>
-    ${x.skip ? `<span class="gs">${esc(h.gates[h.blockedAt].name)} 관문에서 막혀 판정에 쓰지 않았습니다.</span>` : x.easy.length ? `<span class="ge ${VC[x.lv]}">${esc(x.easy[0])}</span>${x.easy[1] ? `<span class="gs">${esc(x.easy[1])}</span>` : ''}` : ''}
+    ${x.skip ? `<span class="gs">${esc(h.gates[h.blockedAt].name)} 관문에서 막혀 판정에 쓰지 않았습니다.</span>` : x.easy.length ? `<span class="ge ${VC[x.lv]}">${x.easy[0]}</span>${x.easy[1] ? `<span class="gs">${x.easy[1]}</span>` : ''}` : ''}
     <span class="gv num">${x.val.map(v => `<span class="c">${v}</span>`).join('<span class="c"> · </span>')}</span>
     ${x.crit.length ? `<span class="gk t-small">${x.crit.map(c => `<span class="c">${esc(c)}</span>`).join(' · ')}</span>` : ''}${ic('caret-down', 'cv')}</button>`).join('');
-  const det = G.map((x, i) => `<div class="gd" data-gd="${i}"><div class="gd-h">${x.n} ${esc(x.name)} <span class="${VC[x.lv]}">${x.st}</span>${x.easy.length ? `<span class="t-small">${esc(x.easy.join(' · '))}</span>` : ''}</div>
+  const det = G.map((x, i) => `<div class="gd" data-gd="${i}"><div class="gd-h">${x.n} ${esc(x.name)} <span class="${VC[x.lv]}">${x.st}</span>${x.easy.length ? `<span class="t-small">${x.easy.join(' · ')}</span>` : ''}</div>
     ${x.skip ? `<p class="t-sub">${esc(h.gates[h.blockedAt].name)} 관문에서 막혀 판정에 쓰지 않았습니다.</p>` : ''}
     ${x.items.map(it => gbar(it, a)).join('')}
     <div class="kv">${x.g.items.map(it => `<span class="k">${esc(it.label)}</span><span class="v"><b class="${VC[it.level]}">${esc(it.value)}</b> <small>${esc(it.effect || '')}</small></span>`).join('')}</div></div>`).join('');
   return `<div class="glance">${cells}</div><div class="gds">${det}</div>`;
 }
 /* 왜? 한 줄 */
-export function whyLine(a, h) { const k = keyItem(h); if (!k) return ''; const lt = limText(k, a); return `<p class="why-line num"><span>왜?</span> <b>${esc(k.label)} ${esc(fmtIt(k))}</b>${lt ? ` <span>· ${esc(lt)}</span>` : ''} <span>· 칸을 누르면 막대와 숫자 풀이가 열립니다</span></p>`; }
+export function whyLine(a, h) { const k = keyItem(h); if (!k) return ''; const lt = limText(k, a); return `<p class="why-line num"><span>왜?</span> <b><span>${esc(k.label)}</span> <span>${esc(fmtIt(k))}</span></b>${lt ? ` <span>· ${esc(lt)}</span>` : ''} <span>· 칸을 누르면 막대와 숫자 풀이가 열립니다</span></p>`; }
 export function sayLine(a, h, best, data) {
   const t = best && best.level < 3 ? `${hhmm(best.from, data.offset)}~${hhmm(best.to, data.offset)}` : null;
   try { return esc(easyAction(a, Math.max(0, Math.min(3, h.level)), t)); } catch { return ''; }
@@ -185,14 +185,16 @@ export function hourRow(a, data, day, hi) {
 }
 export function hourPick(a, data, h) {
   const L = local(h.ms, data.offset), blk = h.blockedAt === 0;
-  const parts = h.gates.map(g => g.items.length ? g.items.reduce((x, y) => (y.level > x.level ? y : x)) : null).filter(Boolean).slice(0, 4).map(it => `${esc(it.label)} ${esc(fmtIt(it))}`);
+  const parts = h.gates.map(g => g.items.length ? g.items.reduce((x, y) => (y.level > x.level ? y : x)) : null).filter(Boolean).slice(0, 4).map(it => `<span>${esc(it.label)}</span> <span>${esc(fmtIt(it))}</span>`);   /* 6차: 이름과 값을 따로 감싸 다른 언어에서 따로 번역 */
   return `<b>${String(L.h).padStart(2, '0')}시 </b>${blk ? `<b class="v-bad">${esc(h.gates[0].name)} 관문에서 막힘</b>` : `<b class="${VC[h.level]}">${esc(a.verdicts[h.level])}</b>`}${parts.map(x => ` <span>· ${x}</span>`).join('')}`;
 }
 export const hourLegend = a => `<div class="legend">${a.verdicts.map((w, k) => `<span><i style="background:var(--${['ok', 'fair', 'warn', 'bad'][k]})"></i>${esc(w)}</span>`).join('')}<span><i class="blk"></i>${esc(a.gates[0].name)} 관문에서 막힘</span></div>`;
 
 /* ---------- 사진: 폰 = 큰 사진 한 장 넘기기 · PC = 큰 1 + 작은 n ---------- */
 const who = a => esc(String(a || '').replace(/^ⓒ?\s*/, ''));
-export const credit = ph => (!ph ? '' : `${esc(ph.caption || '')}${ph.caption ? ' · ' : ''}${/unsplash/i.test(ph.license || '') ? `${who(ph.author)} / Unsplash` : /pixabay/i.test(ph.license || '') ? `${who(ph.author)} / Pixabay` : `${who(ph.author)}${ph.license ? ` · ${esc(ph.license)}` : ''}`}`);
+/* 6차: 설명·찍은 사람·사용 조건을 조각마다 감싼다(한 덩어리면 이름 하나 때문에 다른 언어에서 줄 전체가 한국어로 남았다) */
+const whoH = a => { const w = who(a), m = w.match(/^(한국관광공사 포토코리아)-(.+)$/); return m ? `<span>${m[1]}</span>-<span>${m[2]}</span>` : `<span>${w}</span>`; };
+export const credit = ph => (!ph ? '' : `${ph.caption ? `<span>${esc(ph.caption)}</span> · ` : ''}${/unsplash/i.test(ph.license || '') ? `${whoH(ph.author)} / Unsplash` : /pixabay/i.test(ph.license || '') ? `${whoH(ph.author)} / Pixabay` : `${whoH(ph.author)}${ph.license ? ` · <span>${esc(ph.license)}</span>` : ''}`}`);
 const fpos = x => (x?.focus ? ` style="object-position:${esc(x.focus)}"` : '');
 export function photosPhone(m, ask = '') {
   const ph = m?.photos || []; if (!ph.length) return ask ? `<div class="credit-row only-ask">${ask}</div>` : '';

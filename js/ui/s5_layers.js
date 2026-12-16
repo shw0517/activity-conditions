@@ -67,7 +67,7 @@ export async function mountLayers(root, { initial, loadPlace, fits, nowAndBest, 
 
   // ---------- 누른 자리 카드: PC = 지도 말풍선(핀 옆), 폰 = 목록 줄 위 작은 카드 ----------
   const kindOf = p => (p.acts || []).map(id => { const a = activityById(id); const sp = a && sectionsOf(a.id).find(x => x.id === 'spots'); return sp ? sp.name.replace(/^추천 /, '') : null; }).filter(Boolean);
-  const coord = p => `${p.lat >= 0 ? '북위' : '남위'} ${Math.abs(p.lat).toFixed(3)}, ${p.lon >= 0 ? '동경' : '서경'} ${Math.abs(p.lon).toFixed(3)}`;
+  const coord = p => `<span>${p.lat >= 0 ? '북위' : '남위'} ${Math.abs(p.lat).toFixed(3)}°</span>, <span>${p.lon >= 0 ? '동경' : '서경'} ${Math.abs(p.lon).toFixed(3)}°</span>`;   /* 6차: 따로 감싸 번역이 섞이지 않게 */
   const card = $('#lycard');
   const closeCard = () => { card.hidden = true; card.innerHTML = ''; selId = null; markSel(); m?.clearPick(); };
   const bubble = (lngLat, html) => {
@@ -89,7 +89,7 @@ export async function mountLayers(root, { initial, loadPlace, fits, nowAndBest, 
     const kinds = p.custom ? [] : [...new Set(kindOf(p))];
     const href = `#/place/${encodeURIComponent(p.id)}`;
     selId = p.custom ? null : p.id; markSel();
-    const head = sea => `<div class="lyc-h"><p class="nm"><b>${esc(p.custom ? (sea == null ? '고른 지점' : sea ? '바다 지점' : '육지 지점') : p.name)}</b><small>${esc(coord(p))}</small></p>${kinds.length ? `<span class="lyc-k">${kinds.map(k => `<span>${esc(k)}</span>`).join('')}</span>` : ''}</div>`;
+    const head = sea => `<div class="lyc-h"><p class="nm"><b>${esc(p.custom ? (sea == null ? '고른 지점' : sea ? '바다 지점' : '육지 지점') : p.name)}</b><small>${coord(p)}</small></p>${kinds.length ? `<span class="lyc-k">${kinds.map(k => `<span>${esc(k)}</span>`).join('')}</span>` : ''}</div>`;
     const b = bubble([p.lon, p.lat], head(null) + `<div class="lyc-b"><div class="skel"><span></span></div></div>`);
     curPick = at ? p : null;
     try {
@@ -165,7 +165,7 @@ export async function mountLayers(root, { initial, loadPlace, fits, nowAndBest, 
     const v = valueOf(p), acts = (p.acts || []).map(a => activityById(a)?.short).filter(Boolean).join('·');
     const vv = !v ? '' : v.wait ? '<span class="vv"><small>계산 중</small></span>' : v.none ? '<span class="vv"><small>자료 없음</small></span>'
       : `<span class="vv"><b>${esc(v.big)}</b><small${v.lv != null ? ` data-lv="${v.lv}" class="w"` : ''}>${esc(v.word)}</small></span>`;
-    return `<li><button type="button" class="lys-pr${selId === p.id ? ' on' : ''}" data-pid="${esc(p.id)}"><i class="mk"${v?.mark ? ` style="background:${v.mark}"` : ''}></i><span class="nm"><b>${esc(p.name)}${mine ? ' ' + icon('star') : ''}</b><small>${esc([p.area || p.region, acts].filter(Boolean).join(' · '))}</small></span>${vv}</button></li>`;
+    return `<li><button type="button" class="lys-pr${selId === p.id ? ' on' : ''}" data-pid="${esc(p.id)}"><i class="mk"${v?.mark ? ` style="background:${v.mark}"` : ''}></i><span class="nm"><b>${esc(p.name)}${mine ? ' ' + icon('star') : ''}</b><small>${[p.area || p.region, acts].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join(' · ')}</small></span>${vv}</button></li>`;
   };
   function drawList() {
     if (!m) return;

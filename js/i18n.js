@@ -67,6 +67,10 @@
       const nums = []; const key = k.replace(/-?\d+(?:[.,:]\d+)*/g, d => `{${nums.push(d) - 1}}`);
       const t = X[key]; if (t != null) out = t.replace(/\{(\d+)\}/g, (_, i) => nums[+i] ?? '');
     }
+    if (out == null) {   /* 6차: 앞뒤 기호를 뗀 가운데 글을 틀·숫자 규칙까지 다 써서 다시('· 돌풍 9.8m/s', '(약 1.5km)', '15일 ›') */
+      const m = k.match(/^([\s·,:;/()\-–~›]*)([\s\S]*?)([\s·,:;/()\-–~.›]*)$/);
+      if (m && (m[1] || m[3]) && m[2] && m[2] !== k) { const t = tr(m[2], false); if (!HANG.test(t)) out = m[1] + t + m[3]; }
+    }
     if (out == null && /[.!?] \S/.test(k)) {   // 여러 문장을 이어 붙인 설명: 문장마다
       const parts = k.split(/(?<=[.!?])\s+(?=\S)/).map(x => tr(x, false));
       if (parts.length > 1 && parts.every(x => !HANG.test(x))) out = parts.join(' ');
@@ -75,9 +79,21 @@
       const m = k.match(/^(.*[^\s가-힣·,()])\s+([가-힣][\s\S]*)$/) || k.match(/^([가-힣][\s\S]*?)\s+([^\s가-힣][^가-힣]*)$/);
       if (m) { const a2 = tr(m[1], false), b2 = tr(m[2], false); if (!HANG.test(a2 + b2)) out = `${a2} ${b2}`; }
     }
-    if (out == null && / · |, /.test(k)) {   // '구름 99% · 보통' 처럼 이어 붙인 글은 조각마다
-      const sep = k.includes(' · ') ? ' · ' : ', ', parts = k.split(sep).map(x => tr(x, false));
-      if (parts.every(x => !HANG.test(x))) out = parts.join(sep);
+    if (out == null && /·|, /.test(k)) {   // '구름 99% · 보통' 처럼 이어 붙인 글은 조각마다(6차: 띄어 쓰지 않은 '낚시·스쿠버'도)
+      for (const sep of [' · ', ', ', '·']) {
+        if (!k.includes(sep)) continue;
+        const raw = k.split(sep), parts = raw.map(x => tr(x, false));
+        if (parts.every(x => !HANG.test(x))) { out = parts.join(sep); break; }
+        if (raw.length > 2 && raw.length <= 8 && k.length <= 160) {   /* 6차: 이름 안에 구분점이 든 조각('지역 · 구역' 한 덩어리 + ' · 나라')은 이웃 조각을 묶어 긴 것부터 */
+          const res = []; let i = 0;
+          while (i < raw.length) {
+            let j = raw.length;
+            for (; j > i; j--) { if (j - i === raw.length) continue; const t = j - i === 1 ? parts[i] : tr(raw.slice(i, j).join(sep), false); if (!HANG.test(t)) { res.push(t); break; } }
+            if (j === i) break; i = j;
+          }
+          if (i === raw.length) { out = res.join(sep); break; }
+        }
+      }
     }
     if (out == null) { if (top) missing.add(k.replace(/-?\d+(?:[.,:]\d+)*/g, d => `\u0001${d}\u0002`)); out = k; }
     if (out !== k) out = one(out);

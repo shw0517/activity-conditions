@@ -483,7 +483,7 @@ async function compareView() {
   const cell = (r, f) => (r.err ? '<span class="muted">자료 없음</span>' : r.noSea ? '<span class="muted">바다 아님</span>' : r.none ? '-' : f(r));
   const rows = [
     ['지금', r => { const n = r.now || r.h; return `${badge(n.level, a.verdicts[n.level].split(' ')[1])}<small>${local(n.ms, r.data.offset).h}시</small>`; }],
-    ['결정적 숫자', r => { const k = keyItem(r.now || r.h); return k ? `<b>${esc(k.label)} ${esc(fmtIt(k))}</b><small>${esc(limText(k, a))}</small>` : '-'; }],
+    ['결정적 숫자', r => { const k = keyItem(r.now || r.h); return k ? `<b><span>${esc(k.label)}</span> <span>${esc(fmtIt(k))}</span></b><small>${esc(limText(k, a))}</small>` : '-'; }],
     ['오늘 최적', r => (r.best.level >= 3 ? '<span class="muted">계속 나쁨</span>' : `${badge(r.best.level, a.verdicts[r.best.level].split(' ')[1])}<small>${hhmm(r.best.from, r.data.offset)}–${hhmm(r.best.to, r.data.offset)}</small>`)],
     ['7일', r => `<span class="cmp-days">${r.days.slice(0, 7).map(d => `<i data-lv="${d.best.level}" title="${d.label.m}/${d.label.d} ${a.verdicts[d.best.level]}"></i>`).join('')}</span>`],
     ...a.charts.slice(0, 4).map(c => [c.label, r => { const x = r.data.v[c.key]?.[(r.now || r.h).i]; return x == null ? '-' : `<b>${fmtN(c.key === 'vis' ? x / 1000 : x)}</b><small>${c.key === 'vis' ? 'km' : esc(c.unit)}</small>`; }]),
@@ -1245,7 +1245,7 @@ function topBlock(a, data, days, di, hi, { place = null, weatherOnly = false, lo
 
       <section class="panel profile">
         <div class="panel-h" style="padding:0"><h2>시간별 판정</h2><small>막대를 누르면 그 시간 기준으로 바뀝니다</small></div>
-        <div class="hr-now" data-lv="${h.level}"><b>${local(h.ms, data.offset).h}시</b><span>${esc(a.verdicts[h.level])}</span><small>${h.gates.map(g => g.items?.[0] ? `<span>${esc(g.items[0].label)} ${esc(g.items[0].value)}</span>` : '').filter(Boolean).slice(0, 3).join('<i> · </i>')}</small></div>
+        <div class="hr-now" data-lv="${h.level}"><b>${local(h.ms, data.offset).h}시</b><span>${esc(a.verdicts[h.level])}</span><small>${h.gates.map(g => g.items?.[0] ? `<span><span>${esc(g.items[0].label)}</span> <span>${esc(g.items[0].value)}</span></span>` : '').filter(Boolean).slice(0, 3).join('<i> · </i>')}</small></div>
         <div class="bars" style="--n:${day.hours.length}">${day.hours.map((x, k) => `
           <button class="hr ${k === hi ? 'on' : ''} ${x.ms + 3600e3 < Date.now() ? 'past' : ''}" data-hr="${k}" data-lv="${x.level}" ${x.blockedAt === 0 ? 'data-block="1"' : ''}
             aria-label="${local(x.ms, data.offset).h}시 ${a.verdicts[x.level]}"></button>`).join('')}</div>
@@ -1258,7 +1258,11 @@ function topBlock(a, data, days, di, hi, { place = null, weatherOnly = false, lo
 }
 
 async function detail(pid, aid, o = {}) {
-  const p = placeById(pid), a = activityById(aid);
+  const p = placeById(pid); let a = activityById(aid);
+  if (p && !p.custom && p.acts?.length && !(a && fits(a, p))) {   /* 6차: 이 장소 종목이 아닌 주소(스쿠버 장소인데 /hike 등)는 이 장소 첫 종목으로 고쳐 연다 */
+    const fa = firstAct(p);
+    if (fa && fa.id !== a?.id) { a = fa; const h = `#/detail/${encodeURIComponent(p.id)}/${fa.id}`; curRoute = h; syncUrl(h, o.t3 ? { t3: o.t3 } : {}); if (HSTACK.length) HSTACK[HSTACK.length - 1] = h; }
+  }
   if (!p || !a) return (location.hash = '#/choose');
   // ← : 이 창에서 처음 연 화면이면(검색·공유 링크로 바로 들어옴) 지도로, 앱 안에서 왔으면 뒤로(frame 이 history.back)(12-15)
   const backTo = NAVS <= 1 ? `#/map/p/${encodeURIComponent(p.id)}/${a.id}` : `#/place/${encodeURIComponent(p.id)}`;
@@ -2296,8 +2300,10 @@ document.addEventListener('click', e => {
 const HSTACK = [window.__hash() || '#/'];
 const navDir = () => { const h = window.__hash() || '#/'; if (HSTACK.length > 1 && HSTACK[HSTACK.length - 2] === h) { HSTACK.pop(); return 'back'; } HSTACK.push(h); if (HSTACK.length > 60) HSTACK.shift(); return 'fwd'; };
 // # 주소가 바뀌거나(hashchange) 뒤로·앞으로(popstate, /p/<id>/ 끼리는 # 이 없어 hashchange 가 안 온다). 같은 이동에 둘 다 오면 한 번만
+let lastNavT = 0;
 function onNav() {
-  const k = navKey(); if (k === lastNavKey) return; lastNavKey = k;
+  /* 6차: 같은 이동에 hashchange·popstate 가 둘 다 오는 것만 거른다(0.4초 안의 같은 주소). 전에는 주소만 비교해서, 지구본이 pushState 로 카드를 연 뒤 '뒤로'로 처음 주소(#/map)에 돌아오면 같은 주소라 화면을 안 바꿔 카드가 남았다 */
+  const k = navKey(), now = performance.now(); if (k === lastNavKey && now - lastNavT < 400) return; lastNavKey = k; lastNavT = now;
   document.documentElement.dataset.nav = navDir();
   const inHome = HOME && /^#\/map(\/(p|a)\/|$)/.test(window.__hash()) && document.body.contains(HOME.el);
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;

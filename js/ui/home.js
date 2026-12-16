@@ -6,7 +6,7 @@ import { notifyHtml, wireNotify, bellBtn, wantLine, alertHintOnce } from './noti
 import { dayWx, wxCell, extCells } from '../engine/wx.js?v=20261216164342';
 import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261216164342';
 import { SKILLS, skillOf, setSkill, skillInfo, criteriaRows } from '../engine/skill.js?v=20261216164342';
-import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261216164342';
+import { ACT_COLOR, MULTI_COLOR, tileWait } from './map.js?v=20261216164342';
 import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261216164342';
 import { mediaOf, photoStrip, wirePhotos, askHtml, wireAsk } from './placemedia.js?v=20261216164342';
 import { ACTIVITIES, activityById } from '../activities/index.js?v=20261216164342';
@@ -409,6 +409,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     map = new maplibregl.Map({ container: $('#h2map'), style: STYLE, fadeDuration: 0,   // 그림 핀(안전 시설)이 돌릴 때 흐려졌다 나타나는 잔상 없앰
       center: [initial?.place?.lon ?? 127.5, initial?.place ? initial.place.lat : 24], zoom: initial?.place ? 9 : homeZ(), minZoom: HOME_Z - 0.05, attributionControl: { compact: true }, maxPitch: 70 });
     $('#h2map').__map = map;   // 점검용
+    tileWait(map, $('#h2map'));   /* 6차: 확대한 곳 타일이 늦으면 '지도 불러오는 중' */
     map.getContainer().addEventListener('click', e => { const b = e.target.closest('.maplibregl-ctrl-attrib'); if (b && !e.target.closest('a')) b.classList.toggle('user-open');   /* 5차 13: 출처 한 줄 글을 누르면 다 펼침(단추 없음) */ });
     map.on('style.load', () => {
       try { map.setProjection({ type: 'globe' }); } catch { /* 평면 */ }
@@ -541,8 +542,11 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     return snap || { id: `pt:${p0.lat.toFixed(4)},${p0.lon.toFixed(4)}`, lat: p0.lat, lon: p0.lon, name: p0.name || '고른 지점', area: p0.area || `${p0.lat.toFixed(3)}, ${p0.lon.toFixed(3)}`, custom: true };
   }
   // 주소에 남겨 뒤로가기·새로고침이 같은 곳으로 오게 한다
+  /* 6차: 주소의 종목 = 이 장소가 실제로 판정하는 종목(고른 칩이 이 장소 종목이 아니면 고른 칩 중 맞는 것 → 이 장소 첫 종목). 전에는 칩 종목이 그대로 남아 등산 장소가 /diving 이었다 */
+  const urlAct = p => { const reg = !!(p?.id && !String(p.id).startsWith('pt:') && p.acts?.length); if (!reg || fitsOne0(act, p)) return act.id; return (acts.find(a => fitsOne0(a, p)) || ACTIVITIES.find(a => fitsOne0(a, p)) || act).id; };
+  const fixUrl = p => { if (state !== 'place' || chosen?.id !== p?.id) return; const h = `#/map/p/${encodeURIComponent(p.id)}/${urlAct(p)}`; if (location.hash.startsWith('#/map/p/') && location.hash !== h) history.replaceState(history.state || { home: 1 }, '', h); };
   function go(p0) {
-    const p = placeOf(p0), h = `#/map/p/${encodeURIComponent(p.id)}/${act.id}`;
+    const p = placeOf(p0), h = `#/map/p/${encodeURIComponent(p.id)}/${urlAct(p)}`;
     if (p.custom && p.name && p.name !== '고른 지점') try { sessionStorage.setItem(`ac:ptname:${p.id}`, JSON.stringify({ name: p.name, area: p.area })); } catch { /* */ }
     if (state === 'globe') history.pushState({ home: 1 }, '', h); else history.replaceState({ home: 1 }, '', h);
     show(p, state === 'globe' ? 'fly' : 'hop');
@@ -652,6 +656,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
   }
   function render(p, r, single = false) {
     const box = $('#h2sheet');
+    fixUrl(p);
     drawn = { p, r, single, w: wide() };
     setDock(p, null);
     if (r.statusOnly) {   // 제한구역·중단 등: 판정은 없어도 상세(사진·이야기·날씨 값)로 가는 길은 다른 장소와 똑같이(12-11)
@@ -665,13 +670,13 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
       const reg = !!(p.id && !String(p.id).startsWith('pt:') && p.acts?.length);   // 등록 포인트는 등록된 종목만(날씨로 될 것 같아도 근거 없는 종목은 빼기)
       const ok = r.multi.map((m, n) => ({ ...m, n })).filter(({ a, r: x }) => !x.blocked && !x.noSea && !x.none && !x.err && (!reg || fitsOne(a, p)));
       // 여기서 되는 종목이 하나뿐이면 목록 없이 바로 그 종목 판정 카드(뒤로는 지구본으로)
-      if (ok.length === 1) { const it = ok[0]; act = it.a; store.set('ac:homeAct', act.id); acts = [act, ...acts.filter(x => x.id !== act.id)]; drawActs(); return render(p, it.r); }
+      if (ok.length === 1) { const it = ok[0]; act = it.a; store.set('ac:homeAct', act.id); acts = [act, ...acts.filter(x => x.id !== act.id)]; drawActs(); fixUrl(p); return render(p, it.r); }
       if (!ok.length) { const near = places.filter(fitsAny).map(x => ({ x, d: km(x, p) })).sort((m, n) => m.d - n.d).slice(0, 3);
         box.innerHTML = `${head(p)}<p class="hs-msg">${ico('info')}<span>고른 종목 중 이곳에서 할 수 있는 게 없어요.</span></p>${near.length ? `<p class="hs-lbl">가까운 장소</p><div class="hs-near">${near.map((o, k) => `<button data-near="${k}">${esc(o.x.name)}<small>${Math.round(o.d)}km</small></button>`).join('')}</div>` : ''}`;
         box.querySelectorAll('[data-near]').forEach(b => b.onclick = () => go(near[+b.dataset.near].x));
       } else
       box.innerHTML = `${head(p)}<ul class="hs-multi">${ok.map(({ a, r: x, n }) => { const k = x.h ? keyItem(x.h) : null;
-        return `<li><button data-pick="${n}" data-lv="${x.h && !x.blocked ? x.h.level : ''}" class="${a.id === act.id ? 'main' : ''}">${ico(a.icon)}<span class="mn">${esc(a.short)}</span><b>${esc(lvWord(a, x))}</b><small>${k && !x.blocked ? `${esc(k.label)} ${esc(fmtIt(k))}` : x.blocked ? '등록 장소 아님' : ''}${x.best && !x.blocked ? ` · 최적 ${hhmm(x.best.from, x.data.offset)}–${hhmm(x.best.to, x.data.offset)}` : ''}</small>${ico('caret-right')}</button></li>`; }).join('')}</ul>
+        return `<li><button data-pick="${n}" data-lv="${x.h && !x.blocked ? x.h.level : ''}" class="${a.id === act.id ? 'main' : ''}">${ico(a.icon)}<span class="mn">${esc(a.short)}</span><b>${esc(lvWord(a, x))}</b><small>${k && !x.blocked ? `<span>${esc(k.label)}</span> <span>${esc(fmtIt(k))}</span>` : x.blocked ? '등록 장소 아님' : ''}${x.best && !x.blocked ? ` · 최적 ${hhmm(x.best.from, x.data.offset)}–${hhmm(x.best.to, x.data.offset)}` : ''}</small>${ico('caret-right')}</button></li>`; }).join('')}</ul>
         <p class="hs-lbl" style="margin-top:8px">줄을 누르면 그 종목만 자세히 봅니다</p>`;
       box.querySelectorAll('[data-pick]').forEach(b => b.onclick = () => { const it = r.multi[+b.dataset.pick]; act = it.a; store.set('ac:homeAct', act.id); acts = [act, ...acts.filter(x => x.id !== act.id)]; drawActs(); history.replaceState({ home: 1 }, '', `#/map/p/${encodeURIComponent(p.id)}/${act.id}`); render(p, it.r, true); });
     } else if (r.err || r.none) box.innerHTML = `${head(p)}<p class="hs-msg">${r.err ? `자료를 받지 못했습니다. ${esc(r.err)} <button class="linkish" data-retry>다시 시도</button>` : '계산할 시간이 없습니다.'}</p>`;
@@ -694,7 +699,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
       const pickH = k => { if (k === 0) return { h: r.h, best: r.best }; const d = days[k], b = d.best; return { h: d.hours.find(x => x.ms === b.from) || d.hours[0], best: b }; };
       const seg = () => (criteriaRows(act).some(x => x.scaled) ? `<span class="seg" role="radiogroup" aria-label="판정 기준">${SKILLS.map(sk => `<button type="button" role="radio" data-cskill="${sk.id}" aria-checked="${skillOf(act.id) === sk.id}" class="${skillOf(act.id) === sk.id ? 'on' : ''}">${sk.name}</button>`).join('')}</span>` : '');
       const vbox = k => { const { h, best } = pickH(k);
-        const nowl = k === 0 && r.now && r.now.ms !== h.ms && r.now.level !== h.level && !wo ? (() => { const n = local(r.now.ms, data.offset), nk = keyItem(r.now); return `<p class="hs-nowline" data-lv="${r.now.level}">지금(${String(n.h).padStart(2, '0')}:00)은 ${esc(act.verdicts[r.now.level])}${nk ? ` · ${esc(nk.label)} ${esc(fmtIt(nk))}` : ''}</p>`; })() : '';
+        const nowl = k === 0 && r.now && r.now.ms !== h.ms && r.now.level !== h.level && !wo ? (() => { const n = local(r.now.ms, data.offset), nk = keyItem(r.now); return `<p class="hs-nowline" data-lv="${r.now.level}"><span>지금(${String(n.h).padStart(2, '0')}:00)은</span> <span>${esc(act.verdicts[r.now.level])}</span>${nk ? ` · <span>${esc(nk.label)}</span> <span>${esc(fmtIt(nk))}</span>` : ''}</p>`; })() : '';
         return a7Lab(days, k, night) + a7Verdict({ a: act, data, days, di: k, h, weatherOnly: wo, skillSeg: seg() }) + nowl + a7Best({ a: act, data, best, weatherOnly: wo }); };
       const gsec = k => { const { h } = pickH(k); return `<div class="sec-head"><h2 class="t-h2">판정 근거</h2><span class="t-sub">관문 순서대로 확인합니다</span></div>${a7Gates(act, p, data, h, days[k])}${a7Model({ a: act, data, h, di: k })}`; };
       const wk = a7Week(act, data, days, cardDi, night);

@@ -77,6 +77,7 @@ export const shareBtn = p => (p && p.lat != null ? `<button type="button" class=
 
 // 좌표 작은 카드: 장소 이름·종목 글씨를 누르면(폰) / 마우스를 올리거나 누르면(PC) 뜬다. 평소엔 자리를 차지하지 않는다
 const deg = (v, pos, neg) => `${v >= 0 ? pos : neg} ${Math.abs(v).toFixed(4)}°`;
-export const coordText = p => (p && p.lat != null ? `${deg(+p.lat, '북위', '남위')} · ${deg(+p.lon, '동경', '서경')}` : '');
+/* 6차: 위도·경도를 따로 감싼다(번역이 한 덩어리로 바꾸다 '44.0045° · E 170.4777°°S' 처럼 깨지던 것) */
+export const coordText = p => (p && p.lat != null ? `<span>${deg(+p.lat, '북위', '남위')}</span> · <span>${deg(+p.lon, '동경', '서경')}</span>` : '');
 export const coordCopy = p => `${(+p.lat).toFixed(5)}, ${(+p.lon).toFixed(5)}`;
-export const coordPop = p => (p && p.lat != null ? `<span class="cpop" role="note"><span class="cp-v" data-copyco="${(+p.lat).toFixed(5)}, ${(+p.lon).toFixed(5)}" title="눌러서 복사">${deg(+p.lat, '북위', '남위')} · ${deg(+p.lon, '동경', '서경')}</span><button type="button" data-copyco="${(+p.lat).toFixed(5)}, ${(+p.lon).toFixed(5)}">복사</button></span>` : '');
+export const coordPop = p => (p && p.lat != null ? `<span class="cpop" role="note"><span class="cp-v" data-copyco="${(+p.lat).toFixed(5)}, ${(+p.lon).toFixed(5)}" title="눌러서 복사">${coordText(p)}</span><button type="button" data-copyco="${(+p.lat).toFixed(5)}, ${(+p.lon).toFixed(5)}">복사</button></span>` : '');
