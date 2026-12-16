@@ -4548,6 +4548,7 @@ li.s5tg-in { background: var(--bg); }
   .s5tg-send { flex: none; display: inline-flex; align-items: center; gap: 4px; height: 32px; padding: 0 10px; border: 1px solid var(--line2); border-radius: 8px; background: var(--card); color: var(--fg); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
   .s5tg-send .ph { font-size: 15px; }
   .s5tg-side .s5tg-rl { margin: 0; padding: 2px 4px; text-align: left; }
+}
 
 /* ===== 5차 mine ===== */
 /* 내 장소(#/mine · #/places) a5 최종안. 코드 js/ui/s5_mine.js. 시안 만져보기/mine/a5/a5.css 값 그대로(이름만 s5m-).
@@ -4972,6 +4973,7 @@ table.s5m-t7 { border-collapse: separate; border-spacing: 0; width: 100%; font-s
   .s5m-tabs { gap: 12px; }
   .s5m-tabs .ctry { padding-left: 10px; }
   .s5m-days li { grid-template-columns: 52px 20px 46px minmax(0, 1fr) 76px; gap: 0 6px; }
+}
 
 /* ===== 5차 활동 ===== */
 /* #/activities 종목 목록 + #/activity/<종목> 허브(js/ui/s5_activity.js). 시안 만져보기/activity/a5 값 그대로, 모든 규칙은 .s5a 안에서만.
