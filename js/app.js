@@ -41,6 +41,7 @@ import { renderTools, wireTools, TOOLS } from './ui/tools.js?v=20261216130444';
 import { moonPos, gcPos, sunAlt, moonIllum, sunTimes } from './engine/astro.js?v=20261216130444';
 import { verdictCore as a7Core, bestLine as a7Best, modelLine as a7Model, vbLab as a7Lab, calHtml as a7Cal, glanceHtml as a7Glance, whyLine as a7Why, sayLine as a7Say, hourRow as a7Hours, hourPick as a7HourPick, hourLegend as a7Legend, photosPhone as a7Photos, photosGrid as a7Grid, wireSlides as a7Slides, qrPop as a7QrPop, wireQr as a7Qr, pickList as a7Pick, dateText as a7Date, dayName as a7Day, whenText as a7When, verdictText as a7Word, VC as A7VC, CROSS as A7CROSS } from './ui/a7.js?v=20261216130444';
 import { easyGuide } from './ui/easy.js?v=20261216130444';
+import { renderMine } from './ui/s5_mine.js?v=20261216130444';   /* 5차 내 장소(#/mine · #/places) */
 document.documentElement.classList.add('js');   // 장소 페이지 첫 줄 스크립트가 어떤 이유로든 못 돌았을 때도 '자바스크립트 없음' 모양(탭 세로 쌓임)이 남지 않게 (12-15 사파리)
 
 const APP_NAME = 'GONOGO';
@@ -657,28 +658,8 @@ function fillChips(list, only, bestOut) {
 
 // 장소 탭: 나라 → 지역 → 장소로 눌러 들어간다. 검색하면 바로 장소가 나온다.
 const areaOf = p => (p.area || '기타').split(' ')[0];
-function placesTab(country, area) {
-  country = country && decodeURIComponent(country); area = area && decodeURIComponent(area);
-  const crumb = country ? { back: area ? `#/places/${encodeURIComponent(country)}` : '#/places', sub: area ? country : '' } : {};
-  frame(area || country || '장소', `
-    ${!country ? `<label class="search">${icon('magnifying-glass')}<input id="q" type="search" placeholder="장소 이름, 지역, 나라" autocomplete="off"></label>` : ''}
-    <div id="groups"></div>`, { tab: 'places', ...crumb });
-  const box = document.getElementById('groups');
-  const count = list => list.length;
-  const listRows = list => `<ul class="list panel">${list.map(p => placeRow(p, `#/place/${p.id}`)).join('')}</ul>`;
-  const navRows = (items, href) => `<ul class="list panel">${items.map(([name, n]) => `<li><a href="${href(name)}"><span class="txt"><b>${esc(name)}</b><small>${n}곳</small></span>${icon('caret-right').replace('ph ', 'ph chev ')}</a></li>`).join('')}</ul>`;
-  const groupBy = (list, key) => { const m = new Map(); list.forEach(p => m.set(key(p), (m.get(key(p)) || 0) + 1)); return [...m.entries()].sort((a, b) => b[1] - a[1]); };
-  if (area) { const list = PLACES.filter(p => p.region === country && areaOf(p) === area); box.innerHTML = listRows(list); return fillChips(list); }
-  if (country) { box.innerHTML = navRows(groupBy(PLACES.filter(p => p.region === country), areaOf), a => `#/places/${encodeURIComponent(country)}/${encodeURIComponent(a)}`); return; }
-  const top = () => { box.innerHTML = `<h2 class="sec-title">나라</h2>${navRows(groupBy(PLACES, p => p.region), c => `#/places/${encodeURIComponent(c)}`)}<p class="hint">등록되지 않은 곳은 지도에서 아무 지점이나 누르면 됩니다.</p>`; };
-  top();
-  document.getElementById('q').oninput = e => {
-    const q = e.target.value.trim().toLowerCase();
-    if (!q) return top();
-    const list = PLACES.filter(p => `${p.name} ${p.area || ''} ${p.region}`.toLowerCase().includes(q)).slice(0, 20);
-    box.innerHTML = list.length ? listRows(list) : '<p class="muted">찾는 장소가 없습니다.</p>';
-    fillChips(list);
-  };
+function placesTab(country, area) {   /* 5차: 나라별 장소는 내 장소 안의 보기(js/ui/s5_mine.js) */
+  renderMine(mineCtx(), 'places', [country, area]);
 }
 
 // 나라별로 보기: 대륙 → 나라 → 그 나라에서 할 수 있는 활동 → 그 활동의 장소. 하위가 하나뿐인 단계는 건너뛴다.
@@ -723,13 +704,9 @@ function settingsTab() {
 }
 // 내 장소(12-13): 로그인 없이도 이 기기에 저장된다. 로그인 안 했으면 권하는 한 줄만(막지 않음)
 const acctLink = () => (authOut() ? `<button type="button" class="ac-nudge panel" data-login>${icon('cloud-check')}<span>로그인하면 기기를 바꿔도 내 장소가 남습니다</span><b>로그인 ›</b></button>` : '');
-function mineTab() {
-  const l = favs();
-  frame('내 장소', acctLink() + (l.length ? `<ul class="list panel">${l.map(f => {
-    const p = placeById(f.id) || { ...f, id: f.id };
-    return placeRow({ ...p, name: f.name, region: f.region || p.region }, `#/place/${encodeURIComponent(f.id)}`);
-  }).join('')}</ul>` : `<div class="empty">${icon('star')}<b>저장한 장소가 없습니다</b><small>장소나 지도에서 고른 지점의 별 버튼을 누르면 여기에 모입니다.</small><a class="chipbtn" href="#/map">${icon('map-trifold')}지도로 가기</a></div>`), { tab: 'mine' });
-  fillChips(l.map(f => placeById(f.id)).filter(Boolean));
+const mineCtx = () => ({ frame, loadPlace, favs, toggleFav, setFavs: l => { store.set('favs', l); dispatchEvent(new Event('gonogo:prefs')); }, placeById, PLACES, ACTIVITIES, fits, nudge: acctLink, isDark });
+function mineTab() {   /* 5차 a5: 장소별 · 날짜별 · 지도 │ 나라별 장소(js/ui/s5_mine.js) */
+  renderMine(mineCtx(), 'mine');
 }
 
 async function place(id) {
