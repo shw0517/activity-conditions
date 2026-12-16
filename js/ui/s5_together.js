@@ -3,10 +3,10 @@
 //  폰 = 위 가로 밑줄 탭 6칸(공지·업데이트 · 자유 · 장소 후기 · 오류·피드백 · 이용 규칙 · 정보) → 쓰기 줄 → 글 수 · 종목 ▾ → 글(첫 글 뒤에 사진을 기다리는 곳 한 줄)
 //  목록엔 본문 미리보기 없음(글 = 제목 + 위치, 공지 = 제목만, 쓴 사람·시간 작은 줄은 둠). 공지·업데이트엔 쓰기 줄 없음(운영자는 관리자 화면에서 씀).
 //  글 보기·글쓰기·제보·사진 보내기·로그인 잠금은 together.js 그대로(서버 /api/* 그대로). 숫자는 /api/posts 가 주는 값과 사진 없는 장소 수만.
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261216145953';
-import { ACT_COLOR } from './map.js?v=20261216145953';
-import { renderRules, openWrite, showPost, HINT, EMPTY, INTRO, ago, ACT_BOARDS, tgAct, firstLine, shown } from './together.js?v=20261216145953';
-import { waitingPlaces, renderWaiting } from './waiting.js?v=20261216145953';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261216151609';
+import { ACT_COLOR } from './map.js?v=20261216151609';
+import { renderRules, openWrite, showPost, HINT, EMPTY, INTRO, ago, ACT_BOARDS, tgAct, firstLine, shown } from './together.js?v=20261216151609';
+import { waitingPlaces, renderWaiting } from './waiting.js?v=20261216151609';
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const BOARDS = [['notice', '공지·업데이트', 'megaphone-simple'], ['free', '자유게시판', 'chats-circle'], ['trip', '장소 후기', 'map-pin-line'], ['feedback', '오류·피드백', 'bug-beetle']];

@@ -5705,3 +5705,22 @@ body:has(.h2-welcome.in) .al-bell { visibility: hidden; }
 }
 @media (max-width: 400px) { .s5-ch .s5-sub { display: none; } }
 body:has(.s5p .h2-when-pop:not([hidden])) .dock-fab { visibility: hidden; }   /* 여행 날짜 창을 커뮤니티 단추가 가리지 않게 */
+
+/* ── 5차 /p/ 첫 그림(12-16, tools/build_static.py a7_body): 앱 7안 자세히 보기와 같은 틀. 예보가 있어야 그리는 칸은 같은 높이 자리(pre-box) ── */
+.a7d .pre-box { min-height: var(--h, 120px); border-radius: 12px; background: var(--surface); border: 1px solid var(--line-strong); padding: 16px; }
+.a7d .pre-box .pre-skel { margin: 0; }
+.a7d .pre-vd { min-height: 356px; }
+.a7d .pre-vd:not(:has([data-lv="lock"])) { min-height: 373px; }
+.a7d .pre-vd .pre-box { min-height: var(--h); border: 0; padding: 0; background: none; margin-top: 12px; }
+.a7d .pre-vd .pre-note { margin: 8px 0 0; }
+.a7d .pre-vd .vb-lab { margin: 0; }
+.a7d .pre-season { margin: 0; }
+.a7d .pre-notesec { padding-bottom: 0; }
+.a7d.pc .side .pre-vd { min-height: 420px; }
+html:not(.js) .a7d .pre-box, html:not(.js) .pre-bar { display: none; }
+
+/* 12-16 사용자 확정: 7안 자세히 바로가기 띠 = 화면 안 탭과 같게(글만 + 고른 칸 잉크 밑줄, 결정 18) */
+.a7d .jump .in { gap: 18px; padding: 0 16px; }
+.a7d .jump a { height: 48px; padding: 0 2px; border-radius: 0; background: transparent; color: var(--fg-3); font-weight: 500; }
+.a7d .jump a.g { color: var(--fg-2); font-weight: 600; }
+.a7d .jump a.on { background: transparent; color: var(--fg); font-weight: 700; box-shadow: inset 0 -2px 0 var(--ink, var(--fg)); }

@@ -2,11 +2,11 @@
 // - 오른쪽 위 종(모든 화면에 고정) → 오른쪽에서 덮는 알림 창: 받은 알림 · 걸어 둔 곳(지금 7일 판정 줄) · 주말 브리핑
 // - 장소의 종 단추 → 알림 설정 창: 받을 판정(여러 개) · 기간(예보 7일 / 달력) · 요일 · 받는 방식
 // - 받는 시간·주말 브리핑은 사람마다 하나(알림 창에서)
-import { me, myAlerts, enablePush, pushState, isIOS, standalone } from './account.js?v=20261216145953';
-import { skillOf } from '../engine/skill.js?v=20261216145953';
-import { getTrip } from '../engine/climate.js?v=20261216145953';
-import { placeById } from '../places.js?v=20261216145953';
-import { activityById } from '../activities/index.js?v=20261216145953';
+import { me, myAlerts, enablePush, pushState, isIOS, standalone } from './account.js?v=20261216151609';
+import { skillOf } from '../engine/skill.js?v=20261216151609';
+import { getTrip } from '../engine/climate.js?v=20261216151609';
+import { placeById } from '../places.js?v=20261216151609';
+import { activityById } from '../activities/index.js?v=20261216151609';
 
 const T = s => (window.__tr || (x => x))(s);
 const ico = n => `<i class="ph ph-${n}" aria-hidden="true"></i>`;
@@ -59,7 +59,8 @@ export async function refreshBell() {
   const j = await myAlerts(true); unread = j.unread || 0; paintBell();
 }
 export function mountBell() {
-  if (document.querySelector('.al-bell')) return;
+  if (document.querySelector('.al-bell:not([data-pre])')) return;
+  document.querySelector('.al-bell[data-pre]')?.remove();   /* 장소 페이지(/p/)에 미리 그려 둔 자리 */
   const b = document.createElement('button');
   b.type = 'button'; b.className = 'al-bell'; b.title = T('알림');
   b.innerHTML = `${ico('bell')}<em aria-hidden="true"></em>`;
