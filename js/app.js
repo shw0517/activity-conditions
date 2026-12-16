@@ -740,40 +740,11 @@ const GROUPS = [['바다', ['diving', 'scuba', 'surf', 'fishing']], ['하늘', [
 let tilesCtl = null;
 function activitiesTab() {
   tilesCtl?.stop();
-  const lastPlace = id => { try { const pid = localStorage.getItem(`ac:cplace:${id}`); return pid ? placeById(pid) : null; } catch { return null; } };
-  const tile = a => { const lp = lastPlace(a.id);
-    return `<a class="atile" href="#/activity/${a.id}" data-act="${a.id}" data-kind="${TILE_KIND[a.id] || 'wind'}" data-v="0.3">
-      <img src="img/covers/${a.id}.jpg?v=${BUILD}" alt="" loading="lazy"><canvas aria-hidden="true"></canvas>
-      <span class="at-k">${esc(KICKER[a.id] || '')}</span>
-      <span class="at-b"><b>${esc(a.name)}</b><small class="at-live" data-live>${lp ? `${esc(lp.name)} · 확인 중…` : esc(TAGLINE[a.id] || '')}</small></span></a>`; };
-  const ready = ACTIVITIES.filter(a => a.ready), soon = ACTIVITIES.filter(a => !a.ready);
-  const used = new Set(GROUPS.flatMap(g => g[1])), rest = ready.filter(a => !used.has(a.id));
-  frame('활동', `
-    ${GROUPS.map(([g, ids]) => { const list = ids.map(activityById).filter(a => a?.ready); return list.length ? `<h2 class="sec-title tile-h">${g}</h2><div class="atiles" style="--n:${list.length}">${list.map(tile).join('')}</div>` : ''; }).join('')}
-    ${rest.length ? `<div class="atiles">${rest.map(tile).join('')}</div>` : ''}
-    ${(() => { const n = PLACES.filter(p => inNogo(p) && !p.custom).length; return n ? `<h2 class="sec-title">제한구역 <small>${n}</small></h2><ul class="list panel"><li><a href="#/nogo"><span class="lead nogo-lead">${icon('prohibit')}</span><span class="txt"><b>그 활동의 명소지만 들어갈 수 없는 곳</b><small>금지 · 중단 · 여행 금지 권고</small></span>${icon('caret-right').replace('ph ', 'ph chev ')}</a></li></ul>` : ''; })()}
-    ${soon.length ? `<h2 class="sec-title">준비 중 <small>${soon.length}</small></h2><ul class="list panel">${soon.map(a => `<li><a href="#/activity/${a.id}"><span class="lead">${icon(a.icon)}</span><span class="txt"><b>${esc(a.name)}</b><small>준비 중</small></span></a></li>`).join('')}</ul>` : ''}`, { tab: 'acts' });
-  import(`./ui/tiles.js?v=${BUILD}`).then(m => { tilesCtl = m.startTiles($app); });
-  // 누른 타일의 사진이 다음 화면의 머리 사진으로 이어지게(화면 전환 이름)
-  $app.querySelectorAll('.atile').forEach(t => t.addEventListener('click', () => { $app.querySelectorAll('.atile img').forEach(x => (x.style.viewTransitionName = '')); t.querySelector('img').style.viewTransitionName = 'act-cover'; }));
-  // 마지막 장소의 오늘 판정과 실제 값
-  for (const a of ready) {
-    const p = lastPlace(a.id), el = $app.querySelector(`.atile[data-act="${a.id}"]`); if (!p || !el) continue;
-    loadPlace(p).then(d => {
-      if (!el.isConnected) return;
-      const r = judgeFrom(d, a, p), n = r.now || r.h, v = d.v, i = n?.i ?? 0, live = el.querySelector('[data-live]');   // '지금'이라고 쓰는 곳은 지금 시각 값
-      if (n) { const word = a.verdicts[n.level].split(' ').slice(1).join(' ') || a.verdicts[n.level]; live.innerHTML = `<i data-lv="${n.level}"></i>${esc(p.name)} · 지금 ${esc(word)}`; }
-      else live.textContent = `${p.name} · 판정 없음`;
-      const k = el.dataset.kind, clamp = x => Math.max(0, Math.min(1, x));
-      if (k === 'wind') { el.dataset.v = clamp((a.id === 'drone' ? v.wind120?.[i] ?? v.wind[i] : v.wind[i]) / 14); el.dataset.dir = v.windDir[i] ?? 270; }
-      else if (k === 'waves') el.dataset.v = clamp((v.swell?.[i] ?? v.wave?.[i] ?? 0.5) / 2.5);
-      else if (k === 'sea') { el.dataset.v = clamp((v.current?.[i] ?? 0.1) / 0.6); el.dataset.dir = v.currentDir?.[i] ?? 90; }
-      else if (k === 'stars') el.dataset.v = clamp(1 - (v.cloud[i] ?? 0) / 100);
-      else if (k === 'cloud') el.dataset.v = clamp((v.cloudLow?.[i] ?? 30) / 100);
-      tilesCtl?.redraw();
-    }).catch(() => {});
-  }
+  return import(`./ui/s5_activity.js?v=${BUILD}`).then(m => m.activityList(s5ActCtx()));   /* 5차 활동 목록(a5): 포스터 선반 / 오늘 목록 / PC 사이드바 */
 }
+/* 5차 활동 화면(js/ui/s5_activity.js)이 쓰는 앱 안 것들 */
+const s5ActCtx = () => ({ $app, frame, icon, esc, BUILD, PLACES, placeById, ACTIVITIES, activityById, fits, favs, store, loadPlace, judgeFrom, hhmm, sectionsOf, loadImages, localImg, getJSON, inNogo, noJudge, mediaOf, contOf, ACT_COLOR, TAGLINE, GROUPS, TILE_KIND, TOOLS, SIMS, simUrl, nav: () => NAV, stillHere,
+  startTiles: root => import(`./ui/tiles.js?v=${BUILD}`).then(m => { tilesCtl?.stop(); tilesCtl = m.startTiles(root); }), tilesStop: () => tilesCtl?.stop(), tilesRedraw: () => tilesCtl?.redraw() });
 
 // 제한구역 모음(12-11 사용자와 정함): 금지·중단·여행 금지 권고 장소를 이유별로. 활동은 지우지 않고 회색으로 보여 준다.
 function nogoPage() {
@@ -794,41 +765,7 @@ function activity(id, sec, item) {
   const a = activityById(id);
   if (!a) return (location.hash = '#/activities');
   if (sec) return activitySection(a, sec, item);
-  const secs = sectionsOf(a.id);
-  // 12-09: 위에 '오늘' 한 줄(내 장소 → 마지막으로 본 곳 → 추천, 옆으로 밀기), 아래 기능은 아이콘+이름 작은 칸(한 화면에 다 보이게)
-  frame(a.name, `
-    <section class="today" data-today hidden><div class="today-h"><h2>오늘</h2><small>내 장소 · 추천</small></div><div class="today-row"></div></section>
-    <div class="hub hub-s">${secs.map(s => `
-      <a class="hub-t" href="#/activity/${a.id}/${s.id}" title="${esc(s.desc || '')}">
-        <span class="lead">${icon(s.icon)}</span>
-        <b>${esc(s.name)}</b>${s.ready ? '' : '<small class="soon">준비 중</small>'}
-      </a>`).join('')}</div>`, { back: '#/activities', tab: 'acts' });
-  { const box = document.querySelector('[data-today]'), row = box?.querySelector('.today-row');
-    const seen = new Set(), pick = [];
-    const add = p => { if (p && !seen.has(p.id) && fits(a, p) && pick.length < 4) { seen.add(p.id); pick.push(p); } };
-    favs().forEach(f => add(placeById(f.id)));
-    try { add(placeById(localStorage.getItem(`ac:cplace:${a.id}`))); } catch { /* */ }
-    PLACES.filter(p => fits(a, p) && !p.custom).slice(0, 6).forEach(add);
-    if (row && pick.length) {
-      row.innerHTML = pick.map(p => `<a class="today-c" data-pid="${esc(p.id)}" href="#/detail/${encodeURIComponent(p.id)}/${a.id}"><small>${esc(String(p.name).replace(/\s*\([^)]*\)/g, '').trim() || p.name)}</small><b class="wait">확인 중…</b><em></em></a>`).join('');
-      box.hidden = false;
-      pick.forEach(p => loadPlace(p).then(d => {
-        const el = row.querySelector(`[data-pid="${CSS.escape(p.id)}"]`); if (!el || !el.isConnected) return;
-        const r = judgeFrom(d, a, p), b = r.best, lv = b.level, w = el.querySelector('b');
-        w.className = ''; w.dataset.lv = lv; w.textContent = a.verdicts[lv];
-        el.querySelector('em').textContent = lv >= 3 ? '하루 종일 나쁨' : `${hhmm(b.from, d.offset)}~${hhmm(b.to, d.offset)}`;
-      }).catch(() => { const el = row.querySelector(`[data-pid="${CSS.escape(p.id)}"]`); if (el) el.querySelector('b').textContent = '자료 없음'; }));
-    } }
-  // 표지: 화보처럼 사진 위에 활동 이름과 한 줄. 폰은 16:9, 넓은 화면은 21:9 전용 그림(잘림 없이)
-  return loadImages().then(im => {
-    const c = im?.covers?.[a.id]; if (!c) return;
-    const wide = window.__localImg?.covers?.[`${a.id}-wide`];
-    (document.querySelector('[data-today]') || document.querySelector('.hub'))?.insertAdjacentHTML('beforebegin', `<header class="mag">
-      <picture>${wide ? `<source media="(min-width: 700px)" srcset="${esc(wide)}?v=${BUILD}">` : ''}<img src="${esc(c.url)}" alt="${esc(c.alt || a.name)}"></picture>
-      <div class="mag-txt"><span class="mag-k">${esc(KICKER[a.id] || '')}</span><h2>${esc(a.name)}</h2><p>${esc(TAGLINE[a.id] || '')}</p></div>
-      ${c.own ? '' : `<small class="mag-credit">${esc(c.author || '')} · ${esc(c.license || '')}</small>`}
-    </header>`);
-  });
+  return import(`./ui/s5_activity.js?v=${BUILD}`).then(m => m.activityHub(s5ActCtx(), a));   /* 5차 허브(a5): 사진(기본) / 문서 */
 }
 
 const NO_DEEP = new Set(); // 깊은 배우기 자료가 없는 활동
@@ -2267,13 +2204,13 @@ const PAGE_TOURS = {
     { sel: '.map-ui.bottom', title: '지도 모양', text: '라이트·다크·위성, 3D로 지형까지 볼 수 있어요.' },
     { sel: '.bar-chip', title: '지구본으로', text: '포인트를 고르는 지구본 화면으로 돌아가요.' },
   ] },
-  activities: { ready: '.atile', steps: () => [
-    { sel: '.atile', title: '활동 타일', text: '타일 위의 바람·물결·별은 지금 실제 조건대로 움직여요. 누르면 그 활동으로 들어가요.' },
-    { sel: '.tile-h', title: '묶음', text: '바다·하늘·땅으로 나눠 놨어요.' },
+  activities: { ready: '.s5-list .s5-head', steps: () => [
+    { sel: '.s5-poster, .s5-srow, .s5-tbl .tr.row', title: '활동 타일', text: '타일 위의 바람·물결·별은 지금 실제 조건대로 움직여요. 누르면 그 활동으로 들어가요.' },
+    { sel: '.s5-list .s5-head', title: '묶음', text: '바다·하늘·땅으로 나눠 놨어요.' },
   ] },
-  hub: { ready: '.hub-t', steps: () => [
-    { sel: '.hub-t', title: '조건', text: '지금과 7일 예보, 포인트별 판정을 봐요.' },
-    { sel: '.hub', title: '활동마다 있는 것', text: '추천 포인트·장비·시뮬레이션·기록·현장 제보·규정·배우기가 있어요.' },
+  hub: { ready: '.s5-hub .btn-ink', steps: () => [
+    { sel: '.s5-hub .btn-ink', title: '조건', text: '지금과 7일 예보, 포인트별 판정을 봐요.' },
+    { sel: '.s5-menu, .s5-doc .tgl', title: '활동마다 있는 것', text: '추천 포인트·장비·시뮬레이션·기록·현장 제보·규정·배우기가 있어요.' },
   ] },
 };
 const pageTourKey = h => { const [, r, x, y] = (h || '').split('/'); if (r === 'detail' || (r === 'activity' && y === 'conditions')) return 'detail'; if (r === 'map' && x === 'layers') return 'layers'; if (r === 'activities') return 'activities'; if (r === 'activity' && x && !y) return 'hub'; return null; };
