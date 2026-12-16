@@ -21,7 +21,7 @@ const pad = n => String(n).padStart(2, '0');
 const hm = t => { const d = new Date(t); return `${pad(d.getHours())}:${pad(d.getMinutes())}`; };
 const ymdhm = t => { const d = new Date(t); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${hm(t)}`; };
 const ago = t => { const m = Math.round((Date.now() - t) / 60000); return m < 1 ? '방금' : m < 60 ? `${m}분 전` : m < 1440 ? `${Math.round(m / 60)}시간 전` : ymdhm(t).slice(5); };
-const imgUrl = (key, local) => local || window.BLOG_MOCK?.img?.(key) || `/blog/img/${key}.jpg`;
+const imgUrl = (key, local) => local || window.BLOG_MOCK?.img?.(key) || (String(key || '').startsWith('static:') ? `/blog-assets/sample/${String(key).slice(7)}.jpg` : `/blog/img/${key}.jpg`);   /* 예시 글 사진(static:) = 정적 파일 */
 
 const API = '/api/admin/blog/';
 async function api(path, { method = 'GET', body, form, keepalive } = {}) {

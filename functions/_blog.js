@@ -2,6 +2,7 @@
 // 화면 그림은 _blog_view.js, 관리자·초안 열쇠 API 는 _blog_admin.js. 계약서: reports/GONOGO 블로그/블로그 API 계약 (2026-12-16).md
 // 밑줄로 시작하는 파일이라 주소가 되지 않는다.
 import { clean } from './_lib.js';
+import SEED from './_blog_seed.js';
 
 export const LANGS = ['ko', 'en'];
 export const TYPES = ['GO', 'NOGO', 'when', 'safety'];
@@ -10,6 +11,8 @@ export const pathOf = (lang, slug) => (lang === 'en' ? '/en/blog/' : '/blog/') +
 export const urlOf = (lang, slug) => BASE[lang] + pathOf(lang, slug);
 export const SLUG_RX = /^[a-z0-9](?:[a-z0-9-]{1,78})[a-z0-9]$/;
 export const KEY_RX = /^[a-f0-9]{32}$/;
+/* 사진 키: R2 키(32자 16진수) 또는 사이트 정적 예시 사진 'static:<이름>' → /blog-assets/sample/<이름>.jpg */
+export const IMGKEY_RX = /^(?:[a-f0-9]{32}|static:[a-z0-9-]{1,60})$/;
 
 // ---------------- 표 ----------------
 let ready = null;
@@ -26,7 +29,25 @@ export function ensureBlog(env) {
     await db.prepare('CREATE INDEX IF NOT EXISTS blog_rev_post ON blog_revisions (post_id, rev)').run();
     await db.prepare('CREATE TABLE IF NOT EXISTS blog_snaps (place TEXT NOT NULL, act TEXT NOT NULL, at INTEGER NOT NULL, data TEXT NOT NULL, PRIMARY KEY (place, act))').run();
     await db.prepare('CREATE TABLE IF NOT EXISTS blog_subs (uid INTEGER NOT NULL, topic TEXT NOT NULL, created INTEGER NOT NULL, PRIMARY KEY (uid, topic))').run();
+    await db.prepare('ALTER TABLE blog_posts ADD COLUMN seed INTEGER DEFAULT 0').run().catch(() => {});
+    await db.prepare('CREATE TABLE IF NOT EXISTS blog_meta (k TEXT PRIMARY KEY, v TEXT)').run();
+    await seedOnce(db);
   })().catch(e => { ready = null; throw e; }));
+}
+
+/* 예시 글(12-16 사용자 지시): 표가 비어 있고 아직 한 번도 안 넣었으면 _blog_seed.js 의 6편을 한 번만 넣는다.
+   넣은 뒤(또는 이미 글이 있으면) blog_meta 'seeded' 표시 → 지워도 다시 안 생김. 예시 글은 seed=1(검색 제외·'시안 예시' 표시), 운영자가 다시 발행하면 0 */
+async function seedOnce(db) {
+  if (await db.prepare("SELECT 1 FROM blog_meta WHERE k='seeded'").first()) return;
+  const n = await db.prepare('SELECT COUNT(*) AS n FROM blog_posts').first();
+  if (!n?.n) {
+    for (const it of SEED) {
+      const d = normDoc(it.doc), t = it.ko_first, e = it.en_first || null, live = JSON.stringify(d);
+      await db.prepare('INSERT OR IGNORE INTO blog_posts (slug, doc, ko_live, en_live, ko_pub, en_pub, ko_first, en_first, ko_mod, en_mod, ko_sent, en_sent, type, act, places, created, updated, by, seed) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,1)')
+        .bind(d.slug, live, live, e ? live : null, t, e, t, e, t, e, t, e, d.type, d.act, `,${d.places.join(',')},`, t, t, 'seed').run();
+    }
+  }
+  await db.prepare("INSERT OR IGNORE INTO blog_meta (k, v) VALUES ('seeded', ?)").bind(String(Date.now())).run();
 }
 
 // ---------------- 글 문서 다듬기(저장 전) ----------------
@@ -55,7 +76,7 @@ function block(b) {
       rows: (Array.isArray(b.rows) ? b.rows : []).slice(0, 100).map(r => (Array.isArray(r) ? r : []).slice(0, 12).map(x => cellOf(x, 500))),
       style: ['band', 'bars'].includes(b.style) ? b.style : 'plain', note: str(b.note, 500) || undefined };
     case 'image': return { type: t, size: ['wide', 'pair'].includes(b.size) ? b.size : 'body', caption: str(b.caption, 300) || undefined,
-      images: (Array.isArray(b.images) ? b.images : []).slice(0, 2).map(m => ({ key: KEY_RX.test(m?.key) ? m.key : '', alt: str(m?.alt, 300), credit: str(m?.credit, 200),
+      images: (Array.isArray(b.images) ? b.images : []).slice(0, 2).map(m => ({ key: IMGKEY_RX.test(m?.key) ? m.key : '', alt: str(m?.alt, 300), credit: str(m?.credit, 200),
         focus: /^\d{1,3}% \d{1,3}%$/.test(m?.focus || '') ? m.focus : undefined, w: +m?.w > 0 ? Math.round(+m.w) : undefined, h: +m?.h > 0 ? Math.round(+m.h) : undefined })) };
     case 'graph': return { type: t, place: placeId(b.place), act: actId(b.act), title: str(b.title, 200) || undefined, half: bool(b.half) };
     case 'widget': return { type: t, place: placeId(b.place), act: actId(b.act) };
@@ -80,7 +101,7 @@ function page(p) {
 export function normDoc(d) {
   d = d && typeof d === 'object' ? d : {};
   const months = Array.isArray(d.stats?.months) && d.stats.months.length === 12 && d.stats.months.every(v => v == null || Number.isFinite(+v)) ? d.stats.months.map(v => (v == null ? null : Math.round(+v))) : null;
-  const cov = d.cover && KEY_RX.test(d.cover.key) ? { key: d.cover.key, credit: str(d.cover.credit, 200), focus: /^\d{1,3}% \d{1,3}%$/.test(d.cover.focus || '') ? d.cover.focus : undefined,
+  const cov = d.cover && IMGKEY_RX.test(d.cover.key) ? { key: d.cover.key, credit: str(d.cover.credit, 200), focus: /^\d{1,3}% \d{1,3}%$/.test(d.cover.focus || '') ? d.cover.focus : undefined,
     alt: { ko: str(d.cover.alt?.ko, 300), en: str(d.cover.alt?.en, 300) }, w: +d.cover.w > 0 ? Math.round(+d.cover.w) : undefined, h: +d.cover.h > 0 ? Math.round(+d.cover.h) : undefined } : null;
   return {
     slug: str(d.slug, 80).toLowerCase(), type: TYPES.includes(d.type) ? d.type : 'GO', act: actId(d.act) || null,
@@ -169,9 +190,9 @@ export const parse = s => { try { return s ? JSON.parse(s) : null; } catch { ret
 export async function published(env, lang, { limit = 200 } = {}) {
   await ensureBlog(env);
   const L = lang === 'en' ? 'en' : 'ko';
-  const { results } = await env.DB.prepare(`SELECT id, slug, ${L}_live AS live, ${L}_pub AS pub, ${L}_first AS first, ${L}_mod AS mod, ko_pub, en_pub FROM blog_posts WHERE ${L}_pub IS NOT NULL AND ${L}_pub <= ? ORDER BY ${L}_first DESC, id DESC LIMIT ?`).bind(Date.now(), limit).all();
+  const { results } = await env.DB.prepare(`SELECT id, slug, ${L}_live AS live, ${L}_pub AS pub, ${L}_first AS first, ${L}_mod AS mod, ko_pub, en_pub, seed FROM blog_posts WHERE ${L}_pub IS NOT NULL AND ${L}_pub <= ? ORDER BY ${L}_first DESC, id DESC LIMIT ?`).bind(Date.now(), limit).all();
   const t = Date.now();
-  return results.map(r => ({ id: r.id, slug: r.slug, doc: parse(r.live), pub: r.pub, first: r.first || r.pub, mod: r.mod || r.pub,
+  return results.map(r => ({ id: r.id, slug: r.slug, doc: parse(r.live), pub: r.pub, first: r.first || r.pub, mod: r.mod || r.pub, seed: !!r.seed,
     other: L === 'ko' ? (r.en_pub != null && r.en_pub <= t) : (r.ko_pub != null && r.ko_pub <= t) })).filter(r => r.doc?.[L]);
 }
 export const onlyLang = (doc, lang) => doc && doc[lang];

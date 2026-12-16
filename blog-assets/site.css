@@ -74,3 +74,6 @@ body.blog-page { min-height: 100vh; }
 .toast-zone { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 70; display: grid; gap: 8px; pointer-events: none; }
 [data-device="phone"] .toast-zone { bottom: calc(var(--tab-h) + 16px); }
 .b-toast { padding: 10px 16px; border-radius: 8px; background: var(--ink); color: var(--on-ink); font-size: 13px; font-weight: 600; box-shadow: var(--pop); max-width: min(360px, calc(100vw - 32px)); }
+
+/* 6차 사이트와 같게: PC 막대 메뉴 끝 작은 '운영 정보' 글 */
+.gn-nav .tab-about { font-size: 13px; color: var(--fg3); padding: 0 6px 0 10px; }

@@ -99,7 +99,7 @@ export async function blogApi(role, { request, env, params }) {
       const first = row[`${L}_first`] || at;
       const same = await env.DB.prepare(`SELECT ${L}_first AS f FROM blog_posts WHERE id<>? AND ${L}_pub IS NOT NULL`).bind(id).all();
       if (same.results.some(x => x.f && kstDay(x.f) === kstDay(at))) chk.warnings.push({ lang: L, msg: '같은 날 발행한 다른 글이 있습니다.' });
-      await env.DB.prepare(`UPDATE blog_posts SET ${L}_live=?, ${L}_pub=?, ${L}_first=?, ${L}_mod=?, type=?, act=?, places=? WHERE id=?`).bind(JSON.stringify(doc), at, first, at, doc.type, doc.act, `,${doc.places.join(',')},`, id).run();
+      await env.DB.prepare(`UPDATE blog_posts SET ${L}_live=?, ${L}_pub=?, ${L}_first=?, ${L}_mod=?, type=?, act=?, places=?, seed=0 WHERE id=?`).bind(JSON.stringify(doc), at, first, at, doc.type, doc.act, `,${doc.places.join(',')},`, id).run();
       return json({ ok: true, pub: at, scheduled: at > t, warnings: chk.warnings });
     }
     if (c === 'unpublish' && m === 'POST') {
