@@ -359,3 +359,30 @@ textarea.inp { resize: vertical; min-height: 72px; }
 }
 @media (max-width: 899px) { .ed .blk .ops.pan { border: 0; background: none; box-shadow: none; } }
 .bar > .ttl:first-child { padding-left: 8px; }
+
+/* 12-16 피드백: 본문 표시·바로 쓰기·여러 블록 선택·나가는 길 */
+.bodylab { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin: 4px 0 6px 32px; }
+.bodylab b { font-size: 13px; font-weight: 700; color: var(--fg2); }
+.bodylab small { font-size: 12px; color: var(--fg3); }
+.b-p .ce:empty { min-height: 3.6em; border-radius: 8px; box-shadow: inset 0 0 0 1px var(--line); padding: 6px 10px; cursor: text; }
+.b-p .ce:empty:focus { box-shadow: inset 0 0 0 1.5px var(--ink); }
+.tail { min-height: 96px; cursor: text; }
+.facts summary { cursor: pointer; font-size: 13px; font-weight: 700; color: var(--fg2); min-height: 40px; display: flex; align-items: center; gap: 6px; }
+.facts summary small { font-weight: 400; font-size: 12px; color: var(--fg3); }
+.blk.sel { background: var(--cell); box-shadow: 0 0 0 2px var(--ink); }
+.blk.sel .ops { display: none !important; }
+.selmode .blk { cursor: pointer; }
+.selmode .blk .ce { -webkit-user-select: none; user-select: none; }
+.selbar { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 85; display: flex; align-items: center; gap: 8px; padding: 8px; box-shadow: var(--pop); max-width: calc(100vw - 16px); }
+.selbar b { font-size: 13px; padding: 0 6px; white-space: nowrap; }
+.btn.back { padding: 0 12px 0 8px; }
+.blk .ops .btn { min-height: 40px; }
+.hdl { cursor: pointer; }
+@media (max-width: 899px) {
+  .bodylab { margin-left: 0; }
+  .selbar { bottom: calc(var(--tool-h) + 8px + env(safe-area-inset-bottom)); left: 8px; right: 8px; transform: none; justify-content: space-between; }
+  .lst .bar .btn span, .bar .grp > a.btn span { display: none; }
+  .bar .grp > a.btn { padding: 0; width: 40px; }
+}
+.selmode .toast { bottom: calc(96px + var(--kb)); }
+@media (max-width: 899px) { .selmode .toast { bottom: calc(var(--tool-h) + 84px + var(--kb)); } }

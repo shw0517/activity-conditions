@@ -8,8 +8,11 @@ const SEED_IMG = { a1: '/img/places/tekapo-1.jpg', a2: '/img/places/tekapo-2.jpg
 const hex = n => Array.from(crypto.getRandomValues(new Uint8Array(n / 2)), b => b.toString(16).padStart(2, '0')).join('');
 const skey = s => (s + '0'.repeat(32)).slice(0, 32);
 for (const [k, v] of Object.entries(SEED_IMG)) IMG.set(skey(k), v);
+const IN_BUNDLE = /\/editor\/(index\.html)?$/.test(location.pathname);
 window.BLOG_MOCK = {
   img: k => IMG.get(k),
+  spotsUrl: '/data/spots.json', climateUrl: '/data/climate.json',
+  links: IN_BUNDLE ? { site: '../index.html', blog: '../pages/blog.html' } : { site: '/', blog: '/blog/' },
   reset() { localStorage.removeItem(KEY); location.reload(); },
   bump(id) { const db = load(); const p = db.posts.find(x => x.id === id); if (p) { p.updated = Date.now(); p.by = 'draft'; p.doc.ko.title += ' (Claude 수정)'; save(db); } return 'ok'; },
 };

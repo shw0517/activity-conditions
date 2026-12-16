@@ -81,9 +81,9 @@ const keyAll = d => { for (const l of ['ko', 'en']) for (const b of d?.[l]?.bloc
 
 /* ---------------- 장소 이름(공개 정적 파일) ---------------- */
 let SPOTS = null;
-const spots = () => SPOTS || (SPOTS = fetch('/data/spots.json').then(r => r.json()).then(a => new Map((Array.isArray(a) ? a : a.spots || []).map(s => [s.id, s]))).catch(() => new Map()));
+const spots = () => SPOTS || (SPOTS = fetch(window.BLOG_MOCK?.spotsUrl || '/data/spots.json').then(r => r.json()).then(a => new Map((Array.isArray(a) ? a : a.spots || []).map(s => [s.id, s]))).catch(() => new Map()));
 let CLIM = null;
-const climate = () => CLIM || (CLIM = fetch('/data/climate.json').then(r => r.json()).catch(() => ({})));
+const climate = () => CLIM || (CLIM = fetch(window.BLOG_MOCK?.climateUrl || '/data/climate.json').then(r => r.json()).catch(() => ({})));
 const monthsOf = bins => Array.from({ length: 12 }, (_, m) => { const v = [bins[m * 2], bins[m * 2 + 1]].filter(x => x != null); return v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length) : null; });
 const band = v => (v >= 70 ? 'ok' : v >= 45 ? 'fair' : 'bad');
 
@@ -254,7 +254,8 @@ async function showList() {
   <header class="bar">
     <div class="ttl"><b>블로그 편집기</b><small class="hide-ph">GONOGO 관리자</small></div>
     <div class="grp">
-      <a class="ib flat" href="/admin/" aria-label="관리자 화면">${ico('squares-four')}</a>
+      <a class="btn" aria-label="GONOGO로" href="${esc(window.BLOG_MOCK?.links?.site || '/')}">${ico('house')}<span>GONOGO로</span></a>
+      <a class="btn" aria-label="블로그 보기" href="${esc(window.BLOG_MOCK?.links?.blog || '/blog/')}">${ico('article')}<span>블로그 보기</span></a>
       <button class="ib flat" data-a="theme" aria-label="화면 모드">${ico(themeIcon())}</button>
       <a class="btn-ink" href="#/new">${ico('plus')}새 글</a>
     </div>
@@ -314,7 +315,7 @@ async function createPost() {
   try { const r = await api('posts', { method: 'POST', body: { doc } }); location.replace('#/p/' + encodeURIComponent(r.id)); }
   catch (e) { toast(e.message); location.replace('#/'); }
 }
-const blankPanel = () => ({ title: '', summary: '', lead: '', facts: [], place_label: '', note_line: null, blocks: [{ type: 'paragraph', runs: [] }, { type: 'note', runs: [] }], sources: [] });
+const blankPanel = () => ({ title: '', summary: '', lead: '', facts: [], place_label: '', note_line: null, blocks: [{ type: 'paragraph', runs: [] }], sources: [] });
 
 /* ================= 편집 ================= */
 async function openPost(id) {
@@ -324,6 +325,8 @@ async function openPost(id) {
   try { p = (await api('posts/' + encodeURIComponent(id))).post; }
   catch (e) { APP.querySelector('main').innerHTML = `<div class="empty">${ico('warning-circle')}<div>${esc(e.message)}</div><a class="btn" href="#/">목록으로</a></div>`; return; }
   load(p);
+  const first = blocks()[0];
+  if (blocks().length === 1 && first?.type === 'paragraph' && !rtext(first.runs)) setTimeout(() => focusBlock(first._k, 0), 60);
   const bk = readBackup();
   if (bk && bk.at > (p.updated || 0) && JSON.stringify(bk.doc) !== JSON.stringify(strip(S.doc))) {
     toast('이 기기에 저장 안 된 고친 내용이 있습니다', '불러오기', () => { S.doc = keyAll(bk.doc); drawEditor(); changed(); });
@@ -339,8 +342,8 @@ function drawEditor() {
   document.title = (panel()?.title || '새 글') + ' · 블로그 편집기';
   APP.innerHTML = `
   <header class="bar">
-    <a class="ib flat" href="#/" aria-label="목록으로">${ico('arrow-left')}</a>
-    <div class="ttl"><b>글 편집</b><small class="sv" id="sv"></small></div>
+    <a class="btn back" href="#/" aria-label="글 목록으로 나가기">${ico('arrow-left')}<span>글 목록</span></a>
+    <div class="ttl"><b class="hide-ph">글 편집</b><small class="sv" id="sv"></small></div>
     <div class="grp">
       <button class="ib flat hide-ph" data-a="history" aria-label="저장 기록">${ico('clock-counter-clockwise')}</button>
       <button class="ib flat hide-ph" data-a="theme" aria-label="화면 모드">${ico(themeIcon())}</button>
@@ -365,8 +368,10 @@ function drawEditor() {
       </div>
       <div class="tabs langtabs" role="tablist" id="langtabs"></div>
       <div id="head"></div>
+      <div class="bodylab"><b>본문</b><small>바로 쓰면 됩니다 · 엔터 = 새 문단 · 빈 문단에서 '/' = 블록 고르기</small></div>
       <div class="blocks" id="blocks"></div>
-      <div class="addline"><button class="btn" data-a="add-end">${ico('plus')}블록 추가 · 빈 문단에서 '/' 입력</button></div>
+      <div class="tail" data-a="tail" aria-hidden="true"></div>
+      <div class="addline"><button class="btn" data-a="add-end">${ico('plus')}블록 추가(사진·표·그래프·한마디…)</button></div>
     </div></section>
     <aside class="side" id="side" aria-label="글 정보"></aside>
   </div>
@@ -410,11 +415,11 @@ function drawHead() {
     <section class="pan wcard ansbox" style="margin:8px 0 20px">
       <div class="wh" style="font-size:13px;color:var(--fg3)">짧은 답 <small style="font-weight:400;font-size:12px">글 맨 위 상자 · 필수</small></div>
       <textarea class="inp" data-pf="lead" rows="3" placeholder="몇 월에 가면 되는지, 가도 되는지 한두 문장으로 답합니다." aria-label="짧은 답">${esc(P.lead)}</textarea>
-      <div class="row2" style="grid-template-columns:repeat(3,minmax(0,1fr))">${facts.map((f, i) => `
+      <details class="facts"${P.facts.length ? ' open' : ''}><summary>숫자 칸 3개 <small>선택 · 비우면 서버가 채움</small></summary><div class="row2" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-top:8px">${facts.map((f, i) => `
         <div class="fld" style="gap:4px"><input class="inp" data-fact="${i}" data-ff="label" placeholder="칸 이름" value="${esc(f.label)}" aria-label="숫자 칸 ${i + 1} 이름" style="font-size:12px;min-height:40px">
         <input class="inp" data-fact="${i}" data-ff="value" placeholder="값" value="${esc(f.value)}" aria-label="숫자 칸 ${i + 1} 값" style="font-weight:700">
         <input class="inp" data-fact="${i}" data-ff="sub" placeholder="아래 글" value="${esc(f.sub)}" aria-label="숫자 칸 ${i + 1} 아래 글" style="font-size:13px"></div>`).join('')}</div>
-      <p class="wnote">숫자 칸 3개를 비우면 서버가 월별 기록으로 채웁니다(가장 좋은 달·가장 어려운 달·1년 평균).</p>
+      <p class="wnote">숫자 칸 3개를 비우면 서버가 월별 기록으로 채웁니다(가장 좋은 달·가장 어려운 달·1년 평균).</p></details>
     </section>`;
   grow($('.title-in'));
 }
@@ -425,7 +430,7 @@ function drawBlocks(focusK, caret) {
   const box = $('#blocks'); if (!box) return;
   box.innerHTML = '';
   blocks().forEach((b, i) => box.append(blockEl(b, i)));
-  markErrors();
+  markErrors(); if (SEL.keys.size || SEL.mode) drawSel();
   if (focusK) focusBlock(focusK, caret);
 }
 function blockEl(B, i) {
@@ -438,7 +443,8 @@ function blockEl(B, i) {
       <button class="ib" data-op="up" aria-label="위로" ${i === 0 ? 'disabled' : ''}>${ico('arrow-up')}</button>
       <button class="ib" data-op="down" aria-label="아래로" ${i === n - 1 ? 'disabled' : ''}>${ico('arrow-down')}</button>
       <button class="ib" data-op="dup" aria-label="복제">${ico('copy')}</button>
-      <button class="ib" data-op="del" aria-label="지우기">${ico('trash')}</button>
+      <button class="ib" data-op="select" aria-label="여러 개 선택" title="여러 개 선택">${ico('check-square')}</button>
+      <button class="btn danger" data-op="del" aria-label="블록 지우기">${ico('trash')}<span>지우기</span></button>
     </div></div>`);
   const body = wrap.querySelector('.body');
   const t = B.type;
@@ -1235,7 +1241,7 @@ if (window.visualViewport) {
 
 /* ================= 이벤트 ================= */
 function wireEditor() {
-  if (!APP.dataset.wired) { APP.dataset.wired = '1'; APP.addEventListener('click', e => S.view === 'edit' && onClick(e)); APP.addEventListener('input', e => S.view === 'edit' && onInput(e)); APP.addEventListener('change', e => S.view === 'edit' && onChange(e)); }
+  if (!APP.dataset.wired) { APP.dataset.wired = '1'; APP.addEventListener('click', e => S.view === 'edit' && onClick(e)); APP.addEventListener('input', e => S.view === 'edit' && onInput(e)); APP.addEventListener('change', e => S.view === 'edit' && onChange(e)); APP.addEventListener('keydown', e => { if (S.view === 'edit' && e.target.matches?.('.title-in') && e.key === 'Enter' && !e.isComposing) { e.preventDefault(); writeAt(0, true); } }); }
   const bx = $('#blocks');
   bx.addEventListener('keydown', onKey);
   bx.addEventListener('beforeinput', onBeforeInput);
@@ -1244,6 +1250,11 @@ function wireEditor() {
   bx.addEventListener('dragstart', onDragStart);
   bx.addEventListener('dragend', clearDrag);
   const cv = $('.canvas');
+  cv.addEventListener('mousedown', onCanvasDown);
+  cv.addEventListener('click', onCanvasClick);
+  bx.addEventListener('touchstart', onTouchStart, { passive: true });
+  bx.addEventListener('touchend', onTouchEnd); bx.addEventListener('touchmove', onTouchEnd, { passive: true });
+
   cv.addEventListener('dragover', onDragOver);
   cv.addEventListener('drop', onDrop);
   cv.addEventListener('dragleave', e => { if (!cv.contains(e.relatedTarget)) $$('.drop-before, .drop-after, .drop.over').forEach(x => x.classList.remove('drop-before', 'drop-after', 'over')); });
@@ -1300,7 +1311,10 @@ async function onClick(e) {
   const blk = t.closest('.blk'); if (!blk) return;
   const k = blk.dataset.k, B = findBlock(k); if (!B) return;
   setCur(k);
+  if (t.closest('.hdl')) return pickBlock(k, e.shiftKey || e.metaKey || e.ctrlKey);
+  if (SEL.mode) { if (!t.closest('.ops')) { e.preventDefault(); return pickBlock(k, true, true); } }
   const op = t.closest('[data-op]')?.dataset.op;
+  if (op === 'select') return startSelect(k);
   if (op === 'up') return moveBlock(k, -1);
   if (op === 'down') return moveBlock(k, 1);
   if (op === 'dup') return dupBlock(k);
@@ -1496,6 +1510,102 @@ function onDrop(e) {
   if (files.length) { const at = t ? idxOf(t.b.dataset.k) - (t.before ? 1 : 0) : blocks().length - 1; imagesAt(at, files); }
 }
 
+/* ---------- 바로 쓰기: 빈 곳을 누르면 그 자리에 문단 ---------- */
+const textLikeB = b => b && ['paragraph', 'heading', 'quote', 'note'].includes(b.type);
+function writeAt(idx) {
+  const bl = blocks(), target = bl[idx];
+  if (target && target.type === 'paragraph' && !rtext(target.runs)) return focusBlock(target._k, 0);
+  const p = newBlock('paragraph'); bl.splice(idx, 0, p); drawBlocks(p._k, 0); changed();
+}
+function onCanvasClick(e) {
+  if (SEL.justDragged) { SEL.justDragged = false; return; }
+  const t = e.target;
+  if (t.closest('.tail')) { const bl = blocks(), last = bl[bl.length - 1]; if (last && last.type === 'paragraph' && !rtext(last.runs)) return focusBlock(last._k, 0); return writeAt(bl.length); }
+  if (t.id === 'blocks') {
+    const list = $$('#blocks .blk'); let i = list.findIndex(b => e.clientY < b.getBoundingClientRect().top + 2);
+    if (i < 0) i = list.length;
+    const prev = blocks()[i - 1];
+    if (textLikeB(prev) && e.clientY - list[i - 1].getBoundingClientRect().bottom < 6) return focusBlock(prev._k, 'end');
+    return writeAt(i);
+  }
+}
+
+/* ---------- 여러 블록 선택 → 한 번에 지우기 ----------
+   PC: 블록 경계를 넘게 끌면 블록 단위 선택, 손잡이 누르기 = 하나, Shift+손잡이 = 이어서. Delete·Backspace = 지우기(되돌리기 토스트)
+   폰: 블록 길게 누르기 또는 블록 도구의 '여러 개 선택' → 선택 모드(누를 때마다 넣고 빼기) → 아래 줄의 지우기 */
+const SEL = { keys: new Set(), anchor: null, mode: false, drag: null, justDragged: false, lp: 0 };
+const dropTextSel = () => { try { getSelection().removeAllRanges(); } catch { /* 없음 */ } };
+function drawSel() {
+  $$('#blocks .blk').forEach(b => { const on = SEL.keys.has(b.dataset.k); b.classList.toggle('sel', on); b.setAttribute('aria-selected', on); });
+  document.body.classList.toggle('selmode', SEL.mode || SEL.keys.size > 0);
+  let bar = $('#selbar');
+  if (!SEL.keys.size && !SEL.mode) { bar?.remove(); return; }
+  if (!bar) {
+    bar = el(`<div class="selbar pan" id="selbar" role="toolbar" aria-label="선택한 블록"><button class="btn" data-s="cancel">${ico('x')}<span>선택 끝</span></button><b></b><button class="btn" data-s="all">모두</button><button class="btn danger" data-s="del">${ico('trash')}<span>지우기</span></button></div>`);
+    document.body.append(bar);
+    bar.addEventListener('mousedown', e => e.preventDefault());
+    bar.addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (!b) return; if (b.dataset.s === 'cancel') clearSel(); else if (b.dataset.s === 'all') { blocks().forEach(x => SEL.keys.add(x._k)); drawSel(); } else delSelected(); });
+  }
+  bar.querySelector('b').textContent = `${SEL.keys.size}개 선택`;
+  bar.querySelector('[data-s="del"]').disabled = !SEL.keys.size;
+}
+function clearSel() { SEL.keys.clear(); SEL.mode = false; SEL.anchor = null; drawSel(); }
+function pickBlock(k, add, toggle) {
+  if (!add) { SEL.keys.clear(); SEL.keys.add(k); SEL.anchor = k; }
+  else if (toggle) { if (SEL.keys.has(k)) SEL.keys.delete(k); else SEL.keys.add(k); SEL.anchor = k; }
+  else { const a = idxOf(SEL.anchor ?? k), b = idxOf(k); SEL.keys.clear(); blocks().slice(Math.min(a, b), Math.max(a, b) + 1).forEach(x => SEL.keys.add(x._k)); }
+  document.activeElement?.blur?.(); dropTextSel(); drawSel();
+}
+function startSelect(k) { SEL.mode = true; SEL.keys.clear(); if (k) SEL.keys.add(k); SEL.anchor = k; document.activeElement?.blur?.(); dropTextSel(); drawSel(); toast('누르는 블록마다 선택합니다'); }
+function delSelected() {
+  const bl = blocks(), gone = bl.map((b, i) => [b, i]).filter(([b]) => SEL.keys.has(b._k));
+  if (!gone.length) return;
+  for (let j = gone.length - 1; j >= 0; j--) bl.splice(gone[j][1], 1);
+  let added = null; if (!bl.length) { added = newBlock('paragraph'); bl.push(added); }
+  clearSel(); drawBlocks(); changed();
+  toast(`블록 ${gone.length}개를 지웠습니다`, '되돌리기', () => {
+    const B2 = blocks();
+    if (added) { const ai = B2.indexOf(added); if (ai >= 0 && !rtext(added.runs)) B2.splice(ai, 1); }
+    for (const [b, i] of gone) B2.splice(Math.min(i, B2.length), 0, b);
+    drawBlocks(); changed();
+  });
+}
+function blkAt(x, y) { const e = document.elementFromPoint(x, y)?.closest?.('#blocks .blk'); return e ? e.dataset.k : null; }
+function onCanvasDown(e) {
+  if (e.button !== 0 || !isPC() || e.target.closest('.hdl, .ops, input, select, textarea, button, .fmt, .addline')) return;
+  if (!e.target.closest('#blocks')) return;
+  if (!e.shiftKey && SEL.keys.size && !SEL.mode) clearSel();
+  SEL.drag = { start: blkAt(e.clientX, e.clientY), y: e.clientY, on: false };
+  const move = ev => {
+    const D = SEL.drag; if (!D) return;
+    const k = blkAt(ev.clientX, ev.clientY);
+    if (!D.on && k && D.start && k !== D.start && Math.abs(ev.clientY - D.y) > 6) D.on = true;
+    if (!D.on) return;
+    ev.preventDefault(); dropTextSel();
+    const a = idxOf(D.start), b = idxOf(k || D.start); if (a < 0 || b < 0) return;
+    SEL.keys.clear(); blocks().slice(Math.min(a, b), Math.max(a, b) + 1).forEach(x => SEL.keys.add(x._k)); SEL.anchor = D.start; drawSel();
+  };
+  const up = () => {
+    removeEventListener('mousemove', move); removeEventListener('mouseup', up);
+    if (SEL.drag?.on) { SEL.justDragged = true; document.activeElement?.blur?.(); setTimeout(() => { SEL.justDragged = false; }, 50); }
+    SEL.drag = null;
+  };
+  addEventListener('mousemove', move); addEventListener('mouseup', up);
+}
+function onTouchStart(e) {
+  const b = e.target.closest('.blk'); if (!b || SEL.mode || e.target.closest('.ops')) return;
+  clearTimeout(SEL.lp);
+  const inText = e.target.closest('.ce, input, textarea, select');
+  SEL.lp = setTimeout(() => { if (inText && String(getSelection())) return; try { navigator.vibrate?.(15); } catch { /* 없음 */ } startSelect(b.dataset.k); }, inText ? 900 : 550);
+}
+function onTouchEnd() { clearTimeout(SEL.lp); }
+document.addEventListener('keydown', e => {
+  if (S.view !== 'edit' || !SEL.keys.size) return;
+  if (e.key === 'Escape') { e.preventDefault(); clearSel(); return; }
+  const typing = document.activeElement?.matches?.('.ce, input, textarea, select');
+  if ((e.key === 'Delete' || e.key === 'Backspace') && !typing) { e.preventDefault(); delSelected(); }
+}, true);
+
 /* 영어 판 만들기·글 지우기 */
 async function addEn() {
   const d = dialog(`<h2>영어 판 만들기<button class="ib flat" data-x aria-label="닫기">${ico('x')}</button></h2>
@@ -1521,8 +1631,8 @@ async function delPost() {
 /* ================= 길 ================= */
 document.addEventListener('click', e => { if (e.target.closest('[data-a="theme"]') && S.view === 'list') cycleTheme(); });
 async function route() {
-  closeMenu(); pvClose();
-  if (S.view === 'edit' && S.dirty) await flush();
+  closeMenu(); pvClose(); clearSel();
+  if (S.view === 'edit' && (S.dirty || S.saving)) { toast('저장하고 나갑니다'); await flush(); }
   const h = location.hash;
   if (h === '#/new') return createPost();
   const m = h.match(/^#\/p\/([^/?]+)/);
