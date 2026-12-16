@@ -358,3 +358,4 @@ textarea.inp { resize: vertical; min-height: 72px; }
   .dock-more .sep { display: none; }
 }
 @media (max-width: 899px) { .ed .blk .ops.pan { border: 0; background: none; box-shadow: none; } }
+.bar > .ttl:first-child { padding-left: 8px; }

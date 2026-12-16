@@ -459,7 +459,7 @@ function readMin(P, lang) {
   const text = [P.lead, ...P.blocks.map(b => (b.runs ? plainRuns(b.runs) : b.items ? b.items.map(plainRuns).join(' ') : b.text || ''))].join(' ');
   return Math.max(1, Math.round(lang === 'en' ? text.split(/\s+/).length / 200 : text.replace(/\s/g, '').length / 500));
 }
-export async function renderPost(ctx, it, { preview = false, siblings = [] } = {}) {
+export async function renderPost(ctx, it, { preview = false, snap = false, siblings = [] } = {}) {
   const lang = ctx.lang, L = T[lang], d = it.doc, P = d[lang];
   ctx.doc = d;
   const st = await statsFor(ctx, d), bw = st?.months && st.unit !== '곳' ? bestWorst(st.months) : null;
@@ -499,7 +499,7 @@ export async function renderPost(ctx, it, { preview = false, siblings = [] } = {
     lang, cls: 'post', title: `${P.title} | ${L.name}`, desc: P.summary, canonical: preview ? null : canon, alts: preview ? null : alts, robots: preview ? 'noindex, nofollow' : null,
     og: { type: 'article', title: P.title, image: img }, ld: preview ? null : ld,
     body: frame(lang, { text: L.blog, sub: L.taglineShort, back: pathOf(lang) }, it.other ? pathOf(lang === 'en' ? 'ko' : 'en', d.slug) : pathOf(lang === 'en' ? 'ko' : 'en')) + `<main id="pg"><div class="a2 post pa">${article}</div></main>`,
-    data: { lang, slug: d.slug, ...(preview ? { admin: '1' } : {}) },
+    data: { lang, slug: d.slug, ...(preview && snap ? { admin: '1' } : {}) },   /* 12-16 편집기: 미리보기 다시 그리기는 판정 값 저장 안 함, 발행 때(snap=1)만 */
   });
 }
 

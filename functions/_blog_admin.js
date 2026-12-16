@@ -41,8 +41,8 @@ export async function blogApi(role, { request, env, params }) {
   }
 
   if (a === 'posts' && !b && m === 'GET') {
-    const { results } = await env.DB.prepare('SELECT id, slug, doc, ko_live, en_live, ko_pub, en_pub, ko_first, en_first, updated, by FROM blog_posts ORDER BY updated DESC LIMIT 500').all();
-    return json({ posts: results.map(r => { const doc = parse(r.doc) || {}; return { id: r.id, slug: r.slug, type: doc.type, act: doc.act, places: doc.places || [], title_ko: doc.ko?.title || '', title_en: doc.en?.title || '', ...langInfo(r, doc), updated: r.updated, by: r.by }; }) });
+    const { results } = await env.DB.prepare('SELECT id, slug, doc, ko_live, en_live, ko_pub, en_pub, ko_first, en_first, updated, by, (SELECT r.by FROM blog_revisions r WHERE r.post_id=blog_posts.id ORDER BY r.rev LIMIT 1) AS made_by FROM blog_posts ORDER BY updated DESC LIMIT 500').all();
+    return json({ posts: results.map(r => { const doc = parse(r.doc) || {}; return { id: r.id, slug: r.slug, type: doc.type, act: doc.act, places: doc.places || [], title_ko: doc.ko?.title || '', title_en: doc.en?.title || '', cover: doc.cover?.key || null, ...langInfo(r, doc), updated: r.updated, by: r.by, made_by: r.made_by || r.by }; }) });
   }
   if (a === 'posts' && !b && m === 'POST') {
     const doc = normDoc((await body()).doc);
@@ -57,7 +57,7 @@ export async function blogApi(role, { request, env, params }) {
   if (a === 'posts' && b) {
     const id = +b; if (!(id > 0)) return err('글 번호', 400, 'id');
     const row = await getRow(env, id); if (!row) return err('없는 글입니다.', 404, 'not_found');
-    if (!c && m === 'GET') { const doc = parse(row.doc); return json({ post: { id, doc, updated: row.updated, by: row.by, ...langInfo(row, doc) } }); }
+    if (!c && m === 'GET') { const doc = parse(row.doc), first = await env.DB.prepare('SELECT by FROM blog_revisions WHERE post_id=? ORDER BY rev LIMIT 1').bind(id).first(); return json({ post: { id, doc, updated: row.updated, by: row.by, made_by: first?.by || row.by, ...langInfo(row, doc) } }); }
     if ((!c && m === 'PUT') || (c === 'autosave' && m === 'POST')) {
       const q = await body(), doc = normDoc(q.doc);
       if (!SLUG_RX.test(doc.slug)) return err('주소(slug)는 소문자·숫자·하이픈 3~80자입니다.', 400, 'slug');
@@ -128,7 +128,7 @@ export async function blogApi(role, { request, env, params }) {
     if (!doc[L]) return err('그 언어 판이 없습니다.', 404, 'no_lang');
     let sib = []; try { sib = await published(env, L); } catch { /* */ }
     const it = { slug: doc.slug, doc, first: row[`${L}_first`] || now(), mod: now(), other: false };
-    const h = await renderPost({ env, lang: L, origin }, it, { preview: true, siblings: sib.some(x => x.slug === doc.slug) ? sib.map(x => (x.slug === doc.slug ? it : x)) : [it, ...sib] });
+    const h = await renderPost({ env, lang: L, origin }, it, { preview: true, snap: url.searchParams.get('snap') === '1', siblings: sib.some(x => x.slug === doc.slug) ? sib.map(x => (x.slug === doc.slug ? it : x)) : [it, ...sib] });
     return new Response(h, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } });
   }
   if (a === 'upload' && m === 'POST') {

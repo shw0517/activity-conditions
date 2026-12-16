@@ -285,8 +285,8 @@ function drawRows() {
     if (q && !`${p.title_ko || ''} ${p.title_en || ''} ${p.slug}`.toLowerCase().includes(q)) return false;
     const st = postState(p);
     if (LS.st !== 'all' && !(LS.st === 'draft' ? st === 'draft' || st === 'unpublished' : st === LS.st)) return false;
-    if (LS.by === 'claude' && !byClaude(p.by)) return false;
-    if (LS.by === 'admin' && byClaude(p.by)) return false;
+    if (LS.by === 'claude' && !byClaude(p.made_by || p.by)) return false;
+    if (LS.by === 'admin' && byClaude(p.made_by || p.by)) return false;
     return true;
   });
   if (!list.length) {
@@ -294,16 +294,16 @@ function drawRows() {
     return;
   }
   box.innerHTML = list.map(p => {
-    const chips = ['ko', 'en'].filter(l => p[l]?.state).map(l => {
+    const chips = ['ko', 'en'].filter(l => p[l]?.state && (l === 'ko' || p.title_en || p.en.state !== 'draft')).map(l => {
       const st = p[l].state, cls = st === 'unpublished' ? 'draft' : st;
       const when = st === 'scheduled' && p[l].pub ? ' ' + ymdhm(p[l].pub).slice(5) : '';
       return `<span class="chip st-${cls}">${l === 'en' ? 'EN ' : ''}${STATE_T[st]}${when}</span>`;
     }).join('');
     const type = p.type === 'NOGO' ? 'ban' : p.type === 'safety' ? 'limit' : '';
     return `<li><a class="prow" href="#/p/${encodeURIComponent(p.id)}">
-      <span class="th" aria-hidden="true"><i style="width:10px;height:10px;border-radius:50%;background:${ACT_COLOR[p.act] || 'var(--fg3)'}"></i></span>
+      ${p.cover ? `<img class="th" src="${esc(imgUrl(p.cover))}" alt="" loading="lazy">` : `<span class="th" aria-hidden="true"><i style="width:10px;height:10px;border-radius:50%;background:${ACT_COLOR[p.act] || 'var(--fg3)'}"></i></span>`}
       <span class="tx"><b>${esc(p.title_ko || p.title_en || '(제목 없음)')}</b>
-        <span class="mt"><span class="chip ${type}">${esc(TYPE_T[p.type] || p.type || 'GO')}</span>${chips}${byClaude(p.by) ? '<span class="chip by-claude">Claude 초안</span>' : '<span class="chip line">운영자</span>'}<span>${esc(ago(p.updated))} 고침</span></span></span>
+        <span class="mt"><span class="chip ${type}">${esc(TYPE_T[p.type] || p.type || 'GO')}</span>${chips}${byClaude(p.made_by || p.by) ? '<span class="chip by-claude">Claude 초안</span>' : '<span class="chip line">운영자</span>'}<span>${esc(ago(p.updated))} 고침</span></span></span>
       ${ico('caret-right')}</a></li>`;
   }).join('');
 }
@@ -330,7 +330,7 @@ async function openPost(id) {
   }
 }
 function load(p) {
-  S.doc = keyAll(p.doc); S.base = p.updated; S.by = p.by; S.meta = { ko: p.ko || {}, en: p.en || {} }; S.savedAt = p.updated;
+  S.doc = keyAll(p.doc); S.base = p.updated; S.by = p.made_by || p.by; S.meta = { ko: p.ko || {}, en: p.en || {} }; S.savedAt = p.updated;
   if (S.lang === 'en' && !S.doc.en) S.lang = 'ko';
   drawEditor();
 }
@@ -621,7 +621,7 @@ function drawSide() {
   const metaRow = l => {
     if (!D[l]) return '';
     const m = S.meta[l] || {}, st = m.state || 'draft', cls = st === 'unpublished' ? 'draft' : st;
-    return `<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:13px"><b style="min-width:44px">${LANG_T[l]}</b><span class="chip st-${cls}">${STATE_T[st]}${(st === 'published' || st === 'scheduled') && m.pub ? ' · ' + ymdhm(m.pub).slice(5) : ''}</span>${m.changed ? '<span class="chip line">발행본과 다름</span>' : ''}</div>`;
+    return `<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:13px"><b style="min-width:44px">${LANG_T[l]}</b><span class="chip st-${cls}">${STATE_T[st]}${(st === 'published' || st === 'scheduled') && m.pub ? ' · ' + ymdhm(m.pub).slice(5) : ''}</span>${m.changed && ['published', 'scheduled'].includes(st) ? '<span class="chip line">발행본과 다름</span>' : ''}</div>`;
   };
   const cov = D.cover;
   side.innerHTML = `
@@ -1138,7 +1138,7 @@ async function publishDlg() {
     const m = S.meta[l] || {}, st = m.state || 'draft', R = res[l], np = R.problems.length;
     return `<div class="pan" style="padding:12px;display:grid;gap:8px;box-shadow:none">
       <label style="display:flex;gap:10px;align-items:center;min-height:40px;font-size:15px;font-weight:700"><input type="checkbox" data-pl="${l}" ${np ? 'disabled' : l === S.lang || st === 'published' ? 'checked' : ''} style="width:22px;height:22px;accent-color:var(--ink)">${LANG_T[l]} 판
-        <span class="chip st-${st === 'unpublished' ? 'draft' : st}">${STATE_T[st]}${m.pub && st !== 'draft' && st !== 'unpublished' ? ' · ' + ymdhm(m.pub).slice(5) : ''}</span>${m.changed ? '<span class="chip line">발행본과 다름</span>' : ''}</label>
+        <span class="chip st-${st === 'unpublished' ? 'draft' : st}">${STATE_T[st]}${m.pub && st !== 'draft' && st !== 'unpublished' ? ' · ' + ymdhm(m.pub).slice(5) : ''}</span>${m.changed && ['published', 'scheduled'].includes(st) ? '<span class="chip line">발행본과 다름</span>' : ''}</label>
       ${np ? `<ul class="probs">${R.problems.map((p, i) => `<li><button type="button" data-pg="${l}:${i}">${ico('warning-circle')}<span>${p.block != null ? `${p.block + 1}번째 블록 · ` : ''}${esc(p.msg)}</span></button></li>`).join('')}</ul>` : ''}
       ${R.warnings.length ? `<ul class="probs">${R.warnings.map(w => `<li><button type="button" class="warnrow" disabled style="opacity:1;cursor:default">${ico('info')}<span>${esc(w.msg)}</span></button></li>`).join('')}</ul>` : ''}
       ${st === 'published' || st === 'scheduled' ? `<button class="btn danger" data-unpub="${l}" style="justify-self:start">${ico('eye-slash')}${st === 'scheduled' ? '예약 취소' : '발행 취소(공개에서 내림)'}</button>` : ''}
@@ -1190,8 +1190,19 @@ async function publishDlg() {
         return;
       }
       d.close(); toast(done.map(l => LANG_T[l]).join('·') + (at ? ` 판을 ${ymdhm(at)}에 예약했습니다` : ' 판을 발행했습니다'));
+      snapAfterPublish(done);
     }
   });
+}
+/* 발행 때만 판정 카드 값을 날짜 박아 저장(구글·첫 화면이 먼저 보는 값): 안 보이는 미리보기를 snap=1 로 잠깐 열면 서버 글 화면 스크립트가 계산해 보낸다.
+   카드는 화면에 들어올 때만 계산하므로(IntersectionObserver) display:none 이 아니라 투명하게 화면 위에 둔다 */
+function snapAfterPublish(langs) {
+  if (window.BLOG_MOCK) return;
+  for (const l of langs) {
+    if (!(S.doc[l]?.blocks || []).some(b => b.type === 'widget')) continue;
+    const f = el(`<iframe aria-hidden="true" tabindex="-1" title="판정 값 저장" style="position:fixed;left:0;top:0;width:1280px;height:900px;opacity:0;pointer-events:none;z-index:-1;border:0" src="${API}preview/${encodeURIComponent(S.id)}?lang=${l}&view=post&snap=1"></iframe>`);
+    document.body.append(f); setTimeout(() => f.remove(), 30000);
+  }
 }
 function mergeProbs(a, b) { const out = [...a]; for (const p of b) if (!out.some(x => x.field === p.field && x.block === p.block)) out.push(p); return out; }
 async function refreshMeta() {
@@ -1224,10 +1235,7 @@ if (window.visualViewport) {
 
 /* ================= 이벤트 ================= */
 function wireEditor() {
-  const root = APP;
-  root.addEventListener('click', onClick);
-  root.addEventListener('input', onInput);
-  root.addEventListener('change', onChange);
+  if (!APP.dataset.wired) { APP.dataset.wired = '1'; APP.addEventListener('click', e => S.view === 'edit' && onClick(e)); APP.addEventListener('input', e => S.view === 'edit' && onInput(e)); APP.addEventListener('change', e => S.view === 'edit' && onChange(e)); }
   const bx = $('#blocks');
   bx.addEventListener('keydown', onKey);
   bx.addEventListener('beforeinput', onBeforeInput);
