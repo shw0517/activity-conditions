@@ -104,7 +104,9 @@ export function buildDays(activity, data, place) {
   if (overnight && nowL.h < to) { const yk = local(now - 24 * 3600e3, data.offset).key, y = days.get(yk); if (y && y.hours.filter(h => h.ms + 3600e3 > now).length >= 3) todayKey = yk; }
   const list = [...days.values()];
   const start = Math.max(0, list.findIndex(d => d.key === todayKey));
-  return list.slice(start).filter(d => d.hours.length >= 3).map(d => ({ ...d, best: bestWindow(d.hours) }));
+  /* 12-17(피드백 '같은 날 위 판정과 날짜 칸이 다름'): 하루 최적은 그날 '남은 시간'에서 고른다. 전엔 오늘 칸만 이미 지난 아침 시간까지 넣어
+     위 판정(남은 시간 최적)보다 좋게 나왔다(한라산 위 '비권장' · 칸 '주의'). 남은 시간이 없으면(오늘 시간대가 끝남) 그날 전체 */
+  return list.slice(start).filter(d => d.hours.length >= 3).map(d => { const rest = d.hours.filter(h => h.ms + 3600e3 > now); return { ...d, best: bestWindow(rest.length ? rest : d.hours) }; });
 }
 
 // 가장 낮은(좋은) 단계가 가장 길게 이어지는 구간

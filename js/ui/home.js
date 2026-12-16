@@ -1,25 +1,25 @@
 // 첫 화면: 지구본에서 장소를 고르고(찍기·지명·주소·좌표) → 확대 전환 → 판정 카드 → 자세히 보기.
 // 지도 스타일은 하나(positron)를 쓰고 다크는 색만 바꾼다(라이트·다크에서 글씨 배치가 같다).
-import { placeHit, placeTime, searchHit } from '../stats.js?v=20261217014102';
-import { placeMatch, regionMatch } from '../searchkey.js?v=20261217014102';
-import { notifyHtml, wireNotify, bellBtn, wantLine, alertHintOnce } from './notify.js?v=20261217014102';
-import { dayWx, wxCell, extCells } from '../engine/wx.js?v=20261217014102';
-import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261217014102';
-import { SKILLS, skillOf, setSkill, skillInfo, criteriaRows } from '../engine/skill.js?v=20261217014102';
-import { ACT_COLOR, MULTI_COLOR, tileWait } from './map.js?v=20261217014102';
-import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261217014102';
-import { mediaOf, photoStrip, wirePhotos, askHtml, wireAsk } from './placemedia.js?v=20261217014102';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261217014102';
-import { startTour } from './tour.js?v=20261217014102';
-import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays, monthSay } from '../engine/climate.js?v=20261217014102';
-import { metaPills, statusBanner, noJudge, inNogo, lockOf, areaPolygon, placeActs, coordPop } from './pointmeta.js?v=20261217014102';
-import { likeBig, wireLike } from './like.js?v=20261217014102';
-import { cardReviews } from './together.js?v=20261217014102';
-import { mountAdvisory } from './advisory.js?v=20261217014102';
-import { nearOf, kmText, safetyGlobe, sfHit, sfOpen } from './safety.js?v=20261217014102';
-import { mountS5Map } from './s5_map.js?v=20261217014102';
-import { vword as a7Vw, quickV } from './a7.js?v=20261217014102';   /* 6차 perf */
-import { verdictCore as a7Verdict, bestLine as a7Best, modelLine as a7Model, vbLab as a7Lab, weekHtml as a7Week, gates2Html as a7Gates, whenText as a7When, verdictText as a7Word, VC as A7VC, photosPhone as a7Photos, photosGrid as a7Grid, wireSlides as a7Slides, qrPop as a7QrPop, wireQr as a7Qr, CROSS as A7CROSS } from './a7.js?v=20261217014102';
+import { placeHit, placeTime, searchHit } from '../stats.js?v=20261217015640';
+import { placeMatch, regionMatch } from '../searchkey.js?v=20261217015640';
+import { notifyHtml, wireNotify, bellBtn, wantLine, alertHintOnce } from './notify.js?v=20261217015640';
+import { dayWx, wxCell, extCells } from '../engine/wx.js?v=20261217015640';
+import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261217015640';
+import { SKILLS, skillOf, setSkill, skillInfo, criteriaRows } from '../engine/skill.js?v=20261217015640';
+import { ACT_COLOR, MULTI_COLOR, tileWait } from './map.js?v=20261217015640';
+import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261217015640';
+import { mediaOf, photoStrip, wirePhotos, askHtml, wireAsk } from './placemedia.js?v=20261217015640';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261217015640';
+import { startTour } from './tour.js?v=20261217015640';
+import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays, monthSay } from '../engine/climate.js?v=20261217015640';
+import { metaPills, statusBanner, noJudge, inNogo, lockOf, areaPolygon, placeActs, coordPop } from './pointmeta.js?v=20261217015640';
+import { likeBig, wireLike } from './like.js?v=20261217015640';
+import { cardReviews } from './together.js?v=20261217015640';
+import { mountAdvisory } from './advisory.js?v=20261217015640';
+import { nearOf, kmText, safetyGlobe, sfHit, sfOpen } from './safety.js?v=20261217015640';
+import { mountS5Map } from './s5_map.js?v=20261217015640';
+import { vword as a7Vw, quickV } from './a7.js?v=20261217015640';   /* 6차 perf */
+import { verdictCore as a7Verdict, bestLine as a7Best, modelLine as a7Model, vbLab as a7Lab, weekHtml as a7Week, gates2Html as a7Gates, whenText as a7When, verdictText as a7Word, VC as A7VC, photosPhone as a7Photos, photosGrid as a7Grid, wireSlides as a7Slides, qrPop as a7QrPop, wireQr as a7Qr, CROSS as A7CROSS } from './a7.js?v=20261217015640';
 
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
@@ -268,6 +268,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     const pick = new Set();
     const w = document.createElement('div'); w.className = 'h2-welcome'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true'); w.setAttribute('aria-labelledby', 'h2wt');
     w.innerHTML = `<div class="hw-card">
+      <button type="button" class="hw-x" data-x aria-label="닫기" title="닫기">${ico('x')}</button>
       <h2 id="h2wt">어떤 활동 하세요?</h2>
       <p>고른 활동의 장소만 지도에 보여 드려요. 여러 개 골라도 되고, 나중에 언제든 바꿀 수 있어요.</p>
       <div class="hw-grid">${SHOW.map(activityById).filter(Boolean).map(a => `<button type="button" data-w="${a.id}" aria-pressed="false" style="--ac:${ACT_COLOR[a.id] || 'var(--accent)'}">${ico(a.icon)}<span>${esc(a.short)}</span></button>`).join('')}</div>
@@ -293,6 +294,8 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     w.querySelector('[data-all]').onclick = () => finish(SHOW);
     w.querySelector('[data-none]').onclick = () => { w.querySelector('.hw-alt').innerHTML = '<p class="hw-note">알려 주셔서 고마워요. 활동은 계속 늘려 갈게요. 지금은 전체 장소를 보여 드릴게요.</p>'; setTimeout(() => finish(SHOW), 1600); };
     w.addEventListener('keydown', e => { if (e.key === 'Escape') finish(null); });
+    /* 12-17(피드백: 첫 창이 지도를 막고 '구경만'을 눌러야 닫힘): 닫기 단추·바깥 누르기로도 닫힌다(Esc 와 같음: 고르지 않고 지도로) */
+    w.addEventListener('click', e => { if (e.target === w || e.target.closest('[data-x]')) finish(null); });
     setTimeout(() => w.querySelector('[data-w]')?.focus({ preventScroll: true }), 400);
   }
   // 사용법 안내: 활동 카드 다음에 한 번(또는 ?intro). 지구본 위 실제 단추들을 차례로 가리킨다.
@@ -590,7 +593,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     marker.setLngLat([p.lon, p.lat]).addTo(map);
   }
   async function show(p, how = 'fly') {
-    placeHit(p?.id, act?.id); s5?.seen(p, act?.id);
+    placeHit(p?.id, act?.id); s5?.seen(p, urlAct(p));   /* 12-17: 최근 본 곳에 고른 칩 종목이 아니라 이 장소가 실제로 판정하는 종목(마야베이가 '등산'으로 남던 것) */
     const prevId = chosen?.id, my = ++req; chosen = p; spinning = false; clearTimeout(idleT); popup?.remove();
     const wasPlace = state === 'place' && stageNow >= 1, keepStage = stageNow;
     state = 'place'; app.dataset.state = how === 'fly' ? 'flying' : 'place';
@@ -707,7 +710,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     const same = places.filter(x => x.id !== p.id && fitsAct(x) && x.lat != null).map(x => ({ x, d: km(x, p) })).filter(o => o.d <= 40).sort((m, n) => m.d - n.d).slice(0, 2);
     same.forEach(o => warm(o.x));   /* 6차 perf: 근처 같은 종목 장소 자료 미리 */
     same.forEach(o => mk('sport', `<i style="background:${ACT_COLOR[act.id] || '#a99cf5'}"></i><span>${esc(o.x.name)} <small>${o.d < 10 ? o.d.toFixed(1) : Math.round(o.d)}km</small></span>`, [o.x.lon, o.x.lat]));
-    import('./safety.js?v=20261217014102').then(m => m.safetyOf(p.id)).then(sf => {
+    import('./safety.js?v=20261217015640').then(m => m.safetyOf(p.id)).then(sf => {
       if (my !== req || state === 'globe' || chosen?.id !== p.id || !sf?.f?.length) return;
       const er = sf.f.filter(f => f.t === 'er' && f.lat != null).map(f => ({ f, d: km(f, p) })).sort((m, n) => m.d - n.d)[0];
       if (er) mk('er', `<i class="erdot"></i><span>${esc((er.f.e || er.f.n || '').replace(/ (Medical Centre|Hospital|Clinic).*$/, ''))} 응급 <small>${er.d < 10 ? er.d.toFixed(1) : Math.round(er.d)}km</small></span>`, [er.f.lon, er.f.lat]);
@@ -968,10 +971,14 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
   window.visualViewport?.addEventListener('resize', fitRes); window.visualViewport?.addEventListener('scroll', fitRes);
   // 검색 결과가 떠 있는 동안 커뮤니티 단추가 결과를 가리지 않게(12-13 평가)
   new MutationObserver(() => { if (res.hidden) document.body.classList.remove('h2-searching'); }).observe(res, { attributes: true, attributeFilter: ['hidden'] });
+  /* 12-17(피드백: '한라산'에 동명 지명·무관한 결과가 섞임): 등록 장소가 있으면 일반 지명·주소는 3개까지, '다른 지명·주소' 구분 줄 아래로 */
+  const isLoc = it => it.kind === 'spot' || it.kind === 'region' || it.kind === 'coord';
   const list = (items, note = '') => {
+    if (items.some(isLoc)) { let n = 0; items = items.filter(it => isLoc(it) || n++ < 3); }
+    const sepAt = items.some(isLoc) ? items.findIndex(it => !isLoc(it)) : -1;
     res.hidden = false; requestAnimationFrame(fitRes); document.body.classList.add('h2-searching');
     items.filter(it => it.place).slice(0, 3).forEach(it => warm(it.place));   /* 6차 perf: 검색 결과 앞 3곳 자료 미리 */
-    res.innerHTML = (items.length ? items.map((it, k) => `<li><button type="button" data-k="${k}">${ico(it.kind === 'spot' ? 'star-four' : it.kind === 'region' ? 'globe-hemisphere-east' : it.kind === 'coord' ? 'crosshair' : it.kind === 'addr' ? 'house-line' : 'map-pin')}<span><b>${esc(it.name)}</b><small>${esc(it.sub)}</small></span><em>${{ spot: '등록 장소', region: '지역', addr: '주소', coord: '좌표', name: '지명' }[it.kind]}</em></button></li>`).join('') : '<li class="none">찾지 못했습니다. 엔터를 누르면 주소로도 찾아봅니다.</li>') + (note ? `<li class="note">${note}</li>` : '');
+    res.innerHTML = (items.length ? items.map((it, k) => `${k === sepAt ? '<li class="sep" role="presentation">다른 지명·주소</li>' : ''}<li><button type="button" data-k="${k}">${ico(it.kind === 'spot' ? 'star-four' : it.kind === 'region' ? 'globe-hemisphere-east' : it.kind === 'coord' ? 'crosshair' : it.kind === 'addr' ? 'house-line' : 'map-pin')}<span><b>${esc(it.name)}</b><small>${esc(it.sub)}</small></span><em>${{ spot: '등록 장소', region: '지역', addr: '주소', coord: '좌표', name: '지명' }[it.kind]}</em></button></li>`).join('') : '<li class="none">찾지 못했습니다. 엔터를 누르면 주소로도 찾아봅니다.</li>') + (note ? `<li class="note">${note}</li>` : '');
     res.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { const it = items[+b.dataset.k]; res.hidden = true; q.value = ''; q.blur();
       if (it.kind === 'region') {   // 나라·지역: 그 포인트들이 지도에 다 보이게
         const la = it.places.map(p => p.lat), lo = it.places.map(p => p.lon);

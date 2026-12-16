@@ -31,7 +31,9 @@ export const getTrip = () => { try { const t = JSON.parse(localStorage.getItem('
 export const setTrip = t => { try { t ? localStorage.setItem('ac:trip', JSON.stringify(t)) : localStorage.removeItem('ac:trip'); } catch { /* */ } };
 export const daysUntil = s => Math.round((new Date(s + 'T00:00') - new Date(new Date().toDateString())) / 864e5);
 export const md = s => { const d = new Date(s + 'T00:00'); return `${d.getMonth() + 1}/${d.getDate()}`; };
-export const tripLabel = t => (t.to && t.to !== t.from ? `${md(t.from)}~${md(t.to)}` : md(t.from));
+/* 12-17(피드백: 2027년 3월로 골랐는데 단추엔 '3/10'만): 올해가 아니면 앞에 연도(2027/3/10~3/14). 언어와 상관없이 읽히게 숫자만 */
+const yr = s => +String(s).slice(0, 4);
+export const tripLabel = t => { const y = yr(t.from), pre = y && y !== new Date().getFullYear() ? `${y}/` : '', to = t.to && t.to !== t.from ? `~${yr(t.to) !== y ? `${yr(t.to)}/` : ''}${md(t.to)}` : ''; return `${pre}${md(t.from)}${to}`; };
 // 달별 평균 수온(바다 장소만, 정보용 · 판정에 안 씀): data/sst.json
 let Q = null;
 export const sstOf = async id => { const T = await (Q ||= fetch(`/data/sst.json?v=${V}`).then(r => (r.ok ? r.json() : {})).catch(() => ({}))); return T[id] || T[await climKey(id)] || null; };

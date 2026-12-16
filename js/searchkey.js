@@ -9,7 +9,12 @@ export function skey(s) {
     .replace(/ㄹㄹ/g, 'ㄹ');
 }
 const cache = new WeakMap();
-const hayKey = p => { let k = cache.get(p); if (k == null) { k = skey([p.name, p.area, p.region, ...(p.aliases || [])].filter(Boolean).join('|')); cache.set(p, k); } return k; };
+/* 12-17(피드백: 영어판에서 'Hallasan' 검색 시 등록 장소가 안 나옴): 한국어가 아니면 그 언어로 번역된 이름·지역도 함께 찾는다.
+   번역 사전은 늦게 올라올 수 있어, 번역 함수(window.__tr)가 바뀌면 다시 만든다 */
+const hayKey = p => { const tr = window.__lang && window.__lang !== 'ko' ? window.__tr : null; let c = cache.get(p);
+  if (!c || c.tr !== tr) { const base = [p.name, p.area, p.region, ...(p.aliases || [])].filter(Boolean);
+    c = { tr, k: skey([...base, ...(tr ? base.map(x => { try { return tr(x); } catch { return ''; } }) : [])].filter(Boolean).join('|')) }; cache.set(p, c); }
+  return c.k; };
 // 이 장소가 검색어에 걸리나
 export const placeMatch = (p, q) => { const k = skey(q); return !!k && hayKey(p).includes(k); };
 export const regionMatch = (p, q) => { const k = skey(q); return !!k && skey(p.region || '').includes(k); };

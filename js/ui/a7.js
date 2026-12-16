@@ -1,10 +1,10 @@
 /* 7안(12-16 사용자 확정) 공유 부품: 지도 카드(home.js)와 자세히 보기(app.js)가 같은 마크업을 쓴다.
    정답 시안: reports/GONOGO 디자인 시안 3차/만져보기 묶음/a7 (a7.js · detail.js). 모양은 styles.css 맨 끝 '7안' 묶음(.a7 안쪽).
    판정 부품(DJI) · 날짜 7칸 · 15일 달력 · 판정 근거 두 줄 · 한눈에 칸 · 시간별 판 · 사진 넘기기 · 아래 바 · QR. */
-import { local, hhmm, agreement, farLabel } from '../engine/engine.js?v=20261217014102';
-import { dayWx, extDays } from '../engine/wx.js?v=20261217014102';
-import { skillInfo } from '../engine/skill.js?v=20261217014102';
-import { easyFeels, easyAction } from './easy.js?v=20261217014102';
+import { local, hhmm, agreement, farLabel } from '../engine/engine.js?v=20261217015640';
+import { dayWx, extDays } from '../engine/wx.js?v=20261217015640';
+import { skillInfo } from '../engine/skill.js?v=20261217015640';
+import { easyFeels, easyAction } from './easy.js?v=20261217015640';
 
 export const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 export const ic = (n, c) => `<i class="ph ph-${n}${c ? ` ${c}` : ''}" aria-hidden="true"></i>`;
@@ -43,6 +43,8 @@ export const dayName = (days, k, night) => (k === 0 ? (night ? '오늘 밤' : '�
 export function whenText(days, data, h) {
   const L = local(h.ms, data.offset), k = days.findIndex(d => d.hours.some(x => x.ms === h.ms));
   const nm = k === 0 ? '오늘' : k === 1 ? '내일' : `${L.m}/${L.d}`;
+  /* 12-17(피드백 '같은 날 판정이 위와 날짜 칸이 다름'): 지금 시각 칸이면 '지금'으로. 날짜 칸은 그날 가장 좋은 시간이라 달력 밑에 따로 적음 */
+  if (Date.now() >= h.ms && Date.now() < h.ms + 36e5) return `지금 ${String(L.h).padStart(2, '0')}:00 기준`;
   return `${nm} ${String(L.h).padStart(2, '0')}:00 기준`;
 }
 const dateLab = (days, di, night) => { const L = days[di].label; return `${di <= 1 ? `${dayName(days, di, night)} · ` : ''}${L.m}/${L.d}(${L.wd})`; };
@@ -119,7 +121,7 @@ export function calHtml(a, data, days, di, night, lock = false) {
   const last = ext.length ? ext[ext.length - 1].label : days[days.length - 1].label;
   const open = di >= 7 - past.length;
   const from = ext.length && rest.length ? `<span class="cal-from">${ext[0].label.d}일부터 날씨만</span>` : '';   /* 번역이 토막마다 되도록 따로 감쌈, 앞 구분점은 css */
-  return `<div class="cal">${head}${first.join('')}</div>${rest.length ? `<details class="fold cal-more"${open ? ' open' : ''}><summary>더보기 · ${last.m}/${last.d}까지${from} ${ic('caret-down', 'fold-caret')}</summary><div class="cal">${rest.join('')}</div></details>` : ''}`;
+  return `<div class="cal">${head}${first.join('')}</div>${rest.length ? `<details class="fold cal-more"${open ? ' open' : ''}><summary>더보기 · ${last.m}/${last.d}까지${from} ${ic('caret-down', 'fold-caret')}</summary><div class="cal">${rest.join('')}</div></details>` : ''}<p class="cal-note">날짜 칸은 그날 가장 좋은 시간의 판정입니다. 오늘은 지금부터 남은 시간 중에서 고릅니다.</p>`;
 }
 
 /* ---------- 판정 근거: 관문마다 쉬운 판단 · 값과 세부 · 기준 ---------- */

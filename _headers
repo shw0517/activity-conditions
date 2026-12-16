@@ -1,15 +1,18 @@
 # 캐시: 주소에 버전 꼬리(?v=)가 붙는 파일은 오래, 자주 바뀌는 자료는 짧게
-/js/*
+# 12-17: 화면 코드는 /b/<버전>/js/ 에서(경로에 버전). 예전 주소 /js/ 는 시뮬 화면·옛 화면만 쓰니 짧게
+/b/*
   Cache-Control: public, max-age=2592000, immutable
+/js/*
+  Cache-Control: public, max-age=600
 /styles.css
   Cache-Control: public, max-age=2592000, immutable
 /vendor/*
   Cache-Control: public, max-age=2592000
 # 장소 페이지(/p/<id>/, 12-15)·언어 주소 아래의 같은 파일(_redirects 로 뿌리 파일을 줌)도 같은 캐시로
 /p/:id/js/*
-  Cache-Control: public, max-age=2592000, immutable
+  Cache-Control: public, max-age=600
 /:lang/p/:id/js/*
-  Cache-Control: public, max-age=2592000, immutable
+  Cache-Control: public, max-age=600
 /p/:id/styles.css
   Cache-Control: public, max-age=2592000, immutable
 /:lang/p/:id/styles.css

@@ -5962,3 +5962,23 @@ body:has(.h2-welcome.in) .dock-fab { visibility: hidden; }
 .lys-card .lyc-v .lyc-field { margin: 10px 0 0; }
 .lys-card .lyc-v .lyc-go { margin: 12px 0 0; padding: 0 14px; }
 .lys-card .lyc-v .lyc-tabs { margin-top: 6px; }
+/* 12-17: 달력 밑 기준 한 줄(위 판정 = 지금 시각, 날짜 칸 = 그날 가장 좋은 시간) */
+.cal-note { margin: 8px 0 0; font-size: 12px; line-height: 1.45; color: var(--fg3); }
+/* 12-17: 첫 방문 고르기 창 닫기 단추(오른쪽 위 40 네모, 모서리 8). 제목이 단추 밑으로 들어가지 않게 오른쪽 여백 */
+.hw-card { position: relative; }
+.hw-card h2 { padding-right: 44px; }
+.hw-x { position: absolute; top: 10px; right: 10px; width: 40px; height: 40px; display: grid; place-items: center; border: 0; border-radius: 8px; background: transparent; color: var(--fg3); cursor: pointer; }
+.hw-x:hover { background: var(--line); color: var(--fg); }
+.hw-x .ph { font-size: 18px; }
+/* 12-17: 검색 결과 — 등록 장소 아래 일반 지명·주소 구분 줄 */
+.h2-res .sep { margin: 4px 0 0; padding: 8px 10px 4px; border-top: 1px solid var(--line); font-size: 12px; font-weight: 600; color: var(--fg-3); }
+/* 12-17(피드백: 탭을 옮길 때 앞 화면 글자가 겹쳐 보임): 앞 화면은 짧게 빠지고, 새 화면은 앞 화면이 거의 빠진 뒤에 들어온다(겹치는 구간을 없앰) */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root), html[data-nav]::view-transition-old(root) { animation-duration: .16s; }
+  ::view-transition-new(root), html[data-nav]::view-transition-new(root) { animation-delay: .12s; }
+}
+/* 12-17: 5차 판 안 검색 결과는 검색칸 '아래'로 열리므로 순서를 뒤집지 않는다(옛 폰 화면은 위로 열려 뒤집었음 → 등록 장소가 맨 아래로 가던 것) */
+@media (max-width: 759px) {
+  .s5p .h2-res:not([hidden]) { flex-direction: column; }
+  .s5p .h2-res .note { border-bottom: 0; border-top: 1px solid var(--line); }
+}
