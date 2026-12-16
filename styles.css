@@ -5939,3 +5939,26 @@ body:has(.h2-welcome.in) .dock-fab { visibility: hidden; }
 .hs-mwrap .hs-mhint { margin: 6px 0 0; }
 .a7d .cal-more > summary .cal-from { font-weight: 600; color: var(--fg-3); }
 .a7d .cal-more > summary .cal-from::before { content: "\00a0·\00a0"; }
+
+/* 레이어 지도 점 카드 = 자세히 화면 판정 카드 한 장(12-16 저녁). 말풍선 안이라 판·테두리는 빼고 글자만 한 단계 작게 */
+.lyc-v { gap: 0; }
+.lyc-tabs { display: flex; gap: 14px; margin-top: 8px; border-bottom: 1px solid var(--line); }
+.lyc-tabs button { display: inline-flex; align-items: center; gap: 4px; height: 34px; padding: 0; border: 0; background: none; color: var(--fg-2); font: 600 13px var(--font); box-shadow: inset 0 -2px 0 transparent; cursor: pointer; }
+.lyc-tabs button .ph { font-size: 15px; }
+.lyc-tabs button[aria-selected="true"] { color: var(--fg); box-shadow: inset 0 -2px 0 var(--ink); }
+.lyc-vc { margin-top: 10px; }
+.lyc-vc .verdict-card { background: none; border: 0; padding: 0; box-shadow: none; }
+.lyc-vc .t-verdict { font-size: 24px; }
+.lyc-vc .vc-reason { font-size: 13px; }
+.lyc-vc .wx5 { margin-top: 10px; padding: 8px 0; }
+.lyc-vc .wx5 .v { font-size: 13px; }
+.lyc-vc .wx5 .ph { font-size: 16px; }
+.lyc-vc .best { font-size: 12px; margin-top: 8px; }
+.lys-card:has(.lyc-v) { width: min(360px, 100%); }
+/* 폰 아래 작은 카드: 판정 카드일 땐 두 칸 배치 말고 위에서 아래로 */
+.lys-card .lyc-b.lyc-v { display: flex; flex-direction: column; align-items: stretch; text-align: left; }
+.lys-card .lyc-v .lyc-vc, .lys-card .lyc-v .lyc-tabs { align-self: stretch; }
+.lys-card .lyc-v .lyc-go { align-self: stretch; justify-content: center; }
+.lys-card .lyc-v .lyc-field { margin: 10px 0 0; }
+.lys-card .lyc-v .lyc-go { margin: 12px 0 0; padding: 0 14px; }
+.lys-card .lyc-v .lyc-tabs { margin-top: 6px; }

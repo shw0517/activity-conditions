@@ -459,7 +459,7 @@ export async function mountMap(el, { places = [], dark, onPick, onPlace, center,
       if (bubbleP) { bubbleP.off('close', onBubbleClose); bubbleP.remove(); }
       // 작은 지도에서 말풍선이 잘리지 않게: 점을 화면 아래쪽으로 옮겨 위로 펼칠 자리를 만든다
       const h = el.clientHeight; map.easeTo({ center: lngLat, offset: [0, Math.min(110, h * 0.3)], duration: 300 });
-      bubbleP = new window.maplibregl.Popup({ closeButton: true, closeOnClick: false, offset: 14, maxWidth: '300px', className: 'bubble', anchor: 'bottom' }).setLngLat(lngLat).setHTML(html).addTo(map);
+      bubbleP = new window.maplibregl.Popup({ closeButton: true, closeOnClick: false, offset: 14, maxWidth: '340px', className: 'bubble', anchor: 'bottom' }).setLngLat(lngLat).setHTML(html).addTo(map);
       bubbleP.on('close', onBubbleClose); return bubbleP;
     },
     zoomTo(z) { map.easeTo({ zoom: z, duration: 900 }); },

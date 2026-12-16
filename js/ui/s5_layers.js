@@ -4,14 +4,14 @@
 // 폰 = 지도 꽉 / 범례 접힌 칩 / 아래 탭 위 그림 타일 한 줄 / 장소 목록 한 줄 → 펼침 / 누른 자리 = 목록 줄 위 작은 카드.
 // 자료·동작은 예전 레이어 화면(app.js mapHome) 그대로: 바다·구름 계산 = buildField(화면 한 번 = 요청 1회), 지구 전체 = map.world(), 3D = toggleTerrain.
 // 목록의 값은 이 화면이 이미 계산한 값만(바다 = 파도 칸 값, 광해 + 오늘 밤 구름 = 구름 칸 값). 기본·구름·광해만일 때는 장소별 값이 없어 값 칸을 비우지 않고 빼 둔다.
-import { PLACES, placeById, pointId } from '../places.js?v=20261216202943';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261216202943';
-import { sectionsOf } from '../activities/hub.js?v=20261216202943';
-import { mountMap, latestCloudTime, ACT_COLOR } from './map.js?v=20261216202943';
-import { buildField, waveWord, MIN_ZOOM } from './quickmaps.js?v=20261216202943';
-import { openViewer } from './viewer.js?v=20261216202943';
-import { placeMatch } from '../searchkey.js?v=20261216202943';
-import { inNogo } from './pointmeta.js?v=20261216202943';
+import { PLACES, placeById, pointId } from '../places.js?v=20261216211052';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261216211052';
+import { sectionsOf } from '../activities/hub.js?v=20261216211052';
+import { mountMap, latestCloudTime, ACT_COLOR } from './map.js?v=20261216211052';
+import { buildField, waveWord, MIN_ZOOM } from './quickmaps.js?v=20261216211052';
+import { openViewer } from './viewer.js?v=20261216211052';
+import { placeMatch } from '../searchkey.js?v=20261216211052';
+import { inNogo } from './pointmeta.js?v=20261216211052';
 
 const LAYERS = [['', '기본', 'map-trifold', 'base'], ['star', '광해 지도', 'lightbulb', 'star'], ['sea', '바다 상태', 'waves', 'sea'], ['clouds', '구름·태풍', 'cloud', 'clouds']];
 const BASES = [['light', '라이트'], ['dark', '다크'], ['sat', '위성']];
@@ -22,7 +22,7 @@ const CAP = 60;
 const PHONE = () => matchMedia('(max-width: 899px)').matches;
 const IMG = (k, base) => `/img/layers/${k}_${k === 'base' ? base : base === 'light' ? 'light' : 'dark'}.jpg`;
 
-export async function mountLayers(root, { initial, loadPlace, fits, nowAndBest, favs, FILTER_ACTS, dark, icon, esc }) {
+export async function mountLayers(root, { initial, loadPlace, fits, nowAndBest, miniVerdict, favs, FILTER_ACTS, dark, icon, esc }) {
   const DESC = '점 색은 종목입니다. 숫자 원은 가까운 장소 묶음이라 누르면 펼쳐집니다. 위 종목을 고르면 그 종목 장소만 남습니다. 점을 누르면 판정이, 빈 곳을 누르면 그 지점 판정이 뜹니다.';
   let m, quick = '', fieldNow = null, play, timer, starClouds = false, busy = false, frames = [], frameK = 11, legOpen = false, playing = false;
   const picks = new Set(); let nogo = false, actsOff = false, selId = null;
@@ -97,6 +97,26 @@ export async function mountLayers(root, { initial, loadPlace, fits, nowAndBest, 
       const acts = ACTIVITIES.filter(a => fits(a, p, data));
       const main = p.acts ? acts.filter(a => (a.matchActs || [a.id]).some(x => p.acts.includes(x))) : acts;
       const show = (p.acts ? main : acts).slice(0, 4), fieldTxt = fieldText(p);   /* 자료를 받는 동안 칸 값이 새로 계산됐을 수 있어 지금 값으로 */
+      /* 12-16 저녁(사용자): 등록 장소는 자세히 화면 오른쪽 판정 카드 한 장을 그대로. 종목이 여럿이면 위 탭으로 바꿔 본다 */
+      const vc = !p.custom && p.acts && miniVerdict ? show.map(a => ({ a, html: miniVerdict(a, p, data) })).filter(x => x.html) : [];
+      if (vc.length) {
+        const det = a => `#/detail/${encodeURIComponent(p.id)}/${a.id}`;
+        const tabs = vc.length > 1 ? `<div class="lyc-tabs" role="tablist" aria-label="종목">${vc.map((x, k) => `<button type="button" role="tab" data-vi="${k}" aria-selected="${k === 0}">${icon(x.a.icon)}${esc(x.a.short)}</button>`).join('')}</div>` : '';
+        b.setHTML(head(data.sea) + `<div class="lyc-b lyc-v">${fieldTxt ? `<p class="lyc-field">${esc(fieldTxt)}</p>` : ''}${tabs}
+          <div class="a7 lyc-vc"><div class="verdict-card vd" data-vc>${vc[0].html}</div></div>
+          <a class="lyc-go" data-vgo href="${det(vc[0].a)}">자세히 보기 ${icon('caret-right')}</a></div>`);
+        requestAnimationFrame(() => {
+          const box = [...document.querySelectorAll('.lys-stage .lyc-v, .maplibregl-popup .lyc-v')].pop(); if (!box) return;
+          box.querySelectorAll('[data-vi]').forEach(t => t.onclick = e => { e.stopPropagation(); const x = vc[+t.dataset.vi]; box.querySelector('[data-vc]').innerHTML = x.html; box.querySelector('[data-vgo]').setAttribute('href', det(x.a)); box.querySelectorAll('[data-vi]').forEach(o => o.setAttribute('aria-selected', String(o === t))); });
+          /* PC 말풍선이 화면 위로 넘치면 지도를 내려 카드가 다 보이게 */
+          /* 오른쪽 레이어 판(#lylay)에 가리면 지도를 왼쪽으로 밀어 판 옆으로 */
+          const pop = box.closest('.maplibregl-popup'); if (pop && m?.map) {
+            const top = stage.getBoundingClientRect().top + 12, r = pop.getBoundingClientRect(), ly = $('#lylay')?.getBoundingClientRect();
+            const dy = r.top < top ? top - r.top : 0, dx = ly && ly.width && r.right > ly.left - 12 && r.left < ly.right && r.top < ly.bottom ? r.right - (ly.left - 12) : 0;
+            if (dx || dy) m.map.panBy([dx, -dy], { duration: 250 }); }
+        });
+        return;
+      }
       b.setHTML(head(data.sea) + `<div class="lyc-b">
         ${fieldTxt ? `<p class="lyc-field">${esc(fieldTxt)}</p>` : ''}
         <div class="lyc-rows">${show.map(a => { const { now, best } = nowAndBest(a, p, data); const L = now || best;
