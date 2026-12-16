@@ -17,6 +17,7 @@ import { likeBig, wireLike } from './like.js?v=20261216130444';
 import { cardReviews } from './together.js?v=20261216130444';
 import { mountAdvisory } from './advisory.js?v=20261216130444';
 import { nearOf, kmText, safetyGlobe, sfHit, sfOpen } from './safety.js?v=20261216130444';
+import { mountS5Map } from './s5_map.js?v=20261216130444';
 import { verdictCore as a7Verdict, bestLine as a7Best, modelLine as a7Model, vbLab as a7Lab, weekHtml as a7Week, gates2Html as a7Gates, whenText as a7When, verdictText as a7Word, VC as A7VC, photosPhone as a7Photos, photosGrid as a7Grid, wireSlides as a7Slides, qrPop as a7QrPop, wireQr as a7Qr, CROSS as A7CROSS } from './a7.js?v=20261216130444';
 
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
@@ -125,6 +126,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
   let resetGlobe = () => {};
   let cardDi = 0, nearMk = [];   /* 7안: 카드에서 고른 날짜 · 고른 점 근처 라벨 */
   let drawn = null;   /* 12-16: 마지막으로 그린 카드(장소·판정·폰/PC). 창 넓이가 760을 넘나들면 그 모양으로 다시 그린다 */
+  let s5 = null;   /* 5차 지도 첫 화면 판(s5_map.js): 폰 아래 판 3단 · PC 왼쪽 판 */
   let state = 'globe', chosen = null, spinning = !reduce(), idleT, popup, marker, map, destroyed = false, req = 0;
   root.innerHTML = `
     <div class="h2" data-state="globe">
@@ -154,7 +156,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
   const sheetPad = () => (wide() ? { left: Math.min(cardW() + 32, innerWidth - 240), top: 60, right: 60, bottom: 0 } : { left: 0, top: 70, right: 0, bottom: ($('.h2-sheet').offsetHeight || 300) + 8 });
   // PC: 지구본 지름이 화면 높이의 약 62%가 되게(작은 노트북~큰 모니터 모두 비슷한 비율)
   const homeZ = () => (wide() ? Math.min(2.5, Math.max(HOME_Z, Math.log2((0.31 * innerHeight * 2 * Math.PI) / 512))) : HOME_Z - 0.05);   // 폰: 줄일 수 있는 가장 작은 크기가 기본
-  const homePad = () => (wide() ? { left: Math.max(innerWidth * 0.35, 600), top: 0, right: 0, bottom: 0 } : { left: 0, top: 150, right: 0, bottom: 170 });
+  const homePad = () => (s5 ? (wide() ? { left: s5.padLeft(), top: 56, right: 0, bottom: 0 } : { left: 0, top: 56, right: 0, bottom: s5.padBottom() }) : wide() ? { left: Math.max(innerWidth * 0.35, 600), top: 0, right: 0, bottom: 0 } : { left: 0, top: 150, right: 0, bottom: 170 });   /* 5차: 판이 차지한 쪽만 비움 */
   const fitsOne0 = (a, p) => fits ? fits(a, p) : (a.matchActs || [a.id]).some(x => (p.acts || []).includes(x));
   // 제한구역(12-11): 금지·중단·여행 금지 권고 장소는 평소 종목 점·개수에서 빼고, '제한구역' 칩을 켜면 제한구역'만' 회색 점으로 본다(다시 누르면 원래대로)
   let nogoOn = store.get('ac:homeNogo') === 1;
@@ -307,7 +309,8 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
   // 설명 줄은 무조건 한 줄, 제목 폭을 넘지 않게(넘으면 글씨를 줄인다). 윗줄도 같은 크기
   let fitBusy = false;
   const fitLede = () => { if (fitBusy) return; fitBusy = true; try { fitLede0(); } finally { fitBusy = false; } };
-  const fitLede0 = () => { const l = $('.h2-hero .lede'), t = $('.h2-hero h1'); if (!l || !t || app.classList.contains('zoomed')) return;   /* 확대 중엔 묶음이 축소돼 있어 재지 않는다 */
+  const fitLede0 = () => { const l = $('.h2-hero .lede'), t = $('.h2-hero h1'); if (!l || !t || app.classList.contains('zoomed')) return;
+    if (app.classList.contains('s5')) { l.style.fontSize = t.style.fontSize = t.style.maxWidth = l.style.whiteSpace = l.style.maxWidth = ''; return; }   /* 5차: 제목은 판 안 고정 크기(맞추기 없음) */   /* 확대 중엔 묶음이 축소돼 있어 재지 않는다 */
     l.style.fontSize = t.style.fontSize = t.style.maxWidth = '';   // 12-15: 앞 주석에 먹혀 꺼져 있던 초기화(윗줄 .eyebrow 는 지운 요소라 뺌)
     const w = el => { const r = document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect().width; };
     // 제목도 한 줄: 오른쪽 단추(광해 지도 등)와 같은 높이에 걸치면 그 앞까지만 쓰고, 넘치면 글씨를 줄인다(언어마다 길이가 달라서)
@@ -344,7 +347,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
   addEventListener('resize', placeTop); addEventListener('i18n-ready', () => setTimeout(placeTop, 40)); [0, 300, 1200, 3000].forEach(ms => setTimeout(placeTop, ms));
   if (window.ResizeObserver) { const tb = document.querySelector('.tabbar'); if (tb) new ResizeObserver(() => placeTop()).observe(tb); }
   addEventListener('resize', placeLegend); document.fonts?.ready.then(placeLegend); if (window.ResizeObserver) new ResizeObserver(() => placeLegend()).observe($('.h2-hero'));
-  let nightPick = null;   // null = 종목에 따라 저절로, true/false = 사용자가 고름
+  let nightPick = initial?.place ? null : true;   // null = 종목에 따라 저절로, true/false = 사용자가 고름. 5차(12-16 사용자): 처음 화면은 광해 지구본
   const autoNight = () => acts.length === 1 && acts[0].id === 'astrophoto';
   let safeOn = false;   // 지구본 '안전 시설' 단추
   function applyAct() {
@@ -461,7 +464,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
       }
       const sh = sfHit(map, e.point, tapR()), sp = spotHit(e.point);
       if (sh && (!sp || sh.d <= sp.d)) { popup?.remove(); return sfOpen(map, sh); }   // 안전 시설(병원·공항 등): 손가락 둘레 안 가장 가까운 것
-      if (sp) { const p = places.find(x => x.id === sp.f.properties.id); if (p) { map.__sfPop?.remove(); return pick(p, true); } }   // 장소 점 → 그 장소로
+      if (sp) { const p = places.find(x => x.id === sp.f.properties.id); if (p) { map.__sfPop?.remove(); if (state === 'globe' && s5?.spot(p)) return; return pick(p, true); } }   // 장소 점 → 그 장소로
       if (map.__sfPop) { map.__sfPop.remove(); map.__sfPop = null; return; }   // 안전 시설 말풍선이 떠 있으면 닫기만
       if (popup?.isOpen()) { popup.remove(); return; }   // '이름 찾는 중' 같은 빈 땅 말풍선이 떠 있으면 닫기만(다른 땅을 또 찾지 않는다)
       if (state === 'place' || state === 'flying') return back();   // 카드가 떠 있으면 선택만 푼다
@@ -542,7 +545,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     marker.setLngLat([p.lon, p.lat]).addTo(map);
   }
   async function show(p, how = 'fly') {
-    placeHit(p?.id, act?.id);
+    placeHit(p?.id, act?.id); s5?.seen(p, act?.id);
     const prevId = chosen?.id, my = ++req; chosen = p; spinning = false; clearTimeout(idleT); popup?.remove();
     const wasPlace = state === 'place' && stageNow >= 1, keepStage = stageNow;
     state = 'place'; app.dataset.state = how === 'fly' ? 'flying' : 'place';
@@ -946,6 +949,8 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     list([...loc, ...(Array.isArray(r) ? r : []).map(x => ({ kind: 'addr', name: x.display_name.split(',')[0], sub: x.display_name.split(',').slice(1, 4).join(',').trim(), lat: +x.lat, lon: +x.lon })), ...n], '주소·지명 © OpenStreetMap');
   };
   root.addEventListener('click', e => { if (!e.target.closest('.h2-search')) res.hidden = true; });
+  s5 = mountS5Map({ root, app, places, loadPlace, judge: judgeFrom, fitsOne, go: p => go(p), getMap: () => map, isGlobe: () => state === 'globe', pad: () => homePad(), state: () => ({ act, acts, actsOff }),
+    stopSpin: () => { spinning = false; clearTimeout(idleT); }, repad: () => { if (map && !parked && state === 'globe') map.easeTo({ padding: homePad(), duration: reduce() ? 0 : 400 }); } });
 
   return {
     // 주소가 바뀌었을 때(뒤로가기 등): 장소가 있으면 그곳, 없으면 지구본
