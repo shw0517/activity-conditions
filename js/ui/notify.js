@@ -4,7 +4,7 @@
 import { hit } from '../stats.js?v=20261216151609';
 import { alertsReady, me, myAlerts, enablePush, pushState } from './account.js?v=20261216151609';
 import { noJudge } from './pointmeta.js?v=20261216151609';
-import { openSheet } from './alerts.js?v=20261216151609';
+import { openSheet, openPanel } from './alerts.js?v=20261216151609';
 
 const KEY = 'ac:want';
 const list = () => { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch { return []; } };
@@ -21,6 +21,7 @@ const refreshLive = async () => {
   const m = await me(); liveOn.clear();
   if (m.user) (await myAlerts(true)).alerts?.forEach(a => liveOn.add(a.place));
   document.querySelectorAll('[data-want]').forEach(b => paintBtn(b, isOn(b.dataset.want)));
+  document.querySelectorAll('[data-alcount]').forEach(paintCount);
 };
 refreshLive();
 addEventListener('gonogo:alerts', refreshLive);
@@ -40,6 +41,29 @@ export function notifyHtml(p) {
   const on = isOn(p.id);
   return `<button type="button" class="want${on ? ' on' : ''}" data-want="${String(p.id).replace(/"/g, '')}" aria-pressed="${on}" title="${desc(on)}">${label(on)}</button>`;
 }
+// 6차(12-16 외부 평가 '내 장소가 GO 되는 날 알려 줘'가 묻혀 있음): 판정 바로 아래 한 줄(테두리 단추). 종 단추와 같은 동작·같은 상태
+const lineLabel = on => `${bell(on)}<span>${on ? (LIVE ? '이 장소 알림 켜짐' : '알림 신청됨') : '이 장소 갈 만한 날 알림 받기'}</span><i class="ph ph-caret-right car" aria-hidden="true"></i>`;
+export function wantLine(p) {
+  if (!ok(p) || noJudge(p)) return '';
+  const on = isOn(p.id);
+  return `<button type="button" class="want-line${on ? ' on' : ''}" data-want="${String(p.id).replace(/"/g, '')}" aria-pressed="${on}">${lineLabel(on)}</button>`;
+}
+// 내 장소 화면 위 한 줄: 알림 켠 곳 수. 누르면 알림 창 '걸어 둔 곳'(로그인 전이면 지금처럼 로그인 안내). 알림이 아직 꺼진 사이트면 숨김
+const countHtml = () => `${bell(liveOn.size > 0)}<span class="t"><b>알림 켠 곳 ${liveOn.size}</b><small>판정이 좋아지면 알려 드립니다.</small></span><i class="ph ph-caret-right car" aria-hidden="true"></i>`;
+function paintCount(b) { b.hidden = !LIVE; if (LIVE) b.innerHTML = countHtml(); }
+export const alertCountLine = () => `<button type="button" class="al-count" data-alcount${LIVE ? '' : ' hidden'}>${LIVE ? countHtml() : ''}</button>`;
+document.addEventListener('click', e => { if (e.target.closest?.('[data-alcount]') && LIVE) openPanel('places'); });
+// 첫 방문 종목 고르기·사용법 안내가 끝난 뒤 한 번만: 내 장소 알림 안내 한 줄
+export function alertHintOnce() {
+  try { if (localStorage.getItem('ac:alerthint')) return; localStorage.setItem('ac:alerthint', '1'); } catch { return; }
+  const el = document.createElement('div'); el.className = 'al-hint'; el.setAttribute('role', 'status');
+  el.innerHTML = `${bell(false)}<span class="t"><b>내 장소 알림</b><span>장소의 종 단추를 켜 두면 갈 만한 날을 알려 드립니다.</span></span><a href="#/mine">내 장소</a><button type="button" class="x" aria-label="닫기"><i class="ph ph-x" aria-hidden="true"></i></button>`;
+  document.body.appendChild(el);
+  const off = () => { el.classList.remove('in'); setTimeout(() => el.remove(), 300); };
+  el.querySelector('.x').onclick = off; el.querySelector('a').addEventListener('click', off);
+  requestAnimationFrame(() => el.classList.add('in'));
+  setTimeout(off, 12000);
+}
 // 장소 단추 묶음에 들어가는 종 단추(같은 상태를 쓴다)
 export function bellBtn(p) {
   if (!ok(p)) return '';
@@ -49,7 +73,7 @@ export function bellBtn(p) {
 const toast = (msg, ms = 2600) => { const t = document.createElement('div'); t.className = 'share-toast'; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), ms); };
 function paintBtn(b, on) {
   b.classList.toggle('on', on); b.setAttribute('aria-pressed', on);
-  if (b.classList.contains('pa-bell')) b.innerHTML = bell(on); else { b.innerHTML = label(on); b.title = desc(on); }   // 제목(제한구역이면 '제한이 풀리고…')은 그릴 때 정한 것 그대로
+  if (b.classList.contains('pa-bell')) b.innerHTML = bell(on); else if (b.classList.contains('want-line')) b.innerHTML = lineLabel(on); else { b.innerHTML = label(on); b.title = desc(on); }   // 제목(제한구역이면 '제한이 풀리고…')은 그릴 때 정한 것 그대로
 }
 const paint = (id, on) => document.querySelectorAll(`[data-want="${CSS.escape(id)}"]`).forEach(b => paintBtn(b, on));
 // 지금 보고 있는 종목: 주소(#/detail/장소/종목, #/map/p/장소/종목)에 있으면 그것, 아니면 이 장소의 첫 종목

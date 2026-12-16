@@ -2,7 +2,7 @@
 // 지도 스타일은 하나(positron)를 쓰고 다크는 색만 바꾼다(라이트·다크에서 글씨 배치가 같다).
 import { placeHit, placeTime, searchHit } from '../stats.js?v=20261216151609';
 import { placeMatch, regionMatch } from '../searchkey.js?v=20261216151609';
-import { notifyHtml, wireNotify, bellBtn } from './notify.js?v=20261216151609';
+import { notifyHtml, wireNotify, bellBtn, wantLine, alertHintOnce } from './notify.js?v=20261216151609';
 import { dayWx, wxCell, extCells } from '../engine/wx.js?v=20261216151609';
 import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261216151609';
 import { SKILLS, skillOf, setSkill, skillInfo, criteriaRows } from '../engine/skill.js?v=20261216151609';
@@ -295,7 +295,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
       { sel: '.h2-search', title: '검색', text: '지명·주소·좌표로 바로 찾을 수도 있어요. 등록 안 된 곳도 날씨는 볼 수 있어요.' },
       { sel: '.h2-top .h2-layer', title: '날씨 지도', text: '광해(밤하늘 밝기)·바다 상태·구름을 큰 지도로 볼 수 있어요.' },   // 12-15: 폰·PC 모두 맨 윗줄 막대의 첫 칸
       { sel: '.tabbar', pad: 4, title: wide() ? '메뉴' : '아래 메뉴', text: '활동별 규정·장비·시뮬레이션은 "활동"에, 저장한 포인트는 "내 장소"에 있어요.' },
-    ], { onDone: () => store.set('ac:toured', 1) });
+    ], { onDone: () => { store.set('ac:toured', 1); alertHintOnce(); } });
   }
   if (!initial && store.get('ac:welcomed') && !store.get('ac:toured') && !/[?&]intro\b/.test(location.search)) setTimeout(runTour, 1200);
   // 종목에 따라 바뀌는 지도: 별 사진이면 밤의 지구
@@ -698,9 +698,9 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
         ${notifyHtml(p)}`;
       /* PC: 카드 폭 사진 격자 아래 두 칸(왼쪽 칩·소개·근거·시기·응급실 / 오른쪽 352px 따라오는 판정 + 날짜 7칸) */
       box.innerHTML = wide() ? `${head(p)}<div class="hs-stack a7 a7c a7pc">${note}<div class="pcols"><div class="pl"><div class="a7lead" data-lead></div>${lower}</div>
-          <aside class="pr" aria-label="판정"><div class="verdict-card vd"><div data-vbox>${vbox(cardDi)}</div><div class="wk">${wk.head}${wk.body}</div></div></aside></div></div>`
+          <aside class="pr" aria-label="판정"><div class="verdict-card vd"><div data-vbox>${vbox(cardDi)}</div>${wantLine(p)}<div class="wk">${wk.head}${wk.body}</div></div></aside></div></div>`
         : `${head(p)}<div class="hs-stack a7 a7c">${note}
-        <section class="a7s a7v"><div class="verdict-card vbox vd" data-vbox>${vbox(cardDi)}</div></section>
+        <section class="a7s a7v"><div class="verdict-card vbox vd" data-vbox>${vbox(cardDi)}</div>${wantLine(p)}</section>
         <section class="a7s a7w">${wk.head}${wk.body}</section>
         ${lower}</div>`;
       wireNotify(box, p);

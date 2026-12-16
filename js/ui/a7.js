@@ -105,7 +105,7 @@ export function calHtml(a, data, days, di, night, lock = false) {
   const past = [];
   for (let j = off; j >= 1; j--) {
     const dt = new Date(Date.UTC(L0.y, L0.m - 1, L0.d - j)), key = `${dt.getUTCFullYear()}-${dt.getUTCMonth() + 1}-${dt.getUTCDate()}`, w = dayWx(data, key);
-    past.push(w ? `<div class="day past" aria-label="${dt.getUTCMonth() + 1}/${dt.getUTCDate()} 지난 날 · ${esc(w.word)} · 최고 ${w.tmax}° 최저 ${w.tmin}°"><span class="d num">${dt.getUTCDate()}</span>${ic(w.icon)}<span class="w">${esc(w.word)}</span><span class="t num"><b>${w.tmax}°</b> ${w.tmin}°</span><span class="nae" aria-hidden="true"></span></div>`
+    past.push(w && w.tmax != null && w.tmin != null ? `<div class="day past" aria-label="${dt.getUTCMonth() + 1}/${dt.getUTCDate()} 지난 날 · ${esc(w.word)} · 최고 ${w.tmax}° 최저 ${w.tmin}°"><span class="d num">${dt.getUTCDate()}</span>${ic(w.icon)}<span class="w">${esc(w.word)}</span><span class="t num"><b>${w.tmax}°</b> ${w.tmin}°</span><span class="nae" aria-hidden="true"></span></div>`
       : `<div class="day past empty" aria-hidden="true"><span class="d num">${dt.getUTCDate()}</span></div>`);
   }
   const judged = days.map((_, k) => judgedCell(a, data, days, k, di, night, { wd: false, lock }));

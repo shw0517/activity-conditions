@@ -31,7 +31,8 @@ import { mountBell, openPanel } from './ui/alerts.js?v=20261216151609';
 import { likeBig, wireLike } from './ui/like.js?v=20261216151609';
 import { renderWaiting, markWaiting } from './ui/waiting.js?v=20261216151609';
 import { pageHit, placeHit, hit } from './stats.js?v=20261216151609';
-import { notifyHtml, wireNotify, bellBtn } from './ui/notify.js?v=20261216151609';
+import { notifyHtml, wireNotify, bellBtn, wantLine } from './ui/notify.js?v=20261216151609';
+import { hitSlot, fillPlaceHit, fillFootHit } from './ui/verify.js?v=20261216151609';
 import { safetyShell, wireSafety } from './ui/safety.js?v=20261216151609';
 import { mountAdvisory, markStops, openPassport } from './ui/advisory.js?v=20261216151609';
 import { mountDock } from './ui/dock.js?v=20261216151609';
@@ -371,7 +372,7 @@ function frame(title, body, { back = null, sub = '', wide = false, tab = null, r
     // 바닥 글(footer)은 미리 넣은 것을 둔다: 장소 목록·나라·종목·다른 언어 링크와 자료 출처가 들어 있다
     for (const sel of ['header.bar', 'nav.tabbar']) { const n = t.querySelector(`:scope > ${sel}`), o = $app.querySelector(`:scope > ${sel}`); if (!n) continue; if (o) o.replaceWith(n); else if (sel === 'header.bar') $app.prepend(n); else $app.append(n); }
   } else $app.innerHTML = frameHtml(title, body, { back, sub, wide, tab, right });
-  wireTheme();
+  wireTheme(); fillFootHit($app);
   $app.querySelector('.bar a.bar-back')?.addEventListener('click', e => { if (NAVS > 1) { e.preventDefault(); history.back(); } });
 }
 function frameHtml(title, body, { back = null, sub = '', wide = false, tab = null, right = '' } = {}) {
@@ -386,6 +387,7 @@ function frameHtml(title, body, { back = null, sub = '', wide = false, tab = nul
       <p>정보 제공용 추정치입니다. 안전 판단의 단독 근거로 사용하지 마십시오.</p>
       ${(() => { try { return localStorage.getItem('ac:nostat') === '1' ? '<p class="nostat-note"><a href="/me/">이 기기는 통계 제외 중</a></p>' : ''; } catch { return ''; } })()}
       <p>자료: <a href="${SOURCE_CREDIT.url}" target="_blank" rel="noopener">ECMWF</a> (CC BY 4.0) · <a href="${AIR_CREDIT.url}" target="_blank" rel="noopener">Copernicus Atmosphere Monitoring Service</a> · Copernicus Climate Change Service · OpenStreetMap</p>
+      <p class="vf-foot" data-vfall hidden></p>
       <details class="cr-more"><summary>출처 더 보기</summary><p>자료: <a href="${SOURCE_CREDIT.url}" target="_blank" rel="noopener">${SOURCE_CREDIT.text}</a> · <a href="${AIR_CREDIT.url}" target="_blank" rel="noopener">${AIR_CREDIT.text}</a> · 천체 계산 astronomy-engine · 지도 OpenFreeMap, OpenMapTiles, OpenStreetMap · 위성 We acknowledge the use of imagery provided by services from NASA's Global Imagery Browse Services (GIBS) · 구름 위성 JMA Himawari(가공), NOAA GOES · 열대저기압 GDACS (EC JRC) · 지형 Mapzen Terrain Tiles</p></details>
     </footer>
     ${tabbarHtml(tab)}`;
@@ -1405,7 +1407,7 @@ async function mountDetail(root, p, a, o = {}) {
     const J2 = J.filter(j => j === '|' || !(lock && (j[0] === 'why')));
     const jump = `<nav class="jump${PC ? '' : ' jump6'}" aria-label="바로가기"><div class="in">${J2.map(j => (j === '|' ? '<span class="sep" aria-hidden="true"></span>' : `<a href="#${j[0]}" data-go="${j[0]}"${j[2] ? ' class="g"' : ''}>${j[1]}</a>`)).join('')}</div></nav>`;
     /* 판정(폰) */
-    const verdictPh = PC ? '' : `<section class="a7s" id="verdict" data-jump="verdict"><div class="verdict-card vbox vd">${a7Lab(days, di, night)}${core}${bestL}${modelL}</div>${stv}</section>`;
+    const verdictPh = PC ? '' : `<section class="a7s" id="verdict" data-jump="verdict"><div class="verdict-card vbox vd">${a7Lab(days, di, night)}${core}${bestL}${modelL}</div>${lock ? '' : wantLine(p)}${stv}</section>`;
     /* 날짜 */
     const dates = sec7('dates', '날짜별 판정', '', a7Cal(a, data, days, di, night, !!lock), `<span class="t-sub" style="text-align:right">${days.length + extDays(data, new Set(days.map(d => d.label.key))).length}일${lock ? '' : ' · <span class="nae-key">나음</span> = 오늘보다 나은 날'}</span>`);
     /* 근거: 한눈에 */
@@ -1416,7 +1418,7 @@ async function mountDetail(root, p, a, o = {}) {
     const crit = critPanel(a);
     const why = lock ? '' : sec7('why', '판정 근거', `관문 순서대로 확인합니다 · ${esc(a7Day(days, di, night))} ${String(L.h).padStart(2, '0')}:00`,
       `${ptNote ? `<p class="panel pt-note">${icon('info')}<span>${ptNote}</span></p>` : ''}<p class="say">${a7Say(a, h, best, data)}</p>
-      <div class="glance-wrap">${a7Glance(a, p, data, h, day)}</div>${a7Why(a, h)}
+      <div class="glance-wrap">${a7Glance(a, p, data, h, day)}</div>${a7Why(a, h)}${hitSlot()}
       <div class="folds">${crit ? `<div class="crit-wrap">${crit}</div>` : ''}${fold7('book-open', '낱말 풀이', '이 종목에서 쓰는 말 풀이', words)}${fold7('notebook', '이 장소 내 기록', '지난번 조건과 비교', myLog)}</div>`,
       '<span class="seg ez-seg" aria-label="보기"><button type="button" class="on" data-ez7="easy">쉽게</button><button type="button" data-ez7="detail">자세히</button></span>');
     /* 시간별 */
@@ -1508,7 +1510,7 @@ async function mountDetail(root, p, a, o = {}) {
       requestAnimationFrame(() => { skyCtl?.resize(); mapCtl?.resize(); });
     };
     /* 7안은 탭(proto3) 대신 한 페이지 + 바로가기 띠 */
-    wirePhotos(host, media); wireAsk(host, p.id); wireNotify(host, p); wireFav(host, p); wireLike(host, p);
+    wirePhotos(host, media); wireAsk(host, p.id); wireNotify(host, p); wireFav(host, p); wireLike(host, p); fillPlaceHit(host, p.id, a.id);
     if (pre) { const ph0 = (media?.photos || []).filter(x => !x.user); host.querySelectorAll('[data-pre] [data-pm] [data-pi]').forEach(b => b.onclick = e => { e.preventDefault(); e.stopPropagation(); if (ph0.length) openPhotos(ph0, +b.dataset.pi); }); }   // 미리 넣은 사진은 이용자 사진을 섞기 전 순서
     if (!p.custom && !String(p.id).startsWith('pt:')) {   // 장소 후기(12-11): 소개 탭, 볼거리 묶음 아래
       const near = PLACES.filter(q => q.id !== p.id && !q.custom && q.lat != null && kmBetween(p, q) <= 30).map(q => q.id);
