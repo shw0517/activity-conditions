@@ -9,7 +9,9 @@ import { easyFeels, easyAction } from './easy.js?v=20261216170835';
 export const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 export const ic = (n, c) => `<i class="ph ph-${n}${c ? ` ${c}` : ''}" aria-hidden="true"></i>`;
 export const VC = ['v-ok', 'v-fair', 'v-warn', 'v-bad'];
-export const CROSS = '<svg class="cross" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M9 3.5h6v5.5h5.5v6H15v5.5H9V15H3.5V9H9z"/></svg>';
+export const CROSS = '<svg class="cross" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M9 3.5h6v5.5h5.5v6H15v5.5H9V15H3.5V9H9z"/></svg>';
+/* 6차 perf: 지도 라벨·카드 줄에서 이미 받은 오늘 판정(장소|종목 → {lv, word}). 카드가 자료를 기다리는 동안 판정 자리에 먼저 보인다 */
+export const quickV = new Map();
 /* 판정 낱말 뒤쪽(촬영 주의 → 주의) */
 export const vword = (a, lv) => (a.verdicts[lv] || '').split(' ').slice(1).join(' ') || a.verdicts[lv] || '';
 const WO = ['좋음', '괜찮음', '주의', '나쁨'];
