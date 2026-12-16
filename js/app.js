@@ -13,7 +13,8 @@ import { sectionsOf } from './activities/hub.js?v=20261216163000';
 import { GUIDES } from './activities/guides.js?v=20261216163000';
 import { diagram } from './ui/diagrams.js?v=20261216163000';
 import { motionPanel, startMotion } from './ui/motion.js?v=20261216163000';
-import { mountHome, judgeFrom } from './ui/home.js?v=20261216163000';
+import { mountHome, judgeFrom, homeTour } from './ui/home.js?v=20261216163000';
+import { hint as s6hint, openHelp as s6help, renderAbout, CREDITS_REST } from './ui/s6_onboard.js?v=20261216163000';
 import { placeMatch } from './searchkey.js?v=20261216163000';
 import { startTour } from './ui/tour.js?v=20261216163000';
 import { metaPills, statusBanner, statusParts, LOCK_MSG, noJudge, inNogo, lockOf, placeActs, coordText, coordCopy, SRC } from './ui/pointmeta.js?v=20261216163000';
@@ -31,7 +32,7 @@ import { mountBell, openPanel } from './ui/alerts.js?v=20261216163000';
 import { likeBig, wireLike } from './ui/like.js?v=20261216163000';
 import { renderWaiting, markWaiting } from './ui/waiting.js?v=20261216163000';
 import { pageHit, placeHit, hit } from './stats.js?v=20261216163000';
-import { notifyHtml, wireNotify, bellBtn, wantLine } from './ui/notify.js?v=20261216163000';
+import { notifyHtml, wireNotify, bellBtn, wantLine, alertHintOnce } from './ui/notify.js?v=20261216163000';
 import { hitSlot, fillPlaceHit, fillFootHit } from './ui/verify.js?v=20261216163000';
 import { safetyShell, wireSafety } from './ui/safety.js?v=20261216163000';
 import { mountAdvisory, markStops, openPassport } from './ui/advisory.js?v=20261216163000';
@@ -271,7 +272,7 @@ const TABS = [
 // 설정 탭(12-13): 로그인 안 한 사람한테는 '로그인'으로 보인다(로그인 기능이 켜진 사이트만). 지난 상태를 기억해 처음부터 맞게 그린다
 const authOut = () => store.get('authState') === 'out';
 const tabLook = x => (x.id === 'settings' && authOut() ? { ...x, name: '로그인', icon: 'sign-in' } : x);
-const tabbarHtml = tab => `<nav class="tabbar" aria-label="메뉴">${TABS.map(tabLook).map(x => `<a href="${x.href}" class="${tab === x.id ? 'on' : ''}" ${tab === x.id ? 'aria-current="page"' : ''}>${icon(x.icon)}<span>${x.name}</span></a>`).join('')}</nav>`;
+const tabbarHtml = tab => `<nav class="tabbar" aria-label="메뉴">${TABS.map(tabLook).map(x => `<a href="${x.href}" class="${tab === x.id ? 'on' : ''}" ${tab === x.id ? 'aria-current="page"' : ''}>${icon(x.icon)}<span>${x.name}</span></a>`).join('')}<a class="tab-about${tab === 'about' ? ' on' : ''}" href="#/about">운영 정보</a></nav>`;   /* 6차: PC 막대 메뉴 끝 작은 글(폰 아래 탭에서는 숨김) */
 async function refreshAuth(force = false) {
   const m = await meNow(force);
   const st = !m.login ? 'na' : m.user ? 'in' : 'out';
@@ -372,9 +373,13 @@ function frame(title, body, { back = null, sub = '', wide = false, tab = null, r
     // 바닥 글(footer)은 미리 넣은 것을 둔다: 장소 목록·나라·종목·다른 언어 링크와 자료 출처가 들어 있다
     for (const sel of ['header.bar', 'nav.tabbar']) { const n = t.querySelector(`:scope > ${sel}`), o = $app.querySelector(`:scope > ${sel}`); if (!n) continue; if (o) o.replaceWith(n); else if (sel === 'header.bar') $app.prepend(n); else $app.append(n); }
   } else $app.innerHTML = frameHtml(title, body, { back, sub, wide, tab, right });
+  footAbout();
   wireTheme(); fillFootHit($app);
   $app.querySelector('.bar a.bar-back')?.addEventListener('click', e => { if (NAVS > 1) { e.preventDefault(); history.back(); } });
 }
+// 6차: 모든 화면 맨 아래 면책 줄 옆 '운영 정보'(장소 페이지로 들어와 미리 넣은 바닥 글은 번역을 안 거치므로 언어별 글을 직접)
+const ABOUT_T = { ko: '운영 정보', en: 'About', ja: '運営情報', zh: '运营信息', es: 'Acerca de' };
+function footAbout() { const p = $app.querySelector(':scope > footer.foot > p'); if (p && !p.querySelector('.foot-about')) p.insertAdjacentHTML('beforeend', `<a class="foot-about" href="#/about" data-noi18n>${ABOUT_T[window.__lang] || ABOUT_T.ko}</a>`); }
 function frameHtml(title, body, { back = null, sub = '', wide = false, tab = null, right = '' } = {}) {
   return `
     <header class="bar">
@@ -452,6 +457,7 @@ function homeGlobe(pid, aid) {
   keep.innerHTML = `<div id="home2"></div>${tabbarHtml('map')}`;
   HOME = mountHome(document.getElementById('home2'), { loadPlace, places: PLACES, dark: isDark, fits, initial: place || aid ? { place, act: aid } : null, onCompare: addCompare, topRight: langBtn() + themeBtn(), envHtml: d => envPanel(d) + wxCredit(d), fav: { is: isFav, toggle: toggleFav } });
   wireTheme();
+  if (!place && !aid) setTimeout(mapHint, 2500);   /* 6차: 이미 고른 사람은 지도 위 한 줄 안내(한 번) */
 }
 // ---------- 비교 담기(최대 3곳, 같은 종목) ----------
 const CMP = 'ac:cmp';
@@ -2066,13 +2072,15 @@ function homeKeep() { let k = document.getElementById('homekeep'); if (!k) { k =
 function unparkHome() { const k = homeKeep(); document.body.classList.add('is-home'); $app.innerHTML = ''; k.hidden = false; HOME?.unpark?.(); }
 // 지도 화면을 떠날 때: 지구본은 없애지 않고 숨겨 쉬게 한다(destroy 는 테마를 바꿀 때만)
 function leaveHome() { if (HOME) { HOME.park?.(); homeKeep().hidden = true; } document.body.classList.remove('is-home'); }
-// ---------- 페이지별 사용법 안내: 처음 들어온 페이지에서 한 번(?intro를 붙이면 그 창에서 페이지마다 다시) ----------
+// ---------- 페이지별 사용법 안내 ----------
+// 6차(12-16 외부 평가: 로딩 → 고르기 → 5단계 → 2단계로 겹겹이): 단계별 안내는 자동으로 띄우지 않는다.
+// 처음엔 그 자리 한 줄 안내만(s6_onboard.js hint). 단계별 안내는 ?intro 를 붙이거나 '사용법 다시 보기 → 화면마다 짚어 보기'(이 창 동안, ac:tourOn)로만.
 const PAGE_TOURS = {
   // 상세 안내는 핵심 세 가지만(12-13 평가: 말풍선이 많고 화면마다 따로 떠서 피곤함)
-  detail: { ready: '.panel.verdict', steps: () => [
-    { sel: '.panel.verdict', title: '판정', text: '지금 할 만한지 한눈에 보여 줘요. 줄마다 날씨·바다 같은 항목이 기준을 넘는지 나와요.' },
-    { sel: '.days', title: '날짜', text: '다른 날을 누르면 그날 판정으로 바뀌어요. 판정은 7일까지, 그 뒤 16일까지는 날씨 경향만 보여요.' },
-    { sel: '.panes', title: '더 보기', text: '근거 숫자·시뮬레이션·현장 지도·현장 영상·시간별 값을 골라 봐요.' },
+  detail: { ready: '#verdict, .panel.verdict', steps: () => [   /* 6차: 7안 자세히의 이름(#verdict·#dates .cal·.p3tabs)도 찾게 */
+    { sel: '#verdict .verdict-card, .panel.verdict', title: '판정', text: '지금 할 만한지 한눈에 보여 줘요. 줄마다 날씨·바다 같은 항목이 기준을 넘는지 나와요.' },
+    { sel: '#dates .cal, .days', title: '날짜', text: '다른 날을 누르면 그날 판정으로 바뀌어요. 판정은 7일까지, 그 뒤 16일까지는 날씨 경향만 보여요.' },
+    { sel: '.p3tabs, .panes', title: '더 보기', text: '근거 숫자·시뮬레이션·현장 지도·현장 영상·시간별 값을 골라 봐요.' },
   ] },
   layers: { ready: '.lys-lay', steps: () => [
     { sel: '.lys-lay', title: '날씨 지도', text: '기본·광해·바다 상태·구름을 바꿔 가며 지도에 겹쳐 봐요.' },
@@ -2096,8 +2104,10 @@ function maybePageTour() {
   clearTimeout(tourT);
   if (NAVS <= 1 && document.querySelector('#app [data-pre-root]')) return;   // 장소 페이지로 바로 들어온 첫 화면: 검색으로 온 사람은 글부터 읽게 둘러보기를 띄우지 않는다(12-15)
   const k = pageTourKey(window.__hash()); if (!k) return;
-  const force = /[?&]intro\b/.test(location.search);
-  const seen = force ? sessionStorage.getItem('ac:tourS:' + k) : store.get('tour:' + k);
+  let on = null; try { on = sessionStorage.getItem('ac:tourOn'); } catch { /* */ }
+  const force = /[?&]intro\b/.test(location.search) || on === '1';
+  if (!force) return pageHint(k);
+  const seen = sessionStorage.getItem('ac:tourS:' + k);
   if (seen) return;
   const t0 = Date.now();
   const tick = () => {
@@ -2112,6 +2122,42 @@ function maybePageTour() {
   tick();
 }
 addEventListener('hashchange', () => setTimeout(maybePageTour, 60));
+// 6차: 그 자리 한 줄 안내(한 번 보면 안 뜸). 날씨 지도 = 지도 위, 자세히 = 날짜별 판정 달력 위
+function pageHint(k) {
+  const spec = { layers: ['layers', () => document.querySelector('.lys-stage'), null, 'on-stage'], detail: ['dates', () => document.querySelector('#dates'), h => h.querySelector('.cal'), ''] }[k];
+  if (!spec) return;
+  const [hk, host, before, cls] = spec, t0 = Date.now();
+  const tick = () => { if (pageTourKey(window.__hash()) !== k) return; const h = host(), b = h && before ? before(h) : null;
+    if (!h || (before && !b)) { if (Date.now() - t0 < 8000) tourT = setTimeout(tick, 400); return; }
+    s6hint(hk, h, { icon, cls, before: b }); };
+  tick();
+}
+function mapHint() {   /* 지도 첫 화면: 고르기를 마친 뒤(또는 이미 고른 사람) 지도 위 한 줄. 점을 눌러 카드가 열리면 지운다 */
+  const h2 = HOME?.el?.querySelector('.h2'); if (!h2 || !store.get('welcomed') || h2.dataset.state !== 'globe' || h2.querySelector('.h2-welcome') || document.querySelector('.tour')) return;
+  const el = s6hint('map', h2, { icon, cls: 'on-map' }); if (!el) return;
+  /* 첫 방문 알림 안내(notify.js alertHintOnce, 전에는 5단계 안내 뒤)는 이 한 줄이 닫힌 뒤에 한 번: 두 안내가 겹쳐 뜨지 않게 */
+  const done = () => { mo.disconnect(); el.remove(); setTimeout(alertHintOnce, 800); };
+  const mo = new MutationObserver(() => { if (h2.dataset.state !== 'globe') done(); });
+  mo.observe(h2, { attributes: true, attributeFilter: ['data-state'] });
+  el.querySelector('.s6-hint-x')?.addEventListener('click', done);
+}
+addEventListener('gonogo:welcomed', () => setTimeout(mapHint, 300));
+// 사용법 다시 보기(설정·운영 정보): 안내 글을 화면별로 모아 보여 주고, '화면마다 짚어 보기'를 누르면 지도부터 이 창 동안 화면마다 한 번씩
+function openHelpNow() {
+  s6help({ icon, groups: [['지도', homeTour()], ['날씨 지도', PAGE_TOURS.layers.steps()], ['장소 자세히', PAGE_TOURS.detail.steps()], ['활동', [...PAGE_TOURS.activities.steps(), ...PAGE_TOURS.hub.steps()]]],
+    onReplay: () => {
+      try { sessionStorage.setItem('ac:tourOn', '1'); Object.keys(sessionStorage).filter(x => x.startsWith('ac:tourS:')).forEach(x => sessionStorage.removeItem(x)); } catch { /* */ }
+      const run = () => { if (HOME && document.body.contains(HOME.el) && !document.getElementById('homekeep')?.hidden) HOME.tour(); };
+      if (/^#\/map\/?$/.test(window.__hash())) run(); else { location.hash = '#/map'; setTimeout(run, 1200); }
+    } });
+}
+window.__openHelp = openHelpNow;
+// 운영 정보(#/about): 정적 /about/·/en/about/ 과 같은 내용. 운영 주체·메일 칸 값은 data/operator.json
+function aboutPage() {
+  const back = HSTACK.length > 1 ? HSTACK[HSTACK.length - 2] : '#/map';
+  frame('운영 정보', '<div id="about" class="ab"></div>', { back, tab: 'about' });
+  renderAbout(document.getElementById('about'), { icon, credits: [SOURCE_CREDIT, AIR_CREDIT, ...CREDITS_REST], onHelp: openHelpNow });
+}
 
 // 시기 화면: 지난 5년 기록(반달 24칸)으로 좋은 때·피할 때, 반달 막대, 달별 수온. 예보 아님.
 async function seasonPage(pid, aid) {
@@ -2228,7 +2274,8 @@ function route() {
   if (r === 'mine') return mineTab();
   if (r === 'settings' && x === 'activity') return myActivityTab(y);
   if ((r === 'account' || r === 'settings') && authOut()) { location.replace('#/map'); setTimeout(() => window.__openLogin?.(), 250); return; }   // 설정은 로그인한 사람만(12-13)
-  if (r === 'account' || r === 'settings') return settingsTab();
+  if (r === 'account' || r === 'settings') { settingsTab(); if (x === 'delete') { const t0 = Date.now(), n = NAV, f = () => { if (n !== NAV) return; const b = document.querySelector('#acct [data-delete]'); if (b) { b.scrollIntoView({ block: 'center' }); b.focus({ preventScroll: true }); } else if (Date.now() - t0 < 5000) setTimeout(f, 200); }; f(); } return; }   /* 6차: 운영 정보 → 계정 삭제 바로 가기 */
+  if (r === 'about') return aboutPage();
   if (r === 'together') return togetherTab(x);
   if (r === 'world') return world(x, y, z);
   if (r === 'place') return place(decodeURIComponent(x));

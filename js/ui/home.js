@@ -114,6 +114,14 @@ function themedGlobe(el, dark) {
   };
   im.src = 'img/globe-tex.jpg';
 }
+// 지도 첫 화면 사용법 안내 글(6차: 자동으로 띄우지 않고 '사용법 다시 보기'에 글로 남김. 짚어 보기도 같은 글)
+export const homeTour = () => [
+  { title: '활동 고르기', text: '고른 활동의 포인트만 지도에 떠요. 여러 개 골라도 되고, 숫자는 포인트 수예요.' },
+  { title: '포인트 누르기', text: '지구본을 돌리다가 점을 누르면 그 포인트의 7일 날씨 판정과 가기 좋은 시간이 나와요.' },
+  { title: '검색', text: '지명·주소·좌표로 바로 찾을 수도 있어요. 등록 안 된 곳도 날씨는 볼 수 있어요.' },
+  { title: '날씨 지도', text: '광해(밤하늘 밝기)·바다 상태·구름을 큰 지도로 볼 수 있어요.' },
+  { title: innerWidth >= 760 ? '메뉴' : '아래 메뉴', text: '활동별 규정·장비·시뮬레이션은 "활동"에, 저장한 포인트는 "내 장소"에 있어요.' },
+];
 export function mountHome(root, { loadPlace, places, dark, initial, onDetail, onCompare, fits, topRight = '', envHtml = null, fav = null }) {
   let act = activityById(initial?.act || store.get('ac:homeAct') || 'diving') || ACTIVITIES[0];
   // 여러 종목: 첫째가 대표(주소·자세히 보기), 나머지는 같은 장소에서 한 줄씩 함께 판정
@@ -265,13 +273,17 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
       <div class="hw-alt"><button type="button" data-all>아직 안 해요, 구경만 할게요</button><button type="button" data-none>제 활동은 여기 없어요</button></div>
     </div>`;
     app.appendChild(w);
+    /* 6차: 고르기 창이 첫 화면 제목·소개를 가리지 않게. PC = 왼쪽 판 오른쪽만 덮음, 폰 = 아래 판(소개 줄) 위까지만 덮음 */
+    const fitW = () => { if (!w.isConnected) return removeEventListener('resize', fitW); const pn = $('.s5p')?.getBoundingClientRect(), st = $('.s5-strip')?.getBoundingClientRect();
+      w.style.left = wide() && pn?.width ? `${Math.round(pn.right)}px` : ''; w.style.bottom = !wide() && st?.height ? `${Math.max(0, Math.round(innerHeight - st.top))}px` : ''; };
+    fitW(); requestAnimationFrame(fitW); setTimeout(fitW, 600); addEventListener('resize', fitW);
     requestAnimationFrame(() => w.classList.add('in'));
     const go = w.querySelector('.hw-go');
     const sync = () => { go.disabled = !pick.size; go.textContent = pick.size ? `${pick.size}개로 시작하기` : '골라 주세요'; };
     w.querySelectorAll('[data-w]').forEach(b => b.onclick = () => { const id = b.dataset.w; pick.has(id) ? pick.delete(id) : pick.add(id); b.classList.toggle('on', pick.has(id)); b.setAttribute('aria-pressed', pick.has(id)); sync(); });
     const finish = ids => {
       store.set('ac:welcomed', 1);
-      setTimeout(runTour, 450);
+      setTimeout(() => (/[?&]intro\b/.test(location.search) ? runTour() : dispatchEvent(new CustomEvent('gonogo:welcomed'))), 450);   /* 6차: 5단계 안내는 자동으로 띄우지 않고 지도 위 한 줄 안내만(?intro 시연과 '사용법 다시 보기'에서만 짚어 줌) */
       if (ids?.length) { acts = ids.map(activityById).filter(Boolean); act = acts[0]; store.set('ac:homeActs', acts.map(x => x.id)); store.set('ac:homeAct', act.id); nightPick = null; drawActs(); refreshSpots(); applyAct(); }
       w.classList.remove('in'); setTimeout(() => w.remove(), 350);
     };
@@ -289,15 +301,10 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
       if (map && map.getZoom() < 3) { const c = map.project(map.getCenter()), r = 512 * 2 ** map.getZoom() / (2 * Math.PI) + 6, cx = el.left + c.x, cy = el.top + c.y; return { left: cx - r, top: cy - r, width: r * 2, height: r * 2, right: cx + r, bottom: cy + r }; }
       return { left: el.left + 12, top: el.top + 80, width: el.width - 24, height: el.height - 260, right: el.right - 12, bottom: el.bottom - 180 };
     };
-    startTour([
-      { sel: '.h2-acts', title: '활동 고르기', text: '고른 활동의 포인트만 지도에 떠요. 여러 개 골라도 되고, 숫자는 포인트 수예요.' },
-      { rect: globeSpot, round: true, pad: 0, tip: 'auto', title: '포인트 누르기', text: '지구본을 돌리다가 점을 누르면 그 포인트의 7일 날씨 판정과 가기 좋은 시간이 나와요.' },
-      { sel: '.h2-search', title: '검색', text: '지명·주소·좌표로 바로 찾을 수도 있어요. 등록 안 된 곳도 날씨는 볼 수 있어요.' },
-      { sel: '.h2-top .h2-layer', title: '날씨 지도', text: '광해(밤하늘 밝기)·바다 상태·구름을 큰 지도로 볼 수 있어요.' },   // 12-15: 폰·PC 모두 맨 윗줄 막대의 첫 칸
-      { sel: '.tabbar', pad: 4, title: wide() ? '메뉴' : '아래 메뉴', text: '활동별 규정·장비·시뮬레이션은 "활동"에, 저장한 포인트는 "내 장소"에 있어요.' },
-    ], { onDone: () => { store.set('ac:toured', 1); alertHintOnce(); } });
+    const sel = ['.h2-acts', null, '.h2-search', '.h2-top .h2-layer', '.tabbar'];   /* 12-15: 날씨 지도 = 폰·PC 모두 맨 윗줄 막대의 첫 칸 */
+    startTour(homeTour().map((t, i) => (i === 1 ? { ...t, rect: globeSpot, round: true, pad: 0, tip: 'auto' } : i === 4 ? { ...t, sel: sel[i], pad: 4 } : { ...t, sel: sel[i] })), { onDone: () => { store.set('ac:toured', 1); alertHintOnce(); } });
   }
-  if (!initial && store.get('ac:welcomed') && !store.get('ac:toured') && !/[?&]intro\b/.test(location.search)) setTimeout(runTour, 1200);
+  /* 6차: 고르기를 이미 한 사람에게도 5단계 안내를 자동으로 띄우지 않는다(전에는 여기서 1.2초 뒤 띄움) */
   // 종목에 따라 바뀌는 지도: 별 사진이면 밤의 지구
   // 밤 지구본(밤 위성 불빛 + 보라 점): 별 사진 하나만 골랐을 때 저절로. 섞어 고르면 보통 지구본이고 "밤 불빛" 단추로 켠다.
   // 광해 범례는 '언제 가요?' 버튼 바로 아래(PC·모바일)(제목 크기가 화면마다 달라 고정 위치면 겹친다)
@@ -966,5 +973,6 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     unpark() { parked = false; app.classList.remove('expanding'); if (!map) return; map.resize(); onResize(); if (spinning && state === 'globe') spin(); },
     get el() { return root; },
     reset() { resetGlobe(); },
+    tour() { runTour(); },   /* 6차: 사용법 다시 보기에서 지도 안내 짚어 보기 */
   };
 }

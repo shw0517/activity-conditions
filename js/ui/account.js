@@ -144,10 +144,13 @@ export async function renderAccount(main, { icon, placeName = id => id, langs = 
     ${c.google && u ? `<section class="panel ac-sec"><h2>${icon('bell-ringing')}알림</h2><div class="ac-push"></div><div class="ac-alerts"><p class="ac-msg">불러오는 중…</p></div></section>` : ''}
     <section class="ac-links">
       <a href="#/together/rules">${icon('shield-check')}이용 규칙 · 개인정보 처리방침</a>
+      <button type="button" class="linkish" data-help>${icon('book-open')}사용법 다시 보기</button>
+      <a href="#/about">${icon('info')}운영 정보</a>
       ${u ? `<button type="button" class="linkish ac-danger" data-delete>${icon('trash')}계정 삭제</button>` : ''}
-    </section>`;
+    </section>`;   /* 6차: 사용법 다시 보기·운영 정보(맨 아래), 계정 삭제는 그 아래 */
   const again = () => { onAuth?.(); return renderAccount(main, { icon, placeName, langs, themes, theme, setTheme, onAuth }); };
   if (c.google && !u) googleButton(main.querySelector('.ac-google'), { onDone: again });
+  main.querySelector('[data-help]')?.addEventListener('click', () => window.__openHelp?.());
   main.querySelector('[data-pass]').onclick = () => { openPassport(); const on = () => { removeEventListener('gonogo:passport', on); again(); }; addEventListener('gonogo:passport', on); };
   main.querySelectorAll('[data-settheme]').forEach(b => b.onclick = () => setTheme?.(b.dataset.settheme));
   main.querySelectorAll('[data-skill]').forEach(b => b.onclick = () => { ACTIVITIES.forEach(a => setSkill(a.id, b.dataset.skill)); again(); });
