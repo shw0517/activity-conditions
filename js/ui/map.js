@@ -97,7 +97,7 @@ export async function mountMini(el, { center, dark, zoom = 10 }) {
   map.addControl(new window.maplibregl.NavigationControl({ showCompass: false }), 'top-right');
   // 내 위치: 지금 있는 곳에서 가까운 챔버·응급실을 보려고(12-10)
   map.addControl(new window.maplibregl.GeolocateControl({ positionOptions: { enableHighAccuracy: true }, fitBoundsOptions: { maxZoom: 12 }, showAccuracyCircle: false }), 'top-right');
-  el.addEventListener('click', e => { const b = e.target.closest('.maplibregl-ctrl-attrib-button'); if (b) b.closest('.maplibregl-ctrl-attrib')?.classList.toggle('user-open'); });
+  el.addEventListener('click', e => { const b = e.target.closest('.maplibregl-ctrl-attrib'); if (b && !e.target.closest('a')) b.classList.toggle('user-open');   /* 5차 13: 출처 한 줄 글을 누르면 다 펼침(단추 없음) */ });
   await new Promise(r => map.once('load', r));
   if (dark) tuneDark(map);
   koreanLabels(map);
@@ -119,7 +119,7 @@ export async function mountMap(el, { places = [], dark, onPick, onPlace, center,
   });
   el.__map = map; // 디버그용
   // 출처(i)를 사람이 눌렀을 때만 펼친다(폰). 지도가 바탕을 바꿀 때 저절로 펼치는 것은 CSS 로 막는다
-  el.addEventListener('click', e => { const b = e.target.closest('.maplibregl-ctrl-attrib-button'); if (b) b.closest('.maplibregl-ctrl-attrib')?.classList.toggle('user-open'); });
+  el.addEventListener('click', e => { const b = e.target.closest('.maplibregl-ctrl-attrib'); if (b && !e.target.closest('a')) b.classList.toggle('user-open');   /* 5차 13: 출처 한 줄 글을 누르면 다 펼침(단추 없음) */ });
   map.addControl(new window.maplibregl.NavigationControl({ visualizePitch: true }), 'top-right');
   if (pickable) map.addControl(new window.maplibregl.GeolocateControl({ positionOptions: { enableHighAccuracy: false } }), 'top-right');
 
@@ -243,12 +243,12 @@ export async function mountMap(el, { places = [], dark, onPick, onPlace, center,
     map.addSource('places', { type: 'geojson', data: toFeatures(), cluster: true, clusterRadius: 42, clusterMaxZoom: 9 });
     const halo = base === 'light' ? '#ffffff' : '#111418';
     map.addLayer({ id: 'pl-cluster', type: 'circle', source: 'places', filter: ['has', 'point_count'], paint: {
-      'circle-color': base === 'light' ? '#1f2937' : '#e8eaed', 'circle-opacity': 0.88,
-      'circle-radius': ['step', ['get', 'point_count'], 14, 10, 18, 30, 23, 100, 28], 'circle-stroke-color': halo, 'circle-stroke-width': 2 } });
-    map.addLayer({ id: 'pl-count', type: 'symbol', source: 'places', filter: ['has', 'point_count'], layout: { 'text-field': ['get', 'point_count_abbreviated'], 'text-size': 12, 'text-font': ['Noto Sans Bold'], 'text-allow-overlap': true },
-      paint: { 'text-color': base === 'light' ? '#ffffff' : '#111418' } });
+      'circle-color': base === 'light' ? '#ffffff' : '#1f1f1f', 'circle-opacity': 1,   /* 5차 11: 숫자 묶음 = 판 색 원 + 진한 테두리 2 + 글자색 숫자 13 */
+      'circle-radius': ['step', ['get', 'point_count'], 17, 10, 19, 30, 21, 100, 23], 'circle-stroke-color': base === 'light' ? '#6b6b6b' : '#949494', 'circle-stroke-width': 2 } });
+    map.addLayer({ id: 'pl-count', type: 'symbol', source: 'places', filter: ['has', 'point_count'], layout: { 'text-field': ['get', 'point_count_abbreviated'], 'text-size': 13, 'text-font': ['Noto Sans Bold'], 'text-allow-overlap': true },
+      paint: { 'text-color': base === 'light' ? '#1f1f1f' : '#e8e8e8' } });
     map.addLayer({ id: 'pl-point', type: 'circle', source: 'places', filter: ['!', ['has', 'point_count']], paint: {
-      'circle-color': ['get', 'color'], 'circle-radius': ['interpolate', ['linear'], ['zoom'], 3, 6, 10, 9], 'circle-stroke-color': halo, 'circle-stroke-width': 2 } });
+      'circle-color': ['get', 'color'], 'circle-radius': ['interpolate', ['linear'], ['zoom'], 3, 6, 10, 9], 'circle-stroke-color': '#ffffff', 'circle-stroke-width': 2 } });   /* 5차 10: 점 = 종목 색 + 흰 테두리 2 */
     map.addLayer({ id: 'pl-label', type: 'symbol', source: 'places', filter: ['!', ['has', 'point_count']], minzoom: 7, layout: {
       'text-field': ['get', 'name'], 'text-size': 12, 'text-font': ['Noto Sans Regular'], 'text-offset': [0, 1.1], 'text-anchor': 'top', 'text-optional': true },
       paint: { 'text-color': base === 'light' ? '#202124' : '#e8eaed', 'text-halo-color': halo, 'text-halo-width': 1.6 } });

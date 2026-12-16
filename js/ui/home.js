@@ -1,23 +1,23 @@
 // 첫 화면: 지구본에서 장소를 고르고(찍기·지명·주소·좌표) → 확대 전환 → 판정 카드 → 자세히 보기.
 // 지도 스타일은 하나(positron)를 쓰고 다크는 색만 바꾼다(라이트·다크에서 글씨 배치가 같다).
-import { placeHit, placeTime, searchHit } from '../stats.js?v=20261216044218';
-import { placeMatch, regionMatch } from '../searchkey.js?v=20261216044218';
-import { notifyHtml, wireNotify, bellBtn } from './notify.js?v=20261216044218';
-import { dayWx, wxCell, extCells } from '../engine/wx.js?v=20261216044218';
-import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261216044218';
-import { SKILLS, skillOf, setSkill, skillInfo, criteriaRows } from '../engine/skill.js?v=20261216044218';
-import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261216044218';
-import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261216044218';
-import { mediaOf, photoStrip, wirePhotos, askHtml, wireAsk } from './placemedia.js?v=20261216044218';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261216044218';
-import { startTour } from './tour.js?v=20261216044218';
-import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261216044218';
-import { metaPills, statusBanner, noJudge, inNogo, lockOf, areaPolygon, placeActs, coordPop } from './pointmeta.js?v=20261216044218';
-import { likeBig, wireLike } from './like.js?v=20261216044218';
-import { cardReviews } from './together.js?v=20261216044218';
-import { mountAdvisory } from './advisory.js?v=20261216044218';
-import { nearOf, kmText, safetyGlobe, sfHit, sfOpen } from './safety.js?v=20261216044218';
-import { verdictCore as a7Verdict, bestLine as a7Best, modelLine as a7Model, vbLab as a7Lab, weekHtml as a7Week, gates2Html as a7Gates, whenText as a7When, verdictText as a7Word, VC as A7VC, photosPhone as a7Photos, photosGrid as a7Grid, wireSlides as a7Slides, qrPop as a7QrPop, wireQr as a7Qr, CROSS as A7CROSS } from './a7.js?v=20261216044218';
+import { placeHit, placeTime, searchHit } from '../stats.js?v=20261216130444';
+import { placeMatch, regionMatch } from '../searchkey.js?v=20261216130444';
+import { notifyHtml, wireNotify, bellBtn } from './notify.js?v=20261216130444';
+import { dayWx, wxCell, extCells } from '../engine/wx.js?v=20261216130444';
+import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261216130444';
+import { SKILLS, skillOf, setSkill, skillInfo, criteriaRows } from '../engine/skill.js?v=20261216130444';
+import { ACT_COLOR, MULTI_COLOR } from './map.js?v=20261216130444';
+import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261216130444';
+import { mediaOf, photoStrip, wirePhotos, askHtml, wireAsk } from './placemedia.js?v=20261216130444';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261216130444';
+import { startTour } from './tour.js?v=20261216130444';
+import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays } from '../engine/climate.js?v=20261216130444';
+import { metaPills, statusBanner, noJudge, inNogo, lockOf, areaPolygon, placeActs, coordPop } from './pointmeta.js?v=20261216130444';
+import { likeBig, wireLike } from './like.js?v=20261216130444';
+import { cardReviews } from './together.js?v=20261216130444';
+import { mountAdvisory } from './advisory.js?v=20261216130444';
+import { nearOf, kmText, safetyGlobe, sfHit, sfOpen } from './safety.js?v=20261216130444';
+import { verdictCore as a7Verdict, bestLine as a7Best, modelLine as a7Model, vbLab as a7Lab, weekHtml as a7Week, gates2Html as a7Gates, whenText as a7When, verdictText as a7Word, VC as A7VC, photosPhone as a7Photos, photosGrid as a7Grid, wireSlides as a7Slides, qrPop as a7QrPop, wireQr as a7Qr, CROSS as A7CROSS } from './a7.js?v=20261216130444';
 
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
@@ -130,7 +130,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     <div class="h2" data-state="globe">
       <div class="h2-map" id="h2map" aria-label="지구본. 끌어서 돌리고 눌러서 장소를 고릅니다"></div>
       <div class="h2-scrim" aria-hidden="true"></div>
-      <a class="h2-logo logo" href="#/map" aria-label="GONOGO"><svg class="logo-mk" viewBox="0 0 96 48" aria-hidden="true"><circle cx="24" cy="24" r="17" fill="var(--logo-go)"/><circle cx="70" cy="24" r="13.5" fill="none" stroke="var(--logo-no)" stroke-width="5"/></svg><b class="wm">G<i class="d"></i>N<i class="r"></i>G<i class="d"></i></b></a><section class="h2-hero"><h1>액티비티 포인트 찾기</h1><p class="lede">날씨, 시기, 볼거리, 주의할 점까지 한번에 알아보기</p><div class="h2-when-wrap"><button type="button" class="h2-when" data-when aria-haspopup="dialog">${ico('calendar-blank')}<span>언제 가요?</span></button><div class="h2-when-pop" hidden role="dialog" aria-label="여행 날짜"><label>가는 날<input type="date" data-wf></label><label>오는 날<input type="date" data-wt></label><div class="row"><button type="button" data-wclear>이번 주로</button><button type="button" class="go" data-wok>적용</button></div><small>16일 넘게 남은 날짜는 예보가 아니라 지난 5년 기록으로 봐요.</small></div></div></section>
+      <a class="h2-logo logo" href="#/map" aria-label="GONOGO"><svg class="logo-mk" viewBox="0 0 96 48" aria-hidden="true"><circle cx="24" cy="24" r="17" fill="var(--logo-go)"/><circle cx="70" cy="24" r="13.5" fill="none" stroke="var(--logo-no)" stroke-width="5"/></svg><b class="wm">G<i class="d"></i>N<i class="r"></i>G<i class="d"></i></b></a><div class="gn-dd"></div><div class="gn-ddp" id="gn-ddp" role="dialog" aria-label="종목 고르기" hidden></div><section class="h2-hero"><h1>액티비티 포인트 찾기</h1><p class="lede">날씨, 시기, 볼거리, 주의할 점까지 한번에 알아보기</p><div class="h2-when-wrap"><button type="button" class="h2-when" data-when aria-haspopup="dialog">${ico('calendar-blank')}<span>언제 가요?</span></button><div class="h2-when-pop" hidden role="dialog" aria-label="여행 날짜"><label>가는 날<input type="date" data-wf></label><label>오는 날<input type="date" data-wt></label><div class="row"><button type="button" data-wclear>이번 주로</button><button type="button" class="go" data-wok>적용</button></div><small>16일 넘게 남은 날짜는 예보가 아니라 지난 5년 기록으로 봐요.</small></div></div></section>
       <div class="h2-ctl">
         <form class="h2-search" role="search" autocomplete="off"><label>${ico('magnifying-glass')}<input id="h2q" type="search" enterkeyhint="search" placeholder="지명·주소·좌표 (예: 울진, 우도, 33.25 126.56)"></label><ul class="h2-res" id="h2res" hidden></ul></form>
         <nav class="h2-acts" aria-label="종목"></nav>
@@ -206,8 +206,48 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
       if (chosen) { if (state === 'place') history.replaceState({ home: 1 }, '', `#/map/p/${encodeURIComponent(chosen.id)}/${act.id}`); show(chosen, 'none'); }
     });
     requestAnimationFrame(actsFade);
+    drawDD();
   };
+  /* 5차 9: PC 위 막대 '종목 ▾' 펼침 판. 장소 카드가 열려 왼쪽 칩 줄이 안 보일 때 막대에 [종목 N ▾] + 고른 칩(×로 빼기).
+     판 칩·× 는 왼쪽 칩 줄(.h2-acts)의 같은 단추를 눌러서 바꾼다(켜고 끄는 규칙·저장·지도 다시 그리기는 그쪽 그대로) */
+  let ddHit = false;   /* 판 칩이 왼쪽 칩 줄 단추를 대신 누르는 중(그 클릭으로 판이 닫히지 않게) */
+  const ddBtn = (b, attrs, keepPressed = false) => { const c = b.cloneNode(true); c.classList.add('act'); c.classList.remove('main', 'all-btn');
+    ['data-act', 'data-nogo', 'data-all', 'title', ...(keepPressed ? [] : ['aria-pressed'])].forEach(x => c.removeAttribute(x));
+    for (const [k, v] of Object.entries(attrs)) c.setAttribute(k, v);
+    c.querySelector('small.cnt')?.classList.add('n'); return c; };
+  function drawDD() {
+    const dd = $('.gn-dd'), pnl = $('.gn-ddp'); if (!dd || !pnl) return;
+    const src = [...$('.h2-acts').querySelectorAll('button[data-act], button[data-nogo]')], on = src.filter(b => b.classList.contains('on'));
+    const acts0 = src.filter(b => b.dataset.act), open = !pnl.hidden, all = acts0.length > 0 && acts0.every(b => b.classList.contains('on')), show = all ? on.filter(b => !b.dataset.act) : on.slice(0, 3);   /* 전체 = 종목 11개 모두(제한구역은 따로 칩) */
+    const key = b => (b.dataset.act ? `data-act="${b.dataset.act}"` : 'data-nogo');
+    const name = b => [...b.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join('').trim();
+    dd.innerHTML = `<button type="button" class="act dd-b" aria-expanded="${open}" aria-controls="gn-ddp">${ico('squares-four')}<span>종목</span> <b>${on.length}</b>${ico('caret-down')}</button><div class="picked"></div>`;
+    const pk = dd.querySelector('.picked');
+    if (all) pk.insertAdjacentHTML('beforeend', `<button type="button" class="act on" data-pick-all>${ico('check-circle')}<span>전체</span>${ico('x')}</button>`);
+    show.forEach(b => { const c = ddBtn(b, { 'data-pick': key(b), 'aria-label': `${name(b)} 빼기` }); c.insertAdjacentHTML('beforeend', ico('x')); pk.appendChild(c); });
+    if (on.length > 3 && !all) pk.insertAdjacentHTML('beforeend', `<span class="more-n">외 ${on.length - 3}</span>`);
+    pnl.innerHTML = '<div class="ddh"><b>종목 고르기<small>여러 개 고를 수 있어요</small></b></div><div class="ddg"></div>';
+    const allB = $('.h2-acts [data-all]'); if (allB) pnl.querySelector('.ddh').appendChild(ddBtn(allB, { 'data-ddall': '' }));
+    src.forEach(b => pnl.querySelector('.ddg').appendChild(ddBtn(b, { 'data-ddk': key(b) }, true)));
+    const hit = k => { ddHit = true; try { $(`.h2-acts button[${k}]`)?.click(); } finally { ddHit = false; } };
+    pnl.querySelectorAll('[data-ddk]').forEach(b => b.onclick = e => { e.stopPropagation(); hit(b.dataset.ddk); });
+    pnl.querySelector('[data-ddall]')?.addEventListener('click', e => { e.stopPropagation(); hit('data-all'); });
+    pk.querySelectorAll('[data-pick]').forEach(b => b.onclick = e => { e.stopPropagation(); hit(b.dataset.pick); });
+    pk.querySelector('[data-pick-all]')?.addEventListener('click', e => { e.stopPropagation(); hit('data-all'); });
+    dd.querySelector('.dd-b').onclick = e => { e.stopPropagation(); ddOpen(pnl.hidden); };
+    placeDD();
+  }
+  const placeDD = () => { const dd = $('.gn-dd'), top = $('.h2-top'), pnl = $('.gn-ddp'); if (!dd || innerWidth < 760) return;
+    const t = top?.getBoundingClientRect(); if (t?.width) dd.style.right = `${Math.round(innerWidth - t.left + 12)}px`;
+    if (!pnl.hidden) { const r = dd.querySelector('.dd-b').getBoundingClientRect(); pnl.style.left = `${Math.max(8, Math.min(r.left, innerWidth - pnl.offsetWidth - 8))}px`; } };
+  const ddOpen = v => { const pnl = $('.gn-ddp'), b = $('.gn-dd .dd-b'); if (!pnl) return; pnl.hidden = !v; b?.setAttribute('aria-expanded', v); placeDD(); };
+  document.addEventListener('click', e => { const pnl = $('.gn-ddp'); if (pnl && !pnl.hidden && !pnl.contains(e.target) && !$('.gn-dd')?.contains(e.target) && !ddHit) ddOpen(false); });
+  addEventListener('keydown', e => { const pnl = $('.gn-ddp'); if (e.key === 'Escape' && pnl && !pnl.hidden) { e.stopImmediatePropagation(); ddOpen(false); $('.gn-dd .dd-b')?.focus(); } }, true);   /* Esc 는 판만 닫음(카드는 그대로) */
+  addEventListener('resize', placeDD);
+  new MutationObserver(() => { if (app.dataset.state === 'globe') ddOpen(false); else setTimeout(placeDD, 60); }).observe(app, { attributes: true, attributeFilter: ['data-state'] });
   drawActs();
+  /* 5차 13: 폰 지도 출처 한 줄은 아래 검색·종목 묶음 바로 위(묶음 높이가 바뀌면 따라감) */
+  if (window.ResizeObserver) new ResizeObserver(() => { const c = $('.h2-ctl'); if (c) app.style.setProperty('--ctl-h', `${Math.round(c.offsetHeight)}px`); }).observe($('.h2-ctl'));
   $('.h2-acts').addEventListener('scroll', () => requestAnimationFrame(actsFade), { passive: true });
   addEventListener('resize', actsFade);
   new MutationObserver(() => setTimeout(actsFade, 50)).observe(app, { attributes: true, attributeFilter: ['data-state'] });
@@ -359,7 +399,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     map = new maplibregl.Map({ container: $('#h2map'), style: STYLE, fadeDuration: 0,   // 그림 핀(안전 시설)이 돌릴 때 흐려졌다 나타나는 잔상 없앰
       center: [initial?.place?.lon ?? 127.5, initial?.place ? initial.place.lat : 24], zoom: initial?.place ? 9 : homeZ(), minZoom: HOME_Z - 0.05, attributionControl: { compact: true }, maxPitch: 70 });
     $('#h2map').__map = map;   // 점검용
-    map.getContainer().addEventListener('click', e => { const b = e.target.closest('.maplibregl-ctrl-attrib-button'); if (b) b.closest('.maplibregl-ctrl-attrib')?.classList.toggle('user-open'); });
+    map.getContainer().addEventListener('click', e => { const b = e.target.closest('.maplibregl-ctrl-attrib'); if (b && !e.target.closest('a')) b.classList.toggle('user-open');   /* 5차 13: 출처 한 줄 글을 누르면 다 펼침(단추 없음) */ });
     map.on('style.load', () => {
       try { map.setProjection({ type: 'globe' }); } catch { /* 평면 */ }
       paint(map, dark());
@@ -374,7 +414,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
       map.addSource('spots', { type: 'geojson', data: spotsGeo() });
       const c = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#35d0c4';
       map.addLayer({ id: 'spots-glow', type: 'circle', source: 'spots', paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 1, 6, 8, 16], 'circle-color': c, 'circle-opacity': 0.2, 'circle-blur': 0.7 } });
-      map.addLayer({ id: 'spots', type: 'circle', source: 'spots', paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 1, 2.4, 8, 6.5], 'circle-color': c, 'circle-stroke-width': dark() ? 1.2 : 1.5, 'circle-stroke-color': dark() ? '#05090d' : '#13232c' } });   // 라이트: 흰 테두리는 밝은 땅에 묻혀(12-13 평가) 진한 테두리로
+      map.addLayer({ id: 'spots', type: 'circle', source: 'spots', paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 1, 2.4, 8, 6.5], 'circle-color': c, 'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 4, dark() ? 1.2 : 1.5, 6, 2], 'circle-stroke-color': ['step', ['zoom'], dark() ? '#05090d' : '#13232c', 5, '#ffffff'] } });   /* 5차 10: 지도(확대) 점 = 색 점 + 흰 테두리 2. 지구본 크기에선 전처럼 진한 테두리 */   // 라이트: 흰 테두리는 밝은 땅에 묻혀(12-13 평가) 진한 테두리로
       applyAct();
     });
     map.setPadding(homePad());
@@ -591,7 +631,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     const my = req, mk = (cls, html, ll) => { const e = document.createElement('div'); e.className = `h2-nl ${cls}`; e.innerHTML = html; const m = new maplibregl.Marker({ element: e, anchor: 'left', offset: [-6, 0] }).setLngLat(ll).addTo(map); nearMk.push(m); return m; };
     const same = places.filter(x => x.id !== p.id && fitsAct(x) && x.lat != null).map(x => ({ x, d: km(x, p) })).filter(o => o.d <= 40).sort((m, n) => m.d - n.d).slice(0, 2);
     same.forEach(o => mk('sport', `<i style="background:${ACT_COLOR[act.id] || '#a99cf5'}"></i><span>${esc(o.x.name)} <small>${o.d < 10 ? o.d.toFixed(1) : Math.round(o.d)}km</small></span>`, [o.x.lon, o.x.lat]));
-    import('./safety.js?v=20261216044218').then(m => m.safetyOf(p.id)).then(sf => {
+    import('./safety.js?v=20261216130444').then(m => m.safetyOf(p.id)).then(sf => {
       if (my !== req || !sf?.f?.length) return;
       const er = sf.f.filter(f => f.t === 'er' && f.lat != null).map(f => ({ f, d: km(f, p) })).sort((m, n) => m.d - n.d)[0];
       if (er) mk('er', `<i class="erdot"></i><span>${esc((er.f.e || er.f.n || '').replace(/ (Medical Centre|Hospital|Clinic).*$/, ''))} 응급 <small>${er.d < 10 ? er.d.toFixed(1) : Math.round(er.d)}km</small></span>`, [er.f.lon, er.f.lat]);
