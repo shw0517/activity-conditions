@@ -5914,7 +5914,7 @@ body:has(.h2-welcome.in) .dock-fab { visibility: hidden; }
 /* 구역 끝이 접는 줄(낱말 풀이·시간표 등)이면 아래 구역 여백을 빼서 줄 글이 위아래 선 가운데에 오게 */
 .a7d .a7s:has(> .folds:last-child), .a7d .a7s:has(> .hpanel:last-child > .folds:last-child) { padding-bottom: 0; }
 /* '쉽게' 보기에서도 펼친 시간표는 보이게(쉽게 보기의 [data-pane] 숨김이 접는 줄 안 표까지 숨기던 것) */
-.easy-on .row-fold > .fold-body > [data-pane] { display: block; }
+.easy-on .row-fold > .fold-body > [data-pane] { display: block !important; }
 /* 챙길 것: 칸마다 아이콘 위, 이름 아래(7안 시안) */
 .a7d .inbox li { display: grid; justify-items: center; align-content: start; gap: 6px; text-align: center; padding: 12px 8px 10px; }
 .a7d .inbox li > .ph { font-size: 24px; color: var(--fg); }
