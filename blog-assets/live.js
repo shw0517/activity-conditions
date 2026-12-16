@@ -18,7 +18,7 @@ export async function compute(spot, actId) {
   const { E, A, S } = await load();
   const act = A.activityById(actId); if (!act) throw new Error('act');
   const data = E.derive(await S.fetchConditions(spot));
-  const days = E.buildDays(act, data, { ...spot, sea: data.sea, fresh: spot.sea === false && !spot.custom }).slice(0, 5);
+  const days = E.buildDays(act, data, { ...spot, sea: data.sea, fresh: spot.sea === false && !spot.custom }).slice(0, 7);
   if (!days.length) throw new Error('days');
   const temps = new Map();
   data.times.forEach((ms, i) => { const k = E.local(ms, data.offset).key, t = data.v.temp?.[i]; if (t == null) return; const o = temps.get(k) || { hi: -1e9, lo: 1e9 }; o.hi = Math.max(o.hi, t); o.lo = Math.min(o.lo, t); temps.set(k, o); });
@@ -41,7 +41,7 @@ export async function fill(card) {
   const why = card.querySelector('[data-v-why]');
   try {
     const r = await compute(spot, card.dataset.liveAct);
-    card.querySelector('[data-v-days]').innerHTML = r.days.map((d, i) => `<li${i === 0 ? ' class="now"' : ''}><small>${esc(lang === 'en' ? d.labEn : d.lab)}</small><b class="v-${d.v}">${VW[lang][VC.indexOf(d.v)]}</b><span class="num">${d.hi ?? '-'}° ${d.lo ?? '-'}°</span></li>`).join('');
+    card.querySelector('[data-v-days]').innerHTML = r.days.slice(0, +card.dataset.ndays || 5).map((d, i) => `<li${i === 0 ? ' class="now"' : ''}><small>${esc(lang === 'en' ? d.labEn : d.lab)}</small><b class="v-${d.v}">${VW[lang][VC.indexOf(d.v)]}</b><span class="num">${d.hi ?? '-'}° ${d.lo ?? '-'}°</span></li>`).join('');
     why.textContent = lang === 'en' ? r.whyEn : r.why;
     const at = card.querySelector('[data-v-at]'); at.textContent = lang === 'en' ? `As of ${today('en')}` : `${today('ko')} 기준`;
     const note = card.querySelector('[data-v-note]'); if (note) note.textContent = lang === 'en' ? 'Calculated just now from the GONOGO forecast. Data: ECMWF open data (CC BY 4.0) and others, calculated by GONOGO.' : '방금 GONOGO 예보로 계산한 값입니다. 자료: ECMWF open data(CC BY 4.0) 외, GONOGO 계산.';

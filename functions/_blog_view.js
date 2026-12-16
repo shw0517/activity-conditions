@@ -5,7 +5,7 @@
 // 폰·PC 에서만 보이는 조각은 .only-phone / .only-pc 로 같이 넣어 둔다.
 import { TYPES, pathOf, urlOf, BASE, climOf, spots, safetyOf, embassies, dictEn, published } from './_blog.js';
 
-export const BLOG_V = '20261216a';   /* /blog-assets/ 파일을 고치면 올린다(브라우저 캐시 꼬리) */
+export const BLOG_V = '20261216c';   /* /blog-assets/ 파일을 고치면 올린다(브라우저 캐시 꼬리) */
 /* 가이드북 첫 화면 맨 위 '게시판 | 블로그 | 사진을 기다리는 곳' 탭 줄(시안 2안 그대로). 사용자 결정 대기 — 빼려면 false */
 export const SHOW_TOGETHER_TABS = true;
 
@@ -272,15 +272,15 @@ async function checklist(ctx, b) {
 }
 
 /* 이번 주 판정 카드: 서버는 날짜 박은 값(blog_snaps)으로 먼저 그리고, /blog-assets/blog.js 가 실시간 값으로 바꾼다 */
-export function verdictCard(lang, { place, act, name, snap, liveHref, spot, standalone }) {
+export function verdictCard(lang, { place, act, name, snap, liveHref, spot, standalone, ndays = 5 }) {
   const L = T[lang], at = snap ? dateStr(snap.at, lang) : '';
-  const days = snap?.data?.days?.length ? snap.data.days.slice(0, 5) : null;
-  const li = (days || Array.from({ length: 5 }, () => null)).map((d, i) => d
+  const days = snap?.data?.days?.length ? snap.data.days.slice(0, ndays) : null;
+  const li = (days || Array.from({ length: ndays }, () => null)).map((d, i) => d
     ? `<li${i === 0 ? ' class="now"' : ''}><small>${esc(lang === 'en' ? d.dlabEn || d.labEn || d.lab : d.dlab || d.lab)}</small><b class="v-${esc(d.v)}">${esc(VW[lang][d.v] || '')}</b><span class="num">${d.hi ?? '-'}° ${d.lo ?? '-'}°</span></li>`
     : `<li${i === 0 ? ' class="now"' : ''}><small>&nbsp;</small><b class="v-na">—</b><span class="num">&nbsp;</span></li>`).join('');
   const why = snap?.data ? (lang === 'en' ? snap.data.whyEn : snap.data.why) : '';
   const placeJson = spot ? JSON.stringify({ id: spot.id, name: spot.name, region: spot.region, area: spot.area, lat: spot.lat, lon: spot.lon, sea: !!spot.sea, acts: spot.acts, kind: spot.kind, radius_km: spot.radius_km, tier: spot.tier, rules: spot.rules, nogo: spot.nogo }) : '';
-  return `<section class="pan vcard" aria-label="${esc(L.week)}" data-live-place="${esc(place)}" data-live-act="${esc(act)}" data-lang="${lang}"${placeJson ? ` data-spot="${esc(placeJson)}"` : ''}>` +
+  return `<section class="pan vcard" aria-label="${esc(L.week)}" data-live-place="${esc(place)}" data-live-act="${esc(act)}" data-lang="${lang}" data-ndays="${ndays}" style="--nd:${ndays}"${placeJson ? ` data-spot="${esc(placeJson)}"` : ''}>` +
     `<div class="vh"><b>${esc(L.week)}</b><span class="mark" data-v-at>${esc(at ? L.asOf(at) : L.liveNow)}</span></div>` +
     `<p class="vp">${esc(name)} · ${esc(actName(act, lang))}</p><ol class="vdays" data-v-days>${li}</ol>` +
     `<p class="vwhy" data-v-why>${why ? esc(why) : esc(L.vwait)}</p>` +
