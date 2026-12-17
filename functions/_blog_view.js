@@ -3,9 +3,9 @@
 //   reports/GONOGO 블로그/블로그 시안 (2026-12-16)/만져보기/{a2,a3,a4,blog,shared}/
 // 서버(Pages Functions)가 완성된 HTML 을 내준다(구글이 읽게). 기기 모양(폰·PC)은 머리 스크립트가 html[data-device] 로 정하고,
 // 폰·PC 에서만 보이는 조각은 .only-phone / .only-pc 로 같이 넣어 둔다.
-import { TYPES, pathOf, urlOf, BASE, climOf, spots, safetyOf, embassies, dictEn, published, sumOf } from './_blog.js';
+import { TYPES, pathOf, urlOf, BASE, climOf, spots, safetyOf, embassies, dictEn, published, sumOf, monthsOf } from './_blog.js';
 
-export const BLOG_V = '20261216e';   /* /blog-assets/ 파일을 고치면 올린다(브라우저 캐시 꼬리) */
+export const BLOG_V = '20261217b';   /* /blog-assets/ 파일을 고치면 올린다(브라우저 캐시 꼬리) */
 /* 가이드북 첫 화면 맨 위 '게시판 | 블로그 | 사진을 기다리는 곳' 탭 줄(시안 2안 그대로). 사용자 결정 대기 — 빼려면 false */
 export const SHOW_TOGETHER_TABS = true;
 
@@ -38,21 +38,21 @@ const T = {
     placesH: '글에 나온 장소', placesN: n => `${n}곳`, none: '아직 없습니다.',
     mapBtn: '지도에서 장소 보기', emptyB: '첫 글을 준비하고 있습니다.', emptyS: '장소마다 지난 5년 기록과 이번 주 판정으로 답하는 글이 이곳에 최신순으로 쌓입니다. 그동안 지도에서 장소 판정을 볼 수 있습니다.',
     emptyF: '이 종류의 글은 아직 없습니다.',
-    shortAns: '짧은 답', noteLine: '직접 다녀온 곳이 아니라 공식 자료와 지난 5년 날씨 기록으로 정리했습니다.',
+    shortAns: '짧은 답', sample: '예시 글', bestShort: (m, p) => `${m} ${p}%`, noteLine: '직접 다녀온 곳이 아니라 공식 자료와 지난 5년 날씨 기록으로 정리했습니다.',
     readIn: 'Read in English', minRead: n => `읽는 시간 ${n}분`, fixed: '고침',
     inPost: '이 글에서', sources: '출처', photoBy: '사진 ', sep: ' · ',
     week: '이번 주 판정', asOf: d => `${d} 기준`, liveNow: '지금 계산 중', openLive: '장소 판정 화면 보기',
     vnoteSnap: d => `${d}에 GONOGO 예보로 계산한 값입니다. 화면을 열면 지금 예보로 다시 계산합니다.`,
     vnoteLive: '화면을 열 때마다 GONOGO 예보로 다시 계산합니다. 자료: ECMWF open data(CC BY 4.0) 외, GONOGO 계산.',
     vwait: '이번 주 예보 판정을 불러오는 중입니다.', today: '오늘', tomorrow: '내일',
-    graphT: '월별 갈 만한 날', best: '가장 좋음', worst: '가장 어려움', bestM: '가장 좋은 달', worstM: '가장 어려운 달', avg: '1년 평균', months12: '12개월',
+    graphT: '월별 갈 만한 날', graphAlt: (st, bw) => `월별 갈 만한 날 비율 그래프(${st === 'ribbon' ? '달력 띠' : st === 'line' ? '선' : '막대'}): ${bw.best}월 ${bw.bestP}%가 가장 높고 ${bw.worst}월 ${bw.worstP}%가 가장 낮음`, best: '가장 좋음', worst: '가장 어려움', bestM: '가장 좋은 달', worstM: '가장 어려운 달', avg: '1년 평균', months12: '12개월',
     legend: ['70% 이상 좋은 시기', '45% 이상 보통', '그 아래 아쉬운 시기'],
     chartNote: '지난 5년(2021~2025) 날씨 기록으로 계산한 갈 만한 날 비율(예보 아님). 자료: Copernicus ERA5, GONOGO 계산.',
     halfE: '전반', halfL: '후반', mo: m => `${m}월`,
     beforeNote: '거리는 모두 직선 거리입니다. 응급이면 먼저 현지 긴급 번호로 연락하십시오. 시설 위치: © OpenStreetMap 기여자 · 공항은 OurAirports.',
     em: '긴급 번호', er: '가까운 응급실', big: '큰 병원', ap: '가까운 공항', apBig: '대형 국제공항', emb: '가까운 한국 공관', rule: '방문 규정', km: k => `직선 ${k}km`,
     sched: '정기편 공항', yearAvg: (a, m, p) => `1년 평균 ${a}% · 가장 좋은 달 ${m}월 ${p}%`,
-    hanmadi: '운영자 한마디', endB: name => `이번 주 ${name} 판정은 GONOGO에서 볼 수 있습니다.`,
+    hanmadi: '운영자 한마디', byOp: '— GONOGO 운영자', endB: name => `이번 주 ${name} 판정은 GONOGO에서 볼 수 있습니다.`,
     like: '좋아요', share: '공유', copied: '링크를 복사했습니다.', sub: '새 글 알림', subOn: '알림 받는 중',
     prev: '이전 글', next: '다음 글', related: '관련 글', other: '다른 글',
     foot: ['정보 제공용 추정치입니다. 안전 판단의 단독 근거로 사용하지 마십시오.', '자료: ECMWF (CC BY 4.0) · Copernicus Climate Change Service · OpenStreetMap'],
@@ -73,21 +73,21 @@ const T = {
     placesH: 'Places in these posts', placesN: n => `${n}`, none: 'None yet.',
     mapBtn: 'See places on the map', emptyB: 'The first post is on its way.', emptyS: 'Posts that answer with five years of records and this week’s verdict will appear here, newest first. Meanwhile you can check place verdicts on the map.',
     emptyF: 'No posts of this type yet.',
-    shortAns: 'Short answer', noteLine: 'We have not been there ourselves. This guide is built from official sources and five years of weather records.',
+    shortAns: 'Short answer', sample: 'Sample post', bestShort: (m, p) => `${m} ${p}%`, noteLine: 'We have not been there ourselves. This guide is built from official sources and five years of weather records.',
     readIn: '한국어로 읽기', minRead: n => `${n} min read`, fixed: 'Updated',
     inPost: 'In this post', sources: 'Sources', photoBy: 'Photo: ', sep: ' · ',
     week: 'This week’s verdict', asOf: d => `As of ${d}`, liveNow: 'Live', openLive: 'Open the live verdict',
     vnoteSnap: d => `Calculated from the GONOGO forecast on ${d}. Opening the page recalculates it with the current forecast.`,
     vnoteLive: 'Recalculated from the GONOGO forecast every time the page opens. Data: ECMWF open data (CC BY 4.0) and others, calculated by GONOGO.',
     vwait: 'Loading this week’s forecast verdict.', today: 'Today', tomorrow: 'Tomorrow',
-    graphT: 'Good days by month', best: 'Best', worst: 'Hardest', bestM: 'Best', worstM: 'Hardest', avg: 'Average', months12: 'all year',
+    graphT: 'Good days by month', graphAlt: (st, bw) => `Monthly share of good days (${st === 'ribbon' ? 'calendar strip' : st === 'line' ? 'line chart' : 'bar chart'}): highest in ${MO_EN[bw.best - 1]} at ${bw.bestP}%, lowest in ${MO_EN[bw.worst - 1]} at ${bw.worstP}%`, best: 'Best', worst: 'Hardest', bestM: 'Best', worstM: 'Hardest', avg: 'Average', months12: 'all year',
     legend: ['70%+ good season', '45%+ fair', 'below 45% poor'],
     chartNote: 'Share of good days per month from 2021–2025 weather records (not a forecast). Source: Copernicus ERA5, calculated by GONOGO.',
     halfE: 'early', halfL: 'late', mo: m => MO_EN[m - 1],
     beforeNote: 'Distances are straight-line. In an emergency, call the local number first. Facility locations: © OpenStreetMap contributors · airports from OurAirports.',
     em: 'Emergency', er: 'Nearest emergency care', big: 'Regional hospital', ap: 'Nearest airport', apBig: 'International airport', emb: '', rule: 'Access', km: k => `${k} km`,
     sched: 'scheduled flights', yearAvg: (a, m, p) => `Avg ${a}% · best ${MO_EN[m - 1]} ${p}%`,
-    hanmadi: 'Operator’s note', endB: name => `Check this week at ${name} on GONOGO`,
+    hanmadi: 'Operator’s note', byOp: '— GONOGO operator', endB: name => `Check this week at ${name} on GONOGO`,
     like: 'Like', share: 'Share', copied: 'Link copied.', sub: 'New post alerts', subOn: 'Alerts on',
     prev: 'Previous', next: 'Next', related: 'Related posts', other: 'More posts',
     foot: ['Estimates for information only. Do not use them as the sole basis for safety decisions.', 'Data: ECMWF (CC BY 4.0) · Copernicus Climate Change Service · OpenStreetMap'],
@@ -107,6 +107,12 @@ const dateStr = (ms, lang) => {
 const typeChip = (type, lang, sm) => `<span class="chip${sm ? ' sm' : ''}${type === 'NOGO' ? ' ban' : type === 'safety' ? ' limit' : ''}">${esc(T[lang].types[type] || type)}</span>`;
 const actDot = (act, lang) => (act && ACTS[act] ? `<span class="actl"><i class="dot" style="background:var(--c-${act})"></i>${esc(actName(act, lang))}</span>` : '');
 const imgUrl = key => (String(key).startsWith('static:') ? `/blog-assets/sample/${String(key).slice(7)}.jpg` : `/blog/img/${key}.jpg`);
+/* 12-17 덜어내기(사용자: 'AI 티 나는 그래프·표·카드·알약 덜어내기'): 종류·종목·예시 표시를 알약 대신 글자 한 줄로 */
+function kickT(d, lang, seed, stats) {
+  const L = T[lang], bw = d.type === 'GO' && stats?.months && stats.unit !== '곳' ? bestWorst(stats.months) : null;
+  const parts = [d.type === 'GO' ? '' : L.types[d.type], actName(d.act, lang), bw ? L.bestShort(L.mo(bw.best), bw.bestP) : '', seed ? L.sample : ''].filter(Boolean);
+  return parts.length ? `<span class="kt">${esc(parts.join(L.sep))}</span>` : '';
+}
 const exMark = (lang, on) => (on ? `<span class="mark ex">${lang === 'en' ? 'Sample' : '시안 예시'}</span>` : '');
 function runsHtml(runs) {
   return (runs || []).map(r => {
@@ -131,14 +137,38 @@ function chart(o) {
   const bi = m.indexOf(Math.max(...vals)), wi = m.indexOf(Math.min(...vals));
   const bars = m.map((v, i) => {
     const cls = o.neutral ? 'nt' : band(v ?? 0);
-    const tag = o.mark && i === bi ? ' best' : o.mark && i === wi ? ' worst' : '';
+    const tag = o.mark && i === bi ? ' best' : o.mark === true && i === wi ? ' worst' : '';
     const lab = o.half ? (lang === 'en' ? `${MO_EN[Math.floor(i / 2)]} ${i % 2 ? 'late' : 'early'}` : `${Math.floor(i / 2) + 1}월 ${i % 2 ? '후반' : '전반'}`) : (lang === 'en' ? MO_EN[i] : `${i + 1}월`);
-    return `<i class="b-${cls}${tag}" style="height:${Math.max(3, (v ?? 0) / max * 100)}%" title="${esc(lab)} ${v ?? '-'}${unit}">${o.vals ? `<em>${v ?? ''}</em>` : ''}</i>`;
+    return `<i class="b-${cls}${tag}" style="height:${Math.max(3, (v ?? 0) / max * 100)}%" title="${esc(lab)} ${v ?? '-'}${unit}">${o.vals || (o.half && tag === ' best') ? `<em>${v ?? ''}${o.half ? esc(unit) : ''}</em>` : ''}</i>`;
   }).join('');
   const labs = o.half ? Array.from({ length: 12 }, (_, i) => `<span style="grid-column:span 2">${lang === 'en' ? MO_EN[i][0] : i + 1}</span>`).join('')
     : m.map((v, i) => `<span>${lang === 'en' ? MO_EN[i][0] : i + 1}</span>`).join('');
-  const pcts = o.half || o.vals ? '' : `<div class="mlab pcts num">${m.map(v => `<span>${v ?? '-'}</span>`).join('')}</div>`;
+  const pcts = o.half || o.vals ? '' : `<div class="mlab pcts num">${m.map((v, i) => `<span${o.mark && i === bi ? ' class="cur"' : ''}>${v ?? '-'}</span>`).join('')}</div>`;
   return `<div class="mchart${o.half ? ' half' : ''}" style="--mh:${o.h || 72}px;--n:${n}"><div class="months">${bars}</div><div class="mlab num">${labs}</div>${pcts}</div>`;
+}
+/* 12-17 그래프 섞기 — C 달력 띠: 12칸 진하기(한 색 = 글자색, 다크에서도 테마 변수), 숫자는 최고·최저만. 바탕 판 없음 */
+function ribbon(o) {
+  const m = o.months, lang = o.lang, unit = o.unit || '%', vals = m.filter(v => v != null);
+  const hi = Math.max(...vals), lo = Math.min(...vals), bi = m.indexOf(hi), wi = m.indexOf(lo);
+  const a = v => (v == null ? 0.05 : hi === lo ? 0.5 : 0.1 + 0.9 * ((v - lo) / (hi - lo)));
+  const cells = m.map((v, i) => `<i style="--a:${a(v).toFixed(2)}" title="${esc(lang === 'en' ? MO_EN[i] : `${i + 1}월`)} ${v ?? '-'}${esc(unit)}"></i>`).join('');
+  const labs = m.map((v, i) => `<span${i === bi ? ' class="cur"' : ''}>${lang === 'en' ? MO_EN[i][0] : i + 1}</span>`).join('');
+  const nums = o.nums === false ? '' : `<div class="rnum num">${m.map((v, i) => `<span${i === bi ? ' class="cur"' : ''}>${i === bi || i === wi ? `${v}${esc(unit)}` : ''}</span>`).join('')}</div>`;
+  return `<div class="rib" style="--rh:${o.h || 28}px">${cells}</div><div class="mlab num">${labs}</div>${nums}`;
+}
+/* B 선: 그 장소에서 막히는 원인(구름·바람·수온 …) 12달 또는 보름 24칸. low=true 면 낮을수록 좋음(구름). 선은 회색, 가장 좋은 점만 잉크 */
+function line(o) {
+  const m = o.values, n = m.length, lang = o.lang, unit = o.unit || '%', W = 600, H = 120, P = 10;
+  const vals = m.filter(v => v != null), mx = Math.max(...vals), mn = Math.min(...vals), span = mx - mn || 1;
+  const x = i => P + (W - 2 * P) * (n === 1 ? 0.5 : i / (n - 1)), y = v => P + (H - 2 * P) * (1 - (v - mn) / span);
+  const best = m.indexOf(o.low ? mn : mx), worst = m.indexOf(o.low ? mx : mn);
+  let d = '', pen = false;
+  m.forEach((v, i) => { if (v == null) { pen = false; return; } d += `${pen ? 'L' : 'M'}${x(i).toFixed(1)} ${y(v).toFixed(1)}`; pen = true; });
+  const lab = i => (n === 24 ? (lang === 'en' ? `${MO_EN[Math.floor(i / 2)]} ${i % 2 ? 'late' : 'early'}` : `${Math.floor(i / 2) + 1}월 ${i % 2 ? '후반' : '전반'}`) : (lang === 'en' ? MO_EN[i] : `${i + 1}월`));
+  const dot = (i, c) => `<circle cx="${x(i).toFixed(1)}" cy="${y(m[i]).toFixed(1)}" r="5" class="${c}"/>`;
+  const tag = (i, c) => `<span class="${c}" style="left:${(x(i) / W * 100).toFixed(1)}%;top:${(y(m[i]) / H * 100).toFixed(1)}%">${esc(lab(i))} ${m[i]}${esc(unit)}</span>`;
+  const labs = Array.from({ length: 12 }, (_, i) => `<span>${lang === 'en' ? MO_EN[i][0] : i + 1}</span>`).join('');
+  return `<div class="bline"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" vector-effect="non-scaling-stroke"/>${dot(worst, 'lo')}${dot(best, 'hi')}</svg>${tag(best, 'hi')}${tag(worst, 'lo')}</div><div class="mlab num">${labs}</div>`;
 }
 const chartNote = lang => `<p class="cnote">${T[lang].legend.map((t, i) => `<span class="lg"><i class="b-${['ok', 'fair', 'bad'][i]}"></i>${esc(t)}</span>`).join('')}<br>${esc(T[lang].chartNote)}</p>`;
 function bestWorst(months) {
@@ -245,7 +275,7 @@ async function relatedCards(ctx, ids, main) {
     const km = main && main.id !== id ? Math.round(kmBetween(main, p)) : null;
     const img = (await hasAsset(ctx, `/img/places/${id}-r1.jpg`)) ? `/img/places/${id}-r1.jpg` : (await hasAsset(ctx, `/img/places/${id}-1.jpg`)) ? `/img/places/${id}-1.jpg` : null;
     const th = img ? `<img src="${img}" alt="" loading="lazy">` : `<span class="noimg">${ico(ACTS[act]?.[2] || 'map-pin')}</span>`;
-    items.push(`<li><a href="${placeHref(lang, id)}" class="pan">${th}<span class="tx"><b>${esc(p.name)}</b><small>${esc(p.reg)}${km ? ` · ${km}km` : ''}</small>${bw ? `<small class="num">${esc(L.yearAvg(bw.avg, bw.best, bw.bestP))}</small>` : ''}</span>${ico('caret-right')}</a></li>`);
+    items.push(`<li><a href="${placeHref(lang, id)}">${th}<span class="tx"><b>${esc(p.name)}</b><small>${esc(p.reg)}${km ? ` · ${km}km` : ''}</small>${bw ? `<small class="num">${esc(L.yearAvg(bw.avg, bw.best, bw.bestP))}</small>` : ''}</span></a></li>`);
   }
   return items.length ? `<ul class="rel">${items.join('')}</ul>` : '';
 }
@@ -271,7 +301,7 @@ async function checklist(ctx, b) {
   if (rule) rows.push({ ic: 'seal-check', k: L.rule, v: '', s: t(rule.text) });
   for (const x of b.extra || []) rows.push({ ic: x.icon || 'info', k: x.label, v: x.value, s: x.desc });
   if (!rows.length) return '';
-  return `<ul class="pan rows before">${rows.map(r => `<li><div class="r">${ico(r.ic, r.red ? 'red-ico' : '')}<span><b>${esc(r.k)}</b><small>${esc(r.s)}</small></span><em class="num">${esc(r.v)}</em></div></li>`).join('')}</ul><p class="cnote">${esc(L.beforeNote)}</p>`;
+  return `<ul class="plain-rows">${rows.map(r => `<li><b>${esc(r.k)}</b><em class="num">${esc(r.v)}</em>${r.s ? `<small>${esc(r.s)}</small>` : ''}</li>`).join('')}</ul><p class="cnote">${esc(L.beforeNote)}</p>`;
 }
 
 /* 이번 주 판정 카드: 서버는 날짜 박은 값(blog_snaps)으로 먼저 그리고, /blog-assets/blog.js 가 실시간 값으로 바꾼다 */
@@ -284,7 +314,7 @@ export function verdictCard(lang, { place, act, name, snap, liveHref, spot, stan
   const why = snap?.data ? (lang === 'en' ? snap.data.whyEn : snap.data.why) : '';
   const placeJson = spot ? JSON.stringify({ id: spot.id, name: spot.name, region: spot.region, area: spot.area, lat: spot.lat, lon: spot.lon, sea: !!spot.sea, acts: spot.acts, kind: spot.kind, radius_km: spot.radius_km, tier: spot.tier, rules: spot.rules, nogo: spot.nogo }) : '';
   return `<section class="pan vcard" aria-label="${esc(L.week)}" data-live-place="${esc(place)}" data-live-act="${esc(act)}" data-lang="${lang}" data-ndays="${ndays}" style="--nd:${ndays}"${placeJson ? ` data-spot="${esc(placeJson)}"` : ''}>` +
-    `<div class="vh"><b>${esc(L.week)}</b><span class="mark" data-v-at>${esc(at ? L.asOf(at) : L.liveNow)}</span></div>` +
+    `<div class="vh"><b>${esc(L.week)}</b><small class="vat" data-v-at>${esc(at ? L.asOf(at) : L.liveNow)}</small></div>` +
     `<p class="vp">${esc(name)} · ${esc(actName(act, lang))}</p><ol class="vdays" data-v-days>${li}</ol>` +
     `<p class="vwhy" data-v-why>${why ? esc(why) : esc(L.vwait)}</p>` +
     `<a href="${esc(liveHref)}" class="btn-ink vgo"${standalone ? ' target="_blank" rel="noopener"' : ''}>${esc(L.openLive)}${ico('arrow-right')}</a>` +
@@ -298,28 +328,36 @@ async function widgetHtml(ctx, b) {
   return verdictCard(ctx.lang, { place: b.place, act: b.act, name: p.name, snap: await snapOf(ctx, b.place, b.act), liveHref: placeHref(ctx.lang, b.place), spot: p.spot });
 }
 async function graphHtml(ctx, b) {
-  const c = await climOf(ctx.env, ctx.origin, b.place, b.act); if (!c) return '';
-  const L = T[ctx.lang], bw = bestWorst(c.months);
-  const head = `<div class="season-top"><b>${esc(b.title || L.graphT)}</b>${bw ? `<span class="pct">${esc(L.best)} ${esc(L.mo(bw.best))} <span class="num">${bw.bestP}%</span> · ${esc(L.worst)} ${esc(L.mo(bw.worst))} <span class="num">${bw.worstP}%</span></span>` : ''}</div>`;
-  return `<figure class="fig">${head}${chart(b.half ? { half: c.half, lang: ctx.lang, h: 88, mark: true } : { months: c.months, lang: ctx.lang, h: 88, mark: true })}${chartNote(ctx.lang)}</figure>`;
+  const L = T[ctx.lang], lang = ctx.lang;
+  const c = b.values ? null : await climOf(ctx.env, ctx.origin, b.place, b.act);
+  if (!b.values && !c) return '';
+  const months = b.values ? (b.values.length === 24 ? monthsOf(b.values) : b.values) : c.months, bw = bestWorst(months);
+  const st = b.style || 'bars', alt = b.alt || (bw ? L.graphAlt(st, bw) : '');
+  const cap = b.note || (b.values ? '' : T[lang].chartNote);
+  const head = b.title ? `<b class="gt">${esc(b.title)}</b>` : '';
+  let body;
+  if (st === 'ribbon') body = ribbon({ months, lang, unit: b.unit });
+  else if (st === 'line') body = line({ values: b.values || (b.half ? c.half : c.months), lang, unit: b.unit, low: b.low });
+  else body = chart(b.half ? { half: b.values || c.half, lang, h: 96, mark: 'best', neutral: true, unit: b.unit } : { months, lang, h: 88, mark: 'best', neutral: true, unit: b.unit });
+  return `<figure class="fig plainfig g-${st}" role="img" aria-label="${esc(alt)}">${head}${body}${cap ? `<figcaption class="cnote">${esc(cap)}</figcaption>` : ''}</figure>`;
 }
 function imageHtml(b, lang) {
   const L = T[lang];
-  const one = (m, cls) => m.key ? `<figure class="pic ${cls}"><img src="${imgUrl(m.key)}" alt="${esc(m.alt)}"${m.w && m.h ? ` width="${m.w}" height="${m.h}"` : ''} loading="lazy"${m.focus ? ` style="object-position:${esc(m.focus)}"` : ''}><figcaption>${esc(m.alt)}${L.sep}${esc(L.photoBy)}${esc(m.credit)}</figcaption></figure>` : '';
+  const one = (m, cls) => m.key ? `<figure class="pic ${cls}"><img src="${imgUrl(m.key)}" alt="${esc(m.alt)}"${m.w && m.h ? ` width="${m.w}" height="${m.h}"` : ''} loading="lazy"${m.focus ? ` style="object-position:${esc(m.focus)}"` : ''}><figcaption>${esc(m.alt)}${L.sep}${/^AI\b/.test(m.credit) ? '' : esc(L.photoBy)}${esc(m.credit)}</figcaption></figure>` : '';   /* 12-17: AI 그림은 'AI …'로 시작하는 출처 그대로(사진 아님 표시) */
   if (b.size === 'pair') return `<div class="pic-pair">${b.images.map(m => one(m, '')).join('')}${b.caption ? `<p class="cnote">${esc(b.caption)}</p>` : ''}</div>`;
   return b.images.slice(0, 1).map(m => one(m, b.size === 'wide' ? 'wide' : '')).join('') + (b.caption ? `<p class="cnote">${esc(b.caption)}</p>` : '');
 }
 function tableHtml(b) {
+  let rowMax = null;
   const pct = s => { const m = String(s).match(/^(\d+(?:\.\d+)?)\s*%?$/); return m ? +m[1] : null; };
   const cell = (x, ci) => {
     const s = cellTxt(x), h = rich(x, s);
-    if (ci > 0 && b.style === 'band' && pct(s) != null) return `<td class="v-${band(pct(s))}-t">${h}</td>`;
-    if (ci > 0 && b.style === 'bars' && /%\s*$/.test(s) && pct(s) != null) return `<td><span class="hb"><i style="width:${Math.min(100, pct(s))}%"></i></span>${h}</td>`;
+    if (ci > 0 && b.style === 'band' && pct(s) != null && pct(s) === rowMax) return `<td><b>${h}</b></td>`;   /* 12-17: 색·미니 막대 없앰 */
     return `<td>${h}</td>`;
   };
   return `<div class="tbl"><table class="dt num${b.style === 'band' ? ' yr' : ''}${b.style === 'bars' ? ' fl' : ''}">${b.caption ? `<caption>${esc(b.caption)}</caption>` : ''}` +
     (b.header?.length ? `<thead><tr>${b.header.map(h => `<th>${rich(h, cellTxt(h))}</th>`).join('')}</tr></thead>` : '') +
-    `<tbody>${b.rows.map(r => `<tr>${r.map(cell).join('')}</tr>`).join('')}</tbody></table>${b.note ? `<p class="cnote">${esc(b.note)}</p>` : ''}</div>`;
+    `<tbody>${b.rows.map(r => { rowMax = Math.max(...r.slice(1).map(x => pct(cellTxt(x)) ?? -1)); return `<tr>${r.map(cell).join('')}</tr>`; }).join('')}</tbody></table>${b.note ? `<p class="cnote">${esc(b.note)}</p>` : ''}</div>`;
 }
 
 /* 블록 → HTML. 첫 판정 카드(와 바로 앞 소제목)는 폰에서만 글 안에, PC 는 오른쪽 칸으로 */
@@ -349,7 +387,7 @@ async function blocksHtml(ctx, P) {
     }
     else if (b.type === 'checklist') h = await checklist(ctx, b);
     else if (b.type === 'places') h = await relatedCards(ctx, b.ids?.length ? b.ids : ctx.doc.places, await placeInfo(ctx, ctx.doc.places[0]));
-    else if (b.type === 'note') h = plainRuns(b.runs).trim() ? `<aside class="hanmadi said" aria-label="${esc(L.hanmadi)}">${ico('quotes')}<div><small>${esc(L.hanmadi)}</small><p>${runsHtml(b.runs)}</p></div></aside>` : '';
+    else if (b.type === 'note') h = plainRuns(b.runs).trim() ? `<div class="said-p" aria-label="${esc(L.hanmadi)}"><p>${runsHtml(b.runs)}</p><p class="by">${esc(L.byOp)}</p></div>` : '';   /* 12-17: 상자·아이콘 없이 문단 + 이름 */
     out.push(h);
   }
   return { html: out.join(''), toc, railCard };
@@ -366,22 +404,22 @@ function thumb(ctx, it, big) {
   if (d.cover?.key) return `<img src="${imgUrl(d.cover.key)}" alt="${esc(d.cover.alt?.[ctx.lang] || '')}" loading="lazy"${d.cover.focus ? ` style="object-position:${esc(d.cover.focus)}"` : ''}>`;
   const s = it.stats; if (!s?.months) return '';
   const pc = big !== false;
-  return `<span class="chart-th">${chart({ months: s.months, lang: ctx.lang, h: pc ? 120 : 170, neutral: s.unit === '곳', unit: s.unit, max: s.max || undefined, vals: true })}${s.unit === '곳' && s.max ? `<small>${esc(L.halfCount(s.max))}</small>` : ''}</span>`;
+  return `<span class="chart-th rib-th">${ribbon({ months: s.months, lang: ctx.lang, h: pc ? 64 : 88, unit: s.unit })}${s.unit === '곳' && s.max ? `<small>${esc(L.halfCount(s.max))}</small>` : ''}</span>`;
 }
 const credit = (d, lang) => (d.cover?.key ? `${T[lang].photoBy}${d.cover.credit}` : '');
 function card(ctx, it) {
   const d = it.doc, P = d[ctx.lang], L = T[ctx.lang];
-  return `<li><a href="${pathOf(ctx.lang, it.slug)}" class="g-card"><span class="im has-tb">${thumb(ctx, it)}${badge(d, ctx.lang, it.stats)}</span>` +
-    `<span class="kick">${typeChip(d.type, ctx.lang, true)}${exMark(ctx.lang, it.seed)}</span><b>${esc(P.title)}</b><small>${esc(sumOf(P))}</small>` +
+  return `<li><a href="${pathOf(ctx.lang, it.slug)}" class="g-card"><span class="im has-tb">${thumb(ctx, it)}</span>` +
+    `${kickT(d, ctx.lang, it.seed, it.stats)}<b>${esc(P.title)}</b><small>${esc(sumOf(P))}</small>` +
     (d.cover?.key ? `<small class="cr">${esc(credit(d, ctx.lang))}</small>` : '') + '</a></li>';
 }
 function row(ctx, it, i) {
   const d = it.doc, P = d[ctx.lang], L = T[ctx.lang];
-  const th = d.cover?.key ? `<img src="${imgUrl(d.cover.key)}" alt="${esc(d.cover.alt?.[ctx.lang] || '')}" loading="lazy">` : it.stats?.months ? `<span class="cth">${chart({ months: it.stats.months, lang: ctx.lang, h: 56, neutral: it.stats.unit === '곳', unit: it.stats.unit, max: it.stats.max || undefined })}</span>` : '';
-  return `<li><a href="${pathOf(ctx.lang, it.slug)}" class="mrow-a"><span class="no num">${String(i + 1).padStart(2, '0')}</span>` +
-    `<span class="tx"><span class="kick">${typeChip(d.type, ctx.lang, true)}${actDot(d.act, ctx.lang)}${exMark(ctx.lang, it.seed)}</span><b>${esc(P.title)}</b><small>${esc(sumOf(P))}</small>` +
+  const th = d.cover?.key ? `<img src="${imgUrl(d.cover.key)}" alt="${esc(d.cover.alt?.[ctx.lang] || '')}" loading="lazy">` : it.stats?.months ? `<span class="cth rib-th">${ribbon({ months: it.stats.months, lang: ctx.lang, h: 40, unit: it.stats.unit, nums: false })}</span>` : '';
+  return `<li><a href="${pathOf(ctx.lang, it.slug)}" class="mrow-a">` +
+    `<span class="tx">${kickT(d, ctx.lang, it.seed, it.stats)}<b>${esc(P.title)}</b><small>${esc(sumOf(P))}</small>` +
     `<small class="pl">${esc(it.placeLabel)}${d.cover?.key ? ` · ${esc(credit(d, ctx.lang))}` : it.stats?.months ? ` · ${esc(L.ourGraph)}` : ''}</small></span>` +
-    `<span class="th has-tb">${th}${badge(d, ctx.lang, it.stats)}</span></a></li>`;
+    `<span class="th has-tb">${th}</span></a></li>`;
 }
 const emptyBox = (lang, filtered) => `<div class="emp">${ico('article')}<b>${esc(filtered ? T[lang].emptyF : T[lang].emptyB)}</b>${filtered ? '' : `<small>${esc(T[lang].emptyS)}</small>`}<a href="${lang === 'en' ? '/en/' : '/'}#/map" class="btn">${ico('map-trifold')}${esc(T[lang].mapBtn)}</a></div>`;
 
@@ -413,9 +451,9 @@ export async function renderHome(ctx, { view, filter }) {
     if (!list.length) main = `<section class="pan">${emptyBox(lang, all.length > 0)}</section>`;
     else {
       const lead = list[0], rest = list.slice(1), d = lead.doc, P = d[lang];
-      const lth = d.cover?.key ? `<img src="${imgUrl(d.cover.key)}" alt="${esc(d.cover.alt?.[lang] || '')}"${d.cover.focus ? ` style="object-position:${esc(d.cover.focus)}"` : ''}>` : lead.stats?.months ? `<span class="cth big">${chart({ months: lead.stats.months, lang, h: 160, neutral: lead.stats.unit === '곳', unit: lead.stats.unit, max: lead.stats.max || undefined, vals: true })}</span>` : '';
-      main = `<a href="${pathOf(lang, lead.slug)}" class="m-lead"><span class="im has-tb">${lth}${badge(d, lang, lead.stats)}</span>` +
-        `<span class="tx"><span class="kick">${typeChip(d.type, lang)}${actDot(d.act, lang)}${exMark(lang, lead.seed)}</span><b class="ttl">${esc(P.title)}</b><span class="sm">${esc(sumOf(P))}</span>` +
+      const lth = d.cover?.key ? `<img src="${imgUrl(d.cover.key)}" alt="${esc(d.cover.alt?.[lang] || '')}"${d.cover.focus ? ` style="object-position:${esc(d.cover.focus)}"` : ''}>` : lead.stats?.months ? `<span class="cth big">${chart({ months: lead.stats.months, lang, h: 160, neutral: true, mark: 'best', unit: lead.stats.unit, max: lead.stats.max || undefined, vals: true })}</span>` : '';
+      main = `<a href="${pathOf(lang, lead.slug)}" class="m-lead"><span class="im has-tb">${lth}</span>` +
+        `<span class="tx">${kickT(d, lang, lead.seed, lead.stats)}<b class="ttl">${esc(P.title)}</b><span class="sm">${esc(sumOf(P))}</span>` +
         `<small class="pl">${esc(lead.placeLabel)}${d.cover?.key ? ` · ${esc(credit(d, lang))}` : ''}</small></span></a>` +
         (rest.length ? `<ol class="m-list">${rest.map((it, i) => row(ctx, it, i + 1)).join('')}</ol>` : '');
     }
@@ -437,9 +475,9 @@ export async function renderHome(ctx, { view, filter }) {
       h += `<h1 class="sr-only">${esc(L.name)}</h1>`;
       const lead = all[0], d = lead.doc, P = d[lang];
       if (f === 'all') {
-        const fig = d.cover?.key ? `<figure class="pic has-tb"><img src="${imgUrl(d.cover.key)}" alt="${esc(d.cover.alt?.[lang] || '')}"${d.cover.focus ? ` style="object-position:${esc(d.cover.focus)}"` : ''}><figcaption>${esc(d.cover.alt?.[lang] || '')}${L.sep}${esc(credit(d, lang))}</figcaption>${badge(d, lang, lead.stats)}</figure>`
-          : `<figure class="pic has-tb"><span class="chart-th hero-chart">${lead.stats?.months ? chart({ months: lead.stats.months, lang, h: 200, neutral: lead.stats.unit === '곳', unit: lead.stats.unit, max: lead.stats.max || undefined, vals: true }) : ''}</span>${badge(d, lang, lead.stats)}</figure>`;
-        h += `<a href="${pathOf(lang, lead.slug)}" class="g-hero">${fig}<span class="hx"><span class="kick">${typeChip(d.type, lang)}${actDot(d.act, lang)}${exMark(lang, lead.seed)}</span><b class="ttl">${esc(P.title)}</b><span class="lead">${esc(sumOf(P))}</span><span class="go">${esc(L.read)} ${ico('arrow-right')}</span></span></a>`;
+        const fig = d.cover?.key ? `<figure class="pic has-tb"><img src="${imgUrl(d.cover.key)}" alt="${esc(d.cover.alt?.[lang] || '')}"${d.cover.focus ? ` style="object-position:${esc(d.cover.focus)}"` : ''}><figcaption>${esc(d.cover.alt?.[lang] || '')}${L.sep}${esc(credit(d, lang))}</figcaption></figure>`
+          : `<figure class="pic has-tb"><span class="chart-th hero-chart">${lead.stats?.months ? chart({ months: lead.stats.months, lang, h: 200, neutral: true, mark: 'best', unit: lead.stats.unit, max: lead.stats.max || undefined, vals: true }) : ''}</span></figure>`;
+        h += `<a href="${pathOf(lang, lead.slug)}" class="g-hero">${fig}<span class="hx">${kickT(d, lang, lead.seed, lead.stats)}<b class="ttl">${esc(P.title)}</b><span class="lead">${esc(sumOf(P))}</span><span class="go">${esc(L.read)} ${ico('arrow-right')}</span></span></a>`;
       }
       h += `<div class="head"><h2>${esc(L.recent)}</h2><small>${esc(L.newest)}</small><div class="right g-flt">${keys.map(k => `<a href="${q({ view, f: k })}" class="act${f === k ? ' on' : ''}" aria-pressed="${f === k}">${esc(L.types[k])} <span class="n">${count(k)}</span></a>`).join('')}</div></div>`;
       const rest = list.filter(it => f !== 'all' || it !== lead);
@@ -467,30 +505,32 @@ export async function renderPost(ctx, it, { preview = false, snap = false, sibli
   const lang = ctx.lang, L = T[lang], d = it.doc, P = d[lang];
   ctx.doc = d;
   const st = await statsFor(ctx, d), bw = st?.months && st.unit !== '곳' ? bestWorst(st.months) : null;
-  const facts = P.facts_off || P.lead_off ? [] : P.facts?.length ? P.facts : bw ? [{ label: L.bestM, value: `${bw.bestP}%`, sub: L.mo(bw.best) }, { label: L.worstM, value: `${bw.worstP}%`, sub: L.mo(bw.worst) }, { label: L.avg, value: `${bw.avg}%`, sub: L.months12 }] : [];
-  const box = P.lead_off || (!P.lead && !facts.length) ? '' : `<section class="pan ansbox"><b class="lbl">${esc(L.shortAns)}</b><p>${rich(P.lead_runs, P.lead)}</p>${facts.length ? `<ul>${facts.map(s => `<li><small>${rich(s.label_runs, s.label)}</small><b class="num">${rich(s.value_runs, s.value)}</b><span>${rich(s.sub_runs, s.sub)}</span></li>`).join('')}</ul>` : ''}</section>`;
+  const box = P.lead_off || !P.lead ? '' : `<p class="lede">${rich(P.lead_runs, P.lead)}</p>`;   /* 12-17: 상자·'짧은 답' 딱지·숫자 3칸 없앰(숫자는 문장과 그래프에 있음). facts 값은 저장만 */
   const cov = d.cover?.key ? `<figure class="pic g-mid"><img src="${imgUrl(d.cover.key)}" alt="${esc(d.cover.alt?.[lang] || '')}"${d.cover.w && d.cover.h ? ` width="${d.cover.w}" height="${d.cover.h}"` : ''} fetchpriority="high"${d.cover.focus ? ` style="object-position:${esc(d.cover.focus)}"` : ''}><figcaption>${esc(d.cover.alt?.[lang] || '')}${L.sep}${esc(L.photoBy)}${esc(d.cover.credit)}</figcaption></figure>` : '';
-  const B = await blocksHtml(ctx, P);
+  /* 12-17 그래프 섞기: 첫 블록이 C 달력 띠면 첫 답(lede) 바로 밑, 대표 사진 위에 */
+  const rib0 = P.blocks[0]?.type === 'graph' && P.blocks[0].style === 'ribbon' ? await graphHtml(ctx, P.blocks[0]) : '';
+  const B = await blocksHtml(ctx, rib0 ? { ...P, blocks: P.blocks.slice(1) } : P);
   const date = dateStr(it.first, lang), mod = it.mod && it.first && it.mod - it.first > 864e5 ? dateStr(it.mod, lang) : '';
   const langsw = it.other ? `<a class="langsw" href="${pathOf(lang === 'en' ? 'ko' : 'en', d.slug)}" hreflang="${lang === 'en' ? 'ko' : 'en'}">${ico('translate')}${esc(L.readIn)}</a>` : '';
-  const meta = `<span class="meta num">${esc(date)}${mod ? ` · ${esc(L.fixed)} ${esc(mod)}` : ''} · ${esc(L.minRead(readMin(P, lang)))}</span>`;
+  const kt = [d.type === 'GO' ? '' : L.types[d.type], actName(d.act, lang), it.seed ? L.sample : ''].filter(Boolean).join(L.sep);
+  const meta = `<span class="meta num">${kt ? `${esc(kt)} · ` : ''}${esc(date)}${mod ? ` · ${esc(L.fixed)} ${esc(mod)}` : ''} · ${esc(L.minRead(readMin(P, lang)))}</span>`;
   const main = d.places[0] ? await placeInfo(ctx, d.places[0]) : null;
-  const end = main ? `<a href="${placeHref(lang, main.id)}" class="endlink pan"><span class="gnmark">${LOGO_SVG}</span><span><b>${esc(L.endB(main.name))}</b><small>${esc((lang === 'en' ? 'getgonogo.com' : 'gonogo.kr') + placeHref(lang, main.id))}</small></span>${ico('arrow-right')}</a>` : '';
+  const end = main && !P.blocks.some(x => x.type === 'widget') ? `<p class="endtx"><a href="${placeHref(lang, main.id)}">${esc(L.endB(main.name))}</a></p>` : '';   /* 12-17: 판정 단추가 있으면 같은 말 링크 줄은 뺌 */
   const acts = `<div class="post-acts"><button type="button" class="btn" data-like="blog:${esc(d.slug)}" aria-pressed="false" hidden>${ico('heart')}<b>${esc(L.like)}</b></button>` +
     `<button type="button" class="btn" data-share data-title="${esc(P.title)}">${ico('share-network')}<span>${esc(L.share)}</span></button>${subBtn(lang)}</div>`;
   const srcs = `<section class="srcs"><h2 id="s-src">${esc(L.sources)}</h2>${P.sources.length ? `<ol>${P.sources.map(s => `<li>${esc(s.name)}${s.url ? `<small>${/^https:/.test(s.url) ? `<a href="${esc(s.url)}" target="_blank" rel="noopener nofollow">${esc(s.url.replace(/^https:\/\/(www\.)?/, ''))}</a>` : esc(s.url)}</small>` : ''}</li>`).join('')}</ol>` : ''}</section>`;
   /* 이전·다음 글, 관련 글(같은 장소 → 같은 종류) */
   const idx = siblings.findIndex(x => x.slug === d.slug);
   const newer = idx > 0 ? siblings[idx - 1] : null, older = idx >= 0 ? siblings[idx + 1] : null;
-  const pn = newer || older ? `<nav class="prevnext" aria-label="${esc(L.prev)} · ${esc(L.next)}">${older ? `<a href="${pathOf(lang, older.slug)}" class="pan pn-prev"><small>${ico('arrow-left')}${esc(L.prev)}</small><b>${esc(older.doc[lang].title)}</b></a>` : '<span></span>'}${newer ? `<a href="${pathOf(lang, newer.slug)}" class="pan pn-next"><small>${esc(L.next)}${ico('arrow-right')}</small><b>${esc(newer.doc[lang].title)}</b></a>` : '<span></span>'}</nav>` : '';
+  const pn = newer || older ? `<nav class="prevnext" aria-label="${esc(L.prev)} · ${esc(L.next)}">${older ? `<a href="${pathOf(lang, older.slug)}" class="pn-prev"><small>${ico('arrow-left')}${esc(L.prev)}</small><b>${esc(older.doc[lang].title)}</b></a>` : '<span></span>'}${newer ? `<a href="${pathOf(lang, newer.slug)}" class="pn-next"><small>${esc(L.next)}${ico('arrow-right')}</small><b>${esc(newer.doc[lang].title)}</b></a>` : '<span></span>'}</nav>` : '';
   const others = siblings.filter(x => x.slug !== d.slug);
   const rel = [...others.filter(x => x.doc.places.some(p => d.places.includes(p))), ...others.filter(x => x.doc.type === d.type), ...others].filter((x, i, a) => a.indexOf(x) === i).slice(0, 3);
   await enrich(ctx, rel);
   ctx.doc = d;
   const relH = rel.length ? `<section class="next"><div class="head"><h2>${esc(L.related)}</h2></div><ol class="m-list">${rel.map((x, i) => row(ctx, x, i)).join('')}</ol></section>` : '';
-  const toc = `<nav class="pan rtoc"><b>${esc(L.inPost)}</b>${B.toc.map(([id, t]) => `<a href="#${esc(id)}">${esc(t)}</a>`).join('')}<a href="#s-src">${esc(L.sources)}</a></nav>`;
-  const article = `<div class="g-wrap"><article class="col"><header><div class="kick">${typeChip(d.type, lang)}${actDot(d.act, lang)}${exMark(lang, it.seed)}</div><h1 class="ttl">${esc(P.title)}</h1><div class="mrow">${meta}${langsw}</div></header>` +
-    box + cov + `<p class="note-line">${ico('info')}${esc(P.note_line || L.noteLine)}</p><div class="art">${B.html}</div>${end}${acts}${srcs}${pn}${relH}${foot(lang)}</article>` +
+  const toc = `<nav class="rtoc"><b>${esc(L.inPost)}</b>${B.toc.map(([id, t]) => `<a href="#${esc(id)}">${esc(t)}</a>`).join('')}<a href="#s-src">${esc(L.sources)}</a></nav>`;
+  const article = `<div class="g-wrap"><article class="col"><header><h1 class="ttl">${esc(P.title)}</h1><div class="mrow">${meta}${langsw}</div></header>` +
+    box + rib0 + cov + `<div class="art">${B.html}</div>${end}<p class="madeby">${esc(P.note_line || L.noteLine)}</p>${acts}${srcs}${pn}${relH}${foot(lang)}</article>` +
     `<aside class="rail only-pc">${B.railCard}${toc}</aside></div>`;
   const canon = urlOf(lang, d.slug), img = d.cover?.key ? `${BASE[lang]}${imgUrl(d.cover.key)}` : null;
   const alts = { [lang]: canon };

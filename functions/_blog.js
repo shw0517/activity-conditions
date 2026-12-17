@@ -78,7 +78,11 @@ function block(b) {
     case 'image': return { type: t, size: ['wide', 'pair'].includes(b.size) ? b.size : 'body', caption: str(b.caption, 300) || undefined,
       images: (Array.isArray(b.images) ? b.images : []).slice(0, 2).map(m => ({ key: IMGKEY_RX.test(m?.key) ? m.key : '', alt: str(m?.alt, 300), credit: str(m?.credit, 200),
         focus: /^\d{1,3}% \d{1,3}%$/.test(m?.focus || '') ? m.focus : undefined, w: +m?.w > 0 ? Math.round(+m.w) : undefined, h: +m?.h > 0 ? Math.round(+m.h) : undefined })) };
-    case 'graph': return { type: t, place: placeId(b.place), act: actId(b.act), title: str(b.title, 200) || undefined, half: bool(b.half) };
+    /* 12-17 그래프 섞기: style bars(A 막대, half=보름) · ribbon(C 달력 띠) · line(B 선). values 를 주면 그 숫자(원본에서 온 원인 자료: 구름·바람·수온 등), 없으면 장소 기후 자료 */
+    case 'graph': return { type: t, place: placeId(b.place), act: actId(b.act), title: str(b.title, 200) || undefined, half: bool(b.half),
+      style: ['ribbon', 'line'].includes(b.style) ? b.style : 'bars',
+      values: Array.isArray(b.values) && [12, 24].includes(b.values.length) && b.values.every(v => v == null || Number.isFinite(+v)) ? b.values.map(v => (v == null ? null : Math.round(+v * 10) / 10)) : undefined,
+      unit: str(b.unit, 8) || undefined, low: bool(b.low), alt: str(b.alt, 300) || undefined, note: str(b.note, 300) || undefined };
     case 'widget': return { type: t, place: placeId(b.place), act: actId(b.act) };
     case 'checklist': return { type: t, place: placeId(b.place), extra: (Array.isArray(b.extra) ? b.extra : []).slice(0, 10).map(x => ({ icon: str(x?.icon, 40).replace(/[^a-z0-9-]/g, ''), label: str(x?.label, 100), value: str(x?.value, 60), desc: str(x?.desc, 300) })).filter(x => x.label) };
     case 'places': return { type: t, ids: (Array.isArray(b.ids) ? b.ids : []).slice(0, 12).map(placeId).filter(Boolean) };
@@ -165,12 +169,17 @@ export async function checkDoc(env, origin, doc, lang) {
       if (b.size === 'pair' ? b.images.length !== 2 : b.images.length < 1) add('images', b.size === 'pair' ? '두 장 나란히는 사진 2장이 필요합니다.' : '사진이 없습니다.', i);
       b.images.forEach(m => { if (!m.key) add('key', '사진이 올라가지 않았습니다.', i); if (!m.alt) add('alt', '사진 설명이 비었습니다.', i); if (!m.credit) add('credit', '사진 출처가 비었습니다.', i); });
     }
-    if (['graph', 'widget', 'checklist'].includes(b.type) && S.size && !S.has(b.place)) add('place', `장소 id '${b.place}'를 찾을 수 없습니다.`, i);
-    if (b.type === 'graph' && !b.act) add('act', '그래프 종목이 비었습니다.', i);
+    if (['graph', 'widget', 'checklist'].includes(b.type) && !(b.type === 'graph' && b.values) && S.size && !S.has(b.place)) add('place', `장소 id '${b.place}'를 찾을 수 없습니다.`, i);
+    if (b.type === 'graph' && !b.act && !b.values) add('act', '그래프 종목이 비었습니다.', i);
+    if (b.type === 'graph' && !b.alt) warnings.push({ lang, msg: `그래프 ${i + 1}번 블록에 설명(alt)이 없습니다. '월별 비율 그래프'처럼 무슨 그래프인지 적어 주세요.`, block: i });
     if (b.type === 'widget' && !b.act) add('act', '판정 카드 종목이 비었습니다.', i);
   });
   if (!notes) add('note', '한마디 블록이 비었습니다. 한마디가 없으면 발행할 수 없습니다.');
   if (!figs) warnings.push({ lang, msg: '우리 그림(그래프·판정 카드·가기 전 확인·표)이 없습니다.' });
+  const gk = P.blocks.filter(b => b.type === 'graph' && !b.values).map(b => `${b.place}:${b.act}:${b.style === 'bars' && b.half ? 'half' : 'month'}`);   /* 12-17: 같은 글에 같은 숫자 두 번 금지(단위가 다르면 됨) */
+  if (new Set(gk).size < gk.length) warnings.push({ lang, msg: '같은 숫자를 그래프 두 개로 그렸습니다. 하나는 보름 단위(A 막대)나 원인 자료(B 선)로 바꾸세요.' });
+  const tbls = P.blocks.filter(b => b.type === 'table').length;   /* 12-17 덜어내기: 표는 글 하나에 1개까지 */
+  if (tbls > 1) warnings.push({ lang, msg: `표가 ${tbls}개입니다. 1개까지만 두고, 그래프·문장과 숫자가 겹치는 표는 문장으로 바꾸세요.` });
   if (!P.sources.length) warnings.push({ lang, msg: '출처가 없습니다.' });
   if (lang === 'en' && /[가-힣]/.test(JSON.stringify(P))) warnings.push({ lang, msg: '영어 판에 한국어 글자가 섞여 있습니다.' });
   return { problems, warnings };

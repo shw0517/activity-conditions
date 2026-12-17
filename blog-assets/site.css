@@ -77,3 +77,92 @@ body.blog-page { min-height: 100vh; }
 
 /* 6차 사이트와 같게: PC 막대 메뉴 끝 작은 '운영 정보' 글 */
 .gn-nav .tab-about { font-size: 13px; color: var(--fg3); padding: 0 6px 0 10px; }
+
+/* ===== 12-17 덜어내기 (사용자: "AI 티 — 그래프·표·카드·알약 덜어내기") =====
+   글은 잡지처럼: 상자·숫자 칸·알약·아이콘 목록 대신 문단과 가는 선. 판(카드)은 '이번 주 판정' 하나만 남긴다. */
+.a2 .ttl { margin-top: 4px; }
+.lede { font-size: var(--read); line-height: 1.8; color: var(--fg); margin: 0 0 24px; }
+.lede b { font-weight: 700; }
+.madeby { font-size: 13px; line-height: 1.6; color: var(--fg3); margin: 32px 0 0; }
+.endtx { margin: 28px 0 0; font-size: var(--read); line-height: 1.6; }
+.endtx a { color: var(--fg); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.kt { font-size: 12px; color: var(--fg3); line-height: 1.4; }
+.g-card .kt { margin-top: 4px; }
+.mrow-a { grid-template-columns: minmax(0, 1fr) 160px; }
+[data-device="phone"] .mrow-a { grid-template-columns: minmax(0, 1fr) 88px; }
+/* 그래프: 판 없이 본문 위에, 막대는 회색 · 가장 좋은 때만 잉크 */
+.fig.plainfig, :root[data-theme="light"] .fig.plainfig { padding: 16px 0 0; background: none; border: 0; border-top: 1px solid var(--line2); border-radius: 0; box-shadow: none; }
+.plainfig .season-top b { font-size: 13px; color: var(--fg2); font-weight: 700; }
+.months i.b-nt, .spark i.b-nt { background: var(--fg3); opacity: .28; }
+.months i.b-nt.best, .spark i.b-nt.best { background: var(--ink); opacity: 1; outline: 0; }
+.mlab.pcts span { color: var(--fg3); font-weight: 500; }
+.mlab.pcts span.cur { color: var(--fg); font-weight: 700; }
+/* 표: 색·미니 막대 없이 숫자만 */
+.dt td b { font-weight: 700; color: var(--fg); }
+/* 가기 전 확인: 아이콘·판 없이 줄만 */
+.plain-rows { list-style: none; margin: 16px 0 0; padding: 0; border-top: 1px solid var(--line2); }
+.plain-rows li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.plain-rows b { font-size: 15px; font-weight: 700; line-height: 1.4; }
+.plain-rows em { font-style: normal; font-size: 15px; font-weight: 700; white-space: nowrap; }
+.plain-rows small { grid-column: 1 / -1; font-size: 13px; color: var(--fg3); line-height: 1.5; }
+/* 비슷한 곳: 판 없이 줄(사진은 그대로) */
+.rel { gap: 0; border-top: 1px solid var(--line2); }
+.rel li + li { border-top: 1px solid var(--line); }
+.rel a { grid-template-columns: 56px minmax(0, 1fr); padding: 12px 0; background: none; border: 0; box-shadow: none; }
+/* 판정 카드 안 날짜: 알약 대신 작은 글자 */
+.vcard .vh .vat { margin-left: auto; font-size: 12px; color: var(--fg3); }
+/* 목차·이전/다음: 판 없이 */
+.rtoc { padding: 4px 0 0; background: none; border: 0; box-shadow: none; }
+.rtoc b { padding: 0 0 6px; }
+.rtoc a { padding: 5px 0; }
+.rtoc a:hover { background: none; color: var(--fg); text-decoration: underline; text-underline-offset: 3px; }
+.prevnext a { padding: 12px 0; background: none; border: 0; border-top: 1px solid var(--line); border-radius: 0; box-shadow: none; }
+.rel a, .rel a:hover { text-decoration: none; color: var(--fg); }
+
+/* ===== 12-17 덜어내기 2차 (뮤즈 디자인 설계 + 시안 v2 합의) =====
+   그래프는 사이트가 그리는 부품(테마 변수)이라 다크에서 흰 판이 뜨지 않는다. 판(카드)·소제목 위 선·한마디 상자 없음. 잉크 단추는 판정 아래 하나. */
+.art h2 { border-top: 0; padding-top: 0; margin-top: 44px; }
+.fig.plainfig, :root[data-theme="light"] .fig.plainfig { border-top: 0; padding: 0; margin: 20px 0 28px; }
+.plainfig .gt { display: block; font-size: 13px; color: var(--fg2); font-weight: 700; margin: 0 0 10px; }
+.plainfig figcaption.cnote { margin-top: 8px; }
+/* A 막대: 최고만 한 단계 진한 회색 + 숫자 굵게(검정·잉크 아님) */
+.months i.b-nt.best, .spark i.b-nt.best { background: var(--fg2); opacity: .75; outline: 0; }
+.months i.best em { font-weight: 700; color: var(--fg); font-size: 12px; }
+/* C 달력 띠 */
+.rib { display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px; height: var(--rh); }
+.rib i { display: block; border-radius: 3px; background: var(--fg); opacity: var(--a); }
+.rnum { display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px; text-align: center; font-size: 12px; color: var(--fg3); margin-top: 2px; min-height: 16px; white-space: nowrap; }
+.rnum span.cur { color: var(--fg); font-weight: 700; }
+.g-ribbon .mlab, .rib-th .mlab { gap: 3px; }
+.chart-th.rib-th, .cth.rib-th { display: flex; flex-direction: column; justify-content: center; padding: 10px; }
+.rib-th .rnum { overflow: visible; }
+/* B 선 */
+.bline { position: relative; height: 120px; }
+.bline svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.bline path { fill: none; stroke: var(--fg3); stroke-width: 2; }
+.bline circle { r: 4; }
+.bline circle.hi { fill: var(--fg); }
+.bline circle.lo { fill: var(--card, var(--bg)); stroke: var(--fg3); stroke-width: 1.5; }
+.bline > span { position: absolute; transform: translate(-50%, -150%); font-size: 12px; white-space: nowrap; color: var(--fg3); }
+.bline > span.hi { color: var(--fg); font-weight: 700; }
+.bline > span.lo { transform: translate(-50%, 50%); }
+/* 이번 주 판정: 판·칸 테두리·오늘 칸 바탕 없음. 날짜와 판정 낱말 대비는 유지 */
+.vcard.pan, :root[data-theme="light"] .vcard.pan { background: none; border: 0; border-radius: 0; box-shadow: none; padding: 0; }
+.rail .vcard.pan { padding: 0; }
+.vdays, :root[data-theme="light"] .vdays { border: 0; border-radius: 0; gap: 4px; }
+.vdays li { padding: 8px 0; justify-items: start; text-align: left; }
+.vdays li + li { border-left: 0; }
+.vdays li.now { background: none; box-shadow: none; }
+.vdays li.now small { color: var(--fg); font-weight: 700; }
+.vdays b { font-size: 17px; }
+[data-device="phone"] .vdays b, :lang(en) .vdays b { font-size: 15px; }
+[data-device="phone"] .vcard .vgo { width: 100%; }
+[data-device="pc"] .art .vcard .vgo { width: auto; }
+/* 한마디: 상자·아이콘 없이 문단 + 이름 */
+.said-p { margin: 0 0 24px; }
+.said-p p { margin: 0; font-size: var(--read); line-height: 1.8; color: var(--fg); }
+.said-p p.by { margin-top: 6px; font-size: 13px; color: var(--fg3); }
+.mchart.half .mlab { grid-template-columns: repeat(24, minmax(0, 1fr)); gap: 2px; }
+/* 글 안 판정: 바로 위 소제목 '이번 주 판정'과 겹치는 판 제목은 숨김(PC 오른쪽 칸은 그대로) */
+.art .vcard .vh b { display: none; }
+.art .vcard .vh .vat { margin-left: 0; }
