@@ -9,7 +9,7 @@ export const TIER = { 2: '업체 정보', 3: '커뮤니티 정보', 4: '제보' 
 export const SRC = {
   official: ['공식', '관리·운영 주체(정부, 관광청, 국립공원, 시설 운영사)가 직접 안내한 장소입니다.'],
   guide: ['안내 자료', '협회 목록, 가이드북, 위키백과, 예약·투어 업체, 언론처럼 제3자가 정리한 자료에 나온 장소입니다.'],
-  community: ['커뮤니티', '블로그·여행기·포럼 등 개인 글 2곳 이상이 같은 곳을 말한 장소입니다. 출발 전 다시 확인해 주세요.'],
+  community: ['커뮤니티', '블로그·여행기·포럼 같은 개인 글에 나온 장소입니다. 출발 전 다시 확인해 주세요.'],   // 12-21: 새 장소는 출처 1곳이라 '2곳 이상' 뺌
   report: ['제보', 'GONOGO 사용자가 알려 준 장소입니다. 다른 출처로는 아직 확인하지 못했습니다.'],
   pending: ['근거 확인 중', '출처 종류를 아직 나누지 못한 장소입니다.'],
 };
@@ -18,6 +18,27 @@ const SRC_IC = { official: 'seal-check', guide: 'file-text' };
 const pIc = n => (n ? `<i class="ph ph-${n}" aria-hidden="true"></i>` : '');
 const srcPill = (p, kind) => { const s = SRC[kind]; if (!s) return '';
   return `<span class="mp-src has-co"><button type="button" class="mp src-${esc(kind)}" data-co aria-label="출처 ${s[0]}, 설명 보기">${pIc(SRC_IC[kind])}${s[0]}</button><span class="cpop src-pop" role="note"><span><b>출처: ${s[0]}</b><small>${s[1]}</small></span><a href="#/sources/${encodeURIComponent(p.id)}">출처 모두 보기 ›</a></span></span>`; };
+// 새 장소(world) 출처 종류(12-21): 출처 링크 사이트 → 공식·안내 자료·커뮤니티(tools/src_kind.py 가 만든 data/world/index/srckind.json). 공식 사이트(of)가 있으면 '공식'
+let _sk;
+const SK = { o: 'official', g: 'guide', c: 'community' };
+const host = u => { try { return new URL(u).hostname.toLowerCase().replace(/^www\./, ''); } catch { return ''; } };
+export async function worldSrcKinds(p) {   // 큰 카드(옛 카드 틀)에 넘길 srcKinds
+  const m = await (_sk ||= fetch('/data/world/index/srckind.json').then(r => (r.ok ? r.json() : {})).catch(() => ({})));
+  const ks = [];
+  if (p?.of) ks.push('official');
+  const k = SK[m[host(p?.src)]];
+  if (k && !ks.includes(k)) ks.push(k);
+  return ks;
+}
+export async function worldSrcPills(p) {
+  const m = await (_sk ||= fetch('/data/world/index/srckind.json').then(r => (r.ok ? r.json() : {})).catch(() => ({})));
+  const ks = [];
+  if (p?.of) ks.push('official');
+  const k = SK[m[host(p?.src)]];
+  if (k && !ks.includes(k)) ks.push(k);
+  const city = p?.cs === 'city' ? infoPill('loc', '대략 위치', '위치: 대략', '정확한 지점을 아직 못 찾아 가까운 도시 위치에 표시했습니다. 날씨 판정도 그 도시 기준이라 실제 장소와 조금 다를 수 있습니다.') : '';   // 12-21 도시 단위 좌표
+  return ks.length || city ? `<span class="mps">${ks.map(x => srcPill(p, x)).join('')}${city}</span>` : '';
+}
 export const STATUS = { banned: '금지', closed: '폐업', suspended: '일시 중단', restricted: '제한' };
 export const noJudge = p => ['banned', 'closed', 'suspended'].includes(p?.status?.type) || !!p?.advStop || p?.nogo === true;   // nogo:true = 허가 등으로 사실상 제한구역을 '제한구역' 모음에 넣음(12-11)   // advStop: 여러 나라 정부가 나라 전체 최고 단계(advisory.js)
 // '제한구역' 모음에 넣을지(12-11): 판정 안 하는 곳 중 장소 자료에 nogo:false 가 없는 곳(문 닫은 착륙장처럼 '명소'가 아닌 곳은 뺌)
@@ -33,8 +54,9 @@ export function metaPills(p) {
   const out = [];
   if (p.status?.type) { const t = p.status.lock?.split(' · ')[0] || STATUS[p.status.type] || '확인 필요'; out.push(infoPill(`st st-${esc(p.status.type)}`, t, `상태: ${t}`, esc(p.status.reason || (p.status.type === 'restricted' ? '허가나 예약이 필요한 곳입니다.' : '지금은 할 수 없는 곳입니다.')), `<a href="#/sources/${encodeURIComponent(p.id)}">근거 보기 ›</a>`, p.status.type === 'restricted' ? 'warning' : 'prohibit')); }
   for (const k of p.srcKinds || []) out.push(srcPill(p, k));
-  if (p.checked) { const [y, m, d] = String(p.checked).split('-'); out.push(infoPill('loc', `AI 확인 ${y}.${+m}.${+d}`, 'AI 확인 날짜', '웹 검색으로 운영·규정 정보를 다시 확인한 날입니다. 사람이 현장에서 확인한 것은 아닙니다.')); }
+  if (p.checked) { const [y, m, d] = String(p.checked).split('-'); out.push(infoPill('loc', `정보 확인 ${y}.${+m}.${+d}`, '정보 확인 날짜', '웹에 공개된 자료로 운영·규정 정보를 다시 확인한 날입니다. 사람이 현장에서 확인한 것은 아닙니다.')   /* 12-21 대표: 'AI 확인'은 믿음이 떨어져 보여 겉 표식은 '정보 확인', 설명은 그대로 솔직하게 */); }
   if (p.kind === 'area') out.push(infoPill('loc', '일대', '위치: 일대', `정확한 한 점이 아니라 이 주변(반경 약 ${p.radius_km || 3}km)을 함께 부르는 곳입니다. 판정은 가운데 지점 날씨로 합니다.`));
+  else if (p.approxCity) out.push(infoPill('loc', '대략 위치', '위치: 대략', '정확한 지점을 아직 못 찾아 가까운 도시 위치에 표시했습니다. 날씨 판정도 그 도시 기준이라 실제 장소와 조금 다를 수 있습니다.'));   // 12-21 도시 단위 좌표
   else if (p.approx) out.push(infoPill('loc', '대략 위치', '위치: 대략', '좌표가 해안이나 섬 가운데로 잡혀 있어, 바다 쪽으로 자동으로 옮긴 위치입니다. 실제 입수 지점과 조금 다를 수 있습니다.'));
   return out.length ? `<span class="mps">${out.join('')}</span>` : '';
 }

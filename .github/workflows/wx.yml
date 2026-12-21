@@ -97,6 +97,16 @@ jobs:
       - name: R2 에 올리기
         if: steps.build.outputs.skip != 'true'
         run: python .github/wx/upload.py
+      # 12-21: 첫 화면 '좋은 곳' 기본 목록을 방금 올린 예보로 미리 판정(사이트와 같은 판정 코드) → R2 pre/latest.json → /api/pre
+      - name: 첫 화면 좋은 곳 미리 판정
+        if: steps.build.outputs.skip != 'true'
+        continue-on-error: true
+        timeout-minutes: 15
+        env:
+          TZ: Asia/Seoul
+        run: |
+          node .github/wx/pre.mjs
+          python .github/wx/pre_up.py
       - name: 요약
         if: always() && steps.build.outputs.skip != 'true'
         run: |

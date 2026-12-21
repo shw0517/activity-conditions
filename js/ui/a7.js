@@ -1,10 +1,10 @@
 /* 7안(12-16 사용자 확정) 공유 부품: 지도 카드(home.js)와 자세히 보기(app.js)가 같은 마크업을 쓴다.
    정답 시안: reports/GONOGO 디자인 시안 3차/만져보기 묶음/a7 (a7.js · detail.js). 모양은 styles.css 맨 끝 '7안' 묶음(.a7 안쪽).
    판정 부품(DJI) · 날짜 7칸 · 15일 달력 · 판정 근거 두 줄 · 한눈에 칸 · 시간별 판 · 사진 넘기기 · 아래 바 · QR. */
-import { local, hhmm, agreement, farLabel } from '../engine/engine.js?v=20261217015640';
-import { dayWx, extDays } from '../engine/wx.js?v=20261217015640';
-import { skillInfo } from '../engine/skill.js?v=20261217015640';
-import { easyFeels, easyAction } from './easy.js?v=20261217015640';
+import { local, hhmm, agreement, farLabel } from '../engine/engine.js?v=20261221192338';
+import { dayWx, extDays } from '../engine/wx.js?v=20261221192338';
+import { skillInfo } from '../engine/skill.js?v=20261221192338';
+import { easyFeels, easyAction } from './easy.js?v=20261221192338';
 
 export const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 export const ic = (n, c) => `<i class="ph ph-${n}${c ? ` ${c}` : ''}" aria-hidden="true"></i>`;
@@ -13,7 +13,7 @@ export const CROSS = '<svg class="cross" width="22" height="22" viewBox="0 0 24 
 /* 6차 perf: 지도 라벨·카드 줄에서 이미 받은 오늘 판정(장소|종목 → {lv, word}). 카드가 자료를 기다리는 동안 판정 자리에 먼저 보인다 */
 export const quickV = new Map();
 /* 판정 낱말 뒤쪽(촬영 주의 → 주의) */
-export const vword = (a, lv) => (a.verdicts[lv] || '').split(' ').slice(1).join(' ') || a.verdicts[lv] || '';
+export const vword = (a, lv) => ((a.verdicts[lv] || '').split(' ').slice(1).join(' ') || a.verdicts[lv] || '').replace(/^가능 · 적기$/, '적기');   /* 12-20 판정 3단어: 단계 줄에선 0단계를 '적기'로(가능이 두 번 보이지 않게) */
 const WO = ['좋음', '괜찮음', '주의', '나쁨'];
 export const verdictText = (a, lv, weatherOnly) => (weatherOnly ? `날씨 ${WO[lv]}` : a.verdicts[lv]);
 

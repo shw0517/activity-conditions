@@ -42,7 +42,7 @@ async function elevAt(lat, lon) {
 }
 
 async function weather(place) {
-  if (!place.custom) {
+  if (!place.custom && !place.world) {   // 새 지도 장소(world)는 등록 번호가 없어서 바로 좌표로(전엔 번호로 한 번 묻고 404 뒤 다시 물어 0.5초 더 걸림, 12-21)
     try { return await getJSON(`${API}?id=${encodeURIComponent(place.id)}`); } catch (e) { if (e.status !== 404) throw e; }
   }
   const elev = await elevAt(place.lat, place.lon);

@@ -1,18 +1,19 @@
-/* 5차 내 장소(12-16 사용자 최종안 a5). 시안: reports/GONOGO 디자인 시안 5차 핵심 화면 (2026-12-16)/만져보기/mine/a5
+/* 5차 찜 목록(12-16 사용자 최종안 a5). 시안: reports/GONOGO 디자인 시안 5차 핵심 화면 (2026-12-16)/만져보기/mine/a5
    맨 위 검색 + 화면 안 탭 [장소별 · 날짜별 · 지도 │ 나라별 장소].
    장소별 = 애플 날씨식 장소 판(오늘 가장 좋은 판정 낱말 · 오늘 24시간 띠). 줄 전체를 누르면 장소 화면(폰은 넘어가고 PC는 오른쪽).
    장소 화면 = 머리 · 판정 · 종목 칩 · 오늘 24시간 띠 · 7일 [막대 | 표] · 잉크 '장소 카드 열기' · '지도에서 보기'.
    날짜별 = 주간 계획(폰 날짜 기둥 / PC 옆판 + 주 격자). 지도 = 지도 + 낮은 카드(PC 왼쪽 목록). 나라별 = 나라 → 지역 → 장소 + 별.
    판정은 저장한 장소만, 지도 카드와 같은 엔진(home.js judgeFrom)으로. 7일 = 카드 날짜 7칸과 같은 계산(판정 날 뒤는 날씨만).
    저장·알림 자료는 app.js(favs·toggleFav)·notify.js 것을 그대로 쓴다(모양을 바꾸지 않음). */
-import { judgeFrom } from './home.js?v=20261217015640';
-import { vword, verdictText, ic, esc } from './a7.js?v=20261217015640';
-import { local, hhmm } from '../engine/engine.js?v=20261217015640';
-import { dayWx, extDays } from '../engine/wx.js?v=20261217015640';
-import { bellBtn, wireNotify, alertCountLine } from './notify.js?v=20261217015640';
-import { mountMini, ACT_COLOR } from './map.js?v=20261217015640';
-import { noJudge, lockOf } from './pointmeta.js?v=20261217015640';
-import { placeMatch, skey } from '../searchkey.js?v=20261217015640';
+import * as TR from './trips.js?v=20261221192338';
+import { judgeFrom } from './home.js?v=20261221192338';
+import { vword, verdictText, ic, esc } from './a7.js?v=20261221192338';
+import { local, hhmm } from '../engine/engine.js?v=20261221192338';
+import { dayWx, extDays } from '../engine/wx.js?v=20261221192338';
+import { bellBtn, wireNotify, alertCountLine } from './notify.js?v=20261221192338';
+import { mountMini, ACT_COLOR } from './map.js?v=20261221192338';
+import { noJudge, lockOf } from './pointmeta.js?v=20261221192338';
+import { placeMatch, skey } from '../searchkey.js?v=20261221192338';
 
 const DAY = 86400e3;
 const isPC = () => matchMedia('(min-width: 900px)').matches;
@@ -20,12 +21,12 @@ const STAR_F = '<svg class="s5m-starf" viewBox="0 0 256 256" aria-hidden="true">
 const star = on => (on ? STAR_F : ic('star'));
 
 /* ---------- 상태(화면을 다시 그려도 남는다) ---------- */
-const S = { view: 'place', place: null, d7: 'bar', act: {}, cell: null, dsel: null, flt: true, hide: {}, sel: null, fd: null, day: 0, pick: null, hl: null, c: null, r: null, q: '', more: {} };
+const S = { trip: null, view: 'place', place: null, d7: 'bar', act: {}, cell: null, dsel: null, flt: true, hide: {}, sel: null, fd: null, day: 0, pick: null, hl: null, c: null, r: null, q: '', more: {} };
 const R = new Map();   /* 장소 id → { st: wait|ok|err|lock, data, acts } */
 let C = null, root = null, mapCtl = null, ptMaps = new Map(), io = null, redrawT = 0, lastPC = null;
 
 /* ---------- 저장한 장소 ---------- */
-const favList = () => C.favs().map(f => {
+const favList = () => C.favs().filter(f => !S.trip || (TR.trips().find(t => t.id === S.trip)?.ids || []).includes(f.id)).map(f => {   /* 12-21 여행 고르면 그 여행 장소만 */
   const p0 = C.placeById(f.id), custom = String(f.id).startsWith('pt:');
   const p = p0 || { ...f, custom };
   return { f, p, id: f.id, n: f.name || p.name, custom: !!p.custom || custom };
@@ -119,7 +120,14 @@ function tabs() {
   const n = favList().length, it = [['place', `장소별 <span class="n">${n}</span>`], ['day', '날짜별'], ['map', '지도']];
   return `<nav class="s5m-tabs" aria-label="보기">${it.map(([v, t]) => `<button type="button" data-view="${v}" class="${S.view === v ? 'on' : ''}" aria-pressed="${S.view === v}">${t}</button>`).join('')}<span class="sp"></span><button type="button" data-view="places" class="ctry${S.view === 'places' ? ' on' : ''}" aria-pressed="${S.view === 'places'}">나라별 장소 <span class="n">${countries().length}개 나라</span></button></nav>`;
 }
-const topHtml = () => (isPC() ? `<div class="s5m-top">${tabs()}${srch()}</div>` : `<div class="s5m-top">${srch()}${tabs()}</div>`);
+/* 12-21 여행 폴더 칩: 전체 · 여행별(여행이 하나라도 있을 때만) */
+function tripChips() {
+  const L = TR.trips(); if (!L.length) return '';
+  if (S.trip && !L.some(t => t.id === S.trip)) S.trip = null;
+  const all = C.favs().length;
+  return `<nav class="s5m-trips" aria-label="여행">${[`<button type="button" data-trip="" class="${!S.trip ? 'on' : ''}" aria-pressed="${!S.trip}">전체 <span class="n">${all}</span></button>`, ...L.map(t => `<button type="button" data-trip="${esc(t.id)}" class="${S.trip === t.id ? 'on' : ''}" aria-pressed="${S.trip === t.id}"><i class="tr-ring"></i>${esc(t.name)} <small>${esc(TR.dates(t))}</small> <span class="n">${t.ids.length}</span></button>`)].join('')}</nav>`;
+}
+const topHtml = () => (isPC() ? `<div class="s5m-top">${tabs()}${srch()}</div>${tripChips()}` : `<div class="s5m-top">${srch()}${tabs()}</div>${tripChips()}`);
 const nudge = () => (C.nudge() || '').replace('class="ac-nudge panel"', 'class="ac-nudge panel s5m-nudge"');
 const headLine = sub => `<div class="s5m-head"><h2>저장한 장소</h2><small>${favList().length}곳 · ${sub}</small></div>`;
 function emptyPan(big = true) {
@@ -200,7 +208,7 @@ function table(e, f) {
   }
   return h + inf;
 }
-const legend = e => { const jn = judgedN(e), L = dLab(jn, offOf(e)); return `<p class="s5m-leg"><span><i data-lv="0"></i>적합</span><span><i data-lv="1"></i>가능</span><span><i data-lv="2"></i>주의</span><span><i data-lv="3"></i>부적합 · 비권장</span>${jn < 7 ? `<span>${L.d}일부터 날씨만</span>` : ''}</p>`; };
+const legend = e => { const jn = judgedN(e), L = dLab(jn, offOf(e)); return `<p class="s5m-leg"><span><i data-lv="0"></i>적기</span><span><i data-lv="1"></i>가능</span><span><i data-lv="2"></i>주의</span><span><i data-lv="3"></i>불가 · 비권장</span>${jn < 7 ? `<span>${L.d}일부터 날씨만</span>` : ''}</p>`; };
 function placeScreen(x) {
   const e = R.get(x.id) || { st: 'wait' };
   const reg = !x.custom && x.p.acts?.length;
@@ -260,7 +268,7 @@ function detailX(id, k, pop) {
   if (pop) return `<section class="panel s5m-pop" role="dialog" aria-label="${esc(x.n)}"><div class="phd"><div><h3>${esc(x.n)}</h3><small>${L.m}/${L.d}(${L.wd}) · ${esc(subOf(x))}${bell ? ' · 알림' : ''}</small></div><button type="button" class="s5m-sq" data-close aria-label="닫기">${ic('x')}</button></div>${ul}${bt}</section>`;
   return `<div class="s5m-x"><p class="sub">${esc(subOf(x))}${bell ? ' · 알림 걸어 둠' : ''}</p>${ul}${bt}</div>`;
 }
-const fltB = () => `<button type="button" class="s5m-flt" data-flt aria-pressed="${S.flt}"><span class="s5m-tg${S.flt ? ' on' : ''}"><i></i></span>적합·가능만</button>`;
+const fltB = () => `<button type="button" class="s5m-flt" data-flt aria-pressed="${S.flt}"><span class="s5m-tg${S.flt ? ' on' : ''}"><i></i></span>적기·가능만</button>`;
 const navB = () => `<div class="s5m-sqg"><button type="button" disabled aria-label="지난주">${ic('caret-left')}</button><button type="button" data-next aria-label="다음 주">${ic('caret-right')}</button></div>`;
 const rangeTxt = () => { const a = wkLab(0), b = wkLab(6); return `${a.m}월 ${a.d}일 ~ ${b.m === a.m ? '' : `${b.m}월 `}${b.d}일`; };
 function agenda() {
@@ -270,7 +278,7 @@ function agenda() {
     else {
       const E = evs(k);
       body = E.list.length ? E.list.map(v => evBtn(v, k, false) + (S.sel && S.sel[0] === v.x.id && S.sel[1] === k ? detailX(v.x.id, k) : '')).join('') : `<p class="s5m-none">${E.wait ? '불러오는 중' : '갈 만한 곳 없음'}</p>`;
-      if (E.hidden && S.flt) body += `<p class="s5m-none">주의·부적합 ${E.hidden}곳은 숨김</p>`;
+      if (E.hidden && S.flt) body += `<p class="s5m-none">주의·불가 ${E.hidden}곳은 숨김</p>`;
     }
     return `<section class="s5m-day${k === 0 ? ' today' : ''}"><div class="dn"><small>${k === 0 ? '오늘' : k === 1 ? '내일' : L.wd}</small><b>${L.d}</b></div><div class="evs">${body}</div></section>`;
   }).join('')}</div>`;
@@ -304,13 +312,13 @@ function week() {
     if (wo) body = `<p class="s5m-wo">${ic('cloud')}<span>날씨만<br>판정 없는 날</span></p>`;
     else {
       const E = evs(k); cnt = empty ? '' : `갈 만한 곳 ${E.list.filter(v => v.t.b.level <= 1).length}`;
-      body = E.list.map(v => evBtn(v, k, true)).join('') + (E.list.length || empty ? '' : `<p class="s5m-none">${E.wait ? '불러오는 중' : '갈 만한 곳 없음'}</p>`) + (E.hidden && S.flt ? `<p class="s5m-none">주의·부적합 ${E.hidden}곳 숨김</p>` : '');
+      body = E.list.map(v => evBtn(v, k, true)).join('') + (E.list.length || empty ? '' : `<p class="s5m-none">${E.wait ? '불러오는 중' : '갈 만한 곳 없음'}</p>`) + (E.hidden && S.flt ? `<p class="s5m-none">주의·불가 ${E.hidden}곳 숨김</p>` : '');
       if (S.sel && S.sel[1] === k) body += detailX(S.sel[0], k, true);
     }
     return `<section class="s5m-col${k === 0 ? ' today' : ''}${wo ? ' wonly' : ''}${S.fd === k ? ' fd' : ''}"><div class="ch"><small>${k === 0 ? '오늘 · ' : k === 1 ? '내일 · ' : ''}${L.wd}</small><b>${L.d}</b><span class="cnt">${wo ? '날씨만' : cnt}</span></div><div class="cb" data-col="${k}">${body}</div></section>`;
   }).join('');
   return `<div class="s5m-gwrap"><div class="s5m-grid">${cols}</div>${empty ? `<div class="s5m-efloat">${emptyPan(true).replace('panel s5m-empty', 'panel s5m-empty pop')}</div>` : ''}</div>`
-    + '<p class="s5m-leg"><span><i data-lv="0"></i>적합</span><span><i data-lv="1"></i>가능</span><span><i data-lv="2"></i>주의</span><span><i data-lv="3"></i>부적합 · 비권장</span><span>칸 = 장소마다 그 날 가장 좋은 종목 · +N = 같은 날 갈 만한 다른 종목</span></p>';
+    + '<p class="s5m-leg"><span><i data-lv="0"></i>적기</span><span><i data-lv="1"></i>가능</span><span><i data-lv="2"></i>주의</span><span><i data-lv="3"></i>불가 · 비권장</span><span>칸 = 장소마다 그 날 가장 좋은 종목 · +N = 같은 날 갈 만한 다른 종목</span></p>';
 }
 function dayView() {
   if (isPC()) return `<div class="s5m-wpc">${wkSide()}<div class="s5m-wmain"><div class="s5m-wtop">${navB()}<button type="button" class="s5m-btn" data-today>오늘</button><h2>${new Date().getFullYear()}년 ${rangeTxt()}</h2></div>${week()}</div></div>`;
@@ -409,7 +417,7 @@ function layoutLabels() {
 function placeLi(p) {
   const on = C.favs().some(f => f.id === p.id);
   const acts = (p.acts || []).map(id => C.ACTIVITIES.find(a => a.id === id)).filter(Boolean);
-  return `<li><a class="pn" href="#/place/${encodeURIComponent(p.id)}"><b>${esc(p.name)}</b><small>${esc(p.area || '')}${acts.length ? ' · ' : ''}${acts.map(a => `<span>${ic(a.icon)} ${esc(a.short)}</span>`).join('')}</small></a><button type="button" class="s5m-sq${on ? ' on' : ''}" data-star="${esc(p.id)}" aria-pressed="${on}" aria-label="내 장소에 저장">${star(on)}</button></li>`;
+  return `<li><a class="pn" href="#/place/${encodeURIComponent(p.id)}"><b>${esc(p.name)}</b><small>${esc(p.area || '')}${acts.length ? ' · ' : ''}${acts.map(a => `<span>${ic(a.icon)} ${esc(a.short)}</span>`).join('')}</small></a><button type="button" class="s5m-sq${on ? ' on' : ''}" data-star="${esc(p.id)}" aria-pressed="${on}" aria-label="찜하기">${star(on)}</button></li>`;
 }
 function regions(c) {
   const m = new Map(); C.PLACES.filter(p => p.region === c).forEach(p => { const k = areaOf(p); if (!m.has(k)) m.set(k, []); m.get(k).push(p); });
@@ -523,6 +531,7 @@ function onClick(ev) {
   const t = ev.target.closest('button, a'); if (!t || !root.contains(t)) return;
   const d = t.dataset;
   if (d.view) { ev.preventDefault(); S.q = ''; if (d.view === 'map' && !S.pick && !isPC()) S.pick = favList()[0]?.id || null; return setView(d.view); }
+  if (d.trip != null) { S.trip = d.trip || null; S.place = null; S.sel = null; return draw(); }
   if (d.clr != null) { S.q = ''; return draw(); }
   if (d.go) { ev.preventDefault(); return goPlace(d.go, d.goD != null ? +d.goD : null); }
   if (d.a && t.closest('.s5m-acts, .s5m-t7')) { S.act[S.place] = d.a; S.cell = null; return draw(); }
@@ -560,7 +569,7 @@ function onClick(ev) {
     const p = C.placeById(d.star); if (!p) return;
     const on = C.toggleFav(p); t.classList.toggle('on', on); t.setAttribute('aria-pressed', on); t.innerHTML = star(on);
     root.querySelectorAll('.s5m-tabs [data-view="place"] .n').forEach(n => { n.textContent = favList().length; });
-    toast(on ? '내 장소에 저장했습니다' : '저장을 취소했습니다');
+    toast(on ? '찜 목록에 담았습니다' : '저장을 취소했습니다');
   }
 }
 function flyTo(id) {
@@ -593,7 +602,7 @@ export function renderMine(ctx, kind = 'mine', args = []) {
   /* 저장해 둔 자료로 판정만 다시(기준·시간이 바뀌었을 수 있음) */
   for (const [id, e] of R) { const x = byId(id); if (e.st === 'ok' || e.st === 'lock') { if (x) R.set(id, compute(x.p, e.data)); else R.delete(id); } }
   const ps = phoneScreen();
-  C.frame('내 장소', '<div class="s5m" id="s5m"></div>', ps ? { back: '#/mine', tab: 'mine' } : { tab: 'mine' });
+  C.frame('찜 목록', '<div class="s5m" id="s5m"></div>', ps ? { back: '#/mine', tab: 'mine' } : { tab: 'mine' });
   document.getElementById('app')?.classList.add('app-wide');
   root = document.getElementById('s5m');
   root.addEventListener('click', onClick);

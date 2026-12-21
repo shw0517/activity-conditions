@@ -19,7 +19,13 @@ export const askHtml = m => (m?.photos?.length
   ? `<button type="button" class="pm-ask-link" data-ask><i class="ph ph-camera-plus" aria-hidden="true"></i>더 좋은 사진 있으세요?</button>`
   : `<div class="pm-ask"><i class="ph ph-camera-plus" aria-hidden="true"></i><p><b>아직 이 포인트 사진이 없습니다.</b><span>다녀오셨다면 첫 사진을 보내 주세요.</span></p><button type="button" class="pm-ask-btn" data-ask>사진 보내기</button></div>`);
 export function wireAsk(root, pid) { root.querySelectorAll('[data-ask]').forEach(b => { b.onclick = e => { e.stopPropagation(); window.__sendPhoto?.(pid); }; }); }
-export const mediaOf = async id => (id && !String(id).startsWith('pt:') ? (await loadMedia())[id] || null : null);
+export const addMedia = async (id, photos, extra = {}) => { const pm = await loadMedia(); if ((photos?.length || extra.card) && !pm[id]) pm[id] = { photos: photos || [], ...extra }; };   /* extra: 새 지도 장소의 꼬리표(tags)·한 줄(card)·알아 둘 것(highlights) — 예전 장소처럼 카드에 나오게(12-20) */   /* 새 자료(world) 장소 사진을 기존 카드에 넣기(12-20) */
+export const mediaOf = async id => {
+  if (!id || String(id).startsWith('pt:')) return null;
+  const pm = await loadMedia();
+  if (!pm[id] && /^w[0-9a-f]{8}/.test(id)) { try { const ph = JSON.parse(sessionStorage.getItem(`ac:wpm:${id}`) || 'null'); if (ph) pm[id] = Array.isArray(ph) ? { photos: ph } : ph; } catch { /* */ } }   // 새 지도 장소 사진: 새로고침해도 자세히 보기에 나오게(12-20)
+  return pm[id] || null;
+};
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 // 출처 표기: Unsplash는 "작가 / Unsplash"(작가·사진 링크), 나머지는 작가 · 라이선스
 // 출처 줄: 기관 이름·라이선스는 번역되게 따로 조각으로, 사람 이름은 그대로(관광공사 사진가 이름이 한글이라 통째로는 번역이 안 됐다, 12-10)
@@ -81,7 +87,10 @@ export function highlights(m, lock = false) {
 // 장소 이야기(12-11): data/story/<id>.json = {card, why, see, story, zone:{t,text,src}, region:{t,text,src}, src:[…]}.
 // 사진 밑에 '무엇으로 유명한가 → 왜 여기인가'까지 펼치고, 나머지는 '더 읽기'. 글 사이에는 갤러리 사진을 작게(누르면 크게).
 const ST = {};
-export const storyOf = id => (id && !String(id).startsWith('pt:') ? (ST[id] ||= fetch(`data/story/${encodeURIComponent(id)}.json?v=${V}`).then(r => (r.ok ? r.json() : null)).catch(() => null)) : Promise.resolve(null));
+export const storyOf = id => {
+  if (/^w[0-9a-f]{8}/.test(id || '')) { try { return Promise.resolve(JSON.parse(sessionStorage.getItem(`ac:wst:${id}`) || 'null')); } catch { return Promise.resolve(null); } }   // 새 지도 장소 이야기(map.js worldToOld 가 넣어 둠)
+  return id && !String(id).startsWith('pt:') ? (ST[id] ||= fetch(`data/story/${encodeURIComponent(id)}.json?v=${V}`).then(r => (r.ok ? r.json() : null)).catch(() => null)) : Promise.resolve(null);
+};
 const para = t => String(t || '').split(/\n+/).filter(Boolean).map(x => `<p>${esc(x)}</p>`).join('');
 const fig = (ph, i, big = false) => (ph?.[i] ? `<figure class="ps-fig${big ? ' big' : ''}" data-pm><button class="pm-th" data-pi="${i}" aria-label="${esc(ph[i].caption || '사진')} 크게 보기"><img src="${esc(ph[i].url)}" alt="${esc(ph[i].caption || '')}" loading="lazy"${fpos(ph[i])}></button>${ph[i].caption ? `<figcaption>${esc(ph[i].caption)}</figcaption>` : ''}</figure>` : '');
 export function storyHtml(st, m) {

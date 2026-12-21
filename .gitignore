@@ -3,3 +3,8 @@ DESIGN.md
 .impeccable/
 img/_원본/
 _dev/
+# 지역마다 나뉜 원본(만드는 도구용) — 사이트엔 나라 묶음만 올림(tools/pack_world.py, 12-21 파일 수 한도 2만 개)
+data/world/story/*/
+data/world/cities/*/*-*.json
+data/clim/z-*.json
+data/_draft_v2/

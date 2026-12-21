@@ -5,9 +5,20 @@ const V = (document.querySelector('script[type=module]')?.src.match(/v=(\d+)/) |
 export const loadClimate = () => (P ||= fetch(`/data/climate.json?v=${V}`).then(r => (r.ok ? r.json() : {})).catch(() => ({})));
 // 종목 자료: 그 종목이 없으면 같은 계열(matchActs)에서 찾는다
 // 기본 장소와 1km 안에 겹쳐 합쳐진 추천 장소(places.js ALIAS)는 기록이 추천 장소 id 로 계산돼 있다
-export const climKey = async id => { const all = await loadClimate(); if (all[id]) return id; const { ALIAS } = await import(`../places.js?v=${V}`); return Object.keys(ALIAS).find(k => ALIAS[k] === id && all[k]) || id; };
+// 세계 새 장소(지도에서 고른 3만8천 곳)는 장소마다가 아니라 그 지역(zid) 대표 지점 기록을 쓴다: data/clim/z-<zid>.json (tools/clim_zone.py, NASA POWER, 12-21)
+export const climKey = async id => { const all = await loadClimate(); if (all[id]) return id; const { ALIAS, placeById } = await import(`../places.js?v=${V}`); const z = placeById?.(id)?.zid; if (z) return `z-${z}`; return Object.keys(ALIAS).find(k => ALIAS[k] === id && all[k]) || id; };
+const ZC = {};
+const zoneClim = k => (ZC[k] ||= import(`./wpack.js?v=${V}`).then(m => m.zoneClimRec(String(k).replace(/^z-/, ''))));   // 나라 묶음(tools/pack_world.py, 12-21)
+// 기록 한 건: 지역(z-…)은 묶음에서, 예전 장소는 장소마다 파일
+export const climRec = async key => (String(key).startsWith('z-') ? zoneClim(key) : fetch(`/data/clim/${encodeURIComponent(key)}.json?v=${V}`).then(r => (r.ok ? r.json() : null)).catch(() => null));
 export async function climOf(id, act) {
-  const c = (await loadClimate())[await climKey(id)]; if (!c) return null;
+  const key = await climKey(id);
+  if (key.startsWith('z-')) {   // 지역 기록: 종목마다 반달 24칸이 a[종목].b 에 있음
+    const z = await zoneClim(key); if (!z) return null;
+    for (const k of [act.id, ...(act.matchActs || [])]) if (z.a?.[k]?.b) return { bins: z.a[k].b, wave: false, src: z.src, zone: 1 };
+    return null;
+  }
+  const c = (await loadClimate())[key]; if (!c) return null;
   const ids = [act.id, ...(act.matchActs || [])];
   for (const k of ids) if (c.a?.[k]) return { bins: c.a[k], wave: !!c.w };
   return null;

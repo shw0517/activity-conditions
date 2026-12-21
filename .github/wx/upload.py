@@ -1,5 +1,5 @@
 """만든 것을 R2(gonogo-grid)에 올리기. 쓰기 횟수 상한을 지킨다.
-- 순서: 조각(grid/<run>/f,c) → 목록(index.json) → 장소(fc/*.json) → 비교(cmp/<run>.json) → 가리킴(grid/latest.json) → 횟수 기록
+- 순서: 조각(grid/<run>/f,c, 8~16일 전 지구 격자 ext.bin·ext.json) → 목록(index.json) → 장소(fc/*.json) → 비교(cmp/<run>.json) → 가리킴(grid/latest.json) → 횟수 기록
   가리킴을 맨 끝에 바꾸므로, 올리는 동안 사이트는 이전 실행을 온전히 읽는다.
 - 쓰기 상한: 한 달 WX_R2_MONTH_CAP(기본 300,000 = 무료 100만 회의 30%). 한 번 실행 상한 = 한 달 상한 / 124(하루 4회 x 31일).
   이번 달 쓴 횟수는 state/writes-YYYYMM.json 에 적는다(그 기록 쓰기도 센다).
@@ -8,7 +8,7 @@
 환경: R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET(기본 gonogo-grid)
       WX_R2_LOCAL=폴더 → R2 대신 로컬 폴더에 쓴다(시험용)
 """
-import os, sys, json, time, shutil
+import os, sys, json, time, shutil, calendar
 from concurrent.futures import ThreadPoolExecutor
 from common import OUT, log
 
@@ -79,6 +79,19 @@ def main():
     man = json.load(open(os.path.join(gdir, "index.json")))
     grid = [(f"grid/{RUN}/f/{t}.bin", os.path.join(gdir, "f", f"{t}.bin")) for t in man["fine"]["tiles"]]
     grid += [(f"grid/{RUN}/c/{t}.bin", os.path.join(gdir, "c", f"{t}.bin")) for t in man["coarse"]["tiles"]]
+    # 8~16일 경향 전 지구 0.5° 격자(ext.py). 조각과 같이 전부 아니면 하나도 안 올린다. 이 실행과 너무 먼(48시간 넘게) 것은 남은 옛 파일로 보고 뺀다
+    ext_ok = False
+    eb, ej = os.path.join(OUT, "ext_grid.bin"), os.path.join(OUT, "ext_grid.json")
+    if os.path.exists(eb) and os.path.exists(ej):
+        try:
+            em = json.load(open(ej))
+            run_ms = calendar.timegm(time.strptime(RUN, "%Y%m%d%H")) * 1000
+            ext_ok = abs(em["runMs"] - run_ms) <= 48 * 3600 * 1000 and os.path.getsize(eb) == em["nlat"] * em["nlon"] * em["rec"]
+            if not ext_ok: log(f"ext 격자 건너뜀: 실행 {em.get('run')} / 크기 {os.path.getsize(eb)} 가 맞지 않음")
+        except Exception as e:
+            log(f"ext 격자 건너뜀: {e!r}")
+    if ext_ok:
+        grid += [(f"grid/{RUN}/ext.bin", eb)]
     fcdir = os.path.join(OUT, "fc")
     fc = [(f"fc/{f}", os.path.join(fcdir, f)) for f in sorted(os.listdir(fcdir))] if os.path.isdir(fcdir) else []
     cmpf = os.path.join(OUT, "cmp", f"{RUN}.json")
@@ -88,13 +101,13 @@ def main():
     st = json.loads(S.get(sk) or b'{"used":0,"runs":[]}')
     allow = min(RUN_CAP, MONTH_CAP - st["used"])
     # 꼭 필요한 쓰기: index + latest + state = 3
-    need_grid = len(grid) + 3
+    need_grid = len(grid) + 3 + (1 if ext_ok else 0)
     plan_grid = need_grid <= allow
     left = allow - (need_grid if plan_grid else 1)
     plan_fc = fc[:max(0, left - 1)]          # 장소 파일은 서로 독립이라 상한까지만 올려도 된다(비교 파일 1개 몫 남김)
     left -= len(plan_fc)
     plan_cmp = os.path.exists(cmpf) and left >= 1
-    log(f"run {RUN}: allow {allow} (이번 달 {st['used']}/{MONTH_CAP}), grid {len(grid)} {'O' if plan_grid else 'X'}, fc {len(plan_fc)}/{len(fc)}, cmp {'O' if plan_cmp else 'X'}")
+    log(f"run {RUN}: allow {allow} (이번 달 {st['used']}/{MONTH_CAP}), grid {len(grid)}{'+ext' if ext_ok else ''} {'O' if plan_grid else 'X'}, fc {len(plan_fc)}/{len(fc)}, cmp {'O' if plan_cmp else 'X'}")
 
     writes, sent = 0, 0
     def up(item, ctype, cache):
@@ -102,6 +115,8 @@ def main():
     with ThreadPoolExecutor(16) as ex:
         if plan_grid:
             sent += sum(ex.map(lambda it: up(it, "application/octet-stream", "public, max-age=31536000, immutable"), grid)); writes += len(grid)
+            if ext_ok:   # 설명 파일은 격자 다음(사이트 함수는 이것이 있어야 격자를 읽는다)
+                S.put(f"grid/{RUN}/ext.json", path=ej, ctype="application/json", cache="public, max-age=31536000, immutable"); writes += 1; sent += os.path.getsize(ej)
             S.put(f"grid/{RUN}/index.json", path=os.path.join(gdir, "index.json"), ctype="application/json", cache="public, max-age=31536000, immutable"); writes += 1
         if plan_fc:
             sent += sum(ex.map(lambda it: up(it, "application/json", "public, max-age=900"), plan_fc)); writes += len(plan_fc)
@@ -124,11 +139,11 @@ def main():
             ob = S.get(f"grid/{old}/index.json")
             if not ob: continue
             om = json.loads(ob)
-            keys = [f"grid/{old}/f/{t}.bin" for t in om["fine"]["tiles"]] + [f"grid/{old}/c/{t}.bin" for t in om["coarse"]["tiles"]] + [f"grid/{old}/index.json"]
+            keys = [f"grid/{old}/f/{t}.bin" for t in om["fine"]["tiles"]] + [f"grid/{old}/c/{t}.bin" for t in om["coarse"]["tiles"]] + [f"grid/{old}/ext.bin", f"grid/{old}/ext.json", f"grid/{old}/index.json"]   # ext 는 없을 수도 있음(없는 키 지우기는 오류 아님)
             with ThreadPoolExecutor(16) as ex:
                 list(ex.map(S.delete, keys))
             deleted += len(keys)
-    rep = {"run": RUN, "writes": writes + 1, "month_used": st["used"], "month_cap": MONTH_CAP, "gb": round(sent / 1e9, 2), "deleted": deleted, "sec": round(time.time() - t0)}
+    rep = {"run": RUN, "writes": writes + 1, "month_used": st["used"], "month_cap": MONTH_CAP, "gb": round(sent / 1e9, 2), "ext": ext_ok and plan_grid, "deleted": deleted, "sec": round(time.time() - t0)}
     log("upload", json.dumps(rep))
     json.dump(rep, open(os.path.join(OUT, "upload_report.json"), "w"))
 

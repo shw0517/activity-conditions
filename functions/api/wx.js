@@ -3,6 +3,7 @@
 //   붙였으면 seaFrom/airFrom = {id, km}. 범위 밖이면 marine/air 없음.
 // 한눈 지도: GET /api/wx?field=cloud&box=서,남,동,북&cols=10&rows=8  → 칸마다 '그 지역 오늘 밤 23시' 구름량(%)
 //           GET /api/wx?seamap=1  → 등록 바다 장소의 파고·파향 3시간 묶음(sea/map.json 그대로)
+//   지점에는 8~16일 경향 ext = {run, t0Ms, dtMs, src, t, w, g, r, c} 도 붙인다(등록 장소 fc 의 ext 와 같은 모양, 자료 없으면 빠짐).
 // 응답 모양은 site/js/sources/openmeteo.js 의 날씨 부분과 같다: { times:[UTC ms], offset, source, v:{temp,...}, models, grid, elevation }
 // 필요한 설정(Cloudflare Pages): R2 바인딩 GRID(버킷 gonogo-grid), (선택) DATA_GO_KR_KEY(기상청), (선택) DB(D1, 기상청 하루 호출 수 세기)
 import { readPoint, offsetFor, SOURCE_NAME, dewFrom, cloudCode, rainCode, snowCode, refeel } from '../_wxlib.js';
@@ -101,6 +102,34 @@ async function nearSeaAir(env, lat, lon, isSea) {
   return r;
 }
 
+// 8~16일 경향(전 지구 0.5° 격자): ext.py 가 만들고 upload.py 가 grid/<run>/ext.bin·ext.json 으로 올린다.
+// 지점 하나 = 범위 읽기 1번(칸 기록 = int16 [t k칸, w, g, r, c]). 모양은 등록 장소 fc/<id>.json 의 ext 와 같다(places.mjs extOf).
+// 설명 파일이 없으면(옛 실행·ext 실패) null → 지점 응답에 ext 를 붙이지 않는다. 없을 때는 10분마다 다시 확인.
+async function extMeta(env, run) {
+  const c = mem.ext;
+  if (c && c.run === run && (c.meta || Date.now() - c.at < 600e3)) return c.meta;
+  const o = await env.GRID.get(`grid/${run}/ext.json`);
+  const meta = o ? await o.json().catch(() => null) : null;
+  mem.ext = { run, meta: meta?.rec && meta?.vars ? meta : null, at: Date.now() };
+  return mem.ext.meta;
+}
+async function extPoint(env, run, m, lat, lon) {
+  const i = Math.round((lat - m.lat0) / m.dlat), j = ((Math.round((lon - m.lon0) / m.dlon) % m.nlon) + m.nlon) % m.nlon;
+  if (i < 0 || i >= m.nlat) return null;
+  const o = await env.GRID.get(`grid/${run}/ext.bin`, { range: { offset: (i * m.nlon + j) * m.rec, length: m.rec } });
+  if (!o) return null;
+  const buf = await o.arrayBuffer();
+  if (buf.byteLength < m.rec) return null;
+  const dv = new DataView(buf), K = m.k, r = { run: m.run, t0Ms: m.t0Ms, dtMs: m.dtMs, src: m.src };
+  let any = false;
+  m.vars.forEach((v, vi) => {
+    const a = new Array(K);
+    for (let k = 0; k < K; k++) { const x = dv.getInt16((vi * K + k) * 2, true); a[k] = x === m.missing ? null : (any = true, x); }
+    r[v] = a;
+  });
+  return any ? r : null;
+}
+
 // 한눈 지도 구름: 칸 가운데에서 가장 가까운 고운 격자점 하나의 총운량(tcc)을 '그 지역 오늘 23시'에 맞춰 두 칸 사이 직선 보간.
 // 칸 하나 = R2 범위 읽기 1회(4바이트). 같은 화면·같은 시각은 캐시 1시간.
 async function cloudField(store, man, box, cols, rows) {
@@ -182,11 +211,15 @@ export async function onRequestGet({ request, env, waitUntil }) {
   const man = await manifest(store);
   if (!man) return out({ error: '자료 준비 중' }, 503);
   const kr = inKorea(la, lo), base = kr ? baseTime() : null;
-  const ckey = `${url.origin}/__wxcache/pt/${man.run}/${base ? base.date + base.time : '-'}/${la}/${lo}/${elev != null && isFinite(elev) ? Math.round(elev / 10) * 10 : '-'}/${land ?? '-'}`;
+  const em = await extMeta(env, man.run).catch(() => null);
+  const ckey = `${url.origin}/__wxcache/pt/${man.run}/${em?.run || '-'}/${base ? base.date + base.time : '-'}/${la}/${lo}/${elev != null && isFinite(elev) ? Math.round(elev / 10) * 10 : '-'}/${land ?? '-'}`;
   const hit = await cGet(ckey);
   if (hit) return out(hit, 200, 1800);
 
-  const s = await readPoint(store, man, la, lo, { elev: elev != null && isFinite(elev) ? elev : null, land });
+  const [s, ext] = await Promise.all([
+    readPoint(store, man, la, lo, { elev: elev != null && isFinite(elev) ? elev : null, land }),
+    em ? extPoint(env, man.run, em, la, lo).catch(() => null) : null,
+  ]);
   if (!s) return out({ error: 'outside', note: '이 지점은 아직 자료 범위 밖입니다' }, 404);
   if (kr) {
     const k = await kmaFor(env, ctx, url.origin, la, lo).catch(() => null);
@@ -198,6 +231,7 @@ export async function onRequestGet({ request, env, waitUntil }) {
   const body = JSON.stringify({
     times: s.times, offset: offsetFor(tz, lo), timezone: tz, source: SOURCE_NAME + (s.kma ? '·기상청' : ''),
     v: s.v, models: s.models, grid: s.grid, elevation: s.elevation, run: s.run, kma: s.kma || null, made: Date.now(), ...near,
+    ...(ext ? { ext } : {}),
   });
   cPut(ctx, ckey, body, 1800);
   return out(body, 200, 1800);

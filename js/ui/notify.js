@@ -1,10 +1,10 @@
 // 갈 만해지면 알림(12-11 실제 알림). 장소 카드·상세의 종 단추와 카드 아래 큰 단추가 같은 상태를 쓴다.
 // - 알림이 켜진 사이트(구글 로그인 + 웹 푸시 공개 키 설정): 로그인 → 이 기기 알림 켜기 → 이 장소·종목 알림 걸기(계정에 저장).
 // - 아직 설정 전: 예전처럼 '알림 신청'만 이 기기에 기억(ac:want)하고 수요 통계(want:<장소>)만 보낸다. 연락처는 받지 않는다.
-import { hit } from '../stats.js?v=20261217015640';
-import { alertsReady, me, myAlerts, enablePush, pushState } from './account.js?v=20261217015640';
-import { noJudge } from './pointmeta.js?v=20261217015640';
-import { openSheet, openPanel } from './alerts.js?v=20261217015640';
+import { hit } from '../stats.js?v=20261221192338';
+import { alertsReady, me, myAlerts, enablePush, pushState } from './account.js?v=20261221192338';
+import { noJudge } from './pointmeta.js?v=20261221192338';
+import { openSheet, openPanel } from './alerts.js?v=20261221192338';
 
 const KEY = 'ac:want';
 const list = () => { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch { return []; } };
@@ -41,23 +41,23 @@ export function notifyHtml(p) {
   const on = isOn(p.id);
   return `<button type="button" class="want${on ? ' on' : ''}" data-want="${String(p.id).replace(/"/g, '')}" aria-pressed="${on}" title="${desc(on)}">${label(on)}</button>`;
 }
-// 6차(12-16 외부 평가 '내 장소가 GO 되는 날 알려 줘'가 묻혀 있음): 판정 바로 아래 한 줄(테두리 단추). 종 단추와 같은 동작·같은 상태
+// 6차(12-16 외부 평가 '찜한 곳이 GO 되는 날 알려 줘'가 묻혀 있음): 판정 바로 아래 한 줄(테두리 단추). 종 단추와 같은 동작·같은 상태
 const lineLabel = on => `${bell(on)}<span>${on ? (LIVE ? '이 장소 알림 켜짐' : '알림 신청됨') : '이 장소 갈 만한 날 알림 받기'}</span><i class="ph ph-caret-right car" aria-hidden="true"></i>`;
 export function wantLine(p) {
   if (!ok(p) || noJudge(p)) return '';
   const on = isOn(p.id);
   return `<button type="button" class="want-line${on ? ' on' : ''}" data-want="${String(p.id).replace(/"/g, '')}" aria-pressed="${on}">${lineLabel(on)}</button>`;
 }
-// 내 장소 화면 위 한 줄: 알림 켠 곳 수. 누르면 알림 창 '걸어 둔 곳'(로그인 전이면 지금처럼 로그인 안내). 알림이 아직 꺼진 사이트면 숨김
+// 찜 목록 화면 위 한 줄: 알림 켠 곳 수. 누르면 알림 창 '걸어 둔 곳'(로그인 전이면 지금처럼 로그인 안내). 알림이 아직 꺼진 사이트면 숨김
 const countHtml = () => `${bell(liveOn.size > 0)}<span class="t"><b>알림 켠 곳 ${liveOn.size}</b><small>판정이 좋아지면 알려 드립니다.</small></span><i class="ph ph-caret-right car" aria-hidden="true"></i>`;
 function paintCount(b) { b.hidden = !LIVE; if (LIVE) b.innerHTML = countHtml(); }
 export const alertCountLine = () => `<button type="button" class="al-count" data-alcount${LIVE ? '' : ' hidden'}>${LIVE ? countHtml() : ''}</button>`;
 document.addEventListener('click', e => { if (e.target.closest?.('[data-alcount]') && LIVE) openPanel('places'); });
-// 첫 방문 종목 고르기·사용법 안내가 끝난 뒤 한 번만: 내 장소 알림 안내 한 줄
+// 첫 방문 종목 고르기·사용법 안내가 끝난 뒤 한 번만: 찜 알림 안내 한 줄
 export function alertHintOnce() {
   try { if (localStorage.getItem('ac:alerthint')) return; localStorage.setItem('ac:alerthint', '1'); } catch { return; }
   const el = document.createElement('div'); el.className = 'al-hint'; el.setAttribute('role', 'status');
-  el.innerHTML = `${bell(false)}<span class="t"><b>내 장소 알림</b><span>장소의 종 단추를 켜 두면 갈 만한 날을 알려 드립니다.</span></span><a href="#/mine">내 장소</a><button type="button" class="x" aria-label="닫기"><i class="ph ph-x" aria-hidden="true"></i></button>`;
+  el.innerHTML = `${bell(false)}<span class="t"><b>찜 알림</b><span>장소의 종 단추를 켜 두면 갈 만한 날을 알려 드립니다.</span></span><a href="#/mine">찜 목록</a><button type="button" class="x" aria-label="닫기"><i class="ph ph-x" aria-hidden="true"></i></button>`;
   document.body.appendChild(el);
   const off = () => { el.classList.remove('in'); setTimeout(() => el.remove(), 300); };
   el.querySelector('.x').onclick = off; el.querySelector('a').addEventListener('click', off);
@@ -86,7 +86,7 @@ export async function finishPendingAlert() {
   let p = null; try { p = JSON.parse(sessionStorage.getItem('ac:pendingAlert') || 'null'); } catch { /* */ }
   if (!p?.place || !p.act || !(await alertsReady()) || !(await me()).user) return false;
   try { sessionStorage.removeItem('ac:pendingAlert'); } catch { /* */ }
-  const { placeById } = await import('../places.js?v=20261217015640');
+  const { placeById } = await import('../places.js?v=20261221192338');
   openSheet(placeById(p.place) || { id: p.place, name: p.place, acts: [p.act] }, p.act);
   return p;
 }

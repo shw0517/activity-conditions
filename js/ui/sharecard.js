@@ -1,13 +1,13 @@
 // 판정 카드 이미지(1080×1350): 장소 사진 + 이름 + 이번 주 7일 판정·날씨. 저장하거나 카톡·인스타·스레드로 바로 공유.
 // 캔버스 글은 번역 층이 못 바꾸므로 window.__tr 로 직접 번역한다.
-import { fetchConditions } from '../sources/index.js?v=20261217015640';
-import { derive, buildDays } from '../engine/engine.js?v=20261217015640';
-import { activityById } from '../activities/index.js?v=20261217015640';
-import { dayWx } from '../engine/wx.js?v=20261217015640';
+import { fetchConditions } from '../sources/index.js?v=20261221192338';
+import { derive, buildDays } from '../engine/engine.js?v=20261221192338';
+import { activityById } from '../activities/index.js?v=20261221192338';
+import { dayWx } from '../engine/wx.js?v=20261221192338';
 
 const ICON = { sun: 'sun', part: 'cloud-sun', cloud: 'cloud', fog: 'cloud-fog', rain: 'cloud-rain', snow: 'cloud-snow', storm: 'cloud-lightning' };
 const LV = ['#2bd39a', '#9bd35a', '#f5a524', '#ef5b5b'];
-const WORDS = { ko: ['적합', '가능', '주의', '비권장'], en: ['Great', 'OK', 'Caution', 'No-go'], ja: ['好適', '可', '注意', '非推奨'], zh: ['适合', '可以', '注意', '不建议'], es: ['Ideal', 'Bien', 'Ojo', 'No'] };
+const WORDS = { ko: ['가능 · 적기', '가능', '주의', '불가'], en: ['Great', 'OK', 'Caution', 'No-go'], ja: ['好適', '可', '注意', '非推奨'], zh: ['适合', '可以', '注意', '不建议'], es: ['Ideal', 'Bien', 'Ojo', 'No'] };
 const TXT = { week: ['이번 주 판정', "This week's verdict", '今週の判定', '本周判断', 'Esta semana'], today: ['오늘', 'Today', '今日', '今天', 'Hoy'], base: ['예보 기준', 'forecast as of', '予報基準', '预报基准', 'pronóstico del'] };
 const LANGS = ['ko', 'en', 'ja', 'zh', 'es'];
 const FONT = 'system-ui, -apple-system, "Apple SD Gothic Neo", "Hiragino Sans", "PingFang SC", sans-serif';

@@ -2,7 +2,7 @@
 // ready: 이미 돌아가는 칸. items: 들어갈 내용(계획). name/desc 는 활동마다 바꿀 수 있다.
 export const SECTIONS = [
   { id: 'conditions', name: '조건', icon: 'cloud-sun', desc: '지금과 7일 예보, 장소별 판정' },
-  { id: 'spots', name: '장소', icon: 'map-pin', desc: '추천 장소와 내 장소' },
+  { id: 'spots', name: '장소', icon: 'map-pin', desc: '추천 장소와 찜 목록' },
   { id: 'gear', name: '장비', icon: 'backpack', desc: '장비 정보와 내 장비' },
   { id: 'sim', name: '계산·시뮬레이션', icon: 'calculator', desc: '조건을 넣어 미리 보기' },
   { id: 'log', name: '내 기록', icon: 'notebook', desc: '내 활동 기록과 그날 조건' },

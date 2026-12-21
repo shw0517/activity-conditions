@@ -8,9 +8,9 @@ const mark = k => { try { localStorage.setItem('ac:hint:' + k, '1'); } catch { /
 
 // 한 줄 안내 글(합니다체). 단계별 안내의 핵심만 그 자리에.
 export const HINTS = {
-  map: '지구본의 점을 누르면 7일 판정이 나옵니다.',
+  map: '지구본의 점을 누르면 날씨, 시기, 볼거리, 주의할 점이 나옵니다.',
   layers: '점을 누르면 판정이 나옵니다. 숫자 원은 가까운 포인트 묶음입니다.',
-  dates: '날짜를 누르면 그날 판정으로 바뀝니다. 판정은 7일, 날씨 경향은 16일까지입니다.',
+  dates: '날짜를 누르면 그날 판정으로 바뀝니다. 7일은 시간별 예보, 8~16일은 바뀔 수 있는 경향, 그 뒤는 지난 5년 기록입니다.',
 };
 
 export function hint(k, host, { icon, cls = '', before = null } = {}) {

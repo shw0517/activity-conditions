@@ -1,10 +1,10 @@
 // 준비 중이던 8종목의 관문식 판정. 기준값은 처음 잡은 값(초기값)이고, 종목 경험자 기준으로 고친다.
 // 법·규정 판단은 하지 않는다. 규정이 걸리는 부분은 "확인 필요"로만 알린다.
-import { sunAlt } from '../engine/astro.js?v=20261217015640';
-import { dirName } from './diving.js?v=20261217015640';
-import { spec } from '../gear.js?v=20261217015640';
-import { th } from '../engine/skill.js?v=20261217015640';
-import { suitAdvice, waterFeel, shoreWind, tideTalk } from '../engine/sea.js?v=20261217015640';
+import { sunAlt } from '../engine/astro.js?v=20261221192338';
+import { dirName } from './diving.js?v=20261221192338';
+import { spec } from '../gear.js?v=20261221192338';
+import { th } from '../engine/skill.js?v=20261221192338';
+import { suitAdvice, waterFeel, shoreWind, tideTalk } from '../engine/sea.js?v=20261221192338';
 
 const f0 = x => (x == null ? '-' : Math.round(x));
 const f1 = x => (x == null ? '-' : x.toFixed(1));
@@ -25,7 +25,7 @@ const mk = (o) => ({ ready: true, needsSea: false, short: o.name, ...o });
 
 export const drone = mk({
   id: 'drone', name: '드론', icon: 'drone', window: { from: 6, to: 19 },
-  verdicts: ['비행 적합', '비행 가능', '비행 주의', '비행 비권장'],
+  verdicts: ['비행 가능 · 적기', '비행 가능', '비행 주의', '비행 불가'],
   gates: [
     { id: 'weather', name: '날씨', eval: c => {
       const o = weather(c, { rainBlock: 0.1, rainWarn: 0.05 });
@@ -57,7 +57,7 @@ export const drone = mk({
 
 export const skydive = mk({
   id: 'skydive', name: '스카이다이빙', icon: 'parachute', window: { from: 8, to: 18 },
-  verdicts: ['점프 적합', '점프 가능', '점프 주의', '점프 비권장'],
+  verdicts: ['점프 가능 · 적기', '점프 가능', '점프 주의', '점프 불가'],
   gates: [
     { id: 'weather', name: '날씨', eval: c => weather(c) },
     { id: 'cloud', name: '구름', eval: ({ v, i }) => {
@@ -83,7 +83,7 @@ export const skydive = mk({
 
 export const aviation = mk({
   id: 'aviation', name: '경비행기', icon: 'airplane-tilt', window: { from: 6, to: 19 },
-  verdicts: ['비행 적합', '비행 가능', '비행 주의', '비행 비권장'],
+  verdicts: ['비행 가능 · 적기', '비행 가능', '비행 주의', '비행 불가'],
   gates: [
     { id: 'weather', name: '날씨', eval: c => weather(c, { rainBlock: 2, rainWarn: 0.5 }) },
     { id: 'vfr', name: '시정·구름', eval: ({ v, i }) => {
@@ -107,7 +107,7 @@ export const aviation = mk({
 
 export const surf = mk({
   id: 'surf', name: '서핑', icon: 'waves', needsSea: true, window: { from: 5, to: 19 },
-  verdicts: ['서핑 적합', '서핑 가능', '서핑 주의', '서핑 비권장'],
+  verdicts: ['서핑 가능 · 적기', '서핑 가능', '서핑 주의', '서핑 불가'],
   gates: [
     { id: 'weather', name: '날씨', eval: c => weather(c, { rainBlock: 5, rainWarn: 1 }) },
     { id: 'wave', name: '파도', eval: ({ v, i }) => {
@@ -142,7 +142,7 @@ export const surf = mk({
 
 export const paraglide = mk({
   id: 'paraglide', name: '패러글라이딩', icon: 'wind', window: { from: 8, to: 18 },
-  verdicts: ['비행 적합', '비행 가능', '비행 주의', '비행 비권장'],
+  verdicts: ['비행 가능 · 적기', '비행 가능', '비행 주의', '비행 불가'],
   gates: [
     { id: 'weather', name: '날씨', eval: c => { const o = weather(c, { rainBlock: 0.1, rainWarn: 0.05 });
       const cape = c.v.cape?.[c.i]; if (cape != null && cape > 1500) o.push({ level: 3, label: '대기 불안정', value: `CAPE ${f0(cape)}`, effect: '적란운이 발달할 수 있습니다. 구름에 빨려 올라갈 위험이 있습니다.' });
@@ -168,7 +168,7 @@ export const paraglide = mk({
 
 export const hike = mk({
   id: 'hike', name: '등산', icon: 'mountains', window: { from: 5, to: 18 },
-  verdicts: ['산행 적합', '산행 가능', '산행 주의', '산행 비권장'],
+  verdicts: ['산행 가능 · 적기', '산행 가능', '산행 주의', '산행 불가'],
   gates: [
     { id: 'weather', name: '날씨', eval: c => weather(c, { rainBlock: 5, rainWarn: 1, snow: true }) },
     { id: 'wind', name: '바람', eval: ({ v, i }) => [{ level: lvBy(v.gust[i], th('hike', [10, 15, 20])), num: v.gust[i], lim: th('hike', [10, 15, 20]), unit: 'm/s', label: '돌풍', value: `${f1(v.gust[i])}m/s(지상 기준)`, effect: '능선과 정상은 지상보다 바람이 훨씬 강합니다.' }] },
@@ -187,7 +187,7 @@ export const hike = mk({
 
 export const fishing = mk({
   id: 'fishing', name: '낚시', icon: 'fish', needsSea: true, window: { from: 4, to: 21 },
-  verdicts: ['출조 적합', '출조 가능', '출조 주의', '출조 비권장'],
+  verdicts: ['출조 가능 · 적기', '출조 가능', '출조 주의', '출조 불가'],
   gates: [
     { id: 'weather', name: '날씨', eval: c => weather(c, { rainBlock: 5, rainWarn: 1 }) },
     { id: 'sea', name: '바다', eval: ({ v, i, place }) => {
@@ -214,7 +214,7 @@ export const fishing = mk({
 
 export const camping = mk({
   id: 'camping', name: '캠핑', icon: 'tent', window: { from: 17, to: 9 },
-  verdicts: ['캠핑 적합', '캠핑 가능', '캠핑 주의', '캠핑 비권장'],
+  verdicts: ['캠핑 가능 · 적기', '캠핑 가능', '캠핑 주의', '캠핑 불가'],
   gates: [
     { id: 'weather', name: '날씨', eval: c => weather(c, { rainBlock: 8, rainWarn: 1, snow: true }) },
     { id: 'wind', name: '바람', eval: ({ v, i, place }) => {

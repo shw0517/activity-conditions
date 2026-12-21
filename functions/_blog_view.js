@@ -14,7 +14,7 @@ const ico = (n, c) => `<i class="ph ph-${n}${c ? ' ' + c : ''}" aria-hidden="tru
 const band = v => (v >= 70 ? 'ok' : v >= 45 ? 'fair' : 'bad');
 const MO_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const MO_EN_L = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-const VW = { ko: { ok: '적합', fair: '가능', warn: '주의', bad: '부적합' }, en: { ok: 'Good', fair: 'OK', warn: 'Caution', bad: 'Not suitable' } };
+const VW = { ko: { ok: '적기', fair: '가능', warn: '주의', bad: '불가' }, en: { ok: 'Good', fair: 'OK', warn: 'Caution', bad: 'Not suitable' } };
 export const ACTS = {
   diving: ['프리다이빙', 'Freediving', 'person-simple-swim'], scuba: ['스쿠버', 'Scuba diving', 'anchor'], astrophoto: ['별 사진', 'Astrophotography', 'moon-stars'],
   surf: ['서핑', 'Surfing', 'waves'], drone: ['드론', 'Drone', 'drone'], camping: ['캠핑', 'Camping', 'tent'], hike: ['등산', 'Hiking', 'mountains'],
@@ -57,7 +57,7 @@ const T = {
     prev: '이전 글', next: '다음 글', related: '관련 글', other: '다른 글',
     foot: ['정보 제공용 추정치입니다. 안전 판단의 단독 근거로 사용하지 마십시오.', '자료: ECMWF (CC BY 4.0) · Copernicus Climate Change Service · OpenStreetMap'],
     back: '뒤로', theme: '화면 모드', lang: '언어: 한국어', menu: '메뉴', about6: '운영 정보',
-    tabs: { map: '지도', acts: '활동', together: '같이 만들기', blog: '블로그', mine: '내 장소', settings: '설정' },
+    tabs: { map: '지도', acts: '활동', together: '소식', blog: '블로그', mine: '찜 목록', settings: '설정' },
     compare: n => `${n}곳 비교`, ban: '금지', limit: '제한', placesUnit: '곳', halfCount: n => `달마다 갈 만한 날이 절반 넘은 곳 수 · ${n}곳`,
   },
   en: {
@@ -92,7 +92,7 @@ const T = {
     prev: 'Previous', next: 'Next', related: 'Related posts', other: 'More posts',
     foot: ['Estimates for information only. Do not use them as the sole basis for safety decisions.', 'Data: ECMWF (CC BY 4.0) · Copernicus Climate Change Service · OpenStreetMap'],
     back: 'Back', theme: 'Theme', lang: 'Language: English', menu: 'Menu', about6: 'About',
-    tabs: { map: 'Map', acts: 'Activity', together: 'Build together', blog: 'Blog', mine: 'My places', settings: 'Settings' },
+    tabs: { map: 'Map', acts: 'Activity', together: 'News', blog: 'Blog', mine: 'Saved', settings: 'Settings' },
     compare: n => `Compares ${n} places`, ban: 'Banned', limit: 'Restricted', placesUnit: '', halfCount: n => `Places with good days on over half the days, by month · ${n} places`,
   },
 };
@@ -191,9 +191,9 @@ function badge(p, lang, stats) {
 // ---------------- 틀(머리·아래 탭·바닥) ----------------
 function navLinks(lang) {
   const t = T[lang].tabs, pre = lang === 'en' ? '/en/' : '/';
-  const L = [['map', 'map-trifold', `${pre}#/map`], ['acts', 'squares-four', `${pre}#/activities`], ['together', 'users-three', `${pre}#/together`],
-    ['blog', 'article', pathOf(lang)], ['mine', 'star', `${pre}#/mine`], ['settings', 'gear-six', `${pre}#/settings`]];
-  return L.map(([k, i, h]) => `<a href="${h}"${k === 'blog' ? ' class="on" aria-current="page"' : ''}${k === 'settings' ? ' data-tab-settings' : ''}>${ico(i)}<span>${esc(t[k])}</span></a>`).join('');
+  // 12-20 아래 탭 4개(사이트와 같게): 블로그는 '소식' 안이라 '소식'에 불이 들어옴. 설정은 사이트 위쪽 톱니
+  const L = [['map', 'map-trifold', `${pre}#/map`], ['acts', 'squares-four', `${pre}#/activities`], ['together', 'newspaper', `${pre}#/together`], ['mine', 'star', `${pre}#/mine`]];
+  return L.map(([k, i, h]) => `<a href="${h}"${k === 'together' ? ' class="on" aria-current="page"' : ''}>${ico(i)}<span>${esc(t[k])}</span></a>`).join('');
 }
 const LOGO_SVG = '<svg viewBox="0 0 96 48" aria-hidden="true"><circle cx="24" cy="24" r="17" fill="var(--logo-go)"/><circle cx="70" cy="24" r="13.5" fill="none" stroke="var(--logo-no)" stroke-width="5"/></svg>';
 const logo = lang => `<a class="gn-logo" href="${lang === 'en' ? '/en/' : '/'}#/map" aria-label="GONOGO">${LOGO_SVG}<b class="wm">G<i class="d"></i>N<i class="r"></i>G<i class="d"></i></b></a>`;

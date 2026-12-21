@@ -4,14 +4,14 @@
 // 폰 = 지도 꽉 / 범례 접힌 칩 / 아래 탭 위 그림 타일 한 줄 / 장소 목록 한 줄 → 펼침 / 누른 자리 = 목록 줄 위 작은 카드.
 // 자료·동작은 예전 레이어 화면(app.js mapHome) 그대로: 바다·구름 계산 = buildField(화면 한 번 = 요청 1회), 지구 전체 = map.world(), 3D = toggleTerrain.
 // 목록의 값은 이 화면이 이미 계산한 값만(바다 = 파도 칸 값, 광해 + 오늘 밤 구름 = 구름 칸 값). 기본·구름·광해만일 때는 장소별 값이 없어 값 칸을 비우지 않고 빼 둔다.
-import { PLACES, placeById, pointId } from '../places.js?v=20261217015640';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261217015640';
-import { sectionsOf } from '../activities/hub.js?v=20261217015640';
-import { mountMap, latestCloudTime, ACT_COLOR } from './map.js?v=20261217015640';
-import { buildField, waveWord, MIN_ZOOM } from './quickmaps.js?v=20261217015640';
-import { openViewer } from './viewer.js?v=20261217015640';
-import { placeMatch } from '../searchkey.js?v=20261217015640';
-import { inNogo } from './pointmeta.js?v=20261217015640';
+import { PLACES, placeById, pointId } from '../places.js?v=20261221192338';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261221192338';
+import { sectionsOf } from '../activities/hub.js?v=20261221192338';
+import { mountMap, latestCloudTime, ACT_COLOR } from './map.js?v=20261221192338';
+import { buildField, waveWord, MIN_ZOOM } from './quickmaps.js?v=20261221192338';
+import { openViewer } from './viewer.js?v=20261221192338';
+import { placeMatch } from '../searchkey.js?v=20261221192338';
+import { inNogo } from './pointmeta.js?v=20261221192338';
 
 const LAYERS = [['', '기본', 'map-trifold', 'base'], ['star', '광해 지도', 'lightbulb', 'star'], ['sea', '바다 상태', 'waves', 'sea'], ['clouds', '구름·태풍', 'cloud', 'clouds']];
 const BASES = [['light', '라이트'], ['dark', '다크'], ['sat', '위성']];
@@ -201,7 +201,7 @@ export async function mountLayers(root, { initial, loadPlace, fits, nowAndBest, 
     if (!favList.length && !rest.length) body = (actsOff && !nogo) || (picks.size && !all.length && !PLACES.some(p => chipOk(p) && layerOk(p)))
       ? `<div class="lys-emp">${icon('map-pin')}<b>고른 종목 장소가 없습니다.</b><small>위 종목을 바꾸거나 전체를 누르십시오.</small></div>`
       : `<div class="lys-emp">${icon('map-pin')}<b>지도 안에 장소가 없습니다.</b><small>지도를 옮기거나 축소하십시오.</small></div>`;
-    else body = (favList.length ? `<h3>내 장소</h3><ul class="lys-pl">${favList.map(p => rowHtml(p, true)).join('')}</ul>` : '')
+    else body = (favList.length ? `<h3>찜 목록</h3><ul class="lys-pl">${favList.map(p => rowHtml(p, true)).join('')}</ul>` : '')
       + (rest.length ? `<h3>등록 장소</h3><ul class="lys-pl">${rest.map(p => rowHtml(p, false)).join('')}</ul>` : '')
       + (all.length > CAP ? `<p class="lys-cap">지도 가운데에서 가까운 ${CAP}곳만 보입니다.</p>` : '');
     listEl.innerHTML = head + body;
@@ -210,7 +210,7 @@ export async function mountLayers(root, { initial, loadPlace, fits, nowAndBest, 
       if (PHONE()) setSheet(false);
       m.goTo(p.lat, p.lon, Math.max(m.zoom(), 7), () => showPick(p, true));
     });
-    lineEl.innerHTML = `${icon('list-bullets')}<span class="cn">${favList.length + rest.length ? `<b>내 장소 ${favList.length}</b><span class="sep">·</span><b>등록 장소 ${all.length}</b>` : '<b>지도 안에 장소가 없습니다.</b>'}</span>${w ? `<small class="wv">${esc(w)} 값</small>` : ''}${icon('caret-up').replace('ph ', 'ph cu ')}`;
+    lineEl.innerHTML = `${icon('list-bullets')}<span class="cn">${favList.length + rest.length ? `<b>찜 목록 ${favList.length}</b><span class="sep">·</span><b>등록 장소 ${all.length}</b>` : '<b>지도 안에 장소가 없습니다.</b>'}</span>${w ? `<small class="wv">${esc(w)} 값</small>` : ''}${icon('caret-up').replace('ph ', 'ph cu ')}`;
   }
   const markSel = () => listEl.querySelectorAll('.lys-pr').forEach(x => x.classList.toggle('on', x.dataset.pid === selId));
   const setSheet = open => { side.dataset.st = open ? 'open' : 'line'; lineEl.setAttribute('aria-expanded', open); S5.classList.toggle('lopen', open); };

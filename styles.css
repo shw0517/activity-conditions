@@ -336,7 +336,7 @@ figcaption { padding-right: 32px; }
 .g-dayl { font: 600 11px var(--font); fill: var(--fg-2); }
 .map-legend[hidden] { display: none; }
 .chipbtn .ph { font-size: 15px; line-height: 1; }
-.tabbar { grid-template-columns: repeat(5, 1fr); }
+.tabbar { grid-template-columns: repeat(4, 1fr); }   /* 12-20 탭 4개(지도·활동·소식·찜 목록) */
 .chipbtn.big { justify-content: center; padding: 12px 16px; font-size: var(--fs-md); font-weight: 650; color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
 /* 활동 허브 */
 .hub { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -399,7 +399,7 @@ figcaption { padding-right: 32px; }
 .photo figcaption a { text-decoration: underline; }
 .hero .photo img { max-height: 220px; border-radius: var(--r-card); }
 .pager { display: flex; justify-content: space-between; }
-.tabbar { grid-template-columns: repeat(5, 1fr); }
+.tabbar { grid-template-columns: repeat(4, 1fr); }   /* 12-20 탭 4개(지도·활동·소식·찜 목록) */
 .list-link { display: flex; align-items: center; gap: 12px; padding: 14px 16px; }
 .list-link > .ph:first-child { font-size: 24px; color: var(--accent); }
 .list-link span { flex: 1; } .list-link b { display: block; } .list-link small { color: var(--fg-3); font-size: var(--fs-sm); }
@@ -1496,6 +1496,7 @@ button, a, [role="tab"], [role="radio"], .day, .hr { touch-action: manipulation;
 .mp.st-banned, .mp.st-closed, .mp.st-suspended { background: color-mix(in srgb, #ef4444 16%, transparent); color: #dc2626; }
 .mp.st-restricted { background: color-mix(in srgb, #f59e0b 18%, transparent); color: #b45309; }
 .d-meta { margin: 0 0 10px; } .d-meta .mps { margin-left: 0; }
+.wp-card .wsk { margin: 6px 0 2px; } .wp-card .wsk .mps { margin-left: 0; }   /* 12-21 새 장소 카드 출처 종류 칩 */
 /* 금지·폐업 안내: 판정 자리 위에 따로, 눈에 띄게 */
 .st-banner { display: flex; gap: 10px; align-items: flex-start; margin: 10px 0 12px; padding: 12px 14px; border-radius: 12px; background: color-mix(in srgb, #ef4444 10%, var(--surface)); border: 1px solid color-mix(in srgb, #ef4444 40%, transparent); }
 .st-banner[data-type="restricted"] { background: color-mix(in srgb, #f59e0b 10%, var(--surface)); border-color: color-mix(in srgb, #f59e0b 45%, transparent); }
@@ -3012,6 +3013,21 @@ html:not(.js) .pre-js, html:not(.js) .pre-skel, html.js .pre-nojs { display: non
   .h2[data-state="globe"] .h2-reset, .h2.zoomed[data-state="globe"] .h2-reset { top: 196px; right: 16px; left: auto; }
   .h2[data-state="globe"] .h2-locate { top: 248px; right: 16px; }
 }
+/* 12-21 합치기: 예전 종목 칩에 있던 드론·제한구역을 지도 도구로(드론 비행 · 제한구역). PC는 세로 판이 5줄이 되어 지구본·내 위치를 그만큼 아래로.
+   폰은 윗줄 막대가 넘쳐 로고를 가리므로 두 칸은 내 위치 단추 아래 세로로 */
+.h2-tool[hidden] { display: none !important; }
+@media (min-width: 760px) {
+  .h2[data-state="globe"] .h2-reset, .h2.zoomed[data-state="globe"] .h2-reset { top: 276px; }
+  .h2[data-state="globe"] .h2-locate { top: 328px; }
+}
+@media (max-width: 759px) {
+  .h2-tools > .h2-drone, .h2-tools > .h2-nogo { position: fixed; right: 12px; margin: 0; width: var(--h2cw); height: var(--h2cw); border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface); box-shadow: 0 1px 2px rgba(0,0,0,.3), 0 2px 8px rgba(0,0,0,.25); }
+  .h2-tools > .h2-drone { top: calc(env(safe-area-inset-top) + 122px + var(--h2cw)); }
+  .h2-tools > .h2-nogo { top: calc(env(safe-area-inset-top) + 170px + var(--h2cw)); }
+  .h2-tools > :nth-child(3) { border-radius: 0; }
+  .h2-tool.h2-drone.on, .h2-tool.h2-nogo.on { background: var(--fg); border-color: var(--fg); color: var(--bg); }
+  .h2-tool.h2-drone.on .ph, .h2-tool.h2-nogo.on .ph { color: var(--bg); }
+}
 /* 커뮤니티: 글자 없이 말풍선 아이콘만 44px 둥근 단추(이름은 aria-label로 남음) */
 .dock-fab { width: 44px; height: 44px; padding: 0; gap: 0; justify-content: center; border-radius: 50%; border: 1px solid var(--line); }
 .dock-fab > span { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -4054,8 +4070,8 @@ body { font-variant-numeric: tabular-nums; }
   .h2-tools > .on, .h2-tool.h2-night.on, .h2-tool.h2-safe.on { background: var(--cell); color: var(--fg); font-weight: 700; box-shadow: inset 3px 0 0 var(--ink); border-color: transparent; }
   .h2-tool.h2-night.on .ph { color: var(--fg); }
   .h2-tool.h2-safe .ph, .h2-tool.h2-safe.on .ph { color: var(--cross, var(--bad)); }
-  .h2[data-state="globe"] .h2-reset, .h2.zoomed[data-state="globe"] .h2-reset { top: calc(var(--bar-h) + 12px + 122px + 12px); right: 16px; }
-  .h2[data-state="globe"] .h2-locate { top: calc(var(--bar-h) + 12px + 122px + 12px + 52px); right: 16px; }
+  .h2[data-state="globe"] .h2-reset, .h2.zoomed[data-state="globe"] .h2-reset { top: calc(var(--bar-h) + 12px + 204px + 12px); right: 16px; }   /* 12-21 지도 도구 5줄(드론 비행·제한구역 추가) */
+  .h2[data-state="globe"] .h2-locate { top: calc(var(--bar-h) + 12px + 204px + 12px + 52px); right: 16px; }
   .h2-reset, .h2.zoomed .h2-reset, .h2[data-state="place"] .h2-reset { top: calc(var(--bar-h) + 12px); right: 16px; }
   .h2-sheet { border-radius: 12px; }
   .h2 .maplibregl-ctrl-top-right { top: var(--bar-h); }
@@ -5982,3 +5998,56 @@ body:has(.h2-welcome.in) .dock-fab { visibility: hidden; }
   .s5p .h2-res:not([hidden]) { flex-direction: column; }
   .s5p .h2-res .note { border-bottom: 0; border-top: 1px solid var(--line); }
 }
+
+/* 12-20 판정 3단어: 0단계(가능 · 적기) 글자 뒤 작은 금색 점 = 지구본 금색 점과 같은 뜻(이번이 가장 좋은 때) v-ok-gold */
+.a7 b.v-ok::after, .s5a b.v-ok::after, .a7 .big.v-ok::after, .a7 span.w.v-ok::after { content: ''; display: inline-block; width: 8px; height: 8px; margin-left: 6px; border-radius: 50%; background: #e0a526; box-shadow: 0 0 0 2px rgba(224,165,38,.25); vertical-align: middle; }
+
+/* 12-20 대표 '붕 떠 있는 거 잡아': 자세히 보기 아래 바 — 탭 줄이 위로 올라가는 넓은 화면(900px~)에선 화면 맨 아래에 붙이고, 본문 카드 폭(약 808px)에 맞춤 */
+@media (min-width: 900px) {
+  .a7dbar { bottom: calc(12px + env(safe-area-inset-bottom)); max-width: 808px; border: 1px solid var(--line-strong); border-radius: 14px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+  .a7dbar .a7bar { border-top: 0; }
+  body:has(.a7dbar) #app { padding-bottom: calc(12px + 62px + 24px + env(safe-area-inset-bottom)); }
+  body:has(.a7dbar) .top-fab { bottom: calc(96px + env(safe-area-inset-bottom)); }
+}
+
+/* 12-20 대표 '가운데 폭으로 줄여': 자세히 보기(PC) 본문을 1280 → 1080px 로. 넓은 모니터에서 옆으로 쭉 늘어나 보이던 것 */
+@media (min-width: 1100px) {
+  #app:has(.a7d) { max-width: 1160px; }
+  .a7d.pc .wrap, .a7d.pc .jump .in { max-width: 1080px; }
+}
+/* 12-21: 새 장소 카드 '비 오면' 한 줄(대표 결정 ③) */
+.hs-rain { margin: 6px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--fg-2); }
+.hs-rain b { font-weight: 650; color: var(--fg); margin-right: 4px; }
+.h2-sheet .hs-head .hs-rain, .a7pc .pl .a7lead .hs-rain { font-size: 14px; }
+.hs-head.stuck .hs-rain { display: none; }
+/* 12-21 대표 '고른 장소 이름표 때문에 옆 점을 못 누름' → 이름표·핀은 보이기만 하고 누르기는 밑으로 통과 */
+.h2-pin, .h2-pin *, .h2-lab, .h2-nl, .h2-nl * { pointer-events: none; }   /* 근처 이름표(칭다오역 1.4km)도 */
+/* 12-21 대표 '카드가 화면 반을 가림' → PC 카드 폭: 화면 절반(최소 720) → 40%(최소 600, 최대 760) */
+@media (min-width: 760px) {
+  .h2-sheet, .h2[data-state] .h2-sheet { width: clamp(600px, 40vw, 760px); }
+}
+
+/* 12-21 대표 '징그러워, 다 작게': 새 지도에서 고른 장소 표시(흰 점+고리)도 작게 */
+.h2-pin { width: 12px; height: 12px; } .h2-pin b { inset: 3px; box-shadow: 0 0 0 1.5px var(--bg), 0 0 8px var(--accent); } .h2-pin i { border-width: 1.5px; }
+
+/* 12-21 여행 폴더 칩(찜 목록 위) */
+.s5m-trips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.s5m-trips::-webkit-scrollbar{display:none}
+.s5m-trips button{flex:none;display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--fg2,var(--fg));font:500 13px/1.2 var(--font);cursor:pointer;white-space:nowrap}
+.s5m-trips button small{font-size:12px;color:var(--fg3)}
+.s5m-trips button .n{font-size:12px;color:var(--fg3)}
+.s5m-trips button.on{border-color:var(--accent);background:var(--accent);color:var(--on-accent)}
+.s5m-trips button.on small,.s5m-trips button.on .n{color:inherit;opacity:.8}
+.s5m-trips .tr-ring{width:9px;height:9px;border-radius:50%;border:2px solid #d4af37;flex:none}
+/* 12-21 카드 '○○ 여행에 들어 있음'(trips.js) — 카드 머리 p 꾸밈(.hs-t p:last-child 상자)을 받지 않게 */
+.hs-t p.trip-line,p.trip-line{margin:6px 0 0;padding:0;border:0;background:none;border-radius:0;font:500 12px/1.4 var(--font);color:#9a7a1f;display:flex;align-items:center;gap:6px;width:auto}
+:root[data-theme="dark"] p.trip-line,.dark p.trip-line{color:#d4af37}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) p.trip-line{color:#d4af37}}
+p.trip-line::before{content:'';width:8px;height:8px;border-radius:50%;border:2px solid #d4af37;flex:none}
+p.trip-line[hidden]{display:none}
+/* 12-21 같은 좌표에 장소 여럿: 고르기 판(map.js .wstack) */
+.wstack{position:absolute;z-index:6;min-width:180px;max-width:260px;padding:6px;border-radius:12px;background:var(--surface,#fff);color:var(--fg,#111);border:1px solid var(--line,#ddd);box-shadow:0 6px 20px rgba(0,0,0,.22);display:grid;gap:2px}
+.wstack p{margin:2px 8px 4px;font-size:12px;color:var(--fg3,#777)}
+.wstack button{display:block;width:100%;text-align:left;padding:8px 10px;border:0;border-radius:8px;background:transparent;color:inherit;font:500 13px/1.3 var(--font,inherit);cursor:pointer}
+.wstack button:hover,.wstack button:focus-visible{background:var(--accent-soft,#eee)}
+.wstack button.on{box-shadow:inset 0 0 0 1px #d4af37}

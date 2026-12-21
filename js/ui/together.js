@@ -1,9 +1,9 @@
 // '같이 만들기' 화면: 공지·업데이트(운영자) · 오류·피드백 게시판 · 제보하기(운영자에게만 감).
 // 글쓰기는 본문 하나만 필수. 닉네임·비밀번호·사진은 원하는 사람만. 서버는 Cloudflare Pages Functions(/api/*) + D1 + R2.
 // 서버가 아직 준비 안 됐으면(설정 전) '준비 중'으로 보인다.
-import { waitingTeaser } from './waiting.js?v=20261217015640';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261217015640';
-import { me, loginReady, googleButton } from './account.js?v=20261217015640';
+import { waitingTeaser } from './waiting.js?v=20261221192338';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261221192338';
+import { me, loginReady, googleButton } from './account.js?v=20261221192338';
 const T = s => (window.__tr || (x => x))(s);   // 확인 창·알림 창 글도 고른 언어로
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const BOARDS = [['notice', '공지·업데이트', 'megaphone-simple'], ['free', '자유게시판', 'chats-circle'], ['trip', '장소 후기', 'map-pin-line'], ['feedback', '오류·피드백', 'bug-beetle']];
@@ -47,7 +47,7 @@ export function renderTogether(main, { icon, board = 'free', compact = false }) 
     ${compact ? '' : `<section class="tg-hero"><div class="tg-hl"><p class="tg-open">${icon('lock-open')}누구나 로그인 없이 바로 쓸 수 있어요</p><p class="tg-intro">${esc(INTRO)}</p><button type="button" class="linkish tg-morebtn" data-more aria-expanded="false">더 보기</button></div>
       <div class="tg-cta"><button class="tg-btn" data-tip>${icon('paper-plane-tilt')}제보하기</button><button class="tg-btn primary" data-write>${icon('pencil-simple-line')}글쓰기</button></div></section>`}
     <div class="tg-wait"></div>
-    <nav class="tg-tabs" role="tablist">${BOARDS.map(([id, n, ic]) => `<a role="tab" href="#/together/${id}" class="${id === board ? 'on' : ''}" aria-selected="${id === board}">${icon(ic)}${n}</a>`).join('')}</nav>
+    <nav class="tg-tabs" role="tablist">${BOARDS.map(([id, n, ic]) => `<a role="tab" href="#/together/${id}" class="${id === board ? 'on' : ''}" aria-selected="${id === board}">${icon(ic)}${n}</a>`).join('')}<a href="${(window.__lang || 'ko') !== 'ko' ? '/en/blog/' : '/blog/'}">${icon('article')}블로그</a></nav>
     ${ACT_BOARDS.includes(board) ? `<div class="tg-actbar">${actChips(tgAct.get(), null, icon)}</div>` : ''}
     <div class="tg-list" aria-live="polite"><p class="tg-empty">불러오는 중…</p></div>
     <p class="tg-rules"><a href="#/together/rules">이용 규칙 · 개인정보 처리방침</a></p>`;
@@ -224,7 +224,7 @@ export function renderRules(main) {
     <h2>개인정보 처리방침</h2>
     <ul><li>로그인은 선택입니다. 로그인하지 않아도 판정·안전 정보·게시판을 모두 쓸 수 있습니다(장소 후기 쓰기와 알림만 로그인이 필요합니다).</li>
     <li>구글로 로그인하면 구글 계정 번호와 이메일 주소만 받습니다. 이메일은 계정 확인과 삭제 요청 응대에만 쓰고 화면에 공개하지 않습니다. 이름·사진·연락처는 받지 않습니다.</li>
-    <li>로그인한 분의 계정에는 직접 정한 닉네임, 내 장소, 여권 국가, 판정 기준, 걸어 둔 알림을 저장합니다. 로그인 유지를 위해 이 기기에 로그인 쿠키(180일)를 둡니다.</li>
+    <li>로그인한 분의 계정에는 직접 정한 닉네임, 찜 목록, 여권 국가, 판정 기준, 걸어 둔 알림을 저장합니다. 로그인 유지를 위해 이 기기에 로그인 쿠키(180일)를 둡니다.</li>
     <li>알림을 켜면 브라우저가 만든 알림 받는 주소를 저장합니다. 위치는 저장하지 않습니다. 알림을 끄거나 계정을 지우면 함께 지웁니다.</li>
     <li>계정 삭제는 '설정' 맨 아래에서 바로 할 수 있습니다. 계정·설정·알림은 바로 지워지고, 쓴 글은 작성자 표시 없이 남습니다(글마다 지울 수 있습니다).</li>
     <li>제보의 연락처 칸은 적은 경우에만 답장에 씁니다.</li>

@@ -1,11 +1,12 @@
 // 활동 목록. 종목은 빼지 않는다. 아직 기준을 안 만든 종목은 "준비 중"으로 보인다.
 // 새 종목은 diving.js 처럼 파일 하나를 만들어 여기 넣으면 엔진과 화면이 그대로 받는다.
 // icon 은 Phosphor 아이콘 이름이다(vendor/phosphor, MIT).
-import diving from './diving.js?v=20261217015640';
-import scuba from './scuba.js?v=20261217015640';
-import astrophoto from './astrophoto.js?v=20261217015640';
+import diving from './diving.js?v=20261221192338';
+import scuba from './scuba.js?v=20261221192338';
+import astrophoto from './astrophoto.js?v=20261221192338';
 
-import { drone, skydive, aviation, surf, paraglide, hike, fishing, camping } from './more.js?v=20261217015640';
+import { drone, skydive, aviation, surf, paraglide, hike, fishing, camping } from './more.js?v=20261221192338';
+import { SCENIC } from './scenic.js?v=20261221192338';   // 구경 판정(새 지도 장소용, 12-20) — 목록엔 안 넣고 id 로만 찾음
 
 // 10종목 모두 조건 판정이 돈다. note 는 무엇을 보는지 한 줄.
 const withNote = (a, note) => ({ ...a, note });
@@ -23,4 +24,4 @@ export const ACTIVITIES = [
   withNote(camping, '밤 기온·결로, 돌풍, 비'),
 ];
 
-export const activityById = id => ACTIVITIES.find(a => a.id === id) || null;
+export const activityById = id => ACTIVITIES.find(a => a.id === id) || SCENIC.find(a => a.id === id) || null;

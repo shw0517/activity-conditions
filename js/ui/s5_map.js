@@ -3,10 +3,14 @@
 //      카드 줄을 넘기면 지도 점이 그 장소로, 지도 점을 누르면 카드 줄이 그 장소로, 지금 장소를 한 번 더 누르면 7안 카드
 //  PC: 왼쪽 떠 있는 판(검색 → 제목·여행 날짜 → 종목 → 오늘 좋은 곳 → 최근 본 곳 → 범례) + 판 접기. 점을 누르면 판 자리에 7안 카드
 // 지구본 화면(home.js)의 검색칸·여행 날짜·제목·종목 칩은 새로 만들지 않고 그 요소를 판 안으로 옮긴다(동작·저장·번역은 그대로).
-// '오늘 좋은 곳'은 지금 고른 종목(앞에서 3개까지)마다 4곳만 판정한다(내 장소 → 마지막으로 본 곳 → 최근 본 곳 → 등록 장소 순).
-import { activityById } from '../activities/index.js?v=20261217015640';
-import { mediaOf } from './placemedia.js?v=20261217015640';
-import { verdictText, VC, quickV } from './a7.js?v=20261217015640';
+// '오늘 좋은 곳'은 지금 고른 종목(앞에서 3개까지)마다 4곳만 판정한다(찜 목록 → 마지막으로 본 곳 → 최근 본 곳 → 등록 장소 순).
+import { activityById } from '../activities/index.js?v=20261221192338';
+import { mediaOf } from './placemedia.js?v=20261221192338';
+import { verdictText, VC, quickV } from './a7.js?v=20261221192338';
+import { actsButton, wireActs, picked, easyOn } from './world_acts.js?v=20261221192338';
+import { judgePlace, tripDate, dateLabel } from './world_judge.js?v=20261221192338';
+import { pickCands, judgeArg } from './world_cands.js?v=20261221192338';
+import { thumb } from './map.js?v=20261221192338';
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ico = n => `<i class="ph ph-${n}" aria-hidden="true"></i>`;
@@ -30,14 +34,15 @@ export function mountS5Map(c) {
     <div class="s5-body">
       <section class="s5-car" aria-label="오늘 좋은 곳">
         <div class="s5-ch"><h2 class="s5-h">오늘 좋은 곳</h2><small class="s5-sub">판정 좋은 순</small><span class="s5-nav"><span class="s5-cnt" aria-live="polite"></span><button type="button" class="s5-sq" data-prev aria-label="앞 장소">${ico('caret-left')}</button><button type="button" class="s5-sq" data-next aria-label="다음 장소">${ico('caret-right')}</button></span></div>
-        <div class="s5-strip"><div class="s5-cc s5-intro"><b class="s5-h">액티비티 포인트 찾기</b><p class="s5-lede">날씨, 시기, 볼거리, 주의할 점까지 한번에 알아보기</p><p class="s5-hint"><span data-s5hint></span><a href="#" class="s5-lk" data-s5acts>종목 고르기 ›</a></p></div></div>
+        <div class="s5-strip"><div class="s5-cc s5-intro"><b class="s5-h">액티비티 포인트 찾기</b><p class="s5-lede">날씨, 시기, 볼거리, 주의할 점까지 한번에 알아보기</p><p class="s5-hint"><span data-s5hint></span><a href="#" class="s5-lk" data-s5acts>고르기 ›</a></p></div></div>
       </section>
       <div class="s5-list">
         <header class="s5-ttl"><div class="s5-tr"><p class="s5-hint" data-s5hint></p></div></header>
-        <section class="s5-sec s5-actsec" aria-label="종목"><div class="s5-sh"><h2 class="s5-h">종목</h2><small>종목은 여러 개 고를 수 있어요</small></div></section>
+        <section class="s5-sec s5-fsec" aria-label="활동 · 명소 · 풍경"><div class="s5-sh"><h2 class="s5-h">활동 · 명소 · 풍경</h2><small>고른 것만 날씨로 판정해요</small></div><div class="wf-anchor">${actsButton()}</div></section>
+        <section class="s5-sec s5-actsec" hidden></section>
         <section class="s5-sec" aria-label="오늘 좋은 곳"><div class="s5-sh"><h2 class="s5-h">오늘 좋은 곳</h2><small>판정 좋은 순</small></div><ul class="s5-rows" data-good></ul><button type="button" class="s5-more" data-more hidden></button></section>
         <section class="s5-sec" aria-label="최근 본 곳" data-recsec hidden><div class="s5-sh"><h2 class="s5-h">최근 본 곳</h2></div><ul class="s5-rows" data-recent></ul></section>
-        <section class="s5-sec s5-lgsec"><p class="s5-lg" aria-label="판정 색"><span><i class="l0"></i>적합</span><span><i class="l1"></i>가능</span><span><i class="l2"></i>주의</span><span><i class="l3"></i>비권장</span><span>· 오늘부터 7일 판정 띠</span></p></section>
+        <section class="s5-sec s5-lgsec"><p class="s5-lg" aria-label="판정 색"><span><i class="l0"></i>적기</span><span><i class="l1"></i>가능</span><span><i class="l2"></i>주의</span><span><i class="l3"></i>불가</span></p></section>
       </div>
     </div>`;
   app.appendChild(pnl);
@@ -45,6 +50,7 @@ export function mountS5Map(c) {
   opener.type = 'button'; opener.className = 's5-sq s5-open'; opener.hidden = true; opener.setAttribute('aria-label', '판 펴기'); opener.title = '판 펴기'; opener.innerHTML = ico('sidebar-simple');
   app.appendChild(opener);
   const P = s => pnl.querySelector(s);
+  wireActs(P('.s5-fsec'));
 
   // ---------- 지구본 화면 요소를 판 안으로 ----------
   P('.s5-ttl').prepend($('.h2-hero'));
@@ -64,12 +70,12 @@ export function mountS5Map(c) {
   }
 
   // ---------- 종목 칩 줄의 '점 N곳 · 사진 보내 주실 곳' 한 줄을 판 머리에도 ----------
-  const hint = () => {
-    const hs = [...$('.h2-acts').querySelectorAll('.h2-acts-hint')];
-    /* 판 머리: 칩 줄 한 줄에서 '여러 개 고를 수 있어요'만 뺌(종목 칸 제목 옆에 이미 있음). 카드 줄 첫 칸: 개수·사진 보내 주실 곳만(짧게) */
-    const full = hs.map(x => x.innerHTML.replace(/\s*·\s*여러 개 고를 수 있어요\s*$/, '')).join(' · ');
-    const brief = hs.map(x => [...x.querySelectorAll(':scope > b, :scope > a')].map(e => e.outerHTML).join(' · ')).filter(Boolean).join(' · ');
-    pnl.querySelectorAll('[data-s5hint]').forEach(e => { e.innerHTML = e.closest('.s5-intro') ? brief : full; });
+  // 12-21 합치기: 판 머리 한 줄 = 필터에 맞는 새 장소 수(예전 종목 칩 줄 글 대신)
+  const hint = async () => {
+    const A = await actNames(), pk = picked();
+    let n = 0; for (const [id, a] of A) if (!pk.size || pk.has(id)) n += a.c || 0;
+    const t = `<b>장소 ${n.toLocaleString()}곳</b>${pk.size || easyOn() ? ' · 고른 것만' : ''}`;
+    pnl.querySelectorAll('[data-s5hint]').forEach(e => { e.innerHTML = t; });
   };
 
   // ---------- 폰 판 3단 ----------
@@ -95,7 +101,7 @@ export function mountS5Map(c) {
     head.addEventListener('touchstart', e => { hy = e.target.closest('input, button, a, .h2-when-pop') ? null : e.touches[0].clientY; }, { passive: true });
     head.addEventListener('touchend', e => { if (hy == null || W()) return; const dy = e.changedTouches[0].clientY - hy, i = STAGES.indexOf(pnl.dataset.s); hy = null; if (Math.abs(dy) > 30) setStage(STAGES[Math.max(0, Math.min(2, i + (dy < 0 ? 1 : -1)))]); }, { passive: true }); }
   $('#h2q')?.addEventListener('focus', () => { if (!W() && pnl.dataset.s !== 'full') setStage('full'); });
-  P('[data-s5acts]').onclick = e => { e.preventDefault(); setStage('full'); setTimeout(() => { sbody.scrollTop = P('.s5-actsec').offsetTop - 8; }, 280); };
+  P('[data-s5acts]').onclick = e => { e.preventDefault(); setStage('full'); setTimeout(() => { sbody.scrollTop = P('.s5-fsec').offsetTop - 8; }, 280); };
 
   // ---------- PC 판 접기 ----------
   const setFold = v => { app.classList.toggle('s5-folded', !!v); opener.hidden = !v; opener.setAttribute('aria-expanded', !v); store.set(FOLD, v ? 1 : 0); c.repad(); };
@@ -104,37 +110,39 @@ export function mountS5Map(c) {
   if (store.get(FOLD) === 1) { app.classList.add('s5-folded'); opener.hidden = false; }
 
   // ---------- 오늘 좋은 곳: 후보 → 판정 ----------
+  // 12-21 대표 '필터·판정 합치기': 예전 771곳·11종목 대신 필터에서 고른 새 장소(3만 8천 곳)에서 후보를 뽑아 새 판정(world_judge)으로.
+  // 후보 = data/world/index/cand/<달>.json(tools/cand_index.py: 그 달이 좋은 시기인 곳, 종류마다 한국 12 + 해외 12) → 고른 종류를 돌아가며 MAXC곳 → 예보 판정 → 좋은 순
   let items = [], cur = null, showAll = false, key = '', job = 0, touched = false;   /* touched: 사람이 카드 줄·점을 만진 뒤(그 전엔 카드 줄이 첫 칸 = 제목에 서 있음) */
+  const MAXC = 24, LVN = { 적기: 0, 가능: 1, 주의: 2, 불가: 3 };
   const byId = id => (id ? c.places.find(p => p.id === id) || null : null);
   const recent = () => (store.get(RECENT) || []).filter(r => byId(r.id));
-  function cands() {
-    const { act, acts, actsOff } = c.state(); if (actsOff || !act) return [];
-    const list = [act, ...acts.filter(a => a.id !== act.id)].slice(0, MAX_ACTS);
-    const ko = !window.__lang || window.__lang === 'ko';
-    const pool = ko ? [...c.places.filter(p => p.region === '한국'), ...c.places.filter(p => p.region !== '한국')] : c.places;
-    const out = [], seen = new Set();
-    for (const a of list) {
-      let n = 0; const add = p => { if (n >= PER_ACT || !p || p.custom || seen.has(p.id) || !c.fitsOne(a, p)) return; seen.add(p.id); out.push({ p, a, st: 'wait' }); n++; };
-      (store.get('favs') || []).forEach(f => add(byId(f.id)));
-      try { add(byId(localStorage.getItem(`ac:cplace:${a.id}`))); } catch { /* */ }
-      recent().forEach(r => add(byId(r.id)));
-      for (const p of pool) { if (n >= PER_ACT) break; add(p); }
-    }
-    return out;
+  let CAND = { mm: 0, d: null }, ZN = null, JR = null;
+  const candOf = mm => { if (CAND.mm !== mm) CAND = { mm, d: fetch(`/data/world/index/cand/${String(mm).padStart(2, '0')}.json`).then(r => r.json()).catch(() => ({})) }; return CAND.d; };
+  const zoneNames = () => (ZN ||= fetch('/data/world/index/zones.json').then(r => r.json()).then(l => new Map(l.map(z => [z[0], z[2]]))).catch(() => new Map()));
+  let AN = null;
+  const actNames = () => (AN ||= fetch('/data/world/index/acts.json').then(r => r.json()).then(l => new Map(l.map(a => [a.id, a]))).catch(() => new Map()));
+  const rulesJ = () => (JR ||= fetch('/data/world/index/judge.json').then(r => r.json()).catch(() => ({})));
+  async function cands() {
+    const d = tripDate(), C = await candOf(+d.slice(5, 7)), Z = await zoneNames(), A = await actNames();
+    return pickCands(C, A, Z, { pk: picked(), easy: easyOn(), ko: !window.__lang || window.__lang === 'ko', max: MAXC });
   }
-  const d7 = it => `<span class="s5-d7" aria-hidden="true">${(it.days || Array(7).fill(null)).map(l => `<i${l == null ? '' : ` class="l${l}"`}></i>`).join('')}</span>`;
+  // 서버가 예보 실행마다 미리 판정해 둔 기본 목록(.github/wx/pre.mjs → /api/pre). 첫 화면이 예보 24곳을 기다리지 않게(12-21 대표 '처음 들어온 사람 로딩')
+  let PRE = null;
+  const preOf = () => (PRE ||= fetch('/api/pre').then(r => (r.ok ? r.json() : null)).then(j => (j && Date.now() - j.made < 12 * 3600e3 ? j : null)).catch(() => null));
+  const emptyMsg = () => (picked().size === 0 && !easyOn() ? '자료 없음' : '고른 것에 맞는 장소가 없어요. 활동·명소·풍경을 바꿔 보세요.');
+  const d7 = it => it.w ? '' : `<span class="s5-d7" aria-hidden="true">${(it.days || Array(7).fill(null)).map(l => `<i${l == null ? '' : ` class="l${l}"`}></i>`).join('')}</span>`;
   const vw = it => (it.st === 'ok' ? `<span class="s5-vw ${VC[it.lv]}">${esc(it.word)}<small>${esc(it.a.short || it.a.name)}</small></span>`
-    : `<span class="s5-vw s5-dim">${it.st === 'wait' ? '불러오는 중' : it.st === 'lock' ? '판정 안 함' : '자료 없음'}<small>${esc(it.a.short || it.a.name)}</small></span>`);
-  const href = it => `#/map/p/${encodeURIComponent(it.p.id)}/${it.a.id}`;
+    : `<span class="s5-vw s5-dim">${it.st === 'wait' ? '불러오는 중' : it.st === 'in' ? '실내' : it.st === 'lock' ? '판정 안 함' : '자료 없음'}<small>${esc(it.a.short || it.a.name)}</small></span>`);
+  const href = it => (it.w ? `/w/${encodeURIComponent(it.p.id)}` : `#/map/p/${encodeURIComponent(it.p.id)}/${it.a.id}`);
   const card = it => `<a class="s5-cc" href="${href(it)}" data-id="${esc(it.p.id)}"><span class="s5-ph" data-ph="${esc(it.p.id)}">${ico(it.a.icon)}</span><span class="s5-in"><span class="s5-nm"><b>${esc(short(it.p))}</b><small>${esc(where(it.p))}</small></span>${vw(it)}${d7(it)}</span></a>`;
-  const row = it => `<li><a href="${href(it)}" data-id="${esc(it.p.id)}"><span class="s5-th" data-ph="${esc(it.p.id)}">${ico(it.a.icon)}</span><span class="s5-tx"><b>${esc(short(it.p))}</b><small>${esc(where(it.p))}</small></span><span class="s5-end">${vw(it)}${d7(it)}</span></a></li>`;
-  const photos = box => box.querySelectorAll('[data-ph]').forEach(el => { const id = el.dataset.ph; mediaOf(id).then(m => { const ph = m?.photos?.[0]; if (ph?.url && el.isConnected && !el.querySelector('img')) { el.insertAdjacentHTML('afterbegin', `<img src="${esc(ph.url)}" alt="" loading="lazy">`); el.classList.add('has-img'); } }).catch(() => {}); });
+  const row = it => `<li><a href="${href(it)}" data-id="${esc(it.p.id)}"><span class="s5-th" data-ph="${esc(it.p.id)}">${ico(it.a.icon)}</span><span class="s5-tx"><b>${esc(short(it.p))}</b><small>${esc(where(it.p))}</small>${it.why ? `<small class="s5-why">${esc(it.why)}</small>` : ''}</span><span class="s5-end">${vw(it)}${d7(it)}</span></a></li>`;
+  const photos = box => box.querySelectorAll('[data-ph]').forEach(el => { const id = el.dataset.ph, wi = itemOf(id); if (wi?.w) { if (wi.p.ph && !el.querySelector('img')) { el.insertAdjacentHTML('afterbegin', `<img src="${esc(thumb(wi.p.ph, 240))}" alt="" loading="lazy">`); el.classList.add('has-img'); } return; } mediaOf(id).then(m => { const ph = m?.photos?.[0]; if (ph?.url && el.isConnected && !el.querySelector('img')) { el.insertAdjacentHTML('afterbegin', `<img src="${esc(ph.url)}" alt="" loading="lazy">`); el.classList.add('has-img'); } }).catch(() => {}); });
 
   const strip = P('.s5-strip');
   function draw() {
     // 카드 줄(폰 반)
     strip.querySelectorAll('.s5-cc[data-id]').forEach(x => x.remove());
-    strip.insertAdjacentHTML('beforeend', items.length ? items.map(card).join('') : `<div class="s5-cc s5-empty"><p>${c.state().actsOff ? '종목을 골라 주십시오.' : '자료 없음'}</p></div>`);
+    strip.insertAdjacentHTML('beforeend', items.length ? items.map(card).join('') : `<div class="s5-cc s5-empty"><p>${esc(emptyMsg())}</p></div>`);
     strip.querySelectorAll('.s5-cc[data-id]').forEach(el => { el.onclick = e => { e.preventDefault(); const id = el.dataset.id; if (cur === id) open(id); else toCard(id, true, true); }; });
     photos(strip);
     drawRows(); markCur();
@@ -143,7 +151,7 @@ export function mountS5Map(c) {
     const n = W() ? 5 : 4, list = showAll ? items : items.slice(0, n);
     if (!W() && !showAll && cur && !list.some(x => x.p.id === cur)) { const it = items.find(x => x.p.id === cur); if (it) list.push(it); }
     const ul = P('[data-good]');
-    ul.innerHTML = list.length ? list.map(row).join('') : `<li class="s5-none">${c.state().actsOff ? '종목을 골라 주십시오.' : '자료 없음'}</li>`;
+    ul.innerHTML = list.length ? list.map(row).join('') : `<li class="s5-none">${esc(emptyMsg())}</li>`;
     wireRows(ul); photos(ul);
     const mb = P('[data-more]'); mb.hidden = items.length <= n;
     mb.textContent = showAll ? `${n}곳만 보기` : `${items.length}곳 모두 보기`; mb.setAttribute('aria-expanded', showAll);
@@ -167,23 +175,27 @@ export function mountS5Map(c) {
     if (it.p.id === cur) mark(it);
   }
   function refresh(force = false) {
-    const { act, acts, actsOff } = c.state();
-    const k = actsOff ? 'off' : [act?.id, ...acts.map(a => a.id)].join(',');
+    const d = tripDate(), k = [...picked()].sort().join(',') + '|' + easyOn() + '|' + d;
     if (!force && k === key) return; key = k;
-    const my = ++job; items = cands(); showAll = false;
-    if (cur && !itemOf(cur)) cur = null;
-    draw(); if (!cur && items[0]) setCur(items[0].p.id, false);
-    if (!items.length) { setCnt(); mark(null); return; }
-    Promise.allSettled(items.map(it => c.loadPlace(it.p).then(d => {
+    const my = ++job;
+    const lab = d === new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10) ? '오늘 좋은 곳' : `${dateLabel(d)} 좋은 곳`;
+    pnl.querySelectorAll('section[aria-label="오늘 좋은 곳"] h2.s5-h').forEach(h => { h.textContent = lab; });
+    cands().then(async list => {
       if (my !== job) return;
-      const r = c.judge(d, it.a, it.p);
-      if (r.blocked) it.st = 'lock';
-      else if (r.noSea || r.none || !r.h) it.st = 'none';
-      else { it.st = 'ok'; it.lv = r.h.level; it.word = verdictText(it.a, r.h.level, !!r.check?.note); quickV.set(`${it.p.id}|${it.a.id}`, { lv: it.lv, word: it.word }); it.days = r.days.slice(0, 7).map(x => x.best.level); while (it.days.length < 7) it.days.push(null); }
-      patch(it);
-    }).catch(() => { if (my !== job) return; it.st = 'none'; patch(it); }))).then(() => {
+      items = list; showAll = false;
+      if (cur && !itemOf(cur)) cur = null;
+      draw(); if (!cur && items[0]) setCur(items[0].p.id, false);
+      if (!items.length) { setCnt(); mark(null); return; }
+      const J = await rulesJ(), res = {}, pre = (await preOf())?.d?.[d] || {};
+      for (const it of items) { const v = pre[`${it.p.id}|${it.a.id}`]; if (v) res[it.p.id] = { level: v[0], why: v[1], text: v[2] }; }
+      await Promise.all(items.filter(it => !res[it.p.id]).map(async it => { try { res[it.p.id] = await judgePlace(judgeArg(it), d, it.p.zid); } catch { /* 판정 없이 */ } }));   /* 종류별 기준 + 이유 한 줄(12-21 2차 판정), 미리 판정에 없는 곳만 */
       if (my !== job) return;
-      const rank = it => (it.st === 'ok' ? it.lv : it.st === 'lock' ? 8 : 9);
+      for (const it of items) {
+        const jr = res[it.p.id] || {}, lv = jr.level; it.why = jr.why || (jr.level ? '' : jr.text) || '';
+        if (lv != null && LVN[lv] != null) { it.st = 'ok'; it.lv = LVN[lv]; it.word = lv; quickV.set(`${it.p.id}|${it.a.id}`, { lv: it.lv, word: it.word }); }
+        else it.st = J[it.a.id]?.inh === 'indoor' ? 'in' : 'none';
+      }
+      const rank = it => (it.st === 'ok' ? it.lv : it.st === 'in' ? 1.5 : 9);
       items = items.map((it, i) => ({ it, i })).sort((m, n) => rank(m.it) - rank(n.it) || m.i - n.i).map(x => x.it);
       const keep = cur; draw();
       if (touched && keep && itemOf(keep)) { cur = keep; markCur(); setCnt(); toCard(keep, false, false, true); } else if (items[0]) { cur = null; setCur(items[0].p.id, false); }
@@ -207,7 +219,7 @@ export function mountS5Map(c) {
   }
   function setCur(id, user) {
     const it = itemOf(id); if (!it) return; if (user) touched = true;
-    cur = id; markCur(); setCnt(); mark(it); c.warm?.(it.p);   /* 6차 perf: 넘긴 카드 장소 자료 미리(이미 받았으면 그대로) */
+    cur = id; markCur(); setCnt(); mark(it); if (!it.w) c.warm?.(it.p);   /* 6차 perf: 넘긴 카드 장소 자료 미리(이미 받았으면 그대로) */
     if (user) fly(it.p);
   }
   // 사람이 넘기거나 누르면 그 점으로 지도를 옮긴다(지구본이면 지도 크기로)
@@ -236,7 +248,7 @@ export function mountS5Map(c) {
   const go = d => { if (!W() && pnl.dataset.s === 'peek') { const id = cur || items[0]?.p.id; setStage('half', { scroll: false }); if (id) setTimeout(() => toCard(id, true, true), 280); } else step(d); };
   P('[data-prev]').onclick = () => go(-1);
   P('[data-next]').onclick = () => go(1);
-  function open(id) { const p = byId(id); if (!p) return; mk?.remove(); c.go(p); }
+  function open(id) { const it = itemOf(id); if (it?.w) { mk?.remove(); window.__world?.openPlace(it.p.cc, it.p.zid, it.p.id); return; } const p = byId(id); if (!p) return; mk?.remove(); c.go(p); }
 
   // ---------- 최근 본 곳(이 기기에만, 3곳) ----------
   const when = t => { const d = new Date(t), n = new Date(); const day = x => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime(); const k = Math.round((day(n) - day(d)) / 864e5); return k <= 0 ? '오늘' : k === 1 ? '어제' : `${d.getMonth() + 1}/${d.getDate()}`; };
@@ -250,7 +262,8 @@ export function mountS5Map(c) {
   const onState = () => { const g = app.dataset.state === 'globe'; document.body.classList.toggle('s5-globe', g); if (g) mark(cur ? itemOf(cur) : null); else mk?.remove(); };
   new MutationObserver(onState).observe(app, { attributes: true, attributeFilter: ['data-state'] });
   document.body.classList.add('s5-on');
-  new MutationObserver(() => { hint(); refresh(); }).observe($('.h2-acts'), { childList: true });
+  addEventListener('wacts', () => { if (!app.isConnected) return; hint(); refresh(); });
+  addEventListener('we:date', () => { if (app.isConnected) refresh(); });
   addEventListener('resize', () => { if (!app.isConnected) return; layout(); drawRows(); });
   addEventListener('gonogo:prefs', () => { if (app.isConnected) refresh(true); });
   layout(); hint(); setStage('peek', { scroll: false }); onState(); drawRecent(); refresh(true);

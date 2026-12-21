@@ -2,16 +2,16 @@
 // - 오른쪽 위 종(모든 화면에 고정) → 오른쪽에서 덮는 알림 창: 받은 알림 · 걸어 둔 곳(지금 7일 판정 줄) · 주말 브리핑
 // - 장소의 종 단추 → 알림 설정 창: 받을 판정(여러 개) · 기간(예보 7일 / 달력) · 요일 · 받는 방식
 // - 받는 시간·주말 브리핑은 사람마다 하나(알림 창에서)
-import { me, myAlerts, enablePush, pushState, isIOS, standalone } from './account.js?v=20261217015640';
-import { skillOf } from '../engine/skill.js?v=20261217015640';
-import { getTrip } from '../engine/climate.js?v=20261217015640';
-import { placeById } from '../places.js?v=20261217015640';
-import { activityById } from '../activities/index.js?v=20261217015640';
+import { me, myAlerts, enablePush, pushState, isIOS, standalone } from './account.js?v=20261221192338';
+import { skillOf } from '../engine/skill.js?v=20261221192338';
+import { getTrip } from '../engine/climate.js?v=20261221192338';
+import { placeById } from '../places.js?v=20261221192338';
+import { activityById } from '../activities/index.js?v=20261221192338';
 
 const T = s => (window.__tr || (x => x))(s);
 const ico = n => `<i class="ph ph-${n}" aria-hidden="true"></i>`;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-const LV = ['적합', '가능', '주의', '비권장'];
+const LV = ['가능 · 적기', '가능', '주의', '불가'];
 const WD = ['일', '월', '화', '수', '목', '금', '토'];
 const toast = (msg, ms = 2600) => { const t = document.createElement('div'); t.className = 'share-toast'; t.textContent = T(msg); document.body.appendChild(t); setTimeout(() => t.remove(), ms); };
 const tz = () => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Seoul'; } catch { return 'Asia/Seoul'; } };
@@ -134,7 +134,7 @@ async function paintPlaces(body) {
   const SHOW = 5;
   body.innerHTML = alerts.length
     ? `<p class="al-sub">${T(`걸어 둔 곳 ${alerts.length}/${max}`)} · ${T(`베타 기간에는 ${max}곳까지 무료입니다.`)}</p>
-       <p class="al-legend"><span class="al-c" data-l="0"><i></i></span>${T('적합')}<span class="al-c" data-l="1"><i></i></span>${T('가능')}<span class="al-c" data-l="2"><i></i></span>${T('주의')}<span class="al-c" data-l="3"><i></i></span>${T('비권장')} · ${T('오늘부터 7일, 지금 판정')}</p>
+       <p class="al-legend"><span class="al-c" data-l="0"><i></i></span>${T('적기')}<span class="al-c" data-l="1"><i></i></span>${T('가능')}<span class="al-c" data-l="2"><i></i></span>${T('주의')}<span class="al-c" data-l="3"><i></i></span>${T('불가')} · ${T('오늘부터 7일, 지금 판정')}</p>
        ${nTrip ? `<h3 class="al-gh">${ico('suitcase-rolling')}${T('여행')} ${md(trip.from)}~${md(tEnd)}</h3><ul class="al-list">${alerts.slice(0, nTrip).map(row).join('')}</ul>${alerts.length > nTrip ? `<h3 class="al-gh">${T('그 밖에')}</h3>` : ''}` : ''}
        <ul class="al-list">${alerts.slice(nTrip, Math.max(SHOW, nTrip)).map(row).join('')}</ul>
        ${alerts.length > Math.max(SHOW, nTrip) ? `<button type="button" class="al-more" data-more>${T(`${alerts.length - Math.max(SHOW, nTrip)}곳 더 보기`)}</button><ul class="al-list" hidden data-rest>${alerts.slice(Math.max(SHOW, nTrip)).map(row).join('')}</ul>` : ''}`
@@ -194,7 +194,7 @@ function previewBeforeLogin(p, act) {
     <header><div><h3>${T('이런 알림이 와요')}</h3><small data-noi18n>${esc(name)}</small></div><button type="button" class="icon-btn" data-x aria-label="${T('닫기')}">${ico('x')}</button></header>
     <p class="al-lede">${T('받을 판정·기간·요일을 정해 두면 그날이 오기 전에 알려 드립니다.')}</p>
     <div class="al-demo"><span class="al-demo-ic">${ico('bell-ringing')}</span><span><b data-noi18n>${esc(name)}</b><span>${d2.getMonth() + 1}/${d2.getDate()} ${T(LV[0])} · ${T('06~11시')}</span><small>GONOGO · ${T('오늘 아침 7시')}</small></span></div>
-    <ul class="al-pre-l"><li>${ico('check')}${T('적합·가능처럼 받고 싶은 판정만 골라요')}</li><li>${ico('check')}${T('앞으로 7일, 또는 여행 날짜만 골라요')}</li><li>${ico('check')}${T('좋은 날이 이어지면 처음 한 번만 와요')}</li><li>${ico('check')}${T('일주일에 한 번 주말 브리핑도 받을 수 있어요')}</li></ul>
+    <ul class="al-pre-l"><li>${ico('check')}${T('적기·가능처럼 받고 싶은 판정만 골라요')}</li><li>${ico('check')}${T('앞으로 7일, 또는 여행 날짜만 골라요')}</li><li>${ico('check')}${T('좋은 날이 이어지면 처음 한 번만 와요')}</li><li>${ico('check')}${T('일주일에 한 번 주말 브리핑도 받을 수 있어요')}</li></ul>
     <footer><button type="button" class="go" data-login>${T('로그인하고 알림 걸기')}</button></footer>
     <small class="al-pre-n">${T('구글 계정으로 1초면 됩니다. 메일 주소는 알림과 계정에만 씁니다.')}</small></div>`;
   document.body.appendChild(w); lockScroll();

@@ -2,7 +2,7 @@
    시안: reports/GONOGO 디자인 시안 5차 핵심 화면 (2026-12-16)/만져보기/activity/a5 (+ 대응표.md a5 절).
    목록 = 포스터 선반(바다·하늘·땅) + '이어 보기' 대표 사진 + [포스터 | 오늘] 전환. 오늘 = 종목마다 오늘 가장 좋은 곳·판정·좋은 시간 막대·4곳 칸·장소 수. PC 왼쪽 사이드바.
    허브 = 큰 사진·이름·잉크 '조건 보기' + [사진 | 문서] 전환, 오늘 사진 카드 줄, 메뉴 8 → 장소 → 배우기 → 안전 → 장비 → 계산 → 기록. 문서 = 경로·표지·속성 표·오늘 표·메뉴 펼침.
-   '오늘' 판정은 예전 허브 '오늘'(내 장소 → 마지막으로 본 곳 → 추천, 4곳)과 같은 고르기·같은 계산(judgeFrom)을 종목마다 쓴다. 보이는 것부터 4개씩 천천히 받는다.
+   '오늘' 판정은 예전 허브 '오늘'(찜 목록 → 마지막으로 본 곳 → 추천, 4곳)과 같은 고르기·같은 계산(judgeFrom)을 종목마다 쓴다. 보이는 것부터 4개씩 천천히 받는다.
    app.js 안의 것(화면 틀·자료 받기·판정)은 C(ctx)로 받는다. 하위 화면 #/activity/<종목>/<메뉴> 는 그대로이고 여기서는 링크만 건다. */
 
 let C = null;
@@ -42,7 +42,7 @@ function spansOf(f, t) {
   const s = toH(f), e = toH(t); if (s == null || e == null) return [];
   return (e > s ? [[s, e]] : [[s, 24], [0, e]]).filter(x => x[1] > x[0]);
 }
-/* 예전 허브 '오늘'과 같은 4곳: 내 장소 → 마지막으로 본 곳 → 추천(등록 장소 앞 6곳) */
+/* 예전 허브 '오늘'과 같은 4곳: 찜 목록 → 마지막으로 본 곳 → 추천(등록 장소 앞 6곳) */
 function picks(a) {
   const seen = new Set(), pick = [];
   const add = p => { if (p && !seen.has(p.id) && C.fits(a, p) && pick.length < 4) { seen.add(p.id); pick.push(p); } };
@@ -207,7 +207,7 @@ function drawList(my, li, im) {
 
 /* '오늘' 보기 = Surfline 목록(PC 표 · 폰 줄). 값은 보이는 줄부터 받는다 */
 function todayList(G, pc) {
-  let h = '<p class="s5-tnote"><span>내 장소 · 추천 4곳 기준</span></p>';
+  let h = '<p class="s5-tnote"><span>찜 목록 · 추천 4곳 기준</span></p>';
   const wait = '<span class="s5-wait">확인 중…</span>';
   if (pc) {
     h += `<section class="pan s5-tbl"><div class="tr thd"><span>종목</span><span>오늘 가장 좋은 곳</span><span>판정</span><span>좋은 시간</span><span>4곳</span><span>장소</span></div>`;
@@ -355,11 +355,11 @@ function hubTV(a, H, cta) {
     <div class="info"><div class="tx"><h1 class="t-name">${E(a.name)}</h1><p class="t-sub">${E(C.TAGLINE[a.id] || '')}</p></div>${cta}</div>
     ${W.own ? '' : `<small class="s5-credit">${E(W.author || '')} · ${E(W.license || '')}</small>`}</section>`;
   const tc = todayCards(a);
-  h += tc ? shelf('오늘', '내 장소 · 추천', tc, { cls: 's5-today' }) : '';
+  h += tc ? shelf('오늘', '찜 목록 · 추천', tc, { cls: 's5-today' }) : '';
   h += shelf('메뉴', H.secs.length, H.secs.map(s => `<a class="pan s5-mtile" href="#/activity/${a.id}/${s.id}" data-m="${s.id}"><span class="lead">${I(s.icon)}</span><b>${E(s.name)}</b><small>${peek(a, H, s)}</small>${s.ready ? '' : '<small class="soon">준비 중</small>'}</a>`).join(''), { cls: 's5-menu' });
   const more = id => `<a class="s5-more" href="#/activity/${a.id}/${id}"><span>더 보기</span>${I('caret-right')}</a>`;
   if (H.regions.length) h += shelf(E(sec('spots').name), `${H.nSpots}곳`, H.regions.map(r => `<a class="pan s5-rcard" href="#/activity/${a.id}/spots"><b><span>${E(r.c)}</span> <span class="n">${r.n}</span></b><small>${r.countries.slice(0, 4).map(([k, n]) => `<span>${E(k)}</span> ${n}`).join(' · ')}${r.countries.length > 4 ? ` · <span>외 ${r.countries.length - 4}</span>` : ''}</small></a>`).join('') +
-    `<a class="pan s5-rcard mine" href="#/activity/${a.id}/spots"><b><span>내 장소</span> <span class="n">${H.mine}</span></b><small>지도나 장소에서 별 버튼을 누르면 여기에 모입니다.</small></a>`, { id: 'm-spots', more: more('spots') });
+    `<a class="pan s5-rcard mine" href="#/activity/${a.id}/spots"><b><span>찜 목록</span> <span class="n">${H.mine}</span></b><small>지도나 장소에서 별 버튼을 누르면 여기에 모입니다.</small></a>`, { id: 'm-spots', more: more('spots') });
   const art = x => `<a class="pan s5-art" href="${x.href}"><span class="aimg">${x.img ? `<img src="${E(x.img)}" alt="" loading="lazy">` : `<span class="s5-ph">${I('book-open')}</span>`}</span><span class="atx"><b>${E(x.t)}</b><small>${E(x.s)}</small></span></a>`;
   if (H.learn.length) h += shelf(E(sec('learn').name), `글 ${H.learn.length}편`, H.learn.map(art).join(''), { cls: 's5-arts', id: 'm-learn', more: more('learn') });
   if (H.safety.length) h += shelf(E(sec('safety').name), H.safety.length, H.safety.map(art).join(''), { cls: 's5-arts', id: 'm-safety', more: more('safety') });
@@ -377,7 +377,7 @@ function inner(a, H, k) {
   const row = (img, t, s, href, ic) => `<li><a href="${E(href)}">${img ? `<img src="${E(img)}" alt="" loading="lazy">` : ic ? `<span class="lead">${I(ic)}</span>` : ''}<span><b>${t}</b>${s ? `<small>${s}</small>` : ''}</span></a></li>`;
   const go = (k2, t = '') => `<a class="btn" href="#/activity/${a.id}/${k2}">${t || `<span>${E(H.S(k2).name)}</span>`}${I('arrow-right')}</a>`;
   if (k === 'conditions') return `<p class="q"><b>어디 조건을 보시겠습니까?</b> <span>장소를 먼저 골라 주십시오.</span></p><div class="opts"><a class="btn" href="#/activity/${a.id}/conditions">${I('navigation-arrow')}<span>내 위치에서 가까운 곳</span></a><a class="btn" href="#/map/a/${a.id}">${I('globe-hemisphere-east')}<span>지구본에서 고르기</span></a><a class="btn" href="#/activity/${a.id}/conditions">${I('map-trifold')}<span>지도에서 고르기</span></a></div>`;
-  if (k === 'spots') return `<ul class="s5-ilist">${H.regions.map(r => row('', `<span>${E(r.c)}</span> <span class="n">${r.n}</span>`, r.countries.map(([c, n]) => `<span>${E(c)}</span> ${n}`).join(' · '), `#/activity/${a.id}/spots`)).join('')}${row('', `<span>내 장소</span> <span class="n">${H.mine}</span>`, '<span>지도나 장소에서 별 버튼을 누르면 여기에 모입니다.</span>', `#/activity/${a.id}/spots`)}</ul>`;
+  if (k === 'spots') return `<ul class="s5-ilist">${H.regions.map(r => row('', `<span>${E(r.c)}</span> <span class="n">${r.n}</span>`, r.countries.map(([c, n]) => `<span>${E(c)}</span> ${n}`).join(' · '), `#/activity/${a.id}/spots`)).join('')}${row('', `<span>찜 목록</span> <span class="n">${H.mine}</span>`, '<span>지도나 장소에서 별 버튼을 누르면 여기에 모입니다.</span>', `#/activity/${a.id}/spots`)}</ul>`;
   if (k === 'gear') return H.gear ? H.gear.map(g => `<h4><span>${E(g.name)}</span> <span class="n">${g.items.length}가지</span></h4><ul class="s5-ilist img">${g.items.map(it => row(it.img, E(it.name), E(it.what), `#/activity/${a.id}/gear`)).join('')}</ul>`).join('') : `<div class="opts">${go('gear')}</div>`;
   if (k === 'sim') return `<ul class="s5-ilist">${H.sims.map(x => row('', E(x.t), E(x.s), x.href, x.ic)).join('')}</ul>`;
   if (k === 'log') return `<div class="s5-stats"><span><small>기록</small><b>${H.log.n}회</b></span><span><small>다녀온 장소</small><b>${H.log.places}곳</b></span><span><small>최근</small><b>${E(H.log.last)}</b></span></div><div class="opts">${go('log', `${I('plus')}<span>기록 추가</span>`)}</div><p class="note">이 기기에만 저장됩니다</p>`;
@@ -395,7 +395,7 @@ function hubDoc(a, H, g, cta) {
     <div class="cover"><img src="${E(H.W.url)}" alt=""></div><span class="picon">${I(a.icon)}</span>
     <h1 class="t-name">${E(a.name)}</h1>${cta}
     <dl class="props">${props.map(([ic, k, v]) => `<div><dt>${I(ic)}<span>${k}</span></dt><dd>${v}</dd></div>`).join('')}</dl>
-    ${ps.length ? `<h2 class="dh2"><span>오늘</span> <small>내 장소 · 추천</small></h2><div class="db"><div class="s5r dh"><span>${I('text-aa')}<span>장소</span></span><span>${I('sun-horizon')}<span>판정</span></span><span>${I('clock')}<span>시간</span></span></div>
+    ${ps.length ? `<h2 class="dh2"><span>오늘</span> <small>찜 목록 · 추천</small></h2><div class="db"><div class="s5r dh"><span>${I('text-aa')}<span>장소</span></span><span>${I('sun-horizon')}<span>판정</span></span><span>${I('clock')}<span>시간</span></span></div>
       ${ps.map(p => `<a class="s5r" href="#/detail/${encodeURIComponent(p.id)}/${a.id}" data-tp="${E(p.id)}"><span class="c1"><b>${E(shortName(p))}</b></span><span><b data-f="v" class="s5-wait">확인 중…</b></span><span class="t3" data-f="t"></span></a>`).join('')}</div>` : ''}
     <h2 class="dh2"><span>메뉴</span> <small>${H.secs.length}</small></h2><div class="tgl">${H.secs.map(s => { const on = open.includes(s.id);
       return `<div class="ti${on ? ' open' : ''}" data-k="${s.id}" id="d-${s.id}"><button type="button" class="ti-h" aria-expanded="${on}">${I('caret-right').replace('ph ', 'ph cr ')}<span class="mi">${I(s.icon)}</span><b>${E(s.name)}</b><small>${peek(a, H, s)}</small></button><div class="tb">${inner(a, H, s.id)}<a class="s5-more" href="#/activity/${a.id}/${s.id}"><span>더 보기</span>${I('caret-right')}</a></div></div>`; }).join('')}</div></div>`;
