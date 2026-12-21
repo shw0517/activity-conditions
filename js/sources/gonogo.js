@@ -31,7 +31,7 @@ async function elevAt(lat, lon) {
     const y = (1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * n, tx = Math.floor(x), ty = Math.floor(y);
     const im = new Image(); im.crossOrigin = 'anonymous';
     const ok = await Promise.race([new Promise(res => { im.onload = () => res(true); im.onerror = () => res(false); im.src = `https://s3.amazonaws.com/elevation-tiles-prod/terrarium/${Z}/${tx}/${ty}.png`; }),
-      new Promise(res => setTimeout(() => res(false), 2500))]);
+      new Promise(res => setTimeout(() => res(false), 1200))]);
     if (!ok) return null;
     const c = document.createElement('canvas'); c.width = c.height = 256;
     const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(im, 0, 0);
@@ -45,7 +45,7 @@ async function weather(place) {
   if (!place.custom && !place.world) {   // 새 지도 장소(world)는 등록 번호가 없어서 바로 좌표로(전엔 번호로 한 번 묻고 404 뒤 다시 물어 0.5초 더 걸림, 12-21)
     try { return await getJSON(`${API}?id=${encodeURIComponent(place.id)}`); } catch (e) { if (e.status !== 404) throw e; }
   }
-  const elev = await elevAt(place.lat, place.lon);
+  const elev = await elevAt(place.lat, place.lon);   // 고도는 산 기온 보정에 필요(빼지 않음). 12-21 저녁: 기다리는 한도만 2.5→1.2초
   const q = `lat=${place.lat.toFixed(4)}&lon=${place.lon.toFixed(4)}${elev != null ? `&elev=${Math.round(elev)}` : ''}${place.sea === true ? '&sea=1' : ''}`;
   return getJSON(`${API}?${q}`);
 }

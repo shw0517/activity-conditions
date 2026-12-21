@@ -73,6 +73,14 @@ export function mapFilter() {
   if (!easy) return ['in', ['get', 'a'], ['literal', ids.length ? ids : ['__none']]];
   return ['any', ['in', ['get', 'a'], ['literal', rest.length ? rest : ['__none']]], ['all', ['in', ['get', 'a'], ['literal', act.length ? act : ['__none']]], ['==', ['get', 'e'], 1]]];
 }
+// 12-21 대표 '하나도 안 골랐는데 왜 점이 다 살아있음': 나라·지역 점도 고른 것에 맞춰 거름. 지역 점은 그 지역에 있는 종목(as = ',a,b,')으로
+export function zoneFilter() {
+  const s = onSet();
+  if (s.size === ALL_IDS.length) return null;
+  if (!s.size) return ['==', 1, 0];
+  return ['any', ...[...s].map(i => ['in', `,${i},`, ['coalesce', ['get', 'as'], '']])];
+}
+export const noneOn = () => onSet().size === 0;
 // 목록 한 줄이 보이는지(li 의 data-a · data-e)
 export function rowOk(a, e) { const s = onSet(); if (!s.has(a)) return false; return !(easyOn() && ACT_IDS.has(a) && String(e) !== '1'); }
 export const filtering = () => onSet().size !== ALL_IDS.length || easyOn();
@@ -89,7 +97,7 @@ const activeN = () => (filtering() ? chipList().length : 0);
 const btnLabel = () => {
   const s = onSet(), e = easyOn() ? ' · 체험만' : '';
   if (s.size === ALL_IDS.length) return `전체 ${ALL_IDS.length}종${e}`;
-  if (!s.size) return '하나도 안 고름';
+  if (!s.size) return '고른 종목 없음';
   const first = ALL_IDS.find(i => s.has(i));
   return `${SHORT(first)}${s.size > 1 ? ` 외 ${s.size - 1}종` : ''}${e}`;
 };
@@ -101,7 +109,7 @@ function chipList() {
   const s = onSet(), out = [], keep = t => save(t.size ? t : new Set(ALL_IDS));
   if (easyOn()) out.push(['체험만', () => save(onSet(), false)]);
   if (s.size === ALL_IDS.length) return out;
-  if (!s.size) { out.push(['하나도 안 고름', () => save(new Set(ALL_IDS))]); return out; }
+  if (!s.size) { out.push(['고른 종목 없음', () => save(new Set(ALL_IDS))]); return out; }
   for (const [B, mids] of TREE) {
     const all = mids.flatMap(m => m[1]), on = all.filter(i => s.has(i));
     if (!on.length) continue;

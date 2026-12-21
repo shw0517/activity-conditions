@@ -5693,8 +5693,8 @@ body:has(.h2-welcome.in) .al-bell { visibility: hidden; }
 @media (max-width: 759px) {
   .s5p { position: fixed; left: 0; right: 0; bottom: var(--s5tab, 64px); z-index: 30; border-bottom: 0; border-radius: 12px 12px 0 0; transition: top .25s ease; }
   :root[data-theme="light"] .s5p { border-color: var(--line); box-shadow: 0 -2px 12px rgba(0, 0, 0, .08); }
-  .s5p[data-s="peek"] { top: calc(100% - var(--s5tab, 64px) - 118px); }   /* 12-17: 살짝 = 검색 줄 + '오늘 좋은 곳 · 1/12 < >' 줄까지(처음 화면). 카드는 반에서 */
-  .s5p[data-s="half"] { top: calc(100% - var(--s5tab, 64px) - 212px); }
+  .s5p[data-s="peek"] { top: calc(100% - var(--s5tab, 64px) - var(--s5pk, 118px)); }   /* 12-17: 살짝 = 검색 줄 + '오늘 좋은 곳 · 1/12 < >' 줄까지(처음 화면). 카드는 반에서 */
+  .s5p[data-s="half"] { top: calc(100% - var(--s5tab, 64px) - var(--s5hf, 212px)); }
   .s5p[data-s="full"] { top: calc(env(safe-area-inset-top) + 56px); }
   .s5-grip { flex: none; position: relative; width: 100%; height: 20px; padding: 0; border: 0; background: none; cursor: grab; touch-action: none; }
   .s5-grip::before { content: ""; position: absolute; left: 50%; top: 8px; width: 40px; height: 4px; margin-left: -20px; border-radius: 2px; background: var(--line2); }
@@ -5871,7 +5871,7 @@ body:has(.h2-welcome.in) .dock-fab { visibility: hidden; }
 .h2 .h2-map .map-wait { top: calc(env(safe-area-inset-top, 0px) + 76px); }
 
 /* 12-16 블로그: 메뉴 6칸(지도·활동·같이 만들기·블로그·내 장소·설정) + 장소 화면 '이 장소 블로그 글' */
-.tabbar { grid-template-columns: repeat(6, 1fr); }
+.tabbar { grid-template-columns: repeat(4, 1fr); }   /* 12-21: 탭 4개(지도·활동·소식·찜 목록). 예전 6칸 규칙이 남아 4개가 왼쪽에 몰렸음 */
 @media (max-width: 899px) { .tabbar a span { white-space: nowrap; } .tabbar a.on::before { left: 10px; right: 10px; } }
 .bp-slot { margin-top: 16px; }
 .bp-list { list-style: none; margin: 8px 0 0; padding: 0; border: 1px solid var(--line2); border-radius: 12px; background: var(--card); overflow: hidden; }
@@ -6051,3 +6051,30 @@ p.trip-line[hidden]{display:none}
 .wstack button{display:block;width:100%;text-align:left;padding:8px 10px;border:0;border-radius:8px;background:transparent;color:inherit;font:500 13px/1.3 var(--font,inherit);cursor:pointer}
 .wstack button:hover,.wstack button:focus-visible{background:var(--accent-soft,#eee)}
 .wstack button.on{box-shadow:inset 0 0 0 1px #d4af37}
+
+/* 12-21 저녁 대표 '폰 원래 틀로': 아래 카드 살짝 = '어디 가세요?' + 도시·나라·지역 검색만. 위로 끌면 카드 줄(반) → 목록(전체).
+   위 막대: 언어·화면 모드는 설정 안에 있으므로 폰에선 뺌(아이콘이 너무 많음) */
+@media (max-width: 759px) {
+  .s5p .s5-where { padding: 0 4px 8px; }
+  .s5p .s5-where h2 { margin: 0 0 8px; font-size: 20px; font-weight: 700; letter-spacing: -.02em; color: var(--fg); }
+  .s5p .s5-where .sb { position: relative; }
+  .s5p .s5-where .sb input { box-sizing: border-box; width: 100%; font: 16px Pretendard, system-ui, sans-serif; color: var(--fg); background: var(--surface); border: 1px solid var(--line-strong); border-radius: 12px; padding: 12px 14px 12px 42px; outline: none; -webkit-appearance: none; }
+  .s5p .s5-where .sb input:focus { border-color: var(--fg-3); }
+  .s5p .s5-where .sb svg { position: absolute; left: 14px; top: 14px; opacity: .6; color: var(--fg); }
+  .s5p .s5-where .res { position: static; margin-top: 6px; max-height: calc(100dvh - 260px); overflow-y: auto; display: none; background: var(--card); border: 1px solid var(--line2); border-radius: 12px; }
+  .s5p .s5-where .res.on { display: block; }
+  .s5p .s5-where .res button { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: baseline; gap: 10px; width: 100%; padding: 12px 14px; border-top: 1px solid var(--line); color: var(--fg); }
+  .s5p .s5-where .res button:first-child { border-top: 0; }
+  .s5p .s5-where .res b { font-size: 15px; } .s5p .s5-where .res span { font-size: 13px; color: var(--fg-3); } .s5p .s5-where .res em { margin-left: auto; font-style: normal; font-size: 12px; color: var(--fg-3); white-space: nowrap; }
+  .s5p .s5-where .res .none { padding: 12px 14px; font-size: 14px; color: var(--fg-3); }
+  .s5p:has(.s5-where) .s5-hr { display: none; }
+  .h2-top .lang-pick, .h2-top > .icon-btn:not(.bar-set) { display: none !important; }
+}
+
+/* 12-21 저녁: 폰에서 지역 판(.wl)이 열리면 아래 카드는 숨기고 지역 판을 탭 바로 위에(두 겹으로 화면 반 넘게 가리던 것) */
+@media (max-width: 759px) {
+  body.wl-on .s5p { display: none !important; }
+  body.wl-on .wl { bottom: calc(var(--s5tab, 64px) + 8px) !important; max-height: 56% !important; }
+  body.wl-on .wl-tab { bottom: calc(var(--s5tab, 64px) + 16px) !important; }
+  body.wl-on .dock-fab { bottom: calc(var(--s5tab, 64px) + 12px) !important; }
+}

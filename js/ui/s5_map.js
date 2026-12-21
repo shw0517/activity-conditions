@@ -4,13 +4,13 @@
 //  PC: 왼쪽 떠 있는 판(검색 → 제목·여행 날짜 → 종목 → 오늘 좋은 곳 → 최근 본 곳 → 범례) + 판 접기. 점을 누르면 판 자리에 7안 카드
 // 지구본 화면(home.js)의 검색칸·여행 날짜·제목·종목 칩은 새로 만들지 않고 그 요소를 판 안으로 옮긴다(동작·저장·번역은 그대로).
 // '오늘 좋은 곳'은 지금 고른 종목(앞에서 3개까지)마다 4곳만 판정한다(찜 목록 → 마지막으로 본 곳 → 최근 본 곳 → 등록 장소 순).
-import { activityById } from '../activities/index.js?v=20261221192338';
-import { mediaOf } from './placemedia.js?v=20261221192338';
-import { verdictText, VC, quickV } from './a7.js?v=20261221192338';
-import { actsButton, wireActs, picked, easyOn } from './world_acts.js?v=20261221192338';
-import { judgePlace, tripDate, dateLabel } from './world_judge.js?v=20261221192338';
-import { pickCands, judgeArg } from './world_cands.js?v=20261221192338';
-import { thumb } from './map.js?v=20261221192338';
+import { activityById } from '../activities/index.js?v=20261221202710';
+import { mediaOf } from './placemedia.js?v=20261221202710';
+import { verdictText, VC, quickV } from './a7.js?v=20261221202710';
+import { actsButton, wireActs, picked, easyOn, noneOn } from './world_acts.js?v=20261221202710';
+import { judgePlace, tripDate, dateLabel } from './world_judge.js?v=20261221202710';
+import { pickCands, judgeArg } from './world_cands.js?v=20261221202710';
+import { thumb } from './map.js?v=20261221202710';
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ico = n => `<i class="ph ph-${n}" aria-hidden="true"></i>`;
@@ -58,22 +58,26 @@ export function mountS5Map(c) {
   P('.s5-actsec').appendChild($('.h2-acts'));
   function layout() {
     const wrap = $('.h2-when-wrap'), hr = P('.s5-hr'), tr = P('.s5-tr');
-    if (wrap) { if (W()) { if (wrap.parentNode !== tr) tr.prepend(wrap); } else if (wrap.parentNode !== hr) hr.insertBefore(wrap, P('.s5-fold')); }
+    if (wrap && wrap.parentNode !== tr) tr.prepend(wrap);   // 12-21 저녁: 폰도 날짜는 목록 위(살짝 단계 = '어디 가세요?' + 검색만)
     measure();
   }
   // 폰 아래 탭 높이(안전 여백 포함)만큼 판을 띄운다
   function measure() {
     const tb = document.querySelector('body.is-home .tabbar');
     const tab = !W() && tb ? Math.max(0, Math.round(innerHeight - tb.getBoundingClientRect().top)) : 0;
-    app.style.setProperty('--s5tab', `${tab}px`);
-    const h = `${tab + (pnl.dataset.s === 'peek' ? PEEK : HALF)}px`; app.style.setProperty('--s5h', h); document.documentElement.style.setProperty('--s5h', h);   /* 커뮤니티 단추는 .h2 밖이라 루트에도 */
+    app.style.setProperty('--s5tab', `${tab}px`); document.documentElement.style.setProperty('--s5tab', `${tab}px`);
+    // 12-21 저녁: 살짝 = 손잡이 + 머리('어디 가세요?' + 검색)만, 반 = 그 아래 카드 줄까지(높이는 실제로 재서)
+    let pk = PEEK, hf = HALF;
+    if (!W()) { const hd = P('.s5-head'), car = P('.s5-car'); if (hd?.offsetHeight) { pk = 20 + hd.offsetHeight; hf = pk + (car?.offsetHeight || 150) + 6; } }
+    app.style.setProperty('--s5pk', `${pk}px`); app.style.setProperty('--s5hf', `${hf}px`);
+    const h = `${tab + (pnl.dataset.s === 'peek' ? pk : hf)}px`; app.style.setProperty('--s5h', h); document.documentElement.style.setProperty('--s5h', h);   /* 커뮤니티 단추는 .h2 밖이라 루트에도 */
   }
 
   // ---------- 종목 칩 줄의 '점 N곳 · 사진 보내 주실 곳' 한 줄을 판 머리에도 ----------
   // 12-21 합치기: 판 머리 한 줄 = 필터에 맞는 새 장소 수(예전 종목 칩 줄 글 대신)
   const hint = async () => {
     const A = await actNames(), pk = picked();
-    let n = 0; for (const [id, a] of A) if (!pk.size || pk.has(id)) n += a.c || 0;
+    let n = 0; if (!noneOn()) for (const [id, a] of A) if (!pk.size || pk.has(id)) n += a.c || 0;
     const t = `<b>장소 ${n.toLocaleString()}곳</b>${pk.size || easyOn() ? ' · 고른 것만' : ''}`;
     pnl.querySelectorAll('[data-s5hint]').forEach(e => { e.innerHTML = t; });
   };
@@ -88,6 +92,7 @@ export function mountS5Map(c) {
     measure(); if (s !== 'full' && was !== s) c.repad();
     if (scroll && s === 'half' && was !== 'half' && cur) setTimeout(() => toCard(cur, false), 30);
   }
+  window.addEventListener('s5:stage', e => { if (!W() && STAGES.includes(e.detail)) setStage(e.detail); });   // 12-21: 첫 화면 '오늘 활동 판정 보기'로 열 때 폰은 반 높이(카드가 보이게)
   let y0 = null;
   grip.addEventListener('pointerdown', e => { y0 = e.clientY; });
   grip.addEventListener('pointerup', e => {
@@ -124,12 +129,13 @@ export function mountS5Map(c) {
   const rulesJ = () => (JR ||= fetch('/data/world/index/judge.json').then(r => r.json()).catch(() => ({})));
   async function cands() {
     const d = tripDate(), C = await candOf(+d.slice(5, 7)), Z = await zoneNames(), A = await actNames();
+    if (noneOn()) return [];   // 12-21: 고른 종목 없음 → 목록도 비움
     return pickCands(C, A, Z, { pk: picked(), easy: easyOn(), ko: !window.__lang || window.__lang === 'ko', max: MAXC });
   }
   // 서버가 예보 실행마다 미리 판정해 둔 기본 목록(.github/wx/pre.mjs → /api/pre). 첫 화면이 예보 24곳을 기다리지 않게(12-21 대표 '처음 들어온 사람 로딩')
   let PRE = null;
   const preOf = () => (PRE ||= fetch('/api/pre').then(r => (r.ok ? r.json() : null)).then(j => (j && Date.now() - j.made < 12 * 3600e3 ? j : null)).catch(() => null));
-  const emptyMsg = () => (picked().size === 0 && !easyOn() ? '자료 없음' : '고른 것에 맞는 장소가 없어요. 활동·명소·풍경을 바꿔 보세요.');
+  const emptyMsg = () => (noneOn() ? '고른 종목이 없어요. 활동·명소·풍경에서 골라 보세요.' : picked().size === 0 && !easyOn() ? '자료 없음' : '고른 것에 맞는 장소가 없어요. 활동·명소·풍경을 바꿔 보세요.');
   const d7 = it => it.w ? '' : `<span class="s5-d7" aria-hidden="true">${(it.days || Array(7).fill(null)).map(l => `<i${l == null ? '' : ` class="l${l}"`}></i>`).join('')}</span>`;
   const vw = it => (it.st === 'ok' ? `<span class="s5-vw ${VC[it.lv]}">${esc(it.word)}<small>${esc(it.a.short || it.a.name)}</small></span>`
     : `<span class="s5-vw s5-dim">${it.st === 'wait' ? '불러오는 중' : it.st === 'in' ? '실내' : it.st === 'lock' ? '판정 안 함' : '자료 없음'}<small>${esc(it.a.short || it.a.name)}</small></span>`);
@@ -175,10 +181,10 @@ export function mountS5Map(c) {
     if (it.p.id === cur) mark(it);
   }
   function refresh(force = false) {
-    const d = tripDate(), k = [...picked()].sort().join(',') + '|' + easyOn() + '|' + d;
+    const d = tripDate(), k = [...picked()].sort().join(',') + '|' + easyOn() + '|' + noneOn() + '|' + d;
     if (!force && k === key) return; key = k;
     const my = ++job;
-    const lab = d === new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10) ? '오늘 좋은 곳' : `${dateLabel(d)} 좋은 곳`;
+    const lab = d === new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10) ? '오늘 좋은 장소' : `${dateLabel(d)} 좋은 장소`;
     pnl.querySelectorAll('section[aria-label="오늘 좋은 곳"] h2.s5-h').forEach(h => { h.textContent = lab; });
     cands().then(async list => {
       if (my !== job) return;
@@ -188,7 +194,8 @@ export function mountS5Map(c) {
       if (!items.length) { setCnt(); mark(null); return; }
       const J = await rulesJ(), res = {}, pre = (await preOf())?.d?.[d] || {};
       for (const it of items) { const v = pre[`${it.p.id}|${it.a.id}`]; if (v) res[it.p.id] = { level: v[0], why: v[1], text: v[2] }; }
-      await Promise.all(items.filter(it => !res[it.p.id]).map(async it => { try { res[it.p.id] = await judgePlace(judgeArg(it), d, it.p.zid); } catch { /* 판정 없이 */ } }));   /* 종류별 기준 + 이유 한 줄(12-21 2차 판정), 미리 판정에 없는 곳만 */
+      { const todo = items.filter(it => !res[it.p.id]); let at = 0;   // 12-21 저녁: 미리 판정이 없을 때 24곳을 한꺼번에 묻던 것 → 4개씩(지도 타일·사진이 뒤로 밀려 지구본이 8초 비던 원인)
+        await Promise.all(Array.from({ length: Math.min(4, todo.length) }, async () => { while (at < todo.length) { const it = todo[at++]; if (my !== job) return; try { res[it.p.id] = await judgePlace(judgeArg(it), d, it.p.zid); } catch { /* 판정 없이 */ } } })); }   /* 종류별 기준 + 이유 한 줄(12-21 2차 판정), 미리 판정에 없는 곳만 */
       if (my !== job) return;
       for (const it of items) {
         const jr = res[it.p.id] || {}, lv = jr.level; it.why = jr.why || (jr.level ? '' : jr.text) || '';

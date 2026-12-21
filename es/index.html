@@ -9,22 +9,22 @@
   <meta name="naver-site-verification" content="cee51c519ab567e053a83915adfc51a2415952b6" />
   <meta name="color-scheme" content="light dark">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <title>GONOGO · 액티비티 포인트 찾기</title>
-  <meta name="description" content="날씨, 시기, 볼거리, 주의할 점까지 한번에 알아보는 전 세계 활동·명소·풍경 포인트. 7일은 시간별 예보, 8~16일은 경향, 그 뒤는 지난 5년 기록으로 판정합니다.">
+  <title>GONOGO · Buscar puntos de actividad</title>
+  <meta name="description" content="Puntos mundiales de actividades, atracciones y paisajes con tiempo, temporada, qué ver y precauciones en un solo lugar. Los 7 días usan pronóstico por horas, los días 8–16 tendencia y después se evalúa con el registro de los últimos 5 años.">
   <meta name="theme-color" content="#131313">
   <!-- 링크 미리보기(카톡·문자·SNS·검색) -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="GONOGO">
-  <meta property="og:title" content="GONOGO · 액티비티 포인트 찾기">
-  <meta property="og:description" content="날씨, 시기, 볼거리, 주의할 점까지 한번에 알아보는 전 세계 활동·명소·풍경 포인트. 7일은 시간별 예보, 8~16일은 경향, 그 뒤는 지난 5년 기록으로 판정합니다.">
+  <meta property="og:title" content="GONOGO · Buscar puntos de actividad">
+  <meta property="og:description" content="Puntos mundiales de actividades, atracciones y paisajes con tiempo, temporada, qué ver y precauciones en un solo lugar. Los 7 días usan pronóstico por horas, los días 8–16 tendencia y después se evalúa con el registro de los últimos 5 años.">
   <meta property="og:url" content="https://getgonogo.com/es/">
   <meta property="og:image" content="https://gonogo.kr/og/home-en.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:locale" content="ko_KR">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="GONOGO · 액티비티 포인트 찾기">
-  <meta name="twitter:description" content="날씨, 시기, 볼거리, 주의할 점까지 한번에 알아보는 전 세계 활동·명소·풍경 포인트. 7일은 시간별 예보, 8~16일은 경향, 그 뒤는 지난 5년 기록으로 판정합니다.">
+  <meta name="twitter:title" content="GONOGO · Buscar puntos de actividad">
+  <meta name="twitter:description" content="Puntos mundiales de actividades, atracciones y paisajes con tiempo, temporada, qué ver y precauciones en un solo lugar. Los 7 días usan pronóstico por horas, los días 8–16 tendencia y después se evalúa con el registro de los últimos 5 años.">
   <meta name="twitter:image" content="https://gonogo.kr/og/home-en.jpg">
   <link rel="canonical" href="https://getgonogo.com/es/">
   <link rel="alternate" hreflang="ko" href="https://gonogo.kr/">
@@ -72,8 +72,8 @@
   </style>
   <link rel="preconnect" href="https://api.open-meteo.com" crossorigin><link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin><link rel="preconnect" href="https://unpkg.com" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="vendor/phosphor/style.css?v=20261221192338">
-  <link rel="stylesheet" href="/b/20261221192338/styles.css?v=20261221192338">
+  <link rel="stylesheet" href="vendor/phosphor/style.css?v=20261221202710">
+  <link rel="stylesheet" href="/b/20261221202710/styles.css?v=20261221202710">
   <script>
     // 주소에 ?first 를 붙이면 이 브라우저에 남은 기록(고른 종목·본 안내·즐겨찾기 등)을 지우고 처음 온 사람처럼 시작한다(시연용).
     try { if (/[?&]first\b/.test(location.search)) { for (const st of [localStorage, sessionStorage]) Object.keys(st).filter(k => k.startsWith('ac:')).forEach(k => st.removeItem(k)); history.replaceState(null, '', location.pathname + location.hash); } } catch {}
@@ -94,12 +94,12 @@
   </script>
   <div id="app"></div>
   <noscript><main style="max-width:640px;margin:40px auto;padding:0 20px;font-family:sans-serif;line-height:1.6">
-    <h1>GONOGO · 액티비티 포인트 찾기</h1>
-    <p>날씨, 시기, 볼거리, 주의할 점까지 한번에 알아보는 전 세계 활동·명소·풍경 포인트. 7일은 시간별 예보, 8~16일은 경향, 그 뒤는 지난 5년 기록으로 판정합니다.</p>
+    <h1>GONOGO · Buscar puntos de actividad</h1>
+    <p>Puntos mundiales de actividades, atracciones y paisajes con tiempo, temporada, qué ver y precauciones en un solo lugar. Los 7 días usan pronóstico por horas, los días 8–16 tendencia y después se evalúa con el registro de los últimos 5 años.</p>
     <p>Esta app necesita JavaScript.</p>
   </main></noscript>
-  <script src="vendor/astronomy.browser.min.js?v=20261221192338"></script>
-  <script src="/b/20261221192338/js/i18n.js?v=20261221192338"></script>
-  <script type="module" src="/b/20261221192338/js/app.js?v=20261221192338"></script>
+  <script src="vendor/astronomy.browser.min.js?v=20261221202710"></script>
+  <script src="/b/20261221202710/js/i18n.js?v=20261221202710"></script>
+  <script type="module" src="/b/20261221202710/js/app.js?v=20261221202710"></script>
 </body>
 </html>

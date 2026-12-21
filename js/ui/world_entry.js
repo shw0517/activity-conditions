@@ -1,7 +1,7 @@
 // 첫 화면(12-20 대표 '붙여'): 지구본은 그대로 뒤에서 돌고, 위에 '어디 가세요?' 검색 + 아래 '이번 달 가기 좋은 여행지' 사진 카드.
 // 고르면 지도(map.js window.__world)가 나라·지역을 열고 옆 판이 여행지 한 장이 됨. 나라·지역을 고른 동안·장소 카드가 떠 있는 동안은 숨김.
 // 기존 왼쪽 판(검색·종목·오늘 좋은 곳 판정)은 지우지 않고 '오늘 활동 판정 보기'로 열고 닫음.
-import { thumb } from './map.js?v=20261221192338';
+import { thumb } from './map.js?v=20261221202710';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const norm = t => String(t || '').toLowerCase().replace(/[\s·()（）,\-]/g, '');
@@ -22,7 +22,7 @@ export async function mountEntry(host, map) {
 .we .res button:hover,.we .res button.k{background:rgba(255,255,255,.08)}.we .res b{font-size:15px}.we .res span{font-size:13px;opacity:.7}.we .res em{margin-left:auto;font-style:normal;font-size:12px;opacity:.7;white-space:nowrap}.we .res .none{padding:12px 16px;font-size:14px;opacity:.7}
 .we .dt{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:13px;text-shadow:0 1px 6px rgba(0,0,0,.6)}.we .dt label{display:flex;align-items:center;gap:6px;font-weight:600}.we .dt input{font:14px Pretendard,system-ui,sans-serif;color:#f1f1f1;background:rgba(22,22,24,.92);border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:5px 8px;color-scheme:dark}.we .dtn{opacity:.8}
 .we .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.we .chips button{all:unset;cursor:pointer;font-size:13px;padding:6px 12px;border:1px solid rgba(255,255,255,.18);border-radius:999px;background:rgba(0,0,0,.4)}.we .chips button:hover{border-color:rgba(255,255,255,.55)}
-.we .s5b{all:unset;cursor:pointer;margin-top:12px;font-size:13px;opacity:.85;text-decoration:underline;text-underline-offset:3px}
+.we .s5b{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;margin-top:14px;font:600 14px Pretendard,system-ui,sans-serif;padding:10px 16px;border-radius:999px;background:rgba(22,22,24,.92);border:1px solid rgba(255,255,255,.22);box-shadow:0 6px 18px rgba(0,0,0,.3)}.we .s5b:hover{border-color:rgba(255,255,255,.55)}:root[data-theme="light"] .we .s5b{background:#fff;border-color:rgba(0,0,0,.14)}
 .we-rail{position:absolute;z-index:31;left:0;right:0;bottom:0;padding:12px 24px 18px;background:linear-gradient(0deg,rgba(0,0,0,.8) 45%,rgba(0,0,0,0));color:#f1f1f1;font:15px/1.5 Pretendard,system-ui,sans-serif}
 .we-rail h2{font-size:15px;margin:0 0 10px;display:flex;align-items:center;gap:8px}.we-rail h2 i{width:9px;height:9px;border-radius:50%;background:#d4af37}.we-rail h2 small{font-weight:400;opacity:.7;font-size:12px}
 .we-rail .rf{all:unset;cursor:pointer;margin-left:auto;font-size:13px;font-weight:600;padding:4px 10px;border:1px solid rgba(255,255,255,.25);border-radius:999px;background:rgba(0,0,0,.4)}.we-rail.fd .cards{display:none}.we-rail.fd{padding-top:8px;padding-bottom:10px}.we-rail.fd h2{margin:0}
@@ -39,7 +39,7 @@ export async function mountEntry(host, map) {
 .we-rail .bd{padding:0!important;min-width:0}.we-rail .bd b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.we-rail .bd span{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .we-rail h2{font-size:14px;margin-bottom:6px!important}.we-rail .r2{margin-top:8px!important}.we-rail{padding-top:10px;padding-bottom:12px}
 @media (min-width:760px){
-.we-rail{left:auto;right:76px;bottom:22px;width:440px;max-width:calc(100vw - 120px);background:rgba(22,22,24,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:12px 12px 10px!important;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.we-rail{left:auto;right:76px;bottom:34px;width:440px;max-width:calc(100vw - 120px);background:rgba(22,22,24,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:12px 12px 10px!important;box-shadow:0 10px 30px rgba(0,0,0,.45)}
 .we-rail h2 small{display:none}
 .we-rail .card{flex-basis:196px!important}
 .we-rail.fd{width:auto}
@@ -48,10 +48,14 @@ export async function mountEntry(host, map) {
 body.we-show:not(.we-s5) .s5p,body.we-show:not(.we-s5) .s5-sq.s5-open,body.we-show .ws-l,body.we-show .ws-t,body.we-show [data-wsgold]{display:none!important}
 body:not(.we-show) .we,body:not(.we-show) .we-rail{display:none}
 body.we-s5 .we,body.we-s5 .we-rail{display:none}
-.we-tos5{position:absolute;z-index:33;right:16px;bottom:16px;display:none}
-body.we-s5 .we-tos5{display:block}.we-tos5 button{all:unset;cursor:pointer;font:600 13px Pretendard,system-ui,sans-serif;color:#1b1b1b;background:#f1f1f1;border-radius:999px;padding:9px 14px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.we-tos5{position:absolute;z-index:33;right:84px;bottom:22px;display:none}   /* 12-21 대표: 너무 작고 커뮤니티 단추와 겹침 → 키우고 왼쪽으로 */
+body.we-s5 .we-tos5{display:block}.we-tos5 button{all:unset;cursor:pointer;font:600 13px Pretendard,system-ui,sans-serif;color:#1b1b1b;background:#f1f1f1;border-radius:999px;padding:12px 20px;font-size:15px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+/* 12-21 대표 'PC는 칸도 넓은데 굳이?': 넓은 화면은 왼쪽 판(오늘 좋은 장소)과 첫 화면(어디 가세요·좋은 지역)을 함께. 바꾸는 단추는 숨김 */
+@media (min-width:1100px){body.we-show:not(.we-s5) .s5p{display:flex!important}body.we-show.we-s5 .we,body.we-show.we-s5 .we-rail{display:block}.we{left:424px;width:min(440px,calc(100% - 520px))}.we .s5b,.we-tos5,body.we-s5 .we-tos5{display:none!important}}
 @media (max-width:759px){.we{left:16px;top:64px;width:calc(100% - 76px)}.we h1{font-size:24px;margin-bottom:10px}.we .kick{font-size:12px}
 .we-rail{bottom:calc(62px + env(safe-area-inset-bottom));padding:10px 16px 12px}.we-rail .card{flex-basis:178px!important}.we-rail .im{width:50px;height:50px!important}.we-rail h2 small{display:none}.we-rail .bd{padding:6px 9px 8px}.we-rail .bd b,.we-rail .bd span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+/* 12-21 저녁 대표 '폰은 검색을 아래 카드로 하기로 약속': 이 첫 화면 판은 PC용. 폰에서는 띄우지 않고 원래 아래 카드(s5: 검색·오늘 좋은 장소)를 그대로 보여 줌 */
+@media (max-width:759px){body.we-show .we,body.we-show .we-rail,.we-tos5{display:none!important}body.we-show:not(.we-s5) .s5p{display:flex!important}}
 /* 12-21 대표 '이게 뭐누?': 밝은 화면에서 흰 글자가 밝은 지도에 묻혀 안 보였음 → 밝을 땐 진한 글자·흰 칸 */
 :root[data-theme="light"] .we{color:#16181b}:root[data-theme="light"] .we .kick,:root[data-theme="light"] .we h1,:root[data-theme="light"] .we .dt{text-shadow:0 1px 8px rgba(255,255,255,.9)}
 :root[data-theme="light"] .we .sb input,:root[data-theme="light"] .we .dt input{color:#16181b;background:rgba(255,255,255,.96);border-color:rgba(0,0,0,.14);color-scheme:light}:root[data-theme="light"] .we .sb input:focus{border-color:rgba(0,0,0,.4)}
@@ -85,9 +89,28 @@ body.we-s5 .we-tos5{display:block}.we-tos5 button{all:unset;cursor:pointer;font:
   try { if (localStorage.getItem('we:railFold')) setRail(true); } catch { /* */ }
   const tos5 = document.createElement('div'); tos5.className = 'we-tos5'; tos5.innerHTML = '<button type="button">‹ 여행지 찾기로</button>';
   host.append(we, rail, tos5);
+  // 12-21 저녁 대표 '폰 원래 틀': 폰에선 이 판 대신 아래 카드 머리에 '어디 가세요?' + 같은 검색칸(넓히면 다시 이 판으로)
+  const sbBox = we.querySelector('.sb'), sbHome = sbBox.parentNode, sbNext = sbBox.nextSibling;
+  const mq = matchMedia('(max-width:759px)');
+  const placeSb = () => {
+    const head = document.querySelector('.s5p .s5-head');
+    if (mq.matches && head) {
+      let w = head.querySelector('.s5-where');
+      if (!w) { w = document.createElement('div'); w.className = 's5-where'; w.innerHTML = '<h2>어디 가세요?</h2>'; head.prepend(w); }
+      if (sbBox.parentNode !== w) w.append(sbBox);
+    } else {
+      if (sbBox.parentNode !== sbHome) sbHome.insertBefore(sbBox, sbNext);
+      document.querySelector('.s5p .s5-where')?.remove();
+    }
+    window.dispatchEvent(new Event('resize'));
+  };
+  placeSb(); mq.addEventListener?.('change', placeSb);
+  for (const t of [300, 1000, 2500]) setTimeout(() => { if (mq.matches && !document.querySelector('.s5p .s5-where')) placeSb(); }, t);   // 아래 카드가 늦게 만들어질 때
+  sbBox.querySelector('input').addEventListener('focus', () => { if (mq.matches) window.dispatchEvent(new CustomEvent('s5:stage', { detail: 'full' })); });
+
 
   // 여행 날짜(12-20 대표 '첫 화면 검색 옆'): 안 고르면 이번 주말. 바꾸면 모든 판정이 그 날짜 기준
-  const W = await import('./world_judge.js?v=20261221192338');
+  const W = await import('./world_judge.js?v=20261221202710');
   const di = we.querySelector('.dt input'), dn = we.querySelector('.dtn');
   const t0 = new Date(); di.min = `${t0.getFullYear()}-${String(t0.getMonth() + 1).padStart(2, '0')}-${String(t0.getDate()).padStart(2, '0')}`;   // 한국 아침 9시 전 UTC 날짜가 어제로 나오던 것 피하기
   const showD = () => { di.value = W.tripDate(); const ah = Math.round((new Date(di.value + 'T12:00') - new Date(di.min + 'T12:00')) / 864e5); dn.textContent = ah > 15 ? '16일 넘게 남은 날짜 · 지난 5년 기록으로 판정' : ah > 6 ? `${W.dateLabel(di.value)} · 경향 예보로 판정, 바뀔 수 있음` : `${W.dateLabel(di.value)} 날씨로 판정`; };
@@ -96,7 +119,7 @@ body.we-s5 .we-tos5{display:block}.we-tos5 button{all:unset;cursor:pointer;font:
   const sync = () => document.body.classList.toggle('we-show', !document.body.classList.contains('wl-on') && !/^#\/map\/p\//.test(location.hash));
   new MutationObserver(sync).observe(document.body, { attributes: true, attributeFilter: ['class'] });
   addEventListener('hashchange', sync); sync();
-  we.querySelector('.s5b').onclick = () => { document.body.classList.add('we-s5'); setTimeout(() => document.querySelector('.s5-sq.s5-open')?.click(), 0); };   // 접혀 있던 예전 판도 펼침
+  we.querySelector('.s5b').onclick = () => { document.body.classList.add('we-s5'); setTimeout(() => { document.querySelector('.s5-sq.s5-open')?.click(); window.dispatchEvent(new CustomEvent('s5:stage', { detail: 'half' })); }, 0); };   // 접혀 있던 예전 판도 펼침
   tos5.querySelector('button').onclick = () => document.body.classList.remove('we-s5');
 
   // 이번 달 여행지 카드
@@ -119,7 +142,7 @@ body.we-s5 .we-tos5{display:block}.we-tos5 button{all:unset;cursor:pointer;font:
   let wkRun = 0;
   const weekend = async () => {
     const run = ++wkRun, d = W.tripDate(), far = Math.round((new Date(d + 'T12:00') - new Date(di.min + 'T12:00')) / 864e5) > 15;
-    r2.innerHTML = `<h2><i class="wk"></i>${far ? `${W.dateLabel(d)} 무렵 날씨 좋았던 곳` : `${W.dateLabel(d)} 날씨 좋은 곳`} <small>${far ? '지난 5년 기록 · 지역 대표 지점' : '예보 기준 · 다니기 좋은 날씨'}</small></h2><div class="cards"><p class="wait">날씨 보는 중…</p></div>`;
+    r2.innerHTML = `<h2><i class="wk"></i>${far ? `${W.dateLabel(d)} 무렵 날씨 좋았던 지역` : `${W.dateLabel(d)} 날씨 좋은 지역`} <small>${far ? '지난 5년 기록 · 지역 대표 지점' : '예보 기준 · 다니기 좋은 날씨'}</small></h2><div class="cards"><p class="wait">날씨 보는 중…</p></div>`;
     let pop = []; try { pop = await (await fetch('/data/world/index/popular.json')).json(); } catch { /* */ }
     const got = [];
     for (let i = 0; i < pop.length; i += 8) {   // 한 번에 8곳씩
@@ -141,9 +164,9 @@ body.we-s5 .we-tos5{display:block}.we-tos5 button{all:unset;cursor:pointer;font:
   // 검색
   let idx = null;
   const load = async () => { if (!idx) { try { idx = await (await fetch('/data/world/index/dest.json')).json(); } catch { idx = []; } } return idx; };
-  const inp = we.querySelector('input'), res = we.querySelector('.res');
+  const inp = sbBox.querySelector('input'), res = sbBox.querySelector('.res');   // 폰에선 검색칸이 아래 카드로 옮겨 가므로 we 밖에서도 찾음
   let hits = [], k = -1;
-  const go = r => { res.classList.remove('on'); inp.blur(); if (r[6] === 'k') window.__world?.openCountry(r[2]); else window.__world?.openZone(r[2], r[6] === 'c' ? r[0] : ''); };
+  const go = r => { res.classList.remove('on'); inp.blur(); if (mq.matches) window.dispatchEvent(new CustomEvent('s5:stage', { detail: 'peek' })); if (r[6] === 'k') window.__world?.openCountry(r[2]); else window.__world?.openZone(r[2], r[6] === 'c' ? r[0] : ''); };
   const search = async () => {
     const q = norm(inp.value); if (!q) { res.classList.remove('on'); return; }
     const all = await load(); if (norm(inp.value) !== q) return;
@@ -154,13 +177,14 @@ body.we-s5 .we-tos5{display:block}.we-tos5 button{all:unset;cursor:pointer;font:
   };
   inp.addEventListener('focus', load, { once: true });
   inp.addEventListener('input', search);
+  inp.addEventListener('input', () => { if (mq.matches && document.querySelector('.s5p')?.dataset.s !== 'full') window.dispatchEvent(new CustomEvent('s5:stage', { detail: 'full' })); });   // 폰: 글자 치면 결과가 보이게 카드를 끝까지
   inp.addEventListener('keydown', e => {
     const bs = [...res.querySelectorAll('button')];
     if (e.key === 'ArrowDown') k = Math.min(k + 1, bs.length - 1); else if (e.key === 'ArrowUp') k = Math.max(k - 1, 0);
     else if (e.key === 'Enter') { e.preventDefault(); (bs[k] || bs[0])?.click(); return; } else if (e.key === 'Escape') { res.classList.remove('on'); return; } else return;
     e.preventDefault(); bs.forEach((b, i) => b.classList.toggle('k', i === k));
   });
-  document.addEventListener('click', e => { if (!e.target.closest('.we .sb')) res.classList.remove('on'); });
+  document.addEventListener('click', e => { if (!e.target.closest('.sb')) res.classList.remove('on'); });
   // 바로가기: 검색 색인에 실제로 있는 이름만
   const chipNames = ['칭다오', '하와이', '경주', '다낭', '삿포로', '발리', '제주'];
   load().then(all => {

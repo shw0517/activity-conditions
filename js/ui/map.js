@@ -2,11 +2,11 @@
 // + NASA GIBS 위성·야간광(CC0) + 구름 위성(히마와리·GOES) + AWS Terrain Tiles 지형.
 // 근거: reports/ 의 지도·위성·사진, 3D 하늘·지형, 별자리·구름위성·태풍 약관 (2026-12-01).
 // 바탕 지도는 지도마다 따로 고른다(라이트 / 다크 / 위성). 앱 화면 모드와 별개다.
-import * as TR from './trips.js?v=20261221192338';
-import { actsButton, wireActs, mapFilter, rowOk, filtering, easyOf, setScope } from './world_acts.js?v=20261221192338';
-import { SUB_ACT } from '../activities/scenic.js?v=20261221192338';
-import { zoneStory, zoneCities } from '../engine/wpack.js?v=20261221192338';
-import { worldSrcPills, worldSrcKinds } from './pointmeta.js?v=20261221192338';
+import * as TR from './trips.js?v=20261221202710';
+import { actsButton, wireActs, mapFilter, zoneFilter, noneOn, rowOk, filtering, easyOf, setScope } from './world_acts.js?v=20261221202710';
+import { SUB_ACT } from '../activities/scenic.js?v=20261221202710';
+import { zoneStory, zoneCities } from '../engine/wpack.js?v=20261221202710';
+import { worldSrcPills, worldSrcKinds } from './pointmeta.js?v=20261221202710';
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const STYLES = { light: 'https://tiles.openfreemap.org/styles/liberty', dark: 'https://tiles.openfreemap.org/styles/dark' };
 const GIBS = 'https://gibs.earthdata.nasa.gov/wmts/epsg3857/best';
@@ -42,12 +42,13 @@ async function storms() {
 }
 
 let loading;
+const mlWorkers = () => { try { const n = Math.min(4, Math.max(2, Math.floor((navigator.hardwareConcurrency || 4) / 2))); if (maplibregl.getWorkerCount?.() < n) maplibregl.setWorkerCount(n); } catch { /* 기본값 */ } };   // 12-21 저녁: 지도 계산 일꾼이 1개라 3MB 나라 테두리 계산 뒤에 바탕 지도 타일이 줄 서서 지구본이 8초 비었음 → 2~4개
 function loadLib() {
   if (window.maplibregl) return Promise.resolve();
   if (loading) return loading;
   loading = new Promise((ok, fail) => {
     const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = `${ML}.css`; document.head.appendChild(css);
-    const s = document.createElement('script'); s.src = `${ML}.js`; s.onload = ok; s.onerror = () => fail(new Error('지도 라이브러리를 불러오지 못했습니다.'));
+    const s = document.createElement('script'); s.src = `${ML}.js`; s.onload = () => { mlWorkers(); ok(); }; s.onerror = () => fail(new Error('지도 라이브러리를 불러오지 못했습니다.'));
     document.head.appendChild(s);
   });
   return loading;
@@ -533,6 +534,7 @@ export const worldOn = () => {   // 미리보기: 한 번 ?world=1 로 열면 �
 };
 export const thumb = (u, w = 500) => {   /* 원본(수천 px) 대신 작은 사진: 위키미디어 500px 썸네일(640은 거절됨), Pexels·Unsplash 너비 지정 */
   try {
+    if (/^https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\/[0-9a-f]\//.test(u || '')) u = String(u).split('?')[0];   // 12-21 저녁: 주소 끝 '?utm_source=…' 꼬리표 때문에 썸네일로 못 바꾸고 원본(2~4MB)을 받던 것 → 카드 느림·지구본 깨짐
     const m = /^https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\/([0-9a-f])\/([0-9a-f]{2})\/([^/?#]+)$/.exec(u);
     if (m) { w = [120, 250, 330, 500, 960, 1280].find(x => x >= w) || 1280; }   // 위키미디어는 정해진 크기만 줌(720 등은 거절 → 사진 깨짐, 12-20)
     if (m) return `https://upload.wikimedia.org/wikipedia/commons/thumb/${m[1]}/${m[2]}/${m[3]}/${w}px-${m[3]}${/\.(tiff?|svg)$/i.test(m[3]) ? '.jpg' : ''}`;
@@ -542,6 +544,7 @@ export const thumb = (u, w = 500) => {   /* 원본(수천 px) 대신 작은 사�
   } catch { /* 그대로 */ }
   return u;
 };
+const WP_R = big => big ? ['interpolate', ['linear'], ['zoom'], 3, 2.4, 8, 4.2, 10, 3.9, 13, 3.6] : ['interpolate', ['linear'], ['zoom'], 3, 1.6, 8, 2.8, 10, 2.6, 13, 2.4];
 export const GOLD = '#d4af37';   /* 금속 금색(대표 12-20: 노랑 말고 금색) */   /* 이번 달 좋은 시기(★-19 금색 점) */
 export async function addWorldZones(map, light = true) {
   if (!map || map.getSource('world')) return;
@@ -549,8 +552,8 @@ export async function addWorldZones(map, light = true) {
   if (map.getSource('world')) return;
   const mon = new Date().getMonth();
   let borderData = null;   // 나라 테두리(고른 나라 확대 범위에도 씀)
-  const fc = { type: 'FeatureCollection', features: zs.filter(z => z[3] > 0).map(([id, cc, n, c, lat, lon, k, ph, approx, gm]) => ({ type: 'Feature',   /* 장소 0곳 지역(12-21 빈틈없이 채운 시·도)은 점 없이 구역만 */
-    properties: { id, cc, n, ln: String(n).replace(/\s*[(（][^()（）]*[)）]\s*$/, '') || n, c, k, ph, approx, gold: (gm >> mon) & 1, color: KIND_COLOR[k] || KIND_COLOR.sight }, geometry: { type: 'Point', coordinates: [lon, lat] } })) };
+  const fc = { type: 'FeatureCollection', features: zs.filter(z => z[3] > 0).map(([id, cc, n, c, lat, lon, k, ph, approx, gm, acts]) => ({ type: 'Feature',   /* 장소 0곳 지역(12-21 빈틈없이 채운 시·도)은 점 없이 구역만 */
+    properties: { as: ',' + (acts || []).join(',') + ',', id, cc, n, ln: String(n).replace(/\s*[(（][^()（）]*[)）]\s*$/, '') || n, c, k, ph, approx, gold: (gm >> mon) & 1, color: KIND_COLOR[k] || KIND_COLOR.sight }, geometry: { type: 'Point', coordinates: [lon, lat] } })) };
   map.addSource('world', { type: 'geojson', data: fc });
   map.addSource('world-pt', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
   // 지구본 첫 단계(★-9): 나라 하나 = 점 하나. 이번 달 좋은 지역이 3곳 이상인 나라만 금색, 나머지는 옅은 바탕색. 크기는 다른 점과 같음
@@ -566,9 +569,9 @@ export async function addWorldZones(map, light = true) {
     'circle-stroke-color': light ? '#ffffff' : '#141414', 'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 1, 0.5, 4, 1] } });
   // 금색 점 아주 약한 반짝임: 뒤에 번진 금색 테두리가 2.4초 주기로 옅게 숨쉼(점 크기는 그대로)
   map.addLayer({ id: 'wz-glow', type: 'circle', source: 'world', filter: gold, minzoom: 3, paint: {
-    'circle-color': GOLD, 'circle-blur': 1, 'circle-opacity': 0.25,
+    'circle-color': GOLD, 'circle-blur': 1, 'circle-opacity': 0.35,
     'circle-radius': ['interpolate', ['linear'], ['zoom'], 1, 3, 4, 4.2, 8, 5.5] } }, 'wz-dot');   /* 반짝임 테두리도 점보다 아주 조금만 크게(점이 커 보이지 않게) */
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (false && !matchMedia('(prefers-reduced-motion: reduce)').matches) {   // 12-21 저녁 끔: 0.12초마다 지도 전체를 다시 그려 CPU 88%·지구본 깨짐·선택 렉의 원인
     const t0 = performance.now();
     const tw = setInterval(() => {   // 금색 점: 뒤 번짐이 천천히 숨쉬고, 점 테두리가 밝은 금빛으로 살짝 반짝(나라 점·지역 점 둘 다)
       let ok = false; try { ok = !!map.getLayer('wz-glow'); } catch { /* 화면 모드를 바꿔 지도를 새로 만들면 옛 지도는 style 이 없어 getLayer 가 오류(12-21) */ }
@@ -592,10 +595,10 @@ export async function addWorldZones(map, light = true) {
   const dotColor = light ? ['get', 'color'] : ['match', ['get', 'color'], ...Object.entries(VIVID).flat(), ['get', 'color']];
   map.addLayer({ id: 'wp-dot', type: 'circle', source: 'world-pt', minzoom: 3, paint: {
     'circle-color': dotColor, 'circle-opacity': wpOp(''),
-    'circle-radius': ['interpolate', ['linear'], ['zoom'], 3, 1.6, 8, 2.8, 10, 2.6, 13, 2.4]   /* 12-21 대표 '작게, 색은 또렷하게' */, 'circle-stroke-color': light ? '#ffffff' : '#141414', 'circle-stroke-width': 0.8 } });
+    'circle-radius': WP_R(false)   /* 12-21 대표 '작게, 색은 또렷하게' → 저녁 '맨 끝 지역(칭다오 같은 곳)까지 골랐을 때만 1.5배'(selZone) */, 'circle-stroke-color': light ? '#ffffff' : '#141414', 'circle-stroke-width': 0.8 } });
   // 12-21 여행 폴더: 여행에 넣은 장소는 금색 테두리(trips.js). 담거나 빼면 바로 다시 그림
   const tripF = () => ['in', ['get', 'id'], ['literal', TR.tripIds()]];
-  map.addLayer({ id: 'wp-trip', type: 'circle', source: 'world-pt', minzoom: 3, filter: tripF(), paint: { 'circle-color': 'rgba(0,0,0,0)', 'circle-radius': ['interpolate', ['linear'], ['zoom'], 3, 4, 8, 6, 13, 7], 'circle-stroke-color': GOLD, 'circle-stroke-width': 2 } });
+  map.addLayer({ id: 'wp-trip', type: 'circle', source: 'world-pt', minzoom: 3, filter: tripF(), paint: { 'circle-color': 'rgba(0,0,0,0)', 'circle-radius': ['interpolate', ['linear'], ['zoom'], 3, 4, 8, 7.5, 13, 8.5], 'circle-stroke-color': GOLD, 'circle-stroke-width': 2 } });
   addEventListener('gonogo:trips', () => { if (map.getLayer('wp-trip')) map.setFilter('wp-trip', tripF()); });
   map.addLayer({ id: 'wp-label', type: 'symbol', source: 'world-pt', minzoom: 7.5, layout: { 'text-field': ['coalesce', ['get', 'ln'], ['get', 'n']], 'text-size': 12, 'text-font': ['Noto Sans Regular'], 'text-offset': [0, 1], 'text-anchor': 'top', 'text-optional': true },
     paint: { 'text-color': light ? '#202124' : '#e8eaed', 'text-halo-color': light ? '#ffffff' : '#111418', 'text-halo-width': 1.6 } });
@@ -620,8 +623,12 @@ export async function addWorldZones(map, light = true) {
   };
   map.on('moveend', load);
   // 종목 고르기 → 지도 장소 점·이름 거르기(아무것도 안 고르면 전부)
-  const actsMap = () => { const flt = mapFilter();
-    for (const id of ['wp-dot', 'wp-label']) if (map.getLayer(id)) map.setFilter(id, flt); };
+  const actsMap = () => { const flt = mapFilter(), zf = zoneFilter(), none = noneOn() ? ['==', 1, 0] : null;
+    for (const id of ['wp-dot', 'wp-label']) if (map.getLayer(id)) map.setFilter(id, flt);
+    if (map.getLayer('wz-dot')) map.setFilter('wz-dot', zf);
+    if (map.getLayer('wz-glow')) map.setFilter('wz-glow', zf ? ['all', ['==', ['get', 'gold'], 1], zf] : ['==', ['get', 'gold'], 1]);
+    if (map.getLayer('wc-dot')) map.setFilter('wc-dot', none);   // 아무것도 안 고르면 나라 점도 없음(12-21)
+  };
   actsMap();
   addEventListener('wacts', () => { actsMap(); document.querySelectorAll('.wl').forEach(x => x._actsList?.()); });
   // 누르기 한 곳에서 정함(대표 12-20): 장소 점 → 장소 화면 / 나라 화면의 지역 영역·점 → 그 지역 / 지구본의 나라 영역·점 → 그 나라.
@@ -692,7 +699,13 @@ export async function addWorldZones(map, light = true) {
       stepIn({ mode: 'country', cc: ccHit, id: '' }, cp ? { lng: cp[3], lat: cp[2] } : e.lngLat);
     }
   });
-  map.on('mousemove', e => {
+  // 12-21 저녁 대표 '멕시코 누른 적 없는데 선택됨': 지도 밖으로 나가거나 나라를 고르면 마우스 흰 선 지우기 + 마우스 검사는 한 장면에 한 번만(렉)
+  const clearHov = () => { if (hovC) { hovC = ''; if (map.getLayer('wb-hover')) map.setFilter('wb-hover', ['==', ['get', 'cc'], '']); } if (hovZ) { hovZ = ''; for (const id of ['wr-hover', 'wr-hline']) if (map.getLayer(id)) map.setFilter(id, ['==', ['get', 'zid'], '']); } };
+  map.getCanvas().addEventListener('mouseleave', clearHov);
+  map.on('click', clearHov); map.on('movestart', e => { if (!e.originalEvent) clearHov(); });
+  let mvE = null, mvRaf = 0;
+  map.on('mousemove', ev => { mvE = ev; if (!mvRaf) mvRaf = requestAnimationFrame(() => { mvRaf = 0; hover(mvE); }); });
+  const hover = e => {
     const qq = ids => map.queryRenderedFeatures(e.point, { layers: hitL(ids) })[0];
     const c0 = qq(['wb-hit'])?.properties.cc || '';
     const c = c0 && c0 !== selCC ? c0 : '';   // 고른 나라 말고 다른 나라에 대면 흰 선
@@ -700,7 +713,7 @@ export async function addWorldZones(map, light = true) {
     if (c !== hovC) { hovC = c; if (map.getLayer('wb-hover')) map.setFilter('wb-hover', ['==', ['get', 'cc'], c]); }
     if (zr !== hovZ) { hovZ = zr; for (const id of ['wr-hover', 'wr-hline']) if (map.getLayer(id)) map.setFilter(id, ['==', ['get', 'zid'], zr]); }
     map.getCanvas().style.cursor = (c || zr || qq(['wz-dot', 'wp-dot', 'wc-dot'])) ? 'pointer' : '';
-  });
+  };
   // 지구본까지 멀리 빠지면 고른 나라·지역 풀기
   map.on('zoomend', e => {
     if (!e.originalEvent || map.getZoom() >= 1.9 || !selCC) return;   // 사람이 직접 멀리 뺐을 때만 선택 풀기(나라 고른 직후 자동 확대 끝에 풀리던 것, 12-20)
@@ -713,7 +726,7 @@ export async function addWorldZones(map, light = true) {
   });
   // 나라 테두리(처음부터 받음 — 지구본에서 마우스 대면 흰 선) + 고른 나라의 지역 영역
   try {
-    borderData = await (await fetch('/data/world/index/borders.geojson')).json();
+    borderData = await (await fetch('/data/world/index/borders_lite.geojson')).json();   // 12-21 저녁: 가벼운 화면용(3MB → 아래, 원본은 자르기 도구용)
     map.addSource('wborder', { type: 'geojson', data: borderData });
     map.addLayer({ id: 'wb-hit', type: 'fill', source: 'wborder', maxzoom: 8, paint: { 'fill-color': '#000', 'fill-opacity': 0.001 } }, 'wz-glow');
     map.addLayer({ id: 'wb-hover', type: 'line', source: 'wborder', maxzoom: 8, filter: ['==', ['get', 'cc'], ''], paint: { 'line-color': light ? '#1f1f1f' : '#ffffff', 'line-width': 1.5, 'line-opacity': 0.9 } }, 'wz-glow');
@@ -762,7 +775,7 @@ export async function addWorldZones(map, light = true) {
     fitSg();
   };
   let selZ = '', countryCam = null;
-  const selZone = zid => { savedCam = null; if (map.getLayer('wb-line')) map.setPaintProperty('wb-line', 'line-opacity', zid ? 0 : ['interpolate', ['linear'], ['zoom'], 6.5, 1, 8, 0]); if (map.getLayer('wb-fill')) map.setPaintProperty('wb-fill', 'fill-opacity', zid ? 0 : ['interpolate', ['linear'], ['zoom'], 6.5, 0.07, 8, 0]); if (zid !== selZ && map.getSource('wcity')) cityLine(null); if (zid !== selZ && map.getSource('wcities')) citiesLayer([]); selZ = zid; baseCountry(zid ? zid.split('-')[0] : ''); showSigun(zid); for (const id of ['wz-dot', 'wz-glow', 'wz-label']) if (map.getLayer(id)) map.setFilter(id, id === 'wz-label' && selCC && typeof allLabs !== 'undefined' && allLabs.length ? ['!=', ['get', 'cc'], selCC] : zid ? ['!=', ['get', 'id'], zid] : null);   /* 고른 지역의 지역 점은 숨김(눌러도 반응 없는 점이 되던 것) */ if (map.getLayer('wr-self')) map.setFilter('wr-self', ['==', ['get', 'zid'], zid]);   /* 고른 지역 점도 남김(좌표 있는 장소가 없는 지역에서 점이 통째로 사라지던 것) */ if (map.getLayer('wr-sel')) map.setFilter('wr-sel', ['==', ['get', 'zid'], zid]); if (map.getLayer('wp-dot')) { map.setPaintProperty('wp-dot', 'circle-opacity', wpOp(zid)); map.setPaintProperty('wp-dot', 'circle-stroke-opacity', wpOp(zid)); } };
+  const selZone = zid => { savedCam = null; if (map.getLayer('wp-dot')) map.setPaintProperty('wp-dot', 'circle-radius', WP_R(!!zid)); if (map.getLayer('wb-line')) map.setPaintProperty('wb-line', 'line-opacity', zid ? 0 : ['interpolate', ['linear'], ['zoom'], 6.5, 1, 8, 0]); if (map.getLayer('wb-fill')) map.setPaintProperty('wb-fill', 'fill-opacity', zid ? 0 : ['interpolate', ['linear'], ['zoom'], 6.5, 0.07, 8, 0]); if (zid !== selZ && map.getSource('wcity')) cityLine(null); if (zid !== selZ && map.getSource('wcities')) citiesLayer([]); selZ = zid; baseCountry(zid ? zid.split('-')[0] : ''); showSigun(zid); for (const id of ['wz-dot', 'wz-glow', 'wz-label']) if (map.getLayer(id)) map.setFilter(id, id === 'wz-label' && selCC && typeof allLabs !== 'undefined' && allLabs.length ? ['!=', ['get', 'cc'], selCC] : zid ? ['!=', ['get', 'id'], zid] : null);   /* 고른 지역의 지역 점은 숨김(눌러도 반응 없는 점이 되던 것) */ if (map.getLayer('wr-self')) map.setFilter('wr-self', ['==', ['get', 'zid'], zid]);   /* 고른 지역 점도 남김(좌표 있는 장소가 없는 지역에서 점이 통째로 사라지던 것) */ if (map.getLayer('wr-sel')) map.setFilter('wr-sel', ['==', ['get', 'zid'], zid]); if (map.getLayer('wp-dot')) { map.setPaintProperty('wp-dot', 'circle-opacity', wpOp(zid)); map.setPaintProperty('wp-dot', 'circle-stroke-opacity', wpOp(zid)); } };
   // ESC = 한 단계씩 뒤로(대표 12-20): 장소 카드 닫기 → 지역에서 나라로 → 나라에서 지구본으로
   addEventListener('keydown', e => {
     if (e.key !== 'Escape' || !map.getContainer().isConnected || /INPUT|TEXTAREA/.test(document.activeElement?.tagName || '')) return;
@@ -1170,7 +1183,7 @@ ${now.length ? `<h3><i class="gdd"></i>${mon}월에 좋은 곳</h3><div class="r
 <h3 class="all">전체 장소 ${ranked.length}</h3></li>`;
       const olx = el.querySelector('ol'); olx.insertAdjacentHTML('afterbegin', ds); olx.scrollTop = 0;
       // 사진 줄 작은 판정 표시(12-20 대표): 여행 날짜 기준 적기·가능·주의·불가
-      const badge = async () => { const W = await import('./world_judge.js?v=20261221192338'); const uniq = [...new Map([...top, ...now].map(p => [p.id, p])).values()]; const m = await W.judgeMany(uniq, undefined, f.id); if (selZ !== f.id) return; olx.querySelectorAll('.dsli [data-tp]').forEach(b => { b.querySelector('.jb')?.remove(); const lv = m[b.dataset.tp]; if (lv) b.querySelector('.ti')?.insertAdjacentHTML('beforeend', `<i class="jb" style="background:${W.LV_COLOR[lv]}" title="${W.dateLabel(W.tripDate())} 날씨 판정">${W.dateLabel(W.tripDate()).replace(/^\d+\//, '')} ${lv}</i>`);   /* 어느 날 판정인지 같이(12-21: 날짜 없이 '불가'만 떠서 오늘 카드와 엇갈려 보임) */ }); };
+      const badge = async () => { const W = await import('./world_judge.js?v=20261221202710'); const uniq = [...new Map([...top, ...now].map(p => [p.id, p])).values()]; const m = await W.judgeMany(uniq, undefined, f.id); if (selZ !== f.id) return; olx.querySelectorAll('.dsli [data-tp]').forEach(b => { b.querySelector('.jb')?.remove(); const lv = m[b.dataset.tp]; if (lv) b.querySelector('.ti')?.insertAdjacentHTML('beforeend', `<i class="jb" style="background:${W.LV_COLOR[lv]}" title="${W.dateLabel(W.tripDate())} 날씨 판정">${W.dateLabel(W.tripDate()).replace(/^\d+\//, '')} ${lv}</i>`);   /* 어느 날 판정인지 같이(12-21: 날짜 없이 '불가'만 떠서 오늘 카드와 엇갈려 보임) */ }); };
       badge(); olx._badge = badge;
       olx.querySelectorAll('.dsli img').forEach(im => { im.onerror = () => { if (im.dataset.o && im.src !== im.dataset.o) im.src = im.dataset.o; }; });
       olx.querySelectorAll('[data-tp]').forEach(b => { b.onmouseenter = () => { hoverPlace(b.dataset.tp); if (!wl?.querySelector('.pc')) markPlace(ranked.find(x => x.id === b.dataset.tp), false); }; b.onmouseleave = () => { hoverPlace(''); if (!wl?.querySelector('.pc')) { selMk?.remove(); selMk = null; } }; b.onclick = () => { const p = ranked.find(x => x.id === b.dataset.tp); if (p && zz) showCard(p, zz); }; });
@@ -1260,7 +1273,7 @@ ${st.length ? `<ul class="fx">${st.slice(0, 3).map(x => `<li>${escH(x.f)}${x.u ?
     // 판정 한 줄(12-20 대표: 장소 카드 사진 아래, 누구에게나): 여행 날짜(첫 화면 '언제?', 안 고르면 이번 주말) 기준
     const fillJudge = async () => {
       const box = c.querySelector('.jd'); if (!box) return;
-      const W = await import('./world_judge.js?v=20261221192338');
+      const W = await import('./world_judge.js?v=20261221202710');
       const j = await W.judgePlace(p, undefined, zz?.[0]).catch(() => null); if (!c.isConnected || !j) return;
       box.innerHTML = `${j.level ? `<b class="lvb" style="background:${W.LV_COLOR[j.level]}">${j.level}</b>` : ''}<span class="jl"><em>${escH(W.dateLabel(j.date))}</em> ${escH(j.text)}</span>${j.facts ? `<small>${escH(j.facts)}${j.why ? ` · ${escH(j.why)}` : ''}</small>` : ''}`;
     };
@@ -1273,7 +1286,7 @@ ${st.length ? `<ul class="fx">${st.slice(0, 3).map(x => `<li>${escH(x.f)}${x.u ?
     const mob = c.querySelector('.mob');
     mob.onclick = async () => {   // 자세히 보기 → 예전 판정 자세히 보기 화면(12-20 대표 '예전 화면 그대로'). 좌표 없는 곳만 간단 페이지
       if (await openWorldDetail(p, cName(zz[1]), zz[2], zz[1], zz[0])) return;
-      const P = await import('./world_page.js?v=20261221192338');
+      const P = await import('./world_page.js?v=20261221202710');
       const list = await loadZonePts(zz[0]), story = ((await storyOf(zz[1], zz[0])) || {})[p.id] || [];
       P.openPage(p, { host, zz, list, story, cName: cName(zz[1]), onOpen: x => showCard(x, zz), onJudge: null });
     };
@@ -1454,7 +1467,7 @@ async function toOldCard(map, f, p, cn, zn, force) {
   dispatchEvent(new Event('ws:fold'));   // 카드가 뜨면 폰 왼쪽 금색 판은 접음(카드 위를 덮던 것, 12-20)
   const { place, photos } = worldToOld(p, cn, zn, force);
   place.zid = f.zid;   // 좋은 시기 막대 = 지역 기록(data/clim/z-<zid>.json)
-  try { place.trip = (await import('./world_judge.js?v=20261221192338')).tripDate(); } catch { /* */ }   // 12-21 대표 '불가 띄워 놓고 왜 구경 가능': 사진 줄은 여행 날짜 판정 → 카드도 그 날짜 칸으로 열기
+  try { place.trip = (await import('./world_judge.js?v=20261221202710')).tripDate(); } catch { /* */ }   // 12-21 대표 '불가 띄워 놓고 왜 구경 가능': 사진 줄은 여행 날짜 판정 → 카드도 그 날짜 칸으로 열기
   const { extra, story } = worldExtra(p, await worldFacts(f.cc, f.zid, p.id));
   try { place.srcKinds = await worldSrcKinds(p); } catch { /* 칩 없이 */ }
   if (p.cs === 'city') place.approxCity = 1;   // 12-21 출처 종류 칩
@@ -1522,7 +1535,7 @@ export async function openWorldDetail(p, cn, zn, cc, zid) {
   try { place.srcKinds = await worldSrcKinds(p); } catch { /* 칩 없이 */ }
   if (p.cs === 'city') place.approxCity = 1;
   keepWorld(place, photos, extra, story);
-  try { const pm = await import('./placemedia.js?v=20261221192338'); await pm.addMedia(place.id, photos, extra); } catch { /* 사진 없이 */ }
+  try { const pm = await import('./placemedia.js?v=20261221202710'); await pm.addMedia(place.id, photos, extra); } catch { /* 사진 없이 */ }
   location.hash = `#/detail/${encodeURIComponent(place.id)}/${place.acts[0]}`;
   return true;
 }
