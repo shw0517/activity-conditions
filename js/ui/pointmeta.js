@@ -82,15 +82,34 @@ export function areaPolygon(p, props = {}) {
   return { type: 'Feature', geometry: { type: 'Polygon', coordinates: [ring] }, properties: { id: p.id, ...props } };
 }
 
-// 길찾기: 폰 지도 앱으로 넘긴다(키·비용 없음, 각 회사 공식 링크). 한국은 카카오·네이버·구글, 해외는 구글.
+// 길찾기: 폰 지도 앱으로 넘긴다(키·비용 없음, 각 회사 공식 링크). 한국은 카카오·네이버·구글, 해외는 구글. 12-22 대표: 애플 지도(아이폰·맥) + 고덕 지도(중국 사람용, 어느 나라든) 추가,
+// 폰에선 앱이 있으면 앱으로 바로(구글·애플·고덕은 링크가 알아서, 카카오·네이버는 앱 주소로 먼저 열고 1.5초 안에 안 넘어가면 웹 지도로)
+const NAV_L = { gd: { ko: '고덕 지도', en: 'Amap (Gaode)', es: 'Amap (Gaode)', ja: '高徳地図', zh: '高德地图' }, ap: { ko: '애플 지도', en: 'Apple Maps', es: 'Apple Maps', ja: 'Apple マップ', zh: '苹果地图' } };
+const navLang = () => (document.documentElement.lang || 'ko').slice(0, 2);
 export const navMenu = p => {
   if (!p || p.lat == null) return '';
-  const n = encodeURIComponent(String(p.name || '목적지').replace(/\s*\(.*?\)/g, '')), ll = `${p.lat},${p.lon}`;
-  const g = `<a href="https://www.google.com/maps/dir/?api=1&destination=${ll}" target="_blank" rel="noopener">구글 지도</a>`;
+  const nm = String(p.name || '목적지').replace(/\s*\(.*?\)/g, ''), n = encodeURIComponent(nm), ll = `${p.lat},${p.lon}`, L = navLang();
+  const a = (href, label, app) => `<a href="${href}" target="_blank" rel="noopener"${app ? ` data-app="${app}"` : ''}>${label}</a>`;
+  const g = a(`https://www.google.com/maps/dir/?api=1&destination=${ll}`, '구글 지도');
+  const ap = /iPhone|iPad|Macintosh/.test(navigator.userAgent) ? a(`https://maps.apple.com/?daddr=${ll}&q=${n}`, NAV_L.ap[L] || NAV_L.ap.en) : '';
+  const gd = a(`https://uri.amap.com/navigation?to=${p.lon},${p.lat},${n}&mode=car&coordinate=wgs84&callnative=1&src=getgonogo`, NAV_L.gd[L] || NAV_L.gd.en);
   const kr = p.region === '한국' || (p.lat > 33 && p.lat < 38.7 && p.lon > 124.5 && p.lon < 131.9);
-  const list = kr ? `<a href="https://map.kakao.com/link/to/${n},${ll}" target="_blank" rel="noopener">카카오맵</a><a href="https://map.naver.com/p/directions/-/${p.lon},${p.lat},${n},,/-/car" target="_blank" rel="noopener">네이버 지도</a>${g}` : g;
+  const head = kr ? a(`https://map.kakao.com/link/to/${n},${ll}`, '카카오맵', `kakaomap://route?ep=${ll}&by=CAR`) + a(`https://map.naver.com/p/directions/-/${p.lon},${p.lat},${n},,/-/car`, '네이버 지도', `nmap://route/car?dlat=${p.lat}&dlng=${p.lon}&dname=${n}&appname=getgonogo.com`) : '';
+  const list = L === 'zh' ? gd + head + g + ap : head + g + ap + gd;   // 중국어로 보면 고덕이 맨 위
   return `<details class="hs-nav pa-nav"><summary class="pa" aria-label="길찾기" title="길찾기"><i class="ph ph-navigation-arrow" aria-hidden="true"></i></summary><div>${list}</div></details>`;
 };
+// 카카오·네이버: 폰이면 앱 주소로 먼저, 앱이 없어 화면이 그대로면 웹 지도로
+if (typeof document !== 'undefined' && !window.__navApp) {
+  window.__navApp = true;
+  document.addEventListener('click', e => {
+    const el = e.target.closest?.('a[data-app]'); if (!el || !/Android|iPhone|iPad/.test(navigator.userAgent)) return;
+    e.preventDefault(); const web = el.href; let left = false;
+    const onHide = () => { if (document.hidden) left = true; };
+    document.addEventListener('visibilitychange', onHide);
+    location.href = el.dataset.app;
+    setTimeout(() => { document.removeEventListener('visibilitychange', onHide); if (!left && !document.hidden) location.href = web; }, 1500);
+  });
+}
 export const navLinks = p => navMenu(p) + shareBtn(p);
 // 장소 단추 묶음: 어디서나 같은 순서(즐겨찾기 → 알림 → 길찾기 → 공유). 내 것으로 만들기 둘, 가기, 남에게 주기 순.
 export const placeActs = (p, { fav = '', bell = '' } = {}) => (p && p.lat != null ? `<div class="pacts" role="group" aria-label="이 장소">${fav}${bell}${navMenu(p)}${shareBtn(p)}</div>` : '');
