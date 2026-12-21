@@ -1,7 +1,7 @@
 // 장소 페이지(12-20 대표 '장소 페이지도 만들어', 탭 = 소개 · 날씨 판정 · 가는 법). 카드의 '자세히 보기'로 열림, 지도 위에 덮어 뜨고 뒤로 가기·ESC·‹ 로 닫힘.
 // 주소 #/map/w/<장소id> — 뒤로 가기로 카드로 돌아감.
-import { thumb, KIND_COLOR } from './map.js?v=20261222013638';
-import * as W from './world_judge.js?v=20261222013638';
+import { thumb, KIND_COLOR } from './map.js?v=20261222041442';
+import * as W from './world_judge.js?v=20261222041442';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const KN = { water: '물', sky: '하늘', land: '산·땅', scene: '장면', sight: '명소' };
@@ -48,7 +48,7 @@ export function openPage(p, ctx) {
   const pg = document.createElement('div'); pg.className = 'wpg'; pg.setAttribute('role', 'dialog'); pg.setAttribute('aria-label', disp(p.n));
   const ph = p.ph || [], mon = new Date().getMonth() + 1, ms = new Set(p.m || []), dn = disp(p.n), zz = ctx.zz;
   pg.innerHTML = `<div class="in"><div class="top"><button type="button" class="bk">‹ ${esc(zz[2])}</button><button type="button" class="x" aria-label="닫기">×</button></div>
-${ph.length ? `<div class="gal">${ph.map((x, i) => `<figure><img ${i ? 'loading="lazy" ' : ''}src="${esc(thumb(x.u, 1280))}" data-o="${esc(x.u)}" alt="${esc(x.w || dn)}">${x.w && /[가-힣]/.test(x.w) ? `<figcaption>${esc(x.w.replace(/\s*\(?\d{3,5}\s*[x×]\s*\d{3,5}\)?/g, '').slice(0, 40))}</figcaption>` : ''}${ph.length > 1 ? `<span class="pn">${i + 1}/${ph.length}</span>` : ''}</figure>`).join('')}</div>` : ''}
+${ph.length ? `<div class="gal">${ph.map((x, i) => `<figure><img ${i ? 'loading="lazy" ' : ''}src="${esc(thumb(x.u, 1280))}" data-o="${esc(x.u)}" alt="${esc(x.w || dn)}">${(c => c && /[가-힣]/.test(c) ? `<figcaption>${esc(c.slice(0, 40))}</figcaption>` : '')((x.w || '').replace(/\s*\(?\d{3,5}\s*[x×]\s*\d{3,5}\)?/g, '').replace(/^[^:：]{0,20}[:：]\s*File:.*$/i, '').replace(/File:.*$/i, '').trim())}${ph.length > 1 ? `<span class="pn">${i + 1}/${ph.length}</span>` : ''}</figure>`).join('')}</div>` : ''}
 <div class="hd"><h1>${esc(dn)}</h1>${dn !== p.n ? `<div class="on">${esc(p.n)}</div>` : ''}
 <div class="k"><i style="background:${KIND_COLOR[p.g] || KIND_COLOR.sight}"></i>${esc(KN[p.g] || '')} · ${esc(ctx.cName)} ${esc(zz[2])}${p.sg || p.tz ? ` · ${esc(p.sg || p.tz)}` : ''}</div>
 ${p.l ? `<p class="wlead">${esc(p.l)}</p>` : ''}</div>
@@ -114,7 +114,7 @@ ${ctx.onJudge ? `<button type="button" class="old">${esc(ctx.onJudge.label)} 판
   near = p.lat != null ? near.filter(x => d2(x) != null && d2(x) < 50).sort((a, b) => d2(a) - d2(b)) : near.filter(x => (x.sg || x.tz) && (x.sg || x.tz) === (p.sg || p.tz));
   near = near.slice(0, 9);
   pg.querySelector('[data-p="c"]').innerHTML = `<section><h2>지도·길찾기</h2><div class="lk"><a href="${gdir}" target="_blank" rel="noopener">구글 지도 길찾기</a><a href="${gmap}" target="_blank" rel="noopener">구글 지도에서 보기</a><a href="${nmap}" target="_blank" rel="noopener">네이버 지도</a>${p.of ? `<a href="${esc(p.of)}" target="_blank" rel="noopener nofollow">공식 사이트</a>` : ''}</div>
-<p class="note">${p.lat != null ? `좌표 ${p.lat}, ${p.lon}` : '정확한 위치 확인 중 — 지도 앱에서 이름으로 찾아 주세요'} · ${esc(ctx.cName)} ${esc(zz[2])}${p.sg || p.tz ? ` · ${esc(p.sg || p.tz)}` : ''}</p>
+<p class="note">${p.lat != null ? `좌표 ${p.lat}, ${p.lon}` : '정확한 위치가 아직 없어요 — 지도 앱에서 이름으로 찾아 주세요'} · ${esc(ctx.cName)} ${esc(zz[2])}${p.sg || p.tz ? ` · ${esc(p.sg || p.tz)}` : ''}</p>
 ${near.length ? `<h2>${p.lat != null ? '근처' : '같은 곳'} 장소</h2><div class="nr">${near.map(x => `<button type="button" data-n="${x.id}"><img loading="lazy" src="${esc(thumb(x.ph[0].u, 330))}" alt=""><span>${esc(disp(x.n))}</span>${d2(x) != null ? `<small>${d2(x) < 1 ? '1km 안' : Math.round(d2(x)) + 'km'}</small>` : ''}</button>`).join('')}</div>` : ''}
 <h2>출처</h2><ul class="fx src">${p.src ? `<li><a href="${esc(p.src)}" target="_blank" rel="noopener nofollow">자료 출처</a></li>` : ''}${ph.map(x => `<li>사진 <a href="${esc(x.pg || x.u)}" target="_blank" rel="noopener nofollow">${esc(x.by || '작가 미상')}</a> · ${esc(x.lic || '')}</li>`).join('')}</ul>
 <p class="note">운영 시간·요금은 자주 바뀌어 싣지 않아요. 가기 전에 공식 사이트나 지도 앱에서 확인해 주세요.${p.ck ? ` 확인일 ${esc(p.ck)}` : ''}</p></section>`;

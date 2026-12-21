@@ -6095,3 +6095,135 @@ body.s5-st-full .ws-t { opacity: 0 !important; pointer-events: none; }   /* 판�
 .sb .sb-x { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 36px; height: 36px; border: 0; border-radius: 50%; background: transparent; color: var(--fg-3, var(--fg3)); font-size: 22px; line-height: 1; cursor: pointer; }
 .sb .sb-x[hidden] { display: none; }
 .sb .sb-x:hover { color: var(--fg); }
+
+/* 12-22 PC: 언어 메뉴(.lang-pick)가 '어디 가세요?' 판(.we, z31) 밑으로 깔리던 것 — 윗줄 메뉴가 열려 있을 땐 윗줄을 위로 */
+.h2-top:has(details[open]) { z-index: 60; }
+
+/* 12-22 뮤즈 검수: PC '어디 가세요?' 판 — 검색 결과 목록이 아래 날짜 줄 글자 밑으로 깔리던 것, 날짜 글이 지구본 글자와 겹쳐 안 읽히던 것 */
+.we .sb { z-index: 4; }
+.we .dtn { background: var(--glass); padding: 3px 10px; border-radius: 999px; }
+/* 12-22 대표 '검색창·날짜 하나로': 가운데 '어디 가세요?' 칸(+달력)이 보이는 동안 왼쪽 판의 검색칸·여행 날짜는 숨김. 폰은 그 칸이 아래 판 머리로 오므로 늘 숨김 */
+body.we-show .s5p .h2-search, body.we-show .s5p .h2-when-wrap { display: none; }
+@media (max-width: 759px) { .s5p .h2-search, .s5p .h2-when-wrap { display: none; } }
+/* 12-22 폰: 검색칸 옆 달력 단추·날짜 판(아래 판 머리 안) */
+.s5p .s5-where .sb .cal { color: var(--fg); background: var(--surface); border: 1px solid var(--line-strong); border-radius: 12px; box-shadow: none; padding: 0 12px; font-size: 14px; }
+.s5p .s5-where .sb .cal svg { position: static; opacity: .8; }
+.s5p .s5-where .calp { color: var(--fg); background: var(--surface); border-color: var(--line-strong); }
+.s5p .s5-where .calp .dd input { color-scheme: light dark; border-color: var(--line-strong); }
+.s5p .s5-where .calp .qk button { border-color: var(--line-strong); }
+.s5p .s5-where .calp .qk .ok { background: var(--fg); color: var(--bg); }
+/* 12-22 C안: 판정 밑 '이 판정에 확인한 것 N가지'(기본 접힘) */
+.vchk { margin: 8px 0 2px; border-top: 1px solid var(--line); padding-top: 8px; font-size: 13px; }
+.vchk > summary { display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: pointer; list-style: none; color: var(--fg-2); padding: 4px 0; }
+.vchk > summary::-webkit-details-marker { display: none; }
+.vchk > summary b { color: var(--fg); font-weight: 700; }
+.vchk > summary .cv { transition: transform .2s; }
+.vchk[open] > summary .cv { transform: rotate(180deg); }
+.vchk ul { list-style: none; margin: 6px 0 2px; padding: 0; display: grid; gap: 6px; }
+.vchk li { display: flex; gap: 8px; align-items: flex-start; line-height: 1.45; color: var(--fg-2); }
+.vchk li > i { flex: none; margin-top: 2px; opacity: .75; }
+.vchk li b { color: var(--fg); font-weight: 600; }
+.vchk .vv { color: var(--fg-3, var(--fg-2)); }
+.vd .vchk { margin: 6px 0 10px; border-top: 0; padding-top: 0; }
+/* 12-22: 폰 아래 판 머리의 달력 판은 위로 펼침(아래로 열면 탭 막대 밑에 가려짐) */
+@media (max-width:759px){ .s5p .s5-where .calp { top: auto; bottom: calc(100% + 6px); } }
+.s5p:has(.calp:not([hidden])) { z-index: 70; }   /* 12-22: 달력이 열려 있으면 아래 판을 '이번 달' 칸·말풍선 위로 */
+/* 12-22 피클 06: 폰 첫 화면 '이번 달' 칸이 지도 저작권 글(아래 오른쪽, 판 위 20px 줄)을 덮던 것 → 칸 아래 끝을 그 줄 위로 */
+@media (max-width:759px){ .h2 .ws-l { bottom: 224px; } }
+/* 12-22 피클 02: 목록 줄 이름·이유가 판정 배지에 밀려 'Arro…'처럼 잘리던 것 → 한 줄 자르기 대신 두 줄까지 */
+.s5-tx > b, .s5-tx > small, .s5-cc .s5-nm b { white-space: normal; overflow: hidden; text-overflow: clip; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow-wrap: anywhere; }
+/* 12-22 피클 02: 목록 줄에서 판정 배지·이유 칸이 넓어 이름 칸이 45px까지 줄던 것 → 판정은 이름 아래 줄로 */
+.s5-rows a:has(> .s5-end) { grid-template-columns: 52px minmax(0, 1fr); }
+.s5-rows a > .s5-end { grid-column: 2; justify-self: start; text-align: left; max-width: 100%; }
+.s5-rows a > .s5-th { grid-row: span 2; }
+/* 12-22 피클 04: 현장 지도 아래 단추 줄(지도 모양·3D·크게)과 저작권 글이 겹쳐 못 읽던 것 → 저작권 글을 단추 줄 위로 */
+.mapbox .maplibregl-ctrl-bottom-left, .mapbox .maplibregl-ctrl-bottom-right { bottom: 56px; }
+/* 12-22 피클 18: 현장 지도 켜기 뒤 몇 초 빈 화면 → 불러오는 중 글 */
+.mapbox .mb-wait { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; font-size: 14px; color: var(--sub); background: var(--surface); z-index: 1; }
+.jb.jb-in { background: var(--line, #8884) !important; color: var(--fg); }
+/* 12-22: 검색창·날짜를 한 줄로 합친 뒤 결과 판(.res)이 같은 줄 옆 칸으로 끼어 검색창이 0px로 찌그러지던 것 → 결과는 다음 줄 전체 폭 */
+.s5p .s5-where .sb { flex-wrap: wrap; }
+.s5p .s5-where .sb > .res { flex: 1 0 100%; order: 9; }
+/* 12-22: 검색에서 장소 카드를 열면(.h2 data-state=place) '이번 달 가장 빛나는 곳' 칸이 카드 위를 덮던 것 → 카드 열린 동안 숨김 */
+.h2[data-state="place"] .ws-l, .h2[data-state="place"] .ws-t { visibility: hidden; pointer-events: none; }
+
+/* 12-22 대표: 폰에서도 PC처럼 장소 판정 카드 = 왼쪽 접이식 칸(옆으로 밀거나 손잡이로 접기). 아래 판은 검색·목록 그대로 */
+@media (max-width: 759px) {
+  body.ws-world .h2[data-state="place"] .h2-sheet, body.ws-world .h2[data-state="flying"] .h2-sheet {
+    left: 8px; right: auto; width: min(64vw, 280px); top: calc(env(safe-area-inset-top) + 132px); bottom: var(--dockb, 180px) !important;
+    height: auto !important; max-height: none !important; border-radius: 12px; transform: none !important; transition: transform .25s ease, opacity .3s; }
+  body.ws-world .h2-sheet.dk-off { transform: translateX(calc(-100% - 12px)) !important; }
+  body.ws-world .h2-sheet .h2-grip { display: none; }
+  .dk-t { display: none !important; }
+  body.ws-world .h2[data-state="place"] .dk-t, body.ws-world .h2[data-state="flying"] .dk-t { display: block !important; }
+  body.wl-card .ws-t:not(.dk-t) { display: none; }
+  body.ws-world .h2[data-state="place"] .s5p, body.ws-world .h2[data-state="flying"] .s5p { display: flex !important; }
+  .s5p.s5-typing { transition: none; border-radius: 12px; }
+}
+@media (max-width: 759px) {
+  body.ws-world .h2-sheet > .a7bar { flex-wrap: wrap; row-gap: 8px; }
+  body.ws-world .h2-sheet > .a7bar > .info { flex: 1 0 100%; min-width: 0; }
+  body.ws-world .h2-sheet > .a7bar > .go { flex: 1; justify-content: center; }
+}
+.h2[data-state="place"] .ws-t.dk-t, .h2[data-state="flying"] .ws-t.dk-t { visibility: visible; pointer-events: auto; }
+@media (max-width: 759px) { body.ws-world .h2[data-state="place"] .h2-sheet, body.ws-world .h2[data-state="flying"] .h2-sheet { box-sizing: border-box; } }
+@media (max-width: 759px) { body.ws-world .h2[data-state="place"] .h2-sheet.dk-off, body.ws-world .h2[data-state="flying"] .h2-sheet.dk-off { transform: translateX(calc(-100% - 12px)) !important; } }
+@media (max-width: 759px) { body.ws-world .h2[data-state="place"] .h2-sheet .hs-t > .like-big { position: static; margin: 8px 0 2px; align-self: flex-start; width: max-content; } body.ws-world .h2[data-state="place"] .h2-sheet .hs-t > h2 { padding-right: 0; } }
+/* 12-22 대표 '왼쪽 카드가 확대된 것처럼 못생김 — 배열·폭은 PC를 따라가자': PC 카드처럼 위 한 줄(뒤로·단추·좋아요) + 종목 + 제목 + 지역, 크기는 줄이되 글자 12px 이상 */
+@media (max-width: 759px) {
+  body.ws-world .h2[data-state="place"] .h2-sheet, body.ws-world .h2[data-state="flying"] .h2-sheet { width: min(70vw, 300px); }
+  body.ws-world .h2[data-state="place"] .h2-sheet .h2-body { padding: 0 12px 12px; }
+  body.ws-world .h2[data-state="place"] .h2-sheet .hs-head { padding: 10px 12px 8px; margin: 0 -12px; }
+  body.ws-world .h2[data-state="place"] .h2-sheet .hs-back { width: 30px; height: 30px; top: 10px; left: 12px; border-radius: 8px; }
+  body.ws-world .h2[data-state="place"] .h2-sheet .hs-t .pacts { top: 0; right: 66px; gap: 4px; }
+  body.ws-world .h2[data-state="place"] .h2-sheet .hs-t .pacts button { width: 28px; height: 30px; border-radius: 8px; }
+  body.ws-world .h2[data-state="place"] .h2-sheet .hs-t .pacts button i, body.ws-world .h2[data-state="place"] .h2-sheet .hs-t .pacts button svg { width: 16px; height: 16px; font-size: 16px; }
+  body.ws-world .h2[data-state="place"] .h2-sheet .hs-t > .like-big { position: absolute; top: 0; right: 0; margin: 0; height: 30px; padding: 0 8px; gap: 4px; font-size: 12px; border-radius: 8px; width: auto; }
+  body.ws-world .h2[data-state="place"] .h2-sheet .hs-t > .like-big i, body.ws-world .h2[data-state="place"] .h2-sheet .hs-t > .like-big svg { width: 15px; height: 15px; font-size: 15px; }
+  body.ws-world .h2[data-state="place"] .h2-sheet .hs-t .eyebrow { height: auto; padding: 38px 0 0; font-size: 12px; }
+  body.ws-world .h2[data-state="place"] .h2-sheet .hs-t > h2 { font-size: 18px; line-height: 1.3; height: auto; margin: 2px 0 0; }
+  body.ws-world .h2[data-state="place"] .h2-sheet .hs-t > .sub { margin: 4px 0 0; gap: 4px 6px; flex-wrap: wrap; height: auto; }
+  body.ws-world .h2[data-state="place"] .h2-sheet .hs-t > .sub > * { height: 24px; }
+  body.ws-world .h2[data-state="place"] .h2-sheet .hs-tags { margin-top: 8px; gap: 4px; }
+  body.ws-world .h2[data-state="place"] .h2-sheet .hs-tags > * { height: 24px; padding: 0 8px; }
+  body.ws-world .h2[data-state="place"] .h2-sheet .hs-why { font-size: 13px; line-height: 1.55; margin-top: 8px; }
+  body.ws-world .h2[data-state="place"] .h2-sheet > .a7bar { padding: 8px 10px; row-gap: 6px; }
+  body.ws-world .h2[data-state="place"] .h2-sheet > .a7bar .info > *:first-child { font-size: 15px; }
+  body.ws-world .h2[data-state="place"] .h2-sheet > .a7bar .go { height: 34px; font-size: 13px; padding: 0 12px; }
+  body.ws-world .h2[data-state="place"] .h2-sheet > .a7bar .sqb { width: 34px; height: 34px; font-size: 16px; }
+}
+/* 12-22 대표: 태그는 한 줄(옆으로 밀기), 소개 글은 두 줄까지 + '소개 ›' 로 넘김 — 모든 언어 */
+.h2-sheet .hs-tags { flex-wrap: nowrap !important; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.h2-sheet .hs-tags::-webkit-scrollbar { display: none; }
+.h2-sheet .hs-tags > * { flex: none; white-space: nowrap; }
+.h2-sheet .hs-why { display: flex; align-items: flex-end; gap: 6px; }
+.h2-sheet .hs-why > span { flex: 1; min-width: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.h2-sheet .hs-why > a { flex: none; white-space: nowrap; }
+@media (max-width: 759px) {
+  body.ws-world .h2[data-state="place"] .h2-sheet .hs-tags > * { font-size: 12px; }
+  body.ws-world .h2[data-state="place"] .h2-sheet .hs-t > h2 { font-size: 17px; }
+  body.ws-world .h2[data-state="place"] .h2-sheet .hs-t > .sub, body.ws-world .h2[data-state="place"] .h2-sheet .hs-t > .sub > * { font-size: 12px; }
+  body.ws-world .h2[data-state="place"] .h2-sheet .hs-t > .sub > * { height: 22px; padding: 0 6px; }
+}
+/* 12-22 대표 2차: 카드 폭 조금 넓힘, 단추는 PC 비율 + 누를 수 있는 크기(32px), 공식·안내 자료 표시 작게 */
+@media (max-width: 759px) {
+  body.ws-world .h2[data-state="place"] .h2-sheet, body.ws-world .h2[data-state="flying"] .h2-sheet { width: min(76vw, 320px); }
+  body.ws-world .h2[data-state="place"] .h2-sheet .hs-back { width: 32px; height: 32px; }
+  body.ws-world .h2[data-state="place"] .h2-sheet .hs-t .pacts { right: 72px; gap: 4px; }
+  body.ws-world .h2[data-state="place"] .h2-sheet .hs-t .pacts button { width: 32px; height: 32px; }
+  body.ws-world .h2[data-state="place"] .h2-sheet .hs-t > .like-big { height: 32px; }
+  body.ws-world .h2[data-state="place"] .h2-sheet .hs-t .eyebrow { padding-top: 40px; }
+  body.ws-world .h2[data-state="place"] .h2-sheet .hs-t > .sub { align-items: center; }
+  body.ws-world .h2[data-state="place"] .h2-sheet .hs-t > .sub > * { height: 22px; padding: 0 6px; border-radius: 6px; gap: 3px; }
+  body.ws-world .h2[data-state="place"] .h2-sheet .hs-t > .sub > * i, body.ws-world .h2[data-state="place"] .h2-sheet .hs-t > .sub > * svg { width: 13px; height: 13px; font-size: 13px; }
+}
+/* 12-22 대표 3차: 좋아요는 하트만, 단추 5개 모양·크기 똑같이(길찾기 단추만 40px 이던 것) */
+@media (max-width: 759px) {
+  body.ws-world .h2[data-state="place"] .h2-sheet .hs-t > .like-big { width: 32px; padding: 0; justify-content: center; }
+  body.ws-world .h2[data-state="place"] .h2-sheet .hs-t > .like-big b { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  body.ws-world .h2[data-state="place"] .h2-sheet .hs-t > .like-big i { font-size: 16px; }
+  body.ws-world .h2[data-state="place"] .h2-sheet .hs-t .pacts { right: 36px; }
+  body.ws-world .h2[data-state="place"] .h2-sheet .hs-t .pacts > *, body.ws-world .h2[data-state="place"] .h2-sheet .hs-t .pacts > details > summary { width: 32px; height: 32px; min-width: 0; padding: 0; box-sizing: border-box; display: grid; place-items: center; border-radius: 8px; }
+  body.ws-world .h2[data-state="place"] .h2-sheet .hs-t .pacts > details { display: block; background: none; border: 0; }
+  body.ws-world .h2[data-state="place"] .h2-sheet .hs-t .pacts i { font-size: 16px; }
+}

@@ -67,8 +67,8 @@ ${p.l ? `<p class="lead">${esc(p.l)}</p>` : ''}
 ${closed ? `<p><b>지금 갈 수 없습니다.</b> ${esc(p.ac.why || '')}</p>` : ''}
 <dl>${rows.map(r => `<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>
 ${p.ph?.length ? `<h2>사진</h2><div class="ph">${p.ph.map(x => `<figure><img loading="lazy" src="${esc(x.u)}" alt="${esc(x.w || p.n)}"><figcaption>${esc(x.by || '')} · ${esc(x.lic || '')} · <a href="${esc(x.pg || x.u)}" rel="nofollow noopener">원본</a></figcaption></figure>`).join('')}</div>` : ''}
-${facts.length ? `<h2>알아 두면 좋은 것</h2><ul class="f">${facts.map(f => `<li>${esc(f.f)} ${f.u ? `<a class="src" href="${esc(f.u)}" rel="nofollow noopener">출처</a>` : ''}</li>`).join('')}</ul>` : ''}
-<h2>출처</h2><p class="src">${p.src ? `<a href="${esc(p.src)}" rel="nofollow noopener">${esc(p.src.slice(0, 80))}</a>` : '출처 확인 중'}${p.of ? ` · <a href="${esc(p.of)}" rel="nofollow noopener">공식 사이트</a>` : ''}${p.lat != null ? ` · 좌표 ${p.lat}, ${p.lon} (${esc(p.cs || '')})` : ' · 좌표는 지역 대표점'}</p>
+${facts.length ? `<h2>알아 두면 좋은 것</h2><ul class="f">${facts.map(f => `<li>${esc(f.f)} ${f.u ? `<a class="src" href="${esc(f.u)}" rel="nofollow noopener">근거</a>` : ''}</li>`).join('')}</ul>` : ''}
+<h2>출처</h2><p class="src">${p.src ? `<a href="${esc(p.src)}" rel="nofollow noopener">${esc(p.src.slice(0, 80))}</a>` : ''}${p.of ? ` · <a href="${esc(p.of)}" rel="nofollow noopener">공식 사이트</a>` : ''}${p.lat != null ? ` · 좌표 ${p.lat}, ${p.lon}` : ' · 좌표는 지역 대표점'}</p>
 <p class="note">운영 시간·가격은 자주 바뀌어 싣지 않습니다. 가기 전에 공식 사이트나 지도 앱에서 확인해 주세요.</p>`;
   return page(p.n, body, `https://gonogo.kr/w/${id}`);
 }

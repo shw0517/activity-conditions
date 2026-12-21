@@ -10,16 +10,15 @@ const rules = async () => { if (!_J) { try { const r = await fetch('/data/world/
 const ETC = { water_etc: 'outdoor_etc', sky_etc: 'outdoor_etc', land_etc: 'outdoor_etc', scene_etc: 'outdoor_etc', sight_etc: 'outdoor_etc', sightsee: 'outdoor_etc' };
 const subOf = p => ETC[p.a] || p.a || 'outdoor_etc';
 
-// 여행 날짜(첫 화면 '언제?'): 안 고르면 이번 주말 토요일(오늘이 토·일이면 오늘)
-export function tripDate() {
-  try { const v = localStorage.getItem('we:date'); if (v && v >= ymd(new Date())) return v; } catch { /* */ }
-  const d = new Date(), w = d.getDay(), late = d.getHours() >= 17;   // 그날 낮이 다 지났으면 다음 날부터
-  if (w === 0 && late) d.setDate(d.getDate() + 6);
-  else if (w === 6 && late) d.setDate(d.getDate() + 1);
-  else if (w !== 6 && w !== 0) d.setDate(d.getDate() + (6 - w));
-  return ymd(d);
+// 여행 날짜: 12-22 대표 결정 — 기본은 오늘, 고르는 곳은 검색칸 옆 달력 하나(하루·기간). 저장은 왼쪽 판과 같은 ac:trip { from, to }
+export function trip() {
+  const t0 = ymd(new Date());
+  try { const t = JSON.parse(localStorage.getItem('ac:trip')); if (t?.from && (t.to || t.from) >= t0) return { from: t.from < t0 ? t0 : t.from, to: t.to || t.from }; } catch { /* */ }
+  return { from: t0, to: t0 };
 }
-export function setTripDate(v) { try { localStorage.setItem('we:date', v || ''); } catch { /* */ } dispatchEvent(new CustomEvent('we:date', { detail: v })); }
+export function tripDate() { return trip().from; }
+export function setTrip(t) { try { t ? localStorage.setItem('ac:trip', JSON.stringify(t)) : localStorage.removeItem('ac:trip'); localStorage.removeItem('we:date'); } catch { /* */ } dispatchEvent(new CustomEvent('we:date', { detail: t?.from })); dispatchEvent(new CustomEvent('ac:trip', { detail: t })); }
+export function setTripDate(v) { setTrip(v ? { from: v, to: v } : null); }
 const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 export const dateLabel = s => { const d = new Date(s + 'T12:00'); return `${d.getMonth() + 1}/${d.getDate()}(${'일월화수목금토'[d.getDay()]})`; };
 const daysAhead = s => Math.round((new Date(s + 'T12:00') - new Date(ymd(new Date()) + 'T12:00')) / 864e5);
@@ -69,8 +68,8 @@ const _fc = new Map();
 async function forecast(lat, lon, sea = false) {
   const k = `${lat.toFixed(2)},${lon.toFixed(2)},${sea ? 's' : 'l'}`;
   if (!_fc.has(k)) _fc.set(k, (async () => {
-    const { fetchConditions } = await import('../sources/gonogo.js?v=20261222013638');
-    const { derive } = await import('../engine/engine.js?v=20261222013638');
+    const { fetchConditions } = await import('../sources/gonogo.js?v=20261222041442');
+    const { derive } = await import('../engine/engine.js?v=20261222041442');
     const w = await fetchConditions({ lat, lon, sea, custom: true, world: true });   // custom: 등록 장소 id 로 먼저 묻지 않고 바로 지점으로
     derive(w);   // rain48·dewSpread(예전 종목 관문이 씀)
     const off = (w.offset || 0) * 1000, V = w.v || {};
@@ -335,7 +334,7 @@ function oldReason(it, x) {
 }
 async function judgeOld(p, dateStr, sub, rule, zid) {
   const id = OLD[sub];
-  const [{ activityById }, { evaluateHour }] = await Promise.all([import('../activities/index.js?v=20261222013638'), import('../engine/engine.js?v=20261222013638')]);
+  const [{ activityById }, { evaluateHour }] = await Promise.all([import('../activities/index.js?v=20261222041442'), import('../engine/engine.js?v=20261222041442')]);
   const act = activityById(id); if (!act) return null;
   const want = OLD_SEA[id];
   const fc = await forecast(p.lat, p.lon, !!want); if (!fc?.raw) return { level: '', text: '날씨를 못 불러왔어요', date: dateStr, nodata: 1 };
@@ -394,11 +393,11 @@ async function judgeIndoor(p, dateStr) {
 // 지난 5년 기록 판정(평년): data/clim/z-<zid>.json(tools/clim_zone.py) 의 종목별 반달 24칸 '갈 만했던 날 %'.
 // 기록만으로는 위험을 못 알아서 '불가'는 내지 않는다(대표 결정 ②: 불가는 진짜 위험할 때만).
 const _zc = new Map();
-const zoneClim = zid => { if (!_zc.has(zid)) _zc.set(zid, import('../engine/wpack.js?v=20261222013638').then(m => m.zoneClimRec(zid))); return _zc.get(zid); };   // 나라 묶음(tools/pack_world.py)
+const zoneClim = zid => { if (!_zc.has(zid)) _zc.set(zid, import('../engine/wpack.js?v=20261222041442').then(m => m.zoneClimRec(zid))); return _zc.get(zid); };   // 나라 묶음(tools/pack_world.py)
 async function climPct(p, dateStr, zid) {
   if (!zid) return null;
   const z = await zoneClim(zid); if (!z?.a) return null;
-  const { SUB_ACT } = await import('../activities/scenic.js?v=20261222013638');
+  const { SUB_ACT } = await import('../activities/scenic.js?v=20261222041442');
   const act = SUB_ACT[p.a] || 'sightsee', d = new Date(dateStr + 'T12:00'), k = d.getMonth() * 2 + (d.getDate() <= 15 ? 0 : 1);
   const v = (z.a[act] || z.a.sightsee)?.b?.[k];   // experience(체험)는 기록이 없어 야외 구경 기록을 씀(기준 같음)
   return v == null ? null : v;
@@ -431,7 +430,7 @@ export async function judgePlace(p, dateStr = tripDate(), zid = p.zid) {
     if (c) return c;
     return { level: '', text: `${dateLabel(dateStr)} 예보 전 · 16일 전부터 판정${(p.m || []).length ? ` · 보통 ${p.m.join('·')}월이 좋은 시기` : ''}`, date: dateStr, nodata: 1 };
   }
-  if (p.lat == null) return { level: '', text: '정확한 위치 확인 중 · 날씨 판정 전', date: dateStr, nodata: 1 };
+  if (p.lat == null) return { level: '', text: '정확한 위치가 없어 날씨 판정을 못 해요', date: dateStr, nodata: 1 };
   if (OLD[sub]) return judgeOld(p, dateStr, sub, rule, zid);
   const S = SPEC[sub] || SPEC.outdoor_etc;
   const fc0 = await forecast(p.lat, p.lon, !!S.sea); if (!fc0?.hourly) return { level: '', text: '날씨를 못 불러왔어요', date: dateStr, nodata: 1 };
@@ -468,9 +467,10 @@ export async function judgeMany(list, dateStr = tripDate(), zid) {
   const J = await rules(), out = {};
   const inhOf = p => J[subOf(p)]?.inh || 'outdoor';
   if (daysAhead(dateStr) > 15) {   // 평년: 같은 지역이면 종목별로 한 값
-    for (const p of list) { if (inhOf(p) === 'indoor') continue; const c = await climLevel(p, dateStr, zid || p.zid); if (c) out[p.id] = c.level; }
+    for (const p of list) { if (inhOf(p) === 'indoor') { out[p.id] = '실내'; continue; } const c = await climLevel(p, dateStr, zid || p.zid); if (c) out[p.id] = c.level; }
     return out;
   }
+  for (const p of list) if (inhOf(p) === 'indoor') out[p.id] = '실내';   // 12-22 뮤즈 '미래박물관은 판정 없이 12월만': 빈칸 대신 '실내' 표시
   const pts = list.filter(p => p.lat != null && inhOf(p) !== 'indoor').slice(0, 30);
   await Promise.all(pts.map(async p => { try { const j = await judgePlace(p, dateStr, zid || p.zid); if (j?.level) out[p.id] = j.level; } catch { /* 표시 없이 */ } }));
   return out;

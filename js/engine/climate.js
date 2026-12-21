@@ -39,7 +39,7 @@ export const band = v => (v == null ? 'na' : v >= 70 ? 'good' : v >= 45 ? 'mid' 
 export const BAND_WORD = { good: '좋은 시기', mid: '보통', low: '아쉬운 시기', na: '자료 없음' };
 // 여행 날짜(지구본에서 고른 것): { from: 'YYYY-MM-DD', to } · 저장 키 ac:trip
 export const getTrip = () => { try { const t = JSON.parse(localStorage.getItem('ac:trip')); return t?.from ? t : null; } catch { return null; } };
-export const setTrip = t => { try { t ? localStorage.setItem('ac:trip', JSON.stringify(t)) : localStorage.removeItem('ac:trip'); } catch { /* */ } };
+export const setTrip = t => { try { t ? localStorage.setItem('ac:trip', JSON.stringify(t)) : localStorage.removeItem('ac:trip'); localStorage.removeItem('we:date'); } catch { /* */ } dispatchEvent(new CustomEvent('we:date', { detail: t?.from })); dispatchEvent(new CustomEvent('ac:trip', { detail: t })); };   // 12-22: 날짜 고르는 곳이 하나라 판정 쪽(world_judge)도 같이 새로
 export const daysUntil = s => Math.round((new Date(s + 'T00:00') - new Date(new Date().toDateString())) / 864e5);
 export const md = s => { const d = new Date(s + 'T00:00'); return `${d.getMonth() + 1}/${d.getDate()}`; };
 /* 12-17(피드백: 2027년 3월로 골랐는데 단추엔 '3/10'만): 올해가 아니면 앞에 연도(2027/3/10~3/14). 언어와 상관없이 읽히게 숫자만 */

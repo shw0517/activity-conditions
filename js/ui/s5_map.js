@@ -4,13 +4,13 @@
 //  PC: 왼쪽 떠 있는 판(검색 → 제목·여행 날짜 → 종목 → 오늘 좋은 곳 → 최근 본 곳 → 범례) + 판 접기. 점을 누르면 판 자리에 7안 카드
 // 지구본 화면(home.js)의 검색칸·여행 날짜·제목·종목 칩은 새로 만들지 않고 그 요소를 판 안으로 옮긴다(동작·저장·번역은 그대로).
 // '오늘 좋은 곳'은 지금 고른 종목(앞에서 3개까지)마다 4곳만 판정한다(찜 목록 → 마지막으로 본 곳 → 최근 본 곳 → 등록 장소 순).
-import { activityById } from '../activities/index.js?v=20261222013638';
-import { mediaOf } from './placemedia.js?v=20261222013638';
-import { verdictText, VC, quickV } from './a7.js?v=20261222013638';
-import { actsButton, wireActs, picked, easyOn, noneOn } from './world_acts.js?v=20261222013638';
-import { judgePlace, tripDate, dateLabel } from './world_judge.js?v=20261222013638';
-import { pickCands, judgeArg } from './world_cands.js?v=20261222013638';
-import { thumb } from './map.js?v=20261222013638';
+import { activityById } from '../activities/index.js?v=20261222041442';
+import { mediaOf } from './placemedia.js?v=20261222041442';
+import { verdictText, VC, quickV } from './a7.js?v=20261222041442';
+import { actsButton, wireActs, picked, easyOn, noneOn } from './world_acts.js?v=20261222041442';
+import { judgePlace, tripDate, dateLabel } from './world_judge.js?v=20261222041442';
+import { pickCands, judgeArg } from './world_cands.js?v=20261222041442';
+import { thumb } from './map.js?v=20261222041442';
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ico = n => `<i class="ph ph-${n}" aria-hidden="true"></i>`;
@@ -146,6 +146,24 @@ export function mountS5Map(c) {
   grip.addEventListener('click', e => { if (e.detail === 0 || sdMoved) { e.preventDefault(); return; } setStage(STAGES[(STAGES.indexOf(pnl.dataset.s) + 1) % 3]); });   // 손잡이를 톡 누르면 다음 단계
   grip.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setStage(STAGES[(STAGES.indexOf(pnl.dataset.s) + 1) % 3]); } });
   $('#h2q')?.addEventListener('focus', () => { if (!W() && pnl.dataset.s !== 'full') setStage('full'); });
+  addEventListener('s5:peek', () => { if (!W() && pnl.dataset.s !== 'peek' && document.activeElement?.id !== 'h2q') setStage('peek'); });   // 폰에서 장소 카드가 왼쪽 칸에 열리면 아래 판은 검색 줄만
+  // 12-22 대표 '폰에서 검색하면 키보드 때문에 검색창이 위로 떠서 뭘 치는지 안 보임': iOS 는 키보드가 올라오면 화면을 위로 밀어 판 윗부분(검색창)이 화면 밖으로 나감.
+  // 입력 중에는 판을 '키보드 위에 실제로 보이는 영역'(visualViewport)에 딱 맞춰 둠 — 검색창은 늘 판 맨 위, 결과는 그 아래에서 스크롤
+  const vv = window.visualViewport;
+  if (vv) {
+    let typing = false;
+    const fit = () => {
+      if (!typing || W()) return;
+      pnl.style.top = Math.round(vv.offsetTop + 8) + 'px';
+      pnl.style.bottom = Math.max(0, Math.round(innerHeight - vv.offsetTop - vv.height)) + 'px';
+      pnl.style.paddingBottom = '0px';
+      pnl.classList.add('s5-typing');
+    };
+    const unfit = () => { typing = false; pnl.style.top = pnl.style.bottom = pnl.style.paddingBottom = ''; pnl.classList.remove('s5-typing'); };
+    $('#h2q')?.addEventListener('focus', () => { if (W()) return; typing = true; fit(); setTimeout(fit, 120); setTimeout(fit, 400); });
+    $('#h2q')?.addEventListener('blur', () => setTimeout(() => { if (document.activeElement?.id !== 'h2q') unfit(); }, 150));
+    vv.addEventListener('resize', fit); vv.addEventListener('scroll', fit);
+  }
   P('[data-s5acts]').onclick = e => { e.preventDefault(); setStage('full'); setTimeout(() => { sbody.scrollTop = P('.s5-fsec').offsetTop - 8; }, 280); };
 
   // ---------- PC 판 접기 ----------

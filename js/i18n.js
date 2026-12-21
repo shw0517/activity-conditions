@@ -34,8 +34,11 @@
   const compile = ([ko, t]) => {
     const parts = ko.split(/\{(\d+)\}/), order = []; let re = '^';
     parts.forEach((s, k) => { if (k % 2) { re += '([\\s\\S]*?)'; order.push(+s); } else re += esc(s); });   // 빈 값도 허용({0}{1} 처럼 붙은 자리)
-    return { re: new RegExp(re + '$'), order, t };
+    return { re: new RegExp(re + '$'), order, t, mon: new Set([...ko.matchAll(/\{(\d+)\}월/g)].map(m => +m[1])) };
   };
+  // 12-22 뮤즈 검수 '22 de 12': 영어·스페인어는 'n월' 자리의 숫자를 달 이름으로
+  const MN = { en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], es: ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'] }[L];
+  const mname = v => (MN && /^\d{1,2}$/.test(String(v).trim()) && +v >= 1 && +v <= 12) ? MN[+v - 1] : v;
   const WD = '일월화수목금토';
   // 요일은 번역 사전(X)에 두지 않는다: 사전에서 '월'이 '달(Month/mes)'로, '일'이 'Day'로 섞여 있었음
   const WDX = { en: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], ja: ['日', '月', '火', '水', '木', '金', '土'], zh: ['周日', '周一', '周二', '周三', '周四', '周五', '周六'], es: ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'] }[L];
@@ -59,13 +62,13 @@
     }
     if (out == null) for (const p of P) {
       const m = k.match(p.re); if (!m) continue;
-      let t = p.t; p.order.forEach((n, i) => { t = t.split(`{${n}}`).join(tr(m[i + 1], false)); });
+      let t = p.t; p.order.forEach((n, i) => { t = t.split(`{${n}}`).join(p.mon.has(n) ? mname(m[i + 1]) : tr(m[i + 1], false)); });
       if (HANG.test(t)) continue;   // 끼운 값이 번역 안 되면 반쪽 번역이 되므로 버린다
       out = t; break;
     }
     if (out == null && /\d/.test(k)) {   // 숫자만 다른 글(돌풍 10.2m/s): 숫자 자리 틀로
       const nums = []; const key = k.replace(/-?\d+(?:[.,:]\d+)*/g, d => `{${nums.push(d) - 1}}`);
-      const t = X[key]; if (t != null) out = t.replace(/\{(\d+)\}/g, (_, i) => nums[+i] ?? '');
+      const t = X[key]; if (t != null) out = t.replace(/\{(\d+)\}/g, (_, i) => (key.includes(`{${i}}월`) ? mname(nums[+i]) : nums[+i]) ?? '');
     }
     if (out == null) {   /* 6차: 앞뒤 기호를 뗀 가운데 글을 틀·숫자 규칙까지 다 써서 다시('· 돌풍 9.8m/s', '(약 1.5km)', '15일 ›') */
       const m = k.match(/^([\s·,:;/()\-–~›]*)([\s\S]*?)([\s·,:;/()\-–~.›]*)$/);
@@ -97,6 +100,7 @@
     }
     if (out == null) { if (top) missing.add(k.replace(/-?\d+(?:[.,:]\d+)*/g, d => `\u0001${d}\u0002`)); out = k; }
     if (out !== k) out = one(out);
+    if (out !== k) out = out.replace(/^([^\s].{2,}?)\s+\(?\1\)?$/, '$1');   // 12-22 피클 19: '둬이수 다랑논 (Duoyishu Terraces)' → 'Duoyishu Terraces Duoyishu Terraces' 처럼 겹친 이름은 하나만
     const r = lead + out + tail; if (top) cache.set(s, r); return r;
   }
   window.__tr = tr;
