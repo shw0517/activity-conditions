@@ -3,7 +3,7 @@
 // 두 칸 다 바깥으로 밀거나 손잡이를 누르면 숨고, 손잡이를 누르면 다시 나온다(가장자리에서 끌어오기는 폰 뒤로 가기와 부딪쳐서 안 씀).
 // 오른쪽 칸 버튼은 원래 버튼(.h2-tools 안, 종 버튼)을 그대로 눌러 주는 것 — 기능을 새로 만들거나 없애지 않음.
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-import { thumb } from './map.js?v=20261222041442';
+import { thumb } from './map.js?v=20261222042347';
 const ico = n => `<i class="ph ph-${n}" aria-hidden="true"></i>`;
 
 // 장소 이름 보이기: 한글 이름이 있으면 한글 부분만, 없으면 영어 부분만('단정학 습지보호구 (盐城…)' → '단정학 습지보호구')
@@ -32,9 +32,9 @@ export async function mountWorldSides(root, map) {
 .ws-l .cap{display:block;padding:5px 8px 7px}.ws-l .zn{display:block;font-size:13px;font-weight:600;line-height:1.3}.ws-l .zc{display:block;font-size:12px;opacity:.75}
 .ws-l .wsr{display:flex!important;gap:8px;align-items:center;padding:4px}.ws-l .wsr img{width:44px;height:44px;aspect-ratio:auto;border-radius:6px;flex:none}.ws-l .wsr .cap{padding:0;min-width:0}.ws-l .wsr .zn,.ws-l .wsr .zc{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ws-l .gd{position:absolute;top:6px;left:6px;width:8px;height:8px;border-radius:50%;background:#e0a526;border:2px solid #fff}
-.ws-t{position:absolute;z-index:31;left:0;width:20px;height:72px;border:0;padding:0;background:none;color:var(--fg,#ececec);cursor:pointer;transition:left .25s ease,opacity .15s;filter:drop-shadow(2px 2px 6px rgba(0,0,0,.3))}
-.ws-t svg{position:absolute;inset:0;width:100%;height:100%}.ws-t path{fill:var(--surface,#1f1f1f)}
-.ws-t span{position:relative;font-size:13px;line-height:72px;display:block;text-align:center;padding-right:4px}`;
+.ws-t{position:absolute;z-index:31;left:0;width:26px;height:88px;border:0;padding:0;background:none;color:var(--fg,#ececec);cursor:pointer;transition:left .25s ease,opacity .15s;filter:drop-shadow(2px 2px 6px rgba(0,0,0,.3))}
+.ws-t svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.ws-t path{fill:var(--surface,#1f1f1f)}.ws-t path.ol{fill:none;stroke:rgba(127,127,127,.55);stroke-width:1;vector-effect:non-scaling-stroke}
+.ws-t span{position:absolute;top:50%;left:2px;width:20px;height:20px;margin-top:-10px;border-radius:50%;background:var(--fg,#ececec);color:var(--surface,#1f1f1f);font-size:16px;font-weight:800;line-height:19px;text-align:center}`;
   root.appendChild(st);
 
   const L = document.createElement('aside'); L.className = 'ws-l'; L.setAttribute('aria-label', '이번 달 가장 빛나는 곳');
@@ -57,7 +57,7 @@ export async function mountWorldSides(root, map) {
 
   // 손잡이: 네모가 아니라 가장자리에서 부드럽게 부풀어 나온 사다리꼴(대표 12-20)
   const tL = document.createElement('button'); tL.className = 'ws-t'; tL.type = 'button'; tL.setAttribute('aria-label', '이번 달 가장 빛나는 곳 칸 열고 닫기');
-  tL.innerHTML = '<svg viewBox="0 0 20 72" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 C0 10 20 12 20 22 L20 50 C20 60 0 62 0 72 Z"/></svg><span>‹</span>';
+  tL.innerHTML = '<svg viewBox="0 0 26 88" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 C0 12 26 14 26 27 L26 61 C26 74 0 76 0 88 Z"/><path class="ol" d="M0 0 C0 12 26 14 26 27 L26 61 C26 74 0 76 0 88"/></svg><span>‹</span>';
   root.append(L, tL);
 
   tL.style.opacity = '0';   // 자리 잡기 전(맨 위에 잠깐 보였다가 툭 내려오던 것) 숨김
@@ -70,7 +70,7 @@ export async function mountWorldSides(root, map) {
     const sTop = sh ? sh.getBoundingClientRect().top - r.top : r.height - 180;
     L.style.bottom = Math.max(12, r.height - sTop + 10) + 'px';
     const lr = L.getBoundingClientRect();
-    tL.style.top = (lr.top - r.top + lr.height / 2 - 36) + 'px';
+    tL.style.top = (lr.top - r.top + lr.height / 2 - 44) + 'px';
     const first = tL.style.opacity !== '1';   // 처음 자리 잡을 땐 미끄러지지 않고 그 자리에 바로(12-22 재보니 왼쪽 끝에서 195px 미끄러져 0.2초 늦게 도착)
     if (first) tL.style.transition = 'none';
     tL.style.left = L.classList.contains('off') ? '0px' : (8 + L.offsetWidth - 2) + 'px';   // 12-22 대표 '버튼이 늦게 툭 튀어나옴': 칸이 움직이는 중의 자리 말고 도착할 자리로 같이 움직임
@@ -81,9 +81,22 @@ export async function mountWorldSides(root, map) {
   const setL = (off, byUser) => { L.classList.toggle('off', off); tL.querySelector('span').textContent = off ? '›' : '‹'; if (byUser) { userOff = off; try { localStorage.setItem('ac:wsl-off', off ? '1' : '0'); } catch { /* 저장 못 함 */ } } place(); setTimeout(place, 280); };
   let openIn = false;   // 나라·지역 안에서 손잡이로 연 상태(나라·지역 안에선 처음엔 닫힌 채 — 지도를 가리지 않게)
   tL.onclick = () => { const off = !L.classList.contains('off'); if (!off) fill(); if (document.body.classList.contains('wl-on')) openIn = !off; setL(off, !document.body.classList.contains('wl-on')); };
-  let x0 = null;   // 칸을 왼쪽으로 밀면 숨김(칸 안에서 시작한 몸짓만 — 가장자리 뒤로 가기와 안 부딪침)
-  L.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
-  L.addEventListener('touchend', e => { if (x0 != null && x0 - e.changedTouches[0].clientX > 40) setL(true, true); x0 = null; }, { passive: true });
+  // 칸을 왼쪽으로 밀면 손가락을 따라 밀려 나가고, 놓을 때 3분의 1 넘게 밀었거나 빠르게 튕겼으면 접힘, 아니면 제자리(12-22 대표)
+  let sw = null;
+  L.addEventListener('touchstart', e => { sw = (e.touches.length === 1 && !L.classList.contains('off')) ? { x: e.touches[0].clientX, y: e.touches[0].clientY, t: performance.now(), on: false, dx: 0 } : null; }, { passive: true });
+  L.addEventListener('touchmove', e => { if (!sw) return; const dx = e.touches[0].clientX - sw.x, dy = e.touches[0].clientY - sw.y;
+    if (!sw.on) { if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { sw = null; return; } if (dx > -8) return; sw.on = true; L.style.transition = 'none'; tL.style.transition = 'none'; }
+    sw.dx = Math.min(0, dx); L.style.transform = `translateX(${sw.dx}px)`; tL.style.left = (8 + L.offsetWidth - 2 + sw.dx) + 'px'; }, { passive: true });
+  const swEnd = () => { const d = sw; sw = null; if (!d?.on) return; const v = d.dx / Math.max(1, performance.now() - d.t);
+    L.style.transition = ''; tL.style.transition = ''; L.style.transform = '';
+    if (-d.dx > L.offsetWidth * 0.33 || v < -0.5) setL(true, true); else { tL.style.left = (8 + L.offsetWidth - 2) + 'px'; place(); } };
+  L.addEventListener('touchend', swEnd, { passive: true }); L.addEventListener('touchcancel', swEnd, { passive: true });
+  // 손잡이를 잡고 밀어도 열고 닫힘(오른쪽 = 열기, 왼쪽 = 닫기)
+  let hx = null;
+  tL.addEventListener('touchstart', e => { hx = e.touches[0].clientX; }, { passive: true });
+  tL.addEventListener('touchend', e => { if (hx == null) return; const dx = e.changedTouches[0].clientX - hx; hx = null; const off = L.classList.contains('off');
+    if (dx > 24 && off) { fill(); if (document.body.classList.contains('wl-on')) openIn = true; setL(false, !document.body.classList.contains('wl-on')); }
+    else if (dx < -24 && !off) { if (document.body.classList.contains('wl-on')) openIn = false; setL(true, !document.body.classList.contains('wl-on')); } }, { passive: true });
 
   // 아래 검색판을 위로 올리면(반·전체) 칸은 저절로 접히고, 다시 내리면 원래대로(대표 12-20)
   const pnl = document.querySelector('.s5p');

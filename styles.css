@@ -6227,3 +6227,8 @@ body.we-show .s5p .h2-search, body.we-show .s5p .h2-when-wrap { display: none; }
   body.ws-world .h2[data-state="place"] .h2-sheet .hs-t .pacts > details { display: block; background: none; border: 0; }
   body.ws-world .h2[data-state="place"] .h2-sheet .hs-t .pacts i { font-size: 16px; }
 }
+/* 12-22 대표: 왼쪽 카드도 옆으로 밀어 접기(손가락 따라), 태그 줄은 옆으로 밀기 그대로 */
+@media (max-width: 759px) {
+  body.ws-world .h2[data-state="place"] .h2-sheet { touch-action: pan-y; }
+  body.ws-world .h2[data-state="place"] .h2-sheet .hs-tags { touch-action: pan-x; }
+}

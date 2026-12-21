@@ -1,27 +1,27 @@
 // 첫 화면: 지구본에서 장소를 고르고(찍기·지명·주소·좌표) → 확대 전환 → 판정 카드 → 자세히 보기.
 // 지도 스타일은 하나(positron)를 쓰고 다크는 색만 바꾼다(라이트·다크에서 글씨 배치가 같다).
-import * as TR from './trips.js?v=20261222041442';
-import { wireMapI18n } from './map_i18n.js?v=20261222041442';
-import { placeHit, placeTime, searchHit } from '../stats.js?v=20261222041442';
-import { placeMatch, regionMatch } from '../searchkey.js?v=20261222041442';
-import { notifyHtml, wireNotify, bellBtn, wantLine, alertHintOnce } from './notify.js?v=20261222041442';
-import { dayWx, wxCell, extCells } from '../engine/wx.js?v=20261222041442';
-import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261222041442';
-import { SKILLS, skillOf, setSkill, skillInfo, criteriaRows } from '../engine/skill.js?v=20261222041442';
-import { ACT_COLOR, MULTI_COLOR, tileWait, fixBorder, addWorldZones, worldOn } from './map.js?v=20261222041442';
-import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261222041442';
-import { mediaOf, photoStrip, wirePhotos, askHtml, wireAsk } from './placemedia.js?v=20261222041442';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261222041442';
-import { startTour } from './tour.js?v=20261222041442';
-import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays, monthSay } from '../engine/climate.js?v=20261222041442';
-import { metaPills, statusBanner, noJudge, inNogo, lockOf, areaPolygon, placeActs, coordPop } from './pointmeta.js?v=20261222041442';
-import { likeBig, wireLike } from './like.js?v=20261222041442';
-import { cardReviews } from './together.js?v=20261222041442';
-import { mountAdvisory } from './advisory.js?v=20261222041442';
-import { nearOf, kmText, safetyGlobe, sfHit, sfOpen } from './safety.js?v=20261222041442';
-import { mountS5Map } from './s5_map.js?v=20261222041442';
-import { vword as a7Vw, quickV } from './a7.js?v=20261222041442';   /* 6차 perf */
-import { verdictCore as a7Verdict, checkFold as a7Check, bestLine as a7Best, modelLine as a7Model, vbLab as a7Lab, weekHtml as a7Week, gates2Html as a7Gates, whenText as a7When, verdictText as a7Word, VC as A7VC, photosPhone as a7Photos, photosGrid as a7Grid, wireSlides as a7Slides, qrPop as a7QrPop, wireQr as a7Qr, CROSS as A7CROSS } from './a7.js?v=20261222041442';
+import * as TR from './trips.js?v=20261222042347';
+import { wireMapI18n } from './map_i18n.js?v=20261222042347';
+import { placeHit, placeTime, searchHit } from '../stats.js?v=20261222042347';
+import { placeMatch, regionMatch } from '../searchkey.js?v=20261222042347';
+import { notifyHtml, wireNotify, bellBtn, wantLine, alertHintOnce } from './notify.js?v=20261222042347';
+import { dayWx, wxCell, extCells } from '../engine/wx.js?v=20261222042347';
+import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261222042347';
+import { SKILLS, skillOf, setSkill, skillInfo, criteriaRows } from '../engine/skill.js?v=20261222042347';
+import { ACT_COLOR, MULTI_COLOR, tileWait, fixBorder, addWorldZones, worldOn } from './map.js?v=20261222042347';
+import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261222042347';
+import { mediaOf, photoStrip, wirePhotos, askHtml, wireAsk } from './placemedia.js?v=20261222042347';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261222042347';
+import { startTour } from './tour.js?v=20261222042347';
+import { climOf, sstOf, months, rangePct, band, BAND_WORD, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays, monthSay } from '../engine/climate.js?v=20261222042347';
+import { metaPills, statusBanner, noJudge, inNogo, lockOf, areaPolygon, placeActs, coordPop } from './pointmeta.js?v=20261222042347';
+import { likeBig, wireLike } from './like.js?v=20261222042347';
+import { cardReviews } from './together.js?v=20261222042347';
+import { mountAdvisory } from './advisory.js?v=20261222042347';
+import { nearOf, kmText, safetyGlobe, sfHit, sfOpen } from './safety.js?v=20261222042347';
+import { mountS5Map } from './s5_map.js?v=20261222042347';
+import { vword as a7Vw, quickV } from './a7.js?v=20261222042347';   /* 6차 perf */
+import { verdictCore as a7Verdict, checkFold as a7Check, bestLine as a7Best, modelLine as a7Model, vbLab as a7Lab, weekHtml as a7Week, gates2Html as a7Gates, whenText as a7When, verdictText as a7Word, VC as A7VC, photosPhone as a7Photos, photosGrid as a7Grid, wireSlides as a7Slides, qrPop as a7QrPop, wireQr as a7Qr, CROSS as A7CROSS } from './a7.js?v=20261222042347';
 
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
@@ -438,7 +438,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     map.on('style.load', () => {
       try { map.setProjection(worldOn() ? { type: ['interpolate', ['linear'], ['zoom'], 3.6, 'vertical-perspective', 5.2, 'mercator'] } : { type: 'globe' }); } catch { try { map.setProjection({ type: 'globe' }); } catch { /* 평면 */ } }   // 새 지도: 나라·지역 높이부터는 평면(곡면 때문에 지역이 누워 보이던 것, 12-20)
       paint(map, dark());
-      if (worldOn()) { addWorldZones(map, !dark()).catch(e => console.warn('world layer', e)); import('./world_home.js?v=20261222041442').then(m => { m.mountWorldSides(map.getContainer().parentElement, map); setTimeout(() => m.mountWorldSheet(map.getContainer().parentElement, map), 800); }).catch(e => console.warn('world sides', e)); import('./world_entry.js?v=20261222041442').then(m => m.mountEntry(map.getContainer().parentElement, map)).catch(e => console.warn('world entry', e));   /* 첫 화면 '어디 가세요?'(12-20) */ }   /* 공사 4단계·개편 B 미리보기 */
+      if (worldOn()) { addWorldZones(map, !dark()).catch(e => console.warn('world layer', e)); import('./world_home.js?v=20261222042347').then(m => { m.mountWorldSides(map.getContainer().parentElement, map); setTimeout(() => m.mountWorldSheet(map.getContainer().parentElement, map), 800); }).catch(e => console.warn('world sides', e)); import('./world_entry.js?v=20261222042347').then(m => m.mountEntry(map.getContainer().parentElement, map)).catch(e => console.warn('world entry', e));   /* 첫 화면 '어디 가세요?'(12-20) */ }   /* 공사 4단계·개편 B 미리보기 */
       // 밤의 지구(별 사진): NASA 밤 위성 불빛. 밝을수록 광해가 크다. 글자 아래, 점 아래에 깐다.
       const firstSym = map.getStyle().layers.find(l => l.type === 'symbol')?.id;
       map.addSource('lights', { type: 'raster', tiles: [LIGHTS], tileSize: 256, maxzoom: 8, attribution: 'NASA GIBS Black Marble' });
@@ -571,7 +571,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
 
   // ---------- 찍기: 지구본 상태에서는 확인 말풍선, 판정 상태에서는 바로 옮긴다 ----------
   // 새 자료(world) 장소를 기존 카드로(12-20): 장소 목록에 넣고 사진을 붙인 뒤 같은 카드 흐름(go)으로
-  window.__worldPick = async (p, photos, extra) => { try { const pm = await import('./placemedia.js?v=20261222041442'); await pm.addMedia(p.id, photos, extra); } catch { /* 사진 없이 */ } if (!places.some(x => x.id === p.id)) places.push(p); go(p, 'stay'); };
+  window.__worldPick = async (p, photos, extra) => { try { const pm = await import('./placemedia.js?v=20261222042347'); await pm.addMedia(p.id, photos, extra); } catch { /* 사진 없이 */ } if (!places.some(x => x.id === p.id)) places.push(p); go(p, 'stay'); };
   function pick(p0, isSpot) {
     if (state === 'place' || isSpot) return go(p0);
     pauseSpin();
@@ -755,7 +755,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     const same = places.filter(x => x.id !== p.id && fitsAct(x) && x.lat != null).map(x => ({ x, d: km(x, p) })).filter(o => o.d <= 40).sort((m, n) => m.d - n.d).slice(0, 2);
     same.forEach(o => warm(o.x));   /* 6차 perf: 근처 같은 종목 장소 자료 미리 */
     same.forEach(o => mk('sport', `<i style="background:${ACT_COLOR[act.id] || '#a99cf5'}"></i><span>${esc(o.x.name)} <small>${o.d < 10 ? o.d.toFixed(1) : Math.round(o.d)}km</small></span>`, [o.x.lon, o.x.lat]));
-    import('./safety.js?v=20261222041442').then(m => m.safetyOf(p.id)).then(sf => {
+    import('./safety.js?v=20261222042347').then(m => m.safetyOf(p.id)).then(sf => {
       if (my !== req || state === 'globe' || chosen?.id !== p.id || !sf?.f?.length) return;
       const er = sf.f.filter(f => f.t === 'er' && f.lat != null).map(f => ({ f, d: km(f, p) })).sort((m, n) => m.d - n.d)[0];
       if (er) mk('er', `<i class="erdot"></i><span>${esc((er.f.e || er.f.n || '').replace(/ (Medical Centre|Hospital|Clinic).*$/, ''))} 응급 <small>${er.d < 10 ? er.d.toFixed(1) : Math.round(er.d)}km</small></span>`, [er.f.lon, er.f.lat]);
@@ -856,7 +856,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     // 이 장소 날씨·환경 자료: 종목과 상관없이 모든 값을 겹치지 않게 묶어 맨 아래 접어 둔다(장소 화면·판정 화면과 같은 규칙)
     if (p.id && !String(p.id).startsWith('pt:')) mountAdvisory(box, p, '.hs-head');   // 여행경보 띠(12-10)
     wireLike(box, p);   // 좋아요(12-11)
-    if (r.loading && worldOn()) import('./world_home.js?v=20261222041442').then(m => m.mountAlt(box, p)).catch(() => {});   /* 개편 F 미리보기: 맨 아래 대안 칸 */
+    if (r.loading && worldOn()) import('./world_home.js?v=20261222042347').then(m => m.mountAlt(box, p)).catch(() => {});   /* 개편 F 미리보기: 맨 아래 대안 칸 */
     { const rvs = box.querySelector('.hs-rvslot');   // 카드 후기 최대 3개(12-11). '더보기'·'첫 후기'는 상세 소개 탭의 후기 칸으로
       if (rvs) { const sa = p.acts?.includes(act.id) ? act.id : (p.acts?.[0] || act.id), go = k => { try { sessionStorage.setItem('ac:t3go', k); } catch { /* */ } expandTo(`#/detail/${encodeURIComponent(p.id)}/${sa}`); };
         cardReviews(rvs, p, { icon: ico, onMore: () => go('reviews'), onWrite: () => go('reviewsw'), onSize: () => { if (box === $('#h2sheet') && !wide() && stageNow >= 1) requestAnimationFrame(() => setStage(stageNow)); } }); } }
@@ -964,13 +964,16 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     app.style.setProperty('--dockb', dockBottom() + 'px');
     if (!dkT) {
       dkT = document.createElement('button'); dkT.type = 'button'; dkT.className = 'ws-t dk-t'; dkT.setAttribute('aria-label', '판정 카드 접고 펴기');
-      dkT.innerHTML = '<svg viewBox="0 0 20 72" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 C0 10 20 12 20 22 L20 50 C20 60 0 62 0 72 Z"/></svg><span>‹</span>';
+      dkT.innerHTML = '<svg viewBox="0 0 26 88" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 C0 12 26 14 26 27 L26 61 C26 74 0 76 0 88 Z"/><path class="ol" d="M0 0 C0 12 26 14 26 27 L26 61 C26 74 0 76 0 88"/></svg><span>‹</span>';
       dkT.onclick = () => dockFold(!sheet.classList.contains('dk-off'));
+      let hx = null;   // 손잡이를 잡고 밀어도 열고 닫힘(오른쪽 = 열기, 왼쪽 = 닫기)
+      dkT.addEventListener('touchstart', e => { hx = e.touches[0].clientX; }, { passive: true });
+      dkT.addEventListener('touchend', e => { if (hx == null) return; const dx = e.changedTouches[0].clientX - hx; hx = null; const off = sheet.classList.contains('dk-off'); if (dx > 24 && off) dockFold(false); else if (dx < -24 && !off) dockFold(true); }, { passive: true });
       app.appendChild(dkT);
     }
     requestAnimationFrame(() => {
       const ar = app.getBoundingClientRect(), sr = sheet.getBoundingClientRect();
-      dkT.style.top = Math.round(sr.top - ar.top + sr.height / 2 - 36) + 'px';
+      dkT.style.top = Math.round(sr.top - ar.top + sr.height / 2 - 44) + 'px';
       dkT.style.left = sheet.classList.contains('dk-off') ? '0px' : Math.round(sr.left - ar.left + sheet.offsetWidth - 2) + 'px';
       dkT.querySelector('span').textContent = sheet.classList.contains('dk-off') ? '›' : '‹';
     });
@@ -1014,10 +1017,17 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
   }
   const bodyEl = () => $('.h2-body');
   // 손가락(폰)
+  // 폰 왼쪽 카드: 왼쪽으로 밀면 손가락을 따라 밀려 나가고, 놓을 때 3분의 1 넘게 밀었거나 빠르게 튕겼으면 접힘, 아니면 제자리(12-22 대표)
   let dkx = null;
-  sheet.addEventListener('touchstart', e => { if (dock() && e.touches.length === 1) dkx = { x: e.touches[0].clientX, y: e.touches[0].clientY, ph: !!e.target.closest('.hs-media, .pm, [class*="carousel"], [class*="slide"]') }; }, { passive: true });
-  sheet.addEventListener('touchend', e => { if (!dkx) return; const t = e.changedTouches[0], dx = t.clientX - dkx.x, dy = t.clientY - dkx.y, d = dkx; dkx = null;
-    if (!d.ph && dx < -50 && Math.abs(dx) > Math.abs(dy) * 1.5) dockFold(true); }, { passive: true });
+  sheet.addEventListener('touchstart', e => { dkx = (dock() && e.touches.length === 1 && !sheet.classList.contains('dk-off') && !e.target.closest('.hs-tags, input, [class*="carousel"], [class*="slide"]'))
+    ? { x: e.touches[0].clientX, y: e.touches[0].clientY, t: performance.now(), on: false, dx: 0, l0: 0 } : null; }, { passive: true });
+  sheet.addEventListener('touchmove', e => { const d = dkx; if (!d) return; const dx = e.touches[0].clientX - d.x, dy = e.touches[0].clientY - d.y;
+    if (!d.on) { if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { dkx = null; return; } if (dx > -8) return; d.on = true; sheet.style.setProperty('transition', 'none', 'important'); if (dkT) { dkT.style.transition = 'none'; d.l0 = parseFloat(dkT.style.left) || 0; } }
+    d.dx = Math.min(0, dx); sheet.style.setProperty('transform', `translateX(${d.dx}px)`, 'important'); if (dkT) dkT.style.left = (d.l0 + d.dx) + 'px'; }, { passive: true });
+  const dkEnd = () => { const d = dkx; dkx = null; if (!d?.on) return; const v = d.dx / Math.max(1, performance.now() - d.t);
+    sheet.style.removeProperty('transition'); sheet.style.removeProperty('transform'); if (dkT) dkT.style.transition = '';
+    if (-d.dx > sheet.offsetWidth * 0.33 || v < -0.5) dockFold(true); else { if (dkT) dkT.style.left = d.l0 + 'px'; dockPlace(); } };
+  sheet.addEventListener('touchend', dkEnd, { passive: true }); sheet.addEventListener('touchcancel', dkEnd, { passive: true });
   sheet.addEventListener('touchstart', e => {
     if (wide() || dock() || state !== 'place' || e.touches.length > 1 || e.target.closest('input')) return;
     const head = !!e.target.closest(stageNow >= 2 ? '.h2-grip' : '.h2-grip, .hs-head');   // 2단계에선 머리를 밀어도 카드 안이 스크롤되게(끌기는 손잡이, 또는 맨 위에서 아래로)
