@@ -76,7 +76,7 @@
       if (parts.length > 1 && parts.every(x => !HANG.test(x))) out = parts.join(' ');
     }
     if (out == null) {   // 'Asahidake 2 타임랩스 보기'처럼 외국어 이름 + 한국어 꼬리(또는 반대)
-      const m = k.match(/^(.*[^\s가-힣·,()])\s+([가-힣][\s\S]*)$/) || k.match(/^([가-힣][\s\S]*?)\s+([^\s가-힣][^가-힣]*)$/);
+      const m = k.match(/^(.*[^\s가-힣·,(])\s+([가-힣][\s\S]*)$/) || k.match(/^([가-힣][\s\S]*?)\s+([^\s가-힣][^가-힣]*)$/);
       if (m) { const a2 = tr(m[1], false), b2 = tr(m[2], false); if (!HANG.test(a2 + b2)) out = `${a2} ${b2}`; }
     }
     if (out == null && /·|, /.test(k)) {   // '구름 99% · 보통' 처럼 이어 붙인 글은 조각마다(6차: 띄어 쓰지 않은 '낚시·스쿠버'도)
@@ -124,8 +124,15 @@
   const V = (document.querySelector('script[src*="i18n.js"]')?.src.match(/v=(\d+)/) || [])[1] || '';
   const done = () => { root.classList.remove('i18n-wait'); readyOk(); };
   setTimeout(done, 5000);
-  fetch(`/data/i18n/${L}.json?v=${V}`).then(r => r.json()).then(d => {
-    Object.assign(X, d.x || {}); for (const p of d.p || []) P.push(compile(p));
+  // 12-22: 나라별 이름 묶음(장소·도시, names/<lang>/<나라>.json). 그 나라 자료(pt·cities·story)를 받을 때 같이 받아 사전에 더한 뒤 자료를 돌려줌 → 화면이 그릴 땐 이미 번역됨
+  const NMC = new Map();
+  const loadCC = cc => { if (!NMC.has(cc)) NMC.set(cc, fetch0(`/data/i18n/names/${L}/${cc}.json?v=${V}`).then(r => (r.ok ? r.json() : {})).then(j => { for (const [k, v] of Object.entries(j.x || {})) if (!(k in X)) X[k] = v; cache.clear(); }).catch(() => {})); return NMC.get(cc); };
+  window.__i18nCC = loadCC;
+  const fetch0 = window.fetch.bind(window);
+  window.fetch = (u, o) => { const s = typeof u === 'string' ? u : (u && u.url) || ''; const m = s.match(/\/data\/world\/(?:pt|cities|story)\/([A-Z]{2})\//); if (!m) return fetch0(u, o); return Promise.all([fetch0(u, o), loadCC(m[1])]).then(([r]) => r); };
+  // 12-22: 장소·지역·나라 이름 사전(names_<lang>.json, tools/i18n/build_names.py)을 먼저 깔고 화면 문구 사전이 덮음
+  Promise.all([fetch(`/data/i18n/${L}.json?v=${V}`).then(r => r.json()), fetch(`/data/i18n/names_${L}.json?v=${V}`).then(r => (r.ok ? r.json() : {})).catch(() => ({}))]).then(([d, nm]) => {
+    Object.assign(X, nm.x || {}, d.x || {}); for (const p of d.p || []) P.push(compile(p));
     ready = true; walk(root);
     const meta = (sel, attr = 'content') => { const e = document.querySelector(sel); if (e) e.setAttribute(attr, tr(e.getAttribute(attr))); };
     ['meta[name="description"]', 'meta[property="og:title"]', 'meta[property="og:description"]', 'meta[name="twitter:title"]', 'meta[name="twitter:description"]'].forEach(s => meta(s));

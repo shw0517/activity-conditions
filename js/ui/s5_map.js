@@ -4,13 +4,13 @@
 //  PC: 왼쪽 떠 있는 판(검색 → 제목·여행 날짜 → 종목 → 오늘 좋은 곳 → 최근 본 곳 → 범례) + 판 접기. 점을 누르면 판 자리에 7안 카드
 // 지구본 화면(home.js)의 검색칸·여행 날짜·제목·종목 칩은 새로 만들지 않고 그 요소를 판 안으로 옮긴다(동작·저장·번역은 그대로).
 // '오늘 좋은 곳'은 지금 고른 종목(앞에서 3개까지)마다 4곳만 판정한다(찜 목록 → 마지막으로 본 곳 → 최근 본 곳 → 등록 장소 순).
-import { activityById } from '../activities/index.js?v=20261221202710';
-import { mediaOf } from './placemedia.js?v=20261221202710';
-import { verdictText, VC, quickV } from './a7.js?v=20261221202710';
-import { actsButton, wireActs, picked, easyOn, noneOn } from './world_acts.js?v=20261221202710';
-import { judgePlace, tripDate, dateLabel } from './world_judge.js?v=20261221202710';
-import { pickCands, judgeArg } from './world_cands.js?v=20261221202710';
-import { thumb } from './map.js?v=20261221202710';
+import { activityById } from '../activities/index.js?v=20261222013638';
+import { mediaOf } from './placemedia.js?v=20261222013638';
+import { verdictText, VC, quickV } from './a7.js?v=20261222013638';
+import { actsButton, wireActs, picked, easyOn, noneOn } from './world_acts.js?v=20261222013638';
+import { judgePlace, tripDate, dateLabel } from './world_judge.js?v=20261222013638';
+import { pickCands, judgeArg } from './world_cands.js?v=20261222013638';
+import { thumb } from './map.js?v=20261222013638';
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ico = n => `<i class="ph ph-${n}" aria-hidden="true"></i>`;
@@ -27,10 +27,11 @@ export function mountS5Map(c) {
   const W = () => innerWidth >= 760;
   app.classList.add('s5');
   const pnl = document.createElement('section');
+  // 12-22 대표 '반박자 늦게': 폰은 '어디 가세요? + 검색칸' 자리를 처음부터 잡아 둠(검색칸은 world_entry 가 0.15초 뒤에 옮겨 와 판이 줄었다 늘던 것). 진짜 검색칸이 오면 자리표는 지움
   pnl.className = 's5p'; pnl.dataset.s = 'peek'; pnl.setAttribute('aria-label', '장소 찾기');
   pnl.innerHTML = `
     <button type="button" class="s5-grip" aria-label="판 높이: 반"></button>
-    <div class="s5-head"><div class="s5-hr"><button type="button" class="s5-sq s5-fold" aria-label="판 접기" title="판 접기">${ico('sidebar-simple')}</button></div></div>
+    <div class="s5-head">${innerWidth < 760 ? '<div class="s5-where"><h2>어디 가세요?</h2><div class="sb sb-pre" aria-hidden="true"><input type="text" disabled tabindex="-1"></div></div>' : ''}<div class="s5-hr"><button type="button" class="s5-sq s5-fold" aria-label="판 접기" title="판 접기">${ico('sidebar-simple')}</button></div></div>
     <div class="s5-body">
       <section class="s5-car" aria-label="오늘 좋은 곳">
         <div class="s5-ch"><h2 class="s5-h">오늘 좋은 곳</h2><small class="s5-sub">판정 좋은 순</small><span class="s5-nav"><span class="s5-cnt" aria-live="polite"></span><button type="button" class="s5-sq" data-prev aria-label="앞 장소">${ico('caret-left')}</button><button type="button" class="s5-sq" data-next aria-label="다음 장소">${ico('caret-right')}</button></span></div>
@@ -93,18 +94,57 @@ export function mountS5Map(c) {
     if (scroll && s === 'half' && was !== 'half' && cur) setTimeout(() => toCard(cur, false), 30);
   }
   window.addEventListener('s5:stage', e => { if (!W() && STAGES.includes(e.detail)) setStage(e.detail); });   // 12-21: 첫 화면 '오늘 활동 판정 보기'로 열 때 폰은 반 높이(카드가 보이게)
-  let y0 = null;
-  grip.addEventListener('pointerdown', e => { y0 = e.clientY; });
-  grip.addEventListener('pointerup', e => {
-    if (y0 == null) return; const dy = e.clientY - y0, i = STAGES.indexOf(pnl.dataset.s); y0 = null;
-    setStage(Math.abs(dy) > 24 ? STAGES[Math.max(0, Math.min(2, i + (dy < 0 ? 1 : -1)))] : STAGES[(i + 1) % 3]);
-  });
+  // 12-22 대표 '손을 반만 올리면 반만, 손을 안 떼면 계속 따라 움직이게': 판이 손가락을 그대로 따라가고, 놓으면 가장 가까운 단계(빠르게 튕기면 그 방향 다음 단계)
+  // 잡는 곳: 손잡이·머리는 언제나, 몸통은 살짝·반 단계에서, 전체 단계에선 몸통이 맨 위일 때 아래로 끌 때만(그 밖엔 안쪽 스크롤)
+  const topOf = s => { const H = innerHeight, tab = parseFloat(app.style.getPropertyValue('--s5tab')) || 0;
+    if (s === 'full') return Math.round(pnl.dataset.s === 'full' ? pnl.getBoundingClientRect().top : (FULLTOP ??= 56));
+    return Math.round(H - tab - (parseFloat(app.style.getPropertyValue(s === 'peek' ? '--s5pk' : '--s5hf')) || (s === 'peek' ? PEEK : HALF))); };
+  let FULLTOP = null, sd = null, sdMoved = false;
+  const sdStart = (y, x, from) => { if (W()) return; if (pnl.dataset.s === 'full') FULLTOP = pnl.getBoundingClientRect().top; sd = { y, x, t0: pnl.getBoundingClientRect().top, ly: y, lt: performance.now(), v: 0, moved: false, from }; sdMoved = false; };
+  const sdMove = (y, e) => {
+    if (!sd) return; const dy = y - sd.y;
+    if (!sd.moved) { if (Math.abs(dy) < 6) return; sd.moved = sdMoved = true; pnl.style.transition = 'none'; }
+    if (e?.cancelable) e.preventDefault();
+    const t = performance.now(); if (t > sd.lt) { sd.v = sd.v * 0.4 + ((y - sd.ly) / (t - sd.lt)) * 0.6; sd.ly = y; sd.lt = t; }
+    const lo = topOf('full'), hi = topOf('peek');
+    let nt = sd.t0 + dy; if (nt < lo) nt = lo - (lo - nt) * 0.25; if (nt > hi) nt = hi + (nt - hi) * 0.25;   // 끝에선 살짝만 더 밀림
+    pnl.style.top = nt + 'px';
+  };
+  const sdEnd = () => {
+    const d = sd; sd = null; if (!d?.moved) return;
+    const cur = pnl.getBoundingClientRect().top, tops = STAGES.map(topOf);
+    let i = tops.reduce((bi, tp, k) => (Math.abs(tp - cur) < Math.abs(tops[bi] - cur) ? k : bi), 0);
+    if (d.v > 0.5) { i = 0; for (let k = 2; k >= 0; k--) if (tops[k] > cur + 4) { i = k; break; } }        // 아래로 튕김
+    else if (d.v < -0.5) { i = 2; for (let k = 0; k <= 2; k++) if (tops[k] < cur - 4) { i = k; break; } }  // 위로 튕김
+    pnl.style.transition = ''; requestAnimationFrame(() => { pnl.style.top = ''; setStage(STAGES[i]); });
+    setTimeout(() => { sdMoved = false; }, 60);
+  };
+  const grabOk = (target, dy) => {
+    if (target.closest('input, .h2-when-pop, .h2-res, .s5-where .res')) return false;
+    if (target.closest('.s5-grip, .s5-head')) return true;
+    if (!target.closest('.s5-body')) return false;
+    if (pnl.dataset.s !== 'full') return true;
+    return sbody.scrollTop <= 0 && dy > 0;   // 전체: 맨 위에서 아래로 끌 때만 판이 내려감
+  };
+  pnl.addEventListener('touchstart', e => { if (W() || e.touches.length > 1) return; const t = e.touches[0]; sdStart(t.clientY, t.clientX, e.target); }, { passive: true });
+  pnl.addEventListener('touchmove', e => {
+    if (!sd || sd.mouse) return; if (e.touches.length > 1) { sd = null; pnl.style.transition = ''; pnl.style.top = ''; return; }
+    const t = e.touches[0], dx = t.clientX - sd.x, dy = t.clientY - sd.y;
+    if (!sd.moved) {
+      if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 6) { sd = null; return; }   // 가로(카드 줄 넘기기)는 그대로
+      if (Math.abs(dy) < 6) return;
+      if (!grabOk(sd.from, dy)) { sd = null; return; }
+    }
+    sdMove(t.clientY, e);
+  }, { passive: false });
+  pnl.addEventListener('touchend', () => { if (sd && !sd.mouse) sdEnd(); });
+  pnl.addEventListener('touchcancel', () => { if (sd && !sd.mouse) sdEnd(); });
+  // 마우스(폰 폭으로 줄인 PC 창): 손잡이·머리만
+  pnl.addEventListener('pointerdown', e => { if (e.pointerType === 'touch' || W() || e.button > 0 || !e.target.closest('.s5-grip, .s5-head') || e.target.closest('input, button:not(.s5-grip), a')) return; sdStart(e.clientY, e.clientX, e.target); sd.mouse = true; });
+  addEventListener('pointermove', e => { if (sd?.mouse) sdMove(e.clientY); });
+  addEventListener('pointerup', () => { if (sd?.mouse) sdEnd(); });
+  grip.addEventListener('click', e => { if (e.detail === 0 || sdMoved) { e.preventDefault(); return; } setStage(STAGES[(STAGES.indexOf(pnl.dataset.s) + 1) % 3]); });   // 손잡이를 톡 누르면 다음 단계
   grip.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setStage(STAGES[(STAGES.indexOf(pnl.dataset.s) + 1) % 3]); } });
-  grip.addEventListener('click', e => { if (e.detail === 0) return; e.preventDefault(); });
-  // 머리(검색 줄)를 위아래로 밀어도 판 높이가 바뀐다(살짝 단계에선 손잡이가 작아서)
-  { let hy = null; const head = P('.s5-head');
-    head.addEventListener('touchstart', e => { hy = e.target.closest('input, button, a, .h2-when-pop') ? null : e.touches[0].clientY; }, { passive: true });
-    head.addEventListener('touchend', e => { if (hy == null || W()) return; const dy = e.changedTouches[0].clientY - hy, i = STAGES.indexOf(pnl.dataset.s); hy = null; if (Math.abs(dy) > 30) setStage(STAGES[Math.max(0, Math.min(2, i + (dy < 0 ? 1 : -1)))]); }, { passive: true }); }
   $('#h2q')?.addEventListener('focus', () => { if (!W() && pnl.dataset.s !== 'full') setStage('full'); });
   P('[data-s5acts]').onclick = e => { e.preventDefault(); setStage('full'); setTimeout(() => { sbody.scrollTop = P('.s5-fsec').offsetTop - 8; }, 280); };
 

@@ -336,7 +336,7 @@ figcaption { padding-right: 32px; }
 .g-dayl { font: 600 11px var(--font); fill: var(--fg-2); }
 .map-legend[hidden] { display: none; }
 .chipbtn .ph { font-size: 15px; line-height: 1; }
-.tabbar { grid-template-columns: repeat(4, 1fr); }   /* 12-20 탭 4개(지도·활동·소식·찜 목록) */
+.tabbar { grid-template-columns: repeat(5, 1fr); }   /* 12-22 탭 5개(지도·활동·소식·찜 목록·로그인/설정) */
 .chipbtn.big { justify-content: center; padding: 12px 16px; font-size: var(--fs-md); font-weight: 650; color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
 /* 활동 허브 */
 .hub { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -399,7 +399,7 @@ figcaption { padding-right: 32px; }
 .photo figcaption a { text-decoration: underline; }
 .hero .photo img { max-height: 220px; border-radius: var(--r-card); }
 .pager { display: flex; justify-content: space-between; }
-.tabbar { grid-template-columns: repeat(4, 1fr); }   /* 12-20 탭 4개(지도·활동·소식·찜 목록) */
+.tabbar { grid-template-columns: repeat(5, 1fr); }   /* 12-22 탭 5개(지도·활동·소식·찜 목록·로그인/설정) */
 .list-link { display: flex; align-items: center; gap: 12px; padding: 14px 16px; }
 .list-link > .ph:first-child { font-size: 24px; color: var(--accent); }
 .list-link span { flex: 1; } .list-link b { display: block; } .list-link small { color: var(--fg-3); font-size: var(--fs-sm); }
@@ -4063,7 +4063,7 @@ body { font-variant-numeric: tabular-nums; }
   .h2-top .icon-btn, .h2-top .lang-pick > summary { width: 40px; height: 40px; border-radius: 8px; background: var(--card); border: 1px solid var(--pan-bd); box-shadow: var(--lift); color: var(--fg2); }
   .h2-top .lang-pick > summary b { font-size: 13px; font-weight: 700; color: var(--fg); }
   /* 12 지도 도구: 글자 붙은 세로 3줄 판(140, 모서리 8), 켜짐 = 칸 바탕 + 왼쪽 잉크 3 */
-  .h2-tools { top: calc(var(--bar-h) + 12px + env(safe-area-inset-top)); width: 140px; min-width: 0; border: 1px solid var(--line2); border-radius: 8px; overflow: hidden; background: var(--card); box-shadow: var(--pan-sh); grid-auto-rows: 40px; }
+  .h2-tools { top: calc(var(--bar-h) + 12px + env(safe-area-inset-top)); width: max-content; min-width: 140px; max-width: 240px; border: 1px solid var(--line2); border-radius: 8px; overflow: hidden; background: var(--card); box-shadow: var(--pan-sh); grid-auto-rows: 40px; }
   .h2-tools > * { height: 40px; margin: 0; padding: 0 12px; border: 0; border-radius: 0 !important; background: var(--card); color: var(--fg); font-size: 13px; font-weight: 500; }
   .h2-tools > * + * { border-top: 1px solid var(--line); }
   .h2-tools .ph { font-size: 18px; color: var(--fg2); }
@@ -5696,6 +5696,8 @@ body:has(.h2-welcome.in) .al-bell { visibility: hidden; }
   .s5p[data-s="peek"] { top: calc(100% - var(--s5tab, 64px) - var(--s5pk, 118px)); }   /* 12-17: 살짝 = 검색 줄 + '오늘 좋은 곳 · 1/12 < >' 줄까지(처음 화면). 카드는 반에서 */
   .s5p[data-s="half"] { top: calc(100% - var(--s5tab, 64px) - var(--s5hf, 212px)); }
   .s5p[data-s="full"] { top: calc(env(safe-area-inset-top) + 56px); }
+  /* 12-22 대표 아이폰 사진: 전체 단계에서 판 아래가 비어 지도가 보임(탭 높이 재기가 어긋날 때) → 판 바닥을 화면 끝까지 깔고 탭 높이만큼 안쪽 여백 */
+  .s5p[data-s="full"] { bottom: 0; padding-bottom: var(--s5tab, 64px); }
   .s5-grip { flex: none; position: relative; width: 100%; height: 20px; padding: 0; border: 0; background: none; cursor: grab; touch-action: none; }
   .s5-grip::before { content: ""; position: absolute; left: 50%; top: 8px; width: 40px; height: 4px; margin-left: -20px; border-radius: 2px; background: var(--line2); }
   .s5-head { flex: none; padding: 0 12px 10px; }
@@ -5871,7 +5873,7 @@ body:has(.h2-welcome.in) .dock-fab { visibility: hidden; }
 .h2 .h2-map .map-wait { top: calc(env(safe-area-inset-top, 0px) + 76px); }
 
 /* 12-16 블로그: 메뉴 6칸(지도·활동·같이 만들기·블로그·내 장소·설정) + 장소 화면 '이 장소 블로그 글' */
-.tabbar { grid-template-columns: repeat(4, 1fr); }   /* 12-21: 탭 4개(지도·활동·소식·찜 목록). 예전 6칸 규칙이 남아 4개가 왼쪽에 몰렸음 */
+.tabbar { grid-template-columns: repeat(5, 1fr); }   /* 12-22: 탭 5개(지도·활동·소식·찜 목록·로그인/설정). 예전 6칸 규칙이 남아 4개가 왼쪽에 몰렸음 */
 @media (max-width: 899px) { .tabbar a span { white-space: nowrap; } .tabbar a.on::before { left: 10px; right: 10px; } }
 .bp-slot { margin-top: 16px; }
 .bp-list { list-style: none; margin: 8px 0 0; padding: 0; border: 1px solid var(--line2); border-radius: 12px; background: var(--card); overflow: hidden; }
@@ -6068,13 +6070,28 @@ p.trip-line[hidden]{display:none}
   .s5p .s5-where .res b { font-size: 15px; } .s5p .s5-where .res span { font-size: 13px; color: var(--fg-3); } .s5p .s5-where .res em { margin-left: auto; font-style: normal; font-size: 12px; color: var(--fg-3); white-space: nowrap; }
   .s5p .s5-where .res .none { padding: 12px 14px; font-size: 14px; color: var(--fg-3); }
   .s5p:has(.s5-where) .s5-hr { display: none; }
-  .h2-top .lang-pick, .h2-top > .icon-btn:not(.bar-set) { display: none !important; }
+  .h2-top > .icon-btn { display: none !important; }   /* 12-22 대표: 폰 오른쪽 위 톱니 자리 = 언어(KO). 화면 모드는 설정 안에 */
 }
 
 /* 12-21 저녁: 폰에서 지역 판(.wl)이 열리면 아래 카드는 숨기고 지역 판을 탭 바로 위에(두 겹으로 화면 반 넘게 가리던 것) */
 @media (max-width: 759px) {
   body.wl-on .s5p { display: none !important; }
-  body.wl-on .wl { bottom: calc(var(--s5tab, 64px) + 8px) !important; max-height: 56% !important; }
-  body.wl-on .wl-tab { bottom: calc(var(--s5tab, 64px) + 16px) !important; }
-  body.wl-on .dock-fab { bottom: calc(var(--s5tab, 64px) + 12px) !important; }
+  /* 12-22: 지역 판은 탭 바로 위에 딱 붙는 3단 아래 카드(map.js), 커뮤니티 단추는 그 판 바로 위 오른쪽(dock.js) */
+  body.wl-full .tabbar { z-index: 5; }
+  body.wl-full .h2-top, body.wl-full .al-bell, body.wl-full .h2-ctl, body.wl-full .ws-t, body.wl-full .ws-l { visibility: hidden; }
 }
+
+/* 12-22 디자인 전수 검사 */
+body.s5-st-full .ws-t { opacity: 0 !important; pointer-events: none; }   /* 판을 전체로 올리면 왼쪽 카드 손잡이가 판 위로 삐져나왔음 */
+@media (max-width: 759px) { .s5-more { min-height: 40px; display: inline-flex; align-items: center; padding: 0 8px; margin-left: -8px; } }   /* '○곳 모두 보기' 누름칸 73x27 → 손가락 크기 */
+@media (max-width: 759px) {
+  /* 장소 카드 바닥이 탭 위로 8px 떠서 지도가 비쳤음(12-22 검사) → 아래 판(.s5p)처럼 탭에 딱 붙이고 양옆도 꽉 */
+  .h2.s5 .h2-sheet, .h2.s5[data-state] .h2-sheet { left: 0; right: 0; bottom: var(--s5tab, 62px); border-radius: 12px 12px 0 0; border-bottom: 0; }
+  /* 지도 핀 12px 은 손가락으로 못 누름 → 보이는 크기는 그대로, 누르는 칸만 40px */
+  .h2-pin::after { content: ''; position: absolute; left: 50%; top: 50%; width: 40px; height: 40px; transform: translate(-50%, -50%); border-radius: 50%; }
+}
+/* 검색 지우기(X) — 직접 만든 단추만 */
+.sb input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; display: none; }
+.sb .sb-x { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 36px; height: 36px; border: 0; border-radius: 50%; background: transparent; color: var(--fg-3, var(--fg3)); font-size: 22px; line-height: 1; cursor: pointer; }
+.sb .sb-x[hidden] { display: none; }
+.sb .sb-x:hover { color: var(--fg); }

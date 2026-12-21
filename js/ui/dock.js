@@ -1,7 +1,7 @@
 // 오른쪽 아래 '커뮤니티' 채팅창: 단추를 누르면 게시판이 작은 창으로 뜬다(글 목록 한 줄씩 → 눌러서 글 보기).
 // 접기 · 전체 화면 · 같이 만들기 탭으로 가기. 창 아래 줄에 제보하기·글쓰기.
 // 같이 만들기 탭·장소 카드·상세 화면에서는 단추를 숨긴다.
-import { renderTogether, openWrite } from './together.js?v=20261221202710';
+import { renderTogether, openWrite } from './together.js?v=20261222013638';
 
 export function mountDock(icon, logo = '') {
   const fab = document.createElement('button');
@@ -52,12 +52,14 @@ export function mountDock(icon, logo = '') {
   function place() {
     if (fab.hidden) return;
     const fr = fab.getBoundingClientRect(), L = fr.left - 8, R = fr.right + 8;
-    const els = [...document.querySelectorAll('.h2-ctl, .tabbar, #h2map .maplibregl-ctrl-bottom-right, .h2-sheet, body > .a7dbar')];   /* 7안 자세히 아래 바 위로 */
+    const wlOn = innerWidth < 760 && document.body.classList.contains('wl-on');   // 12-22 폰 지역 판: 판 바로 위 오른쪽(CSS 의 다른 자리 규칙보다 앞서게 important)
+    const els = [...document.querySelectorAll('.h2-ctl, .tabbar, #h2map .maplibregl-ctrl-bottom-right, .h2-sheet, body > .a7dbar' + (wlOn ? ', .wl' : ''))];   /* 7안 자세히 아래 바 위로 */
     const tops = els.filter(el => el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden').map(el => el.getBoundingClientRect())
       .filter(r => r.width && r.height && r.top > innerHeight * 0.5 && r.left < R && r.right > L).map(r => r.top);
     const top = tops.length ? Math.min(...tops) : innerHeight - 6;
     const b = `${Math.round(innerHeight - top + 10)}px`;
-    if (fab.style.bottom !== b) fab.style.bottom = b;
+    if (wlOn) { if (fab.style.getPropertyValue('bottom') !== b || !fab.style.getPropertyPriority('bottom')) fab.style.setProperty('bottom', b, 'important'); }
+    else if (fab.style.bottom !== b || fab.style.getPropertyPriority('bottom')) { fab.style.removeProperty('bottom'); fab.style.bottom = b; }
     win.style.setProperty('--dock-bottom', b);
   }
   function sync() {
@@ -65,7 +67,8 @@ export function mountDock(icon, logo = '') {
     // 장소 카드·상세 화면: PC는 그대로(카드는 왼쪽), 폰은 아이콘만 작게. 폰에서 카드를 크게 펼쳤을 때만 숨긴다(판정 칸을 가리지 않게)
     const busy = /^#\/(?:map\/p|detail|place)\//.test(window.__hash?.() ?? location.hash) || !!document.querySelector('.hs-head')?.offsetParent;
     const narrow = innerWidth < 760, sh = document.querySelector('.h2-sheet');
-    const tall = narrow && sh && sh.getClientRects().length && sh.getBoundingClientRect().top < innerHeight * 0.5;
+    const wlb = narrow && document.body.classList.contains('wl-on') && !document.body.classList.contains('wl-card') && document.querySelector('.wl');
+    const tall = narrow && ((sh && sh.getClientRects().length && sh.getBoundingClientRect().top < innerHeight * 0.5) || (wlb && wlb.getBoundingClientRect().top < innerHeight * 0.5));   // 판을 반 넘게 올리면 숨김(접기·목록 안 가리게)
     if (onTogether && !win.hidden) hide();
     fab.hidden = onTogether || !win.hidden || !!tall;
     fab.classList.toggle('mini', busy && narrow);
@@ -73,6 +76,7 @@ export function mountDock(icon, logo = '') {
   }
   addEventListener('hashchange', () => setTimeout(sync, 80));
   addEventListener('resize', place);
+  addEventListener('wl:stage', () => setTimeout(sync, 300));
   setInterval(sync, 600);
   sync();
 }

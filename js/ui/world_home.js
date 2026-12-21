@@ -3,7 +3,7 @@
 // 두 칸 다 바깥으로 밀거나 손잡이를 누르면 숨고, 손잡이를 누르면 다시 나온다(가장자리에서 끌어오기는 폰 뒤로 가기와 부딪쳐서 안 씀).
 // 오른쪽 칸 버튼은 원래 버튼(.h2-tools 안, 종 버튼)을 그대로 눌러 주는 것 — 기능을 새로 만들거나 없애지 않음.
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-import { thumb } from './map.js?v=20261221202710';
+import { thumb } from './map.js?v=20261222013638';
 const ico = n => `<i class="ph ph-${n}" aria-hidden="true"></i>`;
 
 // 장소 이름 보이기: 한글 이름이 있으면 한글 부분만, 없으면 영어 부분만('단정학 습지보호구 (盐城…)' → '단정학 습지보호구')
@@ -22,49 +22,88 @@ export async function mountWorldSides(root, map) {
   try { gold = await (await fetch(`/data/world/index/gold/${mm}.json`)).json(); } catch { /* 카드 없이 */ }
   const st = document.createElement('style');
   st.textContent = `
-.ws-l{position:absolute;z-index:30;left:8px;top:132px;width:min(50vw,215px);bottom:180px;display:flex;flex-direction:column;background:var(--surface,#1f1f1f);color:var(--fg,#ececec);border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.28);overflow:hidden;transition:transform .25s ease;touch-action:pan-y}
+.ws-l{position:absolute;z-index:30;left:8px;top:132px;width:min(44vw,190px);bottom:180px;display:flex;flex-direction:column;background:var(--surface,#1f1f1f);color:var(--fg,#ececec);border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.28);overflow:hidden;transition:transform .25s ease;touch-action:pan-y}
 .ws-l.off{transform:translateX(calc(-100% - 12px))}
 .ws-l h3{font-size:13px;font-weight:700;margin:0;padding:10px 12px 8px;border-bottom:1px solid rgba(127,127,127,.25)}
-.ws-l ol{list-style:none;margin:0;padding:6px;overflow:auto;flex:1;display:flex;flex-direction:column;gap:6px}
+.ws-l ol{list-style:none;margin:0;padding:6px;overflow:auto;scrollbar-width:none;flex:1;display:flex;flex-direction:column;gap:6px}
 .ws-l li button{all:unset;cursor:pointer;display:block;width:100%;border-radius:8px;overflow:hidden;position:relative}
-.ws-l img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:rgba(127,127,127,.2)}
+.ws-l ol::-webkit-scrollbar{display:none}
+.ws-l img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:rgba(127,127,127,.2)}
 .ws-l .cap{display:block;padding:5px 8px 7px}.ws-l .zn{display:block;font-size:13px;font-weight:600;line-height:1.3}.ws-l .zc{display:block;font-size:12px;opacity:.75}
+.ws-l .wsr{display:flex!important;gap:8px;align-items:center;padding:4px}.ws-l .wsr img{width:44px;height:44px;aspect-ratio:auto;border-radius:6px;flex:none}.ws-l .wsr .cap{padding:0;min-width:0}.ws-l .wsr .zn,.ws-l .wsr .zc{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ws-l .gd{position:absolute;top:6px;left:6px;width:8px;height:8px;border-radius:50%;background:#e0a526;border:2px solid #fff}
-.ws-t{position:absolute;z-index:31;left:0;width:20px;height:72px;border:0;padding:0;background:none;color:var(--fg,#ececec);cursor:pointer;transition:left .25s ease;filter:drop-shadow(2px 2px 6px rgba(0,0,0,.3))}
+.ws-t{position:absolute;z-index:31;left:0;width:20px;height:72px;border:0;padding:0;background:none;color:var(--fg,#ececec);cursor:pointer;transition:left .25s ease,opacity .15s;filter:drop-shadow(2px 2px 6px rgba(0,0,0,.3))}
 .ws-t svg{position:absolute;inset:0;width:100%;height:100%}.ws-t path{fill:var(--surface,#1f1f1f)}
 .ws-t span{position:relative;font-size:13px;line-height:72px;display:block;text-align:center;padding-right:4px}`;
   root.appendChild(st);
 
   const L = document.createElement('aside'); L.className = 'ws-l'; L.setAttribute('aria-label', '이번 달 가장 빛나는 곳');
-  L.innerHTML = `<h3>이번 달 가장 빛나는 곳</h3><ol>${gold.slice(0, 20).map((z, i) => `<li><button type="button" data-i="${i}"><span class="gd"></span><img loading="lazy" src="${esc(thumb(z.cover, 330))}" alt=""><span class="cap"><span class="zn">${esc(disp(z.n))}</span><span class="zc">${esc(z.zn)} · ${esc(z.cn)}</span></span></button></li>`).join('') || '<li style="font-size:13px;padding:8px">이번 달 자료를 불러오지 못했습니다.</li>'}</ol>`;
+  const goldHTML = () => `<h3>이번 달 가장 빛나는 곳</h3><ol>${gold.slice(0, 20).map((z, i) => `<li><button type="button" data-i="${i}"><span class="gd"></span><img loading="lazy" src="${esc(thumb(z.cover, 330))}" alt=""><span class="cap"><span class="zn">${esc(disp(z.n))}</span><span class="zc">${esc(z.zn)} · ${esc(z.cn)}</span></span></button></li>`).join('') || '<li style="font-size:13px;padding:8px">이번 달 자료를 불러오지 못했습니다.</li>'}</ol>`;
+  L.innerHTML = goldHTML();
+  // 12-22 대표 '왼쪽 칸에 아래 목록을 넣고 눌러서 판정 카드 보게(PC처럼)': 나라·지역을 고르면 왼쪽 칸 = 그 나라의 지역 / 그 지역의 장소 목록.
+  // 아래 지역 판(map.js .wl)의 줄을 그대로 옮겨 보여 주고, 누르면 아래 판의 같은 줄을 눌러 줌(기능을 새로 만들지 않음)
+  let mode = 'gold';
+  const fill = () => {
+    const wl = document.body.classList.contains('wl-on') && document.querySelector('.wl');
+    const rows = wl ? [...wl.querySelectorAll(':scope > ol > li:not(.dsli):not(.tzh):not([hidden]):not(.wa-off) [data-z], :scope > ol > li:not(.dsli):not(.tzh):not([hidden]):not(.wa-off) [data-p]')] : [];
+    if (!rows.length) { if (mode !== 'gold') { mode = 'gold'; L.innerHTML = goldHTML(); L.setAttribute('aria-label', '이번 달 가장 빛나는 곳'); } return; }
+    const ttl = wl.querySelector('.hd h2')?.textContent || '', isZ = !!rows[0].dataset.p;
+    mode = 'list';
+    L.setAttribute('aria-label', `${ttl} ${isZ ? '장소' : '지역'}`);
+    L.innerHTML = `<h3>${esc(ttl)} ${isZ ? '장소' : '지역'} <small style="font-weight:400;opacity:.7">${rows.length}</small></h3><ol>${rows.map((b, i) => { const im = b.querySelector('img');
+      return `<li><button type="button" data-r="${i}" class="wsr">${im ? `<img loading="lazy" src="${esc(im.getAttribute('src'))}" alt="">` : ''}<span class="cap"><span class="zn">${esc(b.querySelector('.nm')?.textContent || '')}</span><span class="zc">${esc(((b.querySelector('.mt')?.innerText || b.querySelector('.mt')?.textContent) || '').replace(/\s*\n\s*/g, ' · ').slice(0, 40))}</span></span></button></li>`; }).join('')}</ol>`;
+    L._rows = rows;
+  };
+
   // 손잡이: 네모가 아니라 가장자리에서 부드럽게 부풀어 나온 사다리꼴(대표 12-20)
   const tL = document.createElement('button'); tL.className = 'ws-t'; tL.type = 'button'; tL.setAttribute('aria-label', '이번 달 가장 빛나는 곳 칸 열고 닫기');
   tL.innerHTML = '<svg viewBox="0 0 20 72" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 C0 10 20 12 20 22 L20 50 C20 60 0 62 0 72 Z"/></svg><span>‹</span>';
   root.append(L, tL);
 
-  let userOff = false;   // 사람이 직접 닫았는지(아래 판을 내리면 그때 상태로 되돌림)
-  const place = () => {   // 칸 아래 끝 = 아래 검색판 바로 위(겹치지 않게), 손잡이는 칸 가운데 높이
-    const sh = document.querySelector('.s5p'), r = root.getBoundingClientRect();
+  tL.style.opacity = '0';   // 자리 잡기 전(맨 위에 잠깐 보였다가 툭 내려오던 것) 숨김
+  // 사람이 직접 닫았는지(아래 판을 내리면 그때 상태로 되돌림). 12-22 대표 '접었는데 판을 내리면 다시 뜸': 접은 상태를 기억(새로 열어도 유지)
+  let userOff = (() => { try { return localStorage.getItem('ac:wsl-off') === '1'; } catch { return false; } })();
+  if (userOff) { L.classList.add('off'); tL.querySelector('span').textContent = '›'; }
+  const place = () => {   // 칸 아래 끝 = 지금 보이는 아래 판(검색판·지역 판·장소 카드) 바로 위(겹치지 않게), 손잡이는 칸 가운데 높이
+    const B = document.body.classList, r = root.getBoundingClientRect();
+    const sh = [B.contains('wl-card') && document.querySelector('.h2-sheet'), B.contains('wl-on') && document.querySelector('.wl'), document.querySelector('.s5p')].find(x => x && x.getClientRects().length && x.getBoundingClientRect().height);
     const sTop = sh ? sh.getBoundingClientRect().top - r.top : r.height - 180;
     L.style.bottom = Math.max(12, r.height - sTop + 10) + 'px';
     const lr = L.getBoundingClientRect();
     tL.style.top = (lr.top - r.top + lr.height / 2 - 36) + 'px';
-    tL.style.left = L.classList.contains('off') ? '0px' : (lr.right - r.left - 2) + 'px';
+    const first = tL.style.opacity !== '1';   // 처음 자리 잡을 땐 미끄러지지 않고 그 자리에 바로(12-22 재보니 왼쪽 끝에서 195px 미끄러져 0.2초 늦게 도착)
+    if (first) tL.style.transition = 'none';
+    tL.style.left = L.classList.contains('off') ? '0px' : (8 + L.offsetWidth - 2) + 'px';   // 12-22 대표 '버튼이 늦게 툭 튀어나옴': 칸이 움직이는 중의 자리 말고 도착할 자리로 같이 움직임
+    tL.style.opacity = '1';
+    if (first) { void tL.offsetWidth; requestAnimationFrame(() => requestAnimationFrame(() => { tL.style.transition = ''; })); }
   };
-  const setL = (off, byUser) => { L.classList.toggle('off', off); tL.querySelector('span').textContent = off ? '›' : '‹'; if (byUser) userOff = off; requestAnimationFrame(place); setTimeout(place, 280); };
-  tL.onclick = () => setL(!L.classList.contains('off'), true);
+  requestAnimationFrame(place);   // 칸과 같은 때에 손잡이도
+  const setL = (off, byUser) => { L.classList.toggle('off', off); tL.querySelector('span').textContent = off ? '›' : '‹'; if (byUser) { userOff = off; try { localStorage.setItem('ac:wsl-off', off ? '1' : '0'); } catch { /* 저장 못 함 */ } } place(); setTimeout(place, 280); };
+  let openIn = false;   // 나라·지역 안에서 손잡이로 연 상태(나라·지역 안에선 처음엔 닫힌 채 — 지도를 가리지 않게)
+  tL.onclick = () => { const off = !L.classList.contains('off'); if (!off) fill(); if (document.body.classList.contains('wl-on')) openIn = !off; setL(off, !document.body.classList.contains('wl-on')); };
   let x0 = null;   // 칸을 왼쪽으로 밀면 숨김(칸 안에서 시작한 몸짓만 — 가장자리 뒤로 가기와 안 부딪침)
   L.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
   L.addEventListener('touchend', e => { if (x0 != null && x0 - e.changedTouches[0].clientX > 40) setL(true, true); x0 = null; }, { passive: true });
 
   // 아래 검색판을 위로 올리면(반·전체) 칸은 저절로 접히고, 다시 내리면 원래대로(대표 12-20)
   const pnl = document.querySelector('.s5p');
-  const sync = () => { const up = pnl && pnl.dataset.s !== 'peek'; if (up) setL(true); else setL(userOff); };
+  let wasIn = false;
+  const sync = () => {
+    const B = document.body.classList, inC = B.contains('wl-on');
+    if (inC !== wasIn) { wasIn = inC; openIn = false; }
+    if (B.contains('wl-card') || (inC && document.body.dataset.wls && document.body.dataset.wls !== 'peek')) { setL(true); return; }   // 장소 카드·판을 올리면 접힘
+    if (inC) { if (openIn) fill(); setL(!openIn); return; }
+    fill();   // 세계로 돌아오면 '이번 달 가장 빛나는 곳'
+    const up = pnl && pnl.dataset.s !== 'peek'; if (up) setL(true); else setL(userOff);
+  };
   if (pnl) { new MutationObserver(sync).observe(pnl, { attributes: true, attributeFilter: ['data-s', 'style'] }); }
+  new MutationObserver(sync).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  addEventListener('wl:stage', () => { sync(); setTimeout(place, 300); });
   addEventListener('ws:fold', () => setL(true));
   addEventListener('resize', place); setTimeout(sync, 50); setTimeout(sync, 1500); setTimeout(place, 600);   // 처음 판이 자리 잡는 동안 접힌 채로 남지 않게 한 번 더
 
-  L.addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (!b) return; const z = gold[+b.dataset.i];
+  L.addEventListener('click', e => { const r = e.target.closest('[data-r]'); if (r) { const t = L._rows?.[+r.dataset.r]; if (t?.isConnected) { openIn = false; setL(true); t.click(); } return; }
+    const b = e.target.closest('[data-i]'); if (!b) return; const z = gold[+b.dataset.i];
     map?.flyTo({ center: [z.lon, z.lat], zoom: 9, duration: 1400 });
     map?.once('moveend', () => zoneOpen(map, z));
     setL(true, true); });

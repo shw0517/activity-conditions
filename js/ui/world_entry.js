@@ -1,7 +1,7 @@
 // 첫 화면(12-20 대표 '붙여'): 지구본은 그대로 뒤에서 돌고, 위에 '어디 가세요?' 검색 + 아래 '이번 달 가기 좋은 여행지' 사진 카드.
 // 고르면 지도(map.js window.__world)가 나라·지역을 열고 옆 판이 여행지 한 장이 됨. 나라·지역을 고른 동안·장소 카드가 떠 있는 동안은 숨김.
 // 기존 왼쪽 판(검색·종목·오늘 좋은 곳 판정)은 지우지 않고 '오늘 활동 판정 보기'로 열고 닫음.
-import { thumb } from './map.js?v=20261221202710';
+import { thumb } from './map.js?v=20261222013638';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const norm = t => String(t || '').toLowerCase().replace(/[\s·()（）,\-]/g, '');
@@ -45,7 +45,7 @@ export async function mountEntry(host, map) {
 .we-rail.fd{width:auto}
 }
 .we-back{position:absolute;z-index:32;left:24px;bottom:24px;all:unset;cursor:pointer}
-body.we-show:not(.we-s5) .s5p,body.we-show:not(.we-s5) .s5-sq.s5-open,body.we-show .ws-l,body.we-show .ws-t,body.we-show [data-wsgold]{display:none!important}
+body.we-show:not(.we-s5) .s5p,body.we-show:not(.we-s5) .s5-sq.s5-open,body.we-show [data-wsgold]{display:none!important}
 body:not(.we-show) .we,body:not(.we-show) .we-rail{display:none}
 body.we-s5 .we,body.we-s5 .we-rail{display:none}
 .we-tos5{position:absolute;z-index:33;right:84px;bottom:22px;display:none}   /* 12-21 대표: 너무 작고 커뮤니티 단추와 겹침 → 키우고 왼쪽으로 */
@@ -97,7 +97,7 @@ body.we-s5 .we-tos5{display:block}.we-tos5 button{all:unset;cursor:pointer;font:
     if (mq.matches && head) {
       let w = head.querySelector('.s5-where');
       if (!w) { w = document.createElement('div'); w.className = 's5-where'; w.innerHTML = '<h2>어디 가세요?</h2>'; head.prepend(w); }
-      if (sbBox.parentNode !== w) w.append(sbBox);
+      if (sbBox.parentNode !== w) { w.querySelector('.sb-pre')?.replaceWith(sbBox); if (sbBox.parentNode !== w) w.append(sbBox); }
     } else {
       if (sbBox.parentNode !== sbHome) sbHome.insertBefore(sbBox, sbNext);
       document.querySelector('.s5p .s5-where')?.remove();
@@ -106,11 +106,13 @@ body.we-s5 .we-tos5{display:block}.we-tos5 button{all:unset;cursor:pointer;font:
   };
   placeSb(); mq.addEventListener?.('change', placeSb);
   for (const t of [300, 1000, 2500]) setTimeout(() => { if (mq.matches && !document.querySelector('.s5p .s5-where')) placeSb(); }, t);   // 아래 카드가 늦게 만들어질 때
+  // 12-22 대표 '반박자 늦게': 아래 판이 처음 뜬 직후 다시 만들어지면 머리가 빈 채로 0.3초 있다가(판이 줄었다 늘어남) 위 타이머가 채웠음 → 새 머리가 생기는 그 순간(그리기 전)에 바로 채움
+  new MutationObserver(() => { if (mq.matches) { const h = document.querySelector('.s5p .s5-head'); if (h && !h.querySelector('.s5-where')) placeSb(); } }).observe(document.body, { childList: true, subtree: true });
   sbBox.querySelector('input').addEventListener('focus', () => { if (mq.matches) window.dispatchEvent(new CustomEvent('s5:stage', { detail: 'full' })); });
 
 
   // 여행 날짜(12-20 대표 '첫 화면 검색 옆'): 안 고르면 이번 주말. 바꾸면 모든 판정이 그 날짜 기준
-  const W = await import('./world_judge.js?v=20261221202710');
+  const W = await import('./world_judge.js?v=20261222013638');
   const di = we.querySelector('.dt input'), dn = we.querySelector('.dtn');
   const t0 = new Date(); di.min = `${t0.getFullYear()}-${String(t0.getMonth() + 1).padStart(2, '0')}-${String(t0.getDate()).padStart(2, '0')}`;   // 한국 아침 9시 전 UTC 날짜가 어제로 나오던 것 피하기
   const showD = () => { di.value = W.tripDate(); const ah = Math.round((new Date(di.value + 'T12:00') - new Date(di.min + 'T12:00')) / 864e5); dn.textContent = ah > 15 ? '16일 넘게 남은 날짜 · 지난 5년 기록으로 판정' : ah > 6 ? `${W.dateLabel(di.value)} · 경향 예보로 판정, 바뀔 수 있음` : `${W.dateLabel(di.value)} 날씨로 판정`; };
@@ -165,6 +167,11 @@ body.we-s5 .we-tos5{display:block}.we-tos5 button{all:unset;cursor:pointer;font:
   let idx = null;
   const load = async () => { if (!idx) { try { idx = await (await fetch('/data/world/index/dest.json')).json(); } catch { idx = []; } } return idx; };
   const inp = sbBox.querySelector('input'), res = sbBox.querySelector('.res');   // 폰에선 검색칸이 아래 카드로 옮겨 가므로 we 밖에서도 찾음
+  { // 12-22 지도 앱 비교 점검표 '검색칸에 글을 쓰면 지우기(X)': 폰 사파리는 검색칸에 지우기 단추가 안 나옴 → 직접(쓰는 중에만 보임)
+    const x = document.createElement('button'); x.type = 'button'; x.className = 'sb-x'; x.setAttribute('aria-label', '검색어 지우기'); x.textContent = '×'; x.hidden = true;
+    inp.after(x); const sync = () => { x.hidden = !inp.value; x.style.top = (inp.offsetTop + inp.offsetHeight / 2) + 'px'; };   /* 결과 목록이 펼쳐져도 입력칸 가운데에 */ inp.addEventListener('input', sync);
+    x.onclick = () => { inp.value = ''; inp.dispatchEvent(new Event('input', { bubbles: true })); sync(); inp.focus(); };
+  }
   let hits = [], k = -1;
   const go = r => { res.classList.remove('on'); inp.blur(); if (mq.matches) window.dispatchEvent(new CustomEvent('s5:stage', { detail: 'peek' })); if (r[6] === 'k') window.__world?.openCountry(r[2]); else window.__world?.openZone(r[2], r[6] === 'c' ? r[0] : ''); };
   const search = async () => {
