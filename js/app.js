@@ -2351,6 +2351,8 @@ function route() {
   if (r === 'activities') return activitiesTab();
   if (r === 'places') return placesTab(x, y);
   if (r === 'mine') return mineTab();
+  if (r === 'picks') { frame('추천', '<div id="picks-root"></div>', { back: '#/map', tab: 'map' }); import('./ui/recommend.js?v=20261222223321').then(m => m.renderPicks(document.getElementById('picks-root'), x)); return; }   /* 3판 추천 페이지(이번 달 · 이번 주말) */
+  if (r === 'trips') { frame('내 여행', '<div id="mytrip-root"></div>', { back: '#/mine', tab: 'mine' }); import('./ui/mytrip.js?v=20261222223321').then(m => m.renderMyTrip(document.getElementById('mytrip-root'), { favs, tid: x })); return; }   /* 3판 찜 → 내 여행(날마다 판정) */
   if (r === 'settings' && x === 'activity') return myActivityTab(y);
   if ((r === 'account' || r === 'settings') && authOut()) { location.replace('#/map'); setTimeout(() => window.__openLogin?.(), 250); return; }   // 설정은 로그인한 사람만(12-13)
   if (r === 'account' || r === 'settings') { settingsTab(); if (x === 'delete') { const t0 = Date.now(), n = NAV, f = () => { if (n !== NAV) return; const b = document.querySelector('#acct [data-delete]'); if (b) { b.scrollIntoView({ block: 'center' }); b.focus({ preventScroll: true }); } else if (Date.now() - t0 < 5000) setTimeout(f, 200); }; f(); } return; }   /* 6차: 운영 정보 → 계정 삭제 바로 가기 */

@@ -20,6 +20,12 @@ export function create(name, from, to, pid) {
   l.push(t); write(l); return t;
 }
 export function removeTrip(tid) { write(read().filter(t => t.id !== tid)); }
+/* 3판 '찜 → 내 여행'(12-22, js/ui/mytrip.js): 이름·날짜 고치기, 알림 토글 저장(al: { d16, d7, d0 } — 발송 연결은 아직 없음) */
+export function update(tid, patch) { const l = read(), t = l.find(x => x.id === tid); if (t) { Object.assign(t, patch); write(l); } return t || null; }
+/* 찜 목록(s5_mine.js) 여행 칩 줄 끝의 '내 여행' 단추 — styles.css 를 안 건드리려고 모양을 여기 둠(각진 단추 8) */
+export const myTripLink = (tid, label) => `<a class="s5m-mytrip" href="#/trips${tid ? '/' + esc(tid) : ''}" style="flex:none;display:inline-flex;align-items:center;padding:6px 11px;border:1px solid var(--line-strong);border-radius:8px;color:var(--fg);font:600 13px/1.2 var(--font);text-decoration:none;white-space:nowrap">${esc(label)}</a>`;
+export const alertsOf = t => ({ d16: false, d7: false, d0: false, ...(t?.al || {}) });
+export function setAlert(tid, key, on) { const l = read(), t = l.find(x => x.id === tid); if (t) { t.al = { ...alertsOf(t), [key]: !!on }; write(l); } }
 const md = s => { const m = /^\d{4}-(\d{2})-(\d{2})$/.exec(s || ''); return m ? `${+m[1]}/${+m[2]}` : ''; };
 export const dates = t => (t.from ? `${md(t.from)}${t.to && t.to !== t.from ? `~${md(t.to)}` : ''}` : '날짜 미정');
 export const inLine = pid => { const l = tripsOf(pid); return l.length ? `${l.map(t => t.name).join(' · ')}에 들어 있음` : ''; };
