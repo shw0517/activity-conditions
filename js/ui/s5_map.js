@@ -4,13 +4,13 @@
 //  PC: 왼쪽 떠 있는 판(검색 → 제목·여행 날짜 → 종목 → 오늘 좋은 곳 → 최근 본 곳 → 범례) + 판 접기. 점을 누르면 판 자리에 7안 카드
 // 지구본 화면(home.js)의 검색칸·여행 날짜·제목·종목 칩은 새로 만들지 않고 그 요소를 판 안으로 옮긴다(동작·저장·번역은 그대로).
 // '오늘 좋은 곳'은 지금 고른 종목(앞에서 3개까지)마다 4곳만 판정한다(찜 목록 → 마지막으로 본 곳 → 최근 본 곳 → 등록 장소 순).
-import { activityById } from '../activities/index.js?v=20261222115810';
-import { mediaOf } from './placemedia.js?v=20261222115810';
-import { verdictText, VC, quickV } from './a7.js?v=20261222115810';
-import { actsButton, wireActs, picked, easyOn, noneOn } from './world_acts.js?v=20261222115810';
-import { judgePlace, tripDate, dateLabel } from './world_judge.js?v=20261222115810';
-import { pickCands, judgeArg } from './world_cands.js?v=20261222115810';
-import { thumb } from './map.js?v=20261222115810';
+import { activityById } from '../activities/index.js?v=20261222120845';
+import { mediaOf } from './placemedia.js?v=20261222120845';
+import { verdictText, VC, quickV } from './a7.js?v=20261222120845';
+import { actsButton, wireActs, picked, easyOn, noneOn } from './world_acts.js?v=20261222120845';
+import { judgePlace, tripDate, dateLabel } from './world_judge.js?v=20261222120845';
+import { pickCands, judgeArg } from './world_cands.js?v=20261222120845';
+import { thumb } from './map.js?v=20261222120845';
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ico = n => `<i class="ph ph-${n}" aria-hidden="true"></i>`;
@@ -176,7 +176,7 @@ export function mountS5Map(c) {
   // ---------- 오늘 좋은 곳: 후보 → 판정 ----------
   // 12-21 대표 '필터·판정 합치기': 예전 771곳·11종목 대신 필터에서 고른 새 장소(3만 8천 곳)에서 후보를 뽑아 새 판정(world_judge)으로.
   // 후보 = data/world/index/cand/<달>.json(tools/cand_index.py: 그 달이 좋은 시기인 곳, 종류마다 한국 12 + 해외 12) → 고른 종류를 돌아가며 MAXC곳 → 예보 판정 → 좋은 순
-  let items = [], cur = null, showAll = false, key = '', job = 0, touched = false;   /* touched: 사람이 카드 줄·점을 만진 뒤(그 전엔 카드 줄이 첫 칸 = 제목에 서 있음) */
+  let items = [], cur = null, showAll = false, key = '', job = 0, touched = false, s5First = 0;   /* touched: 사람이 카드 줄·점을 만진 뒤(그 전엔 카드 줄이 첫 칸 = 제목에 서 있음) */
   const MAXC = 24, LVN = { 적기: 0, 가능: 1, 주의: 2, 불가: 3 };
   const byId = id => (id ? c.places.find(p => p.id === id) || null : null);
   const recent = () => (store.get(RECENT) || []).filter(r => byId(r.id));
@@ -253,6 +253,7 @@ export function mountS5Map(c) {
       if (!items.length) { setCnt(); mark(null); return; }
       const J = await rulesJ(), res = {}, pre = (await preOf())?.d?.[d] || {};
       for (const it of items) { const v = pre[`${it.p.id}|${it.a.id}`]; if (v) res[it.p.id] = { level: v[0], why: v[1], text: v[2] }; }
+      if (!s5First) { s5First = 1; await new Promise(r => setTimeout(r, 1500)); if (my !== job) return; }   // 12-22 대표 '회사 PC 로딩 느려': 첫 화면에서는 지도 바탕·사진을 먼저 받고 1.5초 뒤에 날씨 판정(40곳)을 물음
       { const todo = items.filter(it => !res[it.p.id]); let at = 0;   // 12-21 저녁: 미리 판정이 없을 때 24곳을 한꺼번에 묻던 것 → 4개씩(지도 타일·사진이 뒤로 밀려 지구본이 8초 비던 원인)
         await Promise.all(Array.from({ length: Math.min(4, todo.length) }, async () => { while (at < todo.length) { const it = todo[at++]; if (my !== job) return; try { res[it.p.id] = await judgePlace(judgeArg(it), d, it.p.zid); } catch { /* 판정 없이 */ } } })); }   /* 종류별 기준 + 이유 한 줄(12-21 2차 판정), 미리 판정에 없는 곳만 */
       if (my !== job) return;

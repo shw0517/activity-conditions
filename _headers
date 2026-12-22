@@ -21,8 +21,9 @@
   Cache-Control: public, max-age=604800
 /og/*
   Cache-Control: public, max-age=604800
+# 12-22 대표 '회사 PC에서 뭐든 느려': 5분 지나면 매번 서버에 물어보고 기다리던 것 → 가진 것을 바로 쓰고 뒤에서 새로 확인(최대 7일)
 /data/*
-  Cache-Control: public, max-age=300
+  Cache-Control: public, max-age=300, stale-while-revalidate=604800
 /blog-assets/*
   Cache-Control: public, max-age=86400
 /admin/*
