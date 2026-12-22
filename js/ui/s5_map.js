@@ -4,13 +4,13 @@
 //  PC: 왼쪽 떠 있는 판(검색 → 제목·여행 날짜 → 종목 → 오늘 좋은 곳 → 최근 본 곳 → 범례) + 판 접기. 점을 누르면 판 자리에 7안 카드
 // 지구본 화면(home.js)의 검색칸·여행 날짜·제목·종목 칩은 새로 만들지 않고 그 요소를 판 안으로 옮긴다(동작·저장·번역은 그대로).
 // '오늘 좋은 곳'은 지금 고른 종목(앞에서 3개까지)마다 4곳만 판정한다(찜 목록 → 마지막으로 본 곳 → 최근 본 곳 → 등록 장소 순).
-import { activityById } from '../activities/index.js?v=20261222133806';
-import { mediaOf } from './placemedia.js?v=20261222133806';
-import { verdictText, VC, quickV } from './a7.js?v=20261222133806';
-import { actsButton, wireActs, picked, easyOn, noneOn } from './world_acts.js?v=20261222133806';
-import { judgePlace, tripDate, dateLabel } from './world_judge.js?v=20261222133806';
-import { pickCands, judgeArg } from './world_cands.js?v=20261222133806';
-import { thumb } from './map.js?v=20261222133806';
+import { activityById } from '../activities/index.js?v=20261222193803';
+import { mediaOf } from './placemedia.js?v=20261222193803';
+import { verdictText, VC, quickV } from './a7.js?v=20261222193803';
+import { actsButton, wireActs, picked, easyOn, noneOn } from './world_acts.js?v=20261222193803';
+import { judgePlace, tripDate, dateLabel } from './world_judge.js?v=20261222193803';
+import { pickCands, judgeArg } from './world_cands.js?v=20261222193803';
+import { thumb } from './map.js?v=20261222193803';
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ico = n => `<i class="ph ph-${n}" aria-hidden="true"></i>`;
@@ -159,6 +159,8 @@ export function mountS5Map(c) {
       pnl.style.bottom = Math.max(0, Math.round(innerHeight - vv.offsetTop - vv.height)) + 'px';
       pnl.style.paddingBottom = '0px';
       pnl.classList.add('s5-typing');
+      pnl.style.setProperty('--vvh', Math.round(vv.height) + 'px');
+      pnl.scrollTop = 0; sbody.scrollTop = 0; if (scrollY) scrollTo(0, 0);   // 12-22 대표 '아직도 검색창이 안 보임': 판·문서가 스크롤돼 검색창이 위로 밀리던 것
     };
     const unfit = () => { typing = false; pnl.style.top = pnl.style.bottom = pnl.style.paddingBottom = ''; pnl.classList.remove('s5-typing'); };
     $('#h2q')?.addEventListener('focus', () => { if (W()) return; typing = true; fit(); setTimeout(fit, 120); setTimeout(fit, 400); });

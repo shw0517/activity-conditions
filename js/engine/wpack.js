@@ -13,6 +13,8 @@ const get = u => {
 const ccOf = zid => String(zid || '').slice(0, 2);
 // 이야기 재료 {장소id: [사실…]}
 export const zoneStory = async zid => ((await get(`/data/world/story/${ccOf(zid)}.json`)) || {})[zid] || {};
+// 실용 정보(운영시간·요금·예약·주소·가는 법, tools/practical_merge.py) {장소id: {h,off,fee,rsv,ru,ad,go,ou,src,ck,memo}}
+export const placePrac = async (zid, id) => ((await get(`/data/world/prac/${ccOf(zid)}.json`)) || {})[id] || null;
 // 지난 5년 지역 기록(tools/clim_zone.py)
 export const zoneClimRec = async zid => ((await get(`/data/clim/z/${ccOf(zid)}.json`)) || {})[zid] || null;
 // 도시 경계(tools/city_bounds.py): 큰 나라는 여러 묶음 — k.json 이 나라마다 묶음 수

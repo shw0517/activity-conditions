@@ -1,7 +1,7 @@
 // 첫 화면(12-20 대표 '붙여'): 지구본은 그대로 뒤에서 돌고, 위에 '어디 가세요?' 검색 + 아래 '이번 달 가기 좋은 여행지' 사진 카드.
 // 고르면 지도(map.js window.__world)가 나라·지역을 열고 옆 판이 여행지 한 장이 됨. 나라·지역을 고른 동안·장소 카드가 떠 있는 동안은 숨김.
 // 기존 왼쪽 판(검색·종목·오늘 좋은 곳 판정)은 지우지 않고 '오늘 활동 판정 보기'로 열고 닫음.
-import { thumb } from './map.js?v=20261222133806';
+import { thumb } from './map.js?v=20261222193803';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const norm = t => String(t || '').toLowerCase().replace(/[\s·()（）,\-]/g, '');
@@ -116,7 +116,7 @@ body.we-s5 .we-tos5{display:block}.we-tos5 button{all:unset;cursor:pointer;font:
 
 
   // 여행 날짜(12-20 대표 '첫 화면 검색 옆'): 안 고르면 이번 주말. 바꾸면 모든 판정이 그 날짜 기준
-  const W = await import('./world_judge.js?v=20261222133806');
+  const W = await import('./world_judge.js?v=20261222193803');
   // 12-22 대표 '날짜 고르기가 두 군데라 헷갈림': 검색칸 오른쪽 달력 단추 하나에서 하루·기간 둘 다. 기본은 오늘. 왼쪽 판 '여행 날짜'와 같은 저장값(ac:trip)
   const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   const T0 = ymd(new Date());   // 한국 아침 9시 전 UTC 날짜가 어제로 나오던 것 피하기
@@ -243,11 +243,13 @@ body.we-s5 .we-tos5{display:block}.we-tos5 button{all:unset;cursor:pointer;font:
     const raw = inp.value.trim(), q = norm(raw); clearTimeout(tn); if (!q) { res.classList.remove('on'); if (document.activeElement === inp) drawRecent(); return; }
     const c = H()?.coordOf(raw);
     const all = await load(); if (norm(inp.value) !== q) return;
-    hits = c ? [] : all.filter(r => norm(r[0]).includes(q)).sort((a, b) => (norm(b[0]).startsWith(q) - norm(a[0]).startsWith(q)) || ({ k: 0, c: 1, z: 2 }[a[6]] - { k: 0, c: 1, z: 2 }[b[6]]) || b[5] - a[5]);
+    hits = c ? [] : all.filter(r => norm(r[0]).includes(q)).sort((a, b) => ((norm(b[0]) === q) - (norm(a[0]) === q)) || (norm(b[0]).startsWith(q) - norm(a[0]).startsWith(q)) || ((b[5] > 0) - (a[5] > 0)) || ({ k: 0, c: 1, z: 1 }[a[6]] - { k: 0, c: 1, z: 1 }[b[6]]) || b[5] - a[5]);   // 12-22 '발레' 51곳 지역이 4곳 도시에 밀리던 것 · 0곳은 아래로
     { // 12-22 뮤즈 검수 '두바이가 여러 줄': 같은 나라 같은 이름 도시는 장소 많은 한 줄만, 그 도시 이름으로 시작하는 지역(두바이 토후국)도 뺌
       const cc = r => String(r[1]).split(' · ')[0], seen = new Set(), cities = [];
       hits = hits.filter(r => { if (r[6] !== 'c') return true; const key = cc(r) + '|' + norm(r[0]); if (seen.has(key)) return false; seen.add(key); cities.push(r); return true; });
-      hits = hits.filter(r => r[6] !== 'z' || !cities.some(c => cc(c) === cc(r) && norm(r[0]).startsWith(norm(c[0]))));
+      // 12-22 '발레' 51곳 지역이 4곳짜리 같은 이름 도시 때문에 지워지던 것 → 이름이 겹치면 장소가 더 많은 쪽만 남김
+      const twin = (z, c) => cc(c) === cc(z) && norm(z[0]).startsWith(norm(c[0]));
+      hits = hits.filter(r => r[6] === 'z' ? !cities.some(c => twin(r, c) && c[5] >= r[5]) : r[6] === 'c' ? !hits.some(z => z[6] === 'z' && twin(z, r) && z[5] > r[5]) : true);
     }
     hits = hits.slice(0, 6);
     pl = [];

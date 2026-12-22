@@ -73,7 +73,8 @@ export function openPicker(p) {
     el.querySelector('form').onsubmit = e => { e.preventDefault(); const f = new FormData(e.target); create(String(f.get('n') || ''), String(f.get('f') || ''), String(f.get('t') || ''), pid); paintLine(pid); draw(); };
     el.querySelector('[data-close]').onclick = close;
   };
-  const close = () => { el.remove(); removeEventListener('keydown', onKey, true); };
+  const close = () => { el.remove(); removeEventListener('keydown', onKey, true); removeEventListener('hashchange', close); };
+  addEventListener('hashchange', close);   // 12-22 Fable 검수: 판을 안 닫고 다른 탭으로 가면 판이 따라와 아래 탭 막대를 덮던 것
   const onKey = e => { if (e.key === 'Escape') { e.stopPropagation(); close(); } };
   el.addEventListener('click', e => { if (e.target === el) close(); });
   addEventListener('keydown', onKey, true);

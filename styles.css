@@ -6289,3 +6289,20 @@ body:has(.calp:not([hidden])) .dock-fab { visibility: hidden; }   /* 12-22 피�
   body.ws-world .dk-t { left: calc(8px + var(--dkw) - 2px) !important; transition: left .2s cubic-bezier(.22, 1, .36, 1); }
   body.ws-world.dk-folded .dk-t { left: 0 !important; }
 }
+
+/* 12-22 실용 정보 칸(app.js pracPanel) */
+.prac dl { margin: 0; padding: 0 16px 6px; display: grid; grid-template-columns: max-content 1fr; gap: 8px 14px; font-size: var(--fs-sm); line-height: 1.5; }
+.prac dt { color: var(--fg-3); white-space: nowrap; }
+.prac dd { margin: 0; color: var(--fg); overflow-wrap: anywhere; }
+.prac .pm { margin: 4px 16px 0; padding: 8px 10px; border-radius: 8px; background: var(--surface-2); font-size: var(--fs-xs); color: var(--fg-2); line-height: 1.5; }
+.prac .ps { margin: 8px 16px 14px; font-size: var(--fs-xs); color: var(--fg-3); }
+.prac a { color: var(--fg-2); text-decoration: underline; }
+@media (max-width: 360px) { .prac dl { grid-template-columns: 1fr; gap: 2px; } .prac dd { margin-bottom: 8px; } }
+
+/* 12-22 폰 검색 중: 아래 목록을 숨기고 판에는 검색창 + 결과만(키보드 위 보이는 영역 안에서 결과만 스크롤) */
+@media (max-width: 759px) {
+  .s5p.s5-typing { overflow: hidden; }
+  .s5p.s5-typing .s5-body, .s5p.s5-typing .s5-grip { display: none !important; }
+  .s5p.s5-typing .s5-head { flex: 1; min-height: 0; }
+  .s5p.s5-typing .h2-res { max-height: calc(var(--vvh, 60vh) - 132px); overflow-y: auto; -webkit-overflow-scrolling: touch; }
+}

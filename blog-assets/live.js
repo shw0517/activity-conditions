@@ -1,6 +1,6 @@
 /* 이번 주 판정 카드 실시간 값(12-16): 사이트와 같은 엔진(js/engine, js/activities, js/sources)으로 브라우저에서 계산해 카드를 바꾼다.
    블로그 글 안 카드와 위젯(/w/verdict)이 같이 쓴다. 관리자 미리보기(body[data-admin])에서는 계산한 값을 날짜 박은 값으로 저장(구글·첫 화면용). */
-const VW = { ko: ['적합', '가능', '주의', '부적합'], en: ['Good', 'OK', 'Caution', 'Not suitable'] };
+const VW = { ko: ['적기', '가능', '주의', '불가'], en: ['Best', 'OK', 'Caution', 'No-go'] };   // 12-22 판정 말 한 벌(적기·가능·주의·불가) — 블로그만 '적합·부적합'이던 것
 const VC = ['ok', 'fair', 'warn', 'bad'];
 const WD_EN = { 일: 'Sun', 월: 'Mon', 화: 'Tue', 수: 'Wed', 목: 'Thu', 금: 'Fri', 토: 'Sat' };
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));

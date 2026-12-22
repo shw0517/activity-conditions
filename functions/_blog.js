@@ -196,12 +196,14 @@ export function sumOf(P) {
   return b ? cut(b.runs.map(r => r.text).join('')) : '';
 }
 export const parse = s => { try { return s ? JSON.parse(s) : null; } catch { return null; } };
+// 12-22 Fable 검수: 본문이 '본문 준비 중'인 예시 글은 손님 화면(목록·글·사이트맵)에서 뺌. 관리 화면엔 그대로
+const stub = P => (P.blocks || []).some(b => b.type === 'paragraph' && (b.runs || []).map(r => r.text || '').join('').trim() === '본문 준비 중');
 export async function published(env, lang, { limit = 200 } = {}) {
   await ensureBlog(env);
   const L = lang === 'en' ? 'en' : 'ko';
   const { results } = await env.DB.prepare(`SELECT id, slug, ${L}_live AS live, ${L}_pub AS pub, ${L}_first AS first, ${L}_mod AS mod, ko_pub, en_pub, seed FROM blog_posts WHERE ${L}_pub IS NOT NULL AND ${L}_pub <= ? ORDER BY ${L}_first DESC, id DESC LIMIT ?`).bind(Date.now(), limit).all();
   const t = Date.now();
   return results.map(r => ({ id: r.id, slug: r.slug, doc: parse(r.live), pub: r.pub, first: r.first || r.pub, mod: r.mod || r.pub, seed: !!r.seed,
-    other: L === 'ko' ? (r.en_pub != null && r.en_pub <= t) : (r.ko_pub != null && r.ko_pub <= t) })).filter(r => r.doc?.[L]);
+    other: L === 'ko' ? (r.en_pub != null && r.en_pub <= t) : (r.ko_pub != null && r.ko_pub <= t) })).filter(r => r.doc?.[L] && !stub(r.doc[L]));
 }
 export const onlyLang = (doc, lang) => doc && doc[lang];
