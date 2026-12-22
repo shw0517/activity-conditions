@@ -1,13 +1,13 @@
 // 안전 묶음(12-09): 긴급번호 · 작은 지도(장소 + 챔버·응급실·대피소…) · 시설 목록(주소·전화·길찾기·출처).
 // 자료: data/safety/p/<id>.json (tools/safety/build.py). 시설은 OpenStreetMap(© 기여자, ODbL) + 사람이 조사한 감압챔버.
 // 거리는 직선. 이동 시간은 출처가 있을 때만(손으로 넣은 지역 자료).
-import { navMenu } from './pointmeta.js?v=20261222045611';
-import { passportLine, passport, advisoryData } from './advisory.js?v=20261222045611';
-import { mountMini } from './map.js?v=20261222045611';
+import { navMenu } from './pointmeta.js?v=20261222100114';
+import { passportLine, passport, advisoryData } from './advisory.js?v=20261222100114';
+import { mountMini } from './map.js?v=20261222100114';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const icon = n => `<i class="ph ph-${n}" aria-hidden="true"></i>`;
-const BUILD = '20261222045611';   // tools/stamp.py 가 바꾼다
+const BUILD = '20261222100114';   // tools/stamp.py 가 바꾼다
 const ver = () => BUILD;
 
 export const SF_T = {
@@ -107,7 +107,7 @@ function facRow(f, no, a) {
     <span class="sf-no" style="--c:${T.c}">${no}</span>
     <div class="sf-m">
       <p class="sf-n"><b>${esc(nm)}</b></p>
-      <p class="sf-d"><span>직선 ${kmTxt(f.km)}</span>${f.city ? ` · <span>${esc(f.city)}</span>` : ''}${f.country && f.country !== a?.country ? ` · ${esc(f.country)}` : ''}</p>
+      <p class="sf-d">${f.km >= 50 ? `<span class="sf-kmbig"><span>직선 ${kmTxt(f.km)}</span> · <span>먼 거리</span></span>` : `<span>직선 ${kmTxt(f.km)}</span>`}${f.city ? ` · <span>${esc(f.city)}</span>` : ''}${f.country && f.country !== a?.country ? ` · ${esc(f.country)}` : ''}</p>
       ${f.addr && !addrLocal ? `<p class="sf-a" data-noi18n>${esc(f.addr)}</p>` : ''}
       ${loc || addrLocal ? `<div class="sf-loc"><small>현지어 · 현지인에게 보여 주세요</small>${loc ? `<span lang="" data-noi18n>${esc(loc)}</span>` : ''}${addrLocal ? `<span lang="" data-noi18n>${esc(f.addr)}</span>` : ''}</div>` : ''}
       ${f.tel ? `<div class="sf-b">${tel(f.tel)}</div>` : ''}

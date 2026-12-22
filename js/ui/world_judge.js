@@ -68,8 +68,8 @@ const _fc = new Map();
 async function forecast(lat, lon, sea = false) {
   const k = `${lat.toFixed(2)},${lon.toFixed(2)},${sea ? 's' : 'l'}`;
   if (!_fc.has(k)) _fc.set(k, (async () => {
-    const { fetchConditions } = await import('../sources/gonogo.js?v=20261222045611');
-    const { derive } = await import('../engine/engine.js?v=20261222045611');
+    const { fetchConditions } = await import('../sources/gonogo.js?v=20261222100114');
+    const { derive } = await import('../engine/engine.js?v=20261222100114');
     const w = await fetchConditions({ lat, lon, sea, custom: true, world: true });   // custom: 등록 장소 id 로 먼저 묻지 않고 바로 지점으로
     derive(w);   // rain48·dewSpread(예전 종목 관문이 씀)
     const off = (w.offset || 0) * 1000, V = w.v || {};
@@ -334,7 +334,7 @@ function oldReason(it, x) {
 }
 async function judgeOld(p, dateStr, sub, rule, zid) {
   const id = OLD[sub];
-  const [{ activityById }, { evaluateHour }] = await Promise.all([import('../activities/index.js?v=20261222045611'), import('../engine/engine.js?v=20261222045611')]);
+  const [{ activityById }, { evaluateHour }] = await Promise.all([import('../activities/index.js?v=20261222100114'), import('../engine/engine.js?v=20261222100114')]);
   const act = activityById(id); if (!act) return null;
   const want = OLD_SEA[id];
   const fc = await forecast(p.lat, p.lon, !!want); if (!fc?.raw) return { level: '', text: '날씨를 못 불러왔어요', date: dateStr, nodata: 1 };
@@ -393,11 +393,11 @@ async function judgeIndoor(p, dateStr) {
 // 지난 5년 기록 판정(평년): data/clim/z-<zid>.json(tools/clim_zone.py) 의 종목별 반달 24칸 '갈 만했던 날 %'.
 // 기록만으로는 위험을 못 알아서 '불가'는 내지 않는다(대표 결정 ②: 불가는 진짜 위험할 때만).
 const _zc = new Map();
-const zoneClim = zid => { if (!_zc.has(zid)) _zc.set(zid, import('../engine/wpack.js?v=20261222045611').then(m => m.zoneClimRec(zid))); return _zc.get(zid); };   // 나라 묶음(tools/pack_world.py)
+const zoneClim = zid => { if (!_zc.has(zid)) _zc.set(zid, import('../engine/wpack.js?v=20261222100114').then(m => m.zoneClimRec(zid))); return _zc.get(zid); };   // 나라 묶음(tools/pack_world.py)
 async function climPct(p, dateStr, zid) {
   if (!zid) return null;
   const z = await zoneClim(zid); if (!z?.a) return null;
-  const { SUB_ACT } = await import('../activities/scenic.js?v=20261222045611');
+  const { SUB_ACT } = await import('../activities/scenic.js?v=20261222100114');
   const act = SUB_ACT[p.a] || 'sightsee', d = new Date(dateStr + 'T12:00'), k = d.getMonth() * 2 + (d.getDate() <= 15 ? 0 : 1);
   const v = (z.a[act] || z.a.sightsee)?.b?.[k];   // experience(체험)는 기록이 없어 야외 구경 기록을 씀(기준 같음)
   return v == null ? null : v;
@@ -422,6 +422,7 @@ export async function judgePlace(p, dateStr = tripDate(), zid = p.zid) {
   const J = await rules();
   let sub = subOf(p);
   if (sub === 'zoo' && /수족관|아쿠아리움|aquarium|아쿠아플라넷/i.test(p.n || '')) sub = 'indoor_etc';   // 수족관은 실내
+  if (String(p.wa || '').trim() === '실내' || /수족관|아쿠아리움|aquarium|박물관|미술관|museum/i.test(p.n || '') || (/전망대|observ|at the top|sky ?deck/i.test(p.n || '') && /타워|tower|빌딩|building|할리파|khalifa|스카이|sky/i.test(p.n || ''))) sub = 'indoor_etc';   // 12-22 재검: 실내 표시가 된 곳·건물 안 전망대도 실내
   const rule = J[sub] || J.outdoor_etc, inh = rule?.inh || (sub === 'museum' || sub === 'indoor_etc' ? 'indoor' : 'outdoor');
   const ahead = daysAhead(dateStr);
   if (inh === 'indoor') return judgeIndoor(p, dateStr);

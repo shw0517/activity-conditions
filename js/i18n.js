@@ -100,7 +100,8 @@
     }
     if (out == null) { if (top) missing.add(k.replace(/-?\d+(?:[.,:]\d+)*/g, d => `\u0001${d}\u0002`)); out = k; }
     if (out !== k) out = one(out);
-    if (out !== k) out = out.replace(/^([^\s].{2,}?)\s+\(?\1\)?$/, '$1');   // 12-22 피클 19: '둬이수 다랑논 (Duoyishu Terraces)' → 'Duoyishu Terraces Duoyishu Terraces' 처럼 겹친 이름은 하나만
+    if (out !== k) out = out.replace(/^([^\s].{2,}?)\s+\(?\1\)?$/, '$1');
+    if (out !== k) out = out.replace(/(^|\s)([^\s/·].{1,40}?)\s*[/·]\s*\2(?=$|\s*[·,/])/g, '$1$2');   // 12-22 뮤즈 재검: 'United Arab Emirates / United Arab Emirates', 'Abu Dhabi · Abu Dhabi' (한국어·현지어가 같은 말로 번역된 것)   // 12-22 피클 19: '둬이수 다랑논 (Duoyishu Terraces)' → 'Duoyishu Terraces Duoyishu Terraces' 처럼 겹친 이름은 하나만
     const r = lead + out + tail; if (top) cache.set(s, r); return r;
   }
   window.__tr = tr;

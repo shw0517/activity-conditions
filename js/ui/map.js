@@ -2,12 +2,12 @@
 // + NASA GIBS 위성·야간광(CC0) + 구름 위성(히마와리·GOES) + AWS Terrain Tiles 지형.
 // 근거: reports/ 의 지도·위성·사진, 3D 하늘·지형, 별자리·구름위성·태풍 약관 (2026-12-01).
 // 바탕 지도는 지도마다 따로 고른다(라이트 / 다크 / 위성). 앱 화면 모드와 별개다.
-import * as TR from './trips.js?v=20261222045611';
-import { wireMapI18n } from './map_i18n.js?v=20261222045611';
-import { actsButton, wireActs, mapFilter, zoneFilter, noneOn, rowOk, filtering, easyOf, setScope } from './world_acts.js?v=20261222045611';
-import { SUB_ACT } from '../activities/scenic.js?v=20261222045611';
-import { zoneStory, zoneCities } from '../engine/wpack.js?v=20261222045611';
-import { worldSrcPills, worldSrcKinds } from './pointmeta.js?v=20261222045611';
+import * as TR from './trips.js?v=20261222100114';
+import { wireMapI18n } from './map_i18n.js?v=20261222100114';
+import { actsButton, wireActs, mapFilter, zoneFilter, noneOn, rowOk, filtering, easyOf, setScope } from './world_acts.js?v=20261222100114';
+import { SUB_ACT } from '../activities/scenic.js?v=20261222100114';
+import { zoneStory, zoneCities } from '../engine/wpack.js?v=20261222100114';
+import { worldSrcPills, worldSrcKinds } from './pointmeta.js?v=20261222100114';
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const STYLES = { light: 'https://tiles.openfreemap.org/styles/liberty', dark: 'https://tiles.openfreemap.org/styles/dark' };
 const GIBS = 'https://gibs.earthdata.nasa.gov/wmts/epsg3857/best';
@@ -1003,9 +1003,12 @@ body.wl-on.wl-fd:not(.wl-card) .wl-tab{display:flex}
     let zl = [];
     try { zl = await (await fetch(`/data/world/zones/${cc}.json`)).json(); } catch { /* */ }
     if (selCC !== cc) return;
+    // 12-22 대표: 임시 처리, 0곳 지역은 결국 장소를 채워 없앨 것 — reports/GONOGO 0곳 지역 채우기 메모 (2026-12-22).md
+    // 목록에서 빼지 않고 맨 아래로 내려 흐리게 '아직 장소 없음'(자리는 남겨 둔다)
+    zl = [...zl.filter(z => z.c > 0), ...zl.filter(z => !(z.c > 0))];
     const mon = new Date().getMonth();
     el.innerHTML = `${crumbs(cc)}<div class="hd"><div style="flex:1"><h2>${escH(cName(cc))}</h2><div class="sub">지역 ${zl.length}곳 · 장소 ${zl.reduce((a, z) => a + z.c, 0).toLocaleString()}곳 · 금색 = 이번 달 좋은 시기</div></div><button type="button" class="fold" aria-label="목록 접기">접기</button></div><div class="srch"><input type="search" enterkeyhint="search" autocomplete="off" placeholder="${escH(cName(cc))}에서 지역·장소 찾기" aria-label="${escH(cName(cc))}에서 지역·장소 찾기"></div>
-<ol>${zl.map(z => `<li><button type="button" data-z="${z.id}">${z.cover ? `<img loading="lazy" src="${escH(thumb(z.cover, 120))}" alt="">` : '<span class="ni"></span>'}<span><span class="nm">${escH(z.n)}${(z.gm >> mon) & 1 ? '<span class="gd" title="이번 달 좋은 시기"></span>' : ''}</span><span class="mt">${z.tzs?.length ? `<span class="tz">${escH(z.tzs.slice(0, 3).map(t => t[0]).join(' · '))}</span>` : ''}장소 ${z.c}곳${z.ph ? ` · 사진 ${z.ph}` : ''}</span></span></button></li>`).join('')}</ol>`;   /* 대표 도시를 이름 밑에(12-20 '산둥성에 칭다오가 있는 줄 몰라') */
+<ol>${zl.map(z => `<li${z.c > 0 ? '' : ' class="z0"'}><button type="button" data-z="${z.id}">${z.cover ? `<img loading="lazy" src="${escH(thumb(z.cover, 120))}" alt="">` : '<span class="ni"></span>'}<span><span class="nm">${escH(z.n)}${(z.gm >> mon) & 1 ? '<span class="gd" title="이번 달 좋은 시기"></span>' : ''}</span><span class="mt">${z.tzs?.length ? `<span class="tz">${escH(z.tzs.slice(0, 3).map(t => t[0]).join(' · '))}</span>` : ''}${z.c > 0 ? `장소 ${z.c}곳` : '아직 장소 없음'}${z.ph ? ` · 사진 ${z.ph}` : ''}</span></span></button></li>`).join('')}</ol>`;   /* 대표 도시를 이름 밑에(12-20 '산둥성에 칭다오가 있는 줄 몰라') */
     wireCrumbs(el);
     el.querySelectorAll('[data-z]').forEach(b => {
       b.onmouseenter = () => hoverZone(b.dataset.z); b.onmouseleave = () => hoverZone('');
@@ -1211,7 +1214,7 @@ body.wl-on.wl-fd:not(.wl-card) .wl-tab{display:flex}
             if (c && hp) { hImg.src = thumb(hp.ph[0].u, 960); hImg.dataset.o = hp.ph[0].u; if (hpl) { hpl.dataset.tp = hp.id; hpl.innerHTML = hpl.innerHTML.replace(/<\/svg>.*?<b>/, `</svg>${escH(dispName(hp.n))}<b>`); } }
             else if (!c) { hImg.src = el._hero0.src; hImg.dataset.o = el._hero0.o; if (hpl) { hpl.dataset.tp = el._hero0.pid; hpl.innerHTML = el._hero0.txt; } } }
           const all = el.querySelector('.dsli h3.all'); el._hd0.all ??= all?.textContent; if (all) all.textContent = c ? `${c.k} 장소 ${c.ids.size} · 가까운 순` : el._hd0.all;
-          if (ht) { ht.querySelector('b').textContent = c ? c.k : el._hd0.b; ht.querySelector('span').textContent = c ? `${f.n} · 장소 ${c.ids.size}곳` : el._hd0.s; }
+          if (ht) { ht.querySelector('b').textContent = c ? c.k : el._hd0.b; ht.querySelector('span').textContent = c ? `${f.n} 안 · ${c.g ? `${c.k} 시 경계 안` : `${c.k} 중심 ${R}km`} 장소 ${c.ids.size}곳` : el._hd0.s;   /* 12-22 피클: '두바이 토후국 · 장소 63곳'이 토후국 전체 67과 다른 숫자처럼 보이던 것 */ }
           // 지도: 그 도시 장소만 또렷이, 나머지는 흐리게 + 그 도시가 화면에 차게
           dotsMode();
           cityLine(c?.g || null); citiesLayer(CS);
@@ -1238,16 +1241,17 @@ body.wl-on.wl-fd:not(.wl-card) .wl-tab{display:flex}
       const withPh = ranked.filter(p => p.ph?.length).map(p => zm?.top?.includes(p.id) ? p : pick(p)).map((p, i) => ({ p, i, g: good(p.ph[0]), t: zm?.top ? zm.top.indexOf(p.id) : -1 }))
         .sort((a, c) => ((c.t >= 0) - (a.t >= 0)) || (a.t >= 0 && c.t >= 0 ? a.t - c.t : 0) || (c.g > 0) - (a.g > 0) || a.i - c.i).map(x => x.p);
       const top = withPh.slice(0, zm?.top ? Math.max(8, zm.top.length) : 8), now = withPh.filter(p => (p.m || []).includes(mon)).slice(0, 8);
+      // 12-22 대표 결정(뮤즈 검수 두바이): '이번 달 좋은 곳'이 전부 '꼭 가 볼 곳'에 이미 있으면 한 칸만(사진에 '${mon}월' 표시가 붙어 있음)
       const tile = p => `<button type="button" class="tl" data-tp="${p.id}"><span class="ti"><img loading="lazy" src="${escH(thumb(p.ph[0].u, 500))}" data-o="${escH(p.ph[0].u)}" alt="">${(p.m || []).includes(mon) ? `<em>${mon}월</em>` : ''}${p.lat == null ? '<u>위치 확인 중</u>' : ''}</span><span class="tn">${escH(dispName(p.n))}</span><span class="tk"><i style="background:${KIND_COLOR[p.g] || KIND_COLOR.sight}"></i>${escH(KN[p.g] || '')}</span></button>`;
       const hero = zm?.hero?.u ? { ph: [zm.hero] } : top[0];
       const heroP = zm?.hero?.u ? ranked.find(x => x.id === zm.hero.pid) : top[0];   // 대표 사진이 찍힌 장소(이름표 · 누르면 카드와 위치)
       const ds = `<li class="dsli">${hero ? `<div class="hero"><img src="${escH(thumb(hero.ph[0].u, 960))}" data-o="${escH(hero.ph[0].u)}" alt="">${heroP ? `<button type="button" class="hpl" data-tp="${heroP.id}"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>${escH(dispName(heroP.n))}<b>›</b></button>` : ''}<div class="ht"><b>${escH(f.n)}</b><span>장소 ${ranked.length}곳${now.length ? ` · ${mon}월에 좋은 곳 ${ranked.filter(p => (p.m || []).includes(mon)).length}` : ''}</span></div></div>` : ''}
 ${top.length ? `<h3>꼭 가 볼 곳</h3><div class="rail">${top.map(tile).join('')}</div>` : ''}
-${now.length ? `<h3><i class="gdd"></i>${mon}월에 좋은 곳</h3><div class="rail">${now.map(tile).join('')}</div>` : ''}
+${now.length && !now.every(p => top.includes(p)) ? `<h3><i class="gdd"></i>${mon}월에 좋은 곳</h3><div class="rail">${now.map(tile).join('')}</div>` : ''}
 <h3 class="all">전체 장소 ${ranked.length}</h3></li>`;
       const olx = el.querySelector('ol'); olx.insertAdjacentHTML('afterbegin', ds); olx.scrollTop = 0;
       // 사진 줄 작은 판정 표시(12-20 대표): 여행 날짜 기준 적기·가능·주의·불가
-      const badge = async () => { const W = await import('./world_judge.js?v=20261222045611'); const uniq = [...new Map([...top, ...now].map(p => [p.id, p])).values()]; const m = await W.judgeMany(uniq, undefined, f.id); if (selZ !== f.id) return; olx.querySelectorAll('.dsli [data-tp]').forEach(b => { b.querySelector('.jb')?.remove(); const lv = m[b.dataset.tp]; if (lv === '실내') b.querySelector('.ti')?.insertAdjacentHTML('beforeend', '<i class="jb jb-in" title="실내 시설이라 날씨 영향이 거의 없어요">실내</i>'); else if (lv) b.querySelector('.ti')?.insertAdjacentHTML('beforeend', `<i class="jb" style="background:${W.LV_COLOR[lv]}" title="${W.dateLabel(W.tripDate())} 날씨 판정">${W.dateLabel(W.tripDate()).replace(/^\d+\//, '')} ${lv}</i>`);   /* 어느 날 판정인지 같이(12-21: 날짜 없이 '불가'만 떠서 오늘 카드와 엇갈려 보임) */ }); };
+      const badge = async () => { const W = await import('./world_judge.js?v=20261222100114'); const uniq = [...new Map([...top, ...now].map(p => [p.id, p])).values()]; const m = await W.judgeMany(uniq, undefined, f.id); if (selZ !== f.id) return; olx.querySelectorAll('.dsli [data-tp]').forEach(b => { b.querySelector('.jb')?.remove(); const lv = m[b.dataset.tp]; if (lv === '실내') b.querySelector('.ti')?.insertAdjacentHTML('beforeend', '<i class="jb jb-in" title="실내 시설이라 날씨 영향이 거의 없어요">실내</i>'); else if (lv) b.querySelector('.ti')?.insertAdjacentHTML('beforeend', `<i class="jb" style="background:${W.LV_COLOR[lv]}" title="${W.dateLabel(W.tripDate())} 날씨 판정">${W.dateLabel(W.tripDate()).replace(/^\d+\//, '')} ${lv}</i>`);   /* 어느 날 판정인지 같이(12-21: 날짜 없이 '불가'만 떠서 오늘 카드와 엇갈려 보임) */ }); };
       badge(); olx._badge = badge;
       olx.querySelectorAll('.dsli img').forEach(im => { im.onerror = () => { if (im.dataset.o && im.src !== im.dataset.o) im.src = im.dataset.o; }; });
       olx.querySelectorAll('[data-tp]').forEach(b => { b.onmouseenter = () => { hoverPlace(b.dataset.tp); if (!wl?.querySelector('.pc')) markPlace(ranked.find(x => x.id === b.dataset.tp), false); }; b.onmouseleave = () => { hoverPlace(''); if (!wl?.querySelector('.pc')) { selMk?.remove(); selMk = null; } }; b.onclick = () => { const p = ranked.find(x => x.id === b.dataset.tp); if (p && zz) showCard(p, zz); }; });
@@ -1338,7 +1342,7 @@ ${st.length ? `<ul class="fx">${st.slice(0, 3).map(x => `<li>${escH(x.f)}${x.u ?
     // 판정 한 줄(12-20 대표: 장소 카드 사진 아래, 누구에게나): 여행 날짜(첫 화면 '언제?', 안 고르면 이번 주말) 기준
     const fillJudge = async () => {
       const box = c.querySelector('.jd'); if (!box) return;
-      const W = await import('./world_judge.js?v=20261222045611');
+      const W = await import('./world_judge.js?v=20261222100114');
       const j = await W.judgePlace(p, undefined, zz?.[0]).catch(() => null); if (!c.isConnected || !j) return;
       box.innerHTML = `${j.level ? `<b class="lvb" style="background:${W.LV_COLOR[j.level]}">${j.level}</b>` : ''}<span class="jl"><em>${escH(W.dateLabel(j.date))}</em> ${escH(j.text)}</span>${j.facts ? `<small>${escH(j.facts)}${j.why ? ` · ${escH(j.why)}` : ''}</small>` : ''}`;
     };
@@ -1351,7 +1355,7 @@ ${st.length ? `<ul class="fx">${st.slice(0, 3).map(x => `<li>${escH(x.f)}${x.u ?
     const mob = c.querySelector('.mob');
     mob.onclick = async () => {   // 자세히 보기 → 예전 판정 자세히 보기 화면(12-20 대표 '예전 화면 그대로'). 좌표 없는 곳만 간단 페이지
       if (await openWorldDetail(p, cName(zz[1]), zz[2], zz[1], zz[0])) return;
-      const P = await import('./world_page.js?v=20261222045611');
+      const P = await import('./world_page.js?v=20261222100114');
       const list = await loadZonePts(zz[0]), story = ((await storyOf(zz[1], zz[0])) || {})[p.id] || [];
       P.openPage(p, { host, zz, list, story, cName: cName(zz[1]), onOpen: x => showCard(x, zz), onJudge: null });
     };
@@ -1390,7 +1394,7 @@ ${st.length ? `<ul class="fx">${st.slice(0, 3).map(x => `<li>${escH(x.f)}${x.u ?
   for (const ev of ['hashchange', 'popstate']) addEventListener(ev, () => document.body.classList.toggle('wl-card', /^#\/map\/p\//.test(location.hash)));
   document.body.classList.toggle('wl-card', /^#\/map\/p\//.test(location.hash));   // 12-22 피클 03: 공유 링크로 장소 카드를 바로 열면 '이번 달' 칸이 카드를 덮던 것(처음 열 때도 같은 표시)
   for (const ev of ['hashchange', 'popstate']) addEventListener(ev, () => { if (!/^#\/map\/p\//.test(location.hash)) unreveal(map); });
-  new MutationObserver(rs => { if (rs.some(r => r.target.dataset?.state === 'globe')) unreveal(map); }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['data-state'] });   // 카드의 뒤로 버튼은 주소만 바꾸고(이벤트 없음) 상태를 globe 로 돌림
+  new MutationObserver(rs => { if (rs.some(r => r.target.dataset?.state === 'globe')) { unreveal(map); if (!/^#\/map\/p\//.test(location.hash)) document.body.classList.remove('wl-card'); } })   /* 12-22 피클 N1: 공유 링크 카드의 '뒤로'는 주소만 바꿔 wl-card 가 남던 것 */.observe(document.body, { subtree: true, attributes: true, attributeFilter: ['data-state'] });   // 카드의 뒤로 버튼은 주소만 바꾸고(이벤트 없음) 상태를 globe 로 돌림
   // 목록에 댄 장소 강조 고리
   map.addLayer({ id: 'wp-hi', type: 'circle', source: 'world-pt', filter: ['==', ['get', 'id'], ''], paint: { 'circle-radius': 9, 'circle-color': 'rgba(0,0,0,0)', 'circle-stroke-color': light ? '#1f1f1f' : '#ffffff', 'circle-stroke-width': 2.5 } });
   function stepIn(f, ll) {
@@ -1523,9 +1527,13 @@ function worldExtra(p, facts) {
 export function worldToOld(p, cn, zn, force) {
   const txt = [p.n, p.d, p.l].join(' ');
   const rx = ACT_RX.filter(([, r]) => r.test(txt)).map(([a]) => a).filter((a, i, l) => !(a === 'scuba' && l.includes('diving') && !/스쿠버|scuba/i.test(txt)));
-  const acts = force || (SUB_ACT[p.a] ? [SUB_ACT[p.a]] : rx.length ? rx : ['sightsee']);
+  // 12-22 뮤즈·피클 재검: 실내인데 '야외 방문'(몬터레이베이 수족관 wa=실내, 부르즈 할리파 전망대) → 실내 관람
+  const inside = String(p.wa || '').trim() === '실내' || /수족관|아쿠아리움|aquarium|박물관|미술관|museum/i.test(p.n || '') || (/전망대|observ|at the top|sky ?deck/i.test(p.n || '') && /타워|tower|빌딩|building|할리파|khalifa|스카이|sky/i.test(p.n || ''));
+  const acts = force || (inside ? ['indoor'] : SUB_ACT[p.a] ? [SUB_ACT[p.a]] : rx.length ? rx : ['sightsee']);
   const nm = (n => { const parts = String(n).split(/\s*[·(（)）]\s*/).filter(Boolean); return parts.find(x => /[가-힣]/.test(x)) || parts[0] || n; })(p.n);
-  const place = { id: p.id, name: nm, region: cn, area: zn, lat: p.lat, lon: p.lon, acts, sea: acts.some(a => ['diving', 'scuba', 'surf', 'fishing'].includes(a)) ? undefined : false,   /* 바다 예보(7일)는 바다 종목일 때만 — 아니면 16일 판정 */ note: p.l || '', src: p.src || '', checked: p.ck || '', world: 1, desc: p.d || '', best: p.s || '', first: p.ft || '', rainy: p.wa || '' };
+  // 12-22 재검: 다른 언어 화면에서 이름 사전에 없는 장소는 한국어 이름 대신 원래 이름의 로마자·현지어 표기(Burj Khalifa At The Top)
+  const nmL = (() => { const L = window.__lang || 'ko'; if (L === 'ko') return nm; const t = window.__tr?.(nm, false) || nm, ps = String(t !== nm ? t : p.n).split(/\s*[·(（)）]\s*/).filter(Boolean); return (L === 'ja' || L === 'zh') && t !== nm ? t : ps.find(x => /[A-Za-z]/.test(x) && !/[가-힣]/.test(x)) || ps.find(x => !/[가-힣]/.test(x)) || nm; })();   // 사전 값이 '아랍어·로마자' 처럼 둘이면 로마자(en·es), ja·zh 는 사전 값 그대로
+  const place = { id: p.id, name: nmL, region: cn, area: zn, lat: p.lat, lon: p.lon, acts, sea: acts.some(a => ['diving', 'scuba', 'surf', 'fishing'].includes(a)) ? undefined : false,   /* 바다 예보(7일)는 바다 종목일 때만 — 아니면 16일 판정 */ note: p.l || '', src: p.src || '', checked: p.ck || '', world: 1, desc: p.d || '', best: p.s || '', first: p.ft || '', rainy: p.wa || '' };
   const photos = (p.ph || []).map(x => ({ url: thumb(x.u, 960), page: x.pg || x.u, author: x.by || '', license: x.lic || '', caption: (x.w || '').replace(/\s*\(?\d{3,5}\s*[x×]\s*\d{3,5}\)?/g, '').replace(/\s*[(（][^)）]*(대체|특정|아님|미확정|확인|명시|원본|출처|대표 이미지|Commons|검색|위키백과)[^)）]*[)）]/g, '').replace(/^\s*(풍경\s*대체|장소 장면 전경|활동 장면|장소 자체 장면)[^:：—-]*[:：—-]\s*/, '').trim().replace(/^[^:：]{0,20}[:：]\s*File:.*$/i, '').replace(/File:.*$/i, '').trim() }));   /* 12-22 피클 10: 'File:…' 원본 파일 이름(과 그 앞 이름표)은 빼고 사람이 쓴 설명만 */   // 뮤즈 작업 메모는 손님 화면에 안 보이게(12-21)   // 사진 설명의 '(3000x2000)' 크기 숫자 빼기
   return { place, photos };
 }
@@ -1533,7 +1541,7 @@ async function toOldCard(map, f, p, cn, zn, force) {
   dispatchEvent(new Event('ws:fold'));   // 카드가 뜨면 폰 왼쪽 금색 판은 접음(카드 위를 덮던 것, 12-20)
   const { place, photos } = worldToOld(p, cn, zn, force);
   place.zid = f.zid;   // 좋은 시기 막대 = 지역 기록(data/clim/z-<zid>.json)
-  try { place.trip = (await import('./world_judge.js?v=20261222045611')).tripDate(); } catch { /* */ }   // 12-21 대표 '불가 띄워 놓고 왜 구경 가능': 사진 줄은 여행 날짜 판정 → 카드도 그 날짜 칸으로 열기
+  try { place.trip = (await import('./world_judge.js?v=20261222100114')).tripDate(); } catch { /* */ }   // 12-21 대표 '불가 띄워 놓고 왜 구경 가능': 사진 줄은 여행 날짜 판정 → 카드도 그 날짜 칸으로 열기
   const { extra, story } = worldExtra(p, await worldFacts(f.cc, f.zid, p.id));
   try { place.srcKinds = await worldSrcKinds(p); } catch { /* 칩 없이 */ }
   if (p.cs === 'city') place.approxCity = 1;   // 12-21 출처 종류 칩
@@ -1604,7 +1612,7 @@ export async function openWorldDetail(p, cn, zn, cc, zid) {
   try { place.srcKinds = await worldSrcKinds(p); } catch { /* 칩 없이 */ }
   if (p.cs === 'city') place.approxCity = 1;
   keepWorld(place, photos, extra, story);
-  try { const pm = await import('./placemedia.js?v=20261222045611'); await pm.addMedia(place.id, photos, extra); } catch { /* 사진 없이 */ }
+  try { const pm = await import('./placemedia.js?v=20261222100114'); await pm.addMedia(place.id, photos, extra); } catch { /* 사진 없이 */ }
   location.hash = `#/detail/${encodeURIComponent(place.id)}/${place.acts[0]}`;
   return true;
 }

@@ -3,7 +3,7 @@
 // 기준 = 보는 사람의 '여권 국가'(설정·기기에 저장). 공식 경보를 내는 정부는 그 경보를, 안 내는 나라는 '공개 경보 없음' + 다른 나라 참고.
 // 여러 정부(3곳 이상)가 나라 전체를 최고 단계로 두면 판정 대신 정보만(noJudge 의 advStop).
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const BUILD = '20261222045611';   // tools/stamp.py 가 바꾼다
+const BUILD = '20261222100114';   // tools/stamp.py 가 바꾼다
 const icon = n => `<i class="ph ph-${n}" aria-hidden="true"></i>`;
 
 export const GOV = {
@@ -80,6 +80,8 @@ export async function advisoryHtml(p) {
     const sp = mine[3] === 'sp' ? `${SP_TXT}` : gov === 'KR' && d.sp?.[iso] != null ? `<p><span>이 나라의 다른 일부 지역에는 특별여행주의보(2단계와 3단계 사이)도 발령되어 있습니다.</span> <a href="${SP_SRC}" target="_blank" rel="noopener">특별여행주의보 안내</a></p>` : '';
     const law = gov === 'KR' && mine[0] === 4 ? (mine[1] ? '<p>여행금지 지역에 허가 없이 들어가면 여권법에 따라 처벌될 수 있습니다.</p>' : '<p>허가 없이 방문하면 여권법에 따라 처벌될 수 있습니다.</p>') : mine[0] === 4 ? '<p>법적 금지가 아닌 정부 권고입니다. 현지에서 영사 도움을 받기 어려울 수 있습니다.</p>' : '';
     const part = mine[1] ? '<p>나라 일부 지역에만 해당하는 경보입니다. 이 포인트가 그 지역에 드는지 공식 안내에서 확인하십시오.</p>' : '';
+    // 12-22 대표 결정(피클 28): 3·4단계면 판정 자리보다 먼저 큰 줄로. 날씨 판정은 그 아래 참고
+    if (mine[0] >= 3) out.push(`<div class="adv-lead ${red ? 'red' : 'amb'}" role="note">${icon(red ? 'prohibit' : 'warning')}<div><p class="adv-lead-t"><span>${esc(GOV[gov].n)}</span> ${mine[1] ? '<span>일부 지역</span> ' : ''}<span>${esc(XTXT[mine[3]] || GOV[gov].lv[mine[0]] || '')}</span></p><p class="adv-lead-s">${red ? '여행을 막는 단계의 경보입니다. 아래 날씨 판정은 날씨만 본 참고입니다.' : '방문을 다시 생각해 보라는 단계의 경보입니다. 아래 날씨 판정은 날씨만 본 참고입니다.'}</p></div></div>`);
     out.push(band(red ? 'red' : 'amb', red ? 'prohibit' : 'warning', `${esc(GOV[gov].n)}: ${esc(lvTxt(gov, mine))}${adjTag(d, iso, gov)}`,
       `${law}${sp}${part}<p><a href="${esc(mine[2] || GOV[gov].src)}" target="_blank" rel="noopener">${esc(GOV[gov].n)} 안내 보기</a></p>${others(row, gov).length ? `<p class="adv-h">다른 나라 기준</p>${refRows(others(row, gov))}` : ''}${whose}`));
   } else if (mine && hi.length && gov !== iso) {   // 내 정부는 낮은 단계인데 다른 나라들은 경고(12-10: 띠가 사라져 여권을 못 바꾸던 것)

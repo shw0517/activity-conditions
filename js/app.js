@@ -1,56 +1,56 @@
 // 화면 흐름: 앱 이름 → 장소(지도)로 볼까/활동으로 볼까 → 상세(판정 → 시간 프로필 → 관문별 근거 → 그림)
 // 앱 화면 글은 정보 전달용이다: 결론은 "~입니다"체, 근거는 개조식.
-import * as TR from './ui/trips.js?v=20261222045611';
-import { PLACES, placeById, pointId, loadSpots } from './places.js?v=20261222045611';
-import { ACTIVITIES, activityById } from './activities/index.js?v=20261222045611';
-import { fetchConditions, SOURCE_CREDIT, AIR_CREDIT } from './sources/index.js?v=20261222045611';
-import { derive, buildDays, nextSummary, bestWindow, summarize, LEVELS, local, hhmm, agreement, farLabel } from './engine/engine.js?v=20261222045611';
-import { SKILLS, skillOf, setSkill, skillInfo, criteriaRows } from './engine/skill.js?v=20261222045611';
-import { lineChart, lineChartFull, compass, tideChart, skyChart, nightFacts, nightFull } from './ui/graphics.js?v=20261222045611';
-import { mountMap, latestCloudTime, baseSwitch, ACT_COLOR } from './ui/map.js?v=20261222045611';
-import { buildField, waveWord, MIN_ZOOM } from './ui/quickmaps.js?v=20261222045611';
-import { openViewer } from './ui/viewer.js?v=20261222045611';
-import { sectionsOf } from './activities/hub.js?v=20261222045611';
-import { GUIDES } from './activities/guides.js?v=20261222045611';
-import { diagram } from './ui/diagrams.js?v=20261222045611';
-import { motionPanel, startMotion } from './ui/motion.js?v=20261222045611';
-import { mountHome, judgeFrom, homeTour } from './ui/home.js?v=20261222045611';
-import { hint as s6hint, openHelp as s6help, renderAbout, CREDITS_REST } from './ui/s6_onboard.js?v=20261222045611';
-import { placeMatch } from './searchkey.js?v=20261222045611';
-import { startTour } from './ui/tour.js?v=20261222045611';
-import { metaPills, statusBanner, statusParts, LOCK_MSG, noJudge, inNogo, lockOf, placeActs, coordText, coordCopy, SRC } from './ui/pointmeta.js?v=20261222045611';
-import { climOf, climKey, climRec, getTrip, tripLine, seasonHtml, wireSeason, seasonWindows, halfName, sstOf, band, BAND_WORD, months } from './engine/climate.js?v=20261222045611';
-import { mediaOf, heroHtml, highlights, wirePhotos, wireStory, tagsHtml, askHtml, wireAsk, openPhotos } from './ui/placemedia.js?v=20261222045611';
-import { EASY_ALL, EASY_PILOT, easyCard } from './ui/easy.js?v=20261222045611';
-import { droneGuideHtml, wireDroneGuide } from './ui/droneguide.js?v=20261222045611';
-import { pointCheck, SITE, forcedNote } from './engine/spotcheck.js?v=20261222045611';
-import { dayWx, wxCell, wxTiles, extCells, extDays } from './engine/wx.js?v=20261222045611';
-import { renderTogether, renderRules, BOARD_IDS, mountReviews } from './ui/together.js?v=20261222045611';
-import { renderTogether5 } from './ui/s5_together.js?v=20261222045611';
-import { renderAccount, renderMyActivity, openLoginModal, preloadLogin, me as meNow, syncPrefs, watchPrefs } from './ui/account.js?v=20261222045611';
-import { finishPendingAlert } from './ui/notify.js?v=20261222045611';
-import { mountBell, openPanel } from './ui/alerts.js?v=20261222045611';
-import { likeBig, wireLike } from './ui/like.js?v=20261222045611';
-import { renderWaiting, markWaiting } from './ui/waiting.js?v=20261222045611';
-import { pageHit, placeHit, hit } from './stats.js?v=20261222045611';
-import { notifyHtml, wireNotify, bellBtn, wantLine } from './ui/notify.js?v=20261222045611';
-import { hitSlot, fillPlaceHit, fillFootHit } from './ui/verify.js?v=20261222045611';
-import { safetyShell, wireSafety } from './ui/safety.js?v=20261222045611';
-import { mountAdvisory, markStops, openPassport } from './ui/advisory.js?v=20261222045611';
-import { mountDock } from './ui/dock.js?v=20261222045611';
-import { gearArt } from './ui/gearart.js?v=20261222045611';
-import { typesOf, myGear, saveGear, overdue, spec } from './gear.js?v=20261222045611';
-import { renderTools, wireTools, TOOLS } from './ui/tools.js?v=20261222045611';
-import { moonPos, gcPos, sunAlt, moonIllum, sunTimes } from './engine/astro.js?v=20261222045611';
-import { verdictCore as a7Core, bestLine as a7Best, modelLine as a7Model, vbLab as a7Lab, calHtml as a7Cal, glanceHtml as a7Glance, whyLine as a7Why, sayLine as a7Say, hourRow as a7Hours, hourPick as a7HourPick, hourLegend as a7Legend, photosPhone as a7Photos, photosGrid as a7Grid, wireSlides as a7Slides, qrPop as a7QrPop, wireQr as a7Qr, pickList as a7Pick, dateText as a7Date, dayName as a7Day, whenText as a7When, verdictText as a7Word, VC as A7VC, CROSS as A7CROSS } from './ui/a7.js?v=20261222045611';
-import { easyGuide } from './ui/easy.js?v=20261222045611';
-import { renderMine } from './ui/s5_mine.js?v=20261222045611';   /* 5차 찜 목록(#/mine · #/places) */
+import * as TR from './ui/trips.js?v=20261222100114';
+import { PLACES, placeById, pointId, loadSpots } from './places.js?v=20261222100114';
+import { ACTIVITIES, activityById } from './activities/index.js?v=20261222100114';
+import { fetchConditions, SOURCE_CREDIT, AIR_CREDIT } from './sources/index.js?v=20261222100114';
+import { derive, buildDays, nextSummary, bestWindow, summarize, LEVELS, local, hhmm, agreement, farLabel } from './engine/engine.js?v=20261222100114';
+import { SKILLS, skillOf, setSkill, skillInfo, criteriaRows } from './engine/skill.js?v=20261222100114';
+import { lineChart, lineChartFull, compass, tideChart, skyChart, nightFacts, nightFull } from './ui/graphics.js?v=20261222100114';
+import { mountMap, latestCloudTime, baseSwitch, ACT_COLOR } from './ui/map.js?v=20261222100114';
+import { buildField, waveWord, MIN_ZOOM } from './ui/quickmaps.js?v=20261222100114';
+import { openViewer } from './ui/viewer.js?v=20261222100114';
+import { sectionsOf } from './activities/hub.js?v=20261222100114';
+import { GUIDES } from './activities/guides.js?v=20261222100114';
+import { diagram } from './ui/diagrams.js?v=20261222100114';
+import { motionPanel, startMotion } from './ui/motion.js?v=20261222100114';
+import { mountHome, judgeFrom, homeTour } from './ui/home.js?v=20261222100114';
+import { hint as s6hint, openHelp as s6help, renderAbout, CREDITS_REST } from './ui/s6_onboard.js?v=20261222100114';
+import { placeMatch } from './searchkey.js?v=20261222100114';
+import { startTour } from './ui/tour.js?v=20261222100114';
+import { metaPills, statusBanner, statusParts, LOCK_MSG, noJudge, inNogo, lockOf, placeActs, coordText, coordCopy, SRC } from './ui/pointmeta.js?v=20261222100114';
+import { climOf, climKey, climRec, getTrip, tripLine, seasonHtml, wireSeason, seasonWindows, halfName, sstOf, band, BAND_WORD, months } from './engine/climate.js?v=20261222100114';
+import { mediaOf, heroHtml, highlights, wirePhotos, wireStory, tagsHtml, askHtml, wireAsk, openPhotos } from './ui/placemedia.js?v=20261222100114';
+import { EASY_ALL, EASY_PILOT, easyCard } from './ui/easy.js?v=20261222100114';
+import { droneGuideHtml, wireDroneGuide } from './ui/droneguide.js?v=20261222100114';
+import { pointCheck, SITE, forcedNote } from './engine/spotcheck.js?v=20261222100114';
+import { dayWx, wxCell, wxTiles, extCells, extDays } from './engine/wx.js?v=20261222100114';
+import { renderTogether, renderRules, BOARD_IDS, mountReviews } from './ui/together.js?v=20261222100114';
+import { renderTogether5 } from './ui/s5_together.js?v=20261222100114';
+import { renderAccount, renderMyActivity, openLoginModal, preloadLogin, me as meNow, syncPrefs, watchPrefs } from './ui/account.js?v=20261222100114';
+import { finishPendingAlert } from './ui/notify.js?v=20261222100114';
+import { mountBell, openPanel } from './ui/alerts.js?v=20261222100114';
+import { likeBig, wireLike } from './ui/like.js?v=20261222100114';
+import { renderWaiting, markWaiting } from './ui/waiting.js?v=20261222100114';
+import { pageHit, placeHit, hit } from './stats.js?v=20261222100114';
+import { notifyHtml, wireNotify, bellBtn, wantLine } from './ui/notify.js?v=20261222100114';
+import { hitSlot, fillPlaceHit, fillFootHit } from './ui/verify.js?v=20261222100114';
+import { safetyShell, wireSafety } from './ui/safety.js?v=20261222100114';
+import { mountAdvisory, markStops, openPassport } from './ui/advisory.js?v=20261222100114';
+import { mountDock } from './ui/dock.js?v=20261222100114';
+import { gearArt } from './ui/gearart.js?v=20261222100114';
+import { typesOf, myGear, saveGear, overdue, spec } from './gear.js?v=20261222100114';
+import { renderTools, wireTools, TOOLS } from './ui/tools.js?v=20261222100114';
+import { moonPos, gcPos, sunAlt, moonIllum, sunTimes } from './engine/astro.js?v=20261222100114';
+import { verdictCore as a7Core, bestLine as a7Best, modelLine as a7Model, vbLab as a7Lab, calHtml as a7Cal, glanceHtml as a7Glance, whyLine as a7Why, sayLine as a7Say, hourRow as a7Hours, hourPick as a7HourPick, hourLegend as a7Legend, photosPhone as a7Photos, photosGrid as a7Grid, wireSlides as a7Slides, qrPop as a7QrPop, wireQr as a7Qr, pickList as a7Pick, dateText as a7Date, dayName as a7Day, whenText as a7When, verdictText as a7Word, VC as A7VC, CROSS as A7CROSS } from './ui/a7.js?v=20261222100114';
+import { easyGuide } from './ui/easy.js?v=20261222100114';
+import { renderMine } from './ui/s5_mine.js?v=20261222100114';   /* 5차 찜 목록(#/mine · #/places) */
 document.documentElement.classList.add('js');   // 장소 페이지 첫 줄 스크립트가 어떤 이유로든 못 돌았을 때도 '자바스크립트 없음' 모양(탭 세로 쌓임)이 남지 않게 (12-15 사파리)
 
 const APP_NAME = 'GONOGO';
 // 로고: 꽉 찬 점 = GO, 빈 원 = NO GO. 색은 CSS(--logo-go/--logo-no)로 라이트·다크 따로
 export const LOGO = `<svg class="logo-mk" viewBox="0 0 96 48" aria-hidden="true"><circle cx="24" cy="24" r="17" fill="var(--logo-go)"/><circle cx="70" cy="24" r="13.5" fill="none" stroke="var(--logo-no)" stroke-width="5"/></svg>`;
-const BUILD = '20261222045611';   // tools/stamp.py 가 올릴 때마다 바꾼다
+const BUILD = '20261222100114';   // tools/stamp.py 가 올릴 때마다 바꾼다
 
 const $app = document.getElementById('app');
 const FRESH_MIN = 60;
@@ -226,14 +226,14 @@ function wireEnv() { /* 접기는 details 기본 동작 */ }
 let camsP;
 const kmBetween = (a, b) => { const R = 6371, r = Math.PI / 180, dLa = (b.lat - a.lat) * r, dLo = (b.lon - a.lon) * r; const x = Math.sin(dLa / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLo / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(x)); };
 // 두 곳을 합친다: 유튜브 공개 라이브(livecams.json) + Windy 웹캠(windycams.json, tools/windycams.py 로 만든다)
-const camsNear = async (p, km = 120) => {
+const camsNear = async (p, km = 25) => {   // 12-22 대표 결정(피클 29): 25km 넘으면 현장 모습이 아니라 뺌(전엔 120km·웹캠 60km)
   const get = f => fetch(`data/${f}?v=${BUILD}`).then(r => (r.ok ? r.json() : { cams: [] })).catch(() => ({ cams: [] }));
   // 항구 해무 CCTV(seafog.json)는 깃허브가 30분마다 새로 받는다. 파일 주소에 10분 단위 꼬리를 붙여 오래된 사본을 피한다.
   const t10 = Math.floor(Date.now() / 600000);
   const [yt, wd, sf] = await (camsP ||= Promise.all([get('livecams.json'), get('windycams.json'), fetch(`data/seafog.json?t=${t10}`).then(r => (r.ok ? r.json() : { ports: [] })).catch(() => ({ ports: [] }))]));
   const all = [...(yt.cams || []).map(c => ({ ...c, src: 'yt' })), ...(wd.cams || []).map(c => ({ ...c, src: 'windy', kind: '웹캠', ch: 'Windy', embed: true })),
     ...(sf.ports || []).filter(x => x.lat).map(x => ({ ...x, src: 'khoa', kind: '항구 CCTV', name: `${x.name} 해무 CCTV`, embed: true }))];
-  return all.map(c => ({ ...c, km: kmBetween(p, c) })).filter(c => c.km <= (c.src === 'windy' ? 60 : km)).sort((x, y) => x.km - y.km).slice(0, 8);
+  return all.map(c => ({ ...c, km: kmBetween(p, c) })).filter(c => c.km <= km).sort((x, y) => x.km - y.km).slice(0, 8);
 };
 function camPanel(cams) {
   if (!cams.length) return '';
@@ -303,7 +303,7 @@ async function refreshAuth(force = false) {
 { /* 12-22 대표 '반박자 늦게 툭': 종이 서버 답(로그인 켜짐) 뒤에 붙어 윗줄 막대가 40px 밀렸음 → 지난번에 켜져 있었거나 실제 사이트면 바로 붙이고, 답이 '꺼짐'이면 뗌 */
   let was = null; try { was = localStorage.getItem('ac:bell'); } catch (_) {}
   if (was === '1' || (was == null && !/^(localhost|127\.)/.test(location.hostname))) mountBell();
-  import('./ui/account.js?v=20261222045611').then(m => m.config()).then(c => { try { localStorage.setItem('ac:bell', c.google ? '1' : '0'); } catch (_) {} if (c.google) mountBell(); else { document.querySelector('.al-bell:not([data-pre])')?.remove(); document.body.classList.remove('has-bell'); } }).catch(() => {}); }   // 오른쪽 위 종(로그인 기능이 켜진 사이트만)
+  import('./ui/account.js?v=20261222100114').then(m => m.config()).then(c => { try { localStorage.setItem('ac:bell', c.google ? '1' : '0'); } catch (_) {} if (c.google) mountBell(); else { document.querySelector('.al-bell:not([data-pre])')?.remove(); document.body.classList.remove('has-bell'); } }).catch(() => {}); }   // 오른쪽 위 종(로그인 기능이 켜진 사이트만)
 window.__openLogin = reason => openLoginModal({ icon, reason, onDone: async () => {
   await refreshAuth(true);
   const done = await finishPendingAlert();   // 누르려던 알림이 있으면 그 설정 창이 바로 열린다
@@ -357,7 +357,7 @@ document.addEventListener('click', async e => {
     const p = placeById(id); if (!p) return;
     const act = (window.__hash().match(/#\/(?:map\/p|detail)\/[^/]+\/([a-z]+)/) || [])[1];
     toast('카드를 만드는 중…');
-    try { const { shareCard } = await import('./ui/sharecard.js?v=20261222045611'); const L = window.__lang || 'ko';
+    try { const { shareCard } = await import('./ui/sharecard.js?v=20261222100114'); const L = window.__lang || 'ko';
       const r = await shareCard(p, act, `${location.origin}${L === 'ko' ? '' : `/${L}`}/p/${id}/`); if (r === 'saved') toast('카드 이미지를 저장했어요'); }
     catch { toast('카드를 만들지 못했어요'); }
     return;
@@ -475,7 +475,18 @@ let HOME = null;
 window.__placeName = id => placeById(id)?.name || null;
 window.__placeActs = id => placeById(id)?.acts || [];   // 후기 쓰기: 붙인 장소의 첫 종목을 기본 꼬리표로   // 커뮤니티 글쓰기에서 붙일 장소 이름 표시
 function homeGlobe(pid, aid) {
-  const place = pid ? placeById(pid) : null;
+  let place = pid ? placeById(pid) : null;
+  // 12-22 피클 N2: 처음 여는 세계 장소 공유 링크(#/map/p/w…)는 아직 자료를 안 받아 '없는 장소'로 튕겼음 → 위치 색인(id→나라·지역)으로 찾아 지도가 준비되면 카드를 연다
+  if (pid && !place && /^w[0-9a-f]{8}/.test(pid)) {
+    const wid = pid; pid = null; history.replaceState(null, '', '#/map');
+    (async () => {
+      try {
+        const z = (await (await fetch(`/data/world/index/loc/${wid.slice(1, 3)}.json`)).json())[wid];
+        if (z) { for (let i = 0; i < 150 && !window.__world; i++) await new Promise(r => setTimeout(r, 100)); if (window.__world && await window.__world.openPlace(z[0], z[1], wid)) return; }
+      } catch { /* 아래 안내로 */ }
+      toast({ en: 'Place not found. Please pick it again on the map.', ja: '場所が見つかりません。地図から選び直してください。', zh: '找不到该地点,请在地图上重新选择。', es: 'No se encontró el lugar. Vuelve a elegirlo en el mapa.' }[window.__lang] || '장소를 찾을 수 없습니다. 지도에서 다시 골라 주세요.');
+    })();
+  }
   if (pid && !place) {   // 없는 장소 주소: 마지막에 보던 장소를 띄우지 않고 알린 뒤 지구본으로
     history.replaceState(null, '', '#/map'); setTimeout(() => toast({ en: 'Place not found. Please pick it again on the map.', ja: '場所が見つかりません。地図から選び直してください。', zh: '找不到该地点,请在地图上重新选择。', es: 'No se encontró el lugar. Vuelve a elegirlo en el mapa.' }[window.__lang] || '장소를 찾을 수 없습니다. 지도에서 다시 골라 주십시오.'), 300);
     if (HOME && document.body.contains(HOME.el)) return HOME.sync(null, aid);
@@ -544,7 +555,7 @@ async function compareView() {
 // 레이어 지도: 위 탭으로 무엇을 볼지 고르면 지도 전체가 그 기준으로 칠해진다.
 async function mapHome(initial) {   /* 5차 레이어 지도(a5 최종안): 화면은 js/ui/s5_layers.js. 예전 동작(바다·구름 계산, 지구 전체, 3D, 크게 보기, 검색, 종목 칩)은 그 모듈로 옮김 */
   frame('날씨 지도', '<div id="s5ly-root"></div>', { wide: true, tab: 'map', back: '#/map', sub: '광해·바다·구름', right: `<a class="bar-chip" href="#/map" title="지구본으로">${icon('globe-hemisphere-east')}<span>지구본</span></a>` });
-  const { mountLayers } = await import('./ui/s5_layers.js?v=20261222045611');
+  const { mountLayers } = await import('./ui/s5_layers.js?v=20261222100114');
   const el = document.getElementById('s5ly-root'); if (!el) return;
   await mountLayers(el, { initial, loadPlace, fits, nowAndBest, miniVerdict, favs, FILTER_ACTS, dark: isDark(), icon, esc });
 }
@@ -1541,7 +1552,7 @@ async function mountDetail(root, p, a, o = {}) {
       put(preKeep.credits, host.querySelector('#src'));
       if (preKeep.safe) host.querySelector('#prep .safe-slot')?.replaceChildren(preKeep.safe);
     }
-    { const bs = host.querySelector('[data-blogposts]'); if (bs && !p.custom) import('./ui/blogposts.js?v=20261222045611').then(m => m.fillBlogPosts(bs, p.id)).catch(() => {}); }   /* 12-16 이 장소 블로그 글(발행 글이 있을 때만) */
+    { const bs = host.querySelector('[data-blogposts]'); if (bs && !p.custom) import('./ui/blogposts.js?v=20261222100114').then(m => m.fillBlogPosts(bs, p.id)).catch(() => {}); }   /* 12-16 이 장소 블로그 글(발행 글이 있을 때만) */
     { const safeEl = host.querySelector('#prep .safe-slot > .safety');
       if (safeEl && !safeEl.__wired && (safeEl.__wired = 1)) wireSafety(safeEl, p, a, { dark: isDark() }).then(() => { const ap = [...safeEl.querySelectorAll('.sf-h')].find(x => /공항/.test(x.textContent)); if (ap) { host.querySelector('#travel')?.removeAttribute('id'); ap.id = 'travel'; } });
       if (!host.querySelector('#travel')) { const r0 = host.querySelector('#prep .rules, #prep .pre-rules'); if (r0) { r0.id = 'travel'; } } }
@@ -1795,6 +1806,8 @@ async function mountDetail(root, p, a, o = {}) {
 
   // 지도·3D 하늘은 그 칸이 화면에 보일 때 만든다(12-15: 장소 페이지 첫 화면은 소개 탭이라, 안 보이는 지도 라이브러리·three.js 를 미리 받지 않게)
   /* 6차 perf: 현장 칸의 3D(하늘·현장 지도)는 처음엔 정지 그림 + 켜기 단추, 누르면 만든다. 켠 뒤 화면에서 멀리(위아래 화면 2장 밖) 벗어나면 정리하고 정지 그림으로 */
+  // 12-22 피클 11: 체험·명소·실내 장소에 등산객 그림이 뜨던 것 → 장소 자기 사진(이용자 사진 제외 첫 장)이 있으면 그것, 없으면 종목 그림
+  const posterImg = () => { const own = (media?.photos || []).find(x => !x.user && x.url); return own ? own.url : `img/covers/${COVER_OF(a.id)}-wide.jpg?v=${BUILD}`; };
   const fxPoster = (img, label) => `<button type="button" class="fx-poster" data-fx-on><img src="${img}" alt="" loading="lazy" decoding="async"><span class="fx-on">${icon('play-circle')}<b>${label}</b><small>누르면 움직이는 3D로 봅니다.</small></span></button>`;
   const whenFar = (el, go) => { if (!('IntersectionObserver' in window)) return null; let seen = false; const io = new IntersectionObserver(es => { const on = es[0].isIntersecting; if (on) seen = true; else if (seen) { io.disconnect(); go(); } }, { rootMargin: '200% 0px' }); io.observe(el); return io; };
   // 현장 영상은 한 번 만들어 두고 다시 그리지 않는다(재생이 끊기지 않게)
@@ -1821,7 +1834,7 @@ async function mountDetail(root, p, a, o = {}) {
     const wrap = skyEl.querySelector('.skywrap'), box = skyEl.querySelector('.sky3d');
     let skyGo = false;
     const skyPoster = () => { box.innerHTML = fxPoster('vendor/sky/starmap_4k.jpg', '하늘 보기 켜기'); box.querySelector('[data-fx-on]').onclick = mountIt; };
-    const mountIt = () => { if (skyGo) return; skyGo = true; box.innerHTML = '<div class="skel" style="padding:16px"><span></span></div>'; import('./ui/sky3d.js?v=20261222045611').then(m => m.mountSky(box, { lat: p.lat, lon: p.lon, ms: curMs }))
+    const mountIt = () => { if (skyGo) return; skyGo = true; box.innerHTML = '<div class="skel" style="padding:16px"><span></span></div>'; import('./ui/sky3d.js?v=20261222100114').then(m => m.mountSky(box, { lat: p.lat, lon: p.lon, ms: curMs }))
       .then(c => { box.querySelector('.skel')?.remove(); skyCtl = c; c.setTime(curMs); if (wantAR) openAR(false);
         whenFar(box, () => { if (skyCtl !== c || c.mode === 'ar' || wantAR) return; c.dispose(); skyCtl = null; skyGo = false; skyPoster(); }); })
       .catch(() => { skyFailed = true; skyEl?.remove(); skyEl = null; render(); }); };
@@ -1859,7 +1872,7 @@ async function mountDetail(root, p, a, o = {}) {
       : '움직이는 점이 흐르는 방향입니다(빠를수록 셈). 바람·파도 선은 바깥에서 지점 쪽으로 들어옵니다. 선이 시작되는 쪽에서 불어오고 밀려온다는 뜻입니다. 해류 점선은 지점에서 물이 흘러가는 쪽입니다. 포인트가 그 방향으로 열려 있으면 영향이 크고, 섬이나 곶 뒤라면 줄어듭니다.';
     mapEl.innerHTML = `<div class="panel-h"><h2>현장 지도</h2><small>${astro ? '선을 누르면 설명이 뜹니다' : '선·이름을 누르면 숫자가 뜹니다'}</small></div>
       <div class="mapbox">
-        <div class="map small">${fxPoster(`img/covers/${COVER_OF(a.id)}-wide.jpg?v=${BUILD}`, '현장 지도 켜기')}</div>
+        <div class="map small">${fxPoster(posterImg(), '현장 지도 켜기')}</div>
         <div class="map-ui top"><span class="chips-row">${focus}${astro ? `<button class="chipbtn" data-ov="lights">${icon('lightbulb')}야간 불빛</button>` : ''}<button class="chipbtn" data-ov="clouds">${icon('cloud')}구름</button></span></div>
         <div class="map-ui bottom">
           <span class="baseslot"></span>
@@ -1872,7 +1885,7 @@ async function mountDetail(root, p, a, o = {}) {
     const mapOn = () => { mapDiv.innerHTML = '<p class="mb-wait">지도를 불러오는 중이에요…</p>'; mountMap(mapDiv, { center: { lat: p.lat, lon: p.lon }, zoom: 10, dark: isDark(), pickable: false, places: [{ ...p, name: p.name }], pixelRatio: Math.min(devicePixelRatio || 1, 1.5) }).then(c => {
       mapDiv.querySelector(".mb-wait")?.remove();
       mapCtl = c; updateOverlays(curHour);
-      whenFar(mapDiv, () => { if (mapCtl !== c) return; try { c.map.remove(); } catch { /* */ } mapCtl = null; mkMoon = mkGc = null; box.querySelector('.baseslot').innerHTML = ''; const t = box.querySelector('[data-terrain]'); t.setAttribute('aria-pressed', false); t.classList.remove('on'); box.querySelectorAll('[data-ov]').forEach(x => x.classList.remove('on')); mapDiv.innerHTML = fxPoster(`img/covers/${a.id}-wide.jpg?v=${BUILD}`, '현장 지도 켜기'); mapDiv.querySelector('[data-fx-on]').onclick = mapOn; });
+      whenFar(mapDiv, () => { if (mapCtl !== c) return; try { c.map.remove(); } catch { /* */ } mapCtl = null; mkMoon = mkGc = null; box.querySelector('.baseslot').innerHTML = ''; const t = box.querySelector('[data-terrain]'); t.setAttribute('aria-pressed', false); t.classList.remove('on'); box.querySelectorAll('[data-ov]').forEach(x => x.classList.remove('on')); mapDiv.innerHTML = fxPoster(posterImg(), '현장 지도 켜기'); mapDiv.querySelector('[data-fx-on]').onclick = mapOn; });
       // 내 위치: 사진 말풍선 핀(종목 사진 + 이름)
       const pin = document.createElement('div'); pin.className = 'photo-pin';
       pin.innerHTML = `<span class="pp-card"><span class="pp-img" style="background-image:url(img/covers/${COVER_OF(a.id)}.jpg?v=${BUILD})"></span><b>${esc((nm => nm.length > 14 ? nm.slice(0, 14) + '…' : nm)((window.__tr || (x => x))(p.name)))}</b></span><i class="pp-tip"></i>`;
@@ -2333,7 +2346,7 @@ function route() {
   if (r === 'season') return seasonPage(decodeURIComponent(x || ''), y);
   if (anchor) { const t0 = Date.now(), n0 = NAV, f = () => { if (n0 !== NAV) return; const el = document.getElementById(anchor); if (el) el.scrollIntoView({ block: 'start' }); else if (Date.now() - t0 < 6000) setTimeout(f, 200); }; setTimeout(f, 300); }
   if (r === 'detail') { const [ya, yq = ''] = String(y || '').split('?'); placeHit(decodeURIComponent(x), ya); return detail(decodeURIComponent(x), ya, { pre, t3: history.state?.t3 || (entry ? 'here' : null), skyAr: /(^|&)sky=ar(&|$)/.test(yq) }); }   /* 7안 QR: ?sky=ar 면 하늘 보기 카메라를 바로 연다 */
-  if (r) { homeGlobe(); toast?.('없는 주소라 지도 첫 화면을 보여 드려요'); return; }   // 12-22 피클 17: 없는 주소를 아무 말 없이 지도로 보내던 것
+  if (r) { try { history.replaceState(history.state, '', '#/map'); } catch { /* */ } homeGlobe(); toast?.('없는 주소라 지도 첫 화면을 보여 드려요'); return; }   // 12-22 피클 N5: 주소도 #/map 으로   // 12-22 피클 17: 없는 주소를 아무 말 없이 지도로 보내던 것
   return homeGlobe();
 }
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (theme() === 'auto') route(); });

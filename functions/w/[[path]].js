@@ -2,7 +2,9 @@
 // 정적 파일을 장소마다 만들지 않는다(파일 수 한도, 설계 문서 1절). 자료는 /data/world/ 아래 조각을 읽는다.
 //   /w/<장소id>      장소 한 곳: 이름 · 종류 · 한 줄 · 좋은 시기 · 처음이어도 되나 · 날씨 대안 · 사진 · 이야기 재료 · 출처
 //   /w/z/<지역id>    지역 한 곳: 장소 목록(사진 있는 곳 먼저)
-// 공개 조건(설계 8절)을 정하기 전까지는 검색에 안 열림(noindex).
+// 12-22 대표 결정: 검색에 여는 기준은 그 페이지 글만 본다(사진·지역 크기 무관).
+//   장소 = 소개 한 줄 + 출처 + 이야기 있음 / 지역 = 장소 2곳 이상(1곳이면 장소 페이지와 같은 내용) / 나라 = 장소 있음. 나머지는 noindex.
+//   사이트맵은 tools/sitemap_w.py 가 같은 기준으로 만듦(stamp 때).
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const KIND = { exp: '체험', scene: '장면', sight: '명소' };
 const MON = m => (m || []).length === 12 ? '연중' : (m || []).map(x => x + '월').join(' · ');
@@ -13,9 +15,9 @@ async function getJSON(env, req, path) {
   try { return await r.json(); } catch { return null; }
 }
 
-function page(title, body, canon) {
+function page(title, body, canon, index = false, desc = '') {
   return `<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex"><title>${esc(title)} · GONOGO</title><link rel="canonical" href="${esc(canon)}">
+<meta name="robots" content="${index ? 'index,follow' : 'noindex'}"><title>${esc(title)} · GONOGO</title><link rel="canonical" href="${esc(canon)}">${desc ? `<meta name="description" content="${esc(desc.slice(0, 160))}">` : ''}
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
 :root{--bg:#fff;--ink:#1f1f1f;--sub:#5f6368;--line:#e3e3e3;--card:#f6f6f6}
@@ -70,7 +72,7 @@ ${p.ph?.length ? `<h2>사진</h2><div class="ph">${p.ph.map(x => `<figure><img l
 ${facts.length ? `<h2>알아 두면 좋은 것</h2><ul class="f">${facts.map(f => `<li>${esc(f.f)} ${f.u ? `<a class="src" href="${esc(f.u)}" rel="nofollow noopener">근거</a>` : ''}</li>`).join('')}</ul>` : ''}
 <h2>출처</h2><p class="src">${p.src ? `<a href="${esc(p.src)}" rel="nofollow noopener">${esc(p.src.slice(0, 80))}</a>` : ''}${p.of ? ` · <a href="${esc(p.of)}" rel="nofollow noopener">공식 사이트</a>` : ''}${p.lat != null ? ` · 좌표 ${p.lat}, ${p.lon}` : ' · 좌표는 지역 대표점'}</p>
 <p class="note">운영 시간·가격은 자주 바뀌어 싣지 않습니다. 가기 전에 공식 사이트나 지도 앱에서 확인해 주세요.</p>`;
-  return page(p.n, body, `https://gonogo.kr/w/${id}`);
+  return page(p.n, body, `https://gonogo.kr/w/${id}`, !!(p.l && p.src && facts.length), p.l || '');
 }
 
 async function zonePage(env, req, zid) {
@@ -86,7 +88,7 @@ async function zonePage(env, req, zid) {
   const body = `<div class="crumb"><a href="/w/c/${esc(cc)}">${esc(c.n)}</a></div>
 <h1>${esc(z.n)}</h1><p class="lead">장소 ${z.c}곳 · ${Object.entries(z.k).map(([k, n]) => `${KIND[k] || k} ${n}`).join(' · ')}</p>
 <ol class="list">${list.map(p => `<li><a href="/w/${esc(p.id)}">${esc(p.n)}</a><div class="src">${p.k.map(k => KIND[k]).join(' · ')}${p.l ? ' — ' + esc(p.l.slice(0, 70)) : ''}</div></li>`).join('')}</ol>`;
-  return page(z.n, body, `https://gonogo.kr/w/z/${zid}`);
+  return page(z.n, body, `https://gonogo.kr/w/z/${zid}`, list.length >= 2, `${c.n} ${z.n} — 장소 ${z.c}곳`);
 }
 
 async function countryPage(env, req, cc) {
@@ -95,13 +97,16 @@ async function countryPage(env, req, cc) {
   if (!c || !zones) return null;
   const body = `<h1>${esc(c.n)}</h1><p class="lead">여행지역 ${c.z}곳 · 장소 ${c.c}곳</p>
 <ol class="list">${zones.map(z => `<li><a href="/w/z/${esc(z.id)}">${esc(z.n)}</a><div class="src">장소 ${z.c}곳</div></li>`).join('')}</ol>`;
-  return page(c.n, body, `https://gonogo.kr/w/c/${cc}`);
+  return page(c.n, body, `https://gonogo.kr/w/c/${cc}`, c.c > 0, `${c.n} 여행지역 ${c.z}곳 · 장소 ${c.c}곳`);
 }
 
 export async function onRequestGet({ request, env, params }) {
   const parts = [].concat(params.path || []);
   const cache = caches.default;
-  const hit = await cache.match(request);
+  // 12-22 피클 09: 자료를 고쳐 올려도 하루 동안 옛 페이지(내부 메모)가 나오던 것 → 캐시 열쇠에 사이트 버전
+  const ver = (await getJSON(env, request, '/version.json'))?.v || '';
+  const key = new Request(request.url.split('#')[0] + (request.url.includes('?') ? '&' : '?') + '__v=' + ver, { method: 'GET' });
+  const hit = await cache.match(key);
   if (hit) return hit;
   let html = null;
   if (parts[0] === 'z' && /^[A-Z]{2}-[0-9a-f]{6}$/.test(parts[1] || '')) html = await zonePage(env, request, parts[1]);
@@ -109,6 +114,6 @@ export async function onRequestGet({ request, env, params }) {
   else if (/^w[0-9a-f]{8}\d*$/.test(parts[0] || '')) html = await placePage(env, request, parts[0]);
   if (!html) return new Response('찾는 장소가 없습니다.', { status: 404, headers: { 'content-type': 'text/plain; charset=utf-8' } });
   const res = new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=3600, s-maxage=86400' } });
-  await cache.put(request, res.clone());
+  await cache.put(key, res.clone());
   return res;
 }

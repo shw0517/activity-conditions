@@ -7,3 +7,4 @@ Disallow: /api/
 Sitemap: https://gonogo.kr/sitemap.xml
 Sitemap: https://getgonogo.com/sitemap-intl.xml
 Sitemap: https://gonogo.kr/blog-sitemap.xml
+Sitemap: https://gonogo.kr/sitemap-w.xml

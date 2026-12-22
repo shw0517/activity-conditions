@@ -2,11 +2,11 @@
 // - 오른쪽 위 종(모든 화면에 고정) → 오른쪽에서 덮는 알림 창: 받은 알림 · 걸어 둔 곳(지금 7일 판정 줄) · 주말 브리핑
 // - 장소의 종 단추 → 알림 설정 창: 받을 판정(여러 개) · 기간(예보 7일 / 달력) · 요일 · 받는 방식
 // - 받는 시간·주말 브리핑은 사람마다 하나(알림 창에서)
-import { me, myAlerts, enablePush, pushState, isIOS, standalone } from './account.js?v=20261222045611';
-import { skillOf } from '../engine/skill.js?v=20261222045611';
-import { getTrip } from '../engine/climate.js?v=20261222045611';
-import { placeById } from '../places.js?v=20261222045611';
-import { activityById } from '../activities/index.js?v=20261222045611';
+import { me, myAlerts, enablePush, pushState, isIOS, standalone } from './account.js?v=20261222100114';
+import { skillOf } from '../engine/skill.js?v=20261222100114';
+import { getTrip } from '../engine/climate.js?v=20261222100114';
+import { placeById } from '../places.js?v=20261222100114';
+import { activityById } from '../activities/index.js?v=20261222100114';
 
 const T = s => (window.__tr || (x => x))(s);
 const ico = n => `<i class="ph ph-${n}" aria-hidden="true"></i>`;
@@ -339,3 +339,5 @@ export async function openSheet(p, act, a = null) {
     } catch (err) { toast(err.message || '알림을 걸지 못했습니다', 3600); btn.disabled = false; }
   };
 }
+// 12-22 피클 12: 번역 사전이 늦게 오면 종 단추 읽기 이름이 '알림'(한국어)으로 남던 것 → 사전이 오면 다시 칠함
+addEventListener('i18n-ready', () => { try { paintBell(); } catch { /* 종 없으면 그냥 */ } });

@@ -1,7 +1,7 @@
 // 첫 화면(12-20 대표 '붙여'): 지구본은 그대로 뒤에서 돌고, 위에 '어디 가세요?' 검색 + 아래 '이번 달 가기 좋은 여행지' 사진 카드.
 // 고르면 지도(map.js window.__world)가 나라·지역을 열고 옆 판이 여행지 한 장이 됨. 나라·지역을 고른 동안·장소 카드가 떠 있는 동안은 숨김.
 // 기존 왼쪽 판(검색·종목·오늘 좋은 곳 판정)은 지우지 않고 '오늘 활동 판정 보기'로 열고 닫음.
-import { thumb } from './map.js?v=20261222045611';
+import { thumb } from './map.js?v=20261222100114';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const norm = t => String(t || '').toLowerCase().replace(/[\s·()（）,\-]/g, '');
@@ -116,7 +116,7 @@ body.we-s5 .we-tos5{display:block}.we-tos5 button{all:unset;cursor:pointer;font:
 
 
   // 여행 날짜(12-20 대표 '첫 화면 검색 옆'): 안 고르면 이번 주말. 바꾸면 모든 판정이 그 날짜 기준
-  const W = await import('./world_judge.js?v=20261222045611');
+  const W = await import('./world_judge.js?v=20261222100114');
   // 12-22 대표 '날짜 고르기가 두 군데라 헷갈림': 검색칸 오른쪽 달력 단추 하나에서 하루·기간 둘 다. 기본은 오늘. 왼쪽 판 '여행 날짜'와 같은 저장값(ac:trip)
   const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   const T0 = ymd(new Date());   // 한국 아침 9시 전 UTC 날짜가 어제로 나오던 것 피하기
@@ -190,28 +190,57 @@ body.we-s5 .we-tos5{display:block}.we-tos5 button{all:unset;cursor:pointer;font:
   // 검색
   let idx = null;
   const load = async () => { if (!idx) { try { idx = await (await fetch('/data/world/index/dest.json')).json(); } catch { idx = []; } } return idx; };
-  const inp = sbBox.querySelector('input'), res = sbBox.querySelector('.res');   // 폰에선 검색칸이 아래 카드로 옮겨 가므로 we 밖에서도 찾음
+  // 12-22 재검(뮤즈·피클): 세계 장소 이름(부르즈 할리파·Sensoji·Arroyo de Kotu)도 검색 — 이름 색인 + 그 언어 이름 사전
+  let nidx = null;
+  const dispN = n => { const parts = String(n).split(/\s*[·(（)）]\s*/).filter(Boolean); return parts.find(x => /[가-힣]/.test(x)) || parts[0] || n; };
+  const loadN = () => (nidx ||= (async () => {
+    let rows = [], tr = {};
+    try { rows = await (await fetch('/data/world/index/names.json')).json(); } catch { /* 없으면 장소 이름 검색 없이 */ }
+    const L = window.__lang || 'ko';
+    if (L !== 'ko') { try { tr = (await (await fetch(`/data/i18n/names_${L}.json`)).json()).x || {}; } catch { /* */ } }
+    return rows.map(r => { const d = dispN(r[0]), t = tr[d] || (L !== 'ko' ? ((ps => ps.find(x => /[A-Za-z]/.test(x) && !/[가-힣]/.test(x)) || ps.find(x => !/[가-힣]/.test(x)))(String(r[0]).split(/\s*[·(（)）]\s*/).filter(Boolean)) || '') : ''); return { n: r[0], d, t, id: 'w' + r[1], zid: r[2], cc: r[2].slice(0, 2), pop: r[3], k: norm(r[0]) + '|' + norm(t) }; });
+  })());
+  const inp = sbBox.querySelector('input'), res = sbBox.querySelector('.res');
+  { // 12-22 피클 07: 375 폭에선 안내문이 잘림 → 좁은 화면은 짧은 안내문(언어마다 직접, 사전 거치지 않음)
+    const SHORT = { ko: '장소·주소 찾기', en: 'Place or address', es: 'Lugar o dirección', ja: '場所・住所で検索', zh: '搜索地点或地址' };
+    const fitPh = () => { if (innerWidth < 400) { const t = SHORT[window.__lang] || SHORT.ko; if (inp.placeholder !== t) inp.placeholder = t; } };
+    fitPh(); addEventListener('resize', fitPh); addEventListener('i18n-ready', () => setTimeout(fitPh, 0));
+  }   // 폰에선 검색칸이 아래 카드로 옮겨 가므로 we 밖에서도 찾음
   { // 12-22 지도 앱 비교 점검표 '검색칸에 글을 쓰면 지우기(X)': 폰 사파리는 검색칸에 지우기 단추가 안 나옴 → 직접(쓰는 중에만 보임)
     const x = document.createElement('button'); x.type = 'button'; x.className = 'sb-x'; x.setAttribute('aria-label', '검색어 지우기'); x.textContent = '×'; x.hidden = true;
     inp.after(x); const sync = () => { x.hidden = !inp.value; x.style.top = (inp.offsetTop + inp.offsetHeight / 2) + 'px'; };   /* 결과 목록이 펼쳐져도 입력칸 가운데에 */ inp.addEventListener('input', sync);
     x.onclick = () => { inp.value = ''; inp.dispatchEvent(new Event('input', { bubbles: true })); sync(); inp.focus(); };
   }
   let hits = [], k = -1;
-  const go = r => { res.classList.remove('on'); inp.blur(); if (mq.matches) window.dispatchEvent(new CustomEvent('s5:stage', { detail: 'peek' })); if (r[6] === 'k') window.__world?.openCountry(r[2]); else window.__world?.openZone(r[2], r[6] === 'c' ? r[0] : ''); };
+  // 12-22 대표 결정(피클 23): 최근 검색어 5개(이 기기에만). 빈 검색칸을 누르면 보이고, 누르면 다시 찾음
+  const RQ = 'ac:recentq';
+  const rqGet = () => { try { return JSON.parse(localStorage.getItem(RQ) || '[]').filter(x => typeof x === 'string' && x).slice(0, 5); } catch { return []; } };
+  const rqAdd = q => { q = String(q || '').trim(); if (!q || q.length > 60) return; try { localStorage.setItem(RQ, JSON.stringify([q, ...rqGet().filter(x => x !== q)].slice(0, 5))); } catch { /* */ } };
+  const drawRecent = () => {
+    const L = rqGet(); if (!L.length || inp.value.trim()) return;
+    res.innerHTML = `<div class="rq-h"><span>최근 검색</span><button type="button" class="rq-clr">지우기</button></div>` + L.map((q, i) => `<button type="button" role="option" data-q="${i}"><b>${esc(q)}</b></button>`).join('');
+    res.classList.add('on'); k = -1;
+    res.querySelector('.rq-clr').onclick = e => { e.stopPropagation(); try { localStorage.removeItem(RQ); } catch { /* */ } res.classList.remove('on'); inp.focus(); };
+    res.querySelectorAll('[data-q]').forEach(b => { b.onclick = e => { e.stopPropagation(); inp.value = L[+b.dataset.q]; inp.dispatchEvent(new Event('input', { bubbles: true })); inp.focus(); }; });
+  };
+  const go = r => { rqAdd(inp.value); res.classList.remove('on'); inp.blur(); if (mq.matches) window.dispatchEvent(new CustomEvent('s5:stage', { detail: 'peek' })); if (r[6] === 'k') window.__world?.openCountry(r[2]); else window.__world?.openZone(r[2], r[6] === 'c' ? r[0] : ''); };
   // 12-22 대표 '검색창 하나로': 도시·나라·지역(여기 색인) + 등록 장소·지명·좌표(지도 판 찾기 빌림), 엔터 치면 주소까지
   const H = () => window.__h2, XK = { spot: '장소', name: '지명', addr: '주소', coord: '좌표' };
-  let extra = [], tn, lastQ = '';
-  const pickX = it => { res.classList.remove('on'); inp.blur(); if (mq.matches) window.dispatchEvent(new CustomEvent('s5:stage', { detail: 'peek' })); H()?.pick(it); };
+  let extra = [], tn, lastQ = '', pl = [];
+  const cname = cc => (idx || []).find(r => r[6] === 'k' && r[2] === cc)?.[0] || '';
+  const pickX = it => { rqAdd(inp.value); res.classList.remove('on'); inp.blur(); if (mq.matches) window.dispatchEvent(new CustomEvent('s5:stage', { detail: 'peek' })); H()?.pick(it); };
   const draw = (note = '') => {
     const rows = hits.map((r, i) => `<button type="button" role="option" data-i="${i}"><b>${esc(r[0])}</b><span>${r[1] === KIND[r[6]] ? '' : esc(r[1])}</span><em>${KIND[r[6]]} · ${r[5].toLocaleString()}곳</em></button>`);
+    if (pl.length) rows.push(`${hits.length ? '<div class="sep">장소</div>' : ''}${pl.map((it, i) => `<button type="button" role="option" data-w="${i}"><b>${esc(it.t || it.d)}</b><span>${esc(cname(it.cc))}</span><em>장소</em></button>`).join('')}`);
     if (extra.length) rows.push(`${hits.length ? '<div class="sep">장소·지명</div>' : ''}${extra.map((it, i) => `<button type="button" role="option" data-x="${i}"><b>${esc(it.name)}</b><span>${esc(it.sub || '')}</span><em>${XK[it.kind] || ''}</em></button>`).join('')}`);
     res.innerHTML = (rows.length ? rows.join('') : `<div class="none">찾는 곳이 없어요. 엔터를 누르면 주소로도 찾아봐요.</div>`) + (note ? `<div class="none">${note}</div>` : '');
     res.classList.add('on'); k = -1;
     res.querySelectorAll('[data-i]').forEach(b => { b.onclick = () => go(hits[+b.dataset.i]); });
     res.querySelectorAll('[data-x]').forEach(b => { b.onclick = () => pickX(extra[+b.dataset.x]); });
+    res.querySelectorAll('[data-w]').forEach(b => { b.onclick = () => { const it = pl[+b.dataset.w]; rqAdd(inp.value); res.classList.remove('on'); inp.blur(); if (mq.matches) window.dispatchEvent(new CustomEvent('s5:stage', { detail: 'peek' })); window.__world?.openPlace(it.cc, it.zid, it.id); }; });
   };
   const search = async () => {
-    const raw = inp.value.trim(), q = norm(raw); clearTimeout(tn); if (!q) { res.classList.remove('on'); return; }
+    const raw = inp.value.trim(), q = norm(raw); clearTimeout(tn); if (!q) { res.classList.remove('on'); if (document.activeElement === inp) drawRecent(); return; }
     const c = H()?.coordOf(raw);
     const all = await load(); if (norm(inp.value) !== q) return;
     hits = c ? [] : all.filter(r => norm(r[0]).includes(q)).sort((a, b) => (norm(b[0]).startsWith(q) - norm(a[0]).startsWith(q)) || ({ k: 0, c: 1, z: 2 }[a[6]] - { k: 0, c: 1, z: 2 }[b[6]]) || b[5] - a[5]);
@@ -221,24 +250,29 @@ body.we-s5 .we-tos5{display:block}.we-tos5 button{all:unset;cursor:pointer;font:
       hits = hits.filter(r => r[6] !== 'z' || !cities.some(c => cc(c) === cc(r) && norm(r[0]).startsWith(norm(c[0]))));
     }
     hits = hits.slice(0, 6);
+    pl = [];
+    if (!c && q.length >= 2) { const N = await loadN(); if (norm(inp.value) !== q) return;
+      pl = N.filter(it => it.k.includes(q)).sort((a, b) => (b.k.startsWith(q) - a.k.startsWith(q)) || (norm(b.t || b.d).startsWith(q) - norm(a.t || a.d).startsWith(q)) || b.pop - a.pop).slice(0, hits.length ? 4 : 6); }
     extra = c ? [{ kind: 'coord', name: `${c.lat}, ${c.lon}`, sub: '이 좌표로 이동', ...c }] : (H()?.spots(raw) || []).filter(it => it.kind === 'spot').slice(0, hits.length ? 3 : 5);
     draw(c ? '' : '지명 찾는 중…');
-    if (raw !== lastQ) { lastQ = raw; H()?.hit?.(raw, hits.length + extra.length > 0); }
+    if (raw !== lastQ) { lastQ = raw; H()?.hit?.(raw, hits.length + extra.length + pl.length > 0); }
     if (!c) tn = setTimeout(async () => { const n = (await H()?.names(raw).catch(() => [])) || []; if (inp.value.trim() !== raw) return; extra = [...extra, ...n.slice(0, hits.length ? 2 : 4)]; draw(n.length ? '지명 © OpenStreetMap' : ''); }, 300);
   };
   const addrSearch = async () => {
-    const raw = inp.value.trim(); if (!raw || !H()) return;
+    const raw = inp.value.trim(); if (!raw || !H()) return; rqAdd(raw);
     draw('주소 찾는 중… (OpenStreetMap)');
     const a = await H().addr(raw); if (inp.value.trim() !== raw) return;
     extra = [...extra.filter(it => it.kind !== 'addr'), ...a]; draw(a.length ? '주소·지명 © OpenStreetMap' : '주소로도 찾지 못했어요. 도시 이름이나 좌표(33.25 126.56)로 찾아보세요.');
   };
   inp.addEventListener('focus', load, { once: true });
+  inp.addEventListener('focus', () => setTimeout(loadN, 400), { once: true });
   inp.addEventListener('input', search);
+  inp.addEventListener('focus', () => { if (!inp.value.trim()) drawRecent(); });
   inp.addEventListener('input', () => { if (inp.value && mq.matches && document.querySelector('.s5p')?.dataset.s !== 'full') window.dispatchEvent(new CustomEvent('s5:stage', { detail: 'full' })); });   // 폰: 글자 치면 결과가 보이게 카드를 끝까지
   inp.addEventListener('keydown', e => {
     const bs = [...res.querySelectorAll('button')];
     if (e.key === 'ArrowDown') k = Math.min(k + 1, bs.length - 1); else if (e.key === 'ArrowUp') k = Math.max(k - 1, 0);
-    else if (e.key === 'Enter') { e.preventDefault(); if (bs[k]) bs[k].click(); else if (hits.length || extra.some(it => it.kind === 'coord')) bs[0]?.click(); else addrSearch(); return; } else if (e.key === 'Escape') { res.classList.remove('on'); return; } else return;
+    else if (e.key === 'Enter') { e.preventDefault(); if (bs[k]) bs[k].click(); else if (hits.length || pl.length || extra.some(it => it.kind === 'coord')) bs[0]?.click(); else addrSearch(); return; } else if (e.key === 'Escape') { res.classList.remove('on'); return; } else return;
     e.preventDefault(); bs.forEach((b, i) => b.classList.toggle('k', i === k));
   });
   document.addEventListener('click', e => { if (!e.target.closest('.sb')) res.classList.remove('on'); });
