@@ -6367,3 +6367,13 @@ body:has(.calp:not([hidden])) .dock-fab { visibility: hidden; }   /* 12-22 피�
   body.wl-card .s5p, body.wl-card .s5-open { display: none !important; }   /* 장소 카드가 떠 있을 땐 아래 찾기 판 대신 카드가 그 자리 */
   body.wl-card .h2:not(.expanding) .h2-sheet.has-bar { position: fixed !important; }
 }
+/* 12-22 3판 폰 장소 카드: 위 규칙(왼쪽 판 폭 76vw·높이 계산)보다 세게 — 화면 아래에서 올라오는 판, 탭 막대 바로 위 */
+@media (max-width: 759px) {
+  html body.ws-world .h2[data-state="place"] .h2-sheet.has-bar, html body .h2[data-state="place"] .h2-sheet.has-bar {
+    position: fixed !important; left: 0 !important; right: 0 !important; width: auto !important; top: auto !important;
+    bottom: calc(62px + env(safe-area-inset-bottom)) !important; height: auto !important; max-height: 64dvh !important;
+    border-radius: 14px 14px 0 0 !important; transform: none !important; zoom: 1 !important;
+  }
+  body:has(.h2[data-state="place"]) .s5p, body:has(.h2[data-state="place"]) .s5-open, body:has(.h2[data-state="place"]) .ws-l, body:has(.h2[data-state="place"]) .ws-lt { display: none !important; }
+}
+@media (max-width: 759px) { html body:has(.h2[data-state="place"]) .s5p.s5p.s5p, html body:has(.h2[data-state="place"]) .s5-open.s5-open { display: none !important; } }
