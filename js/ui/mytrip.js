@@ -5,8 +5,8 @@
    - 장소 자료: 세계 장소(w+8자리)는 위치 색인 data/world/index/loc/<2자리>.json → data/world/pt/<CC>/<zid>.json 에서 id 로. 그 밖(옛 장소·지도에서 찍은 지점)은 찜에 저장된 좌표로 야외 날씨만
    - 알림: 16일 전 · 7일 전 · 그날 토글만 저장. 실제 발송 연결은 아직 없어 '준비 중' 표시
    - CSS 는 이 파일에서 넣음(styles.css 안 건드림) */
-import * as TR from './trips.js?v=20261223004458';
-import * as W from './world_judge.js?v=20261223004458';
+import * as TR from './trips.js?v=20261223060324';
+import * as W from './world_judge.js?v=20261223060324';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const pad = n => String(n).padStart(2, '0');
@@ -14,6 +14,7 @@ const ymd = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())
 const addDay = (s, n) => { const d = new Date(s + 'T12:00'); d.setDate(d.getDate() + n); return ymd(d); };
 const diff = (a, b) => Math.round((new Date(a + 'T12:00') - new Date(b + 'T12:00')) / 864e5);
 const MAXD = 14;
+const GW = { 적기: 'GO', 가능: 'GO', 주의: '주의', 불가: 'NO-GO' };   // 12-23 새 화면과 같은 판정 글자
 const RANK = { 적기: 0, 가능: 1, 주의: 2, 불가: 3 };
 const _j = new Map();
 const getJ = u => { if (!_j.has(u)) _j.set(u, fetch(u).then(r => (r.ok ? r.json() : null)).catch(() => null)); return _j.get(u); };
@@ -99,7 +100,7 @@ const zoneName = async zid => { const z = ((await getJ('/data/world/index/zones.
 function cell(j) {
   if (!j) return { r: null, html: '<span class="mt-g">판정 없음</span>' };
   if (j.season) return { r: null, html: `<span class="mt-g">${esc(j.short || j.text)}</span>` };
-  if (j.level in RANK) { const r = RANK[j.level]; return { r, clim: !!j.clim, html: `<b class="mt-v k${r}" title="${esc([j.text, j.facts].filter(Boolean).join(' · '))}">${j.level}</b>` }; }
+  if (j.level in RANK) { const r = RANK[j.level]; return { r, clim: !!j.clim, html: `<b class="mt-v k${r}" title="${esc([j.text, j.facts].filter(Boolean).join(' · '))}">${GW[j.level]}</b>` }; }
   if (j.kind === 'indoor') return { r: null, indoor: 1, html: '<span class="mt-g">실내</span>' };
   return { r: null, html: `<span class="mt-g" title="${esc(j.text || '')}">판정 전</span>` };
 }
@@ -223,13 +224,13 @@ export async function renderMyTrip(root, ctx) {
     for (const d of days) {
       const bad = ps.filter(p => p && G[p.id]?.[d]?.r >= 2).sort((a, b) => G[b.id][d].r - G[a.id][d].r);
       if (!bad.length) continue;
-      const names = bad.slice(0, 3).map(p => `${esc(p.n)} <b class="mt-v k${G[p.id][d].r}">${['적기', '가능', '주의', '불가'][G[p.id][d].r]}</b>`).join(', ') + (bad.length > 3 ? ` 외 ${bad.length - 3}곳` : '');
+      const names = bad.slice(0, 3).map(p => `${esc(p.n)} <b class="mt-v k${G[p.id][d].r}">${['GO', 'GO', '주의', 'NO-GO'][G[p.id][d].r]}</b>`).join(', ') + (bad.length > 3 ? ` 외 ${bad.length - 3}곳` : '');
       const good = ps.filter(p => p && (G[p.id]?.[d]?.r === 0 || G[p.id]?.[d]?.indoor)).map(p => esc(p.n));
       let alt = null; const src = bad.find(p => p.zid);
       if (src) { try { alt = await altFor(src, d, G[src.id][d].r, skip); } catch { /* 대안 없이 */ } }
       if (!alive()) return;
       items.push(`<li><b>${esc(W.dateLabel(d))}</b> · ${names}입니다.${good.length ? ` 담은 곳 가운데 ${good.slice(0, 2).join(', ')}${good.length > 2 ? ' 등' : ''}은 이 날에도 다녀오기 좋습니다.` : ''}
-        ${alt ? `<br><span class="sm">이 날은 가까운 다음 장소가 더 좋습니다.</span> <a href="#/map/p/${encodeURIComponent(alt.p.id)}">${esc(alt.p.n)}</a> ${alt.v === '실내' ? '<span class="mt-g">실내</span>' : `<b class="mt-v k${RANK[alt.v]}">${alt.v}</b>`}` : (src ? '<br><span class="sm">가까운 곳에서 이 날 더 좋은 장소를 찾지 못했습니다.</span>' : '')}</li>`);
+        ${alt ? `<br><span class="sm">이 날은 가까운 다음 장소가 더 좋습니다.</span> <a href="#/map/p/${encodeURIComponent(alt.p.id)}">${esc(alt.p.n)}</a> ${alt.v === '실내' ? '<span class="mt-g">실내</span>' : `<b class="mt-v k${RANK[alt.v]}">${GW[alt.v] || alt.v}</b>`}` : (src ? '<br><span class="sm">가까운 곳에서 이 날 더 좋은 장소를 찾지 못했습니다.</span>' : '')}</li>`);
     }
     const far = days.some(d => diff(d, ymd(new Date())) > 15);
     box.innerHTML = `<h3 style="margin:0">날짜별 안내</h3>${items.length ? `<ul>${items.join('')}</ul>` : '<p class="sm">여행 기간에 주의나 불가인 날이 없습니다.</p>'}

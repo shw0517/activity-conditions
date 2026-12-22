@@ -1,10 +1,10 @@
 /* 7안(12-16 사용자 확정) 공유 부품: 지도 카드(home.js)와 자세히 보기(app.js)가 같은 마크업을 쓴다.
    정답 시안: reports/GONOGO 디자인 시안 3차/만져보기 묶음/a7 (a7.js · detail.js). 모양은 styles.css 맨 끝 '7안' 묶음(.a7 안쪽).
    판정 부품(DJI) · 날짜 7칸 · 15일 달력 · 판정 근거 두 줄 · 한눈에 칸 · 시간별 판 · 사진 넘기기 · 아래 바 · QR. */
-import { local, hhmm, agreement, farLabel } from '../engine/engine.js?v=20261223004458';
-import { dayWx, extDays } from '../engine/wx.js?v=20261223004458';
-import { skillInfo } from '../engine/skill.js?v=20261223004458';
-import { easyFeels, easyAction } from './easy.js?v=20261223004458';
+import { local, hhmm, agreement, farLabel } from '../engine/engine.js?v=20261223060324';
+import { dayWx, extDays } from '../engine/wx.js?v=20261223060324';
+import { skillInfo } from '../engine/skill.js?v=20261223060324';
+import { easyFeels, easyAction } from './easy.js?v=20261223060324';
 
 export const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 export const ic = (n, c) => `<i class="ph ph-${n}${c ? ` ${c}` : ''}" aria-hidden="true"></i>`;
@@ -15,6 +15,10 @@ export const quickV = new Map();
 /* 판정 낱말 뒤쪽(촬영 주의 → 주의) */
 export const vword = (a, lv) => ((a.verdicts[lv] || '').split(' ').slice(1).join(' ') || a.verdicts[lv] || '').replace(/^가능 · 적기$/, '적기');   /* 12-20 판정 3단어: 단계 줄에선 0단계를 '적기'로(가능이 두 번 보이지 않게) */
 const WO = ['좋음', '괜찮음', '주의', '나쁨'];
+/* 12-23 새 화면: 큰 판정 글자는 어디서나 GO / 주의 / NO-GO, 종목별 말(입수 가능 등)은 옆 작은 글자로 */
+/* 바다 종목인데 파도 자료가 없으면 GO라고 크게 쓰지 않는다 */
+export const showLv = (a, data, lv) => (a.needsSea && !data.sea && lv <= 1 ? 2 : lv);
+export const goWord = lv => (lv <= 1 ? 'GO' : lv === 2 ? '주의' : 'NO-GO');
 export const verdictText = (a, lv, weatherOnly) => (weatherOnly ? `날씨 ${WO[lv]}` : a.verdicts[lv]);
 
 const fmtN = x => (x == null ? '-' : Math.abs(x) >= 10 ? String(Math.round(x)) : (Math.round(x * 10) / 10).toString());
@@ -56,7 +60,7 @@ export function verdictCore({ a, data, days, di, h, weatherOnly = false, skillSe
   const k = lock ? null : keyItem(h), lt = k ? limText(k, a) : '';
   const scale = `<span class="scale" aria-label="판정 단계">${[0, 1, 2, 3].map(lv => `<span class="${!lock && lv === h.level ? `on ${VC[lv]}` : ''}">${esc(weatherOnly ? WO[lv] : vword(a, lv))}</span>`).join('')}</span>`;
   const head = lock ? band : `<div class="vd-r1">${scale}${skillSeg}</div>
-    <div class="vd-w"><span class="t-verdict ${VC[h.level]}" data-b="word">${esc(verdictText(a, h.level, weatherOnly))}</span><span class="t-sub num">${esc(whenText(days, data, h))}</span></div>
+    <div class="vd-w"><span class="t-verdict gonogo gn${showLv(a, data, h.level)}" data-b="word"${showLv(a, data, h.level) === 2 ? '' : ' data-noi18n'}>${goWord(showLv(a, data, h.level))}</span><span class="t-sub num"><span>${esc(verdictText(a, h.level, weatherOnly))}</span> · ${esc(whenText(days, data, h))}</span></div>
     ${k ? `<p class="vc-reason num"><span class="rz"><b><span>${esc(k.label)}</span> <span>${esc(fmtIt(k))}</span></b></span>${lt ? ` <span class="rz">· ${esc(lt)}</span>` : ''}</p>` : ''}`;
   const wet = w ? (w.snow >= 0.1 ? ['cloud-snow', `${w.snow}cm`, '하루 적설'] : ['drop', w.rain >= 0.1 ? `${w.rain}mm` : '없음', '하루 비']) : null;
   const wx = w ? `<div class="wx5 ico" role="group" aria-label="그날 하루 날씨">
@@ -88,7 +92,7 @@ function judgedCell(a, data, days, k, di, night, { wd = true, lock = false } = {
   const lab = k === 0 ? '오늘' : k === 1 ? '내일' : d.label.d;
   return `<button type="button" class="day${k === di ? ' sel' : ''}" data-day="${k}" aria-pressed="${k === di}" aria-label="${esc(`${dateLab(days, k, night)} ${lock ? (w?.word || '') : a.verdicts[lv]}`)}">
     ${wd ? `<span class="wd2">${d.label.wd}</span>` : ''}<span class="d num">${lab}</span>${w ? ic(w.icon) : ic('minus')}
-    <span class="w ${lock ? '' : VC[lv]}">${esc(lock ? (w?.word || '') : vword(a, lv))}</span><span class="t num">${w ? `<b>${w.tmax}°</b> ${w.tmin}°` : ''}</span>
+    <span class="w ${lock ? '' : VC[lv]}">${esc(lock ? (w?.word || '') : goWord(showLv(a, data, lv)))}</span><span class="t num">${w ? `<b>${w.tmax}°</b> ${w.tmin}°` : ''}</span>
     <span class="nae"${nae ? '' : ' aria-hidden="true"'}>${nae ? '나음' : ''}</span></button>`;
 }
 const wonlyCell = (x, wd = true) => `<div class="day wonly trend" title="판정 없이 날씨만" aria-label="${x.label.m}/${x.label.d} 날씨만 · ${esc(x.trend || x.word)} · 최고 ${x.tmax}° 최저 ${x.tmin}°">

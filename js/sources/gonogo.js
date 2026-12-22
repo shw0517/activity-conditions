@@ -46,7 +46,7 @@ async function weather(place) {
     try { return await getJSON(`${API}?id=${encodeURIComponent(place.id)}`); } catch (e) { if (e.status !== 404) throw e; }
   }
   const elev = await elevAt(place.lat, place.lon);   // 고도는 산 기온 보정에 필요(빼지 않음). 12-21 저녁: 기다리는 한도만 2.5→1.2초
-  const q = `lat=${place.lat.toFixed(4)}&lon=${place.lon.toFixed(4)}${elev != null ? `&elev=${Math.round(elev)}` : ''}${place.sea === true ? '&sea=1' : ''}`;
+  const q = `lat=${place.lat.toFixed(4)}&lon=${place.lon.toFixed(4)}${elev != null ? `&elev=${Math.round(elev)}` : ''}${place.sea === true || (place.world && place.sea !== false) ? '&sea=1' : ''}`;
   return getJSON(`${API}?${q}`);
 }
 

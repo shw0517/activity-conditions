@@ -38,7 +38,8 @@
   };
   // 12-22 뮤즈 검수 '22 de 12': 영어·스페인어는 'n월' 자리의 숫자를 달 이름으로
   const MN = { en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], es: ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'] }[L];
-  const mname = v => (MN && /^\d{1,2}$/.test(String(v).trim()) && +v >= 1 && +v <= 12) ? MN[+v - 1] : v;
+  const mname = v => /^\d{1,2}~\d{1,2}$/.test(String(v).trim()) ? String(v).trim().split('~').map(mname1).join(MN ? '–' : '~') : mname1(v);   // 12-23 '4~10월' → April–October
+  const mname1 = v => (MN && /^\d{1,2}$/.test(String(v).trim()) && +v >= 1 && +v <= 12) ? MN[+v - 1] : v;
   const WD = '일월화수목금토';
   // 요일은 번역 사전(X)에 두지 않는다: 사전에서 '월'이 '달(Month/mes)'로, '일'이 'Day'로 섞여 있었음
   const WDX = { en: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], ja: ['日', '月', '火', '水', '木', '金', '土'], zh: ['周日', '周一', '周二', '周三', '周四', '周五', '周六'], es: ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'] }[L];
