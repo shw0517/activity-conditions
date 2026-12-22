@@ -68,13 +68,24 @@ export function monthLine(c) {
   return `<p class="trip-line" data-b="${band(v)}"><b>${m + 1}월</b><span>${BAND_WORD[band(v)]}</span><em>${v == null ? '-' : `갈 만한 날 ${v}%`}</em><small>지난 5년간 기록${c.wave ? '' : ' · 날씨만'}</small></p>`;
 }
 // 12달 막대(카드와 같은 모양). 누르면 그 달 값·수온
-export function seasonHtml(c) {
+// 12-22 3판: 장소의 시즌 달(1~12). 새 지도 장소는 p.m, 옛 포인트는 규정 글의 '추천 시기·시즌·개방 6~9월'에서. 10달 넘으면 시즌 없음(null)
+export function seasonMonthsOf(p) {
+  let m = (p?.m || []).map(Number).filter(x => x >= 1 && x <= 12);
+  if (!m.length) {
+    const t = typeof p?.rules === 'string' ? p.rules : JSON.stringify(p?.rules || '');
+    const r = t.match(/(?:추천 시기|시즌|개방|운영 기간|등반 시즌|트레킹 시즌)[^\d]{0,12}(\d{1,2})\s*월?\s*(?:초|중순|말|하순)?\s*[~\-–]\s*(\d{1,2})\s*월/);
+    if (r) { let x = +r[1]; const e = +r[2]; m = []; for (let k = 0; k < 12 && x >= 1 && x <= 12; k++) { m.push(x); if (x === e) break; x = x % 12 + 1; } }
+  }
+  return m.length && m.length <= 9 ? new Set(m) : null;
+}
+export const seasonText = S => { if (!S) return ''; const a = [...S].sort((x, y) => x - y), runs = []; for (const x of a) { if (S.has(x === 1 ? 12 : x - 1) && S.size < 12) continue; let e = x; while (S.has(e % 12 + 1) && e % 12 + 1 !== x) e = e % 12 + 1; runs.push(x === e ? `${x}` : `${x}~${e}`); } return runs.join('·') + '월'; };
+export function seasonHtml(c, S = null) {
   if (!c) return '';
   const M = months(c.bins), now = new Date().getMonth(), t = getTrip(), tm = new Set();
   if (t) for (let d = new Date(t.from + 'T00:00'), e = new Date((t.to || t.from) + 'T00:00'); d <= e && tm.size < 13; d.setDate(d.getDate() + 1)) tm.add(d.getMonth());
-  return `<div class="hs-season"><div class="ms" role="img" aria-label="달마다 갈 만했던 날 비율(지난 기록)">${M.map((v, m) => `<button type="button" class="${m === now ? 'now' : ''}${tm.has(m) ? ' trip' : ''}" data-m="${m}" data-b="${band(v)}" title="${m + 1}월 · 갈 만한 날 ${v ?? '-'}%"><i style="--h:${v ?? 0}%"></i><small>${m + 1}</small></button>`).join('')}</div>
+  return `<div class="hs-season"><div class="ms" role="img" aria-label="달마다 갈 만했던 날 비율(지난 기록)">${M.map((v, m) => `<button type="button" class="${m === now ? 'now' : ''}${tm.has(m) ? ' trip' : ''}${S && !S.has(m + 1) ? ' off' : ''}" data-m="${m}" data-b="${band(v)}" title="${m + 1}월 · 갈 만한 날 ${v ?? '-'}%"><i style="--h:${v ?? 0}%"></i><small>${m + 1}</small></button>`).join('')}</div>
     <div class="ms-pc" aria-hidden="true">${M.map((v, m) => `<span class="${m === now ? 'now' : ''}">${v ?? '-'}</span>`).join('')}</div>
-    <p class="ms-say" aria-live="polite"><span class="vh">월별 갈 만한 날 · 지난 5년간 기록${c.wave ? '' : ' · 날씨만'}</span></p></div>`;   // 12-15 P5 % 숫자 줄 · D3 같은 설명은 읽어 주기에만
+    <p class="ms-say" aria-live="polite"><span class="vh">월별 갈 만한 날 · 지난 5년간 기록${c.wave ? '' : ' · 날씨만'}</span></p>${S ? `<p class="ms-ssn">밝은 막대 = 시즌 ${seasonText(S)} · 회색 = 시즌 밖이라 날씨가 좋아도 권하지 않습니다</p>` : ''}</div>`;   // 12-15 P5 % 숫자 줄 · D3 같은 설명은 읽어 주기에만
 }
 /* 12달 막대를 눌렀을 때 아래 한 줄. 12-16 저녁(사용자: 글씨가 이질감): 굵기·색을 시기 줄과 같게(달 굵게, 시기 낱말은 시기 색, 나머지 회색, 구분점 통일) */
 export const monthSay = (m, v, t) => `<b>${m + 1}월</b> <span class="ms-band" data-b="${band(v)}">${BAND_WORD[band(v)]}</span> · 갈 만한 날 ${v ?? '-'}%${t != null ? ` · 수온 ${t}℃` : ''} · 지난 5년간 기록`;

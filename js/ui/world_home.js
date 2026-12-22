@@ -3,7 +3,7 @@
 // 두 칸 다 바깥으로 밀거나 손잡이를 누르면 숨고, 손잡이를 누르면 다시 나온다(가장자리에서 끌어오기는 폰 뒤로 가기와 부딪쳐서 안 씀).
 // 오른쪽 칸 버튼은 원래 버튼(.h2-tools 안, 종 버튼)을 그대로 눌러 주는 것 — 기능을 새로 만들거나 없애지 않음.
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-import { thumb } from './map.js?v=20261222223321';
+import { thumb } from './map.js?v=20261222231342';
 const ico = n => `<i class="ph ph-${n}" aria-hidden="true"></i>`;
 
 // 장소 이름 보이기: 한글 이름이 있으면 한글 부분만, 없으면 영어 부분만('단정학 습지보호구 (盐城…)' → '단정학 습지보호구')
@@ -62,7 +62,7 @@ export async function mountWorldSides(root, map) {
 
   tL.style.opacity = '0';   // 자리 잡기 전(맨 위에 잠깐 보였다가 툭 내려오던 것) 숨김
   // 사람이 직접 닫았는지(아래 판을 내리면 그때 상태로 되돌림). 12-22 대표 '접었는데 판을 내리면 다시 뜸': 접은 상태를 기억(새로 열어도 유지)
-  let userOff = (() => { try { return localStorage.getItem('ac:wsl-off') !== '0'; } catch { return true; } })();   // 12-22 3판: 처음엔 접힌 채(지구본을 덮지 않게), 손잡이로 펼치면 그 상태를 기억
+  let userOff = (() => { try { return localStorage.getItem('ac:wsl-off2') !== '0'; } catch { return true; } })();   // 12-22 3판: 새 열쇠(예전에 펼쳐 둔 상태는 무시하고 접힌 채 시작)   // 12-22 3판: 처음엔 접힌 채(지구본을 덮지 않게), 손잡이로 펼치면 그 상태를 기억
   if (userOff) { L.classList.add('off'); tL.querySelector('span').textContent = '›'; }
   const place = () => {   // 칸 아래 끝 = 지금 보이는 아래 판(검색판·지역 판·장소 카드) 바로 위(겹치지 않게), 손잡이는 칸 가운데 높이
     const B = document.body.classList, r = root.getBoundingClientRect();
@@ -81,7 +81,7 @@ export async function mountWorldSides(root, map) {
     if (first) { void tL.offsetWidth; requestAnimationFrame(() => requestAnimationFrame(() => { tL.style.transition = ''; })); }
   };
   requestAnimationFrame(place);   // 칸과 같은 때에 손잡이도
-  const setL = (off, byUser) => { L.classList.toggle('off', off); tL.querySelector('span').textContent = off ? '›' : '‹'; if (byUser) { userOff = off; try { localStorage.setItem('ac:wsl-off', off ? '1' : '0'); } catch { /* 저장 못 함 */ } } place(); setTimeout(place, 280); };
+  const setL = (off, byUser) => { L.classList.toggle('off', off); tL.querySelector('span').textContent = off ? '›' : '‹'; if (byUser) { userOff = off; try { localStorage.setItem('ac:wsl-off2', off ? '1' : '0'); } catch { /* 저장 못 함 */ } } place(); setTimeout(place, 280); };
   let openIn = false;   // 나라·지역 안에서 손잡이로 연 상태(나라·지역 안에선 처음엔 닫힌 채 — 지도를 가리지 않게)
   tL.onclick = () => { const off = !L.classList.contains('off'); if (!off) fill(); if (document.body.classList.contains('wl-on')) openIn = !off; setL(off, !document.body.classList.contains('wl-on')); };
   // 칸을 왼쪽으로 밀면 손가락을 따라 밀려 나가고, 놓을 때 3분의 1 넘게 밀었거나 빠르게 튕겼으면 접힘, 아니면 제자리(12-22 대표)

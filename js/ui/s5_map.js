@@ -4,13 +4,13 @@
 //  PC: 왼쪽 떠 있는 판(검색 → 제목·여행 날짜 → 종목 → 오늘 좋은 곳 → 최근 본 곳 → 범례) + 판 접기. 점을 누르면 판 자리에 7안 카드
 // 지구본 화면(home.js)의 검색칸·여행 날짜·제목·종목 칩은 새로 만들지 않고 그 요소를 판 안으로 옮긴다(동작·저장·번역은 그대로).
 // '오늘 좋은 곳'은 지금 고른 종목(앞에서 3개까지)마다 4곳만 판정한다(찜 목록 → 마지막으로 본 곳 → 최근 본 곳 → 등록 장소 순).
-import { activityById } from '../activities/index.js?v=20261222223321';
-import { mediaOf } from './placemedia.js?v=20261222223321';
-import { verdictText, VC, quickV } from './a7.js?v=20261222223321';
-import { actsButton, wireActs, picked, easyOn, noneOn } from './world_acts.js?v=20261222223321';
-import { judgePlace, tripDate, dateLabel } from './world_judge.js?v=20261222223321';
-import { pickCands, judgeArg } from './world_cands.js?v=20261222223321';
-import { thumb } from './map.js?v=20261222223321';
+import { activityById } from '../activities/index.js?v=20261222231342';
+import { mediaOf } from './placemedia.js?v=20261222231342';
+import { verdictText, VC, quickV } from './a7.js?v=20261222231342';
+import { actsButton, wireActs, picked, easyOn, noneOn } from './world_acts.js?v=20261222231342';
+import { judgePlace, tripDate, dateLabel } from './world_judge.js?v=20261222231342';
+import { pickCands, judgeArg } from './world_cands.js?v=20261222231342';
+import { thumb } from './map.js?v=20261222231342';
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ico = n => `<i class="ph ph-${n}" aria-hidden="true"></i>`;
@@ -70,7 +70,7 @@ export function mountS5Map(c) {
     app.style.setProperty('--s5tab', `${tab}px`); document.documentElement.style.setProperty('--s5tab', `${tab}px`);
     // 12-21 저녁: 살짝 = 손잡이 + 머리('어디 가세요?' + 검색)만, 반 = 그 아래 카드 줄까지(높이는 실제로 재서)
     let pk = PEEK, hf = HALF;
-    if (!W()) { const hd = P('.s5-head'), car = P('.s5-car'); if (hd?.offsetHeight) { pk = 20 + hd.offsetHeight; hf = pk + (car?.offsetHeight || 150) + 6; } }
+    if (!W()) { const hd = P('.s5-head'), car = P('.s5-car'); if (hd?.offsetHeight) { const rl = P('.s5-body > .we-rail'); pk = 20 + hd.offsetHeight + (rl?.offsetHeight || 0); hf = pk + (car?.offsetHeight || 150) + 6; }   /* 12-22 3판: 처음(살짝) 판에 12월 추천 줄까지 보이게 */ }
     app.style.setProperty('--s5pk', `${pk}px`); app.style.setProperty('--s5hf', `${hf}px`);
     const h = `${tab + (pnl.dataset.s === 'peek' ? pk : hf)}px`; app.style.setProperty('--s5h', h); document.documentElement.style.setProperty('--s5h', h);   /* 커뮤니티 단추는 .h2 밖이라 루트에도 */
   }

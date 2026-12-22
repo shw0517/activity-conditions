@@ -6350,3 +6350,20 @@ body:has(.calp:not([hidden])) .dock-fab { visibility: hidden; }   /* 12-22 피�
   .s5p .s5-where .res b { font-size: 15px; } .s5p .s5-where .res span { font-size: 13px; color: var(--fg-3); } .s5p .s5-where .res em { margin-left: auto; font-style: normal; font-size: 12px; color: var(--fg-3); white-space: nowrap; }
   .s5p .s5-where .res .none { padding: 12px 14px; font-size: 14px; color: var(--fg-3); }
 }
+/* 12-22 3판: 시즌 밖 회색 칸 · 달 막대 시즌 밖 회색 */
+.ssn-box { margin: 10px 0 4px; padding: 10px 12px; border: 1px solid var(--line2, #3a3a3a); border-radius: 6px; background: var(--surface-2, #232323); }
+.ssn-box b { display: block; font-size: 15px; font-weight: 600; color: var(--fg-2, #d0d0d0); }
+.ssn-box small { display: block; margin-top: 2px; font-size: 12px; color: var(--fg-3, #9a9a9a); }
+.hs-season .ms button.off i { background: var(--line2, #3a3a3a) !important; opacity: .55; }
+.hs-season .ms button.off small { opacity: .55; }
+.hs-season .ms-ssn { margin: 6px 0 0; font-size: 12px; color: var(--fg-3, #9a9a9a); }
+.a7dbar .w.v-off { color: var(--fg-3, #9a9a9a) !important; }
+/* 12-22 3판 폰: 장소 카드는 왼쪽 절반 판이 아니라 아래에서 올라오는 판(폭 전체, 탭 막대 위) */
+@media (max-width: 759px) {
+  .h2:not(.expanding) .h2-sheet.has-bar { left: 0 !important; right: 0 !important; width: auto !important; top: auto !important; bottom: calc(62px + env(safe-area-inset-bottom)) !important; max-height: 62dvh !important; border-radius: 14px 14px 0 0 !important; zoom: 1 !important; }
+  body.wl-card .ws-l, body.wl-card .ws-lt { display: none !important; }
+}
+@media (max-width: 759px) {
+  body.wl-card .s5p, body.wl-card .s5-open { display: none !important; }   /* 장소 카드가 떠 있을 땐 아래 찾기 판 대신 카드가 그 자리 */
+  body.wl-card .h2:not(.expanding) .h2-sheet.has-bar { position: fixed !important; }
+}
