@@ -6306,3 +6306,16 @@ body:has(.calp:not([hidden])) .dock-fab { visibility: hidden; }   /* 12-22 피�
   .s5p.s5-typing .s5-head { flex: 1; min-height: 0; }
   .s5p.s5-typing .h2-res { max-height: calc(var(--vvh, 60vh) - 132px); overflow-y: auto; -webkit-overflow-scrolling: touch; }
 }
+
+/* 12-22 로고 L3 + 시그니처 골드(막대 B: 로고·켜진 메뉴 표시·알림 점). 판정 낱말 바로 옆엔 금색 안 둠('가능' 노랑과 가까움) */
+:root { --sig: #E9B949; }
+:root[data-theme="light"] { --sig: #C8963E; }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { --sig: #C8963E; } }
+.logo .logo-wm { display: block; height: 22px; width: auto; overflow: visible; }
+.h2-logo .logo-wm { height: 24px; }
+@media (min-width: 760px) { .h2-logo .logo-wm { height: 28px; } }
+.bar .brand .logo-wm { height: 22px; }
+.bar-home .logo-mk, .logo .logo-mk { width: 26px; height: 26px; }
+.tabbar a.on { box-shadow: inset 0 2px 0 var(--sig); }
+@media (min-width: 900px) { .tabbar a.on { box-shadow: inset 0 -2px 0 var(--sig); } }
+.al-bell em { background: var(--sig); color: #141414; font-size: 12px; min-width: 18px; height: 18px; line-height: 18px; border-radius: 9px; }
