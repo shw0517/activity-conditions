@@ -6404,3 +6404,5 @@ body:has(.calp:not([hidden])) .dock-fab { visibility: hidden; }   /* 12-22 피�
   .s5p { width: 420px; top: calc(var(--bar-h) + 24px + env(safe-area-inset-top)); margin-top: 0 !important; }
   html body .s5p .we-rail .bd { display: flex !important; flex-direction: column; gap: 2px; }
 }
+/* 12-23 옛 카드: 시즌 밖 한 줄은 회색 */
+.trip-line.ssn-off span { color: var(--fg-3, #9a9a9a); font-weight: 600; }
