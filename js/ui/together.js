@@ -8,8 +8,8 @@ const T = s => (window.__tr || (x => x))(s);   // 확인 창·알림 창 글도 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const BOARDS = [['notice', '공지·업데이트', 'megaphone-simple'], ['free', '자유게시판', 'chats-circle'], ['trip', '장소 후기', 'map-pin-line'], ['feedback', '오류·피드백', 'bug-beetle']];
 export const BOARD_IDS = BOARDS.map(b => b[0]);
-export const HINT = { free: '편하게 한 줄 남겨 주세요', trip: '언제 다녀왔는지, 그날 바람·파도·시야·하늘이 어땠는지, 다음 사람에게 줄 팁을 남겨 주세요', feedback: '틀린 정보나 불편한 점을 알려 주세요' };
-export const EMPTY = { notice: '아직 공지가 없습니다.', free: '첫 글을 남겨 주세요. 한 줄이면 충분합니다.', trip: '다녀온 곳의 후기를 처음으로 남겨 주세요.', feedback: '첫 의견을 남겨 주세요. 한 줄이면 충분합니다.' };
+export const HINT = { free: '편하게 한 줄 남겨 주십시오', trip: '언제 다녀왔는지, 그날 바람·파도·시야·하늘이 어땠는지, 다음 사람에게 줄 팁을 남겨 주십시오', feedback: '틀린 정보나 불편한 점을 알려 주십시오' };
+export const EMPTY = { notice: '아직 공지가 없습니다.', free: '첫 글을 남겨 주십시오. 한 줄이면 충분합니다.', trip: '다녀온 곳의 후기를 처음으로 남겨 주십시오.', feedback: '첫 의견을 남겨 주십시오. 한 줄이면 충분합니다.' };
 export const INTRO = 'GONOGO는 여러분과 같이 채워가는 지도입니다. 나만의 혹은 내가 아는 포인트, 틀린 정보, 아이디어 어떤 것이든 편하게 공유해주시면 감사하겠습니다. 정보로 모은 포인트마다 사진이 부족합니다. 직접 찍은 사진을 보내주시면 그 장소에 성함(닉네임)과 함께 게시하겠습니다.';
 export const ago = t => { const m = Math.round((Date.now() - t) / 60000); return m < 1 ? '방금' : m < 60 ? `${m}분 전` : m < 1440 ? `${Math.round(m / 60)}시간 전` : `${Math.round(m / 1440)}일 전`; };
 // 기기 표시용 무작위 번호(브라우저에 저장). 서버는 이걸 그대로 믿지 않고 자기 쪽 값과 섞어 짧은 표시를 만든다
@@ -44,7 +44,7 @@ const actName = id => (id === 'etc' ? '잡담' : activityById(id)?.short || '');
 // compact: 오른쪽 아래 커뮤니티 창용(소개글 없이, 제보·글쓰기 단추는 창 아래 줄에)
 export function renderTogether(main, { icon, board = 'free', compact = false }) {
   main.innerHTML = `
-    ${compact ? '' : `<section class="tg-hero"><div class="tg-hl"><p class="tg-open">${icon('lock-open')}누구나 로그인 없이 바로 쓸 수 있어요</p><p class="tg-intro">${esc(INTRO)}</p><button type="button" class="linkish tg-morebtn" data-more aria-expanded="false">더 보기</button></div>
+    ${compact ? '' : `<section class="tg-hero"><div class="tg-hl"><p class="tg-open">${icon('lock-open')}누구나 로그인 없이 바로 쓸 수 있습니다</p><p class="tg-intro">${esc(INTRO)}</p><button type="button" class="linkish tg-morebtn" data-more aria-expanded="false">더 보기</button></div>
       <div class="tg-cta"><button class="tg-btn" data-tip>${icon('paper-plane-tilt')}제보하기</button><button class="tg-btn primary" data-write>${icon('pencil-simple-line')}글쓰기</button></div></section>`}
     <div class="tg-wait"></div>
     <nav class="tg-tabs" role="tablist">${BOARDS.map(([id, n, ic]) => `<a role="tab" href="#/together/${id}" class="${id === board ? 'on' : ''}" aria-selected="${id === board}">${icon(ic)}${n}</a>`).join('')}<a href="${(window.__lang || 'ko') !== 'ko' ? '/en/blog/' : '/blog/'}">${icon('article')}블로그</a></nav>
@@ -73,10 +73,10 @@ async function load(main, board, icon) {
   let data;
   const act = ACT_BOARDS.includes(board) ? tgAct.get() : '';
   try { const r = await fetch(`/api/posts?board=${board}${act ? `&act=${act}` : ''}&lang=${window.__lang || 'ko'}`); if (!r.ok) throw 0; data = await r.json(); }
-  catch { box.innerHTML = '<p class="tg-empty">게시판을 준비하고 있습니다. 제보는 조금만 기다려 주세요.</p>'; return; }
+  catch { box.innerHTML = '<p class="tg-empty">게시판을 준비하고 있습니다. 제보는 조금만 기다려 주십시오.</p>'; return; }
   const posts = data.posts || [];
   if (data.acts) { const bar = main.querySelector('.tg-actbar'); if (bar) { bar.innerHTML = actChips(act, data.acts, icon); bar.querySelectorAll('[data-tact]').forEach(b => b.onclick = () => { tgAct.set(b.dataset.tact); load(main, board, icon); }); } }
-  if (!posts.length) { box.innerHTML = `<p class="tg-empty">${act ? `${esc(actName(act))} 글은 아직 없습니다. 첫 글을 남겨 주세요.` : EMPTY[board] || EMPTY.free}</p>`; return; }
+  if (!posts.length) { box.innerHTML = `<p class="tg-empty">${act ? `${esc(actName(act))} 글은 아직 없습니다. 첫 글을 남겨 주십시오.` : EMPTY[board] || EMPTY.free}</p>`; return; }
   rowsInto(box, posts, icon, p => showPost(main, p, board, icon));
 }
 // 글 목록 줄(게시판·장소 후기 공용)
@@ -126,11 +126,11 @@ export function showPost(main, p, board, icon, { onBack = null } = {}) {
     // 12-10: 기계 번역(Workers AI). 번역 뒤에는 원문·번역을 오가는 단추로 바뀐다
     try {
       const r = await fetch(`/api/translate?id=${id}&lang=${window.__lang || 'ko'}`);
-      if (!r.ok) { const j = await r.json().catch(() => ({})); throw (r.status === 429 ? '오늘 번역 한도를 다 썼습니다. 내일 다시 눌러 주세요' : r.status === 503 ? '번역을 준비하고 있어요' : '번역하지 못했습니다. 잠시 뒤 다시 눌러 주세요'); }
+      if (!r.ok) { const j = await r.json().catch(() => ({})); throw (r.status === 429 ? '오늘 번역 한도를 다 썼습니다. 내일 다시 눌러 주십시오' : r.status === 503 ? '번역을 준비하고 있습니다' : '번역하지 못했습니다. 잠시 뒤 다시 눌러 주십시오'); }
       const j = await r.json(); const tx = j.text; put(tx);
       b.__tx = tx; b.__on = true; b.disabled = false; b.lastChild.textContent = '원문 보기';
       b.insertAdjacentHTML('afterend', '<small class="tg-mt">기계 번역</small>');
-    } catch (m) { b.disabled = false; b.lastChild.textContent = typeof m === 'string' ? m : '번역하지 못했습니다. 잠시 뒤 다시 눌러 주세요'; }
+    } catch (m) { b.disabled = false; b.lastChild.textContent = typeof m === 'string' ? m : '번역하지 못했습니다. 잠시 뒤 다시 눌러 주십시오'; }
   });
   el.querySelector('[data-rep]')?.addEventListener('click', async e => { e.currentTarget.disabled = true; await fetch(`/api/posts/${id}/report`, { method: 'POST' }).catch(() => {}); e.currentTarget.textContent = '신고됨'; });
   el.querySelector('[data-del]')?.addEventListener('click', async () => {
@@ -148,11 +148,11 @@ async function openForm(main, { kind, board, icon, place: givenPlace, act: given
   const f = document.createElement('form'); f.className = 'tg-form panel';
   f.innerHTML = `<h2>${photoMode ? '사진 보내기' : tip ? '제보하기' : `글쓰기 · ${(BOARDS.find(b => b[0] === board) || BOARDS[1])[1]}`}</h2>
     ${photoMode ? '<p class="tg-note">직접 찍은 사진을 보내 주시면 확인 후 이 포인트 사진으로 이름과 함께 실립니다.</p>' : tip ? '<p class="tg-note">운영자에게만 전달되고 게시판에는 올라가지 않습니다.</p>' : ''}
-    ${photoMode ? '' : `<textarea name="body" rows="5" required maxlength="4000" placeholder="${tip ? '하고 싶은 말을 편하게 적어 주세요' : HINT[board] || HINT.free}"></textarea>`}
+    ${photoMode ? '' : `<textarea name="body" rows="5" required maxlength="4000" placeholder="${tip ? '하고 싶은 말을 편하게 적어 주십시오' : HINT[board] || HINT.free}"></textarea>`}
     ${!tip && ACT_BOARDS.includes(board) ? `<div class="tg-actpick"><span>종목 (안 고르면 잡담)</span>${ACTIVITIES.map(a => `<button type="button" data-pact="${a.id}">${esc(a.short)}</button>`).join('')}</div>` : ''}
     <label class="tg-file${photoMode ? ' big' : ''}">${icon('image')}<span>${photoMode ? '사진 고르기 (여러 장 가능)' : `사진 ${tip ? '(여러 장 가능)' : '(선택)'}`}</span><input type="file" name="photo" accept="image/*" ${tip ? 'multiple' : ''}></label>
     ${photoMode ? '<input name="credit" maxlength="30" placeholder="사진에 표시할 이름 (비우면 \'방문자\')"><input name="caption" maxlength="80" placeholder="어떤 장면인지 한 줄 (선택)">' : ''}
-    <label class="tg-consent" hidden><input type="checkbox" name="consent"> 제가 찍은 사진이고, GONOGO에 이름과 함께 게시하는 데 동의해요. 언제든 내려달라고 할 수 있어요.</label>
+    <label class="tg-consent" hidden><input type="checkbox" name="consent"> 제가 찍은 사진이고, GONOGO에 이름과 함께 게시하는 데 동의합니다. 언제든 내려달라고 할 수 있습니다.</label>
     ${!tip && user ? `<p class="tg-note">${esc(user.nick || '손님')}(으)로 올립니다</p>${user.nick ? '' : '<p class="tg-note"><a href="#/settings">닉네임 정하기</a></p>'}` : `<details class="tg-more"><summary>${tip ? '답장 받을 연락처 (선택)' : '닉네임·비밀번호 (선택)'}</summary>
       ${tip ? '<input name="contact" maxlength="120" placeholder="이메일 등. 비워 두어도 됩니다">' : '<input name="nick" maxlength="20" placeholder="닉네임 (비우면 손님)"><input name="pw" type="password" maxlength="40" placeholder="비밀번호 (글 지우기·닉네임 지키기용)">'}</details>`}
     <div class="tg-ts"></div>
@@ -191,9 +191,9 @@ async function openForm(main, { kind, board, icon, place: givenPlace, act: given
   f.onsubmit = async e => {
     e.preventDefault();
     const msg = f.querySelector('.tg-msg'), btn = f.querySelector('[type=submit]');
-    if (photoMode && !file.files.length) { msg.textContent = '보낼 사진을 골라 주세요.'; return; }
-    if (photoMode && !place) { msg.textContent = '어느 포인트 사진인지 알 수 없어요. 포인트 화면에서 다시 열어 주세요.'; return; }
-    if (file.files.length && !f.consent.checked) { msg.textContent = '사진을 올리려면 동의에 체크해 주세요.'; return; }
+    if (photoMode && !file.files.length) { msg.textContent = '보낼 사진을 골라 주십시오.'; return; }
+    if (photoMode && !place) { msg.textContent = '어느 포인트 사진인지 알 수 없습니다. 포인트 화면에서 다시 열어 주십시오.'; return; }
+    if (file.files.length && !f.consent.checked) { msg.textContent = '사진을 올리려면 동의에 체크해 주십시오.'; return; }
     btn.disabled = true; msg.textContent = '보내는 중…';
     try {
       const token = await tsToken(f.querySelector('.tg-ts'));
@@ -205,7 +205,7 @@ async function openForm(main, { kind, board, icon, place: givenPlace, act: given
       const j = await r.json().catch(() => ({}));
       if (!r.ok) throw new Error(j.error || '보내지 못했습니다');
       if (!tip && j.id) { try { const L = JSON.parse(localStorage.getItem('ac:myposts') || '[]'); L.push(j.id); localStorage.setItem('ac:myposts', JSON.stringify(L.slice(-200))); } catch { /* */ } }   // 내 활동(12-11): 이 기기에서 쓴 글
-      msg.textContent = photoMode ? '고맙습니다! 확인 후 이 포인트 사진으로 실립니다.' : tip ? '고맙습니다! 운영자에게 전달됐어요.' : '올렸어요.';
+      msg.textContent = photoMode ? '고맙습니다! 확인 후 이 포인트 사진으로 실립니다.' : tip ? '고맙습니다! 운영자에게 전달됐습니다.' : '올렸습니다.';
       if (onDone) { setTimeout(() => { f.remove(); onDone(); }, 900); return; }
       setTimeout(() => { f.remove(); if (!tip) location.hash = `#/together/${board}`; }, 900);
       if (!tip) setTimeout(() => window.dispatchEvent(new HashChangeEvent('hashchange')), 950);
@@ -218,7 +218,7 @@ export function renderRules(main) {
     <h2>이용 규칙</h2>
     <ul><li>글은 쓴 사람이 책임집니다. 광고·욕설·남을 해치는 글은 지웁니다.</li>
     <li>신고가 들어온 글은 먼저 숨기고 운영자가 확인합니다.</li>
-    <li>사진은 직접 찍은 것만 올려 주세요. 저작권은 찍은 분에게 있고, GONOGO는 사이트에 보여 주는 권리만 받습니다. 내려달라고 하시면 바로 내립니다.</li>
+    <li>사진은 직접 찍은 것만 올려 주십시오. 저작권은 찍은 분에게 있고, GONOGO는 사이트에 보여 주는 권리만 받습니다. 내려달라고 하시면 바로 내립니다.</li>
     <li>다른 사람 얼굴이 알아볼 수 있게 나온 사진은 올리지 않거나 흐리게 처리합니다.</li>
     <li>기록과 의견은 그날 그 사람의 경험입니다. 오늘 상황은 다를 수 있으니 안전 판단의 단독 근거로 쓰지 마십시오.</li></ul>
     <h2>개인정보 처리방침</h2>
@@ -252,7 +252,7 @@ export function mountReviews(host, p, { icon, nearIds = [], regionIds = [], afte
       if (!posts.length && regionIds.length) { posts = await get(regionIds.slice(0, 60)); scope = 'region'; }
     } catch { list.innerHTML = '<p class="tg-empty">후기를 준비하고 있습니다.</p>'; return; }
     if (!sec.isConnected) return;
-    if (!posts.length) { list.innerHTML = '<p class="tg-empty">아직 후기가 없습니다. 다녀오셨다면 첫 후기를 남겨 주세요.</p>'; return; }
+    if (!posts.length) { list.innerHTML = '<p class="tg-empty">아직 후기가 없습니다. 다녀오셨다면 첫 후기를 남겨 주십시오.</p>'; return; }
     const note = scope === 'near' ? '<p class="rv-scope">이 장소 후기는 아직 없어 가까운 곳(30km 안) 후기를 보여 드립니다.</p>' : scope === 'region' ? '<p class="rv-scope">이 장소 후기는 아직 없어 같은 지역 후기를 보여 드립니다.</p>' : '';
     list.innerHTML = `${note}<div class="rv-rows"></div>${posts.length > all ? `<button type="button" class="linkish rv-more" data-rvmore>후기 ${posts.length - all}개 더 보기</button>` : ''}`;
     rowsInto(list.querySelector('.rv-rows'), posts.slice(0, all), icon, post => showPost(sec, post, 'trip', icon, { onBack: draw }), { place: !!scope });

@@ -75,7 +75,7 @@ export function mountBell() {
 let panelTab = 'inbox';
 export async function openPanel(tab) {
   const m = await me();
-  if (!m.user) { window.__openLogin?.('알림을 받고 받은 알림을 보려면 로그인해 주세요.'); return; }
+  if (!m.user) { window.__openLogin?.('알림을 받고 받은 알림을 보려면 로그인해 주십시오.'); return; }
   if (tab) panelTab = tab;
   { const old = document.querySelector('.al-wrap'); if (old) { old.remove(); document.body.classList.remove('al-open'); unlockScroll(); } }
   const w = document.createElement('div'); w.className = 'al-wrap';
@@ -191,10 +191,10 @@ function previewBeforeLogin(p, act) {
   const w = document.createElement('div'); w.className = 'login-pop al-pop';
   const name = p.name || nameOf(p.id), d = new Date(), d2 = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 2);
   w.innerHTML = `<div class="al-sheet al-pre" role="dialog" aria-modal="true" aria-label="${T('알림 미리 보기')}">
-    <header><div><h3>${T('이런 알림이 와요')}</h3><small data-noi18n>${esc(name)}</small></div><button type="button" class="icon-btn" data-x aria-label="${T('닫기')}">${ico('x')}</button></header>
+    <header><div><h3>${T('이런 알림이 옵니다')}</h3><small data-noi18n>${esc(name)}</small></div><button type="button" class="icon-btn" data-x aria-label="${T('닫기')}">${ico('x')}</button></header>
     <p class="al-lede">${T('받을 판정·기간·요일을 정해 두면 그날이 오기 전에 알려 드립니다.')}</p>
     <div class="al-demo"><span class="al-demo-ic">${ico('bell-ringing')}</span><span><b data-noi18n>${esc(name)}</b><span>${d2.getMonth() + 1}/${d2.getDate()} ${T(LV[0])} · ${T('06~11시')}</span><small>GONOGO · ${T('오늘 아침 7시')}</small></span></div>
-    <ul class="al-pre-l"><li>${ico('check')}${T('적기·가능처럼 받고 싶은 판정만 골라요')}</li><li>${ico('check')}${T('앞으로 7일, 또는 여행 날짜만 골라요')}</li><li>${ico('check')}${T('좋은 날이 이어지면 처음 한 번만 와요')}</li><li>${ico('check')}${T('일주일에 한 번 주말 브리핑도 받을 수 있어요')}</li></ul>
+    <ul class="al-pre-l"><li>${ico('check')}${T('적기·가능처럼 받고 싶은 판정만 고릅니다')}</li><li>${ico('check')}${T('앞으로 7일, 또는 여행 날짜만 고릅니다')}</li><li>${ico('check')}${T('좋은 날이 이어지면 처음 한 번만 옵니다')}</li><li>${ico('check')}${T('일주일에 한 번 주말 브리핑도 받을 수 있습니다')}</li></ul>
     <footer><button type="button" class="go" data-login>${T('로그인하고 알림 걸기')}</button></footer>
     <small class="al-pre-n">${T('구글 계정으로 1초면 됩니다. 메일 주소는 알림과 계정에만 씁니다.')}</small></div>`;
   document.body.appendChild(w); lockScroll();
@@ -260,7 +260,7 @@ export async function openSheet(p, act, a = null) {
       const d = new Date(base.getFullYear(), base.getMonth(), base.getDate() + i), x = days7?.[i], on = st.sel.includes(i);
       return `<button type="button" class="al-gd${on ? ' on' : ''}" data-i="${i}" aria-pressed="${on}"><small>${i === 0 ? T('오늘') : T(WD[d.getDay()])}</small><b>${d.getDate()}</b><span class="al-c" data-l="${x ? x.level : ''}"><i></i></span></button>`;
     }).join('');
-    $('[data-anote]').textContent = !st.sel.length ? T('날짜를 누르거나, 누른 채 끌어서 여러 날을 고르세요.') : contig() ? T(`오늘부터 ${st.sel.length}일 · 날짜가 지나도 매일 앞으로 ${st.sel.length}일을 계속 봅니다`) : T(`고른 ${st.sel.length}일에만 알려 드립니다`);
+    $('[data-anote]').textContent = !st.sel.length ? T('날짜를 누르거나, 누른 채 끌어서 여러 날을 고르십시오.') : contig() ? T(`오늘부터 ${st.sel.length}일 · 날짜가 지나도 매일 앞으로 ${st.sel.length}일을 계속 봅니다`) : T(`고른 ${st.sel.length}일에만 알려 드립니다`);
   };
   { const g = $('[data-pick]'); let drag = null;
     const apply = i => { const lo = Math.min(drag.start, i), hi = Math.max(drag.start, i), set = new Set(drag.base);
@@ -292,7 +292,7 @@ export async function openSheet(p, act, a = null) {
     g.innerHTML = L.map((d, i) => { const dt = new Date(`${d}T00:00`), x = days7?.find(y => ymd(keyDate(y.key)) === d), on = st.picks.includes(d), past = d < today;
       return `<button type="button" class="al-gd${on ? ' on' : ''}" data-d="${d}" data-i="${i}" aria-pressed="${on}"${past ? ' disabled' : ''}><small>${st.cal === 'trip' ? T(`${i + 1}일차`) : i === 0 ? T('오늘') : T(WD[dt.getDay()])}</small><b>${st.cal === 'trip' || dt.getDate() === 1 || i === 0 ? `${dt.getMonth() + 1}/${dt.getDate()}` : dt.getDate()}</b><span class="al-c" data-l="${x ? x.level : ''}"><i></i></span></button>`; }).join('');
     const n = st.picks.filter(d => d >= today).length, far = st.picks.filter(d => d > addDays(today, 6)).length;
-    $('[data-dnote]').textContent = n ? `${T(`${n}일 골랐습니다`)}${far ? ` · ${T('7일보다 먼 날은 7일 안으로 들어오면 알려 드립니다.')}` : ''}` : T('날짜를 누르거나, 누른 채 끌어서 여러 날을 고르세요.');
+    $('[data-dnote]').textContent = n ? `${T(`${n}일 골랐습니다`)}${far ? ` · ${T('7일보다 먼 날은 7일 안으로 들어오면 알려 드립니다.')}` : ''}` : T('날짜를 누르거나, 누른 채 끌어서 여러 날을 고르십시오.');
   };
   { const g = $('[data-grid]'); let drag = null;
     const apply = i => { const L = gridDays(), lo = Math.min(drag.start, i), hi = Math.max(drag.start, i), set = new Set(drag.base);
@@ -319,10 +319,10 @@ export async function openSheet(p, act, a = null) {
     await myAlerts(true); dispatchEvent(new Event('gonogo:alerts')); toast('알림을 풀었습니다'); close();
   });
   $('[data-save]').onclick = async e => {
-    if (!st.lv.length) { toast('알림 받을 판정을 하나 이상 골라 주세요'); return; }
+    if (!st.lv.length) { toast('알림 받을 판정을 하나 이상 골라 주십시오'); return; }
     const picks = st.picks.filter(d => d >= today);
-    if (st.dates && !picks.length) { toast('알림 받을 날짜를 골라 주세요'); return; }
-    if (!st.dates && !st.sel.length) { toast('알림 받을 날짜를 골라 주세요'); return; }
+    if (st.dates && !picks.length) { toast('알림 받을 날짜를 골라 주십시오'); return; }
+    if (!st.dates && !st.sel.length) { toast('알림 받을 날짜를 골라 주십시오'); return; }
     const per = st.dates ? { dates: picks, after_end: st.after } : contig() ? { ahead: st.sel.length } : { dates: st.sel.map(i => addDays(today, i)), after_end: 'stop' };
     const btn = e.currentTarget; btn.disabled = true;
     try {

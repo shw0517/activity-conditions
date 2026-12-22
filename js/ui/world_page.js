@@ -73,7 +73,7 @@ ${p.l ? `<p class="wlead">${esc(p.l)}</p>` : ''}</div>
 ${ms.size && ms.size < 12 ? `<h2>좋은 달</h2><div class="mm">${Array.from({ length: 12 }, (_, i) => `<span class="${ms.has(i + 1) ? 'on' : ''}${i + 1 === mon ? ' now' : ''}">${i + 1}</span>`).join('')}</div>` : ms.size === 12 ? '<h2>좋은 달</h2><p class="note">일 년 내내 좋은 곳</p>' : ''}
 ${rows.length ? `<h2>알아 둘 것</h2><dl>${rows.map(r => `<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>` : ''}
 ${facts.length ? `<h2>이야기</h2><ul class="fx">${facts.filter(x => x.f && x.f !== p.l).map(x => `<li>${esc(x.f)}${x.u ? ` <a class="src" href="${esc(x.u)}" target="_blank" rel="noopener nofollow">출처</a>` : ''}</li>`).join('')}</ul>` : ''}
-${p.ac?.st === 'closed' ? `<p class="note">지금 갈 수 없어요. ${esc(p.ac.why || '')}</p>` : ''}</section>`;
+${p.ac?.st === 'closed' ? `<p class="note">지금 갈 수 없습니다. ${esc(p.ac.why || '')}</p>` : ''}</section>`;
 
   // ── 판정 한 줄(맨 위, 누구에게나)
   W.judgePlace(p).then(j => { const b = pg.querySelector('[data-j]'); if (!b || !j) return; b.innerHTML = `${j.level ? `<b class="lvb" style="background:${W.LV_COLOR[j.level]}">${j.level}</b>` : ''}<b class="t">${esc(W.dateLabel(j.date))} ${esc(j.text)}</b>${j.facts ? `<small>${esc(j.facts)}${j.why ? ` · ${esc(j.why)}` : ''}</small>` : ''}`; }).catch(() => {});
@@ -83,9 +83,9 @@ ${p.ac?.st === 'closed' ? `<p class="note">지금 갈 수 없어요. ${esc(p.ac.
   async function fillWeather() {
     if (wDone) return; wDone = true;
     const box = pg.querySelector('[data-p="b"]');
-    if (p.lat == null) { box.innerHTML = '<section><p class="note">정확한 위치를 확인하는 중이라 날씨 판정은 아직이에요. 위치가 확인되면 여기에 날짜별 판정이 떠요.</p></section>'; return; }
+    if (p.lat == null) { box.innerHTML = '<section><p class="note">정확한 위치를 확인하는 중이라 날씨 판정은 아직입니다. 위치가 확인되면 여기에 날짜별 판정이 뜹니다.</p></section>'; return; }
     box.innerHTML = '<section><p class="note">날씨 불러오는 중…</p></section>';
-    const fc = await W.forecast(p.lat, p.lon); if (!fc?.daily) { box.innerHTML = '<section><p class="note">날씨를 못 불러왔어요.</p></section>'; return; }
+    const fc = await W.forecast(p.lat, p.lon); if (!fc?.daily) { box.innerHTML = '<section><p class="note">날씨를 못 불러왔습니다.</p></section>'; return; }
     const days = fc.daily.time.slice(3);   // 앞 3일은 지난 날(폭포 판정용)
     const js = await Promise.all(days.map(d => W.judgePlace(p, d).catch(() => null)));
     let sel = days.includes(W.tripDate()) ? W.tripDate() : days[0];
@@ -114,10 +114,10 @@ ${ctx.onJudge ? `<button type="button" class="old">${esc(ctx.onJudge.label)} 판
   near = p.lat != null ? near.filter(x => d2(x) != null && d2(x) < 50).sort((a, b) => d2(a) - d2(b)) : near.filter(x => (x.sg || x.tz) && (x.sg || x.tz) === (p.sg || p.tz));
   near = near.slice(0, 9);
   pg.querySelector('[data-p="c"]').innerHTML = `<section><h2>지도·길찾기</h2><div class="lk"><a href="${gdir}" target="_blank" rel="noopener">구글 지도 길찾기</a><a href="${gmap}" target="_blank" rel="noopener">구글 지도에서 보기</a><a href="${nmap}" target="_blank" rel="noopener">네이버 지도</a>${p.of ? `<a href="${esc(p.of)}" target="_blank" rel="noopener nofollow">공식 사이트</a>` : ''}</div>
-<p class="note">${p.lat != null ? `좌표 ${p.lat}, ${p.lon}` : '정확한 위치가 아직 없어요 — 지도 앱에서 이름으로 찾아 주세요'} · ${esc(ctx.cName)} ${esc(zz[2])}${p.sg || p.tz ? ` · ${esc(p.sg || p.tz)}` : ''}</p>
+<p class="note">${p.lat != null ? `좌표 ${p.lat}, ${p.lon}` : '정확한 위치가 아직 없습니다 — 지도 앱에서 이름으로 찾아 주십시오'} · ${esc(ctx.cName)} ${esc(zz[2])}${p.sg || p.tz ? ` · ${esc(p.sg || p.tz)}` : ''}</p>
 ${near.length ? `<h2>${p.lat != null ? '근처' : '같은 곳'} 장소</h2><div class="nr">${near.map(x => `<button type="button" data-n="${x.id}"><img loading="lazy" src="${esc(thumb(x.ph[0].u, 330))}" alt=""><span>${esc(disp(x.n))}</span>${d2(x) != null ? `<small>${d2(x) < 1 ? '1km 안' : Math.round(d2(x)) + 'km'}</small>` : ''}</button>`).join('')}</div>` : ''}
 <h2>출처</h2><ul class="fx src">${p.src ? `<li><a href="${esc(p.src)}" target="_blank" rel="noopener nofollow">자료 출처</a></li>` : ''}${ph.map(x => `<li>사진 <a href="${esc(x.pg || x.u)}" target="_blank" rel="noopener nofollow">${esc(x.by || '작가 미상')}</a> · ${esc(x.lic || '')}</li>`).join('')}</ul>
-<p class="note">운영 시간·요금은 자주 바뀌어 싣지 않아요. 가기 전에 공식 사이트나 지도 앱에서 확인해 주세요.${p.ck ? ` 확인일 ${esc(p.ck)}` : ''}</p></section>`;
+<p class="note">운영 시간·요금은 자주 바뀌어 싣지 않습니다. 가기 전에 공식 사이트나 지도 앱에서 확인해 주십시오.${p.ck ? ` 확인일 ${esc(p.ck)}` : ''}</p></section>`;
   pg.querySelectorAll('[data-n]').forEach(b => { b.onclick = () => { const x = ctx.list.find(y => y.id === b.dataset.n); if (x) ctx.onOpen(x); }; });
   pg.scrollTop = 0;
   return pg;

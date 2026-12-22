@@ -229,7 +229,7 @@ function build() {
   pnl = document.createElement('div'); pnl.className = 'wf-p'; pnl.setAttribute('role', 'dialog'); pnl.setAttribute('aria-label', '활동 · 명소 · 풍경 고르기');
   pnl.innerHTML = `<div class="grab"></div><div class="ph"><b>활동 · 명소 · 풍경<small></small></b><button type="button" class="x" aria-label="닫기">✕</button></div>
 <div class="pb"><div class="tools"><button type="button" class="all">전체 선택</button><button type="button" class="none">전체 해제</button></div><div class="tree"></div>
-<label class="multi"><span class="cb"><input type="checkbox"></span>여러 개 펼치기 (끄면 하나를 펼칠 때 나머지는 접혀요)</label></div>
+<label class="multi"><span class="cb"><input type="checkbox"></span>여러 개 펼치기 (끄면 하나를 펼칠 때 나머지는 접힙니다)</label></div>
 <div class="pf"><button type="button" class="rs">처음으로</button><button type="button" class="go">결과 보기</button></div>`;
   document.body.append(scrim, pnl);
   scrim.onclick = () => close(); pnl.querySelector('.x').onclick = () => close(); pnl.querySelector('.go').onclick = () => close();

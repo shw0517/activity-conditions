@@ -17,7 +17,7 @@ export const loadMedia = () => (P ||= Promise.all([fetch(`data/placemedia.json?v
 // 사진 보내기 권유: 사진이 없으면 빈 칸 대신 '첫 사진을 보내 주세요', 있으면 작게 '더 좋은 사진 있으세요?'(같이 채워 가는 지도)
 export const askHtml = m => (m?.photos?.length
   ? `<button type="button" class="pm-ask-link" data-ask><i class="ph ph-camera-plus" aria-hidden="true"></i>더 좋은 사진 있으세요?</button>`
-  : `<div class="pm-ask"><i class="ph ph-camera-plus" aria-hidden="true"></i><p><b>아직 이 포인트 사진이 없습니다.</b><span>다녀오셨다면 첫 사진을 보내 주세요.</span></p><button type="button" class="pm-ask-btn" data-ask>사진 보내기</button></div>`);
+  : `<div class="pm-ask"><i class="ph ph-camera-plus" aria-hidden="true"></i><p><b>아직 이 포인트 사진이 없습니다.</b><span>다녀오셨다면 첫 사진을 보내 주십시오.</span></p><button type="button" class="pm-ask-btn" data-ask>사진 보내기</button></div>`);
 export function wireAsk(root, pid) { root.querySelectorAll('[data-ask]').forEach(b => { b.onclick = e => { e.stopPropagation(); window.__sendPhoto?.(pid); }; }); }
 export const addMedia = async (id, photos, extra = {}) => { const pm = await loadMedia(); if ((photos?.length || extra.card) && !pm[id]) pm[id] = { photos: photos || [], ...extra }; };   /* extra: 새 지도 장소의 꼬리표(tags)·한 줄(card)·알아 둘 것(highlights) — 예전 장소처럼 카드에 나오게(12-20) */   /* 새 자료(world) 장소 사진을 기존 카드에 넣기(12-20) */
 export const mediaOf = async id => {

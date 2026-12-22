@@ -97,7 +97,7 @@ export async function advisoryHtml(p) {
     out.push(band('amb', 'warning', '여러 나라 정부의 여행경보가 있는 곳',
       `${refRows(hi)}${whose}`));
   }
-  if (!pp && !chosen()) out.push(`<p class="adv-ask">${icon('identification-card')}<span>여권 국가를 고르면 그 나라 정부 기준으로 보여 드려요</span><button type="button" class="linkish" data-pass>고르기</button></p>`);
+  if (!pp && !chosen()) out.push(`<p class="adv-ask">${icon('identification-card')}<span>여권 국가를 고르면 그 나라 정부 기준으로 보여 드립니다</span><button type="button" class="linkish" data-pass>고르기</button></p>`);
   return out.length ? `<div class="adv-wrap">${out.join('')}</div>` : '';
 }
 
@@ -123,10 +123,10 @@ export function openPassport() {
   const opts = ALL.map(cc => [cc, cname(cc)]).sort((a, b) => a[1].localeCompare(b[1], lang()));
   const el = document.createElement('div'); el.className = 'pass-pop'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', '여권 국가 고르기');
   el.innerHTML = `<div class="pass-card"><button type="button" class="pass-x" aria-label="닫기">${icon('x')}</button>
-    <h3>어느 나라 여권 기준으로 볼까요?</h3><p>그 나라 정부가 낸 여행경보를 보여 드려요. 이 기기에 저장됩니다.</p>
+    <h3>어느 나라 여권 기준으로 볼까요?</h3><p>그 나라 정부가 낸 여행경보를 보여 드립니다. 이 기기에 저장됩니다.</p>
     <div class="pass-chips">${top.map(cc => `<button type="button" data-cc="${cc}" class="${cur === cc ? 'on' : ''}">${esc(cname(cc))}</button>`).join('')}</div>
     <label class="pass-sel"><span>다른 나라·지역</span><select data-noi18n><option value="">${esc((window.__tr || (x => x))('고르기'))}</option>${opts.map(([cc, n]) => `<option value="${cc}" ${cur === cc && !top.includes(cc) ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></label>
-    <small>공식 경보를 내는 정부(한국·미국·영국·일본·캐나다·독일)는 그 경보를, 그 밖의 나라는 '공개 경보 없음'과 다른 나라 기준을 보여 드려요. 퀴라소·홍콩 같은 지역은 해당 여권 국가로 이어집니다.</small></div>`;
+    <small>공식 경보를 내는 정부(한국·미국·영국·일본·캐나다·독일)는 그 경보를, 그 밖의 나라는 '공개 경보 없음'과 다른 나라 기준을 보여 드립니다. 퀴라소·홍콩 같은 지역은 해당 여권 국가로 이어집니다.</small></div>`;
   const close = () => el.remove();
   el.onclick = e => { if (e.target === el) close(); };
   el.querySelector('.pass-x').onclick = close;

@@ -1,0 +1,67 @@
+/* 최종본 3판 · 모양 정리 (2026-12-22)
+   styles.css 바로 다음에 읽는다. 규칙은 DESIGN.md 3번(모서리): 정보 칩·꼬리표 6, 단추·세그 8, 토스트 10, 검색칸 12.
+   동그라미여야 하는 것(점, 아바타, 원형 아이콘 단추, 켜고 끄기 손잡이, 스피너, 지도 핀 번호, 알림 숫자 딱지)은 건드리지 않는다.
+   styles.css 뒤쪽에서 이미 각지게 고친 선택자(.badge .seg .mp .dock-fab …)는 여기서 다시 쓰지 않는다. */
+
+/* ── 1. 정보 칩·꼬리표 = 6 ── */
+.skel span,
+.planned span,
+.soon,
+.book .pick span,
+.kinds span,
+#gguide .sec-title small,
+.rules .tag,
+.h2-acts button .cnt,
+.tg-act,
+.like-pill,
+.al-v,
+.a7d .ar-tag,
+.we .dtn,
+.pp-card { border-radius: 6px; }
+
+/* ── 2. 단추 = 8 ── */
+.tools > button,
+.panes button,
+.panes a,
+.h2-acts button,
+.fab[data-terrain],
+.ez-toggle button,
+.pm-hl .pm-sec summary,
+.hs-t > .hs-nav summary, .d-meta .hs-nav summary,
+.cpop button,
+.pass-chips button,
+.rv-want,
+.ac-sec h2 .ac-logout,
+.ac-google, .tg-google,
+.tg-back,
+.tg-endnav button,
+.tg-actpick button,
+.s5m-trips button { border-radius: 8px; }
+
+/* ── 3. js 가 넣는 스타일(문서 뒤쪽에 붙으므로 :root 로 한 단계 올려 덮는다) ── */
+:root .we .chips button,
+:root .wf-chip { border-radius: 6px; }
+:root .we .s5b,
+:root .we-rail .rf,
+:root .we-tos5 button,
+:root :is(.we, .s5-where) .calp .qk button,
+:root .wl .fold,
+:root .wl .zoom,
+:root .wl .pc .lk a,
+:root .wpg .lk a { border-radius: 8px; }
+
+/* ── 4. 사진 위 꼬리표 = 어두운 바탕 각진 칸 (#000c · 흰 글 · 6 · 12px 이상) ── */
+:root .we-rail .im em,
+:root .wl .rail .ti em,
+:root .wl .rail .ti u,
+:root .wl .pc .pn,
+:root .wpg .gal figcaption,
+:root .wpg .gal .pn,
+:root .wl .hero .hpl { border-radius: 6px; background: #000c; color: #fff; font-size: 12px; }
+/* 날씨 판정 꼬리표: 판정 색은 js 가 바탕색으로 넣는다 → 왼쪽 4px 띠로만 남기고 나머지는 어두운 칸 */
+:root .wl .rail .ti .jb {
+  border-radius: 6px; color: #fff; font-size: 12px; padding: 0 6px 0 10px;
+  background-image: linear-gradient(#000c, #000c) !important;
+  background-repeat: no-repeat !important; background-position: 4px 0 !important; background-size: 100% 100% !important;
+}
+:root .wl .rail .ti .jb.jb-in { background: #000c !important; color: #fff; padding: 0 6px; }

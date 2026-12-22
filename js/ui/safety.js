@@ -61,7 +61,7 @@ const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } ca
 // 자리만 먼저(목록·지도는 wireSafety 가 채운다)
 export function safetyShell(p) {
   if (!p?.id || p.lat == null || String(p.id).startsWith('pt:')) return '';
-  return `<section class="panel safety" id="safety" data-safety="${esc(p.id)}"><div class="panel-h"><h2>${icon('first-aid-kit')}안전 묶음</h2><small>떠나기 전에 저장해 두세요</small></div><div class="sf-body"><p class="sf-wait">불러오는 중…</p></div></section>`;
+  return `<section class="panel safety" id="safety" data-safety="${esc(p.id)}"><div class="panel-h"><h2>${icon('first-aid-kit')}안전 묶음</h2><small>떠나기 전에 저장해 두십시오</small></div><div class="sf-body"><p class="sf-wait">불러오는 중…</p></div></section>`;
 }
 
 // 챔버 운영 상태: 무엇을 확인했는지 말로(12-10 피드백: '확인 안 됨'만으로는 뭘 못 했는지 모름)
@@ -109,7 +109,7 @@ function facRow(f, no, a) {
       <p class="sf-n"><b>${esc(nm)}</b></p>
       <p class="sf-d">${f.km >= 50 ? `<span class="sf-kmbig"><span>직선 ${kmTxt(f.km)}</span> · <span>먼 거리</span></span>` : `<span>직선 ${kmTxt(f.km)}</span>`}${f.city ? ` · <span>${esc(f.city)}</span>` : ''}${f.country && f.country !== a?.country ? ` · ${esc(f.country)}` : ''}</p>
       ${f.addr && !addrLocal ? `<p class="sf-a" data-noi18n>${esc(f.addr)}</p>` : ''}
-      ${loc || addrLocal ? `<div class="sf-loc"><small>현지어 · 현지인에게 보여 주세요</small>${loc ? `<span lang="" data-noi18n>${esc(loc)}</span>` : ''}${addrLocal ? `<span lang="" data-noi18n>${esc(f.addr)}</span>` : ''}</div>` : ''}
+      ${loc || addrLocal ? `<div class="sf-loc"><small>현지어 · 현지인에게 보여 주십시오</small>${loc ? `<span lang="" data-noi18n>${esc(loc)}</span>` : ''}${addrLocal ? `<span lang="" data-noi18n>${esc(f.addr)}</span>` : ''}</div>` : ''}
       ${f.tel ? `<div class="sf-b">${tel(f.tel)}</div>` : ''}
       ${extraTel.length ? `<div class="sf-b2">${extraTel.join('')}</div>` : ''}
       ${tags.length ? `<p class="sf-tags">${tags.join('<i>·</i>')}</p>` : ''}
@@ -195,18 +195,18 @@ export async function wireSafety(sec, p, a, { dark } = {}) {
     for (const t of order) {
       if (t === 'hos' && order.includes('er')) continue;
       const g = fac.filter(f => f.t === t || (t === 'er' && f.t === 'hos')); if (!g.length) continue;
-      const head = `<h3 class="sf-h"><i class="sf-dot" style="--c:${SF_T[t].c}"></i>${t === 'ch' ? '가까운 감압챔버' : t === 'er' ? '가까운 응급실·병원' : t === 'hos' ? '가까운 병원' : `가까운 ${SF_T[t].n}`}${t === 'er' ? '<small>가장 가까운 곳 · 응급실 · 큰 병원을 골랐습니다. 다른 병원은 지도를 넓혀 보세요</small>' : ''}</h3>`;
+      const head = `<h3 class="sf-h"><i class="sf-dot" style="--c:${SF_T[t].c}"></i>${t === 'ch' ? '가까운 감압챔버' : t === 'er' ? '가까운 응급실·병원' : t === 'hos' ? '가까운 병원' : `가까운 ${SF_T[t].n}`}${t === 'er' ? '<small>가장 가까운 곳 · 응급실 · 큰 병원을 골랐습니다. 다른 병원은 지도를 넓혀 보십시오</small>' : ''}</h3>`;
       // 처음엔 3곳만, 나머지는 '더 보기'(응급실은 30km 안 최대 6곳까지 들어 있다)
       html += head + `<ol class="sf-fl">${g.slice(0, 3).map(f => facRow(f, f.no, d)).join('')}</ol>` + (g.length > 3 ? `<details class="sf-more"><summary>${g.length - 3}곳 더 보기</summary><ol class="sf-fl">${g.slice(3).map(f => facRow(f, f.no, d)).join('')}</ol></details>` : '');
     }
   }
-  if (d?.ap?.length) html += `<h3 class="sf-h">${icon('airplane-takeoff')}가까운 공항<small>정기편이 있는 공항 · 운항 여부는 항공사에서 확인하세요</small></h3><ol class="sf-fl">${d.ap.map(x => apRow(x, a)).join('')}</ol>`;
+  if (d?.ap?.length) html += `<h3 class="sf-h">${icon('airplane-takeoff')}가까운 공항<small>정기편이 있는 공항 · 운항 여부는 항공사에서 확인하십시오</small></h3><ol class="sf-fl">${d.ap.map(x => apRow(x, a)).join('')}</ol>`;
   if (hand?.travel?.length) html += `<h3 class="sf-h">${icon('clock')}가는 시간</h3><ul class="sf">${hand.travel.map(t => `<li><b>${esc(t.k)}</b><span>${esc(t.v)} ${srcLink(t.src)}</span></li>`).join('')}</ul>`;
   if (diveish) html += `<ul class="sf"><li><b>비행기 타기 전</b><span>무감압 다이빙 1회 뒤 최소 12시간, 여러 번·여러 날이면 최소 18시간 ${srcLink(NOFLY_SRC)}</span><small>감압 다이빙을 했다면 더 길게. 높은 산길(고도)도 같은 이유로 주의</small></li></ul>`;
-  if (hand?.phrases) html += `<details class="sf-ph"><summary>${icon('translate')}현지어 문장 <small>${esc(hand.lang)} · 화면을 보여 주세요</small></summary><ul>${hand.phrases.map(x => `<li><b lang="${esc(hand.langCode || '')}">${esc(x.t)}</b><small>${esc(x.ko)}</small></li>`).join('')}</ul><p class="sf-note">번역은 아직 현지인 확인 전입니다.</p></details>`;
-  if (!em.length && !fac.length) html += '<p class="sf-wait">이 지역은 응급실·긴급 연락처 자료가 아직 없어요. 떠나기 전에 숙소나 여행사에 가까운 병원을 물어 두세요.</p>';
-  else if (!fac.some(f => f.t === 'er' || f.t === 'hos') && order.includes('er')) html += '<p class="sf-wait">600km 안에서 확인된 응급실·병원 자료가 없습니다. 응급이면 현지 긴급번호로 연락하세요.</p>';
-  html += `<p class="sf-note">응급이면 먼저 현지 긴급번호. ${diveish ? '챔버는 가기 전에 전화로 받아 주는지 확인하세요. ' : ''}거리는 직선 거리입니다. 시설 위치: © OpenStreetMap 기여자${diveish ? ', 감압챔버는 출처별 조사' : ''}${d?.ap?.length ? ', 공항은 OurAirports' : ''}.</p>`;
+  if (hand?.phrases) html += `<details class="sf-ph"><summary>${icon('translate')}현지어 문장 <small>${esc(hand.lang)} · 화면을 보여 주십시오</small></summary><ul>${hand.phrases.map(x => `<li><b lang="${esc(hand.langCode || '')}">${esc(x.t)}</b><small>${esc(x.ko)}</small></li>`).join('')}</ul><p class="sf-note">번역은 아직 현지인 확인 전입니다.</p></details>`;
+  if (!em.length && !fac.length) html += '<p class="sf-wait">이 지역은 응급실·긴급 연락처 자료가 아직 없습니다. 떠나기 전에 숙소나 여행사에 가까운 병원을 물어 두십시오.</p>';
+  else if (!fac.some(f => f.t === 'er' || f.t === 'hos') && order.includes('er')) html += '<p class="sf-wait">600km 안에서 확인된 응급실·병원 자료가 없습니다. 응급이면 현지 긴급번호로 연락하십시오.</p>';
+  html += `<p class="sf-note">응급이면 먼저 현지 긴급번호. ${diveish ? '챔버는 가기 전에 전화로 받아 주는지 확인하십시오. ' : ''}거리는 직선 거리입니다. 시설 위치: © OpenStreetMap 기여자${diveish ? ', 감압챔버는 출처별 조사' : ''}${d?.ap?.length ? ', 공항은 OurAirports' : ''}.</p>`;
   body.innerHTML = html;
   passportLine(body);   // 여행경보 기준 여권 · 바꾸기(12-10)
   mountEmbassy(body, p, d);

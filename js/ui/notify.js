@@ -30,7 +30,7 @@ const isOn = id => (LIVE ? liveOn.has(id) : list().includes(id));
 // 12-15 D1(사용자 승인): 큰 단추는 버튼만. 설명 글은 알림 설정 창 맨 위로 옮기고(alerts.js openSheet), 단추엔 마우스를 올리면 보이는 설명(title)으로만 남긴다
 const desc = on => LIVE
   ? (on ? '고른 판정이 되면 알려 드립니다. 누르면 기준을 바꾸거나 끕니다.' : '받을 판정·기간·요일을 정해 두면 그날이 오기 전에 알려 드립니다.')
-  : (on ? '알림 기능이 나오면 이 장소부터 켜 드립니다. 다시 누르면 취소됩니다.' : '준비 중입니다. 원하시면 눌러 두세요.');
+  : (on ? '알림 기능이 나오면 이 장소부터 켜 드립니다. 다시 누르면 취소됩니다.' : '준비 중입니다. 원하시면 눌러 두십시오.');
 const label = on => LIVE
   ? (on ? `${bell(true)}<span><b>알림 켜짐</b></span>` : `${bell(false)}<span><b>이 장소가 갈 만해지면 알림 받기</b></span>`)
   : (on ? `${bell(true)}<span><b>알림 신청됨</b></span>` : `${bell(false)}<span><b>이 장소가 갈 만해지면 알림 받기</b></span>`);

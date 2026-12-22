@@ -38,7 +38,7 @@ export const waveWord = h => WAVE_STEPS.find(s => h <= s[0])[2];
 
 async function getJSON(url) {
   const r = await fetch(url);
-  if (!r.ok) { const e = new Error('자료를 잠시 못 받았어요.'); e.status = r.status; throw e; }
+  if (!r.ok) { const e = new Error('자료를 잠시 못 받았습니다.'); e.status = r.status; throw e; }
   return r.json();
 }
 
@@ -72,7 +72,7 @@ export async function buildField(kind, b0) {
   let vals; const dirs = [];
   if (kind === 'star') {
     const j = await getJSON(`/api/wx?field=cloud&box=${[box.w, box.s, box.e, box.n].map(x => x.toFixed(2)).join(',')}&cols=${cols}&rows=${rows}`);
-    if (!Array.isArray(j.vals) || j.vals.length !== out.length) throw new Error('자료를 잠시 못 받았어요.');
+    if (!Array.isArray(j.vals) || j.vals.length !== out.length) throw new Error('자료를 잠시 못 받았습니다.');
     vals = j.vals;
   } else {
     const M = await seaMap();

@@ -270,7 +270,7 @@ export async function mountLayers(root, { initial, loadPlace, fits, nowAndBest, 
       if (quick !== kind) return;
       fieldNow = f; m.setField(f); m.setOverlay(kind);
       leg = { ...base, notes: [base.note0, '지도를 누르면 그 자리 값이 나옵니다'] };
-    } catch (e) { if (quick !== kind) return; leg = { ...base, notes: [base.note0, e?.status === 503 ? '예보 자료를 준비하고 있어요. 잠시 뒤 다시 계산합니다.' : '자료를 잠시 못 받았어요. 지도를 옮기면 다시 계산합니다.'] }; }
+    } catch (e) { if (quick !== kind) return; leg = { ...base, notes: [base.note0, e?.status === 503 ? '예보 자료를 준비하고 있습니다. 잠시 뒤 다시 계산합니다.' : '자료를 잠시 못 받았습니다. 지도를 옮기면 다시 계산합니다.'] }; }
     busy = false; note.hidden = true; drawLegend(); drawList(); syncField();
   };
 
