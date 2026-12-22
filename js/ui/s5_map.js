@@ -4,13 +4,13 @@
 //  PC: 왼쪽 떠 있는 판(검색 → 제목·여행 날짜 → 종목 → 오늘 좋은 곳 → 최근 본 곳 → 범례) + 판 접기. 점을 누르면 판 자리에 7안 카드
 // 지구본 화면(home.js)의 검색칸·여행 날짜·제목·종목 칩은 새로 만들지 않고 그 요소를 판 안으로 옮긴다(동작·저장·번역은 그대로).
 // '오늘 좋은 곳'은 지금 고른 종목(앞에서 3개까지)마다 4곳만 판정한다(찜 목록 → 마지막으로 본 곳 → 최근 본 곳 → 등록 장소 순).
-import { activityById } from '../activities/index.js?v=20261222100114';
-import { mediaOf } from './placemedia.js?v=20261222100114';
-import { verdictText, VC, quickV } from './a7.js?v=20261222100114';
-import { actsButton, wireActs, picked, easyOn, noneOn } from './world_acts.js?v=20261222100114';
-import { judgePlace, tripDate, dateLabel } from './world_judge.js?v=20261222100114';
-import { pickCands, judgeArg } from './world_cands.js?v=20261222100114';
-import { thumb } from './map.js?v=20261222100114';
+import { activityById } from '../activities/index.js?v=20261222110205';
+import { mediaOf } from './placemedia.js?v=20261222110205';
+import { verdictText, VC, quickV } from './a7.js?v=20261222110205';
+import { actsButton, wireActs, picked, easyOn, noneOn } from './world_acts.js?v=20261222110205';
+import { judgePlace, tripDate, dateLabel } from './world_judge.js?v=20261222110205';
+import { pickCands, judgeArg } from './world_cands.js?v=20261222110205';
+import { thumb } from './map.js?v=20261222110205';
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ico = n => `<i class="ph ph-${n}" aria-hidden="true"></i>`;
@@ -65,7 +65,8 @@ export function mountS5Map(c) {
   // 폰 아래 탭 높이(안전 여백 포함)만큼 판을 띄운다
   function measure() {
     const tb = document.querySelector('body.is-home .tabbar');
-    const tab = !W() && tb ? Math.max(0, Math.round(innerHeight - tb.getBoundingClientRect().top)) : 0;
+    // 12-22 대표: 지도 출처는 아래 탭 바로 위 얇은 띠(20px)에 고정 → 판·지역 판·장소 카드는 그 띠 위에서 움직임
+    const tab = !W() && tb ? Math.max(0, Math.round(innerHeight - tb.getBoundingClientRect().top)) + 20 : 0;
     app.style.setProperty('--s5tab', `${tab}px`); document.documentElement.style.setProperty('--s5tab', `${tab}px`);
     // 12-21 저녁: 살짝 = 손잡이 + 머리('어디 가세요?' + 검색)만, 반 = 그 아래 카드 줄까지(높이는 실제로 재서)
     let pk = PEEK, hf = HALF;

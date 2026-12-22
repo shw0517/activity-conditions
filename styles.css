@@ -6158,7 +6158,7 @@ body:has(.calp:not([hidden])) .dock-fab { visibility: hidden; }   /* 12-22 피�
   .dk-t { display: none !important; }
   body.ws-world .h2[data-state="place"] .dk-t, body.ws-world .h2[data-state="flying"] .dk-t { display: block !important; }
   body.wl-card .ws-t:not(.dk-t) { display: none; }
-  body.ws-world .h2[data-state="place"] .s5p, body.ws-world .h2[data-state="flying"] .s5p { display: flex !important; }
+  body.ws-world:not(.wl-on) .h2[data-state="place"] .s5p, body.ws-world:not(.wl-on) .h2[data-state="flying"] .s5p { display: flex !important; }   /* 12-22: 지역 판이 열려 있으면 검색판은 숨김(카드·지역 판 사이로 비쳐 나오던 것) */
   .s5p.s5-typing { transition: none; border-radius: 12px; }
 }
 @media (max-width: 759px) {
@@ -6258,3 +6258,16 @@ body:has(.calp:not([hidden])) .dock-fab { visibility: hidden; }   /* 12-22 피�
 .res .rq-h .rq-clr, .s5p .s5-where .res .rq-h .rq-clr { all: unset; cursor: pointer; width: auto; padding: 4px 2px; border: 0; font-size: 12px; color: var(--fg-2); text-decoration: underline; text-underline-offset: 2px; }
 /* 12-22 대표 결정(피클 29): 먼 안전 시설(50km 넘음)은 거리를 크게 */
 .sf-d .sf-kmbig { display: inline-block; font-size: 15px; font-weight: 700; color: color-mix(in srgb, #e5484d 75%, var(--fg)); }
+
+/* 12-22 대표(아이폰 사진 3장): 지도 출처·커뮤니티 단추가 아래 판 따라 계속 움직임 + 출처 글이 너무 큼
+   → 출처: 아래 탭 바로 위 20px 띠에 고정, 글은 '© OpenStreetMap 외'(누르면 전체). 판은 띠 위에서 움직임(s5_map.js --s5tab 에 20 더함)
+   → 커뮤니티 단추: 오른쪽 단추 줄(드론·제한구역) 맨 아래 같은 크기로 고정 */
+@media (max-width: 759px) {
+  body.is-home .h2 .maplibregl-ctrl-bottom-right { position: fixed !important; left: 0; right: 0; top: auto; bottom: calc(var(--s5tab, 84px) - 20px) !important; z-index: 49; display: flex !important; justify-content: flex-end; align-items: center; min-height: 20px; margin: 0; padding: 0 12px; box-sizing: border-box; background: var(--bg); border-top: 1px solid var(--line); }
+  body.is-home .h2 .maplibregl-ctrl-bottom-right .maplibregl-ctrl-attrib { margin: 0 !important; padding: 0 !important; background: none !important; border-radius: 0; color: var(--fg3); }
+  body.is-home .h2 .maplibregl-ctrl-attrib:not(.user-open) .maplibregl-ctrl-attrib-inner { display: none !important; }
+  body.is-home .h2 .maplibregl-ctrl-attrib:not(.user-open)::before { content: "© OpenStreetMap 외"; font: 400 12px/20px var(--font); cursor: pointer; }
+  body.is-home .h2 .maplibregl-ctrl-attrib.user-open .maplibregl-ctrl-attrib-inner { display: block !important; white-space: normal; font: 400 12px/1.5 var(--font); padding: 4px 0; text-align: right; }
+  body.is-home .dock-fab { top: calc(env(safe-area-inset-top) + 218px + var(--h2cw, 40px)); bottom: auto !important; right: 12px; width: var(--h2cw, 40px); height: var(--h2cw, 40px); border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); box-shadow: 0 1px 2px rgba(0,0,0,.3); }
+  body.is-home.s5-globe.s5-st-full .dock-fab { display: none; }
+}

@@ -1,7 +1,7 @@
 // 오른쪽 아래 '커뮤니티' 채팅창: 단추를 누르면 게시판이 작은 창으로 뜬다(글 목록 한 줄씩 → 눌러서 글 보기).
 // 접기 · 전체 화면 · 같이 만들기 탭으로 가기. 창 아래 줄에 제보하기·글쓰기.
 // 같이 만들기 탭·장소 카드·상세 화면에서는 단추를 숨긴다.
-import { renderTogether, openWrite } from './together.js?v=20261222100114';
+import { renderTogether, openWrite } from './together.js?v=20261222110205';
 
 export function mountDock(icon, logo = '') {
   const fab = document.createElement('button');
@@ -51,6 +51,7 @@ export function mountDock(icon, logo = '') {
   // 지구본 지도만 본다: 상세의 작은 지도(안전 묶음·현장 지도) 출처 단추까지 피하면 스크롤할 때 단추가 화면 가운데로 튀었다(12-10)
   function place() {
     if (fab.hidden) return;
+    if (innerWidth < 760 && document.body.classList.contains('is-home')) { fab.style.removeProperty('bottom'); return; }   // 12-22 대표 '판 올라갈 때마다 움직임': 폰 지도에선 오른쪽 단추 줄 맨 아래 고정(CSS)
     const fr = fab.getBoundingClientRect(), L = fr.left - 8, R = fr.right + 8;
     const wlOn = innerWidth < 760 && document.body.classList.contains('wl-on');   // 12-22 폰 지역 판: 판 바로 위 오른쪽(CSS 의 다른 자리 규칙보다 앞서게 important)
     const els = [...document.querySelectorAll('.h2-ctl, .tabbar, #h2map .maplibregl-ctrl-bottom-right, .h2-sheet, body > .a7dbar' + (wlOn ? ', .wl' : ''))];   /* 7안 자세히 아래 바 위로 */
