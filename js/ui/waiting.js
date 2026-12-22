@@ -34,7 +34,7 @@ export async function waitingTeaser(box, icon, { compact = false } = {}) {
 // 전체 페이지
 export async function renderWaiting(main, icon) {
   main.innerHTML = `<section class="tg-hero wt-page"><h2>${icon('camera-plus')}사진을 기다리는 곳</h2>
-    <p class="tg-intro">GONOGO는 같이 채워 가는 지도입니다. 아래 포인트는 아직 사진이 한 장도 없습니다. 다녀오셨다면 직접 찍은 사진 한 장만 보내 주세요. 확인 후 이름과 함께 그 포인트의 사진으로 실립니다.</p>
+    <p class="tg-intro">GONOGO는 같이 채워 가는 지도입니다. 아래 포인트는 아직 사진이 한 장도 없습니다. 다녀오셨다면 직접 찍은 사진 한 장만 보내 주십시오. 확인 후 이름과 함께 그 포인트의 사진으로 실립니다.</p>
     <nav class="wt-acts" aria-label="활동"></nav></section><div class="wt-list"><p class="tg-empty">불러오는 중…</p></div>
     <p class="tg-rules"><a href="#/together/rules">이용 규칙 · 개인정보 처리방침</a></p>`;
   const l = await waitingPlaces().catch(() => []);

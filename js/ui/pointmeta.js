@@ -9,7 +9,7 @@ export const TIER = { 2: '업체 정보', 3: '커뮤니티 정보', 4: '제보' 
 export const SRC = {
   official: ['공식', '관리·운영 주체(정부, 관광청, 국립공원, 시설 운영사)가 직접 안내한 장소입니다.'],
   guide: ['안내 자료', '협회 목록, 가이드북, 위키백과, 예약·투어 업체, 언론처럼 제3자가 정리한 자료에 나온 장소입니다.'],
-  community: ['커뮤니티', '블로그·여행기·포럼 같은 개인 글에 나온 장소입니다. 출발 전 다시 확인해 주세요.'],   // 12-21: 새 장소는 출처 1곳이라 '2곳 이상' 뺌
+  community: ['커뮤니티', '블로그·여행기·포럼 같은 개인 글에 나온 장소입니다. 출발 전 다시 확인해 주십시오.'],   // 12-21: 새 장소는 출처 1곳이라 '2곳 이상' 뺌
   report: ['제보', 'GONOGO 사용자가 알려 준 장소입니다. 다른 출처로는 아직 확인하지 못했습니다.'],
   pending: ['근거 확인 중', '출처 종류를 아직 나누지 못한 장소입니다.'],
 };
@@ -64,11 +64,11 @@ export function metaPills(p) {
 const since = s => { if (!s) return ''; const [y, m] = String(s).split('-'); return m ? `${y}년 ${+m}월부터` : `${y}년부터`; };
 // 금지·폐업 같은 상태 안내(판정 자리 위에 따로 띄운다)
 // 상태 안내 글 조각: 상태 띠(statusBanner)와 상세 판정 띠(12-15 P2, app.js topBlock)가 같은 글을 쓴다
-export const LOCK_MSG = '지금은 할 수 없는 곳이라 판정하지 않아요. 아래 날씨 값은 참고로만 보세요.';
+export const LOCK_MSG = '지금은 할 수 없는 곳이라 판정하지 않습니다. 아래 날씨 값은 참고로만 보십시오.';
 export function statusParts(st) {
   if (!st?.type) return null;
   return { type: st.type, title: st.lock || STATUS[st.type] || '확인 필요', since: since(st.since), reason: st.reason || '', src: st.src || '',   // lock: 장소마다 고정 문구(하니파루 '스쿠버 금지 · 스노클링만')
-    msg: st.type === 'restricted' ? '허가·예약이 필요한 곳이에요. 판정은 날씨만 본 값이에요.' : LOCK_MSG };
+    msg: st.type === 'restricted' ? '허가·예약이 필요한 곳입니다. 판정은 날씨만 본 값입니다.' : LOCK_MSG };
 }
 export function statusBanner(st) {
   const x = statusParts(st); if (!x) return '';

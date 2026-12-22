@@ -92,7 +92,7 @@ export function extStrip(data, days, ico) {
   const L = extDays(data, new Set((days || []).map(d => d.label.key)));
   if (!L.length) return '';
   const a = L[0].label, b = L[L.length - 1].label;
-  return `<div class="ext-days"><p class="ext-cap"><b>${a.m}/${a.d}~${b.m}/${b.d} 경향</b><small>판정 아님 · 날씨만 · 멀수록 잘 안 맞아요</small></p>
+  return `<div class="ext-days"><p class="ext-cap"><b>${a.m}/${a.d}~${b.m}/${b.d} 경향</b><small>판정 아님 · 날씨만 · 멀수록 잘 안 맞습니다</small></p>
     <div class="ext-row" style="--n:${L.length}">${L.map(d => `<span data-k="${d.kind}" title="${d.label.m}/${d.label.d} ${d.trend} · 비 ${d.rain}mm · 바람 최대 ${d.wind}m/s"><small>${d.label.m}/${d.label.d}</small><em>${ico(d.icon)}</em><b>${d.tmax}°</b><s>${d.tmin}°</s><i class="${d.trend === '비 많음' || d.trend === '바람 강함' ? 'warn' : ''}">${d.trend}</i></span>`).join('')}</div></div>`;
 }
 

@@ -12,7 +12,7 @@ try {
   if (q != null) addEventListener('load', () => setTimeout(() => {
     const t = document.createElement('div');
     t.textContent = q === '0' ? '이 기기도 다시 통계에 셉니다' : '이 기기는 통계에서 빠졌습니다';
-    t.style.cssText = 'position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:9999;background:rgba(31,31,31,.94);color:#fff;padding:10px 16px;border-radius:999px;font:600 14px system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.25)';
+    t.style.cssText = 'position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:9999;background:rgba(31,31,31,.94);color:#fff;padding:10px 16px;border-radius:10px;font:600 14px system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.25)';
     document.body.append(t); setTimeout(() => t.remove(), 3500);
   }, 600));
 } catch { /* */ }

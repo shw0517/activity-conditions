@@ -9,7 +9,7 @@ export function mountDock(icon, logo = '') {
   fab.innerHTML = `${icon('chat-circle-dots')}<span>커뮤니티</span>`;
   const win = document.createElement('section');
   win.className = 'dock-win'; win.hidden = true; win.setAttribute('aria-label', '커뮤니티');
-  win.innerHTML = `<header class="dock-h"><a class="dock-logo logo" href="#/map" data-home aria-label="GONOGO 처음 화면으로" title="처음 화면으로">${logo}</a><div><b>${icon('users-three')}커뮤니티</b><small>${icon('lock-open')}누구나 로그인 없이 쓸 수 있어요</small></div>
+  win.innerHTML = `<header class="dock-h"><a class="dock-logo logo" href="#/map" data-home aria-label="GONOGO 처음 화면으로" title="처음 화면으로">${logo}</a><div><b>${icon('users-three')}커뮤니티</b><small>${icon('lock-open')}누구나 로그인 없이 쓸 수 있습니다</small></div>
       <button type="button" data-full aria-label="전체 화면" title="전체 화면">${icon('arrows-out-simple')}</button>
       <a href="#/together" data-go aria-label="같이 만들기에서 열기" title="같이 만들기에서 열기">${icon('arrow-square-out')}</a>
       <button type="button" data-close aria-label="접기" title="접기">${icon('caret-down')}</button></header>

@@ -57,7 +57,7 @@ export function tripLine(c, t) {
   if (n <= 6) return `<p class="trip-line" data-b="near"><b>${tripLabel(t)}</b><span>이번 주 예보</span><small>아래 날짜 칸에서 확인</small></p>`;
   const v = c ? rangePct(c.bins, t.from, t.to) : null;
   return c ? `<p class="trip-line" data-b="${band(v)}"><b>${tripLabel(t)}</b><span>${BAND_WORD[band(v)]}</span><em>${v == null ? '-' : `갈 만한 날 ${v}%`}</em><small>지난 5년간 기록</small></p>`
-    : `<p class="trip-line" data-b="na"><b>${tripLabel(t)}</b><span>지난 기록 준비 중</span><small>이 장소는 아직 계산 중이에요 · 지금은 이번 주 예보만</small></p>`;
+    : `<p class="trip-line" data-b="na"><b>${tripLabel(t)}</b><span>지난 기록 준비 중</span><small>이 장소는 아직 계산 중입니다 · 지금은 이번 주 예보만</small></p>`;
 }
 // 이번 주 날짜 칸 중 여행 날짜에 드는 칸 번호(0~6)
 export function tripDays(t) { if (!t) return new Set(); const a = daysUntil(t.from), b = daysUntil(t.to || t.from), s = new Set(); for (let i = Math.max(0, a); i <= Math.min(6, b); i++) s.add(i); return s; }

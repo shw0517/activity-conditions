@@ -12,7 +12,7 @@ const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '
 const BOARDS = [['notice', '공지·업데이트', 'megaphone-simple'], ['free', '자유게시판', 'chats-circle'], ['trip', '장소 후기', 'map-pin-line'], ['feedback', '오류·피드백', 'bug-beetle']];
 const TABS = ['notice', 'free', 'trip', 'feedback', 'rules', 'info'];
 const SHORT = { notice: '공지·업데이트', free: '자유', trip: '장소 후기', feedback: '오류·피드백', rules: '이용 규칙', info: '정보' };
-const LOADING = '불러오는 중…', NOT_READY = '게시판을 준비하고 있습니다. 제보는 조금만 기다려 주세요.';
+const LOADING = '불러오는 중…', NOT_READY = '게시판을 준비하고 있습니다. 제보는 조금만 기다려 주십시오.';
 const lang = () => window.__lang || 'ko';
 const boardName = id => (BOARDS.find(b => b[0] === id) || BOARDS[1])[1];
 const actName = id => (id === 'etc' ? '잡담' : activityById(id)?.short || '');
@@ -42,7 +42,7 @@ export function renderTogether5(root, { icon, sub }) {
     <ul>${railItems.map(([k, n, ic]) => `<li><a href="#/together/${k}" class="${k === tab ? 'on' : ''}"${k === tab ? ' aria-current="page"' : ''}>${icon(ic)}<span>${n}</span><em data-cnt="${k}"></em></a></li>`).join('')}</ul>
     <hr class="s5tg-hr"><ul>${[['rules', '이용 규칙', 'scroll'], ['info', '정보', 'info']].map(([k, n, ic]) => `<li><a href="#/together/${k}" class="${k === tab ? 'on' : ''}"${k === tab ? ' aria-current="page"' : ''}>${icon(ic)}<span>${n}</span></a></li>`).join('')}</ul>
     <hr class="s5tg-hr"><p class="s5tg-rh">종목${withAct ? '' : ' <small>자유게시판·장소 후기</small>'}</p><div class="s5tg-acts${withAct ? '' : ' off'}" data-acts></div></nav>`;
-  const about = cls => `<section class="s5tg-about ${cls}"><p class="tg-open">${icon('lock-open')}누구나 로그인 없이 바로 쓸 수 있어요</p><div class="s5tg-ai"><p class="tg-intro">${esc(INTRO)}</p><button type="button" class="linkish tg-morebtn" data-more aria-expanded="false">더 보기</button></div><button type="button" class="tg-btn s5tg-tip" data-tip>${icon('paper-plane-tilt')}제보하기</button></section>`;
+  const about = cls => `<section class="s5tg-about ${cls}"><p class="tg-open">${icon('lock-open')}누구나 로그인 없이 바로 쓸 수 있습니다</p><div class="s5tg-ai"><p class="tg-intro">${esc(INTRO)}</p><button type="button" class="linkish tg-morebtn" data-more aria-expanded="false">더 보기</button></div><button type="button" class="tg-btn s5tg-tip" data-tip>${icon('paper-plane-tilt')}제보하기</button></section>`;
   const head = board ? `<div class="s5tg-bh s5tg-pc"><h2>${icon((BOARDS.find(b => b[0] === board))[2])}${boardName(board)}</h2><small data-n></small></div>` : '';
   const composer = board && board !== 'notice' ? `<div class="s5tg-comp"><button type="button" class="s5tg-fake" data-write>${icon('pencil-simple-line')}<span>${board === 'trip' ? '후기 쓰기' : esc(HINT[board])}</span></button><button type="button" class="s5tg-sq" data-write aria-label="사진 붙여 글쓰기">${icon('image')}</button><button type="button" class="tg-btn primary" data-write>${icon('pencil-simple-line')}글쓰기</button></div>` : '';
   const pbr = board ? `<div class="s5tg-pbr s5tg-ph"><small data-n></small>${withAct ? '<button type="button" class="s5tg-dd" data-sheet aria-haspopup="dialog"></button>' : ''}</div>` : '';
@@ -134,7 +134,7 @@ export function renderTogether5(root, { icon, sub }) {
     const posts = d.posts || [];
     if (d.acts && !act) { acts = d.acts; if (withAct) paintActs(); }
     setN(act && acts ? (act === 'etc' ? acts.etc || 0 : acts[act] || 0) : countTxt(d));
-    const empty = act && act !== 'etc' ? `${esc(actName(act))} 글은 아직 없습니다. 첫 글을 남겨 주세요.` : EMPTY[board] || EMPTY.free;
+    const empty = act && act !== 'etc' ? `${esc(actName(act))} 글은 아직 없습니다. 첫 글을 남겨 주십시오.` : EMPTY[board] || EMPTY.free;
     const ic = board === 'trip' ? 'map-pin-line' : board === 'feedback' ? 'bug-beetle' : board === 'notice' ? 'megaphone-simple' : 'chats-circle';
     let ul = '<ul class="s5tg-feed">';
     if (!posts.length) ul += `<li class="s5tg-empty">${icon(ic)}<span>${empty}</span></li>`;
