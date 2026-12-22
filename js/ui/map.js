@@ -2,12 +2,13 @@
 // + NASA GIBS 위성·야간광(CC0) + 구름 위성(히마와리·GOES) + AWS Terrain Tiles 지형.
 // 근거: reports/ 의 지도·위성·사진, 3D 하늘·지형, 별자리·구름위성·태풍 약관 (2026-12-01).
 // 바탕 지도는 지도마다 따로 고른다(라이트 / 다크 / 위성). 앱 화면 모드와 별개다.
-import * as TR from './trips.js?v=20261222122849';
-import { wireMapI18n } from './map_i18n.js?v=20261222122849';
-import { actsButton, wireActs, mapFilter, zoneFilter, noneOn, rowOk, filtering, easyOf, setScope } from './world_acts.js?v=20261222122849';
-import { SUB_ACT } from '../activities/scenic.js?v=20261222122849';
-import { zoneStory, zoneCities } from '../engine/wpack.js?v=20261222122849';
-import { worldSrcPills, worldSrcKinds } from './pointmeta.js?v=20261222122849';
+import * as TR from './trips.js?v=20261222130951';
+import { wireMapI18n } from './map_i18n.js?v=20261222130951';
+import { actsButton, wireActs, mapFilter, zoneFilter, noneOn, rowOk, filtering, easyOf, setScope } from './world_acts.js?v=20261222130951';
+import { SUB_ACT } from '../activities/scenic.js?v=20261222130951';
+import { zoneStory, zoneCities } from '../engine/wpack.js?v=20261222130951';
+import { useTiles } from '../engine/gtiles.js?v=20261222130951';
+import { worldSrcPills, worldSrcKinds } from './pointmeta.js?v=20261222130951';
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const STYLES = { light: 'https://tiles.openfreemap.org/styles/liberty', dark: 'https://tiles.openfreemap.org/styles/dark' };
 const GIBS = 'https://gibs.earthdata.nasa.gov/wmts/epsg3857/best';
@@ -713,7 +714,8 @@ export async function addWorldZones(map, light = true) {
   });
   // 12-21 저녁 대표 '멕시코 누른 적 없는데 선택됨': 지도 밖으로 나가거나 나라를 고르면 마우스 흰 선 지우기 + 마우스 검사는 한 장면에 한 번만(렉)
   // 12-22 대표 '회사 PC에서 계속 버벅여': 마우스 강조를 필터 바꾸기(나라 모양 전체를 다시 계산, 러시아 2MB)에서 칠하기 상태 바꾸기(그리기만 바뀜)로
-  const hovSet = (src, oldId, newId) => { if (!map.getSource(src)) return; try { if (oldId) map.setFeatureState({ source: src, id: oldId }, { h: false }); if (newId) map.setFeatureState({ source: src, id: newId }, { h: true }); } catch { /* 자료 바뀌는 중 */ } };
+  const SLY = { wborder: 'c', wregion: 'r', wcities: 'k' };   // 12-22 미리 자른 조각(tools/build_tiles.py)은 층 이름까지 줘야 칠하기 상태가 붙음
+  const hovSet = (src, oldId, newId) => { if (!map.getSource(src)) return; const sl = SLY[src]; try { if (oldId) map.setFeatureState({ source: src, sourceLayer: sl, id: oldId }, { h: false }); if (newId) map.setFeatureState({ source: src, sourceLayer: sl, id: newId }, { h: true }); } catch { /* 자료 바뀌는 중 */ } };
   const setHovC = c => { if (c === hovC) return; hovSet('wborder', hovC, c); hovC = c; };
   const setHovZ = z => { if (z === hovZ) return; hovSet('wregion', hovZ, z); hovZ = z; };
   const clearHov = () => { setHovC(''); setHovZ(''); };
@@ -738,27 +740,30 @@ export async function addWorldZones(map, light = true) {
     selCC = ''; selZone(''); for (const pr of ['circle-opacity', 'circle-stroke-opacity']) map.setPaintProperty('wz-dot', pr, ['interpolate', ['linear'], ['zoom'], 2.6, 0, 3.2, 1]);
     for (const id of ['wb-fill', 'wb-line']) if (map.getLayer(id)) map.setFilter(id, ['==', ['get', 'cc'], '']);
     allLabs = []; map.getSource('wrlab')?.setData({ type: 'FeatureCollection', features: [] }); if (map.getLayer('wz-label')) map.setFilter('wz-label', null); baseCountry('');
-    map.getSource('wregion')?.setData({ type: 'FeatureCollection', features: [] });
+    regCC('');
     map.getContainer().querySelector('.wz-panel')?.remove();
     wl?.remove(); wl = null; document.body.classList.remove('wl-on', 'wl-card', 'wl-full'); dispatchEvent(new Event('wl:stage'));
   });
   // 나라 테두리(처음부터 받음 — 지구본에서 마우스 대면 흰 선) + 고른 나라의 지역 영역
   try {
-    borderData = await (await fetch('/data/world/index/borders_lite.geojson')).json();   // 12-21 저녁: 가벼운 화면용(3MB → 아래, 원본은 자르기 도구용)
-    map.addSource('wborder', { type: 'geojson', data: borderData, promoteId: 'cc', ...GJ(8) });
-    map.addLayer({ id: 'wb-hit', type: 'fill', source: 'wborder', maxzoom: 8, paint: { 'fill-color': '#000', 'fill-opacity': 0.001 } }, 'wz-glow');
-    map.addLayer({ id: 'wb-hover', type: 'line', source: 'wborder', maxzoom: 8, paint: { 'line-color': light ? '#1f1f1f' : '#ffffff', 'line-width': 1.5, 'line-opacity': HOV(0.9) } }, 'wz-glow');
-    map.addLayer({ id: 'wb-fill', type: 'fill', source: 'wborder', filter: ['==', ['get', 'cc'], ''], paint: { 'fill-color': light ? '#1f1f1f' : '#ffffff', 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 6.5, 0.07, 8, 0] } }, 'wz-glow');
-    map.addLayer({ id: 'wb-line', type: 'line', source: 'wborder', filter: ['==', ['get', 'cc'], ''], paint: { 'line-color': light ? '#1f1f1f' : '#ffffff', 'line-width': ['interpolate', ['linear'], ['zoom'], 2, 2, 8, 3], 'line-opacity': ['interpolate', ['linear'], ['zoom'], 6.5, 1, 8, 0] } }, 'wz-glow');   /* 나라 선은 세계 지도용 1:50m 이라 도시 단위로 확대하면 어긋남 → 8 넘으면 지움 */   /* 고른 나라 선: 굵고 진하게(대표 12-20) */
+    // 12-22 대표 '회사 PC에서 계속 버벅여': 경계 원본을 통째로 받아 확대할 때마다 브라우저가 자르던 것 → 미리 자른 조각을 받아 그리기만(구글 지도 방식, tools/build_tiles.py)
+    useTiles(window.maplibregl);
+    fetch('/data/world/t/fit.json').then(r => r.json()).then(j => { borderData = j; }).catch(() => {});   // 나라 누를 때 화면 맞춤용(가장 큰 땅덩이 선, 점 64개)
+    map.addSource('wborder', { type: 'vector', tiles: ['gt://c/{z}/{x}/{y}'], minzoom: 0, maxzoom: 7, promoteId: { c: 'cc' } });
+    map.addLayer({ id: 'wb-hit', 'source-layer': 'c', type: 'fill', source: 'wborder', maxzoom: 8, paint: { 'fill-color': '#000', 'fill-opacity': 0.001 } }, 'wz-glow');
+    map.addLayer({ id: 'wb-hover', 'source-layer': 'c', type: 'line', source: 'wborder', maxzoom: 8, paint: { 'line-color': light ? '#1f1f1f' : '#ffffff', 'line-width': 1.5, 'line-opacity': HOV(0.9) } }, 'wz-glow');
+    map.addLayer({ id: 'wb-fill', 'source-layer': 'c', type: 'fill', source: 'wborder', filter: ['==', ['get', 'cc'], ''], paint: { 'fill-color': light ? '#1f1f1f' : '#ffffff', 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 6.5, 0.07, 8, 0] } }, 'wz-glow');
+    map.addLayer({ id: 'wb-line', 'source-layer': 'c', type: 'line', source: 'wborder', filter: ['==', ['get', 'cc'], ''], paint: { 'line-color': light ? '#1f1f1f' : '#ffffff', 'line-width': ['interpolate', ['linear'], ['zoom'], 2, 2, 8, 3], 'line-opacity': ['interpolate', ['linear'], ['zoom'], 6.5, 1, 8, 0] } }, 'wz-glow');   /* 나라 선은 세계 지도용 1:50m 이라 도시 단위로 확대하면 어긋남 → 8 넘으면 지움 */   /* 고른 나라 선: 굵고 진하게(대표 12-20) */
   } catch { /* 테두리 없이 */ }
-  map.addSource('wregion', { type: 'geojson', data: { type: 'FeatureCollection', features: [] }, promoteId: 'zid', ...GJ(9) });
-  map.addLayer({ id: 'wr-fill', type: 'fill', source: 'wregion', paint: { 'fill-color': '#000', 'fill-opacity': 0.001 } }, 'wz-glow');
+  map.addSource('wregion', { type: 'vector', tiles: ['gt://r/{z}/{x}/{y}'], minzoom: 0, maxzoom: 8, promoteId: { r: 'zid' } });   // 12-22 미리 자른 조각(세계 지역 전부) — 고른 나라만 보이게 거름(regCC)
+  map.addLayer({ id: 'wr-fill', type: 'fill', source: 'wregion', 'source-layer': 'r', filter: ['==', ['get', 'cc'], ''], paint: { 'fill-color': '#000', 'fill-opacity': 0.001 } }, 'wz-glow');
   if (map.getLayer('boundary_3')) map.setLayoutProperty('boundary_3', 'visibility', 'none');   // 12-21 대표 '선이 몇 개야': 바탕 지도의 시·군 점선이 우리 시·도·도시 선과 겹쳐 세 겹 → 바탕 것은 끔(나라 경계 boundary_2 는 둠)
-  map.addLayer({ id: 'wr-base', type: 'line', source: 'wregion', paint: { 'line-color': light ? '#1f1f1f' : '#ffffff', 'line-width': 0.7, 'line-opacity': ['interpolate', ['linear'], ['zoom'], 8, 0.3, 9.5, 0], 'line-dasharray': [2, 1.5] } }, 'wz-glow');   /* 고른 나라의 지역 경계를 늘 옅게(대표 12-20: 어디서부터 선택되는지 보이게) */
-  map.addLayer({ id: 'wr-hover', type: 'fill', source: 'wregion', paint: { 'fill-color': light ? '#1f1f1f' : '#ffffff', 'fill-opacity': HOV(0.1) } }, 'wz-glow');
-  map.addLayer({ id: 'wr-hline', type: 'line', source: 'wregion', paint: { 'line-color': light ? '#1f1f1f' : '#ffffff', 'line-width': 1.2, 'line-opacity': HOV(0.8) } }, 'wz-glow');
-  map.addLayer({ id: 'wr-self', type: 'fill', source: 'wregion', filter: ['==', ['get', 'zid'], ''], paint: { 'fill-color': light ? '#1f1f1f' : '#ffffff', 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 8, 0.08, 9.5, 0] } }, 'wz-glow');   /* 12-21 대표: 나라 고를 때처럼 시·도도 흰색, 노랑은 도시 */
-  map.addLayer({ id: 'wr-sel', type: 'line', source: 'wregion', filter: ['==', ['get', 'zid'], ''], paint: { 'line-color': light ? '#1f1f1f' : '#ffffff', 'line-width': 2, 'line-opacity': ['interpolate', ['linear'], ['zoom'], 8, 0.95, 9.5, 0] } }, 'wz-glow');
+  map.addLayer({ id: 'wr-base', type: 'line', source: 'wregion', 'source-layer': 'r', filter: ['==', ['get', 'cc'], ''], paint: { 'line-color': light ? '#1f1f1f' : '#ffffff', 'line-width': 0.7, 'line-opacity': ['interpolate', ['linear'], ['zoom'], 8, 0.3, 9.5, 0], 'line-dasharray': [2, 1.5] } }, 'wz-glow');   /* 고른 나라의 지역 경계를 늘 옅게(대표 12-20: 어디서부터 선택되는지 보이게) */
+  map.addLayer({ id: 'wr-hover', type: 'fill', source: 'wregion', 'source-layer': 'r', filter: ['==', ['get', 'cc'], ''], paint: { 'fill-color': light ? '#1f1f1f' : '#ffffff', 'fill-opacity': HOV(0.1) } }, 'wz-glow');
+  map.addLayer({ id: 'wr-hline', type: 'line', source: 'wregion', 'source-layer': 'r', filter: ['==', ['get', 'cc'], ''], paint: { 'line-color': light ? '#1f1f1f' : '#ffffff', 'line-width': 1.2, 'line-opacity': HOV(0.8) } }, 'wz-glow');
+  map.addLayer({ id: 'wr-self', type: 'fill', source: 'wregion', 'source-layer': 'r', filter: ['==', ['get', 'zid'], ''], paint: { 'fill-color': light ? '#1f1f1f' : '#ffffff', 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 8, 0.08, 9.5, 0] } }, 'wz-glow');   /* 12-21 대표: 나라 고를 때처럼 시·도도 흰색, 노랑은 도시 */
+  map.addLayer({ id: 'wr-sel', type: 'line', source: 'wregion', 'source-layer': 'r', filter: ['==', ['get', 'zid'], ''], paint: { 'line-color': light ? '#1f1f1f' : '#ffffff', 'line-width': 2, 'line-opacity': ['interpolate', ['linear'], ['zoom'], 8, 0.95, 9.5, 0] } }, 'wz-glow');
+  const regCC = cc => { const f = ['==', ['get', 'cc'], cc || '']; for (const id of ['wr-fill', 'wr-base', 'wr-hover', 'wr-hline']) if (map.getLayer(id)) map.setFilter(id, f); };   // 고른 나라의 지역만
   map.addSource('wrlab', { type: 'geojson', data: { type: 'FeatureCollection', features: [] }, ...PT });
   // 12-21 대표 '경계선이 바다 쪽으로 엇갈림': 경계 자료가 지도 해안선보다 거칠어서 → 테두리·칠을 바탕 지도 '바다' 층 아래로.
   // 바다가 덮어서 바다로 삐져나온 부분은 안 보이고 육지 쪽 경계만 남음(누르기는 층 순서와 상관없이 그대로)
@@ -793,7 +798,7 @@ export async function addWorldZones(map, light = true) {
     fitSg();
   };
   let selZ = '', countryCam = null;
-  const selZone = zid => { savedCam = null; if (map.getLayer('wp-dot')) map.setPaintProperty('wp-dot', 'circle-radius', WP_R(!!zid)); if (map.getLayer('wb-line')) map.setPaintProperty('wb-line', 'line-opacity', zid ? 0 : ['interpolate', ['linear'], ['zoom'], 6.5, 1, 8, 0]); if (map.getLayer('wb-fill')) map.setPaintProperty('wb-fill', 'fill-opacity', zid ? 0 : ['interpolate', ['linear'], ['zoom'], 6.5, 0.07, 8, 0]); if (zid !== selZ && map.getSource('wcity')) cityLine(null); if (zid !== selZ && map.getSource('wcities')) citiesLayer([]); selZ = zid; baseCountry(zid ? zid.split('-')[0] : ''); showSigun(zid); for (const id of ['wz-dot', 'wz-glow', 'wz-label']) if (map.getLayer(id)) map.setFilter(id, id === 'wz-label' && selCC && typeof allLabs !== 'undefined' && allLabs.length ? ['!=', ['get', 'cc'], selCC] : zid ? ['!=', ['get', 'id'], zid] : null);   /* 고른 지역의 지역 점은 숨김(눌러도 반응 없는 점이 되던 것) */ if (map.getLayer('wr-self')) map.setFilter('wr-self', ['==', ['get', 'zid'], zid]);   /* 고른 지역 점도 남김(좌표 있는 장소가 없는 지역에서 점이 통째로 사라지던 것) */ if (map.getLayer('wr-sel')) map.setFilter('wr-sel', ['==', ['get', 'zid'], zid]); if (map.getLayer('wp-dot')) { map.setPaintProperty('wp-dot', 'circle-opacity', wpOp(zid)); map.setPaintProperty('wp-dot', 'circle-stroke-opacity', wpOp(zid)); } };
+  const selZone = zid => { savedCam = null; if (map.getLayer('wp-dot')) map.setPaintProperty('wp-dot', 'circle-radius', WP_R(!!zid)); if (map.getLayer('wb-line')) map.setPaintProperty('wb-line', 'line-opacity', zid ? 0 : ['interpolate', ['linear'], ['zoom'], 6.5, 1, 8, 0]); if (map.getLayer('wb-fill')) map.setPaintProperty('wb-fill', 'fill-opacity', zid ? 0 : ['interpolate', ['linear'], ['zoom'], 6.5, 0.07, 8, 0]); if (zid !== selZ && map.getLayer('wcity-line')) cityLine(null); if (zid !== selZ && map.getSource('wcities')) citiesLayer([]); selZ = zid; baseCountry(zid ? zid.split('-')[0] : ''); showSigun(zid); for (const id of ['wz-dot', 'wz-glow', 'wz-label']) if (map.getLayer(id)) map.setFilter(id, id === 'wz-label' && selCC && typeof allLabs !== 'undefined' && allLabs.length ? ['!=', ['get', 'cc'], selCC] : zid ? ['!=', ['get', 'id'], zid] : null);   /* 고른 지역의 지역 점은 숨김(눌러도 반응 없는 점이 되던 것) */ if (map.getLayer('wr-self')) map.setFilter('wr-self', ['==', ['get', 'zid'], zid]);   /* 고른 지역 점도 남김(좌표 있는 장소가 없는 지역에서 점이 통째로 사라지던 것) */ if (map.getLayer('wr-sel')) map.setFilter('wr-sel', ['==', ['get', 'zid'], zid]); if (map.getLayer('wp-dot')) { map.setPaintProperty('wp-dot', 'circle-opacity', wpOp(zid)); map.setPaintProperty('wp-dot', 'circle-stroke-opacity', wpOp(zid)); } };
   // ESC = 한 단계씩 뒤로(대표 12-20): 장소 카드 닫기 → 지역에서 나라로 → 나라에서 지구본으로
   // 12-22 피클 15: 빈 지도를 누르면 열린 장소 카드를 닫음(예전 홈 지도처럼)
   const closeAnyCard = () => { const card = map.getContainer().querySelector('.wp-card'); if (card) { card.remove(); hoverPlace(''); selMk?.remove(); selMk = null; } if (/^#\/map\/p\//.test(location.hash)) { location.hash = '#/map'; document.body.classList.remove('wl-card'); } };
@@ -811,7 +816,7 @@ export async function addWorldZones(map, light = true) {
   const pre = url => { if (!_pf.has(url)) _pf.set(url, fetch(url).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(e => { _pf.delete(url); throw e; })); return _pf.get(url); };
   const preCC = cc => { if (!cc) return; pre(`/data/world/regions/${cc}.json`).catch(() => {}); pre(`/data/world/zones/${cc}.json`).catch(() => {}); };
   const regionsOf = async cc => {
-    try { regData = await pre(`/data/world/regions/${cc}.json`); map.getSource('wregion')?.setData(regData); } catch { regData = null; /* 지역 영역 없는 나라 */ }
+    regCC(cc); try { regData = await pre(`/data/world/regions/${cc}.json`); } catch { regData = null; /* 지역 영역 없는 나라 */ }
     // 고른 나라의 지역 이름을 지역 한가운데에(12-20 대표 '나눠진 게 어떤 지역인지 알고 싶어'). 지역 점 이름표는 그 나라만 끔(같은 이름 두 번)
     allLabs = (regData?.features || []).filter(x => x.properties.lx != null).map(x => { const zz = zs.find(z => z[0] === x.properties.zid); return zz ? { type: 'Feature', properties: { zid: zz[0], n: zz[2], lr: x.properties.lr ?? 0 }, geometry: { type: 'Point', coordinates: [x.properties.lx, x.properties.ly] } } : null; }).filter(Boolean);
     fitLabs();
@@ -1018,7 +1023,7 @@ body.wl-on.wl-fd:not(.wl-card) .wl-tab{display:flex}
     selCC = ''; selZone('');
     for (const id of ['wb-fill', 'wb-line']) if (map.getLayer(id)) map.setFilter(id, ['==', ['get', 'cc'], '']);
     allLabs = []; map.getSource('wrlab')?.setData({ type: 'FeatureCollection', features: [] }); if (map.getLayer('wz-label')) map.setFilter('wz-label', null); baseCountry('');
-    map.getSource('wregion')?.setData({ type: 'FeatureCollection', features: [] });
+    regCC('');
     for (const pr of ['circle-opacity', 'circle-stroke-opacity']) map.setPaintProperty('wz-dot', pr, ['interpolate', ['linear'], ['zoom'], 2.6, 0, 3.2, 1]);
     host.querySelector('.wp-card')?.remove();
     if (!noFly) map.flyTo({ zoom: 1.8, pitch: 0, bearing: 0, duration: 900 });
@@ -1032,7 +1037,7 @@ body.wl-on.wl-fd:not(.wl-card) .wl-tab{display:flex}
     // 목록에서 빼지 않고 맨 아래로 내려 흐리게 '아직 장소 없음'(자리는 남겨 둔다)
     zl = [...zl.filter(z => z.c > 0), ...zl.filter(z => !(z.c > 0))];
     if (!zl.length) {   // 12-22: 장소를 싣지 않은 나라 — 여러 정부(3곳 이상)가 나라 전체 최고 단계면 그 이유를, 아니면 모으는 중
-      const adv = (await import('./advisory.js?v=20261222122849').then(m => m.advisoryData()).catch(() => null))?.c?.[cc] || {};
+      const adv = (await import('./advisory.js?v=20261222130951').then(m => m.advisoryData()).catch(() => null))?.c?.[cc] || {};
       if (selCC !== cc) return;
       const top = Object.values(adv).filter(v => v[0] === 4 && !v[1]).length;
       el.innerHTML = `${crumbs(cc)}<div class="hd"><div style="flex:1"><h2>${escH(cName(cc))}</h2><div class="sub">${top >= 3 ? `여러 나라 정부가 여행 금지 단계로 둔 곳이라 장소를 싣지 않았습니다.` : `아직 장소를 모으는 중입니다.`}</div></div></div>`;
@@ -1123,14 +1128,16 @@ body.wl-on.wl-fd:not(.wl-card) .wl-tab{display:flex}
   // 도시 파일(tools/city_bounds.py) · 도시 경계선 층(12-21 대표 '어디부터 칭다오인지 경계가 안 보임')
   const _cityc = new Map();
   const cityFile = async (cc, zid) => { const k = `${cc}/${zid}`; if (!_cityc.has(k)) _cityc.set(k, zoneCities(zid)); return _cityc.get(k); };   // 나라 묶음(tools/pack_world.py, 12-21 파일 수 한도)
-  function cityLine(g) {
+  // 12-22 도시 경계도 미리 자른 조각(세계 도시 전부, ck = 지역|도시) — 고른 지역·도시만 거름
+  const kSrc = () => { if (!map.getSource('wcities')) map.addSource('wcities', { type: 'vector', tiles: ['gt://k/{z}/{x}/{y}'], minzoom: 2, maxzoom: 8, promoteId: { k: 'ck' } }); };
+  function cityLine(g, ck = '') {
     selGeom = g;   // 12-21: 카드 열 때 이 도시가 통째로 빈 곳에 들어오게(revealUnderCard)
-    const data = { type: 'FeatureCollection', features: g ? [{ type: 'Feature', properties: {}, geometry: g }] : [] };
-    if (!map.getSource('wcity')) {
-      map.addSource('wcity', { type: 'geojson', data, ...GJ(12) });
-      map.addLayer({ id: 'wcity-fill', type: 'fill', source: 'wcity', paint: { 'fill-color': '#d4af37', 'fill-opacity': 0.07 } }, map.getLayer('wp-dot') ? 'wp-dot' : undefined);
-      map.addLayer({ id: 'wcity-line', type: 'line', source: 'wcity', layout: { 'line-join': 'round' }, paint: { 'line-color': '#d4af37', 'line-width': ['interpolate', ['linear'], ['zoom'], 6, 1.5, 11, 2.5], 'line-opacity': 0.95 } }, map.getLayer('wp-dot') ? 'wp-dot' : undefined);
-    } else map.getSource('wcity').setData(data);
+    const flt = ['==', ['get', 'ck'], g && ck ? ck : ''];
+    kSrc();
+    if (!map.getLayer('wcity-line')) {
+      map.addLayer({ id: 'wcity-fill', type: 'fill', source: 'wcities', 'source-layer': 'k', filter: flt, paint: { 'fill-color': '#d4af37', 'fill-opacity': 0.07 } }, map.getLayer('wp-dot') ? 'wp-dot' : undefined);
+      map.addLayer({ id: 'wcity-line', type: 'line', source: 'wcities', 'source-layer': 'k', filter: flt, layout: { 'line-join': 'round' }, paint: { 'line-color': '#d4af37', 'line-width': ['interpolate', ['linear'], ['zoom'], 6, 1.5, 11, 2.5], 'line-opacity': 0.95 } }, map.getLayer('wp-dot') ? 'wp-dot' : undefined);
+    } else { map.setFilter('wcity-fill', flt); map.setFilter('wcity-line', flt); }
     window.__sinkUnderWater?.();
     // 도시를 고르면 시·도 금색 테두리·칠은 흐리게(칭다오만 골라진 걸로 보이게, 12-21) — 풀면 원래대로
     if (map.getLayer('wr-sel')) { map.setPaintProperty('wr-sel', 'line-width', g ? 1.2 : 2); map.setPaintProperty('wr-sel', 'line-opacity', g ? 0.5 : ['interpolate', ['linear'], ['zoom'], 8, 0.95, 9.5, 0]); }
@@ -1149,31 +1156,33 @@ body.wl-on.wl-fd:not(.wl-card) .wl-tab{display:flex}
   // 12-22: 시가 150개 넘는 지역(브라질 미나스제라이스 853개)은 멀리서 이름 853개를 매번 자리 다툼시키느라 버벅임 → 멀리선 장소 있는 시 이름만, 확대 7.5부터 전부
   const CITY_TXT = n => n > 150 ? ['step', ['zoom'], ['case', ['>', ['get', 'c'], 0], ['get', 'k'], ''], 7.5, ['get', 'k']] : ['get', 'k'];
   function citiesLayer(CS, onPick) {
-    const feats = (CS || []).filter(c => c.g).map(c => ({ type: 'Feature', properties: { k: c.k, n: c.k, c: c.ids.size }, geometry: c.g }));
+    const nG = (CS || []).filter(c => c.g).length, zf = ['==', ['get', 'z'], nG ? selZ : ''];   // 경계 있는 도시만 조각에 있음
     const labs = (CS || []).map(c => ({ type: 'Feature', properties: { k: c.k, n: c.ids.size ? `${c.k} ${c.ids.size}` : c.k, c: c.ids.size }, geometry: { type: 'Point', coordinates: [c.lon, c.lat] } }));
-    if (map.getSource('wcities') && cityHi) { hovSet('wcities', cityHi, ''); cityHi = ''; }
-    if (map.getLayer('wcities-label')) map.setLayoutProperty('wcities-label', 'text-field', CITY_TXT(feats.length));
-    if (!map.getSource('wcities')) {
-      map.addSource('wcities', { type: 'geojson', data: { type: 'FeatureCollection', features: feats }, promoteId: 'k', ...GJ(11) });
+    if (map.getLayer('wcities-hit') && cityHi) { hovSet('wcities', cityHi, ''); cityHi = ''; }
+    if (map.getLayer('wcities-label')) map.setLayoutProperty('wcities-label', 'text-field', CITY_TXT(nG));
+    if (!map.getLayer('wcities-hit')) {
+      kSrc();
       map.addSource('wcitlab', { type: 'geojson', data: { type: 'FeatureCollection', features: labs }, ...PT });
-      map.addLayer({ id: 'wcities-hit', type: 'fill', source: 'wcities', paint: { 'fill-color': '#000', 'fill-opacity': 0.001 } });
-      map.addLayer({ id: 'wcities-hover', type: 'fill', source: 'wcities', paint: { 'fill-color': GOLD, 'fill-opacity': HOV(0.22) } });
-      map.addLayer({ id: 'wcities-line', type: 'line', source: 'wcities', layout: { 'line-join': 'round' }, paint: { 'line-color': light ? '#1f1f1f' : '#ffffff', 'line-width': 1.1, 'line-opacity': 0.6 } });
-      map.addLayer({ id: 'wcities-hline', type: 'line', source: 'wcities', layout: { 'line-join': 'round' }, paint: { 'line-color': GOLD, 'line-width': 2.2, 'line-opacity': HOV(1) } });
-      map.addLayer({ id: 'wcities-label', type: 'symbol', source: 'wcitlab', maxzoom: 11, layout: { 'text-field': CITY_TXT(feats.length),   /* 12-21 대표: 지도엔 이름만, 장소 수는 왼쪽 판에만 */ 'text-size': 13, 'text-font': ['Noto Sans Bold'], 'text-allow-overlap': false, 'text-padding': 4 },
+      map.addLayer({ id: 'wcities-hit', 'source-layer': 'k', filter: zf, type: 'fill', source: 'wcities', paint: { 'fill-color': '#000', 'fill-opacity': 0.001 } });
+      map.addLayer({ id: 'wcities-hover', 'source-layer': 'k', filter: zf, type: 'fill', source: 'wcities', paint: { 'fill-color': GOLD, 'fill-opacity': HOV(0.22) } });
+      map.addLayer({ id: 'wcities-line', 'source-layer': 'k', filter: zf, type: 'line', source: 'wcities', layout: { 'line-join': 'round' }, paint: { 'line-color': light ? '#1f1f1f' : '#ffffff', 'line-width': 1.1, 'line-opacity': 0.6 } });
+      map.addLayer({ id: 'wcities-hline', 'source-layer': 'k', filter: zf, type: 'line', source: 'wcities', layout: { 'line-join': 'round' }, paint: { 'line-color': GOLD, 'line-width': 2.2, 'line-opacity': HOV(1) } });
+      map.addLayer({ id: 'wcities-label', type: 'symbol', source: 'wcitlab', maxzoom: 11, layout: { 'text-field': CITY_TXT(nG),   /* 12-21 대표: 지도엔 이름만, 장소 수는 왼쪽 판에만 */ 'text-size': 13, 'text-font': ['Noto Sans Bold'], 'text-allow-overlap': false, 'text-padding': 4 },
         paint: { 'text-color': light ? '#202124' : '#f1f1f1', 'text-opacity': ['case', ['>', ['get', 'c'], 0], 1, 0.6], 'text-halo-color': light ? 'rgba(255,255,255,.92)' : 'rgba(17,20,24,.92)', 'text-halo-width': 1.8 } });
-      map.on('mousemove', 'wcities-hit', e => { const k = e.features?.[0]?.properties.k || ''; if (k === citiesHover) return; citiesHover = k; hovSet('wcities', cityHi, wl?._city?.k === k ? '' : k); cityHi = wl?._city?.k === k ? '' : k; map.getCanvas().style.cursor = k ? 'pointer' : ''; });
+      map.on('mousemove', 'wcities-hit', e => { const p0 = e.features?.[0]?.properties, k = p0?.k || '', ck = p0?.ck || ''; if (k === citiesHover) return; citiesHover = k; hovSet('wcities', cityHi, wl?._city?.k === k ? '' : ck); cityHi = wl?._city?.k === k ? '' : ck; map.getCanvas().style.cursor = k ? 'pointer' : ''; });
       map.on('mouseleave', 'wcities-hit', () => { citiesHover = ''; hovSet('wcities', cityHi, ''); cityHi = ''; map.getCanvas().style.cursor = ''; });
       map.on('click', 'wcities-hit', e => {   // 장소 점을 누른 거면 그쪽(카드)이 먼저
         if (wl?._city && map.queryRenderedFeatures([[e.point.x - 10, e.point.y - 10], [e.point.x + 10, e.point.y + 10]], { layers: ['wp-dot', 'wp-label'].filter(id => map.getLayer(id)) }).some(x => wl._city.ids.has(x.properties.id) || (() => { const q = map.project(x.geometry.coordinates); return Math.hypot(q.x - e.point.x, q.y - e.point.y) <= 5; })())) return;   // 지금 도시 점, 또는 옆 도시 점을 정확히 누른 거면 카드가 먼저
         const k = e.features?.[0]?.properties.k; if (k && wl?._city?.k !== k) wl?._setCity?.(k); });
-    } else { map.getSource('wcities').setData({ type: 'FeatureCollection', features: feats }); map.getSource('wcitlab').setData({ type: 'FeatureCollection', features: labs }); }
+    } else { for (const id of ['wcities-hit', 'wcities-hover', 'wcities-line', 'wcities-hline']) map.setFilter(id, zf); map.getSource('wcitlab').setData({ type: 'FeatureCollection', features: labs }); }
     // 고른 도시는 이름·점선을 빼고(금색 경계가 대신), 나머지 도시는 그대로
     const sel = wl?._city?.k || '';
     map.setFilter('wcities-label', ['!=', ['get', 'k'], sel]);
     window.__sinkUnderWater?.();
     // 12-21 대표 '바오디구가 두 번': 도시 칸이 보이는 동안 그 칸 안의 바탕 지도 도시·마을 이름은 숨김(우리 이름표와 겹침). 칸 밖 이름은 그대로
-    const polys = feats.flatMap(f => f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.type === 'MultiPolygon' ? f.geometry.coordinates : []);
+    // 도시 853개 모양 대신 그 지역 모양 하나로(도시가 지역을 빈틈없이 나누므로 같은 곳, 바탕 이름 검사가 훨씬 가벼움)
+    const zg = nG ? regData?.features?.find(x => x.properties.zid === selZ)?.geometry : null;
+    const polys = zg ? (zg.type === 'Polygon' ? [zg.coordinates] : zg.coordinates) : nG ? CS.filter(c => c.g).flatMap(c => c.g.type === 'Polygon' ? [c.g.coordinates] : c.g.type === 'MultiPolygon' ? c.g.coordinates : []) : [];
     const bf = (window.__baseLabF ||= {});
     for (const id of ['label_city', 'label_town']) {
       if (!map.getLayer(id)) continue;
@@ -1184,7 +1193,7 @@ body.wl-on.wl-fd:not(.wl-card) .wl-tab{display:flex}
   }
   async function wlZone(f) {
     const el = wlEl();
-    el._cities = null; el._city = null; el._setCity = null; el._hd0 = null; el._bc0 = null; el._hero0 = null; navCtx = null; if (map.getSource('wcity')) cityLine(null);   // 앞 지역의 도시 보기 흔적 지우기
+    el._cities = null; el._city = null; el._setCity = null; el._hd0 = null; el._bc0 = null; el._hero0 = null; navCtx = null; if (map.getLayer('wcity-line')) cityLine(null);   // 앞 지역의 도시 보기 흔적 지우기
     if (map.getLayer('wp-label')) map.setPaintProperty('wp-label', 'text-opacity', 1);
     el.innerHTML = `${crumbs(f.cc, f.n)}<div class="hd"><div style="flex:1"><h2>${escH(f.n)}</h2><div class="sub">불러오는 중…</div></div><button type="button" class="zoom">이 지역 크게 보기</button><button type="button" class="fold" aria-label="목록 접기">접기</button></div><div class="srch srw"><input type="search" enterkeyhint="search" autocomplete="off" placeholder="${escH(f.n)}에서 장소 찾기" aria-label="${escH(f.n)}에서 장소 찾기">${actsButton()}</div><ol></ol>`;
     wireActs(el);
@@ -1259,7 +1268,7 @@ body.wl-on.wl-fd:not(.wl-card) .wl-tab{display:flex}
           if (ht) { ht.querySelector('b').textContent = c ? c.k : el._hd0.b; ht.querySelector('span').textContent = c ? `${f.n} 안 · ${c.g ? `${c.k} 시 경계 안` : `${c.k} 중심 ${R}km`} 장소 ${c.ids.size}곳` : el._hd0.s;   /* 12-22 피클: '두바이 토후국 · 장소 63곳'이 토후국 전체 67과 다른 숫자처럼 보이던 것 */ }
           // 지도: 그 도시 장소만 또렷이, 나머지는 흐리게 + 그 도시가 화면에 차게
           dotsMode();
-          cityLine(c?.g || null); citiesLayer(CS);
+          cityLine(c?.g || null, c ? `${selZ}|${c.k}` : ''); citiesLayer(CS);
           // 위 경로: 세계 › 중국 › 산둥성 › 칭다오 (산둥성을 누르면 도시 보기 풀림)
           const bc = el.querySelector('.bc'); el._bc0 ??= bc?.innerHTML;
           if (bc) { bc.innerHTML = el._bc0; if (c) { const b = bc.querySelector('b'); if (b) b.outerHTML = `<button type="button" data-go="zone">${escH(f.n)}</button><i>›</i><b>${escH(c.k)}</b>`; } wireCrumbs(el); bc.querySelector('[data-go="zone"]')?.addEventListener('click', e => { e.stopPropagation(); setCity(''); }); }
@@ -1314,7 +1323,7 @@ ${now.length && !now.every(p => top.includes(p)) ? `<h3><i class="gdd"></i>${mon
 <h3 class="all">전체 장소 ${ranked.length}</h3></li>`;
       const olx = el.querySelector('ol'); olx.insertAdjacentHTML('afterbegin', ds); olx.scrollTop = 0;
       // 사진 줄 작은 판정 표시(12-20 대표): 여행 날짜 기준 적기·가능·주의·불가
-      const badge = async () => { const W = await import('./world_judge.js?v=20261222122849'); const uniq = [...new Map([...top, ...now].map(p => [p.id, p])).values()]; const m = await W.judgeMany(uniq, undefined, f.id); if (selZ !== f.id) return; olx.querySelectorAll('.dsli [data-tp]').forEach(b => { b.querySelector('.jb')?.remove(); const lv = m[b.dataset.tp]; if (lv === '실내') b.querySelector('.ti')?.insertAdjacentHTML('beforeend', '<i class="jb jb-in" title="실내 시설이라 날씨 영향이 거의 없어요">실내</i>'); else if (lv) b.querySelector('.ti')?.insertAdjacentHTML('beforeend', `<i class="jb" style="background:${W.LV_COLOR[lv]}" title="${W.dateLabel(W.tripDate())} 날씨 판정">${W.dateLabel(W.tripDate()).replace(/^\d+\//, '')} ${lv}</i>`);   /* 어느 날 판정인지 같이(12-21: 날짜 없이 '불가'만 떠서 오늘 카드와 엇갈려 보임) */ }); };
+      const badge = async () => { const W = await import('./world_judge.js?v=20261222130951'); const uniq = [...new Map([...top, ...now].map(p => [p.id, p])).values()]; const m = await W.judgeMany(uniq, undefined, f.id); if (selZ !== f.id) return; olx.querySelectorAll('.dsli [data-tp]').forEach(b => { b.querySelector('.jb')?.remove(); const lv = m[b.dataset.tp]; if (lv === '실내') b.querySelector('.ti')?.insertAdjacentHTML('beforeend', '<i class="jb jb-in" title="실내 시설이라 날씨 영향이 거의 없어요">실내</i>'); else if (lv) b.querySelector('.ti')?.insertAdjacentHTML('beforeend', `<i class="jb" style="background:${W.LV_COLOR[lv]}" title="${W.dateLabel(W.tripDate())} 날씨 판정">${W.dateLabel(W.tripDate()).replace(/^\d+\//, '')} ${lv}</i>`);   /* 어느 날 판정인지 같이(12-21: 날짜 없이 '불가'만 떠서 오늘 카드와 엇갈려 보임) */ }); };
       badge(); olx._badge = badge;
       olx.querySelectorAll('.dsli img').forEach(im => { im.onerror = () => { if (im.dataset.o && im.src !== im.dataset.o) im.src = im.dataset.o; }; });
       olx.querySelectorAll('[data-tp]').forEach(b => { b.onmouseenter = () => { hoverPlace(b.dataset.tp); if (!wl?.querySelector('.pc')) markPlace(ranked.find(x => x.id === b.dataset.tp), false); }; b.onmouseleave = () => { hoverPlace(''); if (!wl?.querySelector('.pc')) { selMk?.remove(); selMk = null; } }; b.onclick = () => { const p = ranked.find(x => x.id === b.dataset.tp); if (p && zz) showCard(p, zz); }; });
@@ -1405,7 +1414,7 @@ ${st.length ? `<ul class="fx">${st.slice(0, 3).map(x => `<li>${escH(x.f)}${x.u ?
     // 판정 한 줄(12-20 대표: 장소 카드 사진 아래, 누구에게나): 여행 날짜(첫 화면 '언제?', 안 고르면 이번 주말) 기준
     const fillJudge = async () => {
       const box = c.querySelector('.jd'); if (!box) return;
-      const W = await import('./world_judge.js?v=20261222122849');
+      const W = await import('./world_judge.js?v=20261222130951');
       const j = await W.judgePlace(p, undefined, zz?.[0]).catch(() => null); if (!c.isConnected || !j) return;
       box.innerHTML = `${j.level ? `<b class="lvb" style="background:${W.LV_COLOR[j.level]}">${j.level}</b>` : ''}<span class="jl"><em>${escH(W.dateLabel(j.date))}</em> ${escH(j.text)}</span>${j.facts ? `<small>${escH(j.facts)}${j.why ? ` · ${escH(j.why)}` : ''}</small>` : ''}`;
     };
@@ -1418,7 +1427,7 @@ ${st.length ? `<ul class="fx">${st.slice(0, 3).map(x => `<li>${escH(x.f)}${x.u ?
     const mob = c.querySelector('.mob');
     mob.onclick = async () => {   // 자세히 보기 → 예전 판정 자세히 보기 화면(12-20 대표 '예전 화면 그대로'). 좌표 없는 곳만 간단 페이지
       if (await openWorldDetail(p, cName(zz[1]), zz[2], zz[1], zz[0])) return;
-      const P = await import('./world_page.js?v=20261222122849');
+      const P = await import('./world_page.js?v=20261222130951');
       const list = await loadZonePts(zz[0]), story = ((await storyOf(zz[1], zz[0])) || {})[p.id] || [];
       P.openPage(p, { host, zz, list, story, cName: cName(zz[1]), onOpen: x => showCard(x, zz), onJudge: null });
     };
@@ -1493,12 +1502,8 @@ ${st.length ? `<ul class="fx">${st.slice(0, 3).map(x => `<li>${escH(x.f)}${x.u ?
     if (f.mode === 'country') {   // 나라 단계: 같은 나라 지역 점(나라 중심에 놓인 것 빼고) 중 누른 곳에서 1,500km 안 — 하와이·알래스카 같은 먼 땅은 따로
       const same = zs.filter(z => z[1] === f.cc && z[8] !== 1 && km(ll.lat, ll.lng, z[4], z[5]) < 1500).map(z => [z[5], z[4]]);
       map.once('moveend', () => { countryCam = { center: map.getCenter(), zoom: map.getZoom() }; });   // ESC 로 돌아올 나라 화면
-      const bf = borderData?.features?.find(x => x.properties.cc === f.cc);
-      if (bf) {   // 나라 테두리 전체가 화면에(가장 큰 땅덩이 기준 — 미국 본토·노르웨이 본토. 지역 점 하나에 맞추다 그린란드가 확 들어가던 것)
-        const polys = bf.geometry.type === 'Polygon' ? [bf.geometry.coordinates] : bf.geometry.coordinates;
-        const big = polys.reduce((a, b) => (b[0].length > a[0].length ? b : a));
-        return fit(big[0], 6, false, 2.8);
-      }
+      const bf = borderData?.[f.cc];   // tools/build_tiles.py fit.json: 가장 큰 땅덩이 바깥 선
+      if (bf?.length) return fit(bf, 6, false, 2.8);   // 나라 테두리 전체가 화면에(가장 큰 땅덩이 기준 — 미국 본토·노르웨이 본토. 지역 점 하나에 맞추다 그린란드가 확 들어가던 것)
       if (same.length > 1) return fit(same, 5.8, false, 2.8);   // 큰 나라(미국·중국·러시아)도 지역 점이 보이는 데까지는 확대
       return map.flyTo({ center: ll, zoom: 5.5, pitch: 0, bearing: 0, duration: 1200 });
     }
@@ -1630,7 +1635,7 @@ async function toOldCard(map, f, p, cn, zn, force) {
   dispatchEvent(new Event('ws:fold'));   // 카드가 뜨면 폰 왼쪽 금색 판은 접음(카드 위를 덮던 것, 12-20)
   const { place, photos } = worldToOld(p, cn, zn, force);
   place.zid = f.zid;   // 좋은 시기 막대 = 지역 기록(data/clim/z-<zid>.json)
-  try { place.trip = (await import('./world_judge.js?v=20261222122849')).tripDate(); } catch { /* */ }   // 12-21 대표 '불가 띄워 놓고 왜 구경 가능': 사진 줄은 여행 날짜 판정 → 카드도 그 날짜 칸으로 열기
+  try { place.trip = (await import('./world_judge.js?v=20261222130951')).tripDate(); } catch { /* */ }   // 12-21 대표 '불가 띄워 놓고 왜 구경 가능': 사진 줄은 여행 날짜 판정 → 카드도 그 날짜 칸으로 열기
   const { extra, story } = worldExtra(p, await worldFacts(f.cc, f.zid, p.id));
   try { place.srcKinds = await worldSrcKinds(p); } catch { /* 칩 없이 */ }
   if (p.cs === 'city') place.approxCity = 1;   // 12-21 출처 종류 칩
@@ -1705,7 +1710,7 @@ export async function openWorldDetail(p, cn, zn, cc, zid) {
   try { place.srcKinds = await worldSrcKinds(p); } catch { /* 칩 없이 */ }
   if (p.cs === 'city') place.approxCity = 1;
   keepWorld(place, photos, extra, story);
-  try { const pm = await import('./placemedia.js?v=20261222122849'); await pm.addMedia(place.id, photos, extra); } catch { /* 사진 없이 */ }
+  try { const pm = await import('./placemedia.js?v=20261222130951'); await pm.addMedia(place.id, photos, extra); } catch { /* 사진 없이 */ }
   location.hash = `#/detail/${encodeURIComponent(place.id)}/${place.acts[0]}`;
   return true;
 }
