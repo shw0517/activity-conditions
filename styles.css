@@ -6377,3 +6377,30 @@ body:has(.calp:not([hidden])) .dock-fab { visibility: hidden; }   /* 12-22 피�
   body:has(.h2[data-state="place"]) .s5p, body:has(.h2[data-state="place"]) .s5-open, body:has(.h2[data-state="place"]) .ws-l, body:has(.h2[data-state="place"]) .ws-lt { display: none !important; }
 }
 @media (max-width: 759px) { html body:has(.h2[data-state="place"]) .s5p.s5p.s5p, html body:has(.h2[data-state="place"]) .s5-open.s5-open { display: none !important; } }
+/* 12-22 대표: PC 판 '접기' 단추를 '어디 가세요?' 제목 줄 오른쪽 빈자리로(판이 한 줄 짧아짐) */
+@media (min-width: 760px) {
+  .s5p .s5-head { position: relative; }
+  .s5p .s5-head > .s5-hr { position: absolute; top: 12px; right: 12px; margin: 0; padding: 0; z-index: 2; }
+  .s5p .s5-where h2 { padding-right: 48px; }
+}
+/* 12-22 대표 'PC 판이 위 막대에 붙어 아쉽다·전체적으로 키우고 12월 추천도 키우기' */
+@media (min-width: 760px) {
+  .h2.s5 .s5p, .h2.s5[data-state] .s5p { margin-top: 12px; }
+  .s5p .s5-where { padding: 8px 6px 12px; }
+  .s5p .s5-where h2 { font-size: 26px !important; font-weight: 800; letter-spacing: -.02em; margin: 4px 0 12px !important; }
+  .s5p .s5-where .sb input { height: 48px; font-size: 16px; }
+  .s5p .s5-where .sb .cal { height: 48px; font-size: 15px; }
+  .s5p .s5-head > .s5-hr { top: 16px; }
+  html body .s5p .we-rail { padding: 14px 16px 16px; }
+  html body .s5p .we-rail h2 { font-size: 17px !important; font-weight: 700; margin-bottom: 12px; }
+  html body .s5p .we-rail .cards { gap: 10px; }
+  html body .s5p .we-rail .card { flex: 0 0 210px !important; flex-direction: column !important; border-radius: 10px; }
+  html body .s5p .we-rail .im { width: 100% !important; height: 120px !important; border-radius: 0 !important; }
+  html body .s5p .we-rail .bd { padding: 9px 11px 11px !important; }
+  html body .s5p .we-rail .bd b { font-size: 16px !important; }
+  html body .s5p .we-rail .bd span { font-size: 12.5px !important; }
+}
+@media (min-width: 760px) {
+  .s5p { width: 420px; top: calc(var(--bar-h) + 24px + env(safe-area-inset-top)); margin-top: 0 !important; }
+  html body .s5p .we-rail .bd { display: flex !important; flex-direction: column; gap: 2px; }
+}
