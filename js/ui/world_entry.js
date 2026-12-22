@@ -1,7 +1,7 @@
 // 첫 화면(12-20 대표 '붙여'): 지구본은 그대로 뒤에서 돌고, 위에 '어디 가세요?' 검색 + 아래 '이번 달 가기 좋은 여행지' 사진 카드.
 // 고르면 지도(map.js window.__world)가 나라·지역을 열고 옆 판이 여행지 한 장이 됨. 나라·지역을 고른 동안·장소 카드가 떠 있는 동안은 숨김.
 // 기존 왼쪽 판(검색·종목·오늘 좋은 곳 판정)은 지우지 않고 '오늘 활동 판정 보기'로 열고 닫음.
-import { thumb } from './map.js?v=20261222195938';
+import { thumb } from './map.js?v=20261222200208';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const norm = t => String(t || '').toLowerCase().replace(/[\s·()（）,\-]/g, '');
@@ -119,7 +119,7 @@ body.we-s5 .we-tos5{display:block}.we-tos5 button{all:unset;cursor:pointer;font:
 
 
   // 여행 날짜(12-20 대표 '첫 화면 검색 옆'): 안 고르면 이번 주말. 바꾸면 모든 판정이 그 날짜 기준
-  const W = await import('./world_judge.js?v=20261222195938');
+  const W = await import('./world_judge.js?v=20261222200208');
   // 12-22 대표 '날짜 고르기가 두 군데라 헷갈림': 검색칸 오른쪽 달력 단추 하나에서 하루·기간 둘 다. 기본은 오늘. 왼쪽 판 '여행 날짜'와 같은 저장값(ac:trip)
   const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   const T0 = ymd(new Date());   // 한국 아침 9시 전 UTC 날짜가 어제로 나오던 것 피하기
@@ -154,7 +154,9 @@ body.we-s5 .we-tos5{display:block}.we-tos5 button{all:unset;cursor:pointer;font:
   // 이번 달 여행지 카드
   let picks = [];
   try { picks = await (await fetch(`/data/world/index/picks/${String(mon).padStart(2, '0')}.json`)).json(); } catch { /* 카드 없이 */ }
-  rail.querySelector('.cards').innerHTML = picks.map(p => `<button type="button" class="card" data-id="${p.id}"><span class="im"><img loading="lazy" src="${esc(thumb(p.hero, 500))}" data-o="${esc(p.hero)}" alt=""><em>${mon}월</em></span><span class="bd"><b>${esc(p.n)}</b><span>${esc(p.c)} · ${mon}월에 좋은 곳 ${p.good}</span></span></button>`).join('');
+  // 12-22 3판 '아는 이름': 산둥성 → 칭다오처럼 손님이 아는 도시 이름으로(data/known_names.json, reports/GONOGO 아는 이름 표)
+  let KN = {}; try { KN = await (await fetch('/data/known_names.json')).json(); } catch { /* 원래 이름 그대로 */ }
+  rail.querySelector('.cards').innerHTML = picks.map(p => `<button type="button" class="card" data-id="${p.id}"><span class="im"><img loading="lazy" src="${esc(thumb(p.hero, 500))}" data-o="${esc(p.hero)}" alt=""><em>${mon}월</em></span><span class="bd"><b>${esc(KN[p.id] || p.n)}</b><span>${esc(p.c)} · ${mon}월에 좋은 곳 ${p.good}</span></span></button>`).join('');
   const fp = u => { const m = /^https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\/(?:thumb\/)?[0-9a-f]\/[0-9a-f]{2}\/([^/?#]+)/.exec(u || ''); return m ? `https://commons.wikimedia.org/wiki/Special:FilePath/${m[1]}?width=500` : u; };   // 썸네일이 안 되면 원본(수 MB) 대신 위키미디어가 줄여 주는 주소로
   rail.querySelectorAll('img').forEach(im => { im.onerror = () => { const alt = fp(im.dataset.o); if (im.src !== alt) im.src = alt; else if (im.src !== im.dataset.o) im.src = im.dataset.o; }; });
   rail.querySelectorAll('.card').forEach(b => {
@@ -181,7 +183,7 @@ body.we-s5 .we-tos5{display:block}.we-tos5 button{all:unset;cursor:pointer;font:
     }
     const best = got.sort((a, b) => (a[1].level === '적기' ? 0 : 1) - (b[1].level === '적기' ? 0 : 1)).slice(0, 12);
     const fact = j => (j.clim ? j.facts.replace('지난 5년 이맘때 ', '') : (j.facts || '').split(' · ').filter(x => /체감|비 /.test(x)).reverse().join(' · ').replace('체감 ', ''));   // 짧게: '16~20°C · 비 13%'
-    r2.querySelector('.cards').innerHTML = best.length ? best.map(([z, j]) => `<button type="button" class="card" data-id="${z.id}"><span class="im"><img loading="lazy" src="${esc(thumb(z.hero, 500))}" data-o="${esc(z.hero)}" alt=""><em style="background:${W.LV_COLOR[j.level]}">${j.level}</em></span><span class="bd"><b>${esc(z.n)}</b><span>${esc(z.c)} · ${esc(fact(j))}</span></span></button>`).join('')
+    r2.querySelector('.cards').innerHTML = best.length ? best.map(([z, j]) => `<button type="button" class="card" data-id="${z.id}"><span class="im"><img loading="lazy" src="${esc(thumb(z.hero, 500))}" data-o="${esc(z.hero)}" alt=""><em style="background:${W.LV_COLOR[j.level]}">${j.level}</em></span><span class="bd"><b>${esc(KN[z.id] || z.n)}</b><span>${esc(z.c)} · ${esc(fact(j))}</span></span></button>`).join('')
       : `<p class="wait">${W.dateLabel(d)}엔 날씨가 확 좋은 인기 지역이 없어요. 날짜를 바꿔 보세요.</p>`;
     r2.querySelectorAll('img').forEach(im => { im.onerror = () => { const alt = fp(im.dataset.o); if (im.src !== alt) im.src = alt; else if (im.src !== im.dataset.o) im.src = im.dataset.o; }; });
     r2.querySelectorAll('.card').forEach(b => { const z = best.find(x => x[0].id === b.dataset.id)[0];
