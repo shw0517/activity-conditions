@@ -2,13 +2,13 @@
 // + NASA GIBS 위성·야간광(CC0) + 구름 위성(히마와리·GOES) + AWS Terrain Tiles 지형.
 // 근거: reports/ 의 지도·위성·사진, 3D 하늘·지형, 별자리·구름위성·태풍 약관 (2026-12-01).
 // 바탕 지도는 지도마다 따로 고른다(라이트 / 다크 / 위성). 앱 화면 모드와 별개다.
-import * as TR from './trips.js?v=20261223003825';
-import { wireMapI18n } from './map_i18n.js?v=20261223003825';
-import { actsButton, wireActs, mapFilter, zoneFilter, noneOn, rowOk, filtering, easyOf, setScope } from './world_acts.js?v=20261223003825';
-import { SUB_ACT } from '../activities/scenic.js?v=20261223003825';
-import { zoneStory, zoneCities, placePrac } from '../engine/wpack.js?v=20261223003825';
-import { useTiles } from '../engine/gtiles.js?v=20261223003825';
-import { worldSrcPills, worldSrcKinds } from './pointmeta.js?v=20261223003825';
+import * as TR from './trips.js?v=20261223004458';
+import { wireMapI18n } from './map_i18n.js?v=20261223004458';
+import { actsButton, wireActs, mapFilter, zoneFilter, noneOn, rowOk, filtering, easyOf, setScope } from './world_acts.js?v=20261223004458';
+import { SUB_ACT } from '../activities/scenic.js?v=20261223004458';
+import { zoneStory, zoneCities, placePrac } from '../engine/wpack.js?v=20261223004458';
+import { useTiles } from '../engine/gtiles.js?v=20261223004458';
+import { worldSrcPills, worldSrcKinds } from './pointmeta.js?v=20261223004458';
 // 12-22 3판 '아는 이름'(산둥성 → 칭다오): 지역 목록 머리는 아는 도시 이름, 원래 이름은 밑에 작게(data/known_names.json)
 let KNOWN = {}; fetch('/data/known_names.json').then(r => (r.ok ? r.json() : {})).then(j => { KNOWN = j || {}; }).catch(() => {});
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
@@ -551,7 +551,7 @@ export const thumb = (u, w = 500) => {   /* 원본(수천 px) 대신 작은 사�
   } catch { /* 그대로 */ }
   return u;
 };
-const WP_R = big => big ? ['interpolate', ['linear'], ['zoom'], 3, 2.4, 8, 4.2, 10, 3.9, 13, 3.6] : ['interpolate', ['linear'], ['zoom'], 3, 1.6, 8, 2.8, 10, 2.6, 13, 2.4];
+const WP_R = big => big ? ['interpolate', ['linear'], ['zoom'], 3, 2.4, 8, 4.2, 10, 4.4, 13, 5.6, 16, 7] : ['interpolate', ['linear'], ['zoom'], 3, 1.6, 8, 2.8, 10, 3, 13, 4, 16, 5];   // 12-23: 크게 확대할수록 점이 작아져 못 누르던 것 → 확대하면 조금씩 커짐
 export const GOLD = '#d4af37';   /* 금속 금색(대표 12-20: 노랑 말고 금색) */   /* 이번 달 좋은 시기(★-19 금색 점) */
 export async function addWorldZones(map, light = true) {
   const HOV = v => ['case', ['boolean', ['feature-state', 'h'], false], v, 0];
@@ -690,7 +690,7 @@ export async function addWorldZones(map, light = true) {
     if (f && selZ && wl?._cities?.length && !wl?._city && f.properties.zid === selZ) { const own = wl._cities.find(c => c.ids.has(f.properties.id)); if (own) try { wl._setCity(own.k, { fit: false }); } catch { /* 도시 없이 */ } }
     // 도시 단계(12-21 대표 '시를 바꿔 누를 때마다 점이 찍힘' + '경계 너머 점 확인'): 지금 도시 점은 넉넉히(10px), 옆 도시 점은 정확히 맞혔을 때만(5px) — 맞히면 그 도시로 넘어가며 카드
     if (f && wl?._city && !wl._city.ids.has(f.properties.id) && f.properties.zid === selZ) {
-      const pp = map.project(f.geometry.coordinates), near = Math.hypot(pp.x - e.point.x, pp.y - e.point.y) <= 5;
+      const pp = map.project(f.geometry.coordinates), near = Math.hypot(pp.x - e.point.x, pp.y - e.point.y) <= tol + 2;   // 12-23 대표 '이 점은 아예 안 눌림'(벨그라데에서 코수트냐크 숲): 5px만 받던 것 → 다른 점과 같은 여유
       if (near) { const other = wl._cities?.find(c => c.ids.has(f.properties.id)); if (other) wl._setCity(other.k, { fit: false }); }
       else f = null;
     }
@@ -1040,7 +1040,7 @@ body.wl-on.wl-fd:not(.wl-card) .wl-tab{display:flex}
     // 목록에서 빼지 않고 맨 아래로 내려 흐리게 '아직 장소 없음'(자리는 남겨 둔다)
     zl = [...zl.filter(z => z.c > 0), ...zl.filter(z => !(z.c > 0))];
     if (!zl.length) {   // 12-22: 장소를 싣지 않은 나라 — 여러 정부(3곳 이상)가 나라 전체 최고 단계면 그 이유를, 아니면 모으는 중
-      const adv = (await import('./advisory.js?v=20261223003825').then(m => m.advisoryData()).catch(() => null))?.c?.[cc] || {};
+      const adv = (await import('./advisory.js?v=20261223004458').then(m => m.advisoryData()).catch(() => null))?.c?.[cc] || {};
       if (selCC !== cc) return;
       const top = Object.values(adv).filter(v => v[0] === 4 && !v[1]).length;
       el.innerHTML = `${crumbs(cc)}<div class="hd"><div style="flex:1"><h2>${escH(cName(cc))}</h2><div class="sub">${top >= 3 ? `여러 나라 정부가 여행 금지 단계로 둔 곳이라 장소를 싣지 않았습니다.` : `아직 장소를 모으는 중입니다.`}</div></div></div>`;
@@ -1152,7 +1152,7 @@ body.wl-on.wl-fd:not(.wl-card) .wl-tab{display:flex}
     const c = wl?._city, parted = !!wl?._cities?.length && !!selZ;
     const op = wpOp(selZ);   // 12-21 대표 '반투명하게 하지 말라니까': 점은 늘 또렷하게(누를 수 있는지는 이름표·눌림으로 구분)
     map.setPaintProperty('wp-dot', 'circle-opacity', op);
-    if (map.getLayer('wp-label')) map.setPaintProperty('wp-label', 'text-opacity', c ? ['case', ['in', ['get', 'id'], ['literal', [...c.ids]]], 1, 0] : parted ? 0 : 1);
+    if (map.getLayer('wp-label')) map.setPaintProperty('wp-label', 'text-opacity', c ? ['case', ['in', ['get', 'id'], ['literal', [...c.ids]]], 1, ['step', ['zoom'], 0, 12, 0.6]] : parted ? 0 : 1);   // 12-23: 고른 도시 밖 점도 크게 확대하면 이름이 보여야 무슨 점인지 앎
   }
   // 시·도 안 도시 나눔(12-21 대표 '산둥성에 마우스를 대면 지역별로 나눠지게'): 옅은 점선 + 이름, 대면 밝게, 누르면 그 도시로
   let citiesHover = '', cityHi = '';
@@ -1326,7 +1326,7 @@ ${now.length && !now.every(p => top.includes(p)) ? `<h3><i class="gdd"></i>${mon
 <h3 class="all">전체 장소 ${ranked.length}</h3></li>`;
       const olx = el.querySelector('ol'); olx.insertAdjacentHTML('afterbegin', ds); olx.scrollTop = 0;
       // 사진 줄 작은 판정 표시(12-20 대표): 여행 날짜 기준 적기·가능·주의·불가
-      const badge = async () => { const W = await import('./world_judge.js?v=20261223003825'); const uniq = [...new Map([...top, ...now].map(p => [p.id, p])).values()]; const m = await W.judgeMany(uniq, undefined, f.id); if (selZ !== f.id) return; olx.querySelectorAll('.dsli [data-tp]').forEach(b => { b.querySelector('.jb')?.remove(); const lv = m[b.dataset.tp]; if (lv === '실내') b.querySelector('.ti')?.insertAdjacentHTML('beforeend', '<i class="jb jb-in" title="실내 시설이라 날씨 영향이 거의 없어요">실내</i>'); else if (/^시즌/.test(lv)) b.querySelector('.ti')?.insertAdjacentHTML('beforeend', `<i class="jb jb-in" title="시즌 밖이라 날씨 판정을 쉽니다">${lv}</i>`); else if (lv) b.querySelector('.ti')?.insertAdjacentHTML('beforeend', `<i class="jb" style="background:${W.LV_COLOR[lv]}" title="${W.dateLabel(W.tripDate())} 날씨 판정">${W.dateLabel(W.tripDate()).replace(/^\d+\//, '')} ${lv}</i>`);   /* 어느 날 판정인지 같이(12-21: 날짜 없이 '불가'만 떠서 오늘 카드와 엇갈려 보임) */ }); };
+      const badge = async () => { const W = await import('./world_judge.js?v=20261223004458'); const uniq = [...new Map([...top, ...now].map(p => [p.id, p])).values()]; const m = await W.judgeMany(uniq, undefined, f.id); if (selZ !== f.id) return; olx.querySelectorAll('.dsli [data-tp]').forEach(b => { b.querySelector('.jb')?.remove(); const lv = m[b.dataset.tp]; if (lv === '실내') b.querySelector('.ti')?.insertAdjacentHTML('beforeend', '<i class="jb jb-in" title="실내 시설이라 날씨 영향이 거의 없어요">실내</i>'); else if (/^시즌/.test(lv)) b.querySelector('.ti')?.insertAdjacentHTML('beforeend', `<i class="jb jb-in" title="시즌 밖이라 날씨 판정을 쉽니다">${lv}</i>`); else if (lv) b.querySelector('.ti')?.insertAdjacentHTML('beforeend', `<i class="jb" style="background:${W.LV_COLOR[lv]}" title="${W.dateLabel(W.tripDate())} 날씨 판정">${W.dateLabel(W.tripDate()).replace(/^\d+\//, '')} ${lv}</i>`);   /* 어느 날 판정인지 같이(12-21: 날짜 없이 '불가'만 떠서 오늘 카드와 엇갈려 보임) */ }); };
       badge(); olx._badge = badge;
       olx.querySelectorAll('.dsli img').forEach(im => { im.onerror = () => { if (im.dataset.o && im.src !== im.dataset.o) im.src = im.dataset.o; }; });
       olx.querySelectorAll('[data-tp]').forEach(b => { b.onmouseenter = () => { hoverPlace(b.dataset.tp); if (!wl?.querySelector('.pc')) markPlace(ranked.find(x => x.id === b.dataset.tp), false); }; b.onmouseleave = () => { hoverPlace(''); if (!wl?.querySelector('.pc')) { selMk?.remove(); selMk = null; } }; b.onclick = () => { const p = ranked.find(x => x.id === b.dataset.tp); if (p && zz) showCard(p, zz); }; });
@@ -1417,7 +1417,7 @@ ${st.length ? `<ul class="fx">${st.slice(0, 3).map(x => `<li>${escH(x.f)}${x.u ?
     // 판정 한 줄(12-20 대표: 장소 카드 사진 아래, 누구에게나): 여행 날짜(첫 화면 '언제?', 안 고르면 이번 주말) 기준
     const fillJudge = async () => {
       const box = c.querySelector('.jd'); if (!box) return;
-      const W = await import('./world_judge.js?v=20261223003825');
+      const W = await import('./world_judge.js?v=20261223004458');
       const j = await W.judgePlace(p, undefined, zz?.[0]).catch(() => null); if (!c.isConnected || !j) return;
       box.innerHTML = `${j.level ? `<b class="lvb" style="background:${W.LV_COLOR[j.level]}">${j.level}</b>` : ''}<span class="jl"><em>${escH(W.dateLabel(j.date))}</em> ${escH(j.text)}</span>${j.facts ? `<small>${escH(j.facts)}${j.why ? ` · ${escH(j.why)}` : ''}</small>` : ''}`;
     };
@@ -1430,7 +1430,7 @@ ${st.length ? `<ul class="fx">${st.slice(0, 3).map(x => `<li>${escH(x.f)}${x.u ?
     const mob = c.querySelector('.mob');
     mob.onclick = async () => {   // 자세히 보기 → 예전 판정 자세히 보기 화면(12-20 대표 '예전 화면 그대로'). 좌표 없는 곳만 간단 페이지
       if (await openWorldDetail(p, cName(zz[1]), zz[2], zz[1], zz[0])) return;
-      const P = await import('./world_page.js?v=20261223003825');
+      const P = await import('./world_page.js?v=20261223004458');
       const list = await loadZonePts(zz[0]), story = ((await storyOf(zz[1], zz[0])) || {})[p.id] || [];
       P.openPage(p, { host, zz, list, story, cName: cName(zz[1]), onOpen: x => showCard(x, zz), onJudge: null });
     };
@@ -1642,7 +1642,7 @@ async function toOldCard(map, f, p, cn, zn, force) {
   dispatchEvent(new Event('ws:fold'));   // 카드가 뜨면 폰 왼쪽 금색 판은 접음(카드 위를 덮던 것, 12-20)
   const { place, photos } = worldToOld(p, cn, zn, force);
   place.zid = f.zid;   // 좋은 시기 막대 = 지역 기록(data/clim/z-<zid>.json)
-  try { place.trip = (await import('./world_judge.js?v=20261223003825')).tripDate(); } catch { /* */ }   // 12-21 대표 '불가 띄워 놓고 왜 구경 가능': 사진 줄은 여행 날짜 판정 → 카드도 그 날짜 칸으로 열기
+  try { place.trip = (await import('./world_judge.js?v=20261223004458')).tripDate(); } catch { /* */ }   // 12-21 대표 '불가 띄워 놓고 왜 구경 가능': 사진 줄은 여행 날짜 판정 → 카드도 그 날짜 칸으로 열기
   const { extra, story } = worldExtra(p, await worldFacts(f.cc, f.zid, p.id));
   try { place.srcKinds = await worldSrcKinds(p); } catch { /* 칩 없이 */ }
   if (p.cs === 'city') place.approxCity = 1;   // 12-21 출처 종류 칩
@@ -1719,7 +1719,7 @@ export async function openWorldDetail(p, cn, zn, cc, zid) {
   if (p.cs === 'city') place.approxCity = 1;
   try { const pr = zid ? await placePrac(zid, p.id) : null; if (pr) place.prac = pr; } catch { /* */ }
   keepWorld(place, photos, extra, story);
-  try { const pm = await import('./placemedia.js?v=20261223003825'); await pm.addMedia(place.id, photos, extra); } catch { /* 사진 없이 */ }
+  try { const pm = await import('./placemedia.js?v=20261223004458'); await pm.addMedia(place.id, photos, extra); } catch { /* 사진 없이 */ }
   location.hash = `#/detail/${encodeURIComponent(place.id)}/${place.acts[0]}`;
   return true;
 }
