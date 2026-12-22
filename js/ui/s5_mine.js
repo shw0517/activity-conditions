@@ -122,10 +122,10 @@ function tabs() {
 }
 /* 12-21 여행 폴더 칩: 전체 · 여행별(여행이 하나라도 있을 때만) */
 function tripChips() {
-  const L = TR.trips(); if (!L.length) return '';
+  const L = TR.trips(); if (!L.length) return `<nav class="s5m-trips" aria-label="여행">${TR.myTripLink('', '내 여행 만들기')}</nav>`;   /* 3판: 찜 → 내 여행(js/ui/mytrip.js) */
   if (S.trip && !L.some(t => t.id === S.trip)) S.trip = null;
   const all = C.favs().length;
-  return `<nav class="s5m-trips" aria-label="여행">${[`<button type="button" data-trip="" class="${!S.trip ? 'on' : ''}" aria-pressed="${!S.trip}">전체 <span class="n">${all}</span></button>`, ...L.map(t => `<button type="button" data-trip="${esc(t.id)}" class="${S.trip === t.id ? 'on' : ''}" aria-pressed="${S.trip === t.id}"><i class="tr-ring"></i>${esc(t.name)} <small>${esc(TR.dates(t))}</small> <span class="n">${t.ids.length}</span></button>`)].join('')}</nav>`;
+  return `<nav class="s5m-trips" aria-label="여행">${[`<button type="button" data-trip="" class="${!S.trip ? 'on' : ''}" aria-pressed="${!S.trip}">전체 <span class="n">${all}</span></button>`, ...L.map(t => `<button type="button" data-trip="${esc(t.id)}" class="${S.trip === t.id ? 'on' : ''}" aria-pressed="${S.trip === t.id}"><i class="tr-ring"></i>${esc(t.name)} <small>${esc(TR.dates(t))}</small> <span class="n">${t.ids.length}</span></button>`)].join('')}${TR.myTripLink(S.trip, '내 여행 · 날마다 판정')}</nav>`;
 }
 const topHtml = () => (isPC() ? `<div class="s5m-top">${tabs()}${srch()}</div>${tripChips()}` : `<div class="s5m-top">${srch()}${tabs()}</div>${tripChips()}`);
 const nudge = () => (C.nudge() || '').replace('class="ac-nudge panel"', 'class="ac-nudge panel s5m-nudge"');
