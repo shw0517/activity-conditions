@@ -1310,7 +1310,9 @@ main > * { animation: none; }
 }
 /* 지구본으로 단추: 글자 없이, 작은 지구가 자전한다(세계지도가 동그란 창 안에서 흐름) */
 .h2-reset { top: calc(104px + env(safe-area-inset-top)); right: 12px; width: 44px; height: 44px; padding: 0; justify-content: center; border-radius: 50%; }
-.h2-reset .gl { width: 28px; height: 28px; border-radius: 50%; background: var(--surface-2) 0 50% / auto 100% repeat-x; box-shadow: inset -6px -3px 8px rgba(0, 0, 0, .55), inset 2px 2px 4px rgba(255, 255, 255, .25), 0 0 0 1px rgba(255, 255, 255, .15); animation: gl-spin 9s linear infinite; }
+.h2-reset .gl { width: 28px; height: 28px; border-radius: 50%; background: var(--surface-2) 0 50% / auto 100% repeat-x; box-shadow: inset -6px -3px 8px rgba(0, 0, 0, .55), inset 2px 2px 4px rgba(255, 255, 255, .25), 0 0 0 1px rgba(255, 255, 255, .15); }
+/* 12-22 대표 '회사 PC 버벅임': 작은 지구 아이콘이 쉬지 않고 돌아 화면 전체를 매 순간 다시 그리게 했음 → 마우스를 올렸을 때만 돎 */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .h2-reset:hover .gl { animation: gl-spin 9s linear infinite; } }
 @keyframes gl-spin { from { background-position-x: 0; } to { background-position-x: -56px; } }
 @media (prefers-reduced-motion: reduce) { .h2-reset .gl { animation: none; } }
 .h2:not([data-state="globe"]) .h2-reset { display: inline-flex; }

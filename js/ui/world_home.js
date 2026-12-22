@@ -3,7 +3,7 @@
 // 두 칸 다 바깥으로 밀거나 손잡이를 누르면 숨고, 손잡이를 누르면 다시 나온다(가장자리에서 끌어오기는 폰 뒤로 가기와 부딪쳐서 안 씀).
 // 오른쪽 칸 버튼은 원래 버튼(.h2-tools 안, 종 버튼)을 그대로 눌러 주는 것 — 기능을 새로 만들거나 없애지 않음.
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-import { thumb } from './map.js?v=20261222113635';
+import { thumb } from './map.js?v=20261222115810';
 const ico = n => `<i class="ph ph-${n}" aria-hidden="true"></i>`;
 
 // 장소 이름 보이기: 한글 이름이 있으면 한글 부분만, 없으면 영어 부분만('단정학 습지보호구 (盐城…)' → '단정학 습지보호구')
@@ -161,7 +161,7 @@ let _zs = null;
 const km = (a, b, c, d) => { const r = Math.PI / 180, x = Math.sin((c - a) * r / 2) ** 2 + Math.cos(a * r) * Math.cos(c * r) * Math.sin((d - b) * r / 2) ** 2; return 12742 * Math.asin(Math.sqrt(x)); };
 export async function mountAlt(box, p) {
   if (!box || !p || p.lat == null || box.querySelector('.ws-alt')) return;
-  try { _zs = _zs || await (await fetch('/data/world/index/zones.json')).json(); } catch { return; }
+  try { _zs = _zs || await (window.__zonesJ ||= fetch('/data/world/index/zones.json').then(r => r.json())); } catch { return; }
   let best = null, bd = 60;
   for (const z of _zs) { if (z[8] === 1) continue; const d = km(p.lat, p.lon, z[4], z[5]); if (d < bd) { bd = d; best = z; } }
   if (!best) return;
