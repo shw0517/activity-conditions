@@ -5,8 +5,8 @@
    - 장소 자료: 세계 장소(w+8자리)는 위치 색인 data/world/index/loc/<2자리>.json → data/world/pt/<CC>/<zid>.json 에서 id 로. 그 밖(옛 장소·지도에서 찍은 지점)은 찜에 저장된 좌표로 야외 날씨만
    - 알림: 16일 전 · 7일 전 · 그날 토글만 저장. 실제 발송 연결은 아직 없어 '준비 중' 표시
    - CSS 는 이 파일에서 넣음(styles.css 안 건드림) */
-import * as TR from './trips.js?v=20261223003529';
-import * as W from './world_judge.js?v=20261223003529';
+import * as TR from './trips.js?v=20261223003825';
+import * as W from './world_judge.js?v=20261223003825';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const pad = n => String(n).padStart(2, '0');
