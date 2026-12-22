@@ -1,7 +1,7 @@
 // 첫 화면(12-20 대표 '붙여'): 지구본은 그대로 뒤에서 돌고, 위에 '어디 가세요?' 검색 + 아래 '이번 달 가기 좋은 여행지' 사진 카드.
 // 고르면 지도(map.js window.__world)가 나라·지역을 열고 옆 판이 여행지 한 장이 됨. 나라·지역을 고른 동안·장소 카드가 떠 있는 동안은 숨김.
 // 기존 왼쪽 판(검색·종목·오늘 좋은 곳 판정)은 지우지 않고 '오늘 활동 판정 보기'로 열고 닫음.
-import { thumb } from './map.js?v=20261222194757';
+import { thumb } from './map.js?v=20261222195938';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const norm = t => String(t || '').toLowerCase().replace(/[\s·()（）,\-]/g, '');
@@ -27,6 +27,7 @@ export async function mountEntry(host, map) {
 .we .dt{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:13px;text-shadow:0 1px 6px rgba(0,0,0,.6)}.we .dt label{display:flex;align-items:center;gap:6px;font-weight:600}.we .dt input{font:14px Pretendard,system-ui,sans-serif;color:#f1f1f1;background:rgba(22,22,24,.92);border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:5px 8px;color-scheme:dark}.we .dtn{opacity:.8}
 .we .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.we .chips button{all:unset;cursor:pointer;font-size:13px;padding:6px 12px;border:1px solid rgba(255,255,255,.18);border-radius:999px;background:rgba(0,0,0,.4)}.we .chips button:hover{border-color:rgba(255,255,255,.55)}
 .we .s5b{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;margin-top:14px;font:600 14px Pretendard,system-ui,sans-serif;padding:10px 16px;border-radius:999px;background:rgba(22,22,24,.92);border:1px solid rgba(255,255,255,.22);box-shadow:0 6px 18px rgba(0,0,0,.3)}.we .s5b:hover{border-color:rgba(255,255,255,.55)}:root[data-theme="light"] .we .s5b{background:#fff;border-color:rgba(0,0,0,.14)}
+.we.we-moved{display:none!important}html body .s5p.s5p .we-rail{display:block!important}.s5p .we-rail{position:static;padding:12px 16px 14px;background:none;border-bottom:1px solid rgba(255,255,255,.08);color:inherit}.s5p .we-rail .card{flex-basis:150px}.s5p .we-rail .im{height:84px}.s5p .we-rail .r2{display:none}
 .we-rail{position:absolute;z-index:31;left:0;right:0;bottom:0;padding:12px 24px 18px;background:linear-gradient(0deg,rgba(0,0,0,.8) 45%,rgba(0,0,0,0));color:#f1f1f1;font:15px/1.5 Pretendard,system-ui,sans-serif}
 .we-rail h2{font-size:15px;margin:0 0 10px;display:flex;align-items:center;gap:8px}.we-rail h2 i{width:9px;height:9px;border-radius:50%;background:#d4af37}.we-rail h2 small{font-weight:400;opacity:.7;font-size:12px}
 .we-rail .rf{all:unset;cursor:pointer;margin-left:auto;font-size:13px;font-weight:600;padding:4px 10px;border:1px solid rgba(255,255,255,.25);border-radius:999px;background:rgba(0,0,0,.4)}.we-rail.fd .cards{display:none}.we-rail.fd{padding-top:8px;padding-bottom:10px}.we-rail.fd h2{margin:0}
@@ -98,25 +99,27 @@ body.we-s5 .we-tos5{display:block}.we-tos5 button{all:unset;cursor:pointer;font:
   const mq = matchMedia('(max-width:759px)');
   const placeSb = () => {
     const head = document.querySelector('.s5p .s5-head');
-    if (mq.matches && head) {
+    // 12-22 3판(대표 '검색창도 카드에 합치는 거지? PC 기준에서'): PC도 폰처럼 검색칸을 왼쪽 판 맨 위로, 12월 판은 그 아래로. 가운데 떠 있던 판은 숨김
+    if (head) {
       let w = head.querySelector('.s5-where');
       if (!w) { w = document.createElement('div'); w.className = 's5-where'; w.innerHTML = '<h2>어디 가세요?</h2>'; head.prepend(w); }
       if (sbBox.parentNode !== w) { w.querySelector('.sb-pre')?.replaceWith(sbBox); if (sbBox.parentNode !== w) w.append(sbBox); }
-    } else {
-      if (sbBox.parentNode !== sbHome) sbHome.insertBefore(sbBox, sbNext);
-      document.querySelector('.s5p .s5-where')?.remove();
-    }
+    } else if (sbBox.parentNode !== sbHome) sbHome.insertBefore(sbBox, sbNext);
+    const body = document.querySelector('.s5p .s5-body');
+    if (body) { if (rail.parentNode !== body) body.prepend(rail); }   // 12-22 3판: 폰·PC 모두 12월 추천 줄을 판 안 검색 바로 아래로
+    else if (rail.parentNode !== host) host.append(rail);
+    we.classList.toggle('we-moved', !mq.matches);
     window.dispatchEvent(new Event('resize'));
   };
   placeSb(); mq.addEventListener?.('change', placeSb);
-  for (const t of [300, 1000, 2500]) setTimeout(() => { if (mq.matches && !document.querySelector('.s5p .s5-where')) placeSb(); }, t);   // 아래 카드가 늦게 만들어질 때
+  for (const t of [300, 1000, 2500]) setTimeout(() => { if (!document.querySelector('.s5p .s5-where') || !document.querySelector('.s5p .we-rail')) placeSb(); }, t);   // 아래 카드가 늦게 만들어질 때
   // 12-22 대표 '반박자 늦게': 아래 판이 처음 뜬 직후 다시 만들어지면 머리가 빈 채로 0.3초 있다가(판이 줄었다 늘어남) 위 타이머가 채웠음 → 새 머리가 생기는 그 순간(그리기 전)에 바로 채움
-  new MutationObserver(() => { if (mq.matches) { const h = document.querySelector('.s5p .s5-head'); if (h && !h.querySelector('.s5-where')) placeSb(); } }).observe(document.body, { childList: true, subtree: true });
+  new MutationObserver(() => { const h = document.querySelector('.s5p .s5-head'); if (h && !h.querySelector('.s5-where')) placeSb(); }).observe(document.body, { childList: true, subtree: true });
   sbBox.querySelector('input').addEventListener('focus', () => { if (mq.matches) window.dispatchEvent(new CustomEvent('s5:stage', { detail: 'full' })); });
 
 
   // 여행 날짜(12-20 대표 '첫 화면 검색 옆'): 안 고르면 이번 주말. 바꾸면 모든 판정이 그 날짜 기준
-  const W = await import('./world_judge.js?v=20261222194757');
+  const W = await import('./world_judge.js?v=20261222195938');
   // 12-22 대표 '날짜 고르기가 두 군데라 헷갈림': 검색칸 오른쪽 달력 단추 하나에서 하루·기간 둘 다. 기본은 오늘. 왼쪽 판 '여행 날짜'와 같은 저장값(ac:trip)
   const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   const T0 = ymd(new Date());   // 한국 아침 9시 전 UTC 날짜가 어제로 나오던 것 피하기
