@@ -6271,3 +6271,19 @@ body:has(.calp:not([hidden])) .dock-fab { visibility: hidden; }   /* 12-22 피�
   body.is-home .dock-fab { top: calc(env(safe-area-inset-top) + 218px + var(--h2cw, 40px)); bottom: auto !important; right: 12px; width: var(--h2cw, 40px); height: var(--h2cw, 40px); border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); box-shadow: 0 1px 2px rgba(0,0,0,.3); }
   body.is-home.s5-globe.s5-st-full .dock-fab { display: none; }
 }
+/* 12-22 대표 '카드 스크롤이 안 돼, 아래로 내리고 싶은데': 지구본 화면 왼쪽 카드(dock)는 위로 끌어 올리는 단계가 없어 1단계에서도 카드 안 스크롤 */
+@media (max-width: 759px) {
+  body.ws-world .h2[data-stage="1"] .h2-body { overflow-y: auto; touch-action: pan-x pan-y; scrollbar-width: none; }
+  body.ws-world .h2[data-stage="1"] .h2-body::-webkit-scrollbar { display: none; }
+}
+/* 12-22 대표 '카드가 너무 커 — 안쪽은 건드리지 말고 원래 비율 그대로 통째로 줄여(캡처 줄이듯)': 원래 카드(폭 min(76vw,320px))를 그대로 그리고 0.75배로 축소.
+   글자·칸·줄바꿈은 원래와 똑같고 크기만 작아짐(대표 지시로 이 카드에 한해 12px 아래 허용). 높이는 축소 뒤 같은 자리를 채우도록 나눠서 잡음. 손잡이는 축소된 폭에 붙어 카드와 같이 움직임 */
+@media (max-width: 759px) {
+  body.ws-world { --dkz: .75; --dkw: calc(min(76vw, 320px) * .75); }
+  body.ws-world .h2[data-state="place"] .h2-sheet, body.ws-world .h2[data-state="flying"] .h2-sheet {
+    width: min(76vw, 320px); bottom: auto !important; height: calc((100dvh - env(safe-area-inset-top) - 132px - var(--dockb, 180px)) / .75) !important;
+    transform: scale(.75) !important; transform-origin: 0 0; transition: transform .2s cubic-bezier(.22, 1, .36, 1), opacity .3s; }
+  body.ws-world .h2[data-state="place"] .h2-sheet.dk-off, body.ws-world .h2[data-state="flying"] .h2-sheet.dk-off { transform: translateX(calc(-100% - 12px)) scale(.75) !important; }
+  body.ws-world .dk-t { left: calc(8px + var(--dkw) - 2px) !important; transition: left .2s cubic-bezier(.22, 1, .36, 1); }
+  body.ws-world.dk-folded .dk-t { left: 0 !important; }
+}
