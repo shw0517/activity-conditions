@@ -6511,3 +6511,5 @@ html[data-nav]::view-transition-old(root), html[data-nav]::view-transition-new(r
 .al-sheet footer { gap: 8px; } .al-sheet footer .go { flex: 1; min-height: 50px; font-size: 16px; } .al-off { border-radius: 8px; border-color: var(--ln); color: var(--nog); font-size: 15px; }
 .al-demo { border: 1px solid var(--ln); border-radius: 8px; background: var(--soft); box-shadow: none; padding: 14px 16px; } .al-demo b { font-size: 16px; } .al-demo span span { font-size: 15px; color: var(--sub); } .al-demo small { font-size: 13px !important; color: var(--mut); }
 .al-pre-l { gap: 0; } .al-pre-l li { padding: 11px 0; border-bottom: 1px solid var(--ln); font-size: 15px; color: var(--sub); } .al-pre-n { font-size: 13px !important; text-align: left; color: var(--mut); }
+/* 12-24 소개: 글 사이 간격, 볼거리 단추와 위치 줄이 붙지 않게 */
+.a7d #intro .ps{margin-top:8px}.a7d #intro .ps p{font-size:15px;line-height:1.6;overflow-wrap:anywhere}.a7d #intro .d-co-intro{margin-top:16px}.a7d #intro .pm-hl{margin:14px 0 0}

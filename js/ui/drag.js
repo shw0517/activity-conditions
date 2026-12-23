@@ -28,6 +28,18 @@ const wire = ov => { if (ov.nodeType !== 1) return; for (const [o, p] of PANEL) 
   dragDown(ov, el, () => { const x = ov.querySelector('[data-x], [data-alx], .login-x, button[aria-label]'); if (x) x.click(); if (ov.isConnected && !x) ov.remove(); }); return; } };
 export function wireDrag() { if (typeof MutationObserver === 'undefined' || window.__drag) return; window.__drag = 1; new MutationObserver(L => L.forEach(m => m.addedNodes.forEach(wire))).observe(document.body, { childList: true }); }
 
+// 달력을 옆으로 밀면 달이 넘어감(12-24 대표): 앞뒤 달 단추(data-o)가 있는 달력이면 어디서나 됨(새 여행, 언제, 알림)
+export function swipeCal() {
+  if (typeof document === 'undefined' || window.__cal) return; window.__cal = 1; let s = null, on = 0, dx = 0, c = null, bt = null;
+  const near = (n, o) => { for (let k = n; k && k !== document.body; k = k.parentElement) { const b = k.querySelector(`[data-o="${o}"]`); if (b) return b; } return null; };
+  document.addEventListener('touchstart', e => { s = null; on = 0; dx = 0; c = e.touches.length === 1 ? e.target.closest?.('.cal') || e.target.closest?.('.ww,.dcal')?.querySelector('.cal') : null; if (!c || !near(c, 1)) return; s = [e.touches[0].clientX, e.touches[0].clientY]; }, { passive: true });
+  document.addEventListener('touchmove', e => { if (!s) return; const t = e.touches[0], x = t.clientX - s[0], y = t.clientY - s[1]; if (!on) { if (Math.abs(x) < 8 && Math.abs(y) < 8) return; if (Math.abs(y) >= Math.abs(x)) { s = null; return; } on = 1; } if (e.cancelable) e.preventDefault(); dx = x; bt = near(c, x < 0 ? 1 : -1); const k = bt && !bt.disabled ? 1 : .25; c.style.transition = 'none'; c.style.transform = `translateX(${x * k}px)`; c.style.opacity = String(1 - Math.min(.6, Math.abs(x * k) / 400)); }, { passive: false });
+  const end = e => { if (!s) return; s = null; if (!on) return; on = 0; const el = c, d = Math.sign(dx);
+    if (e.type === 'touchend' && Math.abs(dx) > 44 && bt && !bt.disabled) { const p = el.parentElement, box = p.closest('.sheet,.al-sheet') || p; bt.click(); const n = box.querySelector('.cal'); if (n) { n.style.transition = n.style.transform = n.style.opacity = ''; n.animate?.([{ transform: `translateX(${-d * 70}px)`, opacity: .2 }, { transform: 'none', opacity: 1 }], { duration: 220, easing: EASE }); } return; }
+    el.style.transition = `transform .22s ${EASE},opacity .22s`; el.style.transform = ''; el.style.opacity = ''; };
+  document.addEventListener('touchend', end); document.addEventListener('touchcancel', end);
+}
+
 // 사진 크게 보기: 옆으로 끌면 손가락을 따라 넘어가고, 아래로(또는 위로) 끌면 닫힌다
 export function swipePhotos(ov, strip, n, get, set, close) {
   let s = null, ax = '', dx = 0, dy = 0, v = 0, lp = 0, lt = 0; const W = () => ov.clientWidth;

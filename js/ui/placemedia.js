@@ -1,4 +1,4 @@
-import { swipePhotos } from './drag.js?v=20261224013742';
+import { swipePhotos } from './drag.js?v=20261224043533';
 // 장소 사진·볼거리(data/placemedia.json). 그 장소에서 실제로 찍힌 사진만(위치·제목으로 확인), 출처·저작권 표기를 붙인다.
 // 아무 데나 찍은 지점에는 사진을 띄우지 않는다(그곳 사진이 아니므로).
 const V = new URL(import.meta.url).searchParams.get('v') || '';
@@ -76,7 +76,7 @@ if (typeof document !== 'undefined') document.addEventListener('click', e => {  
   box.querySelectorAll('.pm-hl-p').forEach((pnl, i) => { pnl.hidden = !(on && String(i) === b.dataset.hlt); });
 });
 export function highlights(m, lock = false) {
-  const hl = m?.highlights || [], se = m?.season;
+  const said = NM(m?.card), hl = (m?.highlights || []).filter(h => !said || !said.includes(NM(h.t))), se = m?.season;
   if (!hl.length && !se) return '';
   const see = hl.filter(h => !BEFORE.test(h.t)), pre = hl.filter(h => BEFORE.test(h.t));
   // 12-15 P2: 판정 안 하는 곳은 판정 띠와 겹치는 문장을 '금지 내용은 위 판정 띠 · (여기에만 있는 조각)'으로(자료의 band), 출처는 그대로
@@ -103,6 +103,10 @@ export const storyOf = id => {
 };
 const para = t => String(t || '').split(/\n+/).filter(Boolean).map(x => `<p>${esc(x)}</p>`).join('');
 const fig = (ph, i, big = false) => (ph?.[i] ? `<figure class="ps-fig${big ? ' big' : ''}" data-pm><button class="pm-th" data-pi="${i}" aria-label="${esc(ph[i].caption || '사진')} 크게 보기"><img src="${esc(ph[i].url)}" alt="${esc(ph[i].caption || '')}" loading="lazy"${fpos(ph[i])}></button>${ph[i].caption ? `<figcaption>${esc(ph[i].caption)}</figcaption>` : ''}</figure>` : '');
+/* 같은 말 두 번 안 하기(12-24 대표 '이거 소개글 한 줄이야? 이럴 거면 뭐하러 접누'): 앞에서 한 말과 같거나 거의 같은 문장은 뺌 */
+const NM = t => String(t || '').replace(/[^0-9A-Za-z가-힣\u3040-\u30ff\u4e00-\u9fff\u00c0-\u024f]/g, ''), SEN = t => String(t || '').split(/\n+|(?<=[.!?。！？])\s*/).map(x => x.trim()).filter(Boolean);
+const same = (a, seen) => { const n = NM(a); if (!n) return true; if (seen.some(x => x.includes(n))) return true; const w = [...new Set(String(a).split(/[\s.,·]+/).filter(x => x.length > 1))]; return w.length > 3 && seen.some(x => w.filter(q => x.includes(NM(q))).length / w.length >= .85); };
+const fresh = (t, seen) => String(t || '').split(/\n+/).map(l => SEN(l).filter(x => { if (same(x, seen)) return false; seen.push(NM(x)); return true; }).join(' ')).filter(Boolean).join('\n');
 export function storyHtml(st, m) {
   if (!st || !(st.why || st.see || st.story)) return '';
   // 다른 언어 화면: 장소 파일 안의 번역(tr.<lang>)을 쓴다(전체 번역 파일이 4MB로 커지지 않게 이야기는 장소별로). 번역이 없으면 칸을 숨긴다
@@ -110,6 +114,8 @@ export function storyHtml(st, m) {
   if (L) { const t = st.tr?.[L]; if (!t || !(t.why || t.see)) return '';
     st = { ...st, card: t.card || null, why: t.why || null, see: t.see || null, story: t.story || null,
       zone: st.zone && t.zone ? { ...st.zone, t: t.zone_t || st.zone.t, text: t.zone } : null, region: st.region && t.region ? { ...st.region, t: t.region_t || st.region.t, text: t.region } : null }; }
+  const seen = !matchMedia('(min-width:1100px)').matches && m?.card ? [NM(m.card)] : [];   // 폰은 바로 위 소개 문단에 이미 있는 말, PC 는 소개가 맨 위 따로 있어 여기서 온전히
+  st = { ...st, card: fresh(st.card, seen), why: fresh(st.why, seen), see: fresh(st.see, seen), story: fresh(st.story, seen) };
   const ph = m?.photos || [];
   const bigI = ph.length > 3 ? 3 : ph.length === 3 ? null : null;   // 4장 이상이면 4번째를 크게(그 지역 사진, 12-11 사용자)
   const srcs = [...new Set([...(st.src || []), ...(st.zone?.src || []), ...(st.region?.src || [])])].slice(0, 8);
@@ -122,7 +128,10 @@ export function storyHtml(st, m) {
     st.region?.text ? `<h3>이 지역 · <span>${esc(st.region.t || '')}</span></h3>${para(st.region.text)}` : '',
     srcs.length ? `<p class="ps-src">출처 ${srcs.map(u => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(host(u))}</a>`).join('')}</p>` : '',
   ].join('');
-  const html = `<section class="ps" id="story">
+  const len = [st.see, st.story, st.zone?.text, st.region?.text].join('').length, src9 = srcs.length ? `<p class="ps-src">출처 ${srcs.map(u => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(host(u))}</a>`).join('')}</p>` : '';
+  /* 남은 글이 짧으면 접지 않고 이어서 보여 줌 */
+  const short = len < 280 && !st.zone?.text && !st.region?.text, tail = [st.why, st.see, st.story].filter(Boolean);
+  const html = short ? `<section class="ps" id="story">${st.card ? `<p class="ps-lead">${esc(st.card)}</p>` : ''}${tail.map(para).join('')}${src9}</section>` : `<section class="ps" id="story">
     ${st.card ? `<p class="ps-lead">${esc(st.card)}</p>` : ''}
     ${st.why ? `<h3>왜 여기인가</h3>${para(st.why)}` : ''}
     ${more ? `<details class="ps-more"><summary><span>더 읽기</span><i class="ph ph-caret-down" aria-hidden="true"></i></summary>${more}</details>` : ''}

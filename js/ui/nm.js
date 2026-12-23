@@ -3,9 +3,9 @@
    - 땅 색 = 그 지역에서 바깥 장소가 오늘 얼마나 GO 인지(4만 곳 미리 판정, STAT 와 같은 자료). 동그라미 숫자는 쓰지 않음(대표가 싫어함).
    - 별 보기·오로라를 고르면 광해(도시 불빛, NASA)로 바꿔 볼 수 있고, 지역에서는 응급실을 켤 수 있다.
    - 경계: data/world/t(gtiles.js) · 지역 모양: data/world/regions/<나라>.json · 응급실: data/world/safety/<나라>.json */
-import { useTiles } from '../engine/gtiles.js?v=20261224013742';
-import { stack, near as nearPts } from './tapstack.js?v=20261224013742';
-import { advisoryData, GOV } from './advisory.js?v=20261224013742';
+import { useTiles } from '../engine/gtiles.js?v=20261224043533';
+import { stack, near as nearPts } from './tapstack.js?v=20261224043533';
+import { advisoryData, GOV } from './advisory.js?v=20261224043533';
 
 const GRP = [['', '모두'], ['dive', '다이빙', ['scuba', 'freedive']], ['snorkel', '스노클링', ['snorkel']], ['surf', '서핑', ['surf']], ['hike', '하이킹', ['hike', 'mountain']], ['stars', '별 보기', ['stars']], ['aurora', '오로라', ['aurora']], ['balloon', '열기구', ['balloon']], ['view', '전망', ['view']], ['sight', '명소', ['landmark', 'castle', 'ruin', 'oldtown', 'religion']]];
 const PAL = { l: { g1: '#74bd8f', g2: '#c3e3cd', y: '#f5d999', r: '#e9a79c', n: '#dfe3e6', bg: '#ffffff', sea: '#e6eef2', line: '#ffffff', reg: '#e9edef', edge: '#c9d0d5', tx: '#17181a', halo: 'rgba(255,255,255,.85)' }, d: { g1: '#3b8a5c', g2: '#2b5a42', y: '#8a6c2c', r: '#8c4a42', n: '#303338', bg: '#131314', sea: '#1b2229', line: '#131314', reg: '#26292d', edge: '#4a4f55', tx: '#f2f2f2', halo: 'rgba(15,16,18,.85)' } };
@@ -20,9 +20,9 @@ export async function mapPage(run, C, x) {
   document.body.classList.add('nm-on'); if (!x && !KEEP) { act = ''; lights = er = false; } KEEP = false;
   ROOT.innerHTML = `<div class="nmx"><div class="nmh"><div class="nmt"><a class="bk" hidden aria-label="뒤로">${I('arrow-left')}</a><h1></h1><button class="sc" aria-label="찾기">${I('magnifying-glass')}</button><div class="bar-r">${window.__mapTop?.() || ''}</div></div><nav class="nma" aria-label="종목">${GRP.map(([k, n]) => `<button data-a="${k}">${n}</button>`).join('')}</nav></div>
   <div class="nmm"><div class="nmc" aria-label="지도"></div><div class="nmb"><button data-ly aria-label="지도에 보일 것">${I('stack')}</button><button data-me aria-label="내 위치">${I('crosshair')}</button></div><div class="nmy" hidden></div><p class="nmo2" data-noi18n hidden><a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></p></div>
-  <div class="nmp"><div class="nmk"></div><p class="nml"></p><div class="nmd"></div><div class="nmr"></div></div></div>`;
+  <div class="nmp"><button class="nmg0" type="button" aria-label="목록 올리기"><i></i></button><div class="nmk"></div><p class="nml"></p><div class="nmd"></div><div class="nmr"></div></div></div>`;
   const $ = s => ROOT.querySelector(s), box = $('.nmx'), el = $('.nmc');
-  const [X, P, cs, zs, , em] = await Promise.all([C.IDX(), C.PRE(), C.CTRY(), C.ZONES(), C.lib(), J(`/data/world/empty.json?v=${C.VQ}`).catch(() => [])]); if (!alive(run)) return;
+  const [X, P, cs, zs, , em, LAB] = await Promise.all([C.IDX(), C.PRE(), C.CTRY(), C.ZONES(), C.lib(), J(`/data/world/empty.json?v=${C.VQ}`).catch(() => []), J(`/data/world/t/lab.json?v=${C.VQ}`).catch(() => ({}))]); if (!alive(run)) return;
   const ml = window.maplibregl; useTiles(ml);
   const days = P?.days || [], ok = P && P.n === X.r.length && P.h === X.h; let day = days.includes(C.D()) ? C.D() : days[0] || C.D();
   const Z = new Map(zs.map(z => [z[0], z])), cn = Object.fromEntries(cs.map(c => [c.code, c.n])), zShort = n => tr(SHORT[n] || n.replace(/(특별자치시|특별시|광역시)$/, '')), byZ = new Map(), byC = new Map(), EM = new Map(em.map(c => [c.code, c]));
@@ -64,10 +64,21 @@ export async function mapPage(run, C, x) {
   };
   const narrow = () => act && ['stars', 'aurora', 'dive', 'surf', 'balloon'].includes(act);
   const dots = () => { const L = lv === 2 ? byZ.get(zid) || [] : lv && narrow() ? byC.get(cc) || [] : [], s = S(), f = []; for (const i of L) { const r = X.r[i]; if (r[4] != null && inA(i)) f.push(pt([r[5], r[4]], { id: r[0], i, v: s[i] || '-' })); } M.getSource('pts').setData(fc(f)); };
+  /* 나라 이름은 지금 화면에 보이는 그 나라 땅의 한가운데(12-24 대표 '러시아는 저 큰데 두고 절로 해놨냐'). 자리 후보: t/lab.json(tools/country_labels.py) */
+  const AT = {}; let nmk = '';
+  const labs = () => {
+    const o = M.getCenter(), r = Math.PI / 180, z = M.getZoom(), W = el.clientWidth, H = el.clientHeight - ph, dg = 512 * 2 ** z / 360 / Math.cos(o.lat * r), so = Math.sin(o.lat * r), ko = Math.cos(o.lat * r), glb = z < 5.2;
+    const cosA = (x, y) => (glb ? so * Math.sin(y * r) + ko * Math.cos(y * r) * Math.cos((x - o.lng) * r) : 1);
+    return (k, lon, lat) => {
+      const L = LAB[k] || [[lon, lat, 0]]; if (L.length === 1) return cosA(L[0][0], L[0][1]) > .26 ? L[0] : null;
+      let b = null, was = null; for (const a of L) { const c = cosA(a[0], a[1]); if (c < .3) continue; const q = M.project([a[0], a[1]]), m = Math.min(q.x - 34, W - 34 - q.x, q.y - 14, H - 14 - q.y); if (m < 0) continue; const s = Math.min(m, a[2] * dg * c); if (AT[k] === a) was = s; if (!b || s > b[1]) b = [a, s]; }
+      if (!b) return cosA(L[0][0], L[0][1]) > .3 ? L[0] : null; if (was != null && was > b[1] * .7) return AT[k]; return AT[k] = b[0];   // 조금 나은 자리로는 옮기지 않음(이름이 튀지 않게)
+    };
+  };
   const names = async () => {
-    let f = []; if (!lv) f = [...cs.map(c => pt([c.lon, c.lat], { n: tr(c.n), c: c.code, z: c.c > 700 ? 14 : 12.5, k: c.code === HOME ? -1e6 : -c.c })), ...em.map(c => pt([c.lon, c.lat], { n: cn[c.code], c: c.code, z: 12.5, k: -Math.min(60, c.a) }))];
+    let f = []; if (!lv) { const at = labs(), big = k => (LAB[k]?.[0]?.[2] || 0), sz = (k, n) => (big(k) > 7 ? 16 : n > 700 || big(k) > 3.4 ? 14 : 12.5); f = [...cs.map(c => [c.code, at(c.code, c.lon, c.lat), { n: tr(c.n), c: c.code, z: sz(c.code, c.c), k: c.code === HOME ? -1e6 : big(c.code) > 5 ? -1e5 * big(c.code) : -c.c }]), ...em.map(c => [c.code, at(c.code, c.lon, c.lat), { n: cn[c.code], c: c.code, z: 12.5, k: -Math.min(60, c.a) }])].filter(q => q[1]).map(q => pt([q[1][0], q[1][1]], q[2])); const key = f.map(q => q.properties.c + q.geometry.coordinates[0]).join(); if (key === nmk) return; nmk = key; }
     else if (lv === 1 && !EM.has(cc)) { const R = await region(); if (!alive(run) || lv !== 1) return; f = (R?.features || []).filter(q => q.properties.lx != null && byZ.has(q.properties.zid)).map(q => pt([q.properties.lx, q.properties.ly], { n: zShort(Z.get(q.properties.zid)?.[2] || ''), z: 15, k: -(byZ.get(q.properties.zid)?.length || 0) })); }
-    M.getSource('names').setData(fc(f)); const w = lights || C.isDark(); M.setPaintProperty('nm', 'text-color', w ? '#fff' : D.tx); M.setPaintProperty('nm', 'text-halo-color', w ? 'rgba(8,10,14,.8)' : D.halo);
+    if (lv) nmk = ''; M.getSource('names').setData(fc(f)); const w = lights || C.isDark(); M.setPaintProperty('nm', 'text-color', w ? '#fff' : D.tx); M.setPaintProperty('nm', 'text-halo-color', w ? 'rgba(8,10,14,.8)' : D.halo);
   };
   const region = async () => { const k = cc; if (REG?.k !== k) REG = { k, p: J(`/data/world/regions/${k}.json`).catch(() => null) }; return REG.p; };
   const rings = f => (f.geometry?.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry?.coordinates || []).map(p => p[0]);
@@ -143,18 +154,26 @@ export async function mapPage(run, C, x) {
       const z = Z.get(zid)?.[11]; b ||= z; if (b) RB = [[b[0], b[1]], [b[2], b[3]]];
     }
   };
-  const pad = () => { const w = C.wide(); return { top: w ? 60 : 26, left: w ? 70 : 26, right: w ? 90 : 26, bottom: w ? 60 : 30 + ph }; };
+  /* 지역 화면의 아래 판(12-24 대표 '화면 반을 가리고 내려가지지도 않음'): 처음엔 낮게, 손잡이를 끌어 내리면 날짜만 남고 올리면 목록이 다 펼쳐짐 */
+  let sh = 1; const HD = () => [...$('.nmp').children].filter(k => !k.classList.contains('nmr')).reduce((a, k) => a + k.offsetHeight, 1), MID = () => Math.max(Math.round(box.clientHeight * .38), 250), TOP = () => box.clientHeight - $('.nmh').offsetHeight - 6;
+  const HT = k => (k === 0 ? HD() : k === 2 ? TOP() : Math.max(MID(), Math.min(HD() + 60, TOP())));
+  const setSh = k => { const was = ph; sh = k; ph = HT(k); box.classList.add('sn'); box.style.setProperty('--ph', `${ph}px`); box.dataset.sh = k; if (k !== 2) { $('.nmp').scrollTop = 0; const to = k ? ph : HD(); if (polar()) { if (was < TOP() - 4) place(); } else if (was !== to && was < TOP() - 4) M.panBy([0, (ph - was) / 2], { duration: C.calm() ? 0 : 280 }); } setTimeout(() => { box.classList.remove('sn'); if (alive(run) && k !== 2) photos(); }, 320); $('.nmg0').setAttribute('aria-label', tr(k === 2 ? '목록 내리기' : '목록 올리기')); };
+  const pad = () => { const w = C.wide(); return { top: w ? 60 : 26, left: w ? 70 : 26, right: w ? 90 : 26, bottom: w ? 60 : 30 + Math.min(ph, MID()) }; };
   /* 폰: 지도 칸은 그대로 두고 아래 판만 오르내림(칸 크기가 바뀌면 지도가 튐) */
   const sizeP = first => {
-    const n = $('.nmp'), was = ph; ph = C.wide() ? 0 : lv === 2 ? Math.round(box.clientHeight * .47) : [...n.children].reduce((a, k) => a + k.offsetHeight, 1); box.style.setProperty('--ph', `${ph}px`);
+    const n = $('.nmp'), was = ph; ph = C.wide() ? 0 : lv === 2 ? HT(sh) : [...n.children].reduce((a, k) => a + k.offsetHeight, 1); box.style.setProperty('--ph', `${ph}px`);
     n.style.height = ''; if (first || !was || !ph || was === ph || C.calm()) return; const o = { duration: 760, easing: 'cubic-bezier(.4,0,.15,1)' }, d = ph - was;
     $('.nmb').animate([{ transform: `translateY(${d}px)` }, { transform: 'none' }], o); if (d > 0) return void n.animate([{ transform: `translateY(${d}px)` }, { transform: 'none' }], o);
     const h = `${was}px`; n.style.height = h; n.animate([{ transform: 'none' }, { transform: `translateY(${-d}px)` }], o).onfinish = () => { if (n.style.height === h) n.style.height = ''; };   // 내려갈 때는 다 내려간 뒤에 줄임(밑으로 지도가 비치지 않게)
   };
+  let fz = null, ft = 0; const HN = ['dragPan', 'scrollZoom', 'touchZoomRotate', 'doubleClickZoom'];
+  const polar = () => RB && RB[0][1] < -72 && RB[1][0] - RB[0][0] > 150;
   const place = first => {
-    const dur = first || C.calm() ? 0 : 950;
-    if (!lv) { const w = el.clientWidth, h = el.clientHeight - ph, R = Math.min(w, h) * (C.wide() ? .46 : .47), z = Math.log2(R * 2 * Math.PI / 512 * Math.cos(20 * Math.PI / 180) * 1.02); M.easeTo({ center: [first ? 118 : M.getCenter().lng, 20], zoom: z, offset: [0, -ph / 2], duration: dur, easing: EASE }); }
-    else if (RB) M.fitBounds(RB, { padding: pad(), duration: dur, maxZoom: 12, linear: true, easing: EASE });
+    const dur = first || C.calm() ? 0 : 950; fz = null; clearTimeout(ft); if (dur) HN.forEach(k => M[k].disable()); ft = setTimeout(() => { HN.forEach(k => M[k].enable()); fz = M.getZoom(); }, dur ? dur + 40 : 0);
+    const PD = { top: 0, left: 0, right: 0, bottom: ph }, P0 = { top: 0, left: 0, right: 0, bottom: 0 };   // 지구본은 offset 이 먹지 않아 padding 으로 판 위쪽 가운데에 놓음
+    if (!lv) { const w = el.clientWidth, h = el.clientHeight - ph, R = Math.min(w, h) * (C.wide() ? .46 : .47), z = Math.log2(R * 2 * Math.PI / 512 * Math.cos(20 * Math.PI / 180) * 1.02); M.easeTo({ center: [first ? 118 : M.getCenter().lng, 20], zoom: z, padding: PD, duration: dur, easing: EASE }); }
+    else if (polar()) { const R = Math.min(el.clientWidth, el.clientHeight - ph) * .46 / Math.sin(27 * Math.PI / 180), z = Math.log2(R * 2 * Math.PI / 512 * Math.cos(84 * Math.PI / 180)); M.easeTo({ center: [0, -84], zoom: z, padding: PD, duration: dur, easing: EASE }); }
+    else if (RB) M.setPadding(P0), M.fitBounds(RB, { padding: pad(), duration: dur, maxZoom: 12, linear: true, easing: EASE });
   };
 
   /* ---------- 아래(폰)·왼쪽(PC) 판 ---------- */
@@ -171,7 +190,7 @@ export async function mapPage(run, C, x) {
       const L = (lv ? [...byZ].filter(([z]) => Z.get(z)?.[1] === cc).map(([z, l]) => ({ k: z, n: zShort(Z.get(z)[2]), c: cnt(l) })) : [...byC].map(([z, l]) => ({ k: z, n: tr(cn[z] || z), c: cnt(l) }))).filter(o => o.c.n).sort((a, b) => b.c.g - a.c.g || b.c.n - a.c.n);
       box.innerHTML = `<h2>${lv ? '지역 고르기' : 'GO가 많은 나라'}</h2><div class="nmg">${L.slice(0, lv ? 80 : 24).map(o => `<a href="#/m/${o.k}">${sw(code(o.c))}<b>${E(o.n)}</b><span class="c">${goTxt(o.c)}</span></a>`).join('')}</div>`; return;
     }
-    const s = S(), top = new Map((rank || []).map((id, i) => [id, i])), V = { g: 0, i: 1, h: 2, x: 3, s: 4 }, L = (byZ.get(zid) || []).filter(inA).sort((a, b) => (V[s[a]] ?? 5) - (V[s[b]] ?? 5) || (top.get(X.r[a][0]) ?? 99) - (top.get(X.r[b][0]) ?? 99)), c = cnt(byZ.get(zid) || []);
+    const mo = +day.slice(5, 7), inS = i => { const m = C.fromIdx(X, i).m; return m?.length && !m.map(Number).includes(mo) ? 0 : 1; }, s = S(), top = new Map((rank || []).map((id, i) => [id, i])), V = { g: 0, i: 1, h: 2, x: 3, s: 4 }, rk = i => V[s[i]] ?? (inS(i) ? 3.5 : 5), L = (byZ.get(zid) || []).filter(inA).sort((a, b) => rk(a) - rk(b) || (top.get(X.r[a][0]) ?? 99) - (top.get(X.r[b][0]) ?? 99)), c = cnt(byZ.get(zid) || []);
     if (sel) { const p = L.map(i => C.fromIdx(X, i)).find(p => p.id === sel); if (p) k.innerHTML = C.row(p); }
     box.innerHTML = L.length ? `<div class="hd"><h2>${c.g ? `<span>${C.DL()}</span> <b class="gt" data-noi18n>GO</b> <span>${c.g}곳</span>` : `<span>${C.DL()}</span> <span>${c.n}곳</span>`}</h2><a class="lk" href="#/go/${zid}">여행지 정보</a></div>${L.slice(0, shown).map(i => C.row(C.fromIdx(X, i), { dot: 1 })).join('')}${L.length > shown ? `<button class="bt l" data-mr>${L.length - shown}곳 더 보기</button>` : ''}` : none();
     C.wire(box); C.wire(k);
@@ -205,12 +224,12 @@ export async function mapPage(run, C, x) {
   const pick = (id, st) => {
     sel = id; if (!st) ST.clear(); M.setFilter('ps', ['==', ['get', 'id'], id || '']); if (!id) return list();
     const i = X.r.findIndex(r => r[0] === id); if (i < 0) return; const r = X.r[i]; if (lv !== 2) { location.hash = `#/m/${X.z[r[2]][0]}`; return; }
-    const k = $('.nmk'); k.innerHTML = (st?.n > 1 ? `<p class="nmn"><span>이 자리에 ${st.n}곳</span><i data-noi18n>${st.k}/${st.n}</i><button data-zi>크게 보기</button><button data-nx>다음 곳</button></p>` : big ? '<p class="nmn"><button data-zo>전체 보기</button></p>' : '') + C.row(C.fromIdx(X, i)); C.wire(k); $('.nmp').scrollTop = 0;
+    const k = $('.nmk'); k.innerHTML = (st?.n > 1 ? `<p class="nmn"><span>이 자리에 ${st.n}곳</span><i data-noi18n>${st.k}/${st.n}</i><button data-zi>크게 보기</button><button data-nx>다음 곳</button></p>` : big ? '<p class="nmn"><button data-zo>전체 보기</button></p>' : '') + C.row(C.fromIdx(X, i)); C.wire(k); $('.nmp').scrollTop = 0; if (!C.wide() && lv === 2 && sh < 2) { ph = HT(sh); box.style.setProperty('--ph', `${ph}px`); }
   };
 
   /* ---------- 단계 바꾸기 ---------- */
   const go = async (v, first) => {
-    v = v || ''; const z = Z.get(v), was = lv, wz = zid, g = ++G, calm = first || C.calm(), still = () => alive(run) && g === G; sel = ''; shown = 20; big = false; ST.clear();
+    v = v || ''; const z = Z.get(v), was = lv, wz = zid, g = ++G, calm = first || C.calm(), still = () => alive(run) && g === G; sel = ''; shown = 20; big = false; sh = 1; box.dataset.sh = 1; ST.clear();
     if (z) { lv = 2; zid = z[0]; cc = z[1]; } else if (byC.has(v) || EM.has(v)) { cc = v; zid = ''; lv = 1; const L = [...byZ.keys()].filter(k => Z.get(k)?.[1] === v); if (L.length === 1) { lv = 2; zid = L[0]; } } else { lv = 0; cc = zid = ''; }
     if (lv === 1 && EM.has(cc) && !ADV) ADV = await advisoryData(); if (g !== G) return; box.classList.toggle('em', lv === 1 && EM.has(cc)); paint(); mk?.remove(); mk = null; if (lv !== 2) road = false; roads();
     box.dataset.lv = lv; const bk = $('.bk'), one = lv === 2 && [...byZ.keys()].filter(k => Z.get(k)?.[1] === cc).length === 1; bk.hidden = !lv; bk.href = lv === 2 && !one ? `#/m/${cc}` : '#/m';
@@ -240,10 +259,10 @@ export async function mapPage(run, C, x) {
   };
   ROOT.querySelector('.nmx').addEventListener('click', e => {
     const b = e.target.closest('button,a'); if (!b) return; const d = b.dataset;
-    if (d.a != null) { act = d.a; lights = ['stars', 'aurora'].includes(act); tabs(); light(); names(); redo(); b.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); }
+    if (d.a != null) { act = d.a; lights = ['stars', 'aurora'].includes(act); tabs(); light(); nmk = ''; names(); redo(); b.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); }
     else if (d.dd) { day = d.dd; C.setDay(day); redo(); } else if ('mr' in d) { shown += 30; list(); } else if ('nx' in d) { const o = ST.next(); if (o) pick(o.id, o); } else if ('zi' in d) spread(); else if ('zo' in d) { big = false; pick(sel); place(); M.once('moveend', photos); } else if (b.classList.contains('sc')) C.search();
     else if ('ly' in d) menu($('.nmy').hidden);
-    else if (d.l) { if (d.l === 'e') { if (lv !== 2) return C.say('지역을 고르시면 응급실을 보여 드립니다'); er = !er; hosp(); legend(); photos(); } else if (d.l === 'r') { if (lv !== 2) return C.say('지역을 고르시면 길을 보여 드립니다'); road = !road; roads(); } else { lights = d.l === 'l'; light(); names(); legend(); photos(); } menu(false); }
+    else if (d.l) { if (d.l === 'e') { if (lv !== 2) return C.say('지역을 고르시면 응급실을 보여 드립니다'); er = !er; hosp(); legend(); photos(); } else if (d.l === 'r') { if (lv !== 2) return C.say('지역을 고르시면 길을 보여 드립니다'); road = !road; roads(); } else { lights = d.l === 'l'; light(); nmk = ''; names(); legend(); photos(); } menu(false); }
     else if ('me' in d) locate(); else if ('thm' in d) { KEEP = true; window.__nextTheme?.(); }
   });
   const near = (p, L, w) => M.queryRenderedFeatures([[p.x - w, p.y - w], [p.x + w, p.y + w]], { layers: L });
@@ -255,6 +274,16 @@ export async function mapPage(run, C, x) {
     const t = near(e.point, ['nm'], 4)[0]; if (t?.properties.c) { location.hash = `#/m/${t.properties.c}`; return; }   // 이름을 눌러도 들어감(작은 섬나라)
     const f = near(e.point, ['c0'], 0)[0] || near(e.point, ['r0'], 12)[0] || near(e.point, ['c0'], 6)[0]; if (f) location.hash = `#/m/${f.properties.cc}`;
   });
+  /* 판 끌기 */
+  { const n = $('.nmp'); let s = null, on = 0, h0 = 0, v = 0, ly = 0, lt = 0;
+    n.addEventListener('touchstart', e => { s = null; on = 0; v = 0; if (C.wide() || lv !== 2 || e.touches.length > 1 || (sh === 2 && n.scrollTop > 0)) return; s = [e.touches[0].clientX, e.touches[0].clientY]; h0 = ph; ly = s[1]; lt = e.timeStamp; }, { passive: true });
+    n.addEventListener('touchmove', e => { if (!s) return; const t = e.touches[0], x = t.clientX - s[0], y = t.clientY - s[1]; if (!on) { if (Math.abs(x) < 6 && Math.abs(y) < 6) return; if (Math.abs(x) > Math.abs(y) || (sh === 2 && y < 0)) { s = null; return; } on = 1; s[1] = t.clientY; return; } if (e.cancelable) e.preventDefault(); const dt = e.timeStamp - lt; if (dt > 0) v = .6 * v + .4 * (t.clientY - ly) / dt; ly = t.clientY; lt = e.timeStamp; box.style.setProperty('--ph', `${Math.max(HD(), Math.min(TOP(), h0 - (t.clientY - s[1])))}px`); }, { passive: false });
+    const end = e => { if (!on) { s = null; return; } on = 0; const now = Math.max(HD(), Math.min(TOP(), h0 - (ly - s[1]))); s = null; if (e.timeStamp - lt > 90) v = 0; const o = [0, 1, 2]; let k = o.reduce((a, b) => (Math.abs(HT(b) - now) < Math.abs(HT(a) - now) ? b : a)); if (Math.abs(v) > .35) k = v > 0 ? Math.max(0, sh - 1) : Math.min(2, sh + 1); setSh(k); };
+    n.addEventListener('touchend', end); n.addEventListener('touchcancel', end); $('.nmg0').onclick = () => setSh(sh === 2 ? 0 : sh + 1); }
+  /* 나라·지역 안에서 손가락으로 줄이면 한 단계 밖으로(12-24 대표 '지구본 갑자기 사라짐': 전에는 그 나라만 점처럼 남았음). 땅이 화면 밖으로 나가면 제자리로 */
+  M.on('zoomend', e => { if (!lv || fz == null || !e.originalEvent || M.getZoom() > fz - .85) return; fz = null; location.hash = lv === 2 && $('.bk').getAttribute('href') !== '#/m' ? `#/m/${cc}` : '#/m'; });
+  M.on('dragend', () => { if (!lv || fz == null || !RB || polar()) return; const a = M.project([RB[0][0], RB[1][1]]), b = M.project([RB[1][0], RB[0][1]]), W = el.clientWidth, H = el.clientHeight - ph; if (b.x < 40 || a.x > W - 40 || b.y < 40 || a.y > H - 40) place(); });
+  let nt = 0; const relab = () => { if (!lv && fz != null) names(); }; M.on('moveend', relab); M.on('move', () => { if (!nt && !lv) nt = setTimeout(() => { nt = 0; relab(); }, 180); });
   M.on('dragstart', () => ST.clear()); M.on('zoomstart', () => ST.clear());
   M.on('mousemove', e => { M.getCanvas().style.cursor = near(e.point, lv === 2 ? ['pts', 'er'] : lv ? ['r1', 'pts'] : ['c0', 'pts'], 2).length ? 'pointer' : ''; });
   ROOT.querySelector('.nmr').addEventListener('mouseover', e => { const r = e.target.closest('.rw[data-pt]'); if (r && C.wide()) M.setFilter('ps', ['==', ['get', 'id'], r.dataset.pt]); });
