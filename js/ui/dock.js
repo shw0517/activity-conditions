@@ -1,7 +1,7 @@
 // 오른쪽 아래 '커뮤니티' 채팅창: 단추를 누르면 게시판이 작은 창으로 뜬다(글 목록 한 줄씩 → 눌러서 글 보기).
 // 접기 · 전체 화면 · 같이 만들기 탭으로 가기. 창 아래 줄에 제보하기·글쓰기.
 // 같이 만들기 탭·장소 카드·상세 화면에서는 단추를 숨긴다.
-import { renderTogether, openWrite } from './together.js?v=20261223195726';
+import { renderTogether, openWrite } from './together.js?v=20261223202720';
 
 export function mountDock(icon, logo = '') {
   const fab = document.createElement('button');
@@ -9,7 +9,7 @@ export function mountDock(icon, logo = '') {
   fab.innerHTML = `${icon('chat-circle-dots')}<span>커뮤니티</span>`;
   const win = document.createElement('section');
   win.className = 'dock-win'; win.hidden = true; win.setAttribute('aria-label', '커뮤니티');
-  win.innerHTML = `<header class="dock-h"><a class="dock-logo logo" href="#/map" data-home aria-label="GONOGO 처음 화면으로" title="처음 화면으로">${logo}</a><div><b>${icon('users-three')}커뮤니티</b><small>${icon('lock-open')}누구나 로그인 없이 쓸 수 있습니다</small></div>
+  win.innerHTML = `<header class="dock-h"><a class="dock-logo logo" href="#/m" data-home aria-label="GONOGO 처음 화면으로" title="처음 화면으로">${logo}</a><div><b>${icon('users-three')}커뮤니티</b><small>${icon('lock-open')}누구나 로그인 없이 쓸 수 있습니다</small></div>
       <button type="button" data-full aria-label="전체 화면" title="전체 화면">${icon('arrows-out-simple')}</button>
       <a href="#/together" data-go aria-label="같이 만들기에서 열기" title="같이 만들기에서 열기">${icon('arrow-square-out')}</a>
       <button type="button" data-close aria-label="접기" title="접기">${icon('caret-down')}</button></header>

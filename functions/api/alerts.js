@@ -28,7 +28,7 @@ export async function onRequestPost({ request, env }) {
   if (!lv.length) return bad('알림 받을 단계를 하나 이상 골라 주세요');
   const skill = SKILLS.includes(b.skill) ? b.skill : 'normal';
   const days = b.days === 'weekend' ? 'weekend' : 'all';
-  const mode = ['daily', 'all'].includes(b.mode) ? b.mode : 'run';
+  const mode = ['daily', 'all', 'chg'].includes(b.mode) ? b.mode : 'run';
   const dates = [...new Set((Array.isArray(b.dates) ? b.dates : []).map(ymd).filter(Boolean))].sort().slice(0, 60);
   let dFrom = dates[0] || ymd(b.d_from), dTo = dates[dates.length - 1] || ymd(b.d_to);
   if (dFrom && dTo && dTo < dFrom) [dFrom, dTo] = [dTo, dFrom];

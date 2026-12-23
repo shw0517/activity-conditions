@@ -192,7 +192,7 @@ function badge(p, lang, stats) {
 function navLinks(lang) {
   const t = T[lang].tabs, pre = lang === 'en' ? '/en/' : '/';
   // 12-20 아래 탭 4개(사이트와 같게): 블로그는 '소식' 안이라 '소식'에 불이 들어옴. 설정은 사이트 위쪽 톱니
-  const L = [['map', 'map-trifold', `${pre}#/map`], ['acts', 'squares-four', `${pre}#/activities`], ['together', 'newspaper', `${pre}#/together`], ['mine', 'star', `${pre}#/mine`]];
+  const L = [['map', 'map-trifold', `${pre}#/m`], ['acts', 'squares-four', `${pre}#/activities`], ['together', 'newspaper', `${pre}#/together`], ['mine', 'star', `${pre}#/mine`]];
   return L.map(([k, i, h]) => `<a href="${h}"${k === 'together' ? ' class="on" aria-current="page"' : ''}>${ico(i)}<span>${esc(t[k])}</span></a>`).join('');
 }
 const LOGO_SVG = '<svg viewBox="0 0 96 48" aria-hidden="true"><circle cx="24" cy="24" r="17" fill="var(--logo-go)"/><circle cx="70" cy="24" r="13.5" fill="none" stroke="var(--logo-no)" stroke-width="5"/></svg>';

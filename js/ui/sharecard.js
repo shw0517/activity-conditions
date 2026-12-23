@@ -1,11 +1,11 @@
-// 공유 카드(12-23): 비행기 탑승권 모양 1080×1350. 장소 사진 + 이름 + 7일 판정 + QR(찍으면 그 장소가 열림). 저장하거나 카톡·인스타·스레드로 바로 공유.
+// 공유 카드(12-23): 길쭉한 비행기 탑승권 모양 1080×1920(12-23 대표 "짜리몽땅하다"). 장소 사진 + 이름 + 7일 판정 + QR(찍으면 그 장소가 열림). 저장하거나 카톡·인스타·스레드로 바로 공유.
 // 캔버스 글은 번역 층이 못 바꾸므로 window.__tr 로 직접 번역한다.
-import { fetchConditions } from '../sources/index.js?v=20261223195726';
-import { derive, buildDays } from '../engine/engine.js?v=20261223195726';
-import { activityById } from '../activities/index.js?v=20261223195726';
-import { dayWx } from '../engine/wx.js?v=20261223195726';
-import { mediaOf } from './placemedia.js?v=20261223195726';
-import { loadQr } from './a7.js?v=20261223195726';
+import { fetchConditions } from '../sources/index.js?v=20261223202720';
+import { derive, buildDays } from '../engine/engine.js?v=20261223202720';
+import { activityById } from '../activities/index.js?v=20261223202720';
+import { dayWx } from '../engine/wx.js?v=20261223202720';
+import { mediaOf } from './placemedia.js?v=20261223202720';
+import { loadQr } from './a7.js?v=20261223202720';
 
 const ICON = { sun: 'sun', part: 'cloud-sun', cloud: 'cloud', fog: 'cloud-fog', rain: 'cloud-rain', snow: 'cloud-snow', storm: 'cloud-lightning' };
 const COL = { go: '#2B9A57', cau: '#F2A51A', no: '#D8453C', off: '#9aa0a6' };
@@ -30,49 +30,50 @@ export async function drawCard(p, actId, o = {}) {
   await Promise.all([document.fonts.load('54px Phosphor'), ...[500, 700, 800].map(w => document.fonts.load(`${w} 40px SUITv`, `GO주의${name0}`))]).catch(() => {});
   const days = buildDays(act, data, { ...p, sea: data.sea, fresh: p.sea === false && !p.custom }).slice(0, 7);
   const verd = d => (o.shut?.(d.label.key) ? ['off', OFF[li]] : d.best.level <= 1 ? ['go', 'GO'] : d.best.level === 2 ? ['cau', CAU[li]] : ['no', 'NO-GO']);
-  const c = document.createElement('canvas'); c.width = 1080; c.height = 1350; const x = c.getContext('2d');
+  const c = document.createElement('canvas'); c.width = 1080; c.height = 1920; const x = c.getContext('2d');
   const T = (t, X, Y, w, s, col, { al = 'left', sp = 0, max = 0 } = {}) => {
     x.font = `${w} ${s}px ${FONT}`; x.fillStyle = col; x.textAlign = al; if ('letterSpacing' in x) x.letterSpacing = `${sp}px`;
     if (max) while (s > 22 && x.measureText(t).width > max) { s -= 2; x.font = `${w} ${s}px ${FONT}`; }
     if (max && x.measureText(t).width > max) { while (t.length > 4 && x.measureText(`${t}…`).width > max) t = t.slice(0, -1).trimEnd(); t += '…'; }
     x.fillText(t, X, Y); const W = x.measureText(t).width; if ('letterSpacing' in x) x.letterSpacing = '0px'; return W; };
-  const X0 = 40, W0 = 1000, Y0 = 40, H0 = 1270, PADX = 84, CUT = 1010;
-  x.fillStyle = BG; x.fillRect(0, 0, 1080, 1350);
+  const X0 = 110, W0 = 860, Y0 = 60, H0 = 1800, PADX = 164, CUT = 1372, XR = X0 + W0;
+  x.fillStyle = BG; x.fillRect(0, 0, 1080, 1920);
   x.save(); x.beginPath(); x.roundRect(X0, Y0, W0, H0, 28); x.clip();
   x.fillStyle = PAPER; x.fillRect(X0, Y0, W0, H0);
   // 머리: 로고 + BOARDING PASS
-  x.fillStyle = '#1d1e20'; x.fillRect(X0, Y0, W0, 112);
-  if (lg) x.drawImage(lg, 60, 60, 315, 72); else T('GONOGO', PADX, 110, 800, 40, '#fff');
-  T('BOARDING PASS', 1080 - PADX, 109, 700, 30, '#fff', { al: 'right', sp: 5 });
+  x.fillStyle = '#1d1e20'; x.fillRect(X0, Y0, W0, 118);
+  if (lg) x.drawImage(lg, 138, 86, 298, 68); else T('GONOGO', PADX, 132, 800, 40, '#fff');
+  T('BOARDING PASS', 1080 - PADX, 130, 700, 27, '#fff', { al: 'right', sp: 5 });
   // 사진: 그 장소에서 찍은 사진만. 없으면 검은 바탕에 이름만
-  const PY = 152, PH = 500, list = (M?.photos || []).filter(q => q.url && !/^\/api\//.test(q.url)).slice(0, 3); let ph = null;
+  const PY = 178, PH = 762, list = (M?.photos || []).filter(q => q.url && !/^\/api\//.test(q.url)).slice(0, 3); let ph = null;
   x.fillStyle = '#2a2c2f'; x.fillRect(X0, PY, W0, PH);
   for (const q of list) { try { const i = await img(q.url), k = Math.max(W0 / i.width, PH / i.height), w = i.width * k, h = i.height * k, f = /(\d+)%\s+(\d+)%/.exec(q.focus || '');
     x.save(); x.beginPath(); x.rect(X0, PY, W0, PH); x.clip(); x.drawImage(i, X0 + (W0 - w) * (f ? f[1] / 100 : .5), PY + (PH - h) * (f ? f[2] / 100 : .5), w, h); x.restore(); ph = q; break; } catch { /* 다음 사진 */ } }
-  const g = x.createLinearGradient(0, PY + 190, 0, PY + PH); g.addColorStop(0, 'rgba(12,13,15,0)'); g.addColorStop(1, 'rgba(12,13,15,.82)'); x.fillStyle = g; x.fillRect(X0, PY + 190, W0, PH - 190);
-  T([p.region, p.area].filter((v, i, a) => v && a.indexOf(v) === i).map(tr).join(' · '), PADX, PY + PH - 112, 600, 30, 'rgba(255,255,255,.9)', { max: 900 });
-  T(name0, PADX, PY + PH - 40, 800, 70, '#fff', { max: 910, sp: -1.5 });
-  if (ph?.author) { const t = `${ph.author}${ph.license ? ` · ${ph.license}` : ''}`; x.shadowColor = 'rgba(0,0,0,.7)'; x.shadowBlur = 8; T(t.length > 70 ? `${t.slice(0, 69)}…` : t, 1080 - 60, PY + 34, 500, 19, 'rgba(255,255,255,.9)', { al: 'right' }); x.shadowBlur = 0; }
+  const g = x.createLinearGradient(0, PY + 380, 0, PY + PH); g.addColorStop(0, 'rgba(12,13,15,0)'); g.addColorStop(1, 'rgba(12,13,15,.82)'); x.fillStyle = g; x.fillRect(X0, PY + 380, W0, PH - 380);
+  T([p.region, p.area].filter((v, i, a) => v && a.indexOf(v) === i).map(tr).join(' · '), PADX, PY + PH - 122, 600, 32, 'rgba(255,255,255,.92)', { max: 750 });
+  T(name0, PADX, PY + PH - 44, 800, 76, '#fff', { max: 752, sp: -1.5 });
+  if (ph?.author) { const t = `${ph.author}${ph.license ? ` · ${ph.license}` : ''}`; x.shadowColor = 'rgba(0,0,0,.7)'; x.shadowBlur = 8; T(t.length > 64 ? `${t.slice(0, 63)}…` : t, XR - 20, PY + 32, 500, 18, 'rgba(255,255,255,.9)', { al: 'right' }); x.shadowBlur = 0; }
   // 칸: 활동 · 날짜
   const d0 = days[0], ld = d => new Date(Date.UTC(d.label.y, d.label.m - 1, d.label.d)), wd = (d, w = 'short') => ld(d).toLocaleDateString(L, { weekday: w, timeZone: 'UTC' });
-  T('ACTIVITY', PADX, 704, 700, 21, MUT, { sp: 2 }); T(tr(act.short || act.name), PADX, 746, 750, 36, INK, { max: 440 });
-  if (d0) { T('DATE', 580, 704, 700, 21, MUT, { sp: 2 }); T(ld(d0).toLocaleDateString(L, { month: 'long', day: 'numeric', weekday: 'short', timeZone: 'UTC' }), 580, 746, 750, 36, INK, { max: 416 }); }
-  x.fillStyle = '#e3e5e7'; x.fillRect(PADX, 780, 1080 - PADX * 2, 2);
+  T('ACTIVITY', PADX, 1000, 700, 22, MUT, { sp: 2 }); T(tr(act.short || act.name), PADX, 1044, 750, 37, INK, { max: 340 });
+  if (d0) { T('DATE', 536, 1000, 700, 22, MUT, { sp: 2 }); T(ld(d0).toLocaleDateString(L, { month: 'long', day: 'numeric', weekday: 'short', timeZone: 'UTC' }), 536, 1044, 750, 37, INK, { max: 380 }); }
+  x.fillStyle = '#e3e5e7'; x.fillRect(PADX, 1084, 1080 - PADX * 2, 2);
   // 7일
   const cw = (1080 - PADX * 2) / 7;
   days.forEach((d, n) => { const cx = PADX + cw * (n + .5), [k, w] = verd(d), wx = dayWx(data, d.label.key);
-    T(n ? `${d.label.m}/${d.label.d} ${wd(d)}` : TODAY[li], cx, 822, n ? 600 : 750, 23, n ? MUT : INK, { al: 'center', max: cw - 6 });
-    if (wx) { x.font = '46px Phosphor'; x.fillStyle = INK; x.textAlign = 'center'; x.fillText(glyph(ICON[wx.kind] || 'cloud'), cx, 882); T(`${wx.tmax}°`, cx, 920, 650, 27, INK, { al: 'center' }); }
-    x.font = `800 26px ${FONT}`; const tw = Math.min(cw - 14, x.measureText(w).width); T(w, cx, 962, 800, 26, k === 'off' ? MUT : INK, { al: 'center', max: cw - 14 }); x.fillStyle = COL[k]; x.fillRect(cx - tw / 2, 971, tw, 5); });
+    T(n ? `${d.label.m}/${d.label.d} ${wd(d)}` : TODAY[li], cx, 1140, n ? 600 : 750, 21, n ? MUT : INK, { al: 'center', max: cw - 6 });
+    if (wx) { x.font = '46px Phosphor'; x.fillStyle = INK; x.textAlign = 'center'; x.fillText(glyph(ICON[wx.kind] || 'cloud'), cx, 1206); T(`${wx.tmax}°`, cx, 1248, 650, 27, INK, { al: 'center' }); }
+    x.font = `800 25px ${FONT}`; const tw = Math.min(cw - 10, x.measureText(w).width); T(w, cx, 1298, 800, 25, k === 'off' ? MUT : INK, { al: 'center', max: cw - 10 }); x.fillStyle = COL[k]; x.fillRect(cx - tw / 2, 1308, tw, 5); });
   // 절취선 아래: 오늘 판정 + QR
-  if (d0) { const [k, w] = verd(d0); T(`TODAY  ${d0.label.m}/${d0.label.d}`, PADX, 1082, 700, 24, MUT, { sp: 2 }); const tw = T(w, PADX - 4, 1190, 800, 112, k === 'off' ? MUT : INK, { sp: -3, max: 560 }); x.fillStyle = COL[k]; x.fillRect(PADX, 1208, Math.max(60, tw - 6), 11); }
-  T(`${L === 'ko' ? 'gonogo.kr' : 'getgonogo.com'}   ${BASE[li]} ${new Date().toLocaleDateString(L)}`, PADX, 1268, 500, 23, MUT, { max: 600 });
-  try { const q = (await loadQr())(0, 'M'); q.addData(o.url || location.href); q.make(); const n = q.getModuleCount(), s = Math.floor(190 / n), S = s * n, qx = 1080 - PADX - S, qy = 1044;
+  if (d0) { const [k, w] = verd(d0); T(`TODAY  ${d0.label.m}/${d0.label.d}`, PADX, 1446, 700, 24, MUT, { sp: 2 }); const tw = T(w, PADX - 4, 1572, 800, 128, k === 'off' ? MUT : INK, { sp: -3, max: 440 }); x.fillStyle = COL[k]; x.fillRect(PADX, 1594, Math.max(60, tw - 6), 12); }
+  T('GATE', PADX, 1706, 700, 22, MUT, { sp: 2 }); T(L === 'ko' ? 'gonogo.kr' : 'getgonogo.com', PADX, 1748, 750, 34, INK, { max: 400 });
+  T(`${BASE[li]} ${new Date().toLocaleDateString(L)}`, PADX, 1800, 500, 23, MUT, { max: 430 });
+  try { const q = (await loadQr())(0, 'M'); q.addData(o.url || location.href); q.make(); const n = q.getModuleCount(), s = Math.floor(270 / n), S = s * n, qx = 1080 - PADX - S, qy = 1424;
     x.fillStyle = '#fff'; x.fillRect(qx - 12, qy - 12, S + 24, S + 24); x.fillStyle = '#111'; for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (q.isDark(r, k)) x.fillRect(qx + k * s, qy + r * s, s, s);
-    T(SCAN[li], qx + S, 1268, 600, 22, INK, { al: 'right', max: 330 }); } catch { /* QR 없이도 카드는 나감 */ }
+    T(SCAN[li], qx + S, 1748, 600, 23, INK, { al: 'right', max: 330 }); } catch { /* QR 없이도 카드는 나감 */ }
   x.restore();
-  x.fillStyle = '#b9bdc2'; for (let i = X0 + 40; i < X0 + W0 - 34; i += 16) { x.beginPath(); x.arc(i, CUT, 3, 0, 7); x.fill(); }
-  x.fillStyle = BG; for (const X of [X0, X0 + W0]) { x.beginPath(); x.arc(X, CUT, 24, 0, 7); x.fill(); }
+  x.fillStyle = '#b9bdc2'; for (let i = X0 + 40; i < XR - 34; i += 16) { x.beginPath(); x.arc(i, CUT, 3, 0, 7); x.fill(); }
+  x.fillStyle = BG; for (const X of [X0, X0 + W0]) { x.beginPath(); x.arc(X, CUT, 26, 0, 7); x.fill(); }
   x.textAlign = 'left';
   return c;
 }

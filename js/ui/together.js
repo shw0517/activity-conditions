@@ -1,9 +1,9 @@
 // '같이 만들기' 화면: 공지·업데이트(운영자) · 오류·피드백 게시판 · 제보하기(운영자에게만 감).
 // 글쓰기는 본문 하나만 필수. 닉네임·비밀번호·사진은 원하는 사람만. 서버는 Cloudflare Pages Functions(/api/*) + D1 + R2.
 // 서버가 아직 준비 안 됐으면(설정 전) '준비 중'으로 보인다.
-import { waitingTeaser } from './waiting.js?v=20261223195726';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261223195726';
-import { me, loginReady, googleButton } from './account.js?v=20261223195726';
+import { waitingTeaser } from './waiting.js?v=20261223202720';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261223202720';
+import { me, loginReady, googleButton } from './account.js?v=20261223202720';
 const T = s => (window.__tr || (x => x))(s);   // 확인 창·알림 창 글도 고른 언어로
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const BOARDS = [['notice', '공지·업데이트', 'megaphone-simple'], ['free', '자유게시판', 'chats-circle'], ['trip', '장소 후기', 'map-pin-line'], ['feedback', '오류·피드백', 'bug-beetle']];
@@ -97,7 +97,7 @@ export function showPost(main, p, board, icon, { onBack = null } = {}) {
       <button type="button" class="tg-back">${icon('arrow-left')}목록으로</button>
       <h3 class="tg-title" data-noi18n>${esc(t)}</h3>
       <header>${actTag(p.act)}<b>${esc(p.nick || '손님')}</b>${p.verified ? icon('seal-check') : ''}<small>#${esc(p.tag || '')}</small><time>${ago(p.created)}</time></header>
-      ${p.place ? `<a class="tg-place" href="#/map/p/${encodeURIComponent(p.place)}">${icon('map-pin')}${esc(p.placeName || p.place)}</a>` : ''}
+      ${p.place ? `<a class="tg-place" href="#/w/${encodeURIComponent(p.place)}">${icon('map-pin')}${esc(p.placeName || p.place)}</a>` : ''}
       ${rest ? `<p class="tg-body" data-noi18n>${esc(rest)}</p>` : ''}
       ${p.img ? `<img class="tg-img" src="/api/img/${encodeURIComponent(p.img)}" alt="" loading="lazy">` : ''}
       <footer>${isTr ? `<button class="linkish" data-orig>${icon('translate')}원문 보기</button>${board !== 'notice' ? '<small class="tg-mt">기계 번역</small>' : ''}` : (p.lang || 'ko') !== (window.__lang || 'ko') ? `<button class="linkish" data-tr>${icon('translate')}번역 보기</button>` : ''}${board !== 'notice' ? '<button class="linkish" data-rep>신고</button>' : ''}${p.hasPw || p.mine ? '<button class="linkish" data-del>지우기</button>' : ''}</footer>

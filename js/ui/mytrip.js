@@ -5,8 +5,8 @@
    - 장소 자료: 세계 장소(w+8자리)는 위치 색인 data/world/index/loc/<2자리>.json → data/world/pt/<CC>/<zid>.json 에서 id 로. 그 밖(옛 장소·지도에서 찍은 지점)은 찜에 저장된 좌표로 야외 날씨만
    - 알림: 16일 전 · 7일 전 · 그날 토글만 저장. 실제 발송 연결은 아직 없어 '준비 중' 표시
    - CSS 는 이 파일에서 넣음(styles.css 안 건드림) */
-import * as TR from './trips.js?v=20261223195726';
-import * as W from './world_judge.js?v=20261223195726';
+import * as TR from './trips.js?v=20261223202720';
+import * as W from './world_judge.js?v=20261223202720';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const pad = n => String(n).padStart(2, '0');
@@ -90,7 +90,7 @@ const isW = id => /^w[0-9a-f]{8}/.test(id);
 async function resolve(id, fav) {
   if (isW(id)) {
     const z = ((await getJ(`/data/world/index/loc/${id.slice(1, 3)}.json`)) || {})[id];
-    if (z) { const p = ((await getJ(`/data/world/pt/${z[0]}/${z[1]}.json?v=20261223195726`)) || []).find(x => x.id === id); if (p) return { ...p, cc: z[0], zid: z[1] }; }
+    if (z) { const p = ((await getJ(`/data/world/pt/${z[0]}/${z[1]}.json?v=20261223202720`)) || []).find(x => x.id === id); if (p) return { ...p, cc: z[0], zid: z[1] }; }
   }
   return { id, n: fav?.name || '이름 없는 장소', a: 'sightsee', lat: fav?.lat ?? null, lon: fav?.lon ?? null, m: [], plain: 1 };
 }
@@ -112,7 +112,7 @@ const NEAR = 60;   // 대안은 그 장소에서 60km 안(지역이 성 하나�
 function altFor(src, date, worse, skip) {
   const { zid, cc } = src, k = `${src.id}|${date}|${worse}`;
   if (!_alt.has(k)) _alt.set(k, (async () => {
-    const list = ((await getJ(`/data/world/pt/${cc}/${zid}.json?v=20261223195726`)) || []).filter(p => p.lat != null && !skip.has(p.id) && (src.lat == null || km(src, p) <= NEAR)).sort((a, b) => (b.pop || 0) - (a.pop || 0)).slice(0, 12);
+    const list = ((await getJ(`/data/world/pt/${cc}/${zid}.json?v=20261223202720`)) || []).filter(p => p.lat != null && !skip.has(p.id) && (src.lat == null || km(src, p) <= NEAR)).sort((a, b) => (b.pop || 0) - (a.pop || 0)).slice(0, 12);
     if (!list.length) return null;
     const m = await W.judgeMany(list, date, zid).catch(() => ({}));
     const score = v => (v === '적기' ? 0 : v === '실내' ? 0.5 : v === '가능' ? 1 : 9);
@@ -144,7 +144,7 @@ export async function renderMyTrip(root, ctx) {
     const F = favs();
     if (!t) {
       root.innerHTML = `<div class="mt"><h2>내 여행</h2><p class="mt-lead">찜한 곳에 여행 날짜를 넣으면 날마다 판정이 나옵니다.</p>${newForm('새 여행 만들기')}
-        <p class="mt-lead">${F.length ? `찜한 곳 ${F.length}곳을 여행을 만든 뒤 담을 수 있습니다.` : '아직 찜한 곳이 없습니다. 지도에서 별을 누르면 찜한 곳이 모입니다.'} <a href="${F.length ? '#/mine' : '#/map'}" style="color:inherit">${F.length ? '찜 목록 보기' : '지도에서 찾기'}</a></p></div>`;
+        <p class="mt-lead">${F.length ? `찜한 곳 ${F.length}곳을 여행을 만든 뒤 담을 수 있습니다.` : '아직 찜한 곳이 없습니다. 지도에서 별을 누르면 찜한 곳이 모입니다.'} <a href="${F.length ? '#/mine' : '#/m'}" style="color:inherit">${F.length ? '찜 목록 보기' : '지도에서 찾기'}</a></p></div>`;
       wire(my, null, []);
       return;
     }
@@ -164,14 +164,14 @@ export async function renderMyTrip(root, ctx) {
         ${edit ? newForm('이름과 날짜 고치기', t) : ''}${adding ? newForm('새 여행 만들기') : ''}
         ${!t.ids.length ? `<p class="mt-lead">아직 담은 곳이 없습니다. 아래 찜한 곳에서 골라 담아 주세요.</p>` : !days.length ? `<p class="mt-lead">가는 날과 오는 날을 넣으면 담은 곳 ${t.ids.length}곳의 판정이 날마다 나옵니다.</p>` : ''}
         ${t.ids.length ? `<div><h3>${days.length ? '날마다 판정' : '담은 곳'}</h3><div class="mt-scroll"><table class="mt-tb"><thead><tr><th scope="col">장소</th>${days.map(d => { const x = new Date(d + 'T12:00'), w = x.getDay(); return `<th scope="col" data-d="${d}" class="${w === 0 || w === 6 ? 'we' : ''}">${'일월화수목금토'[w]} ${x.getDate()}<em>${x.getMonth() + 1}월</em></th>`; }).join('')}<th scope="col"><span class="mt-g">빼기</span></th></tr></thead>
-          <tbody>${t.ids.map(id => `<tr data-p="${esc(id)}"><th scope="row"><a href="#/map/p/${encodeURIComponent(id)}">${esc(F.find(f => f.id === id)?.name || '불러오는 중')}</a><small></small></th>${days.map(d => `<td data-c="${d}"><span class="mt-g">보는 중</span></td>`).join('')}<td><button type="button" class="mt-x" data-rm="${esc(id)}" aria-label="여행에서 빼기">빼기</button></td></tr>`).join('')}</tbody></table></div>
+          <tbody>${t.ids.map(id => `<tr data-p="${esc(id)}"><th scope="row"><a href="#/w/${encodeURIComponent(id)}">${esc(F.find(f => f.id === id)?.name || '불러오는 중')}</a><small></small></th>${days.map(d => `<td data-c="${d}"><span class="mt-g">보는 중</span></td>`).join('')}<td><button type="button" class="mt-x" data-rm="${esc(id)}" aria-label="여행에서 빼기">빼기</button></td></tr>`).join('')}</tbody></table></div>
           ${cut ? `<p class="mt-lead" style="margin-top:8px">날짜별 칸은 앞 ${MAXD}일까지 보여 드립니다.</p>` : ''}</div>` : ''}
         ${t.ids.length && days.length ? `<div class="mt-note" data-note><p class="sm">날짜별 안내를 만드는 중입니다.</p></div>` : ''}
         <div><h3>알림 받기<span class="mt-soon">준비 중</span></h3>
           <div class="mt-steps">${[['d16', '16일 전', '첫 예보'], ['d7', '7일 전', '판정'], ['d0', '그날', '아침 판정']].map(([k, a, b]) => `<label class="${al[k] ? 'on' : ''}"><span class="top"><b>${a}</b><input type="checkbox" data-al="${k}"${al[k] ? ' checked' : ''}></span><small>${b}</small></label>`).join('')}</div>
           <p class="mt-lead" style="margin-top:8px;font-size:13px">${leftTxt ? esc(leftTxt) + ' ' : ''}알림 발송은 준비 중입니다. 고른 값은 이 기기에 저장해 두었다가 발송이 열리면 그대로 씁니다.</p></div>
         <div><h3>찜한 곳에서 더 담기</h3>${rest.length ? `<div class="mt-chips">${rest.map(f => `<button type="button" data-add="${esc(f.id)}">+ ${esc(f.name || '이름 없는 장소')}</button>`).join('')}</div>` : `<p class="mt-lead">${F.length ? '찜한 곳을 모두 담았습니다.' : '아직 찜한 곳이 없습니다. 지도에서 별을 누르면 여기에 모입니다.'}</p>`}</div>
-        <div class="mt-btns"><a class="mt-btn" href="#/mine">찜 목록으로</a><a class="mt-btn" href="#/map">지도에서 더 찾기</a><button type="button" class="mt-btn" data-del>이 여행 지우기</button></div>
+        <div class="mt-btns"><a class="mt-btn" href="#/mine">찜 목록으로</a><a class="mt-btn" href="#/m">지도에서 더 찾기</a><button type="button" class="mt-btn" data-del>이 여행 지우기</button></div>
       </div></div>`;
     wire(my, t, days);
     if (t.ids.length) fill(my, t, days, F);
@@ -230,7 +230,7 @@ export async function renderMyTrip(root, ctx) {
       if (src) { try { alt = await altFor(src, d, G[src.id][d].r, skip); } catch { /* 대안 없이 */ } }
       if (!alive()) return;
       items.push(`<li><b>${esc(W.dateLabel(d))}</b> · ${names}입니다.${good.length ? ` 담은 곳 가운데 ${good.slice(0, 2).join(', ')}${good.length > 2 ? ' 등' : ''}은 이 날에도 다녀오기 좋습니다.` : ''}
-        ${alt ? `<br><span class="sm">이 날은 가까운 다음 장소가 더 좋습니다.</span> <a href="#/map/p/${encodeURIComponent(alt.p.id)}">${esc(alt.p.n)}</a> ${alt.v === '실내' ? '<span class="mt-g">실내</span>' : `<b class="mt-v k${RANK[alt.v]}">${GW[alt.v] || alt.v}</b>`}` : (src ? '<br><span class="sm">가까운 곳에서 이 날 더 좋은 장소를 찾지 못했습니다.</span>' : '')}</li>`);
+        ${alt ? `<br><span class="sm">이 날은 가까운 다음 장소가 더 좋습니다.</span> <a href="#/w/${encodeURIComponent(alt.p.id)}">${esc(alt.p.n)}</a> ${alt.v === '실내' ? '<span class="mt-g">실내</span>' : `<b class="mt-v k${RANK[alt.v]}">${GW[alt.v] || alt.v}</b>`}` : (src ? '<br><span class="sm">가까운 곳에서 이 날 더 좋은 장소를 찾지 못했습니다.</span>' : '')}</li>`);
     }
     const far = days.some(d => diff(d, ymd(new Date())) > 15);
     box.innerHTML = `<h3 style="margin:0">날짜별 안내</h3>${items.length ? `<ul>${items.join('')}</ul>` : '<p class="sm">여행 기간에 주의나 불가인 날이 없습니다.</p>'}

@@ -5,15 +5,15 @@
    날짜별 = 주간 계획(폰 날짜 기둥 / PC 옆판 + 주 격자). 지도 = 지도 + 낮은 카드(PC 왼쪽 목록). 나라별 = 나라 → 지역 → 장소 + 별.
    판정은 저장한 장소만, 지도 카드와 같은 엔진(home.js judgeFrom)으로. 7일 = 카드 날짜 7칸과 같은 계산(판정 날 뒤는 날씨만).
    저장·알림 자료는 app.js(favs·toggleFav)·notify.js 것을 그대로 쓴다(모양을 바꾸지 않음). */
-import * as TR from './trips.js?v=20261223195726';
-import { judgeFrom } from './home.js?v=20261223195726';
-import { vword, verdictText, ic, esc } from './a7.js?v=20261223195726';
-import { local, hhmm } from '../engine/engine.js?v=20261223195726';
-import { dayWx, extDays } from '../engine/wx.js?v=20261223195726';
-import { bellBtn, wireNotify, alertCountLine } from './notify.js?v=20261223195726';
-import { mountMini, ACT_COLOR } from './map.js?v=20261223195726';
-import { noJudge, lockOf } from './pointmeta.js?v=20261223195726';
-import { placeMatch, skey } from '../searchkey.js?v=20261223195726';
+import * as TR from './trips.js?v=20261223202720';
+import { judgeFrom } from './home.js?v=20261223202720';
+import { vword, verdictText, ic, esc } from './a7.js?v=20261223202720';
+import { local, hhmm } from '../engine/engine.js?v=20261223202720';
+import { dayWx, extDays } from '../engine/wx.js?v=20261223202720';
+import { bellBtn, wireNotify, alertCountLine } from './notify.js?v=20261223202720';
+import { mountMini, ACT_COLOR } from './map.js?v=20261223202720';
+import { noJudge, lockOf } from './pointmeta.js?v=20261223202720';
+import { placeMatch, skey } from '../searchkey.js?v=20261223202720';
 
 const DAY = 86400e3;
 const isPC = () => matchMedia('(min-width: 900px)').matches;
@@ -229,7 +229,7 @@ function placeScreen(x) {
       + `<section class="blk"><div class="h3r"><h3>7일<small>${S.d7 === 'table' ? '종목 × 날짜 · 판정 + 좋은 때' : `${esc(f.a.short)} · 막대 = 좋은 때`}</small></h3><div class="seg s5m-d7" role="group" aria-label="7일 보기"><button type="button" data-d7="bar" class="${S.d7 === 'bar' ? 'on' : ''}" aria-pressed="${S.d7 === 'bar'}">${ic('chart-bar-horizontal')}막대</button><button type="button" data-d7="table" class="${S.d7 === 'table' ? 'on' : ''}" aria-pressed="${S.d7 === 'table'}">${ic('table')}표</button></div></div>${S.d7 === 'table' ? table(e, f) + legend(e) : days7(e, f)}</section>`;
   } else if (e.st === 'wait') body = '<section class="blk"><div class="skel"><span></span><span></span><span></span></div></section>';
   const act = (e.st === 'ok' && e.acts.length ? focusAct(e).a.id : x.p.acts?.[0]) || '';
-  const bt = `<div class="s5m-btns"><a class="s5m-ink" href="#/map/p/${encodeURIComponent(x.id)}${act ? `/${act}` : ''}">${ic('cards')}장소 카드 열기</a>${x.p.lat != null ? `<button type="button" class="s5m-btn" data-map="${esc(x.id)}">${ic('map-trifold')}지도에서 보기</button>` : ''}</div>`;
+  const bt = `<div class="s5m-btns"><a class="s5m-ink" href="#/w/${encodeURIComponent(x.id)}${act ? `/${act}` : ''}">${ic('cards')}장소 카드 열기</a>${x.p.lat != null ? `<button type="button" class="s5m-btn" data-map="${esc(x.id)}">${ic('map-trifold')}지도에서 보기</button>` : ''}</div>`;
   if (isPC()) return `<section class="panel s5m-det" aria-live="polite">${hd}${pt}${body}${bt}</section>`;
   return `<div class="s5m-ps">${hd}${pt}<section class="panel s5m-det">${body}${bt}</section></div>`;
 }
@@ -263,7 +263,7 @@ function detailX(id, k, pop) {
   const off = offOf(e), L = wkLab(k);
   const ul = `<ul>${e.acts.filter(y => bestAt(y, k)).sort((a, b) => lvAt(a, k) - lvAt(b, k)).map(y => `<li>${ic(y.a.icon)}<span>${esc(y.a.short)} ${vb(y, lvAt(y, k))}</span><small>${lvAt(y, k) < 3 ? tm(y, bestAt(y, k), off) : ''}</small></li>`).join('')}</ul>`;
   const t = topAt(e, k);
-  const bt = `<div class="bt"><a class="s5m-ink" href="#/map/p/${encodeURIComponent(id)}/${t ? t.x.a.id : ''}">${ic('cards')}장소 카드 열기</a><button type="button" class="s5m-btn" data-go="${esc(id)}" data-go-d="${k}">${ic('calendar-dots')}7일 보기</button></div>`;
+  const bt = `<div class="bt"><a class="s5m-ink" href="#/detail/${encodeURIComponent(id)}/${t ? t.x.a.id : ''}">${ic('cards')}장소 카드 열기</a><button type="button" class="s5m-btn" data-go="${esc(id)}" data-go-d="${k}">${ic('calendar-dots')}7일 보기</button></div>`;
   const bell = !x.custom && bellOn(x.p);
   if (pop) return `<section class="panel s5m-pop" role="dialog" aria-label="${esc(x.n)}"><div class="phd"><div><h3>${esc(x.n)}</h3><small>${L.m}/${L.d}(${L.wd}) · ${esc(subOf(x))}${bell ? ' · 알림' : ''}</small></div><button type="button" class="s5m-sq" data-close aria-label="닫기">${ic('x')}</button></div>${ul}${bt}</section>`;
   return `<div class="s5m-x"><p class="sub">${esc(subOf(x))}${bell ? ' · 알림 걸어 둠' : ''}</p>${ul}${bt}</div>`;

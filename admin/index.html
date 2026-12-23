@@ -327,7 +327,7 @@ async function loadPhotos() {
   try {
     const { photos } = await api(`photos?status=${PHST}`);
     if (PHST === 'pending') { $('#phn').hidden = !photos.length; $('#phn').textContent = photos.length || ''; }
-    $('#phl').innerHTML = photos.length ? photos.map(x => `<div class="item"><div class="meta">#${x.id} · ${when(x.created)} · <a href="/#/map/p/${encodeURIComponent(x.place)}" target="_blank">${esc(NAMES[x.place] || x.place)}</a> · 이름: <b>${esc(x.credit || '방문자')}</b>${x.lead ? ' · <b>대표 사진</b>' : ''}</div>
+    $('#phl').innerHTML = photos.length ? photos.map(x => `<div class="item"><div class="meta">#${x.id} · ${when(x.created)} · <a href="/#/w/${encodeURIComponent(x.place)}" target="_blank">${esc(NAMES[x.place] || x.place)}</a> · 이름: <b>${esc(x.credit || '방문자')}</b>${x.lead ? ' · <b>대표 사진</b>' : ''}</div>
       <a href="/api/admin/orig/${x.key}" target="_blank" title="원본(위치 정보 포함)"><img src="/api/img/${x.key}" alt="" style="max-width:min(100%,520px);max-height:360px;border-radius:10px;display:block;margin:8px 0"></a>
       <p><input data-cap="${x.id}" value="${esc(x.caption || '')}" placeholder="사진 설명(한 줄, 공개)" maxlength="80" style="width:min(100%,420px);padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:transparent;color:inherit"></p>
       <p>${x.status === 'ok' ? `<button class="btn" data-ph="${x.id}" data-act="${x.lead ? 'ok' : 'lead'}">${x.lead ? '대표에서 내리기' : '대표 사진으로'}</button><button class="btn" data-ph="${x.id}" data-act="back">승인 취소</button>`
@@ -349,7 +349,7 @@ async function loadLists() {
   if (DEMO) { $('#tipl').textContent = $('#postl').textContent = '(시험 모드)'; return; }
   try {
     const { tips } = await api('tips');
-    $('#tipl').innerHTML = tips.length ? tips.map(t => `<div class="item ${t.done ? 'done' : ''}"><div class="meta">#${t.id} · ${when(t.created)} · ${esc(t.lang)}${t.place ? ` · <a href="/#/map/p/${encodeURIComponent(t.place)}" target="_blank">${esc(NAMES[t.place] || t.place)}</a>` : ''}${t.contact ? ` · 연락처: ${esc(t.contact)}` : ''}</div>
+    $('#tipl').innerHTML = tips.length ? tips.map(t => `<div class="item ${t.done ? 'done' : ''}"><div class="meta">#${t.id} · ${when(t.created)} · ${esc(t.lang)}${t.place ? ` · <a href="/#/w/${encodeURIComponent(t.place)}" target="_blank">${esc(NAMES[t.place] || t.place)}</a>` : ''}${t.contact ? ` · 연락처: ${esc(t.contact)}` : ''}</div>
       <div class="body">${esc(t.body)}</div>${JSON.parse(t.imgs || '[]').map(k => `<a href="/api/admin/orig/${k}" target="_blank" title="원본(위치 포함)"><img src="/api/img/${k}" alt=""></a>`).join('')}
       <p>${t.done ? '<span class="meta">처리함</span>' : `<button class="btn" data-done="${t.id}">처리함으로</button>`}</p></div>`).join('') : '아직 제보가 없어요.';
     const { posts } = await api('posts');

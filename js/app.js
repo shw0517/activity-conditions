@@ -1,58 +1,59 @@
 // 화면 흐름: 앱 이름 → 장소(지도)로 볼까/활동으로 볼까 → 상세(판정 → 시간 프로필 → 관문별 근거 → 그림)
 // 앱 화면 글은 정보 전달용이다: 결론은 "~입니다"체, 근거는 개조식.
-import { shutOn, inSeason, seasonHard } from './engine/shut.js?v=20261223195726';
-import * as TR from './ui/trips.js?v=20261223195726';
-import { PLACES, placeById, pointId, loadSpots } from './places.js?v=20261223195726';
-import { ACTIVITIES, activityById } from './activities/index.js?v=20261223195726';
-import { fetchConditions, SOURCE_CREDIT, AIR_CREDIT } from './sources/index.js?v=20261223195726';
-import { dayBest, bestAt, derive, buildDays, nextSummary, bestWindow, summarize, LEVELS, local, hhmm, agreement, farLabel } from './engine/engine.js?v=20261223195726';
-import { SKILLS, skillOf, setSkill, skillInfo, criteriaRows } from './engine/skill.js?v=20261223195726';
-import { lineChart, lineChartFull, compass, tideChart, skyChart, nightFacts, nightFull } from './ui/graphics.js?v=20261223195726';
-import { mountMap, latestCloudTime, baseSwitch, ACT_COLOR } from './ui/map.js?v=20261223195726';
-import { buildField, waveWord, MIN_ZOOM } from './ui/quickmaps.js?v=20261223195726';
-import { openViewer } from './ui/viewer.js?v=20261223195726';
-import { sectionsOf } from './activities/hub.js?v=20261223195726';
-import { GUIDES } from './activities/guides.js?v=20261223195726';
-import { diagram } from './ui/diagrams.js?v=20261223195726';
-import { motionPanel, startMotion } from './ui/motion.js?v=20261223195726';
-import { mountHome, judgeFrom, homeTour } from './ui/home.js?v=20261223195726';
-import { hint as s6hint, openHelp as s6help, renderAbout, CREDITS_REST } from './ui/s6_onboard.js?v=20261223195726';
-import { placeMatch } from './searchkey.js?v=20261223195726';
-import { startTour } from './ui/tour.js?v=20261223195726';
-import { metaPills, statusBanner, statusParts, LOCK_MSG, noJudge, inNogo, lockOf, placeActs, coordText, coordCopy, SRC, navMenu, shareBtn } from './ui/pointmeta.js?v=20261223195726';
-import { seasonMonthsOf, seasonText, climOf, climKey, climRec, getTrip, tripLine, seasonHtml, wireSeason, seasonWindows, halfName, sstOf, band, BAND_WORD, months } from './engine/climate.js?v=20261223195726';
-import { mediaOf, heroHtml, highlights, wirePhotos, wireStory, tagsHtml, askHtml, wireAsk, openPhotos } from './ui/placemedia.js?v=20261223195726';
-import { EASY_ALL, EASY_PILOT, easyCard } from './ui/easy.js?v=20261223195726';
-import { droneGuideHtml, wireDroneGuide } from './ui/droneguide.js?v=20261223195726';
-import { pointCheck, SITE, forcedNote } from './engine/spotcheck.js?v=20261223195726';
-import { dayWx, wxCell, wxTiles, extCells, extDays } from './engine/wx.js?v=20261223195726';
-import { renderTogether, renderRules, BOARD_IDS, mountReviews } from './ui/together.js?v=20261223195726';
-import { renderTogether5 } from './ui/s5_together.js?v=20261223195726';
-import { renderAccount, renderMyActivity, openLoginModal, preloadLogin, me as meNow, syncPrefs, watchPrefs } from './ui/account.js?v=20261223195726';
-import { finishPendingAlert } from './ui/notify.js?v=20261223195726';
-import { mountBell, bellBtn as topBell, openPanel } from './ui/alerts.js?v=20261223195726';
-import { likeBig, wireLike } from './ui/like.js?v=20261223195726';
-import { renderWaiting, markWaiting } from './ui/waiting.js?v=20261223195726';
-import { pageHit, placeHit, hit } from './stats.js?v=20261223195726';
-import { notifyHtml, wireNotify, bellBtn, wantLine } from './ui/notify.js?v=20261223195726';
-import { hitSlot, fillPlaceHit, fillFootHit } from './ui/verify.js?v=20261223195726';
-import { safetyShell, wireSafety } from './ui/safety.js?v=20261223195726';
-import { mountAdvisory, markStops, openPassport } from './ui/advisory.js?v=20261223195726';
-import { mountDock } from './ui/dock.js?v=20261223195726';
-import { gearArt } from './ui/gearart.js?v=20261223195726';
-import { typesOf, myGear, saveGear, overdue, spec } from './gear.js?v=20261223195726';
-import { renderTools, wireTools, TOOLS } from './ui/tools.js?v=20261223195726';
-import { moonPos, gcPos, sunAlt, moonIllum, sunTimes } from './engine/astro.js?v=20261223195726';
-import { goWord as a7GoWord, showLv as a7Lv, verdictCore as a7Core, bestLine as a7Best, modelLine as a7Model, vbLab as a7Lab, calHtml as a7Cal, glanceHtml as a7Glance, whyLine as a7Why, sayLine as a7Say, hourRow as a7Hours, hourPick as a7HourPick, hourLegend as a7Legend, photosPhone as a7Photos, photosGrid as a7Grid, wireSlides as a7Slides, qrPop as a7QrPop, wireQr as a7Qr, pickList as a7Pick, dateText as a7Date, dayName as a7Day, whenText as a7When, verdictText as a7Word, VC as A7VC, CROSS as A7CROSS } from './ui/a7.js?v=20261223195726';
-import { easyGuide } from './ui/easy.js?v=20261223195726';
-import { renderMine } from './ui/s5_mine.js?v=20261223195726';   /* 5차 찜 목록(#/mine · #/places) */
+import { shutOn, inSeason, seasonHard } from './engine/shut.js?v=20261223202720';
+import * as TR from './ui/trips.js?v=20261223202720';
+import { PLACES, placeById, pointId, loadSpots } from './places.js?v=20261223202720';
+import { ACTIVITIES, activityById } from './activities/index.js?v=20261223202720';
+import { fetchConditions, SOURCE_CREDIT, AIR_CREDIT } from './sources/index.js?v=20261223202720';
+import { dayBest, bestAt, derive, buildDays, nextSummary, bestWindow, summarize, LEVELS, local, hhmm, agreement, farLabel } from './engine/engine.js?v=20261223202720';
+import { SKILLS, skillOf, setSkill, skillInfo, criteriaRows } from './engine/skill.js?v=20261223202720';
+import { lineChart, lineChartFull, compass, tideChart, skyChart, nightFacts, nightFull } from './ui/graphics.js?v=20261223202720';
+import { mountMap, latestCloudTime, baseSwitch, ACT_COLOR } from './ui/map.js?v=20261223202720';
+import { buildField, waveWord, MIN_ZOOM } from './ui/quickmaps.js?v=20261223202720';
+import { openViewer } from './ui/viewer.js?v=20261223202720';
+import { sectionsOf } from './activities/hub.js?v=20261223202720';
+import { GUIDES } from './activities/guides.js?v=20261223202720';
+import { diagram } from './ui/diagrams.js?v=20261223202720';
+import { motionPanel, startMotion } from './ui/motion.js?v=20261223202720';
+import { mountHome, judgeFrom, homeTour } from './ui/home.js?v=20261223202720';
+import { hint as s6hint, openHelp as s6help, renderAbout, CREDITS_REST } from './ui/s6_onboard.js?v=20261223202720';
+import { placeMatch } from './searchkey.js?v=20261223202720';
+import { startTour } from './ui/tour.js?v=20261223202720';
+import { metaPills, statusBanner, statusParts, LOCK_MSG, noJudge, inNogo, lockOf, placeActs, coordText, coordCopy, SRC, navMenu, shareBtn } from './ui/pointmeta.js?v=20261223202720';
+import { seasonMonthsOf, seasonText, climOf, climKey, climRec, getTrip, tripLine, seasonHtml, wireSeason, seasonWindows, halfName, sstOf, band, BAND_WORD, months } from './engine/climate.js?v=20261223202720';
+import { mediaOf, heroHtml, highlights, wirePhotos, wireStory, tagsHtml, askHtml, wireAsk, openPhotos } from './ui/placemedia.js?v=20261223202720';
+import { EASY_ALL, EASY_PILOT, easyCard } from './ui/easy.js?v=20261223202720';
+import { droneGuideHtml, wireDroneGuide } from './ui/droneguide.js?v=20261223202720';
+import { pointCheck, SITE, forcedNote } from './engine/spotcheck.js?v=20261223202720';
+import { dayWx, wxCell, wxTiles, extCells, extDays } from './engine/wx.js?v=20261223202720';
+import { renderTogether, renderRules, BOARD_IDS, mountReviews } from './ui/together.js?v=20261223202720';
+import { renderTogether5 } from './ui/s5_together.js?v=20261223202720';
+import { renderAccount, renderMyActivity, openLoginModal, preloadLogin, me as meNow, syncPrefs, watchPrefs } from './ui/account.js?v=20261223202720';
+import { finishPendingAlert } from './ui/notify.js?v=20261223202720';
+import { mountBell, bellBtn as topBell, openPanel } from './ui/alerts.js?v=20261223202720';
+import { likeBig, wireLike } from './ui/like.js?v=20261223202720';
+import { renderWaiting, markWaiting } from './ui/waiting.js?v=20261223202720';
+import { pageHit, placeHit, hit } from './stats.js?v=20261223202720';
+import { notifyHtml, wireNotify, bellBtn, wantLine } from './ui/notify.js?v=20261223202720';
+import { hitSlot, fillPlaceHit, fillFootHit } from './ui/verify.js?v=20261223202720';
+import { safetyShell, wireSafety } from './ui/safety.js?v=20261223202720';
+import { mountAdvisory, markStops, openPassport } from './ui/advisory.js?v=20261223202720';
+import { mountDock } from './ui/dock.js?v=20261223202720';
+import { gearArt } from './ui/gearart.js?v=20261223202720';
+import { typesOf, myGear, saveGear, overdue, spec } from './gear.js?v=20261223202720';
+import { renderTools, wireTools, TOOLS } from './ui/tools.js?v=20261223202720';
+import { moonPos, gcPos, sunAlt, moonIllum, sunTimes } from './engine/astro.js?v=20261223202720';
+import { goWord as a7GoWord, showLv as a7Lv, verdictCore as a7Core, bestLine as a7Best, modelLine as a7Model, vbLab as a7Lab, calHtml as a7Cal, glanceHtml as a7Glance, whyLine as a7Why, sayLine as a7Say, hourRow as a7Hours, hourPick as a7HourPick, hourLegend as a7Legend, photosPhone as a7Photos, photosGrid as a7Grid, wireSlides as a7Slides, qrPop as a7QrPop, wireQr as a7Qr, pickList as a7Pick, dateText as a7Date, dayName as a7Day, whenText as a7When, verdictText as a7Word, VC as A7VC, CROSS as A7CROSS } from './ui/a7.js?v=20261223202720';
+import { easyGuide } from './ui/easy.js?v=20261223202720';
+import { wireDrag } from './ui/drag.js?v=20261223202720';   /* 창을 아래로 끌어 닫기 */
+import { renderMine } from './ui/s5_mine.js?v=20261223202720';   /* 5차 찜 목록(#/mine · #/places) */
 document.documentElement.classList.add('js');   // 장소 페이지 첫 줄 스크립트가 어떤 이유로든 못 돌았을 때도 '자바스크립트 없음' 모양(탭 세로 쌓임)이 남지 않게 (12-15 사파리)
 
 const APP_NAME = 'GONOGO';
 // 로고: 꽉 찬 점 = GO, 빈 원 = NO GO. 색은 CSS(--logo-go/--logo-no)로 라이트·다크 따로
 export const LOGO = `<svg class="logo-mk" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="13" fill="var(--sig)" stroke="var(--sig)" stroke-width="0"/><line class="ray" x1="32.0" y1="14.0" x2="32.0" y2="5.0" stroke="var(--sig)" stroke-width="3.6" stroke-linecap="round"/><line class="ray" x1="41.0" y1="16.4" x2="45.5" y2="8.6" stroke="var(--sig)" stroke-width="3.6" stroke-linecap="round"/><line class="ray" x1="47.6" y1="23.0" x2="55.4" y2="18.5" stroke="var(--sig)" stroke-width="3.6" stroke-linecap="round"/><line class="ray" x1="50.0" y1="32.0" x2="59.0" y2="32.0" stroke="var(--sig)" stroke-width="3.6" stroke-linecap="round"/><line class="ray" x1="47.6" y1="41.0" x2="55.4" y2="45.5" stroke="var(--sig)" stroke-width="3.6" stroke-linecap="round"/><line class="ray" x1="41.0" y1="47.6" x2="45.5" y2="55.4" stroke="var(--sig)" stroke-width="3.6" stroke-linecap="round"/><line class="ray" x1="32.0" y1="50.0" x2="32.0" y2="59.0" stroke="var(--sig)" stroke-width="3.6" stroke-linecap="round"/><line class="ray" x1="23.0" y1="47.6" x2="18.5" y2="55.4" stroke="var(--sig)" stroke-width="3.6" stroke-linecap="round"/><line class="ray" x1="16.4" y1="41.0" x2="8.6" y2="45.5" stroke="var(--sig)" stroke-width="3.6" stroke-linecap="round"/><line class="ray" x1="14.0" y1="32.0" x2="5.0" y2="32.0" stroke="var(--sig)" stroke-width="3.6" stroke-linecap="round"/><line class="ray" x1="16.4" y1="23.0" x2="8.6" y2="18.5" stroke="var(--sig)" stroke-width="3.6" stroke-linecap="round"/><line class="ray" x1="23.0" y1="16.4" x2="18.5" y2="8.6" stroke="var(--sig)" stroke-width="3.6" stroke-linecap="round"/></svg>`;   // 12-22 로고 L3: 작은 자리(뒤로 단추 옆·독)는 금색 해 하나
 export const LOGO_WM = `<svg viewBox="-16 -16 315 72" class="logo-wm" aria-hidden="true" focusable="false"><path d="M33.4 8.8 A17.5 17.5 0 1 0 37.5 20 L21.0 20" fill="none" stroke="var(--fg)" stroke-width="5" stroke-linecap="butt" stroke-linejoin="miter"/><circle cx="67" cy="20" r="17.5" fill="none" stroke="var(--fg)" stroke-width="5"/><path d="M96.5 40 L96.5 2.5 L121.5 37.5 L121.5 0" fill="none" stroke="var(--fg)" stroke-width="5" stroke-linejoin="miter"/><circle cx="151" cy="20" r="17.5" fill="none" stroke="var(--fg)" stroke-width="5"/><path d="M211.4 8.8 A17.5 17.5 0 1 0 215.5 20 L199.0 20" fill="none" stroke="var(--fg)" stroke-width="5" stroke-linecap="butt" stroke-linejoin="miter"/><circle cx="254" cy="20" r="20" fill="var(--sig)" stroke="var(--sig)" stroke-width="0"/><line class="ray" x1="254.0" y1="-4.0" x2="254.0" y2="-12.0" stroke="var(--sig)" stroke-width="3.2" stroke-linecap="round"/><line class="ray" x1="266.0" y1="-0.8" x2="270.0" y2="-7.7" stroke="var(--sig)" stroke-width="3.2" stroke-linecap="round"/><line class="ray" x1="274.8" y1="8.0" x2="281.7" y2="4.0" stroke="var(--sig)" stroke-width="3.2" stroke-linecap="round"/><line class="ray" x1="278.0" y1="20.0" x2="286.0" y2="20.0" stroke="var(--sig)" stroke-width="3.2" stroke-linecap="round"/><line class="ray" x1="274.8" y1="32.0" x2="281.7" y2="36.0" stroke="var(--sig)" stroke-width="3.2" stroke-linecap="round"/><line class="ray" x1="266.0" y1="40.8" x2="270.0" y2="47.7" stroke="var(--sig)" stroke-width="3.2" stroke-linecap="round"/><line class="ray" x1="254.0" y1="44.0" x2="254.0" y2="52.0" stroke="var(--sig)" stroke-width="3.2" stroke-linecap="round"/><line class="ray" x1="242.0" y1="40.8" x2="238.0" y2="47.7" stroke="var(--sig)" stroke-width="3.2" stroke-linecap="round"/><line class="ray" x1="233.2" y1="32.0" x2="226.3" y2="36.0" stroke="var(--sig)" stroke-width="3.2" stroke-linecap="round"/><line class="ray" x1="230.0" y1="20.0" x2="222.0" y2="20.0" stroke="var(--sig)" stroke-width="3.2" stroke-linecap="round"/><line class="ray" x1="233.2" y1="8.0" x2="226.3" y2="4.0" stroke="var(--sig)" stroke-width="3.2" stroke-linecap="round"/><line class="ray" x1="242.0" y1="-0.8" x2="238.0" y2="-7.7" stroke="var(--sig)" stroke-width="3.2" stroke-linecap="round"/></svg>`;   // 12-22 로고 L3(선 글자 GONOGO, 마지막 O = 해)
-const BUILD = '20261223195726';   // tools/stamp.py 가 올릴 때마다 바꾼다
+const BUILD = '20261223202720';   // tools/stamp.py 가 올릴 때마다 바꾼다
 
 const $app = document.getElementById('app');
 const FRESH_MIN = 60;
@@ -83,7 +84,7 @@ const memo = new Map();
 function loadPlace(place) {
   if (memo.has(place.id)) return memo.get(place.id);
   const p = (async () => {
-    if (place.world) await (await import('./ui/world_judge.js?v=20261223195726')).ready();   // 판정 기준표를 먼저
+    if (place.world) await (await import('./ui/world_judge.js?v=20261223202720')).ready();   // 판정 기준표를 먼저
     const cached = store.get(CACHE + place.id);
     // 8~16일 경향(ext)이 생기기 전에 저장한 값은 새로 받는다(등록 장소만)
     if (cached && Date.now() - cached.fetchedAt < FRESH_MIN * 60e3 && (cached.ext || place.custom)) return derive({ ...cached, offline: false });
@@ -378,7 +379,7 @@ async function refreshAuth(force = false) {
 { /* 12-22 대표 '반박자 늦게 툭': 종이 서버 답(로그인 켜짐) 뒤에 붙어 윗줄 막대가 40px 밀렸음 → 지난번에 켜져 있었거나 실제 사이트면 바로 붙이고, 답이 '꺼짐'이면 뗌 */
   let was = null; try { was = localStorage.getItem('ac:bell'); } catch (_) {}
   if (was === '1' || (was == null && !/^(localhost|127\.)/.test(location.hostname))) mountBell(); else document.body.classList.add('no-bell');
-  import('./ui/account.js?v=20261223195726').then(m => m.config()).then(c => { try { localStorage.setItem('ac:bell', c.google ? '1' : '0'); } catch (_) {} if (c.google) mountBell(); else document.body.classList.add('no-bell'); }).catch(() => {}); }   // 오른쪽 위 종(로그인 기능이 켜진 사이트만)
+  import('./ui/account.js?v=20261223202720').then(m => m.config()).then(c => { try { localStorage.setItem('ac:bell', c.google ? '1' : '0'); } catch (_) {} if (c.google) mountBell(); else document.body.classList.add('no-bell'); }).catch(() => {}); }   // 오른쪽 위 종(로그인 기능이 켜진 사이트만)
 window.__openLogin = reason => openLoginModal({ icon, reason, onDone: async () => {
   await refreshAuth(true);
   const done = await finishPendingAlert();   // 누르려던 알림이 있으면 그 설정 창이 바로 열린다
@@ -416,7 +417,7 @@ document.addEventListener('click', e => {
 });
 const toast = msg => { const t = document.createElement('div'); t.className = 'share-toast'; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 1800); };
 /* 12-23 세계 장소(w…)는 /p/ 페이지가 없어 받은 사람이 '페이지를 찾을 수 없습니다'를 봤음 → /w/<id>(한국어 미리보기 있음), 다른 언어는 앱 주소로 */
-const shareUrl = id => { const L = window.__lang || 'ko', pre = L === 'ko' ? '' : `/${L}`; return !/^w[0-9a-f]{8}$/.test(id) ? `${location.origin}${pre}/p/${id}/` : L === 'ko' ? `${location.origin}/w/${id}` : `${location.origin}${pre}/#/w/${id}`; };
+const shareUrl = id => { const L = window.__lang || 'ko', pre = L === 'ko' ? '' : `/${L}`; return !/^w[0-9a-f]{8}$/.test(id) ? `${location.origin}${pre}/p/${id}/` : `${location.origin}/w/${id}?l=${L}`; };   // 누르면 앱의 그 장소, 미리보기는 가로 티켓(functions/w)
 async function shareLink(id, name) {
   const url = id ? shareUrl(id) : location.href;
   const title = `${(window.__tr || (x => x))(name || '')} · GONOGO`;
@@ -433,7 +434,7 @@ document.addEventListener('click', async e => {
     const p = placeById(id); if (!p) return;
     const act = (window.__hash().match(/#\/(?:map\/p|detail)\/[^/]+\/([a-z]+)/) || [])[1];
     toast('카드를 만드는 중…');
-    try { const { shareCard } = await import('./ui/sharecard.js?v=20261223195726'); 
+    try { const { shareCard } = await import('./ui/sharecard.js?v=20261223202720'); 
       const r = await shareCard(p, act, shareUrl(id), { shut: key => noGoDay(p, key)?.[0] === '휴무' }); if (r === 'saved') toast('카드 이미지를 저장했어요'); }
     catch { toast('카드를 만들지 못했어요'); }
     return;
@@ -507,7 +508,7 @@ function frameHtml(title, body, { back = null, sub = '', wide = false, tab = nul
 // ---------- 화면들 ----------
 function splash() {
   $app.innerHTML = `<div class="splash"><h1>${APP_NAME}</h1><p>장소와 시간별 활동 조건</p></div>`;
-  setTimeout(() => { location.hash = '#/map'; }, 700);
+  setTimeout(() => { location.hash = '#/m'; }, 700);
 }
 
 // 한 장소의 활동별 "지금"과 "오늘 최적"
@@ -556,7 +557,7 @@ function homeGlobe(pid, aid) {
   let place = pid ? placeById(pid) : null;
   // 12-22 피클 N2: 처음 여는 세계 장소 공유 링크(#/map/p/w…)는 아직 자료를 안 받아 '없는 장소'로 튕겼음 → 위치 색인(id→나라·지역)으로 찾아 지도가 준비되면 카드를 연다
   if (pid && !place && /^w[0-9a-f]{8}/.test(pid)) {
-    const wid = pid; pid = null; history.replaceState(null, '', '#/map');
+    const wid = pid; pid = null; history.replaceState(null, '', '#/m');
     (async () => {
       try {
         const z = (await (await fetch(`/data/world/index/loc/${wid.slice(1, 3)}.json`)).json())[wid];
@@ -566,7 +567,7 @@ function homeGlobe(pid, aid) {
     })();
   }
   if (pid && !place) {   // 없는 장소 주소: 마지막에 보던 장소를 띄우지 않고 알린 뒤 지구본으로
-    history.replaceState(null, '', '#/map'); setTimeout(() => toast({ en: 'Place not found. Please pick it again on the map.', ja: '場所が見つかりません。地図から選び直してください。', zh: '找不到该地点,请在地图上重新选择。', es: 'No se encontró el lugar. Vuelve a elegirlo en el mapa.' }[window.__lang] || '장소를 찾을 수 없습니다. 지도에서 다시 골라 주십시오.'), 300);
+    history.replaceState(null, '', '#/m'); setTimeout(() => toast({ en: 'Place not found. Please pick it again on the map.', ja: '場所が見つかりません。地図から選び直してください。', zh: '找不到该地点,请在地图上重新选择。', es: 'No se encontró el lugar. Vuelve a elegirlo en el mapa.' }[window.__lang] || '장소를 찾을 수 없습니다. 지도에서 다시 골라 주십시오.'), 300);
     if (HOME && document.body.contains(HOME.el)) return HOME.sync(null, aid);
   }
   // 지구본은 #app 밖(#homekeep)에 두고, 다른 화면에 가 있는 동안 숨겨 둔다. 돌아오면 다시 만들지 않고 보여 주기만 한다.
@@ -584,56 +585,17 @@ function homeGlobe(pid, aid) {
 const CMP = 'ac:cmp';
 const cmpList = () => { try { return JSON.parse(sessionStorage.getItem(CMP)) || []; } catch { return []; } };
 function addCompare({ p, act }) {
-  let l = cmpList().filter(x => x.act === act.id && x.id !== p.id);
+  let l = cmpList().filter(x => x.id !== p.id);
   l.push({ id: p.id, act: act.id, name: p.name, lat: p.lat, lon: p.lon });
   l = l.slice(-3);
   try { sessionStorage.setItem(CMP, JSON.stringify(l)); } catch { /* */ }
   location.hash = '#/compare';
 }
 
-async function compareView() {
-  const l = cmpList(), a = activityById(l[0]?.act);
-  frame('비교', `<section class="panel cmp-map"><div id="cmpmap" class="map"></div></section><div id="cmpbox">${skeleton(2)}</div>
-    <a class="chipbtn cmp-more" href="#/map">${icon('plus')}다른 곳 더 담기</a>
-    <p class="hint">지구본에서 장소를 고르고 판정 카드의 "비교에 담기"를 누르면 여기에 더해집니다(같은 종목, 최대 3곳).</p>`, { back: '#/map', sub: a ? a.name : '', tab: 'map' });
-  const box = document.getElementById('cmpbox');
-  if (!l.length || !a) { box.innerHTML = `<p class="muted">아직 담은 곳이 없습니다. <a class="linkish" href="#/map">지구본에서 고르기</a></p>`; document.querySelector('.cmp-map').hidden = true; return; }
-  const ps = l.map(x => placeById(x.id) || { id: x.id, name: x.name, lat: x.lat, lon: x.lon, custom: true });
-  const rs = await Promise.all(ps.map(p => loadPlace(p).then(d => judgeFrom(d, a, p)).catch(e => ({ err: e.message }))));
-  if (!document.body.contains(box)) return;
-  const cell = (r, f) => (r.err ? '<span class="muted">자료 없음</span>' : r.noSea ? '<span class="muted">바다 아님</span>' : r.none ? '-' : f(r));
-  const rows = [
-    ['지금', r => { const n = r.now || r.h; return `${badge(n.level, a.verdicts[n.level].split(' ')[1])}<small>${local(n.ms, r.data.offset).h}시</small>`; }],
-    ['결정적 숫자', r => { const k = keyItem(r.now || r.h); return k ? `<b><span>${esc(k.label)}</span> <span>${esc(fmtIt(k))}</span></b><small>${esc(limText(k, a))}</small>` : '-'; }],
-    ['오늘 최적', r => (r.best.level >= 3 ? '<span class="muted">계속 나쁨</span>' : `${badge(r.best.level, ['GO', 'GO', '주의', 'NO-GO'][r.best.level])}<small>${hhmm(r.best.from, r.data.offset)}–${hhmm(r.best.to, r.data.offset)}</small>`)],
-    ['7일', r => `<span class="cmp-days">${r.days.slice(0, 7).map(d => `<i data-lv="${d.best.level}" title="${d.label.m}/${d.label.d} ${a.verdicts[d.best.level]}"></i>`).join('')}</span>`],
-    ...a.charts.slice(0, 4).map(c => [c.label, r => { const x = r.data.v[c.key]?.[(r.now || r.h).i]; return x == null ? '-' : `<b>${fmtN(c.key === 'vis' ? x / 1000 : x)}</b><small>${c.key === 'vis' ? 'km' : esc(c.unit)}</small>`; }]),
-  ];
-  // 가장 좋은 곳 표시: 오늘 최적 단계가 가장 낮은(좋은) 곳
-  const scores = rs.map(r => (r.best ? r.best.level * 10 + r.h.level : 99)), top = ps.length > 1 ? Math.min(...scores) : -1;
-  box.innerHTML = `<section class="panel cmp"><div class="cmp-grid" style="--n:${ps.length}">
-    <div class="cmp-h"></div>${ps.map((p, k) => `<div class="cmp-h ${scores[k] === top && top < 99 ? 'best' : ''}"><a href="#/detail/${encodeURIComponent(p.id)}/${a.id}"><b>${esc(p.name)}</b></a>${scores[k] === top && top < 99 ? '<em>오늘 가장 나음</em>' : ''}<button class="icon-btn" data-rm="${k}" aria-label="${esc(p.name)} 빼기">${icon('x')}</button></div>`).join('')}
-    ${rows.map(([n, f]) => `<div class="cmp-k">${esc(n)}</div>${rs.map(r => `<div class="cmp-c">${cell(r, f)}</div>`).join('')}`).join('')}
-  </div></section>`;
-  box.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { const n = cmpList(); n.splice(+b.dataset.rm, 1); try { sessionStorage.setItem(CMP, JSON.stringify(n)); } catch { /* */ } compareView(); });
-  // 지구본 위에 담은 곳을 큰 원 호로 잇는다
-  const api = await mountMap(document.getElementById('cmpmap'), { places: ps, dark: isDark(), center: { lat: ps[0].lat, lon: ps[0].lon }, zoom: 3, pickable: false });
-  await api.ready; const m = document.getElementById('cmpmap').__map; if (!m) return;
-  const arc = (A, B) => { const r = Math.PI / 180, p1 = [A.lat * r, A.lon * r], p2 = [B.lat * r, B.lon * r];
-    const d = 2 * Math.asin(Math.sqrt(Math.sin((p2[0] - p1[0]) / 2) ** 2 + Math.cos(p1[0]) * Math.cos(p2[0]) * Math.sin((p2[1] - p1[1]) / 2) ** 2)) || 1e-9;
-    return Array.from({ length: 65 }, (_, i) => { const f = i / 64, a1 = Math.sin((1 - f) * d) / Math.sin(d), b1 = Math.sin(f * d) / Math.sin(d);
-      const x = a1 * Math.cos(p1[0]) * Math.cos(p1[1]) + b1 * Math.cos(p2[0]) * Math.cos(p2[1]), y = a1 * Math.cos(p1[0]) * Math.sin(p1[1]) + b1 * Math.cos(p2[0]) * Math.sin(p2[1]), z = a1 * Math.sin(p1[0]) + b1 * Math.sin(p2[0]);
-      return [Math.atan2(y, x) / r, Math.atan2(z, Math.hypot(x, y)) / r]; }); };
-  const lines = ps.slice(1).map((p, k) => ({ type: 'Feature', geometry: { type: 'LineString', coordinates: arc(ps[k], p) } }));
-  try { m.addSource('cmp-arc', { type: 'geojson', data: { type: 'FeatureCollection', features: lines } }); m.addLayer({ id: 'cmp-arc', type: 'line', source: 'cmp-arc', paint: { 'line-color': getComputedStyle(document.documentElement).getPropertyValue('--accent').trim(), 'line-width': 2.5, 'line-dasharray': [2, 1.5] } }); } catch { /* */ }
-  if (ps.length > 1) { const b = new maplibregl.LngLatBounds(); ps.forEach(p => b.extend([p.lon, p.lat])); m.fitBounds(b, { padding: 60, maxZoom: 9, duration: 1600 }); }
-  else m.flyTo({ center: [ps[0].lon, ps[0].lat], zoom: 8, duration: 1400 });
-}
-
 // 레이어 지도: 위 탭으로 무엇을 볼지 고르면 지도 전체가 그 기준으로 칠해진다.
 async function mapHome(initial) {   /* 5차 레이어 지도(a5 최종안): 화면은 js/ui/s5_layers.js. 예전 동작(바다·구름 계산, 지구 전체, 3D, 크게 보기, 검색, 종목 칩)은 그 모듈로 옮김 */
-  frame('날씨 지도', '<div id="s5ly-root"></div>', { wide: true, tab: 'map', back: '#/map', sub: '광해·바다·구름', right: `<a class="bar-chip" href="#/map" title="지구본으로">${icon('globe-hemisphere-east')}<span>지구본</span></a>` });
-  const { mountLayers } = await import('./ui/s5_layers.js?v=20261223195726');
+  frame('날씨 지도', '<div id="s5ly-root"></div>', { wide: true, tab: 'map', back: '#/m', sub: '광해·바다·구름', right: `<a class="bar-chip" href="#/m" title="지도로">${icon('globe-hemisphere-east')}<span>지도</span></a>` });
+  const { mountLayers } = await import('./ui/s5_layers.js?v=20261223202720');
   const el = document.getElementById('s5ly-root'); if (!el) return;
   await mountLayers(el, { initial, loadPlace, fits, nowAndBest, miniVerdict, favs, FILTER_ACTS, dark: isDark(), icon, esc });
 }
@@ -679,7 +641,7 @@ function world(cont, country, actId) {
   const countries = [...new Set(inCont.map(p => p.region))];
   if (cont && !country && countries.length === 1) return go(`#/world/${encodeURIComponent(cont)}/${encodeURIComponent(countries[0])}`);
   const rows = (items) => `<ul class="list panel">${items.map(([href, name, sub, ic]) => `<li><a href="${href}">${ic ? `<span class="lead">${icon(ic)}</span>` : ''}<span class="txt"><b>${esc(name)}</b><small>${esc(sub)}</small></span>${icon('caret-right').replace('ph ', 'ph chev ')}</a></li>`).join('')}</ul>`;
-  if (!cont) return frame('나라별로 보기', rows(conts.map(c => { const l = PLACES.filter(p => contOf(p) === c); return [`#/world/${encodeURIComponent(c)}`, c, `${new Set(l.map(p => p.region)).size}개 나라 · 장소 ${l.length}곳`]; })), { back: '#/map', tab: 'map' });
+  if (!cont) return frame('나라별로 보기', rows(conts.map(c => { const l = PLACES.filter(p => contOf(p) === c); return [`#/world/${encodeURIComponent(c)}`, c, `${new Set(l.map(p => p.region)).size}개 나라 · 장소 ${l.length}곳`]; })), { back: '#/m', tab: 'map' });
   if (!country) return frame(cont, rows(countries.map(k => { const l = PLACES.filter(p => p.region === k); return [`#/world/${encodeURIComponent(cont)}/${encodeURIComponent(k)}`, k, actsIn(l).map(a => a.short).join(' · ')]; })), { back: '#/world', tab: 'map' });
   const inCountry = PLACES.filter(p => p.region === country);
   if (!actId) return frame(country, `<h2 class="sec-title">${esc(country)}에서 할 수 있는 활동</h2>` + rows(actsIn(inCountry).map(a => [`#/world/${encodeURIComponent(cont)}/${encodeURIComponent(country)}/${a.id}`, a.name, `추천 장소 ${inCountry.filter(p => fits(a, p)).length}곳`, a.icon])), { back: `#/world/${encodeURIComponent(cont)}`, sub: cont, tab: 'map' });
@@ -701,7 +663,7 @@ function myActivityTab(t) {   // 설정 → 내 활동(12-11): 내 후기·글 /
 function settingsTab() {
   frame('내 정보', '<div id="acct"></div>', { tab: 'settings' });
   const box = document.getElementById('acct');
-  const draw = () => renderAccount(box, { icon, placeName: id => placeById(id)?.name || id, langs: LANG_LIST, themes: THEMES, theme: theme(), setTheme: id => { setTheme(id); draw(); }, onAuth: () => refreshAuth(true).then(m => { if (m.login && !m.user && /^#\/settings/.test(location.hash)) location.hash = '#/map'; }) });   // 로그아웃하면 설정에서 나간다
+  const draw = () => renderAccount(box, { icon, placeName: id => placeById(id)?.name || id, langs: LANG_LIST, themes: THEMES, theme: theme(), setTheme: id => { setTheme(id); draw(); }, onAuth: () => refreshAuth(true).then(m => { if (m.login && !m.user && /^#\/settings/.test(location.hash)) location.hash = '#/m'; }) });   // 로그아웃하면 설정에서 나간다
   draw().then(async () => { await refreshAuth(); await finishPendingAlert(); });
 }
 // 찜 목록(12-13): 로그인 없이도 이 기기에 저장된다. 로그인 안 했으면 권하는 한 줄만(막지 않음)
@@ -714,7 +676,7 @@ function mineTab() {   /* 5차 a5: 장소별 · 날짜별 · 지도 │ 나라�
 async function place(id) {
   const p = placeById(id);
   if (!p) return (location.hash = '#/places');
-  frame(p.custom ? '고른 지점' : p.name, `<div id="cards">${skeleton(3)}</div>`, { back: p.custom ? '#/map' : '#/places', sub: p.region, right: favBtn(p) });
+  frame(p.custom ? '고른 지점' : p.name, `<div id="cards">${skeleton(3)}</div>`, { back: p.custom ? '#/m' : '#/places', sub: p.region, right: favBtn(p) });
   wireFav($app, p);
   try {
     const data = await loadPlace(p);
@@ -758,7 +720,7 @@ function nogoPage() {
     ['adv', '여행 금지 권고 지역', p => !['미답', '위험'].includes(p.nogoKind) && !['banned', 'closed', 'suspended', 'restricted'].includes(p.status?.type)]];
   const row = p => { const a0 = ACTIVITIES.find(a => (p.acts || []).includes(a.id)); return `<li><a href="#/detail/${encodeURIComponent(p.id)}/${a0?.id || ''}"><span class="im" data-nogoim="${esc(p.id)}"></span><b>${esc(p.name)}</b><small>${esc([p.area, p.region].filter(Boolean).join(' · '))}</small><small class="nogo-why" data-nogowhy="${esc(p.id)}"></small></a></li>`; };
   frame('갈 수 없는 곳', `<h2 class="sk-h1">갈 수 없는 곳</h2><p class="lede nogo-lede">이름난 곳이지만 지금은 들어갈 수 없습니다. 판정은 하지 않고, 그곳의 날씨 값과 이야기만 볼 수 있습니다.</p>
-    ${G.map(([k, t, f]) => { const g = L.filter(f); return g.length ? `<h2 class="sec-title">${t} <small>${g.length}</small></h2><ul class="ng-grid">${g.map(row).join('')}</ul>` : ''; }).join('') || '<p class="muted">아직 없습니다.</p>'}`, { back: '#/map', tab: 'map' });
+    ${G.map(([k, t, f]) => { const g = L.filter(f); return g.length ? `<h2 class="sec-title">${t} <small>${g.length}</small></h2><ul class="ng-grid">${g.map(row).join('')}</ul>` : ''; }).join('') || '<p class="muted">아직 없습니다.</p>'}`, { back: '#/m', tab: 'map' });
   L.forEach(p => mediaOf(p.id).then(m => { const el = document.querySelector(`[data-nogowhy="${CSS.escape(p.id)}"]`); if (el) el.textContent = p.hook || m?.card || p.status?.reason || ''; const im = document.querySelector(`[data-nogoim="${CSS.escape(p.id)}"]`), ph = m?.photos?.[0]; if (im && ph) { im.innerHTML = `<img src="${esc(ph.url)}" alt="${esc(ph.caption || '')}" loading="lazy">`; im.firstChild.onerror = e => e.target.remove(); } }));
 }
 
@@ -789,7 +751,7 @@ function activitySection(a, secId, item) {
         <ul class="cp-res" id="cpres" hidden></ul>
         <div class="chips-row wrap cp-chips">
           <button class="chipbtn" data-cpnear>${icon('navigation-arrow')}내 위치에서 가까운 곳</button>
-          <a class="chipbtn" href="#/map/a/${a.id}">${icon('globe-hemisphere-east')}지구본에서 고르기</a>
+          <a class="chipbtn" href="#/m">${icon('globe-hemisphere-east')}지도에서 고르기</a>
           <button class="chipbtn" data-cpmap>${icon('map-trifold')}지도에서 고르기</button>
           ${myFavs.slice(0, 6).map(f => `<button class="chipbtn" data-cpid="${esc(f.id)}">${icon('star')}${esc(f.name)}</button>`).join('')}
         </div>
@@ -900,7 +862,7 @@ function activitySection(a, secId, item) {
   const hasActMap = !!ACT_MAP[a.id];
   if (s.id === 'conditions') {
     const ps = PLACES.filter(p => fits(a, p));
-    frame(s.name, `${hasActMap ? `<a class="chipbtn big" href="#/map/${ACT_MAP[a.id]}">${icon('map-trifold')}지도에서 보기</a>` : ''}
+    frame(s.name, `${hasActMap ? `<a class="chipbtn big" href="#/m">${icon('map-trifold')}지도에서 보기</a>` : ''}
       <p class="hint">지도에서 아무 지점이나 누르면 이 활동의 판정도 함께 나옵니다.</p>
       <h2 class="sec-title">장소 <small>오늘 최적 판정</small></h2>
       <ul class="list panel">${ps.map(p => placeRow(p, `#/detail/${p.id}/${a.id}`)).join('') || '<li><div class="row muted">등록된 장소가 없습니다.</div></li>'}</ul>`, opts);
@@ -1423,7 +1385,7 @@ async function mountDetail(root, p, a, o = {}) {
     return;
   }
   const ptNote = chk.block ? forcedNote(a) : chk.note;
-  const WJ = p.world ? await import('./ui/world_judge.js?v=20261223195726') : null; if (WJ) a = WJ.actFor(p, a);   // 12-23 판정은 목록·지도와 같은 식, 기준표·시간대도 그 종류 것으로
+  const WJ = p.world ? await import('./ui/world_judge.js?v=20261223202720') : null; if (WJ) a = WJ.actFor(p, a);   // 12-23 판정은 목록·지도와 같은 식, 기준표·시간대도 그 종류 것으로
   let days = buildDays(a, data, pl);
   if (!days.length) { ((pre && root.querySelector('.dl, [data-pre-v]')) || root).innerHTML = '<p class="muted">계산할 시간이 없습니다.</p>'; return; }
   const night = a.window.to <= a.window.from;
@@ -1641,7 +1603,7 @@ async function mountDetail(root, p, a, o = {}) {
       put(preKeep.credits, host.querySelector('#src'));
       if (preKeep.safe) host.querySelector('#prep .safe-slot')?.replaceChildren(preKeep.safe);
     }
-    { const bs = host.querySelector('[data-blogposts]'); if (bs && !p.custom) import('./ui/blogposts.js?v=20261223195726').then(m => m.fillBlogPosts(bs, p.id)).catch(() => {}); }   /* 12-16 이 장소 블로그 글(발행 글이 있을 때만) */
+    { const bs = host.querySelector('[data-blogposts]'); if (bs && !p.custom) import('./ui/blogposts.js?v=20261223202720').then(m => m.fillBlogPosts(bs, p.id)).catch(() => {}); }   /* 12-16 이 장소 블로그 글(발행 글이 있을 때만) */
     { const safeEl = host.querySelector('#prep .safe-slot > .safety');
       if (safeEl && !safeEl.__wired && (safeEl.__wired = 1)) wireSafety(safeEl, p, a, { dark: isDark() }).then(() => { const ap = [...safeEl.querySelectorAll('.sf-h')].find(x => /공항/.test(x.textContent)); if (ap) { host.querySelector('#travel')?.removeAttribute('id'); ap.id = 'travel'; } });
       if (!host.querySelector('#travel')) { const r0 = host.querySelector('#prep .rules, #prep .pre-rules'); if (r0) { r0.id = 'travel'; } } }
@@ -1780,7 +1742,7 @@ async function mountDetail(root, p, a, o = {}) {
     pg.querySelectorAll('.gc[data-g]').forEach(c => c.onclick = () => { const open = !c.classList.contains('on'), gi = c.dataset.g;
       pg.querySelectorAll('.gc').forEach(x => { x.classList.toggle('on', open && x === c); x.setAttribute('aria-expanded', open && x === c ? 'true' : 'false'); });
       pg.querySelectorAll('.gd').forEach(d => d.classList.toggle('on', open && d.dataset.gd === gi)); });
-    pg.querySelector('[data-fix]')?.addEventListener('click', () => import('./ui/together.js?v=20261223195726').then(m => m.openWrite(pg, { kind: 'tip', board: 'free', icon, place: p.id })).catch(() => { location.hash = '#/together'; }));
+    pg.querySelector('[data-fix]')?.addEventListener('click', () => import('./ui/together.js?v=20261223202720').then(m => m.openWrite(pg, { kind: 'tip', board: 'free', icon, place: p.id })).catch(() => { location.hash = '#/together'; }));
     { const eb = pg.querySelector('[data-ezall]'), wy = pg.querySelector('#why'); if (eb && wy) { if (root.__ezAll == null) root.__ezAll = myAct; const set = on => { root.__ezAll = on; wy.classList.toggle('ez-detail', on); eb.setAttribute('aria-expanded', on); eb.textContent = on ? '숫자 접기' : '숫자 모두 펼치기'; }; set(root.__ezAll); eb.onclick = () => set(!root.__ezAll); } }
     const pk = pg.querySelector('#pickd'), pl = pg.querySelector('#picklist');
     if (pk && pl) { const set = on => { pk.setAttribute('aria-expanded', on ? 'true' : 'false'); pl.hidden = !on; if (on) pl.querySelector('.pk.sel')?.focus(); };
@@ -1925,7 +1887,7 @@ async function mountDetail(root, p, a, o = {}) {
     const wrap = skyEl.querySelector('.skywrap'), box = skyEl.querySelector('.sky3d');
     let skyGo = false;
     const skyPoster = () => { box.innerHTML = fxPoster('vendor/sky/starmap_4k.jpg', '하늘 보기 켜기'); box.querySelector('[data-fx-on]').onclick = mountIt; };
-    const mountIt = () => { if (skyGo) return; skyGo = true; box.innerHTML = '<div class="skel" style="padding:16px"><span></span></div>'; import('./ui/sky3d.js?v=20261223195726').then(m => m.mountSky(box, { lat: p.lat, lon: p.lon, ms: curMs }))
+    const mountIt = () => { if (skyGo) return; skyGo = true; box.innerHTML = '<div class="skel" style="padding:16px"><span></span></div>'; import('./ui/sky3d.js?v=20261223202720').then(m => m.mountSky(box, { lat: p.lat, lon: p.lon, ms: curMs }))
       .then(c => { box.querySelector('.skel')?.remove(); skyCtl = c; c.setTime(curMs); if (wantAR) openAR(false);
         whenFar(box, () => { if (skyCtl !== c || c.mode === 'ar' || wantAR) return; c.dispose(); skyCtl = null; skyGo = false; skyPoster(); }); })
       .catch(() => { skyFailed = true; skyEl?.remove(); skyEl = null; render(); }); };
@@ -2239,7 +2201,7 @@ const PAGE_TOURS = {
     { rect: () => { const a = document.querySelector('.lys-acts'), r = a?.getBoundingClientRect(); return r?.width ? r : document.querySelector('.lys-side')?.getBoundingClientRect() || null; }, title: '종목 거르기', text: '보고 싶은 종목의 포인트만 남겨요.' },
     { rect: () => { const m = document.querySelector('.lys-stage')?.getBoundingClientRect(); if (!m) return null; const r = Math.min(90, m.width * 0.25), cx = m.left + m.width / 2, cy = m.top + m.height / 2; return { left: cx - r, top: cy - r, width: r * 2, height: r * 2, right: cx + r, bottom: cy + r }; }, round: true, pad: 0, title: '점 누르기', text: '점을 누르면 판정이 나와요. 숫자 원은 가까운 포인트 묶음이라 누르면 펼쳐져요.' },
     { sel: '.lys-sec-base', title: '지도 모양', text: '라이트·다크·위성, 3D로 지형까지 볼 수 있어요.' },
-    { sel: '.bar-chip', title: '지구본으로', text: '포인트를 고르는 지구본 화면으로 돌아가요.' },
+    { sel: '.bar-chip', title: '지도로', text: '장소를 고르는 지도 화면으로 돌아갑니다.' },
   ] },
   activities: { ready: '.s5-list .s5-head', steps: () => [
     { sel: '.s5-poster, .s5-srow, .s5-tbl .tr.row', title: '활동 타일', text: '타일 위의 바람·물결·별은 지금 실제 조건대로 움직여요. 누르면 그 활동으로 들어가요.' },
@@ -2301,13 +2263,13 @@ function openHelpNow() {
     onReplay: () => {
       try { sessionStorage.setItem('ac:tourOn', '1'); Object.keys(sessionStorage).filter(x => x.startsWith('ac:tourS:')).forEach(x => sessionStorage.removeItem(x)); } catch { /* */ }
       const run = () => { if (HOME && document.body.contains(HOME.el) && !document.getElementById('homekeep')?.hidden) HOME.tour(); };
-      if (/^#\/map\/?$/.test(window.__hash())) run(); else { location.hash = '#/map'; setTimeout(run, 1200); }
+      if (/^#\/map\/?$/.test(window.__hash())) run(); else { location.hash = '#/m'; setTimeout(run, 1200); }
     } });
 }
 window.__openHelp = openHelpNow;
 // 운영 정보(#/about): 정적 /about/·/en/about/ 과 같은 내용. 운영 주체·메일 칸 값은 data/operator.json
 function aboutPage() {
-  const back = HSTACK.length > 1 ? HSTACK[HSTACK.length - 2] : '#/map';
+  const back = HSTACK.length > 1 ? HSTACK[HSTACK.length - 2] : '#/m';
   frame('운영 정보', '<div id="about" class="ab"></div>', { back, tab: 'about' });
   renderAbout(document.getElementById('about'), { icon, credits: [SOURCE_CREDIT, AIR_CREDIT, ...CREDITS_REST], onHelp: openHelpNow });
 }
@@ -2315,7 +2277,7 @@ function aboutPage() {
 // 시기 화면: 지난 5년 기록(반달 24칸)으로 좋은 때·피할 때, 반달 막대, 달별 수온. 예보 아님.
 async function seasonPage(pid, aid) {
   const p = placeById(pid), a = activityById(aid) || (p && ACTIVITIES.find(x => fits(x, p)));
-  if (!p || !a) return (location.hash = '#/map');
+  if (!p || !a) return (location.hash = '#/m');
   const back = HSTACK.length > 1 ? HSTACK[HSTACK.length - 2] : `#/detail/${encodeURIComponent(p.id)}/${a.id}`;
   frame('시기', `<div id="season">${skeleton(2)}</div>`, { back, sub: `${p.name} · ${a.name}` });
   const [c, T] = await Promise.all([climOf(p.id, a), sstOf(p.id)]);
@@ -2359,7 +2321,7 @@ async function seasonPage(pid, aid) {
 
 // 출처 페이지: 이 장소의 근거 링크를 종류별 카드로(data/src/<id>.json, tools/classify_sources.py)
 async function sourcesPage(pid) {
-  const p = placeById(pid); if (!p) return (location.hash = '#/map');
+  const p = placeById(pid); if (!p) return (location.hash = '#/m');
   const back = HSTACK.length > 1 ? HSTACK[HSTACK.length - 2] : `#/place/${encodeURIComponent(p.id)}`;
   frame('출처', `<div id="srcs">${skeleton(2)}</div>`, { back, sub: p.name });
   let d = null; try { d = await (await fetch(`data/src/${encodeURIComponent(p.id)}.json?v=${BUILD}`)).json(); } catch { /* 없음 */ }
@@ -2398,14 +2360,15 @@ function syncUrl(h, extra = {}) {
 }
 let curRoute = null;
 // 12-23 새 화면: 첫 화면(#/) 찾기 체험 여행지 비교 소식지. 장소(#/w/<id>)는 예전 자세히 보기로 이어 줌
-const NHR = ['find', 'acts', 'act', 'go', 'vs', 'paper', 'w', 'm', 'trips'];
+const NHR = ['find', 'acts', 'act', 'go', 'vs', 'compare', 'paper', 'w', 'm', 'trips'];
 const NHT = { '': 'home', find: 'home', acts: 'acts', act: 'acts', go: 'home', vs: 'home', paper: 'home', m: 'map', trips: 'mine' };
 async function nhPage(r, x, y) {
   const n = NAV; if (r === 'm') { const o = document.querySelector('#nh .nmx.rd'); if (o?.__go && o.closest('.nh').classList.contains('dk') === isDark()) return o.__go(x && decodeURIComponent(x)); }   // 새 지도: 한 장을 그대로 두고 자리만 옮김
-  if (r === 'w') { const m = await import('./ui/nh.js?v=20261223195726'); history.replaceState(null, '', '#/'); if (!document.querySelector('#app > main')) nhPage(''); return m.openPlace(decodeURIComponent(x || '')); }
-  const bk = document.documentElement.dataset.nav === 'back' ? (await import('./ui/nh.js?v=20261223195726')).backTo(location.hash) : null; if (n !== NAV) return;   // 장소에서 뒤로: 보던 목록 그대로
+  if (r === 'w' && !/^w[0-9a-f]{8}$/.test(decodeURIComponent(x || ''))) { const q = placeById(decodeURIComponent(x || '')), a = q && firstAct(q); location.replace(`${location.pathname}${location.search}${a ? `#/detail/${encodeURIComponent(q.id)}/${a.id}` : '#/'}`); return; }   // 예전 장소 id
+  if (r === 'w') { const m = await import('./ui/nh.js?v=20261223202720'); history.replaceState(null, '', '#/'); if (!document.querySelector('#app > main')) nhPage(''); return m.openPlace(decodeURIComponent(x || '')); }
+  const bk = document.documentElement.dataset.nav === 'back' ? (await import('./ui/nh.js?v=20261223202720')).backTo(location.hash) : null; if (n !== NAV) return;   // 장소에서 뒤로: 보던 목록 그대로
   frame('', '<div id="nh"></div>', { wide: true, tab: NHT[r] }); if (bk) return bk(document.getElementById('nh'));
-  const m = await import('./ui/nh.js?v=20261223195726'); if (n !== NAV) return;
+  const m = await import('./ui/nh.js?v=20261223202720'); if (n !== NAV) return;
   return m.render(document.getElementById('nh'), r, x, y);
 }
 /* 하트(js/ui/like.js)를 누르면 '좋아요' 앨범에도 남김 */
@@ -2420,7 +2383,7 @@ function route() {
   if (h && !h.startsWith('#/') && !h.startsWith('#:~')) { anchor = decodeURIComponent(h.slice(1)); h = ''; }
   if (!h && window.__placePath()) {
     h = history.state?.r || '';
-    if (!h) { const p = placeById(decodeURIComponent(window.__placePath())), a = p && firstAct(p); h = a ? `#/detail/${encodeURIComponent(p.id)}/${a.id}` : '#/map'; entry = true; }
+    if (!h) { const p = placeById(decodeURIComponent(window.__placePath())), a = p && firstAct(p); h = a ? `#/detail/${encodeURIComponent(p.id)}/${a.id}` : '#/m'; entry = true; }
   }
   // 이미 그 장소를 보고 있는데 같은 주소 안에서만 움직인 것(검색 문장 표시 #:~:text= 등): 다시 그리지 않는다(미리 넣은 글·스크롤 유지)
   if (entry && h === curRoute && document.querySelector('#app #d')) { syncUrl(h, { t3: document.getElementById('d').dataset.t3 || 'here' }); return; }
@@ -2436,7 +2399,7 @@ function route() {
   document.getElementById('app')?.classList.toggle('app-wide', r === 'mine');   // 찜 목록(12-13): PC에서 넓게, 카드 여러 칸
   if (r === 'places' || r === 'world' || r === 'picks') { const L = r === 'picks' ? (x === 'weekend' ? 'v=g' : `m=${new Date().getMonth() + 1}`) : ''; location.replace(`${location.pathname}${location.search}#/find${L ? `/${encodeURIComponent(L)}` : ''}`); return; }   // 12-23 옛 목록 셋(나라별·나라별로 보기·추천)은 새 찾기 하나로
   if (!r || NHR.includes(r)) { leaveHome(); return nhPage(r || '', x, y); }   // 12-23 새 화면(js/ui/nh.js)
-  import('./ui/nh.js?v=20261223195726').then(m => { const r1 = (location.hash || '#/').split('/')[1]; if (!r1 || NHR.includes(r1)) return; m.stop(); });   // 그새 새 화면으로 옮겨 갔으면 멈추지 않음
+  import('./ui/nh.js?v=20261223202720').then(m => { const r1 = (location.hash || '#/').split('/')[1]; if (!r1 || NHR.includes(r1)) return; m.stop(); });   // 그새 새 화면으로 옮겨 갔으면 멈추지 않음
   if (r === 'alerts') { setTimeout(() => openPanel(['brief', 'places'].includes(x) ? x : 'inbox'), 300); leaveHome(); return nhPage(''); }   // 알림을 눌러 들어오면(주말 브리핑 등) 첫 화면 위에 알림 창
   if (r === 'layers') { location.replace(`${location.pathname}${location.search}#/map/layers`); return; }   /* 5차: 날씨 지도(레이어 화면) 짧은 주소 #/layers 도 같은 화면으로 */
   if (r === 'map' && (x === 'layers' || ['star', 'sea', 'clouds'].includes(x))) return leaveHome(), mapHome(x === 'layers' ? undefined : x);
@@ -2448,10 +2411,9 @@ function route() {
   }
   leaveHome();
   if (r === 'nogo') return nogoPage();
-  if (r === 'compare') return compareView();
   if (r === 'activities') return activitiesTab();
   if (r === 'mine') return mineTab();
-  if (r === 'picks') { frame('추천', '<div id="picks-root"></div>', { back: '#/map', tab: 'map' }); import('./ui/recommend.js?v=20261223195726').then(m => m.renderPicks(document.getElementById('picks-root'), x)); return; }   /* 3판 추천 페이지(이번 달 · 이번 주말) */
+  if (r === 'picks') { frame('추천', '<div id="picks-root"></div>', { back: '#/m', tab: 'map' }); import('./ui/recommend.js?v=20261223202720').then(m => m.renderPicks(document.getElementById('picks-root'), x)); return; }   /* 3판 추천 페이지(이번 달 · 이번 주말) */
   if (r === 'settings' && x === 'activity') return myActivityTab(y);
   if ((r === 'account' || r === 'settings') && authOut()) { location.replace('#/'); setTimeout(() => window.__openLogin?.(), 250); return; }   // 설정은 로그인한 사람만(12-13)
   if (r === 'account' || r === 'settings') { settingsTab(); if (x === 'delete') { const t0 = Date.now(), n = NAV, f = () => { if (n !== NAV) return; const b = document.querySelector('#acct [data-delete]'); if (b) { b.scrollIntoView({ block: 'center' }); b.focus({ preventScroll: true }); } else if (Date.now() - t0 < 5000) setTimeout(f, 200); }; f(); } return; }   /* 6차: 운영 정보 → 계정 삭제 바로 가기 */
@@ -2470,8 +2432,8 @@ function route() {
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (theme() === 'auto') route(); });
 // 아래 '지도' 탭: 지구본 화면에서 다시 누르면 처음 지구본 크기로(장소를 보고 있었으면 닫고)
 document.addEventListener('click', e => {
-  const a = e.target.closest('.tabbar a[href="#/map"]'); if (!a || !HOME || !/^#\/map(\/(p|a)\/|$)/.test(window.__hash() || '#/map')) return;
-  e.preventDefault(); if (location.hash !== '#/map') history.replaceState(null, '', '#/map'); HOME.reset();
+  const a = e.target.closest('.tabbar a[href="#/map"]'); if (!a || !HOME || !/^#\/map(\/(p|a)\/|$)/.test(window.__hash() || '#/m')) return;
+  e.preventDefault(); if (location.hash !== '#/m') history.replaceState(null, '', '#/m'); HOME.reset();
 });
 // 화면 전환: 브라우저 화면 전환 기능이 있으면 이전 화면이 살짝 물러나고 새 화면이 떠오른다(지구본 안 이동은 제외)
 // 앞으로 가는지 뒤로 가는지: 지나온 주소를 기억해 직전 주소로 돌아가면 "뒤로"
@@ -2500,6 +2462,7 @@ function onNav() {
     } catch { run(); }
   } else { document.documentElement.classList.remove('no-vt'); route(); }
 }
+wireDrag();
 window.addEventListener('hashchange', onNav);
 window.addEventListener('popstate', onNav);
 const spotsReady = loadSpots(BUILD);
@@ -2509,7 +2472,7 @@ refreshAuth().then(m => { if (m.user) syncPrefs(); else if (m.login) (window.req
 /* 새 장소(12-23): 예보마다 판정이 다르면 '모델끼리' 줄을 목록과 같은 말로 바꿈. 화면 판정과 유럽 예보 판정이 같을 때만 */
 async function splitLine(p, key, lv) {
   try {
-    const [N, W] = await Promise.all([import('./ui/nh.js?v=20261223195726'), import('./ui/world_judge.js?v=20261223195726')]), q = await N.placeOf(p.id); if (!q) return;
+    const [N, W] = await Promise.all([import('./ui/nh.js?v=20261223202720'), import('./ui/world_judge.js?v=20261223202720')]), q = await N.placeOf(p.id); if (!q) return;
     const s = (await W.judgePlace(q, key.split('-').map(x => x.padStart(2, '0')).join('-'), q.zid))?.split; if (!s || s.ec !== (lv < 2 ? 'GO' : lv === 2 ? '주의' : 'NO-GO')) return;
     for (let i = 0; i < 20 && !document.querySelector('.best.mdl'); i++) await new Promise(r => setTimeout(r, 100));
     document.querySelectorAll('.best.mdl').forEach(e => { e.innerHTML = `${icon('git-fork')}<b>예보가 갈립니다</b><span class="sub">${W.splitText(s)}</span>`; });
@@ -2518,7 +2481,7 @@ async function splitLine(p, key, lv) {
 window.__gonogoJudge = async (pid, aid, skill, n = 4) => {   // n: 몇 날까지(알림 창 7일 줄은 7)
   await spotsReady.catch(() => {});
   if (/^w[0-9a-f]{8}$/.test(pid)) {   // 새 장소 4만 곳(12-23): 지도·목록과 같은 판정. 휴무·시즌 밖·자료 없는 날은 단계 없이 글만
-    const [N, W, M] = await Promise.all([import('./ui/nh.js?v=20261223195726'), import('./ui/world_judge.js?v=20261223195726'), import('./ui/map.js?v=20261223195726')]), q = await N.placeOf(pid); if (!q) return null;
+    const [N, W, M] = await Promise.all([import('./ui/nh.js?v=20261223202720'), import('./ui/world_judge.js?v=20261223202720'), import('./ui/map.js?v=20261223202720')]), q = await N.placeOf(pid); if (!q) return null;
     const name = M.worldToOld(q, '', '').place.name; if (q.lat == null) return { none: true, name }; const pad = x => String(x).padStart(2, '0'), t = new Date(), off = +(q.tz || 0);
     const ks = [...Array(Math.min(n, 7))].map((_, i) => new Date(t.getFullYear(), t.getMonth(), t.getDate() + i)), js = await Promise.all(ks.map(d => W.judgePlace({ ...q, _one: 1 }, `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`, q.zid).catch(() => null)));
     const LVN = { 적기: 0, 가능: 1, 주의: 2, 불가: 3 }, days = ks.map((d, i) => { const j = js[i]; return { key: `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`, level: j?.shut ? null : j?.kind === 'indoor' && !j.level ? 1 : LVN[j?.level] ?? null, off: j?.shut ? '휴무' : '' }; });

@@ -126,7 +126,7 @@ function page({ title, body, canon, index = false, desc = '', image = '', extra 
   const d = desc.replace(/\s+/g, ' ').trim().slice(0, 160);
   return `<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#131313">
 <meta name="robots" content="${index ? 'index,follow,max-image-preview:large' : 'noindex'}"><title>${esc(title)} · GONOGO</title><link rel="canonical" href="${esc(canon)}">${d ? `<meta name="description" content="${esc(d)}">` : ''}
-<meta property="og:type" content="website"><meta property="og:site_name" content="GONOGO"><meta property="og:title" content="${esc(title)}"><meta property="og:url" content="${esc(canon)}">${d ? `<meta property="og:description" content="${esc(d)}">` : ''}${image ? `<meta property="og:image" content="${esc(image)}">` : ''}
+<meta property="og:type" content="website"><meta property="og:site_name" content="GONOGO"><meta property="og:title" content="${esc(title)}"><meta property="og:url" content="${esc(canon)}">${d ? `<meta property="og:description" content="${esc(d)}">` : ''}${image ? `<meta property="og:image" content="${esc(image)}"><meta name="twitter:card" content="summary_large_image">` : ''}
 <link rel="icon" href="/img/brand/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>${CSS}</style>${extra}</head><body>
 <header class="bar"><a class="logo" href="/" aria-label="GONOGO 처음으로">${LOGO}</a><nav aria-label="메뉴"><a class="on" href="/#/m">지도</a><a href="/#/activities">활동</a><a href="/#/together">소식</a><a href="/#/mine">찜 목록</a><a href="/#/settings">내 정보</a></nav></header>
@@ -170,7 +170,27 @@ ${closed ? `<p><b>지금 갈 수 없습니다.</b> ${esc(p.ac.why || '')}</p>` :
 ${p.ph?.length ? `<h2>사진</h2><div class="phg">${p.ph.map(x => `<figure><img loading="lazy" decoding="async" src="${esc(thumb(x.u, 500))}" alt="${esc(x.w || p.n)}"><figcaption>${esc(x.by || '')} · ${esc(x.lic || '')} · <a href="${esc(x.pg || x.u)}" rel="nofollow noopener">원본</a></figcaption></figure>`).join('')}</div>` : ''}
 ${facts.length ? `<h2>알아 두면 좋은 것</h2><ul class="f">${facts.map(f => `<li>${esc(f.f)} ${f.u ? `<a class="src" href="${esc(f.u)}" rel="nofollow noopener">근거</a>` : ''}</li>`).join('')}</ul>` : ''}
 <h2>출처</h2><p class="src">${p.src ? `<a href="${esc(p.src)}" rel="nofollow noopener">${esc(p.src.slice(0, 80))}</a>` : ''}${p.of ? ` · <a href="${esc(p.of)}" rel="nofollow noopener">공식 사이트</a>` : ''}${p.lat != null ? ` · 좌표 ${p.lat}, ${p.lon}` : ' · 좌표는 지역 대표점'}</p></div>`;
-  return page({ title: p.n, body, canon: `${BASE}/w/${id}`, index: !!(p.l && p.src && facts.length), desc: p.l || '', image: p.ph?.[0] ? thumb(p.ph[0].u, 960) : '' });
+  return page({ title: p.n, body, canon: `${BASE}/w/${id}`, index: !!(p.l && p.src && facts.length), desc: p.l || '', image: p.ph?.[0] ? `${BASE}/og/w/ko/${id}.jpg` : '' });
+}
+
+// 공유 링크 /w/<id>?l=<언어> (12-23): 메신저에는 가로 티켓 미리보기, 사람이 누르면 바로 앱의 그 장소(판정 화면)로
+const SL = {
+  ko: ['', 'gonogo.kr', '오늘 가도 되는지 GO, 주의, NO-GO로 바로 확인하세요.'],
+  en: ['/en', 'getgonogo.com', 'See today’s call: GO, Caution or NO-GO.'],
+  ja: ['/ja', 'getgonogo.com', '今日行けるか、GO・注意・NO-GOですぐに確認できます。'],
+  zh: ['/zh', 'getgonogo.com', '今天能不能去？GO、注意、NO-GO一目了然。'],
+  es: ['/es', 'getgonogo.com', 'Mira si hoy se puede ir: GO, Precaución o NO-GO.'],
+};
+async function sharePage(env, req, id, l) {
+  const at = (await getJSON(env, req, `/data/world/index/loc/${id.slice(1, 3)}.json`))?.[id];
+  if (!at) return null;
+  const [list, nm] = await Promise.all([getJSON(env, req, `/data/world/pt/${at[0]}/${at[1]}.json`), l === 'ko' ? null : getJSON(env, req, `/data/i18n/names/${l}/${at[0]}.json`)]);
+  const p = (list || []).find(x => x.id === id); if (!p) return null;
+  const cut = s => { let o; s = String(s || ''); while (o !== s) { o = s; s = s.replace(/\s*[(\uFF08][^()\uFF08\uFF09]*[)\uFF09]/g, ''); } return s.trim(); }, name = cut(nm?.x?.[p.n] || nm?.x?.[cut(p.n)] || p.n) || p.n;
+  const [pre, host, desc] = SL[l], to = `${pre}/#/w/${id}`, im = p.ph?.[0] ? `/og/w/${l === 'ko' ? 'ko' : 'en'}/${id}.jpg` : `/og/home-${l === 'ko' ? 'ko' : 'en'}.jpg`, B = `https://${host}`;
+  return `<!doctype html><html lang="${l}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${esc(name)} · GONOGO</title><link rel="canonical" href="${BASE}/w/${id}">
+<meta name="description" content="${esc(desc)}"><meta property="og:type" content="website"><meta property="og:site_name" content="GONOGO"><meta property="og:title" content="${esc(name)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${B}/w/${id}?l=${l}"><meta property="og:image" content="${B}${im}"><meta property="og:image:width" content="${p.ph?.[0] ? 1000 : 1200}"><meta property="og:image:height" content="${p.ph?.[0] ? 525 : 630}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${B}${im}">
+<style>html{background:#131314;color:#fff;font:16px system-ui}a{color:#fff}body{margin:24px}</style><script>location.replace(${JSON.stringify(to)})</script></head><body><a href="${to}">${esc(name)}</a></body></html>`;
 }
 
 // 번호 점 지도: 장소 좌표를 지역 범위에 맞춰 찍는다(바탕 지도 없음). 앞 40곳은 번호 점, 그 뒤는 작은 점.
@@ -311,7 +331,7 @@ export async function onRequestGet({ request, env, params }) {
   if (parts[0] === 'z' && /^[A-Z]{2}-[0-9a-f]{6}$/.test(parts[1] || '')) html = await zonePage(env, request, parts[1]);
   else if (parts[0] === 'c' && /^[A-Z]{2}$/.test(parts[1] || '')) html = await countryPage(env, request, parts[1]);
   else if (parts[0] === 'm' && /^([1-9]|1[0-2])$/.test(parts[1] || '') && parts.length === 2) html = await monthPage(env, request, +parts[1]);
-  else if (/^w[0-9a-f]{8}\d*$/.test(parts[0] || '')) html = await placePage(env, request, parts[0]);
+  else if (/^w[0-9a-f]{8}\d*$/.test(parts[0] || '')) { const l = new URL(request.url).searchParams.get('l'); html = l && Object.hasOwn(SL, l) ? await sharePage(env, request, parts[0], l) : await placePage(env, request, parts[0]); }
   if (!html) return new Response('찾는 장소가 없습니다.', { status: 404, headers: { 'content-type': 'text/plain; charset=utf-8' } });
   const res = new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=3600, s-maxage=86400' } });
   await cache.put(key, res.clone());

@@ -1,3 +1,4 @@
+import { swipePhotos } from './drag.js?v=20261223202720';
 // 장소 사진·볼거리(data/placemedia.json). 그 장소에서 실제로 찍힌 사진만(위치·제목으로 확인), 출처·저작권 표기를 붙인다.
 // 아무 데나 찍은 지점에는 사진을 띄우지 않는다(그곳 사진이 아니므로).
 const V = new URL(import.meta.url).searchParams.get('v') || '';
@@ -142,15 +143,17 @@ export function wirePhotos(root, m) {
   root.querySelectorAll('[data-pm] [data-pi]').forEach(b => b.onclick = e => { e.stopPropagation(); openPhotos(ph, +b.dataset.pi); });
 }
 export function openPhotos(ph, i = 0) {
-  const ov = document.createElement('div'); ov.className = 'pm-box'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', '사진');
-  const draw = () => { const x = ph[i]; ov.innerHTML = `<button class="pm-x" aria-label="닫기"><i class="ph ph-x"></i></button>
-    <figure><img src="${esc(x.url)}" alt="${esc(x.caption || '')}"><figcaption><b>${esc(x.caption || '')}</b>${x.authorUrl ? `<a href="${esc(x.authorUrl)}" target="_blank" rel="noopener">${esc(x.author || '')}</a>` : ''}<a href="${esc(x.page)}" target="_blank" rel="noopener">${credit(x)} · 원본</a><span>${i + 1} / ${ph.length}</span></figcaption></figure>
-    ${ph.length > 1 ? '<button class="pm-nav prev" aria-label="이전"><i class="ph ph-caret-left"></i></button><button class="pm-nav next" aria-label="다음"><i class="ph ph-caret-right"></i></button>' : ''}`;
-    ov.querySelector('.pm-x').onclick = close; ov.querySelector('.prev')?.addEventListener('click', e => { e.stopPropagation(); i = (i - 1 + ph.length) % ph.length; draw(); }); ov.querySelector('.next')?.addEventListener('click', e => { e.stopPropagation(); i = (i + 1) % ph.length; draw(); }); };
-  const key = e => { if (e.key === 'Escape') close(); if (e.key === 'ArrowRight' && ph.length > 1) { i = (i + 1) % ph.length; draw(); } if (e.key === 'ArrowLeft' && ph.length > 1) { i = (i - 1 + ph.length) % ph.length; draw(); } };
-  let sx = null; ov.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
-  ov.addEventListener('touchend', e => { if (sx == null || ph.length < 2) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) { i = (i + (dx < 0 ? 1 : -1) + ph.length) % ph.length; draw(); } sx = null; });
-  ov.addEventListener('click', e => { if (e.target === ov) close(); });
+  const n = ph.length, ov = document.createElement('div'); ov.className = 'pm-box'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', '사진');
+  ov.innerHTML = `<div class="pm-rail">${ph.map(x => `<figure><img alt="${esc(x.caption || '')}" draggable="false"></figure>`).join('')}</div><button class="pm-x" aria-label="닫기"><i class="ph ph-x"></i></button><div class="pm-cap"></div>
+    ${n > 1 ? '<button class="pm-nav prev" aria-label="이전"><i class="ph ph-caret-left"></i></button><button class="pm-nav next" aria-label="다음"><i class="ph ph-caret-right"></i></button>' : ''}`;
+  const strip = ov.querySelector('.pm-rail'), im = [...strip.querySelectorAll('img')];
+  const small = j => { const q = document.querySelector(`[data-pm] [data-pi="${j}"] img`); return q?.complete && q.naturalWidth ? q.currentSrc || q.src : /\/\d+px-/.test(ph[j].url) ? ph[j].url.replace(/\/\d+px-/, '/330px-') : ''; };
+  const set = k => { i = k; const x = ph[i]; [i, i + 1, i - 1].forEach(j => { const e = im[j]; if (!e || e.src) return; const s = small(j); if (!s) { e.src = ph[j].url; return; } e.src = s; const b = new Image(); b.onload = () => { e.src = b.src; }; b.src = ph[j].url; });   // 이미 받은 작은 사진을 먼저 깔고, 선명한 것이 오면 바꿔 끼움
+    ov.querySelector('.pm-cap').innerHTML = `<b>${esc((x.caption || '').replace(/( 장면)?\s*:?\s*[^:\s][^:]*\.(jpe?g|png|webp|tiff?|gif)$/i, ''))}</b>${x.authorUrl ? `<a href="${esc(x.authorUrl)}" target="_blank" rel="noopener">${esc(x.author || '')}</a>` : ''}<a href="${esc(x.page)}" target="_blank" rel="noopener">${credit(x)} · 원본</a>${n > 1 ? `<span>${i + 1} / ${n}</span>` : ''}`;
+    ov.querySelector('.prev')?.toggleAttribute('hidden', i === 0); ov.querySelector('.next')?.toggleAttribute('hidden', i === n - 1); };
+  let at = () => {}; const go = d => { const k = i + d; if (k < 0 || k >= n) return; set(k); at(0, 1); };
+  const key = e => { if (e.key === 'Escape') close(); if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); };
+  ov.addEventListener('click', e => { if (e.target.closest('.pm-x')) close(); else if (e.target.closest('.prev')) go(-1); else if (e.target.closest('.next')) go(1); else if (!e.target.closest('img, a, .pm-cap')) close(); });
   function close() { removeEventListener('keydown', key); ov.classList.add('out'); setTimeout(() => ov.remove(), 200); }
-  addEventListener('keydown', key); draw(); document.body.appendChild(ov);
+  addEventListener('keydown', key); document.body.appendChild(ov); set(i); at = swipePhotos(ov, strip, n, () => i, set, close);
 }

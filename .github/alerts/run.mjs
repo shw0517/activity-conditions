@@ -66,15 +66,15 @@ const dayOf = k => { const [y, m, d] = String(k).split('-').map(Number); return 
 const keyOf = ms => { const d = new Date(ms); return `${d.getUTCFullYear()}-${d.getUTCMonth() + 1}-${d.getUTCDate()}`; };
 const wdOf = k => new Date(dayOf(k)).getUTCDay();
 const T = {
-  ko: { was: w => `어제 ${w}`, today: '오늘', tomorrow: '내일', wd: [...'일월화수목금토'], day: (k, w) => `${new Date(dayOf(k)).getUTCDate()}일(${w})`, at: (f, t) => `${f}~${t}시`, lv: ['GO', 'GO', '주의', 'NO-GO'], shut: '휴무', to: '~', became: (d, w) => `${d} ${w}로 바뀌었습니다`, sat: '토', sun: '일',
+  ko: { was: w => `어제 ${w}`, today: '오늘', tomorrow: '내일', wd: [...'일월화수목금토'], day: (k, w) => `${new Date(dayOf(k)).getUTCDate()}일(${w})`, at: (f, t) => `${f}~${t}시`, lv: ['GO', 'GO', '주의', 'NO-GO'], shut: '휴무', to: '~', became: (d, w) => `${d} ${w}로 바뀌었습니다`, moved: (d, a, b) => `${d} ${a}에서 ${b}로 바뀌었습니다`, sat: '토', sun: '일',
     brief: (n, g) => `이번 주말 걸어 둔 ${n}곳 중 ${g}곳이 GO입니다`, briefNone: n => `이번 주말 걸어 둔 ${n}곳 모두 GO인 날이 없습니다`, briefT: '주말 브리핑', ended: '날짜가 지나 알림을 멈췄습니다', keep: '날짜가 지나 앞으로 7일 알림으로 바꿨습니다' },
-  en: { was: w => `was ${w}`, today: 'Today', tomorrow: 'Tomorrow', wd: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], day: (k, w) => `${w} ${new Date(dayOf(k)).getUTCDate()}`, at: (f, t) => `${f}:00–${t}:00`, lv: ['GO', 'GO', 'Caution', 'NO-GO'], shut: 'closed', to: '–', became: (d, w) => `${d} is now ${w}`, sat: 'Sat', sun: 'Sun',
+  en: { was: w => `was ${w}`, today: 'Today', tomorrow: 'Tomorrow', wd: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], day: (k, w) => `${w} ${new Date(dayOf(k)).getUTCDate()}`, at: (f, t) => `${f}:00–${t}:00`, lv: ['GO', 'GO', 'Caution', 'NO-GO'], shut: 'closed', to: '–', became: (d, w) => `${d} is now ${w}`, moved: (d, a, b) => `${d}: ${a} → ${b}`, sat: 'Sat', sun: 'Sun',
     brief: (n, g) => `This weekend: ${g} of your ${n} places are GO`, briefNone: n => `This weekend: none of your ${n} places are GO`, briefT: 'Weekend briefing', ended: 'The dates have passed, so this alert is paused', keep: 'The dates have passed, so this alert now watches the next 7 days' },
-  ja: { was: w => `昨日は${w}`, today: '今日', tomorrow: '明日', wd: [...'日月火水木金土'], day: (k, w) => `${new Date(dayOf(k)).getUTCDate()}日(${w})`, at: (f, t) => `${f}〜${t}時`, lv: ['GO', 'GO', '注意', 'NO-GO'], shut: '休業', to: '〜', became: (d, w) => `${d}は${w}に変わりました`, sat: '土', sun: '日',
+  ja: { was: w => `昨日は${w}`, today: '今日', tomorrow: '明日', wd: [...'日月火水木金土'], day: (k, w) => `${new Date(dayOf(k)).getUTCDate()}日(${w})`, at: (f, t) => `${f}〜${t}時`, lv: ['GO', 'GO', '注意', 'NO-GO'], shut: '休業', to: '〜', became: (d, w) => `${d}は${w}に変わりました`, moved: (d, a, b) => `${d}は${a}から${b}に変わりました`, sat: '土', sun: '日',
     brief: (n, g) => `今週末、登録した${n}か所のうち${g}か所がGOです`, briefNone: n => `今週末、登録した${n}か所はどこもGOの日がありません`, briefT: '週末ブリーフィング', ended: '日付が過ぎたため通知を止めました', keep: '日付が過ぎたため、今後7日間の通知に切り替えました' },
-  zh: { was: w => `昨天${w}`, today: '今天', tomorrow: '明天', wd: [...'日一二三四五六'], day: (k, w) => `${new Date(dayOf(k)).getUTCDate()}日(周${w})`, at: (f, t) => `${f}–${t}时`, lv: ['GO', 'GO', '注意', 'NO-GO'], shut: '休息', to: '–', became: (d, w) => `${d}变为${w}`, sat: '六', sun: '日',
+  zh: { was: w => `昨天${w}`, today: '今天', tomorrow: '明天', wd: [...'日一二三四五六'], day: (k, w) => `${new Date(dayOf(k)).getUTCDate()}日(周${w})`, at: (f, t) => `${f}–${t}时`, lv: ['GO', 'GO', '注意', 'NO-GO'], shut: '休息', to: '–', became: (d, w) => `${d}变为${w}`, moved: (d, a, b) => `${d}由${a}变为${b}`, sat: '六', sun: '日',
     brief: (n, g) => `本周末，你关注的${n}个地点中有${g}个为GO`, briefNone: n => `本周末，你关注的${n}个地点都没有GO的日子`, briefT: '周末简报', ended: '日期已过，提醒已暂停', keep: '日期已过，已改为未来7天提醒' },
-  es: { was: w => `antes ${w}`, today: 'Hoy', tomorrow: 'Mañana', wd: ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'], day: (k, w) => `${w} ${new Date(dayOf(k)).getUTCDate()}`, at: (f, t) => `${f}:00–${t}:00`, lv: ['GO', 'GO', 'Precaución', 'NO-GO'], shut: 'cerrado', to: '–', became: (d, w) => `${d} pasa a ${w}`, sat: 'sáb', sun: 'dom',
+  es: { was: w => `antes ${w}`, today: 'Hoy', tomorrow: 'Mañana', wd: ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'], day: (k, w) => `${w} ${new Date(dayOf(k)).getUTCDate()}`, at: (f, t) => `${f}:00–${t}:00`, lv: ['GO', 'GO', 'Precaución', 'NO-GO'], shut: 'cerrado', to: '–', became: (d, w) => `${d} pasa a ${w}`, moved: (d, a, b) => `${d}: de ${a} a ${b}`, sat: 'sáb', sun: 'dom',
     brief: (n, g) => `Este fin de semana: ${g} de sus ${n} lugares están en GO`, briefNone: n => `Este fin de semana: ninguno de sus ${n} lugares está en GO`, briefT: 'Resumen del fin de semana', ended: 'Las fechas ya pasaron; esta alerta se ha pausado', keep: 'Las fechas ya pasaron; esta alerta vigila ahora los próximos 7 días' },
 };
 const Lof = a => T[a.lang] || T.en;
@@ -127,14 +127,19 @@ for (const u of due) {
       let S = {}; try { S = JSON.parse(a.state || '{}') || {}; } catch { /* */ }
       for (const k of Object.keys(S)) if (dayOf(k) < t0) delete S[k];
       const parts = [];
-      if (a.mode === 'all') {   // 매일 그날 판정(좋든 나쁘든): 고른 날마다 판정 한 줄, 어제 알린 것과 달라졌으면 그것도
+      if (a.mode === 'chg') {   // 12-23: 바뀔 때마다(좋아져도 나빠져도). 처음 예보에 들어온 날은 첫 판정을 묶어서 한 번
+        const D = win.filter(d => d.level != null), first = D.filter(d => S[d.key] == null);
+        for (const d of D) { const was = S[d.key]; if (was != null && cls(was) !== cls(d.level)) parts.push(L.moved(dname(L, d.key, today), L.lv[+was], L.lv[d.level])); }
+        const g = []; for (const d of first) { const l = g[g.length - 1]; if (l && cls(l[0].level) === cls(d.level) && dayOf(d.key) - dayOf(l[l.length - 1].key) === 864e5) l.push(d); else g.push([d]); }
+        g.forEach(run => parts.push(runText(L, a, run, today, r.offset)));
+      } else if (a.mode === 'all') {   // 매일 그날 판정(좋든 나쁘든): 고른 날마다 판정 한 줄, 어제 알린 것과 달라졌으면 그것도
         for (const d of win) { if (d.level == null && !d.off) continue; const was = S[d.key]; parts.push(`${dname(L, d.key, today)} ${wordOf(L, a, d)}${was != null && cls(was) !== cls(d.level) ? ` (${L.was(L.lv[+was])})` : ''}`); }
       } else if (a.mode === 'daily') { runsOf(M).forEach(run => parts.push(runText(L, a, run, today, r.offset))); }
       else {
         for (const run of runsOf(M)) if (!run.some(d => d.key in S)) parts.push(runText(L, a, run, today, r.offset));   // 이미 알린 구간에 이어 붙은 날은 조용히
         for (const k of Object.keys(S)) { if (M.some(d => d.key === k)) continue; const d = win.find(x => x.key === k); if (d && (d.level != null || d.off)) parts.push(L.became(dname(L, k, today), wordOf(L, a, d))); }
       }
-      const next = {}; for (const d of (a.mode === 'all' ? win.filter(x => x.level != null) : M)) next[d.key] = d.level;
+      const next = {}; for (const d of (['all', 'chg'].includes(a.mode) ? win.filter(x => x.level != null) : M)) next[d.key] = d.level;
       if (!parts.length) { upd.push({ id: a.id, state: next }); continue; }
       const body = parts.slice(0, 4).join(' · ') + (parts.length > 4 ? ' …' : '');
       const url = urlOf(a);

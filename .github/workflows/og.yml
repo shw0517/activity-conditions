@@ -1,0 +1,34 @@
+# 링크 미리보기 그림(가로 티켓)을 장소마다 그려 R2(gonogo-grid) og/<언어>/<id>.jpg 에 올린다. 코드: .github/og/ticket.py
+# 바뀐 곳(사진·이름)만 다시 그린다. 사진 서버에 무리 주지 않게 1초에 한 장 이하로, 한 번에 5시간까지만. 처음 약 2.9만 곳은 며칠 걸림.
+# 비밀값: R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY
+name: og-ticket
+on:
+  schedule:
+    - cron: '50 1,7,13,19 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: og-ticket
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    env:
+      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+      R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      R2_BUCKET: gonogo-grid
+      OG_MIN: '300'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get install -y -q fonts-noto-cjk
+      - run: pip install "pillow>=11" "boto3>=1.36"
+      - run: python .github/og/ticket.py

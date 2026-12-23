@@ -3,12 +3,12 @@
    - 조각 k: p 장소{id,h,d,fx} · dm 지도 · h 제목 · t 글 · tb 표{c} · ck 챙길 것{it} · mo 돈 계산{n,rows} · fl 비행기와 숙소{rows} · im 사진{key} · hr 줄
    - 두 가지로 봄: 틀에 맞춰(위에서 아래로) / 자유 배치(PC 에서 끌어다 놓기, 조각마다 x·y·w). 내용은 같은 것이라 바꿔도 안 사라짐
    - 판정은 nh.js 의 PV(그날, 그 장소). 자동 배치: 판정이 좋은 날에, 가까운 곳끼리 */
-import * as TR from './trips.js?v=20261223195726';
-import { evalCell, show, num, colName } from './tp_calc.js?v=20261223195726';
-import { placePrac } from '../engine/wpack.js?v=20261223195726';
-import { shutOn } from '../engine/shut.js?v=20261223195726';
-import { drawQr } from './a7.js?v=20261223195726';
-import { stack, near as nearPts } from './tapstack.js?v=20261223195726';
+import * as TR from './trips.js?v=20261223202720';
+import { evalCell, show, num, colName } from './tp_calc.js?v=20261223202720';
+import { placePrac } from '../engine/wpack.js?v=20261223202720';
+import { shutOn } from '../engine/shut.js?v=20261223202720';
+import { drawQr } from './a7.js?v=20261223202720';
+import { stack, near as nearPts } from './tapstack.js?v=20261223202720';
 
 let A, E, I, t = null, dy = 0, MAPS = [], V = new Map(), snap = '';
 const $ = (s, r = A.ROOT) => r.querySelector(s), $$ = (s, r = A.ROOT) => [...r.querySelectorAll(s)];
@@ -104,9 +104,10 @@ async function HOME() {
 
 /* 새 여행·이름과 날짜 고치기 */
 function editSheet(x, ids = []) {
-  const o = A.sheet(x ? '이름과 날짜' : '새 여행', `<form class="tpf"><label>여행 이름<input name="n" maxlength="30" required autocomplete="off" placeholder="예: 제주 봄 여행" value="${E(x?.name || '')}"></label><div class="r2"><label>가는 날<input type="date" name="f" value="${x?.from || ''}"></label><label>오는 날<input type="date" name="t" value="${x?.to || ''}"></label></div><p class="sub sm">날짜는 비워 두고 나중에 정해도 됩니다</p>${x ? '' : `<div class="md"><label><input type="radio" name="m" value="" checked><span><b>틀에 맞춰</b><small>날짜마다 위에서 아래로, 앱이 먼저 나눠 담습니다</small></span></label><label><input type="radio" name="m" value="1"><span><b>자유 배치</b><small>PC에서 원하는 자리에 끌어다 놓습니다</small></span></label></div>`}<button class="bt">${x ? '저장' : '만들기'}</button></form>`), f = o.querySelector('form'); o.classList.add('tpo'); if (!x && PC()) f.n.focus(); f.f.onchange = () => { f.t.min = f.f.value; if (f.t.value && f.t.value < f.f.value) f.t.value = f.f.value; };
+  const o = A.sheet(x ? '이름과 날짜' : '새 여행', `<form class="tpf"><label>여행 이름<input name="n" maxlength="30" required autocomplete="off" placeholder="예: 제주 봄 여행" value="${E(x?.name || '')}"></label><div class="drg"></div><p class="sub sm">날짜는 비워 두고 나중에 정해도 됩니다</p>${x ? '' : `<div class="md"><label><input type="radio" name="m" value="" checked><span><b>틀에 맞춰</b><small>날짜마다 위에서 아래로, 앱이 먼저 나눠 담습니다</small></span></label><label><input type="radio" name="m" value="1"><span><b>자유 배치</b><small>PC에서 원하는 자리에 끌어다 놓습니다</small></span></label></div>`}<button class="bt">${x ? '저장' : '만들기'}</button></form>`), f = o.querySelector('form'); o.classList.add('tpo'); if (!x && PC()) f.n.focus();
+  const dv = { from: x?.from || '', to: x?.to || '' }; A.dayRange(o.querySelector('.drg'), dv);
   f.onsubmit = async e => {
-    e.preventDefault(); const from = f.f.value, to = f.f.value ? f.t.value || f.f.value : '', name = f.n.value.trim(); if (!name) return; if (to && to < from) return A.say('오는 날이 가는 날보다 빠릅니다'); o.remove();
+    e.preventDefault(); const from = dv.from, to = dv.from ? dv.to || dv.from : '', name = f.n.value.trim(); if (!name) return; if (to && to < from) return A.say('오는 날이 가는 날보다 빠릅니다'); o.remove();
     if (x) { Object.assign(t, { name, from, to }); await shape(); for (const d of t.days) await clock(d); dy = Math.min(dy, t.days.length - 1); save(); return draw(); }
     const n = TR.create(name, from, to); TR.update(n.id, { ids, ...(f.m.value ? { free: 1 } : {}) }); ids.forEach(TR.outBag); location.hash = `#/trips/${n.id}`;
   };

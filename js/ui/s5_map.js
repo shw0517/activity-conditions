@@ -4,13 +4,13 @@
 //  PC: 왼쪽 떠 있는 판(검색 → 제목·여행 날짜 → 종목 → 오늘 좋은 곳 → 최근 본 곳 → 범례) + 판 접기. 점을 누르면 판 자리에 7안 카드
 // 지구본 화면(home.js)의 검색칸·여행 날짜·제목·종목 칩은 새로 만들지 않고 그 요소를 판 안으로 옮긴다(동작·저장·번역은 그대로).
 // '오늘 좋은 곳'은 지금 고른 종목(앞에서 3개까지)마다 4곳만 판정한다(찜 목록 → 마지막으로 본 곳 → 최근 본 곳 → 등록 장소 순).
-import { activityById } from '../activities/index.js?v=20261223195726';
-import { mediaOf } from './placemedia.js?v=20261223195726';
-import { verdictText, VC, quickV } from './a7.js?v=20261223195726';
-import { actsButton, wireActs, picked, easyOn, noneOn } from './world_acts.js?v=20261223195726';
-import { judgePlace, tripDate, dateLabel } from './world_judge.js?v=20261223195726';
-import { pickCands, judgeArg } from './world_cands.js?v=20261223195726';
-import { thumb } from './map.js?v=20261223195726';
+import { activityById } from '../activities/index.js?v=20261223202720';
+import { mediaOf } from './placemedia.js?v=20261223202720';
+import { verdictText, VC, quickV } from './a7.js?v=20261223202720';
+import { actsButton, wireActs, picked, easyOn, noneOn } from './world_acts.js?v=20261223202720';
+import { judgePlace, tripDate, dateLabel } from './world_judge.js?v=20261223202720';
+import { pickCands, judgeArg } from './world_cands.js?v=20261223202720';
+import { thumb } from './map.js?v=20261223202720';
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ico = n => `<i class="ph ph-${n}" aria-hidden="true"></i>`;
@@ -200,7 +200,7 @@ export function mountS5Map(c) {
   const d7 = it => it.w ? '' : `<span class="s5-d7" aria-hidden="true">${(it.days || Array(7).fill(null)).map(l => `<i${l == null ? '' : ` class="l${l}"`}></i>`).join('')}</span>`;
   const vw = it => (it.st === 'ok' ? `<span class="s5-vw ${VC[it.lv]}">${esc(it.word)}<small>${esc(it.a.short || it.a.name)}</small></span>`
     : `<span class="s5-vw s5-dim">${it.st === 'wait' ? '불러오는 중' : it.st === 'in' ? '실내' : it.st === 'lock' ? '판정 안 함' : '자료 없음'}<small>${esc(it.a.short || it.a.name)}</small></span>`);
-  const href = it => (it.w ? `/w/${encodeURIComponent(it.p.id)}` : `#/map/p/${encodeURIComponent(it.p.id)}/${it.a.id}`);
+  const href = it => (it.w ? `/w/${encodeURIComponent(it.p.id)}` : `#/detail/${encodeURIComponent(it.p.id)}/${it.a.id}`);
   const card = it => `<a class="s5-cc" href="${href(it)}" data-id="${esc(it.p.id)}"><span class="s5-ph" data-ph="${esc(it.p.id)}">${ico(it.a.icon)}</span><span class="s5-in"><span class="s5-nm"><b>${esc(short(it.p))}</b><small>${esc(where(it.p))}</small></span>${vw(it)}${d7(it)}</span></a>`;
   const row = it => `<li><a href="${href(it)}" data-id="${esc(it.p.id)}"><span class="s5-th" data-ph="${esc(it.p.id)}">${ico(it.a.icon)}</span><span class="s5-tx"><b>${esc(short(it.p))}</b><small>${esc(where(it.p))}</small>${it.why ? `<small class="s5-why">${esc(it.why)}</small>` : ''}</span><span class="s5-end">${vw(it)}${d7(it)}</span></a></li>`;
   const photos = box => box.querySelectorAll('[data-ph]').forEach(el => { const id = el.dataset.ph, wi = itemOf(id); if (wi?.w) { if (wi.p.ph && !el.querySelector('img')) { el.insertAdjacentHTML('afterbegin', `<img src="${esc(thumb(wi.p.ph, 240))}" alt="" loading="lazy">`); el.classList.add('has-img'); } return; } mediaOf(id).then(m => { const ph = m?.photos?.[0]; if (ph?.url && el.isConnected && !el.querySelector('img')) { el.insertAdjacentHTML('afterbegin', `<img src="${esc(ph.url)}" alt="" loading="lazy">`); el.classList.add('has-img'); } }).catch(() => {}); });
@@ -323,7 +323,7 @@ export function mountS5Map(c) {
   const when = t => { const d = new Date(t), n = new Date(); const day = x => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime(); const k = Math.round((day(n) - day(d)) / 864e5); return k <= 0 ? '오늘' : k === 1 ? '어제' : `${d.getMonth() + 1}/${d.getDate()}`; };
   function drawRecent() {
     const l = recent(), ul = P('[data-recent]'); P('[data-recsec]').hidden = !l.length; if (!l.length) { ul.innerHTML = ''; return; }
-    ul.innerHTML = l.map(r => { const p = byId(r.id), a0 = activityById(r.a), a = (a0 && c.fitsOne(a0, p) ? a0 : null) || activityById((p.acts || [])[0]) || a0;   /* 12-17: 예전에 잘못 저장된 종목(장소에 없는 종목)은 장소 첫 종목으로 */ return `<li><a href="#/map/p/${encodeURIComponent(p.id)}${a ? `/${a.id}` : ''}" data-id="${esc(p.id)}"><span class="s5-th" data-ph="${esc(p.id)}">${ico(a?.icon || 'map-pin')}</span><span class="s5-tx"><b>${esc(short(p))}</b><small>${esc([where(p), a?.short].filter(Boolean).join(' · '))}</small></span><span class="s5-end"><span class="s5-when">${ico('clock-counter-clockwise')}${esc(when(r.t))}</span></span></a></li>`; }).join('');
+    ul.innerHTML = l.map(r => { const p = byId(r.id), a0 = activityById(r.a), a = (a0 && c.fitsOne(a0, p) ? a0 : null) || activityById((p.acts || [])[0]) || a0;   /* 12-17: 예전에 잘못 저장된 종목(장소에 없는 종목)은 장소 첫 종목으로 */ return `<li><a href="#/w/${encodeURIComponent(p.id)}${a ? `/${a.id}` : ''}" data-id="${esc(p.id)}"><span class="s5-th" data-ph="${esc(p.id)}">${ico(a?.icon || 'map-pin')}</span><span class="s5-tx"><b>${esc(short(p))}</b><small>${esc([where(p), a?.short].filter(Boolean).join(' · '))}</small></span><span class="s5-end"><span class="s5-when">${ico('clock-counter-clockwise')}${esc(when(r.t))}</span></span></a></li>`; }).join('');
     wireRows(ul); photos(ul);
   }
 
