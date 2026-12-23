@@ -3,7 +3,7 @@
 // 두 칸 다 바깥으로 밀거나 손잡이를 누르면 숨고, 손잡이를 누르면 다시 나온다(가장자리에서 끌어오기는 폰 뒤로 가기와 부딪쳐서 안 씀).
 // 오른쪽 칸 버튼은 원래 버튼(.h2-tools 안, 종 버튼)을 그대로 눌러 주는 것 — 기능을 새로 만들거나 없애지 않음.
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-import { thumb } from './map.js?v=20261224043533';
+import { thumb } from './map.js?v=20261224054630';
 const ico = n => `<i class="ph ph-${n}" aria-hidden="true"></i>`;
 
 // 장소 이름 보이기: 한글 이름이 있으면 한글 부분만, 없으면 영어 부분만('단정학 습지보호구 (盐城…)' → '단정학 습지보호구')
@@ -166,7 +166,7 @@ export async function mountAlt(box, p) {
   for (const z of _zs) { if (z[8] === 1) continue; const d = km(p.lat, p.lon, z[4], z[5]); if (d < bd) { bd = d; best = z; } }
   if (!best) return;
   let list = [];
-  try { list = await (await fetch(`/data/world/pt/${best[1]}/${best[0]}.json?v=20261224043533`)).json(); } catch { return; }
+  try { list = await (await fetch(`/data/world/pt/${best[1]}/${best[0]}.json?v=20261224054630`)).json(); } catch { return; }
   const nm = String(p.name || '').replace(/\s+/g, '');
   const alt = list.filter(x => /^(실내|비와도 괜찮음)$/.test(x.wa || '') && !nm.includes(disp(x.n).replace(/\s+/g, ''))).sort((a, b) => (b.ph ? 1 : 0) - (a.ph ? 1 : 0) || (a.wa === '실내' ? -1 : 1)).slice(0, 4);
   if (!alt.length || box.querySelector('.ws-alt')) return;

@@ -7,11 +7,11 @@ const cache = new Map();
 const mineL = id => { try { return (JSON.parse(localStorage.getItem('ac:favs')) || []).some(f => f.id === id); } catch { return false; } };   // 이 기기 '좋아요' 앨범(12-23)
 const heart = () => `<i class="ph ph-heart" aria-hidden="true"></i>`;   // 채운 아이콘 글꼴은 안 싣는다(켜짐은 색으로)
 
-export const likeBig = p => (ok(p) ? `<button type="button" class="like-big" data-like="${String(p.id).replace(/"/g, '')}" aria-pressed="false" aria-label="좋아요" title="좋아요">${heart()}<b class="w0">좋아요</b></button>` : '');
+export const likeBig = p => (ok(p) ? `<button type="button" class="like-big" data-like="${String(p.id).replace(/"/g, '')}" aria-pressed="false" aria-label="좋아요" title="좋아요">${heart()}</button>` : '');
 
 const paint = (id, j) => document.querySelectorAll(`[data-like="${CSS.escape(id)}"]`).forEach(b => {
   b.classList.toggle('on', !!j.mine); b.setAttribute('aria-pressed', !!j.mine);
-  b.innerHTML = `${heart()}<b${j.n ? '' : ' class="w0"'}>${j.n ? j.n : '좋아요'}</b>`;
+  b.innerHTML = `${heart()}${j.n ? `<b>${j.n}</b>` : ''}`   /* 12-24 대표: 글씨 없이 하트만, 누른 사람이 있으면 숫자 */;
 });
 export function wireLike(root, p) {
   if (!root || !ok(p)) return;

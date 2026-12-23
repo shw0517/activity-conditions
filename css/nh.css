@@ -256,12 +256,12 @@ body.nm-on{overflow:hidden}body.nm-on footer,body.nm-on #app>footer{display:none
 .a7d .vhero{margin-top:-12px}.nhopen .vhero,.a7d .vhero{padding:0!important;border:0}.vhero{position:relative;height:468px;margin:0 -16px;color:#fff;overflow:hidden;background:#24282d;isolation:isolate}
 .vhero .slides{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;cursor:grab}.vhero .slides::-webkit-scrollbar{display:none}.vhero .slides.drag{scroll-snap-type:none}
 .vhero .slide{flex:0 0 100%;height:100%;padding:0;border:0;border-radius:0;background:#24282d;scroll-snap-align:center}.vhero .slide img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;user-select:none}
-.vhero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(8,10,14,.28),rgba(8,10,14,.04) 20%,rgba(8,10,14,.36) 40%,rgba(8,10,14,.64) 66%,rgba(8,10,14,.86))}
+.vhero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(8,10,14,.28),rgba(8,10,14,.04) 24%,rgba(8,10,14,.2) 44%,rgba(8,10,14,.6) 68%,rgba(8,10,14,.86))}
 .vhero .cnt-pill{top:12px;right:12px;z-index:3}.vhero .ph-cr{position:absolute;z-index:3;left:auto;right:12px;bottom:6px;max-width:70%;font-size:12px;line-height:1.4;color:rgba(255,255,255,.62);background:none;padding:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:none;pointer-events:none}
 .vhero .vt.d-title{display:block}.vhero .vt{position:absolute;z-index:2;left:20px;right:20px;bottom:28px;margin:0;padding:0;pointer-events:none;letter-spacing:-.025em;word-break:keep-all}
 .vt h2{margin:0;font-size:24px;font-weight:700;line-height:1.25;color:inherit;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .vat{margin:2px 0 0;font-size:19px;font-weight:600;line-height:1.35;color:inherit}.vat em{font-style:normal;font-size:14px;font-weight:650;margin-left:6px;padding:2px 7px;border-radius:4px;background:#fff;color:#17181a;vertical-align:2px}
-.vgo{margin:2px 0 12px;font-size:92px;font-weight:760;line-height:1;letter-spacing:-.055em;color:inherit}.vgo>span{display:inline-block;padding-bottom:3px;border-bottom:7px solid var(--vc,#b9bdc2)}.vgo.s2{font-size:80px}.vgo.s3{font-size:72px}
+.vgo{margin:2px 0 12px;font-size:92px;font-weight:760;line-height:1;letter-spacing:-.055em;color:inherit}.vgo>span{display:inline-block;padding-bottom:3px;border-bottom:7px solid var(--vc,#b9bdc2)}.vgo.s2{font-size:64px}.vgo.s3{font-size:72px}
 .vgo.go{--vc:#45B872}.vgo.cau{--vc:#F2B038}.vgo.nog{--vc:#E5645B}
 .vsay{min-height:75px}.vsay p{margin:0;font-size:17px;font-weight:600;line-height:25px;color:inherit}
 .vhero.nop{height:auto;min-height:300px;background:var(--sunk,#f1f2f3);color:var(--fg,#17181a)}.vhero.nop::after{display:none}.vhero.nop .vt{position:static;padding:34px 20px 20px}
@@ -283,7 +283,7 @@ body.nm-on{overflow:hidden}body.nm-on footer,body.nm-on #app>footer{display:none
 .n1>.vov{width:100%}.n2>.vov,.n3>.vov{width:calc(66.66% - 3px)}.vov .vgo{font-size:88px}.vov .vgo.s2,.vov .vgo.s3{font-size:76px}.vov .vsay{min-height:0}.a7d.pc .dgrid7>.vov+.pg{grid-row:1/3}
 .a7d.pc .main>.a7s:first-of-type{border-top:0}.vit{display:grid;grid-template-columns:1fr 1fr;column-gap:44px}.vds{margin:12px 0 0;padding:0}.vds button{flex:1 1 0;min-width:70px}.vhr i{height:52px}}
 @media (min-width:841px) and (max-width:1099px){.vhero{margin:12px 0 0;border-radius:12px;height:500px}}
-@media (max-width:380px){.vgo{font-size:84px}.vgo.s2{font-size:70px}.vgo.s3{font-size:62px}.vsay p{font-size:16px}}
+@media (max-width:380px){.vgo{font-size:84px}.vgo.s2{font-size:56px}.vgo.s3{font-size:62px}.vsay p{font-size:16px}}
 .nhopen>.vhero{margin:0}.nhopen .vhero .im{margin:0;order:0;display:block}.nhopen .vgo>span{min-width:1.1em}.nhopen>.vmeta{padding:12px 16px}
 .a7d :is(.vwhy,.vhour,.vday) .folds>details,.a7d :is(.vwhy,.vhour,.vday) .folds>details>summary{border:0!important}.a7d :is(.vwhy,.vhour,.vday) .folds>*+*{border-top:1px solid var(--line)!important}
 @media (min-width:1100px){.a7d.pc .side .vc-reason{display:none}}
@@ -308,3 +308,14 @@ body.nm-on{overflow:hidden}body.nm-on footer,body.nm-on #app>footer{display:none
 @media (min-width:1100px){.vhero .vgo.off,.vhero .vgo.off.s2{font-size:76px;margin-bottom:20px}.vhero .vgo.off.s3{font-size:60px;margin-bottom:20px}.vhero .vgo.off>span{border-bottom-width:6px}}
 /* 12-24 판정 이유: 색 막대 없이 이름·기준은 왼쪽, 지금 값은 오른쪽 */
 .vit:not(.nts) li{grid-template-columns:26px minmax(0,1fr) auto;align-items:center;gap:0 12px;padding:12px 0}.vit:not(.nts) .st{grid-row:auto}.vit:not(.nts) .l{display:block;min-width:0}.vit:not(.nts) .l .k{display:block}.vit:not(.nts) .l small{display:block;margin-top:1px;font-size:14px;line-height:1.4;color:var(--fg-2)}.vit:not(.nts) li>b{font-size:20px;line-height:26px;font-weight:700;color:var(--fg);text-align:right;max-width:9em}
+
+/* 12-24 대표 확정: 맨 위 판정. 첫 줄 '한국, 서울', 둘째 줄 '경복궁'. 폰은 오른쪽에 판정 판, PC 는 아래에 */
+.nh .hh h1 .hc{display:block;font-size:.72em;font-weight:560;letter-spacing:-.02em;line-height:1.35;color:inherit;opacity:.82}.nh .hh h1 .hn{display:block}
+.nh .hh h1 .fc .u{background:linear-gradient(#3d424a,#2a2e34)}.nh .hh h1 .fc .d{background:linear-gradient(#1b1e22,#2c3036)}.nh.dk .hh h1 .fc{box-shadow:0 0 0 1px rgba(255,255,255,.2),0 2px 6px rgba(0,0,0,.5)}.nh .hh h1 .flap:after{height:6px;bottom:-12px}
+@media (max-width:899px){.nh .hh{min-height:0}.nh .hh h1{font-size:30px;font-weight:700;line-height:1.25}.nh .hh h1:has(.flap){display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;align-content:center;column-gap:26px;height:92px}.nh .hh h1 .hn,.nh .hh h1 .hc{white-space:nowrap;overflow:hidden}.nh .hh h1 .flap{--h:72px;gap:4px;grid-column:2;grid-row:1/3;align-self:center;margin:0 0 8px}.nh .hh h1 .flap.no{--h:46px;gap:3px}.nh .hh h1 .flap.no:after{bottom:-10px;height:5px}.nh .hh:has(.flap) p{margin-top:8px}}
+@media (max-width:389px){.nh .hh h1:has(.flap){column-gap:18px}.nh .hh h1 .flap{--h:66px}.nh .hh h1 .flap.no{--h:42px}}
+@media (min-width:900px){.nh .hb .hh h1:has(.flap){font-size:clamp(38px,3.4vw,50px);line-height:1.2}.nh .hb .hh h1 .hc{font-size:.58em;opacity:.95}.nh .hh h1 .flap{--h:72px;margin:16px 0 0;display:flex;width:max-content}.nh .hh:has(.flap) p{margin-top:24px}}@media (min-width:1380px){.nh .hh h1 .flap{--h:88px;gap:5px}}
+/* 12-24 대표: 창문 아래 이름도 점점점으로 자르지 않고 두 줄까지 */
+.nh .w1 .lb>b{white-space:normal;overflow:visible;text-overflow:clip;text-wrap:balance;line-height:1.25}
+.nh .wr{align-items:flex-start}
+:root:is([lang^=ja],[lang^=zh]) .nh{word-break:normal;line-break:strict}
