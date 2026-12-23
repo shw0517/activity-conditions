@@ -66,12 +66,12 @@ function moonAt(ms, lat, lon) {
 // sea=true: 바다 격자 + 30km 안 등록 바다 지점의 파고·너울·수온·해류(Copernicus Marine)를 붙여 달라고 묻는다(물·해안 종류만).
 // 판정 코드가 읽던 모양(hourly/daily)에 raw(서버 값 그대로 + 파생 값)를 함께 돌려준다. world_page.js 는 forecast(lat, lon) 로 부른다.
 const _fc = new Map();
-async function forecast(lat, lon, sea = false) {
+async function forecast(lat, lon, sea = false, id = '') {   // id: 미리 계산해 둔 땅 높이를 찾는 데 씀(12-23)
   const k = `${lat.toFixed(2)},${lon.toFixed(2)},${sea ? 's' : 'l'}`;
   if (!_fc.has(k)) _fc.set(k, (async () => {
-    const { fetchConditions } = await import('../sources/gonogo.js?v=20261223161010');
-    const { derive } = await import('../engine/engine.js?v=20261223161010');
-    const w = await fetchConditions({ lat, lon, sea, custom: true, world: true });   // custom: 등록 장소 id 로 먼저 묻지 않고 바로 지점으로
+    const { fetchConditions } = await import('../sources/gonogo.js?v=20261223163626');
+    const { derive } = await import('../engine/engine.js?v=20261223163626');
+    const w = await fetchConditions({ id, lat, lon, sea, custom: true, world: true });   // custom: 등록 장소 id 로 먼저 묻지 않고 바로 지점으로
     derive(w);   // rain48·dewSpread(예전 종목 관문이 씀)
     const off = (w.offset || 0) * 1000, V = w.v || {};
     const loc = ms => { const d = new Date(ms + off); return `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}T${pad(d.getUTCHours())}:00`; };
@@ -335,10 +335,10 @@ function oldReason(it, x) {
 }
 async function judgeOld(p, dateStr, sub, rule, zid) {
   const id = OLD[sub];
-  const [{ activityById }, { evaluateHour }] = await Promise.all([import('../activities/index.js?v=20261223161010'), import('../engine/engine.js?v=20261223161010')]);
+  const [{ activityById }, { evaluateHour }] = await Promise.all([import('../activities/index.js?v=20261223163626'), import('../engine/engine.js?v=20261223163626')]);
   const act = activityById(id); if (!act) return null;
   const want = OLD_SEA[id];
-  const fc = await forecast(p.lat, p.lon, !!want); if (!fc?.raw) return { level: '', text: '날씨를 못 불러왔어요', date: dateStr, nodata: 1 };
+  const fc = await forecast(p.lat, p.lon, !!want, p.id); if (!fc?.raw) return { level: '', text: '날씨를 못 불러왔어요', date: dateStr, nodata: 1 };
   let data = fc.raw, noSea = false;
   if (want && fc.seaKm != null && fc.seaKm > want) {   // 너무 먼 바다 지점 값은 쓰지 않는다
     data = { ...fc.raw, sea: false, v: { ...fc.raw.v } }; noSea = true;
@@ -382,7 +382,7 @@ function judgeSunset(fc, p, dateStr, rule) {
 async function judgeIndoor(p, dateStr) {
   const plain = { level: '', text: '실내 시설 · 날씨 영향 없음', facts: '', why: '실내 시설 · 날씨 영향 없음', date: dateStr, kind: 'indoor' };
   if (p.lat == null || daysAhead(dateStr) > 15) return plain;
-  const fc = await forecast(p.lat, p.lon); if (!fc?.raw) return plain;
+  const fc = await forecast(p.lat, p.lon, false, p.id); if (!fc?.raw) return plain;
   const hs = hoursOf(fc, dateStr, 9, 18, p); if (!hs.length) return plain;
   const pp = Math.max(...hs.map(x => x.pp)), mm = Math.max(...hs.map(x => x.mm)), at = hs.map(x => x.at).filter(x => x != null);
   const hot = at.length && Math.max(...at) >= 33, cold = at.length && Math.min(...at) <= -5, storm = hs.some(x => STORM.includes(x.wc)), heavy = mm >= 10;
@@ -394,11 +394,11 @@ async function judgeIndoor(p, dateStr) {
 // 지난 5년 기록 판정(평년): data/clim/z-<zid>.json(tools/clim_zone.py) 의 종목별 반달 24칸 '갈 만했던 날 %'.
 // 기록만으로는 위험을 못 알아서 '불가'는 내지 않는다(대표 결정 ②: 불가는 진짜 위험할 때만).
 const _zc = new Map();
-const zoneClim = zid => { if (!_zc.has(zid)) _zc.set(zid, import('../engine/wpack.js?v=20261223161010').then(m => m.zoneClimRec(zid))); return _zc.get(zid); };   // 나라 묶음(tools/pack_world.py)
+const zoneClim = zid => { if (!_zc.has(zid)) _zc.set(zid, import('../engine/wpack.js?v=20261223163626').then(m => m.zoneClimRec(zid))); return _zc.get(zid); };   // 나라 묶음(tools/pack_world.py)
 async function climPct(p, dateStr, zid) {
   if (!zid) return null;
   const z = await zoneClim(zid); if (!z?.a) return null;
-  const { SUB_ACT } = await import('../activities/scenic.js?v=20261223161010');
+  const { SUB_ACT } = await import('../activities/scenic.js?v=20261223163626');
   const act = SUB_ACT[p.a] || 'sightsee', d = new Date(dateStr + 'T12:00'), k = d.getMonth() * 2 + (d.getDate() <= 15 ? 0 : 1);
   const v = (z.a[act] || z.a.sightsee)?.b?.[k];   // experience(체험)는 기록이 없어 야외 구경 기록을 씀(기준 같음)
   return v == null ? null : v;
@@ -465,7 +465,7 @@ export async function judgePlace(p, dateStr = tripDate(), zid = p.zid) {
   if (p.lat == null) return { level: '', text: '정확한 위치가 없어 날씨 판정을 못 해요', date: dateStr, nodata: 1 };
   if (OLD[sub]) return judgeOld(p, dateStr, sub, rule, zid);
   const S = SPEC[sub] || SPEC.outdoor_etc;
-  const fc0 = await forecast(p.lat, p.lon, !!S.sea); if (!fc0?.hourly) return { level: '', text: '날씨를 못 불러왔어요', date: dateStr, nodata: 1 };
+  const fc0 = await forecast(p.lat, p.lon, !!S.sea, p.id); if (!fc0?.hourly) return { level: '', text: '날씨를 못 불러왔어요', date: dateStr, nodata: 1 };
   if (sub === 'sunset' && fc0.time.some(t => t.startsWith(dateStr))) { const s = judgeSunset(fc0, p, dateStr, rule); if (s) return s; }
   let fc = fc0;
   if (S.sea && fc0.seaKm != null && fc0.seaKm > S.sea) fc = { ...fc0, raw: { ...fc0.raw, v: { ...fc0.raw.v, wave: null, sst: null } } };   // 너무 먼 바다 지점 값은 안 씀
