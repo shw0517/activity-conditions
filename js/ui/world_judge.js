@@ -1,3 +1,4 @@
+import { shutOn, seasonHard } from '../engine/shut.js?v=20261223172320';
 // 새 지도 장소 판정(12-20 대표 '되는 대로 적용해서 보여 줘'): GONOGO 서버 예보(16일, 12-21부터) + 판정 기준표(reports/GONOGO 구경·활동 판정 기준표 (2026-12-20))
 // 2차(12-21): 세부 종류마다 자기 기준. 숫자 기준은 아래 SPEC, 출처는 기준표 md 의 '2차 판정 코드 기준' 절.
 //  - 예전 11종목(프리다이빙·스쿠버·서핑·별 사진·등산·캠핑·낚시·패러·스카이다이빙·경비행기)은 site/js/activities/ 의 관문 판정을 그대로 돌린다(engine.js evaluateHour).
@@ -69,8 +70,8 @@ const _fc = new Map();
 async function forecast(lat, lon, sea = false, id = '') {   // id: 미리 계산해 둔 땅 높이를 찾는 데 씀(12-23)
   const k = `${lat.toFixed(2)},${lon.toFixed(2)},${sea ? 's' : 'l'}`;
   if (!_fc.has(k)) _fc.set(k, (async () => {
-    const { fetchConditions } = await import('../sources/gonogo.js?v=20261223163626');
-    const { derive } = await import('../engine/engine.js?v=20261223163626');
+    const { fetchConditions } = await import('../sources/gonogo.js?v=20261223172320');
+    const { derive } = await import('../engine/engine.js?v=20261223172320');
     const w = await fetchConditions({ id, lat, lon, sea, custom: true, world: true });   // custom: 등록 장소 id 로 먼저 묻지 않고 바로 지점으로
     derive(w);   // rain48·dewSpread(예전 종목 관문이 씀)
     const off = (w.offset || 0) * 1000, V = w.v || {};
@@ -335,7 +336,7 @@ function oldReason(it, x) {
 }
 async function judgeOld(p, dateStr, sub, rule, zid) {
   const id = OLD[sub];
-  const [{ activityById }, { evaluateHour }] = await Promise.all([import('../activities/index.js?v=20261223163626'), import('../engine/engine.js?v=20261223163626')]);
+  const [{ activityById }, { evaluateHour }] = await Promise.all([import('../activities/index.js?v=20261223172320'), import('../engine/engine.js?v=20261223172320')]);
   const act = activityById(id); if (!act) return null;
   const want = OLD_SEA[id];
   const fc = await forecast(p.lat, p.lon, !!want, p.id); if (!fc?.raw) return { level: '', text: '날씨를 못 불러왔어요', date: dateStr, nodata: 1 };
@@ -394,11 +395,11 @@ async function judgeIndoor(p, dateStr) {
 // 지난 5년 기록 판정(평년): data/clim/z-<zid>.json(tools/clim_zone.py) 의 종목별 반달 24칸 '갈 만했던 날 %'.
 // 기록만으로는 위험을 못 알아서 '불가'는 내지 않는다(대표 결정 ②: 불가는 진짜 위험할 때만).
 const _zc = new Map();
-const zoneClim = zid => { if (!_zc.has(zid)) _zc.set(zid, import('../engine/wpack.js?v=20261223163626').then(m => m.zoneClimRec(zid))); return _zc.get(zid); };   // 나라 묶음(tools/pack_world.py)
+const zoneClim = zid => { if (!_zc.has(zid)) _zc.set(zid, import('../engine/wpack.js?v=20261223172320').then(m => m.zoneClimRec(zid))); return _zc.get(zid); };   // 나라 묶음(tools/pack_world.py)
 async function climPct(p, dateStr, zid) {
   if (!zid) return null;
   const z = await zoneClim(zid); if (!z?.a) return null;
-  const { SUB_ACT } = await import('../activities/scenic.js?v=20261223163626');
+  const { SUB_ACT } = await import('../activities/scenic.js?v=20261223172320');
   const act = SUB_ACT[p.a] || 'sightsee', d = new Date(dateStr + 'T12:00'), k = d.getMonth() * 2 + (d.getDate() <= 15 ? 0 : 1);
   const v = (z.a[act] || z.a.sightsee)?.b?.[k];   // experience(체험)는 기록이 없어 야외 구경 기록을 씀(기준 같음)
   return v == null ? null : v;
@@ -431,11 +432,12 @@ function seasonTxt(p) {
 }
 function seasonGate(p, dateStr, sub) {
   const m = (p.m || []).map(Number).filter(x => x >= 1 && x <= 12);
-  if (!m.length || m.length > 9 || seasonFit(p, dateStr) !== 2) return null;
+  if (!m.length || m.length > 9 || !seasonHard(sub === 'indoor_etc' ? '' : p.a || sub, p.n) || seasonFit(p, dateStr) !== 2) return null;   // 12-23 대표: GO 는 날씨대로, 시즌은 따로 적음(꽃·눈·축제·산길 등만 여기서 막음)
   const t = seasonTxt(p);
   return { level: '', nodata: 1, season: 1, text: `시즌은 ${t}입니다`, short: `시즌 ${t}`, why: '시즌 밖이라 판정하지 않습니다', date: dateStr, kind: sub };
 }
 export { seasonTxt };
+const shutGate = (p, dateStr) => { const t = shutOn(p.cx, dateStr); return t ? { level: '', nodata: 1, shut: 1, text: t, short: '휴무', why: t, date: dateStr } : null; };   // 12-23 닫는 때엔 날씨가 좋아도 GO 라고 하지 않음
 
 // 12-23 자료의 wa '실내'는 '비 오는 날엔 실내로'라는 뜻이라 열기구·패러글라이딩·바다 다이빙에도 붙어 있음 → 이름·설명까지 보고 진짜 실내만(같은 규칙: tools/nh_index.py)
 const IN_ANY = /실내|수족관|아쿠아리움|aquarium|아쿠아플라넷|박물관|미술관|museum|과학관|과학 ?체험|돌피나리움|플라네타[륨리]|천문관|planetari|콘서트홀|극장|도서관|갤러리|온실|컨서버토리/i, IN_WATER = /실내|딥 ?다이브|deep ?dive/i, IN_NIGHT = /반딧불|글로우 ?웜|글로웜|glow ?worm/i;
@@ -450,6 +452,7 @@ export function isIndoor(p) {
   return wa && (!A_OUT.has(p.a) || IN_ANY.test(t) || (p.a === 'stars' && IN_NIGHT.test(t)));
 }
 export async function judgePlace(p, dateStr = tripDate(), zid = p.zid) {
+  const sh = shutGate(p, dateStr); if (sh) return sh;
   const J = await rules();
   let sub = subOf(p);
   if (isIndoor(p)) sub = 'indoor_etc';
@@ -498,12 +501,12 @@ export async function judgePlace(p, dateStr = tripDate(), zid = p.zid) {
 export async function judgeMany(list, dateStr = tripDate(), zid) {
   const J = await rules(), out = {};
   const inhOf = p => J[subOf(p)]?.inh || 'outdoor';
-  for (const p of list) { if (inhOf(p) === 'indoor') continue; const sg = seasonGate(p, dateStr, subOf(p)); if (sg) out[p.id] = sg.short; }   // 12-22 시즌 밖 = 회색 '시즌 6~8월'
+  for (const p of list) { const sh = shutGate(p, dateStr); if (sh) { out[p.id] = sh.short; continue; } if (inhOf(p) === 'indoor') continue; const sg = seasonGate(p, dateStr, subOf(p)); if (sg) out[p.id] = sg.short; }   // 12-22 시즌 밖 = 회색 '시즌 6~8월'
   if (daysAhead(dateStr) > 15) {   // 평년: 같은 지역이면 종목별로 한 값
     for (const p of list) { if (out[p.id]) continue; if (inhOf(p) === 'indoor') { out[p.id] = '실내'; continue; } const c = await climLevel(p, dateStr, zid || p.zid); if (c) out[p.id] = c.level; }
     return out;
   }
-  for (const p of list) if (inhOf(p) === 'indoor') out[p.id] = '실내';   // 12-22 뮤즈 '미래박물관은 판정 없이 12월만': 빈칸 대신 '실내' 표시
+  for (const p of list) if (!out[p.id] && inhOf(p) === 'indoor') out[p.id] = '실내';   // 12-22 뮤즈 '미래박물관은 판정 없이 12월만': 빈칸 대신 '실내' 표시
   const pts = list.filter(p => p.lat != null && inhOf(p) !== 'indoor' && !out[p.id]).slice(0, 30);
   await Promise.all(pts.map(async p => { try { const j = await judgePlace(p, dateStr, zid || p.zid); if (j?.level) out[p.id] = j.level; } catch { /* 표시 없이 */ } }));
   return out;

@@ -1,10 +1,10 @@
 /* 7안(12-16 사용자 확정) 공유 부품: 지도 카드(home.js)와 자세히 보기(app.js)가 같은 마크업을 쓴다.
    정답 시안: reports/GONOGO 디자인 시안 3차/만져보기 묶음/a7 (a7.js · detail.js). 모양은 styles.css 맨 끝 '7안' 묶음(.a7 안쪽).
    판정 부품(DJI) · 날짜 7칸 · 15일 달력 · 판정 근거 두 줄 · 한눈에 칸 · 시간별 판 · 사진 넘기기 · 아래 바 · QR. */
-import { local, hhmm, agreement, farLabel } from '../engine/engine.js?v=20261223163626';
-import { dayWx, extDays } from '../engine/wx.js?v=20261223163626';
-import { skillInfo } from '../engine/skill.js?v=20261223163626';
-import { easyFeels, easyAction } from './easy.js?v=20261223163626';
+import { local, hhmm, agreement, farLabel } from '../engine/engine.js?v=20261223172320';
+import { dayWx, extDays } from '../engine/wx.js?v=20261223172320';
+import { skillInfo } from '../engine/skill.js?v=20261223172320';
+import { easyFeels, easyAction } from './easy.js?v=20261223172320';
 
 export const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 export const ic = (n, c) => `<i class="ph ph-${n}${c ? ` ${c}` : ''}" aria-hidden="true"></i>`;
@@ -89,11 +89,11 @@ export const vbLab = (days, di, night) => `<p class="vb-lab"><span>${esc(dateLab
 /* ---------- 날짜: 카드 = 오늘부터 7칸 한 줄 / 자세히 = 15일 달력 ---------- */
 const better = (days, k) => k > 0 && days[k].best.level < days[0].best.level;
 function judgedCell(a, data, days, k, di, night, { wd = true, lock = false, closed = null } = {}) {
-  const d = days[k], w = dayWx(data, d.label.key), shut = !lock && !!closed?.(d.label.key), nae = !lock && !shut && better(days, k), lv = d.best.level;   /* 12-23 쉬는 날은 날씨가 좋아도 GO 라고 하지 않음 */
+  const d = days[k], w = dayWx(data, d.label.key), shut = lock ? '' : closed?.(d.label.key) || '', nae = !lock && !shut && better(days, k), lv = d.best.level;   /* 12-23 쉬는 날은 날씨가 좋아도 GO 라고 하지 않음 */
   const lab = k === 0 ? '오늘' : k === 1 ? '내일' : d.label.d;
-  return `<button type="button" class="day${k === di ? ' sel' : ''}" data-day="${k}" aria-pressed="${k === di}" aria-label="${esc(`${dateLab(days, k, night)} ${lock ? (w?.word || '') : shut ? '휴무' : a.verdicts[lv]}`)}">
+  return `<button type="button" class="day${k === di ? ' sel' : ''}" data-day="${k}" aria-pressed="${k === di}" aria-label="${esc(`${dateLab(days, k, night)} ${lock ? (w?.word || '') : shut ? shut : a.verdicts[lv]}`)}">
     ${wd ? `<span class="wd2">${d.label.wd}</span>` : ''}<span class="d num">${lab}</span>${w ? ic(w.icon) : ic('minus')}
-    <span class="w ${lock ? '' : shut ? 'v-off' : VC[lv]}">${esc(lock ? (w?.word || '') : shut ? '휴무' : goWord(showLv(a, data, lv)))}</span><span class="t num">${w ? `<b>${w.tmax}°</b> ${w.tmin}°` : ''}</span>
+    <span class="w ${lock ? '' : shut ? 'v-off' : VC[lv]}">${esc(lock ? (w?.word || '') : shut ? shut : goWord(showLv(a, data, lv)))}</span><span class="t num">${w ? `<b>${w.tmax}°</b> ${w.tmin}°` : ''}</span>
     <span class="nae"${nae ? '' : ' aria-hidden="true"'}>${nae ? '나음' : ''}</span></button>`;
 }
 const wonlyCell = (x, wd = true) => `<div class="day wonly trend" title="판정 없이 날씨만" aria-label="${x.label.m}/${x.label.d} 날씨만 · ${esc(x.trend || x.word)} · 최고 ${x.tmax}° 최저 ${x.tmin}°">

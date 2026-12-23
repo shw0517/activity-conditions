@@ -85,7 +85,7 @@ export function seasonHtml(c, S = null) {
   if (t) for (let d = new Date(t.from + 'T00:00'), e = new Date((t.to || t.from) + 'T00:00'); d <= e && tm.size < 13; d.setDate(d.getDate() + 1)) tm.add(d.getMonth());
   return `<div class="hs-season"><div class="ms" role="img" aria-label="달마다 갈 만했던 날 비율(지난 기록)">${M.map((v, m) => `<button type="button" class="${m === now ? 'now' : ''}${tm.has(m) ? ' trip' : ''}${S && !S.has(m + 1) ? ' off' : ''}" data-m="${m}" data-b="${band(v)}" title="${m + 1}월 · 갈 만한 날 ${v ?? '-'}%"><i style="--h:${v ?? 0}%"></i><small>${m + 1}</small></button>`).join('')}</div>
     <div class="ms-pc" aria-hidden="true">${M.map((v, m) => `<span class="${m === now ? 'now' : ''}">${v ?? '-'}</span>`).join('')}</div>
-    <p class="ms-say" aria-live="polite"><span class="vh">월별 갈 만한 날 · 지난 5년간 기록${c.wave ? '' : ' · 날씨만'}</span></p>${S ? `<p class="ms-ssn">밝은 막대 = 시즌 ${seasonText(S)} · 회색 = 시즌 밖이라 날씨가 좋아도 권하지 않습니다</p>` : ''}</div>`;   // 12-15 P5 % 숫자 줄 · D3 같은 설명은 읽어 주기에만
+    <p class="ms-say" aria-live="polite"><span class="vh">월별 갈 만한 날 · 지난 5년간 기록${c.wave ? '' : ' · 날씨만'}</span></p>${S ? `<p class="ms-ssn">밝은 막대 = 시즌 ${seasonText(S)} · 회색 = 시즌 밖</p>` : ''}</div>`;   // 12-15 P5 % 숫자 줄 · D3 같은 설명은 읽어 주기에만
 }
 /* 12달 막대를 눌렀을 때 아래 한 줄. 12-16 저녁(사용자: 글씨가 이질감): 굵기·색을 시기 줄과 같게(달 굵게, 시기 낱말은 시기 색, 나머지 회색, 구분점 통일) */
 export const monthSay = (m, v, t) => `<b>${m + 1}월</b> <span class="ms-band" data-b="${band(v)}">${BAND_WORD[band(v)]}</span> · 갈 만한 날 ${v ?? '-'}%${t != null ? ` · 수온 ${t}℃` : ''} · 지난 5년간 기록`;

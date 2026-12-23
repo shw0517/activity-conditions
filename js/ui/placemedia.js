@@ -22,7 +22,7 @@ export function wireAsk(root, pid) { root.querySelectorAll('[data-ask]').forEach
 /* 12-23 대표 '들어가는데 한참 걸림': 세계 장소(w…)는 placemedia.json(2.6MB, 예전 장소 771곳)에 하나도 없는데도 다 받을 때까지 기다렸음 → 따로 들고 있음 */
 const WM = {}, isW = id => /^w[0-9a-f]{8}$/.test(id);
 let UP = null; const upOf = async id => { UP ||= userPhotos(); const L = (await Promise.race([UP, new Promise(r => setTimeout(() => r([]), 700))])).filter(x => x.place === id); return L.map(x => ({ url: `/api/img/${x.key}`, page: `/api/img/${x.key}`, author: x.credit || '방문자', license: 'GONOGO 이용자 사진', caption: x.caption || '', user: 1, lead: !!x.lead })); };
-export const addMedia = async (id, photos, extra = {}) => { if (isW(id)) { if ((photos?.length || extra.card) && !WM[id]) WM[id] = { photos: photos || [], ...extra }; return; } const pm = await loadMedia(); if ((photos?.length || extra.card) && !pm[id]) pm[id] = { photos: photos || [], ...extra }; };   /* extra: 새 지도 장소의 꼬리표(tags)·한 줄(card)·알아 둘 것(highlights) — 예전 장소처럼 카드에 나오게(12-20) */   /* 새 자료(world) 장소 사진을 기존 카드에 넣기(12-20) */
+export const addMedia = async (id, photos, extra = {}) => { if (isW(id)) { if (photos?.length || extra.card) WM[id] = { photos: photos || [], ...extra }; return; } const pm = await loadMedia(); if ((photos?.length || extra.card) && !pm[id]) pm[id] = { photos: photos || [], ...extra }; };   /* extra: 새 지도 장소의 꼬리표(tags)·한 줄(card)·알아 둘 것(highlights) — 예전 장소처럼 카드에 나오게(12-20) */   /* 새 자료(world) 장소 사진을 기존 카드에 넣기(12-20) */
 export const mediaOf = async id => {
   if (!id || String(id).startsWith('pt:')) return null;
   if (isW(id)) {
