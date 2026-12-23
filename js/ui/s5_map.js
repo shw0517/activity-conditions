@@ -4,13 +4,13 @@
 //  PC: 왼쪽 떠 있는 판(검색 → 제목·여행 날짜 → 종목 → 오늘 좋은 곳 → 최근 본 곳 → 범례) + 판 접기. 점을 누르면 판 자리에 7안 카드
 // 지구본 화면(home.js)의 검색칸·여행 날짜·제목·종목 칩은 새로 만들지 않고 그 요소를 판 안으로 옮긴다(동작·저장·번역은 그대로).
 // '오늘 좋은 곳'은 지금 고른 종목(앞에서 3개까지)마다 4곳만 판정한다(찜 목록 → 마지막으로 본 곳 → 최근 본 곳 → 등록 장소 순).
-import { activityById } from '../activities/index.js?v=20261223060911';
-import { mediaOf } from './placemedia.js?v=20261223060911';
-import { verdictText, VC, quickV } from './a7.js?v=20261223060911';
-import { actsButton, wireActs, picked, easyOn, noneOn } from './world_acts.js?v=20261223060911';
-import { judgePlace, tripDate, dateLabel } from './world_judge.js?v=20261223060911';
-import { pickCands, judgeArg } from './world_cands.js?v=20261223060911';
-import { thumb } from './map.js?v=20261223060911';
+import { activityById } from '../activities/index.js?v=20261223114752';
+import { mediaOf } from './placemedia.js?v=20261223114752';
+import { verdictText, VC, quickV } from './a7.js?v=20261223114752';
+import { actsButton, wireActs, picked, easyOn, noneOn } from './world_acts.js?v=20261223114752';
+import { judgePlace, tripDate, dateLabel } from './world_judge.js?v=20261223114752';
+import { pickCands, judgeArg } from './world_cands.js?v=20261223114752';
+import { thumb } from './map.js?v=20261223114752';
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ico = n => `<i class="ph ph-${n}" aria-hidden="true"></i>`;
@@ -35,7 +35,7 @@ export function mountS5Map(c) {
     <div class="s5-body">
       <section class="s5-car" aria-label="오늘 좋은 곳">
         <div class="s5-ch"><h2 class="s5-h">오늘 좋은 곳</h2><small class="s5-sub">판정 좋은 순</small><span class="s5-nav"><span class="s5-cnt" aria-live="polite"></span><button type="button" class="s5-sq" data-prev aria-label="앞 장소">${ico('caret-left')}</button><button type="button" class="s5-sq" data-next aria-label="다음 장소">${ico('caret-right')}</button></span></div>
-        <div class="s5-strip"><div class="s5-cc s5-intro"><b class="s5-h">액티비티 포인트 찾기</b><p class="s5-lede">날씨, 시기, 볼거리, 주의할 점까지 한번에 알아보기</p><p class="s5-hint"><span data-s5hint></span><a href="#" class="s5-lk" data-s5acts>고르기 ›</a></p></div></div>
+        <div class="s5-strip"><div class="s5-cc s5-intro"><b class="s5-h">날씨로 고르는 여행과 액티비티</b><p class="s5-lede">날씨, 시기, 볼거리, 주의할 점까지 한번에 알아보기</p><p class="s5-hint"><span data-s5hint></span><a href="#" class="s5-lk" data-s5acts>고르기 ›</a></p></div></div>
       </section>
       <div class="s5-list">
         <header class="s5-ttl"><div class="s5-tr"><p class="s5-hint" data-s5hint></p></div></header>

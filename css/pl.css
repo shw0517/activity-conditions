@@ -1,0 +1,139 @@
+/* 장소 화면 겉모양을 새 화면(nh.css)에 맞춤 (2026-12-23 대표 확정)
+   흰 바탕 · 상자는 판정 카드 하나 · 나머지는 얇은 선과 여백 · 모서리 8 · 본문 15 · 판정은 GO(금색 밑줄) 주의 NO-GO
+   body.pl-on 은 장소 화면일 때만(app.js route). 내용과 순서는 그대로 */
+body.pl-on{--bg:#fff;--surface:#fff;--card:#fff;--cell:#f3f4f5;--line:#e3e5e7;--line2:#d5d8db;--line-strong:#d5d8db;--fg:#17181a;--fg-2:#3f4347;--fg2:#3f4347;--fg-3:#63676c;--fg3:#63676c;
+--gold:#E9B949;--mid:#9aa0a6;--no:#d5d8db;--r-card:8px;--r-ctl:8px;--shadow:none;--lift:none;--lift-b:none;--pan-sh:none;--trust:#17181a;--trust-bg:transparent;
+--font:SUITv,"Pretendard Variable",Pretendard,-apple-system,system-ui,sans-serif;font-family:var(--font);background:var(--bg)}
+:root[data-theme="dark"] body.pl-on{--bg:#131314;--surface:#131314;--card:#131314;--cell:#1e1f21;--line:#2d2e30;--line2:#3b3d40;--line-strong:#3b3d40;--fg:#f2f2f2;--fg-2:#c9cbce;--fg2:#c9cbce;--fg-3:#a3a6aa;--fg3:#a3a6aa;--mid:#7f858b;--no:#3b3d40;--trust:#f2f2f2}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body.pl-on{--bg:#131314;--surface:#131314;--card:#131314;--cell:#1e1f21;--line:#2d2e30;--line2:#3b3d40;--line-strong:#3b3d40;--fg:#f2f2f2;--fg-2:#c9cbce;--fg2:#c9cbce;--fg-3:#a3a6aa;--fg3:#a3a6aa;--mid:#7f858b;--no:#3b3d40;--trust:#f2f2f2}}
+body.pl-on :is(.a7,.a7h,.a7bar){letter-spacing:-.012em}
+
+/* 위 막대: 뒤로 단추 상자와 그림자를 걷음 */
+.pl-on .bar .bar-back{border:0;box-shadow:none;background:none}
+.pl-on .bar .bar-r{box-shadow:none}
+.pl-on .top-fab{box-shadow:none;border:1px solid var(--line2)}
+
+/* 이름 자리 */
+.pl-on .a7h .dh-act{font-size:14px;font-weight:560;color:var(--fg3)}
+.pl-on .a7h h2{font-size:26px;line-height:1.28;font-weight:760;letter-spacing:-.03em}
+.pl-on .a7h .pacts{gap:0;margin-right:-11px}
+.pl-on .a7h .pacts .pa{background:none!important;border:0;box-shadow:none}
+.pl-on .a7h .pacts :is(.pa,.pa-nav summary.pa,.like-big,.bell-btn){display:inline-flex;align-items:center;justify-content:center;gap:4px;width:auto;min-width:44px;height:44px;min-height:44px;margin:0;padding:0 4px;background:none!important;border:0!important;box-shadow:none!important;border-radius:8px;font:600 14px/1 var(--font);color:var(--fg)}
+.pl-on .a7h .pacts :is(.pa,.like-big,.bell-btn) .ph{font-size:22px;color:inherit}
+.pl-on .a7h .pacts .like-big b{font-size:14px;font-weight:600;color:inherit}.pl-on .a7h .pacts .like-big b.w0{display:none}
+.pl-on .a7h .pacts .like-big.on .ph{color:var(--nog)}
+.pl-on .a7h .pacts .pa-nav>div{right:0;left:auto;border-radius:8px;border:1px solid var(--line2);box-shadow:0 6px 20px rgba(20,24,30,.12)}
+.pl-on .a7h .pacts .pa-fav.on{color:var(--fg)}
+.pl-on .a7h .pacts .pa-fav.on .ph{background:linear-gradient(var(--gold),var(--gold)) 0 100%/100% 3px no-repeat;padding-bottom:4px}
+.pl-on .a7h .dh-r3{font-size:14px;color:var(--fg3);gap:0 12px;row-gap:2px}
+.pl-on .a7h .mps,.pl-on .a7h .mp-src{gap:0 12px}
+.pl-on .a7h .mp{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;color:var(--fg3)!important;font-size:13px;font-weight:500}
+.pl-on .a7h .mp .ph{color:inherit}
+.pl-on .a7h .d-tags{gap:0;font-size:14px}
+.pl-on .a7h .d-tags>span{background:none;border:0;padding:0;font-size:14px;font-weight:500;color:var(--fg2)}
+.pl-on .a7h .d-tags>span+span::before{content:"·";margin:0 7px;color:var(--fg3)}
+
+/* 판정 카드: 이 화면의 하나뿐인 상자 */
+.pl-on .a7 .verdict-card{border:1px solid var(--line2);border-radius:8px;box-shadow:none!important;background:var(--surface)}
+.pl-on .a7 .scale{display:none}
+.pl-on .a7 .vd-r1:has(.scale:only-child){display:none}
+.pl-on .a7 .vb-lab{font-size:14px;font-weight:560;color:var(--fg3)}
+.pl-on .a7 .t-verdict{font-size:32px;font-weight:760;letter-spacing:-.03em;color:var(--fg)}
+.pl-on .a7 .vc-reason{font-size:15px}
+.pl-on .a7 .t-sub{font-size:13px;color:var(--fg3)}
+.pl-on .a7 .wx5{background:none;border-radius:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding-left:0;padding-right:0}
+.pl-on .a7 .wx5>div{border-color:transparent}
+.pl-on .a7 .wx5 .v{font-size:16px;font-weight:700}
+.pl-on .a7 .wx5 .k{font-size:12px;color:var(--fg3)}
+.pl-on .a7 .best{font-size:14px}
+.pl-on .a7 .best [class^="gv-lv"]{color:var(--fg)}
+.pl-on .a7 .want-line{border:0;border-radius:0;border-bottom:1px solid var(--line);background:none;padding-left:0;padding-right:0;min-height:52px;font-size:15px}
+
+/* 바로가기 띠 */
+.pl-on .a7 nav.jump{background:var(--bg)}
+.pl-on .a7 nav.jump a{font-size:15px;font-weight:560;color:var(--fg3)}
+.pl-on .a7 nav.jump a.on{color:var(--fg);font-weight:720;box-shadow:inset 0 -2px 0 var(--gold)}
+
+/* 칸 제목 */
+.pl-on .a7 .a7s>.sec-head :is(h2,h3),.pl-on .a7 .a7s>h2{font-size:20px;line-height:1.35;font-weight:740;letter-spacing:-.03em}
+.pl-on .a7 .sec-head .t-sub{font-size:13px}
+.pl-on .a7 .a7s{border-color:var(--line)}
+
+/* 상자 걷기 */
+.pl-on .a7 :is(.hpanel,.fpanel,.panel,.fig.panel){background:none;border:0;border-radius:0;box-shadow:none;padding-left:0!important;padding-right:0!important}
+.pl-on .a7 :is(.panel,.hpanel,.fpanel)>*{margin-left:0;margin-right:0}
+.pl-on .a7 .gc{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding-left:0;padding-right:0}
+.pl-on .a7 .glance{column-gap:24px;row-gap:0}
+.pl-on .a7 .fold>summary{background:none;border-radius:0;border-top:1px solid var(--line);font-size:14px}
+.pl-on .a7 .tel2,.pl-on .a7 .rv .tg-btn,.pl-on .a7 .fixl button{border-color:var(--line2);box-shadow:none;border-radius:8px}
+.pl-on .a7 .sf-ico{background:none!important;color:var(--fg)!important}
+
+/* 날짜·시간 칸 */
+.pl-on .a7 .day{border-color:transparent;border-radius:8px;box-shadow:none}
+.pl-on .a7 .day.sel{border-color:var(--fg);background:none}
+.pl-on .a7 .hc{border-color:transparent;border-radius:8px}
+.pl-on .a7 .hc.sel{background:none;border-color:var(--fg)}
+.pl-on .a7 :is(.day .w,.hc .w){color:var(--fg);font-weight:700;font-size:12px}
+.pl-on .a7 :is(.v-ok,.v-fair,.v-warn,.v-bad){color:var(--fg)}
+.pl-on .a7 .day .w:is(.v-ok,.v-fair,.v-warn,.v-bad){--c:var(--go);background:linear-gradient(var(--c),var(--c)) 50% 100%/1.7em 2px no-repeat;padding-bottom:3px}.pl-on .a7 .day .w.v-warn{--c:var(--cau)}.pl-on .a7 .day .w.v-bad{--c:var(--nog)}
+.pl-on .a7 .day .w.v-off{color:var(--fg3)!important;font-weight:560}
+.pl-on .a7 .day.wonly .w,.pl-on .a7 .day.past .w{font-weight:500;color:var(--fg3)}
+.pl-on .a7 b.v-ok::after,.pl-on .a7 .big.v-ok::after,.pl-on .a7 span.w.v-ok::after{content:none}
+.pl-on .a7 .hb{border-radius:2px}
+.pl-on .a7 .hb:is(.b-ok,.b-fair),.pl-on .a7 .legend i.lg-ok{background:var(--go)}
+.pl-on .a7 .hb.b-warn,.pl-on .a7 .legend i.lg-warn{background:var(--cau)}
+.pl-on .a7 .hb.b-bad,.pl-on .a7 .legend i.lg-bad{background:var(--nog)}
+.legend i.lg-ok{background:var(--go)}.legend i.lg-warn{background:var(--cau)}.legend i.lg-bad{background:var(--nog)}
+.pl-on .a7 .wd,.pl-on .a7 .day .t{font-size:12px}
+
+/* 아래 바 */
+.pl-on .a7dbar{background:var(--surface)}
+.pl-on .a7dbar .a7bar{border-top:1px solid var(--line)}
+.pl-on .a7dbar .w{color:var(--fg)}
+
+/* 줄 맞춤: 상자를 걷은 칸 안쪽 여백 0 */
+.pl-on .a7 .hpanel :is(.hp-h,.hp-say,.legend,.folds),.pl-on .a7 .fpanel :is(.panel-h,.note,.fp-h,p){padding-left:0;padding-right:0;margin-left:0;margin-right:0}
+.pl-on .a7 .hpanel .hp-pick{margin:0;border-top:0}
+.pl-on .a7 .hrow{padding-left:0;padding-right:0}
+.pl-on .a7 .hc .w:is(.v-ok,.v-fair){background:none;padding-bottom:0}
+.pl-on .a7 .hc .hb{height:4px}
+.pl-on .a7 .folds .ph:first-child{color:var(--fg)}
+.pl-on .a7 .fpanel :is(.map,.fx-poster){border:0;border-radius:8px;overflow:hidden}
+/* 이름 자리 간격 */
+@media (max-width:899px){.pl-on .a7d .page>.ph-wrap{margin-top:-10px}.pl-on .a7h .d-tags{margin-top:0}.pl-on .a7 .page>#verdict{padding-top:10px}.pl-on .a7 .page>.hd{padding-bottom:0}}
+/* 운영 시간과 요금: 상자 대신 선 */
+.pl-on .prac .p2{border:0;border-radius:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.pl-on .prac .p2>div{padding:14px 0 16px}
+.pl-on .prac .p2:not(.s)>div+div{padding-left:18px}.pl-on .prac .p2:not(.s)>div:first-child{padding-right:18px}
+.pl-on .prac h2{font-size:20px;font-weight:740;letter-spacing:-.03em}
+.pl-on .prac .pv{font-size:19px}.pl-on .prac :is(.pr,.pw){font-size:14px}.pl-on .prac :is(dl,dd,dt){font-size:15px}
+.pl-on .prac .pb a{border-color:var(--line2);font-size:15px}
+.pl-on .prac .poff{background:none;border-left:3px solid var(--gold);border-radius:0;padding:2px 0 2px 12px;font-size:16px}
+/* 좋은 시기 막대: 회색, 고른 달만 금색 */
+.pl-on .a7 .hs-season .ms i{background:var(--no)!important;border-radius:3px 3px 0 0}
+.pl-on .a7 .hs-season .ms .now i{background:var(--fg)!important}
+.pl-on .a7 .trip-line,.pl-on .a7 .trip-line :is(b,span,em){color:var(--fg)}
+.pl-on .a7 .trip-line{font-size:15px}.pl-on .a7 .trip-line em{font-size:14px}
+.pl-on .a7 :is(.day,.hc) .w{letter-spacing:-.045em}
+.prac.fl .pw b{width:44px}
+.pl-on .a7 .d-tags>span{background:none;border:0;padding:0;font-size:14px;font-weight:500;color:var(--fg2)}
+.pl-on .a7 .d-tags>span+span::before{content:"·";margin:0 7px;color:var(--fg3)}
+/* 12-23 저녁 대표 피드백 */
+/* 사진 출처: 사진 안 아래 한 줄 */
+.pl-on .ph-wrap,.pl-on .dgrid7{position:relative}
+.ph-cr{position:absolute;left:10px;bottom:10px;z-index:2;max-width:calc(100% - 20px);display:flex;align-items:center;gap:0;font-size:12px;line-height:1.3;color:#fff;background:rgba(19,19,19,.62);padding:4px 8px;border-radius:6px;white-space:nowrap;overflow:hidden;pointer-events:none}
+.ph-cr .cc{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}.ph-cr .cc::after{content:" · "}.ph-cr .cb{flex:0 0 auto;max-width:100%;overflow:hidden;text-overflow:ellipsis}.ph-cr .cc+.cb{margin-left:4px;max-width:78%}
+/* 시간 칸: 칸을 넓히고 판정 글자는 셋 다 같은 크기 */
+.pl-on .a7d:not(.pc) .hrow{grid-template-columns:repeat(var(--n,12),64px)}
+.pl-on .a7 .hc .w{letter-spacing:-.02em;font-weight:640}
+.pl-on .a7 .hc .hb{width:30px}
+/* 해 시간: 하루 막대 하나 */
+.sun-b{position:relative;height:10px;border-radius:3px;background:var(--cell);overflow:hidden;margin:14px 0 12px}.sun-b i{position:absolute;top:0;bottom:0}.sun-b .tw{background:color-mix(in srgb,var(--gold) 34%,transparent)}.sun-b .dy{background:var(--gold)}
+.sun-l{display:grid;grid-template-columns:repeat(3,minmax(0,136px));justify-content:center;gap:8px;text-align:center}.sun-l p{margin:0;display:grid;gap:2px;align-content:start}.sun-l p>span{font-size:13px;color:var(--fg3)}.sun-l b{font-size:18px;font-weight:700;color:var(--fg)}.sun-l small{font-size:13px;color:var(--fg3)}
+.fixl{display:flex;flex-wrap:wrap;gap:8px}
+.t-verdict,.pl-on .a7dbar .w,.nh .gt{white-space:nowrap}.t-verdict.gonogo{flex:none}
+.pl-on .a7d.pc .hrow{grid-template-columns:repeat(var(--n,12),minmax(60px,1fr));scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
+.pl-on .a7 .best>.ph:first-child+span:last-child{flex:1 1 0;min-width:0}
+
+/* 12-23 다른 언어에서 판정 옆 설명이 길면 카드 밖으로 나가지 않고 옆에서 두 줄로 */
+.a7 .vd-w{gap:4px 14px}.a7 .vd-w>.t-sub{white-space:normal;min-width:0;flex:0 1 auto;text-align:right;margin-left:auto}

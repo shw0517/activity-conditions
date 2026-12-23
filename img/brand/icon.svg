@@ -1,6 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <!-- GONOGO: 꽉 찬 점 = GO(갈까), 빈 원 = NO GO(말까) -->
-  <rect width="512" height="512" rx="112" fill="#0b1118"/>
-  <circle cx="178" cy="256" r="84" fill="#35d0c4"/>
-  <circle cx="350" cy="256" r="66" fill="none" stroke="#eef4f6" stroke-width="26"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="96" fill="#131314"/><path d="M212.7 197.1A92 92 0 1 0 234 256L146 256" fill="none" stroke="#f2f2f0" stroke-width="40"/><circle cx="360" cy="256" r="64" fill="#E9B949"/><g stroke="#E9B949" stroke-width="22" stroke-linecap="round"><path d="M444.0 256.0L470.0 256.0"/><path d="M419.4 315.4L437.8 333.8"/><path d="M360.0 340.0L360.0 366.0"/><path d="M300.6 315.4L282.2 333.8"/><path d="M276.0 256.0L250.0 256.0"/><path d="M300.6 196.6L282.2 178.2"/><path d="M360.0 172.0L360.0 146.0"/><path d="M419.4 196.6L437.8 178.2"/></g></svg>

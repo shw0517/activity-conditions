@@ -1,11 +1,11 @@
 {
   "name": "GONOGO",
   "short_name": "GONOGO",
-  "description": "날씨, 시기, 볼거리, 주의할 점까지 한번에 알아보는 액티비티 포인트 찾기",
-  "start_url": "./#/map",
+  "description": "가는 날 날씨와 지난 5년 기록으로 고르는 여행지와 액티비티",
+  "start_url": "./#/",
   "display": "standalone",
-  "background_color": "#0b1118",
-  "theme_color": "#0b1118",
+  "background_color": "#131314",
+  "theme_color": "#131314",
   "lang": "ko",
   "icons": [
     { "src": "img/brand/icon-192.png", "sizes": "192x192", "type": "image/png" },

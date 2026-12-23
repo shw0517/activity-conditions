@@ -2,11 +2,11 @@
 // - 오른쪽 위 종(모든 화면에 고정) → 오른쪽에서 덮는 알림 창: 받은 알림 · 걸어 둔 곳(지금 7일 판정 줄) · 주말 브리핑
 // - 장소의 종 단추 → 알림 설정 창: 받을 판정(여러 개) · 기간(예보 7일 / 달력) · 요일 · 받는 방식
 // - 받는 시간·주말 브리핑은 사람마다 하나(알림 창에서)
-import { me, myAlerts, enablePush, pushState, isIOS, standalone } from './account.js?v=20261223060911';
-import { skillOf } from '../engine/skill.js?v=20261223060911';
-import { getTrip } from '../engine/climate.js?v=20261223060911';
-import { placeById } from '../places.js?v=20261223060911';
-import { activityById } from '../activities/index.js?v=20261223060911';
+import { me, myAlerts, enablePush, pushState, isIOS, standalone } from './account.js?v=20261223114752';
+import { skillOf } from '../engine/skill.js?v=20261223114752';
+import { getTrip } from '../engine/climate.js?v=20261223114752';
+import { placeById } from '../places.js?v=20261223114752';
+import { activityById } from '../activities/index.js?v=20261223114752';
 
 const T = s => (window.__tr || (x => x))(s);
 const ico = n => `<i class="ph ph-${n}" aria-hidden="true"></i>`;
@@ -48,24 +48,24 @@ export function summary(a, trip = null) {
 // ---------- 오른쪽 위 종 ----------
 let unread = 0;
 export function paintBell() {
-  const b = document.querySelector('.al-bell'); if (!b) return;
-  b.classList.toggle('has', unread > 0);
-  b.querySelector('em').textContent = unread > 9 ? '9+' : unread ? String(unread) : '';
-  b.setAttribute('aria-label', unread ? `${T('알림')} ${unread}` : T('알림'));
+  document.querySelectorAll('.bell-btn').forEach(b => {
+    b.classList.toggle('has', unread > 0);
+    b.querySelector('em').textContent = unread > 9 ? '9+' : unread ? String(unread) : '';
+    b.setAttribute('aria-label', unread ? `${T('알림')} ${unread}` : T('알림'));
+  });
 }
 export async function refreshBell() {
   const m = await me();
   if (!m.user) { unread = 0; paintBell(); return; }
   const j = await myAlerts(true); unread = j.unread || 0; paintBell();
 }
+// 12-23 대표 '알림만 따로 놀고 깜빡임': 종이 body에 따로 떠 있어 화면이 바뀔 때마다 나머지 셋과 따로 움직였음 → 언어·화면 모드·내 정보와 같은 묶음(bellBtn, app.js) 안에 같이 그림
+export const bellBtn = () => `<button type="button" class="icon-btn bell-btn${unread ? ' has' : ''}" data-bell aria-label="${T('알림')}" title="${T('알림')}">${ico('bell')}<em aria-hidden="true">${unread > 9 ? '9+' : unread || ''}</em></button>`;
+let mounted = false;
 export function mountBell() {
-  if (document.querySelector('.al-bell:not([data-pre])')) return;
-  document.querySelector('.al-bell[data-pre]')?.remove();   /* 장소 페이지(/p/)에 미리 그려 둔 자리 */
-  const b = document.createElement('button');
-  b.type = 'button'; b.className = 'al-bell'; b.title = T('알림');
-  b.innerHTML = `${ico('bell')}<em aria-hidden="true"></em>`;
-  b.onclick = () => openPanel();
-  document.body.appendChild(b); document.body.classList.add('has-bell'); paintBell();   // has-bell: 폰 지구본 첫 화면에서 맨 윗줄 막대 끝 칸으로 붙인다(12-15)
+  document.body.classList.remove('no-bell');
+  if (mounted) return; mounted = true;
+  document.addEventListener('click', e => { if (e.target.closest('[data-bell]')) openPanel(); });
   refreshBell();
   addEventListener('gonogo:alerts', refreshBell);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshBell(); });

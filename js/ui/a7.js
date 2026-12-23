@@ -1,10 +1,10 @@
 /* 7안(12-16 사용자 확정) 공유 부품: 지도 카드(home.js)와 자세히 보기(app.js)가 같은 마크업을 쓴다.
    정답 시안: reports/GONOGO 디자인 시안 3차/만져보기 묶음/a7 (a7.js · detail.js). 모양은 styles.css 맨 끝 '7안' 묶음(.a7 안쪽).
    판정 부품(DJI) · 날짜 7칸 · 15일 달력 · 판정 근거 두 줄 · 한눈에 칸 · 시간별 판 · 사진 넘기기 · 아래 바 · QR. */
-import { local, hhmm, agreement, farLabel } from '../engine/engine.js?v=20261223060911';
-import { dayWx, extDays } from '../engine/wx.js?v=20261223060911';
-import { skillInfo } from '../engine/skill.js?v=20261223060911';
-import { easyFeels, easyAction } from './easy.js?v=20261223060911';
+import { local, hhmm, agreement, farLabel } from '../engine/engine.js?v=20261223114752';
+import { dayWx, extDays } from '../engine/wx.js?v=20261223114752';
+import { skillInfo } from '../engine/skill.js?v=20261223114752';
+import { easyFeels, easyAction } from './easy.js?v=20261223114752';
 
 export const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 export const ic = (n, c) => `<i class="ph ph-${n}${c ? ` ${c}` : ''}" aria-hidden="true"></i>`;
@@ -19,7 +19,7 @@ const WO = ['좋음', '괜찮음', '주의', '나쁨'];
 /* 바다 종목인데 파도 자료가 없으면 GO라고 크게 쓰지 않는다 */
 export const showLv = (a, data, lv) => (a.needsSea && !data.sea && lv <= 1 ? 2 : lv);
 export const goWord = lv => (lv <= 1 ? 'GO' : lv === 2 ? '주의' : 'NO-GO');
-export const verdictText = (a, lv, weatherOnly) => (weatherOnly ? `날씨 ${WO[lv]}` : a.verdicts[lv]);
+export const verdictText = (a, lv, weatherOnly) => (weatherOnly ? `날씨 ${WO[lv]}` : (a.verdicts[lv] || '').replace(/ · 적기$/, ''));   /* 12-23 판정 낱말은 GO·주의·NO-GO 셋뿐 */
 
 const fmtN = x => (x == null ? '-' : Math.abs(x) >= 10 ? String(Math.round(x)) : (Math.round(x * 10) / 10).toString());
 export const fmtIt = it => (it.num == null ? it.value : `${it.lim && it.num < 10 && it.lim.some(l => Math.abs(l - Math.round(it.num * 10) / 10) < 1e-9 && Math.abs(l - it.num) > 1e-9) ? it.num.toFixed(2) : fmtN(it.num)}${it.unit || ''}`);
@@ -87,12 +87,12 @@ export const vbLab = (days, di, night) => `<p class="vb-lab"><span>${esc(dateLab
 
 /* ---------- 날짜: 카드 = 오늘부터 7칸 한 줄 / 자세히 = 15일 달력 ---------- */
 const better = (days, k) => k > 0 && days[k].best.level < days[0].best.level;
-function judgedCell(a, data, days, k, di, night, { wd = true, lock = false } = {}) {
-  const d = days[k], w = dayWx(data, d.label.key), nae = !lock && better(days, k), lv = d.best.level;
+function judgedCell(a, data, days, k, di, night, { wd = true, lock = false, closed = null } = {}) {
+  const d = days[k], w = dayWx(data, d.label.key), shut = !lock && !!closed?.(d.label.key), nae = !lock && !shut && better(days, k), lv = d.best.level;   /* 12-23 쉬는 날은 날씨가 좋아도 GO 라고 하지 않음 */
   const lab = k === 0 ? '오늘' : k === 1 ? '내일' : d.label.d;
-  return `<button type="button" class="day${k === di ? ' sel' : ''}" data-day="${k}" aria-pressed="${k === di}" aria-label="${esc(`${dateLab(days, k, night)} ${lock ? (w?.word || '') : a.verdicts[lv]}`)}">
+  return `<button type="button" class="day${k === di ? ' sel' : ''}" data-day="${k}" aria-pressed="${k === di}" aria-label="${esc(`${dateLab(days, k, night)} ${lock ? (w?.word || '') : shut ? '휴무' : a.verdicts[lv]}`)}">
     ${wd ? `<span class="wd2">${d.label.wd}</span>` : ''}<span class="d num">${lab}</span>${w ? ic(w.icon) : ic('minus')}
-    <span class="w ${lock ? '' : VC[lv]}">${esc(lock ? (w?.word || '') : goWord(showLv(a, data, lv)))}</span><span class="t num">${w ? `<b>${w.tmax}°</b> ${w.tmin}°` : ''}</span>
+    <span class="w ${lock ? '' : shut ? 'v-off' : VC[lv]}">${esc(lock ? (w?.word || '') : shut ? '휴무' : goWord(showLv(a, data, lv)))}</span><span class="t num">${w ? `<b>${w.tmax}°</b> ${w.tmin}°` : ''}</span>
     <span class="nae"${nae ? '' : ' aria-hidden="true"'}>${nae ? '나음' : ''}</span></button>`;
 }
 const wonlyCell = (x, wd = true) => `<div class="day wonly trend" title="판정 없이 날씨만" aria-label="${x.label.m}/${x.label.d} 날씨만 · ${esc(x.trend || x.word)} · 최고 ${x.tmax}° 최저 ${x.tmin}°">
@@ -108,7 +108,7 @@ export function weekHtml(a, data, days, di, night) {
     body: `<div class="week">${cells.join('')}</div>` };
 }
 /* 15일 달력(월요일부터). 지난 날은 날씨만 흐리게(받은 자료에 지난 시간이 있을 때). 첫 줄 뒤는 '더보기 · M/D까지' */
-export function calHtml(a, data, days, di, night, lock = false) {
+export function calHtml(a, data, days, di, night, lock = false, closed = null) {
   const L0 = days[0].label, off = ('일월화수목금토'.indexOf(L0.wd) + 6) % 7;
   const head = ['월', '화', '수', '목', '금', '토', '일'].map(w => `<div class="wd">${w}</div>`).join('');
   const past = [];
@@ -117,7 +117,7 @@ export function calHtml(a, data, days, di, night, lock = false) {
     past.push(w && w.tmax != null && w.tmin != null ? `<div class="day past" aria-label="${dt.getUTCMonth() + 1}/${dt.getUTCDate()} 지난 날 · ${esc(w.word)} · 최고 ${w.tmax}° 최저 ${w.tmin}°"><span class="d num">${dt.getUTCDate()}</span>${ic(w.icon)}<span class="w">${esc(w.word)}</span><span class="t num"><b>${w.tmax}°</b> ${w.tmin}°</span><span class="nae" aria-hidden="true"></span></div>`
       : `<div class="day past empty" aria-hidden="true"><span class="d num">${dt.getUTCDate()}</span></div>`);
   }
-  const judged = days.map((_, k) => judgedCell(a, data, days, k, di, night, { wd: false, lock }));
+  const judged = days.map((_, k) => judgedCell(a, data, days, k, di, night, { wd: false, lock, closed }));
   const ext = extDays(data, new Set(days.map(d => d.label.key)));
   /* 12-16 저녁(사용자): 판정 날 → 날씨만 날을 한 판에 요일 칸 그대로 이어 붙인다. 전엔 가운데 '여기부터 날씨만' 줄이 끼어 요일이 어긋나고 줄 끝이 비었다.
      날씨만 첫 칸 왼쪽에 점선, 몇 일부터인지는 더보기 줄에 */
@@ -202,38 +202,38 @@ export function hourRow(a, data, day, hi) {
   return `<div class="hrow" style="--n:${day.hours.length}">${day.hours.map((x, k) => { const L = local(x.ms, data.offset), blk = x.blockedAt === 0;
     return `<button type="button" class="hc${k === hi ? ' sel' : ''}${x.ms + 3600e3 < Date.now() ? ' past' : ''}" data-hr="${k}" aria-pressed="${k === hi}" aria-label="${L.h}시 ${esc(a.verdicts[x.level])}">
       <span class="h num">${L.h}시</span>${ic(HIC(v, x.i, night && (L.h >= 18 || L.h < 6)))}<span class="hb ${blk ? 'blk' : `b-${['ok', 'fair', 'warn', 'bad'][x.level]}`}"></span>
-      <span class="w ${blk ? 'v-bad' : VC[x.level]}">${blk ? '막힘' : esc(vword(a, x.level))}</span><span class="c num">${esc(hourVal(x, a))}</span></button>`; }).join('')}</div>`;
+      <span class="w ${blk ? 'v-bad' : VC[x.level]}">${blk ? '막힘' : goWord(showLv(a, data, x.level))}</span><span class="c num">${esc(hourVal(x, a))}</span></button>`; }).join('')}</div>`;
 }
 export function hourPick(a, data, h) {
   const L = local(h.ms, data.offset), blk = h.blockedAt === 0;
   const parts = h.gates.map(g => g.items.length ? g.items.reduce((x, y) => (y.level > x.level ? y : x)) : null).filter(Boolean).slice(0, 4).map(it => `<span>${esc(it.label)}</span> <span>${esc(fmtIt(it))}</span>`);   /* 6차: 이름과 값을 따로 감싸 다른 언어에서 따로 번역 */
-  return `<b>${String(L.h).padStart(2, '0')}시 </b>${blk ? `<b class="v-bad">${esc(h.gates[0].name)} 관문에서 막힘</b>` : `<b class="${VC[h.level]}">${esc(a.verdicts[h.level])}</b>`}${parts.map(x => ` <span>· ${x}</span>`).join('')}`;
+  return `<b>${String(L.h).padStart(2, '0')}시 </b>${blk ? `<b class="v-bad">${esc(h.gates[0].name)} 관문에서 막힘</b>` : `<b class="${VC[h.level]}">${esc(verdictText(a, h.level))}</b>`}${parts.map(x => ` <span>· ${x}</span>`).join('')}`;
 }
-export const hourLegend = a => `<div class="legend">${a.verdicts.map((w, k) => `<span><i style="background:var(--${['ok', 'fair', 'warn', 'bad'][k]})"></i>${esc(w)}</span>`).join('')}<span><i class="blk"></i>${esc(a.gates[0].name)} 관문에서 막힘</span></div>`;
+export const hourLegend = a => `<div class="legend">${[['ok', 'GO'], ['warn', '주의'], ['bad', 'NO-GO']].map(([k, w]) => `<span><i class="lg-${k}"></i>${w}</span>`).join('')}<span><i class="blk"></i>${esc(a.gates[0].name)} 관문에서 막힘</span></div>`;
 
 /* ---------- 사진: 폰 = 큰 사진 한 장 넘기기 · PC = 큰 1 + 작은 n ---------- */
 const who = a => esc(String(a || '').replace(/^ⓒ?\s*/, ''));
 /* 6차: 설명·찍은 사람·사용 조건을 조각마다 감싼다(한 덩어리면 이름 하나 때문에 다른 언어에서 줄 전체가 한국어로 남았다) */
 const whoH = a => { const w = who(a), m = w.match(/^(한국관광공사 포토코리아)-(.+)$/); return m ? `<span>${m[1]}</span>-<span>${m[2]}</span>` : `<span>${w}</span>`; };
 export const credit = ph => (!ph ? '' : `${ph.caption ? `<span>${esc(ph.caption)}</span> · ` : ''}${/unsplash/i.test(ph.license || '') ? `${whoH(ph.author)} / Unsplash` : /pixabay/i.test(ph.license || '') ? `${whoH(ph.author)} / Pixabay` : `${whoH(ph.author)}${ph.license ? ` · <span>${esc(ph.license)}</span>` : ''}`}`);
+/* 12-23 대표: 사진 출처는 사진 안 아래에 한 줄. 파일 이름뿐인 설명은 빼고(크게 보기에는 그대로), 길면 설명만 줄이고 찍은 사람·사용 조건은 늘 보임 */
+export const creditIn = ph => { if (!ph) return ''; const c = String(ph.caption || '').replace(/^장소 풍경:\s*/, '').replace(/\s*\(\d+x\d+\)$/, ''), ok = /[가-힣]/.test(c) && !/\.(jpe?g|png)$/i.test(c) && (window.__lang || 'ko') === 'ko'; return `${ok ? `<span class="cc">${esc(c)}</span>` : ''}<span class="cb">${credit({ ...ph, caption: '' })}</span>`; };
 const fpos = x => (x?.focus ? ` style="object-position:${esc(x.focus)}"` : '');
 export function photosPhone(m, ask = '') {
   const ph = m?.photos || []; if (!ph.length) return ask ? `<div class="credit-row only-ask">${ask}</div>` : '';
   const n = ph.length;
-  return `<div class="ph-wrap ph-under" data-pm><div class="slides" data-slides>${ph.map((x, i) => `<button type="button" class="slide" data-pi="${i}" aria-label="${esc(x.caption || '사진')} 크게 보기"><img src="${esc(x.url)}" alt="${esc(x.caption || '')}" draggable="false"${i ? ' loading="lazy"' : ''}${fpos(x)}></button>`).join('')}</div>${n > 1 ? `<span class="cnt-pill num" data-cnt aria-label="사진 순서">1/${n}</span>` : ''}</div>
-    <div class="credit-row"><span class="credit" data-credit>${credit(ph[0])}</span>${ask}</div>`;
+  return `<div class="ph-wrap ph-under" data-pm><div class="slides" data-slides>${ph.map((x, i) => `<button type="button" class="slide" data-pi="${i}" aria-label="${esc(x.caption || '사진')} 크게 보기"><img src="${esc(x.url)}" alt="${esc(x.caption || '')}" draggable="false"${i ? ' loading="lazy"' : ''}${fpos(x)}></button>`).join('')}</div>${n > 1 ? `<span class="cnt-pill num" data-cnt aria-label="사진 순서">1/${n}</span>` : ''}<span class="ph-cr" data-credit>${creditIn(ph[0])}</span></div>${ask}`;
 }
 export function photosGrid(m, ask = '', { big = false } = {}) {
   const ph = m?.photos || []; if (!ph.length) return ask ? `<div class="credit-row only-ask">${ask}</div>` : '';
   const k = big ? 5 : 3, sh = ph.slice(0, k);
   return `<div class="${big ? 'dgrid7' : 'pgrid'} n${sh.length}" data-pm>${sh.map((x, i) => `<button type="button" class="pg${i === 0 ? ' big' : ''}" data-pi="${i}" aria-label="${esc(x.caption || '사진')} 크게 보기"><img src="${esc(x.url)}" alt="${esc(x.caption || '')}"${fpos(x)}></button>`).join('')}
-    ${ph.length > 1 ? `<button type="button" class="all" data-pi="0">${ic('dots-nine')}사진 모두 보기 · ${ph.length}장</button>` : ''}</div>
-    <div class="credit-row"><span class="credit">${credit(ph[0])}</span>${ask}</div>`;
+    ${ph.length > 1 ? `<button type="button" class="all" data-pi="0">${ic('dots-nine')}사진 모두 보기 · ${ph.length}장</button>` : ''}<span class="ph-cr">${creditIn(ph[0])}</span></div>${ask}`;
 }
 export function wireSlides(root, m) {
   const sl = root.querySelector('[data-slides]'); if (!sl) return;
   const ph = m?.photos || [], cnt = root.querySelector('[data-cnt]'), cr = root.querySelector('[data-credit]'); let cur = 0;
-  sl.addEventListener('scroll', () => { const i = Math.round(sl.scrollLeft / Math.max(1, sl.clientWidth)); if (i === cur || !ph[i]) return; cur = i; if (cnt) cnt.textContent = `${i + 1}/${ph.length}`; if (cr) cr.innerHTML = credit(ph[i]); }, { passive: true });
+  sl.addEventListener('scroll', () => { const i = Math.round(sl.scrollLeft / Math.max(1, sl.clientWidth)); if (i === cur || !ph[i]) return; cur = i; if (cnt) cnt.textContent = `${i + 1}/${ph.length}`; if (cr) cr.innerHTML = creditIn(ph[i]); }, { passive: true });
   let sx = 0, s0 = 0, down = false, moved = false;
   sl.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; down = true; moved = false; sx = e.clientX; s0 = sl.scrollLeft; sl.classList.add('drag'); });
   addEventListener('pointermove', e => { if (!down) return; if (Math.abs(e.clientX - sx) > 4) moved = true; sl.scrollLeft = s0 - (e.clientX - sx); });

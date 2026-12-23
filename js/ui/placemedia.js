@@ -19,9 +19,18 @@ export const askHtml = m => (m?.photos?.length
   ? `<button type="button" class="pm-ask-link" data-ask><i class="ph ph-camera-plus" aria-hidden="true"></i>더 좋은 사진 있으세요?</button>`
   : `<div class="pm-ask"><i class="ph ph-camera-plus" aria-hidden="true"></i><p><b>아직 이 포인트 사진이 없습니다.</b><span>다녀오셨다면 첫 사진을 보내 주십시오.</span></p><button type="button" class="pm-ask-btn" data-ask>사진 보내기</button></div>`);
 export function wireAsk(root, pid) { root.querySelectorAll('[data-ask]').forEach(b => { b.onclick = e => { e.stopPropagation(); window.__sendPhoto?.(pid); }; }); }
-export const addMedia = async (id, photos, extra = {}) => { const pm = await loadMedia(); if ((photos?.length || extra.card) && !pm[id]) pm[id] = { photos: photos || [], ...extra }; };   /* extra: 새 지도 장소의 꼬리표(tags)·한 줄(card)·알아 둘 것(highlights) — 예전 장소처럼 카드에 나오게(12-20) */   /* 새 자료(world) 장소 사진을 기존 카드에 넣기(12-20) */
+/* 12-23 대표 '들어가는데 한참 걸림': 세계 장소(w…)는 placemedia.json(2.6MB, 예전 장소 771곳)에 하나도 없는데도 다 받을 때까지 기다렸음 → 따로 들고 있음 */
+const WM = {}, isW = id => /^w[0-9a-f]{8}$/.test(id);
+let UP = null; const upOf = async id => { UP ||= userPhotos(); const L = (await Promise.race([UP, new Promise(r => setTimeout(() => r([]), 700))])).filter(x => x.place === id); return L.map(x => ({ url: `/api/img/${x.key}`, page: `/api/img/${x.key}`, author: x.credit || '방문자', license: 'GONOGO 이용자 사진', caption: x.caption || '', user: 1, lead: !!x.lead })); };
+export const addMedia = async (id, photos, extra = {}) => { if (isW(id)) { if ((photos?.length || extra.card) && !WM[id]) WM[id] = { photos: photos || [], ...extra }; return; } const pm = await loadMedia(); if ((photos?.length || extra.card) && !pm[id]) pm[id] = { photos: photos || [], ...extra }; };   /* extra: 새 지도 장소의 꼬리표(tags)·한 줄(card)·알아 둘 것(highlights) — 예전 장소처럼 카드에 나오게(12-20) */   /* 새 자료(world) 장소 사진을 기존 카드에 넣기(12-20) */
 export const mediaOf = async id => {
   if (!id || String(id).startsWith('pt:')) return null;
+  if (isW(id)) {
+    if (!WM[id]) { try { const ph = JSON.parse(sessionStorage.getItem(`ac:wpm:${id}`) || 'null'); if (ph) WM[id] = Array.isArray(ph) ? { photos: ph } : ph; } catch { /* */ } }
+    const up = await upOf(id); if (!up.length) return WM[id] || null;
+    const m = WM[id] || { photos: [] }, old = m.photos || [], lead = up.filter(x => x.lead), rest = up.filter(x => !x.lead);
+    return { ...m, photos: lead.length ? [...lead, ...old, ...rest] : [...old.slice(0, 1), ...rest, ...old.slice(1)] };
+  }
   const pm = await loadMedia();
   if (!pm[id] && /^w[0-9a-f]{8}/.test(id)) { try { const ph = JSON.parse(sessionStorage.getItem(`ac:wpm:${id}`) || 'null'); if (ph) pm[id] = Array.isArray(ph) ? { photos: ph } : ph; } catch { /* */ } }   // 새 지도 장소 사진: 새로고침해도 자세히 보기에 나오게(12-20)
   return pm[id] || null;
@@ -53,7 +62,7 @@ export function heroHtml(m, { lock = false } = {}) {
 }
 // 기대 단어 알약(카드와 같은 tags). 상세 맨 위에 짧게.
 export function tagsHtml(m) {
-  const t = m?.tags || [];
+  const T = window.__tr || (x => x), t = (m?.tags || []).filter(x => (window.__lang || 'ko') === 'ko' || !/[가-힣]/.test(T(x)));   // 12-23 다른 언어: 번역 없는 꼬리표는 숨김
   return t.length ? `<p class="d-tags">${t.slice(0, 5).map(x => `<span>${esc(x)}</span>`).join('')}</p>` : '';
 }
 // 특징 문장을 '볼거리'와 '가기 전 확인'(운영·요금·예약·규정)으로 나눈다. 둘 다 접은 채로 시작(글이 화면을 덮지 않게).
