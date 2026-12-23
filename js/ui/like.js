@@ -4,6 +4,7 @@
 const devId = () => { try { let d = localStorage.getItem('ac:dev'); if (!d) { d = crypto.randomUUID(); localStorage.setItem('ac:dev', d); } return d; } catch { return ''; } };
 const ok = p => p?.id && !String(p.id).startsWith('pt:') && !p.custom;
 const cache = new Map();
+const mineL = id => { try { return (JSON.parse(localStorage.getItem('ac:favs')) || []).some(f => f.id === id); } catch { return false; } };   // 이 기기 '좋아요' 앨범(12-23)
 const heart = () => `<i class="ph ph-heart" aria-hidden="true"></i>`;   // 채운 아이콘 글꼴은 안 싣는다(켜짐은 색으로)
 
 export const likeBig = p => (ok(p) ? `<button type="button" class="like-big" data-like="${String(p.id).replace(/"/g, '')}" aria-pressed="false" aria-label="좋아요" title="좋아요">${heart()}<b class="w0">좋아요</b></button>` : '');
@@ -18,13 +19,13 @@ export function wireLike(root, p) {
   if (!btns.length) return;
   const got = cache.get(id);
   if (got) paint(id, got);
-  else fetch(`/api/want?place=${encodeURIComponent(id)}&dev=${encodeURIComponent(devId())}`).then(r => (r.ok ? r.json() : null)).then(j => { if (j) { cache.set(id, j); paint(id, j); } else btns.forEach(b => (b.hidden = true)); }).catch(() => btns.forEach(b => (b.hidden = true)));
+  else fetch(`/api/want?place=${encodeURIComponent(id)}&dev=${encodeURIComponent(devId())}`).then(r => (r.ok ? r.json() : null)).then(j => { const v = j ? { ...j, mine: j.mine || mineL(id) } : { n: 0, mine: mineL(id) }; cache.set(id, v); paint(id, v); }).catch(() => { const v = { n: 0, mine: mineL(id) }; cache.set(id, v); paint(id, v); });
   btns.forEach(b => b.onclick = async e => {
     e.preventDefault(); e.stopPropagation();
     const was = cache.get(id) || { n: 0, mine: false };
     const guess = { n: Math.max(0, (was.n || 0) + (was.mine ? -1 : 1)), mine: !was.mine };
-    cache.set(id, guess); paint(id, guess);   // 먼저 바꿔 보여 주고 서버 값으로 맞춘다
-    try { const r = await fetch('/api/want', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ place: id, dev: devId() }) }); if (r.ok) { const j = await r.json(); cache.set(id, j); paint(id, j); } else { cache.set(id, was); paint(id, was); } }
-    catch { cache.set(id, was); paint(id, was); }
+    cache.set(id, guess); paint(id, guess); dispatchEvent(new CustomEvent('gonogo:like', { detail: { p, on: guess.mine } }));   // 먼저 바꿔 보여 주고 서버 값으로 맞춘다
+    try { const r = await fetch('/api/want', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ place: id, dev: devId() }) }); if (r.ok) { const j = await r.json(); cache.set(id, j); paint(id, j); } }
+    catch { /* 서버가 안 되어도 이 기기 앨범에는 남음 */ }
   });
 }

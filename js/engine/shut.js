@@ -1,14 +1,15 @@
 // 닫는 때와 시즌 규칙 한곳(12-23 대표: "폐쇄 달, 판정은 좋은데 폐쇄 — 이런 건 명확히 명기"). 자료 = pt·idx 의 cx (tools/shut_build.py)
-// cx: 'x' 지금 갈 수 없음 · 'w1'~'w7' 월~일 · '1001-0514' 해마다 · '20270111-20270211' 그해만 · 'now-20270301' 그날 다시 엶
+// cx: 'x' 지금 갈 수 없음 · 'w1'~'w7' 월~일(뒤에 ':1101-0228' 이면 그 기간의 그 요일만) · '1001-0514' 해마다 · '20270111-20270211' 그해만 · 'now-20270301' 그날 다시 엶
 const D = (a, b) => `${+a}월 ${+b}일`;
+const inR = (a, b, k) => (a <= b ? k >= a && k <= b : k >= a || k <= b);
 export function shutOn(cx, key) {   // 닫혀 있으면 한 문장, 아니면 ''
   if (!cx?.length || !/^\d{4}-\d\d-\d\d$/.test(key || '')) return '';
   const y = key.replace(/-/g, ''), md = y.slice(4), wd = (new Date(`${key}T12:00:00Z`).getUTCDay() + 6) % 7 + 1; let one = '';
   for (const c of cx) {
     if (c === 'x') return '지금 갈 수 없습니다';
     if (c[0] === 'n') { if (y < c.slice(4)) return `${c.slice(4, 8)}년 ${+c.slice(8, 10)}월에 다시 열 예정입니다`; continue; }
-    if (c[0] === 'w') { if (+c[1] === wd) one ||= `${'월화수목금토일'[wd - 1]}요일은 휴무입니다`; continue; }
-    const [a, b] = c.split('-'), k = a.length === 8 ? y : md; if (!(a <= b ? k >= a && k <= b : k >= a || k <= b)) continue;
+    if (c[0] === 'w') { if (+c[1] === wd && (c[2] !== ':' || inR(...c.slice(3).split('-'), md))) one ||= `${'월화수목금토일'[wd - 1]}요일은 휴무입니다`; continue; }
+    const [a, b] = c.split('-'), k = a.length === 8 ? y : md; if (!inR(a, b, k)) continue;
     const A = a.slice(-4), B = b.slice(-4); if (A === B) one ||= `${D(A.slice(0, 2), A.slice(2))}은 휴무입니다`; else return `${D(A.slice(0, 2), A.slice(2))}부터 ${D(B.slice(0, 2), B.slice(2))}까지 휴무입니다`;
   }
   return one;

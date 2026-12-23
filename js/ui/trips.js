@@ -13,8 +13,9 @@ export const trips = read;
 export const tripsOf = pid => read().filter(t => t.ids.includes(pid));
 export const tripIds = () => [...new Set(read().flatMap(t => t.ids))];
 export function addTo(tid, pid) { const l = read(), t = l.find(x => x.id === tid); if (t && !t.ids.includes(pid)) { t.ids.push(pid); write(l); } }
-export function removeFrom(tid, pid) { const l = read(), t = l.find(x => x.id === tid); if (t) { t.ids = t.ids.filter(x => x !== pid); write(l); } }
-export function removeEverywhere(pid) { const l = read(); let ch = false; for (const t of l) if (t.ids.includes(pid)) { t.ids = t.ids.filter(x => x !== pid); ch = true; } if (ch) write(l); }
+const drop = (t, pid) => { t.ids = t.ids.filter(x => x !== pid); for (const d of t.days || []) d.b = d.b.filter(b => !(b.k === 'p' && b.id === pid)); };
+export function removeFrom(tid, pid) { const l = read(), t = l.find(x => x.id === tid); if (t) { drop(t, pid); write(l); } }
+export function removeEverywhere(pid) { const l = read(); let ch = false; for (const t of l) if (t.ids.includes(pid)) { drop(t, pid); ch = true; } if (ch) write(l); }
 export function create(name, from, to, pid) {
   const l = read(), t = { id: 't' + Date.now().toString(36), name: name.trim() || '새 여행', from: from || '', to: to || '', ids: pid ? [pid] : [] };
   l.push(t); write(l); return t;
@@ -36,56 +37,51 @@ export function paintLine(pid) {
 }
 export const lineHtml = pid => { const t = inLine(pid); return `<p class="trip-line" data-trip-line="${esc(pid)}"${t ? '' : ' hidden'}>${esc(t)}</p>`; };
 
-/* '어느 여행에 넣을까요?' 판 */
-let css = false;
-function ensureCss() {
-  if (css) return; css = true;
-  const s = document.createElement('style');
-  s.textContent = `.trip-pick{position:fixed;inset:0;z-index:2000;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.35)}
-@media (min-width:760px){.trip-pick{align-items:center}}
-.trip-pick .tp-box{width:min(420px,100%);max-height:80vh;overflow:auto;background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:16px 16px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -6px 24px rgba(0,0,0,.25)}
-@media (min-width:760px){.trip-pick .tp-box{border-radius:16px}}
-.trip-pick h3{margin:0 0 4px;font:600 15px/1.4 var(--font)}
-.trip-pick .tp-sub{margin:0 0 12px;color:var(--fg3);font-size:13px}
-.trip-pick .tp-list{display:grid;gap:8px;margin:0 0 12px}
-.trip-pick .tp-item{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:transparent;color:inherit;font:500 14px/1.3 var(--font);text-align:left;cursor:pointer}
-.trip-pick .tp-item small{color:var(--fg3);font-size:12px;font-weight:400}
-.trip-pick .tp-item.on{border-color:#d4af37;box-shadow:inset 0 0 0 1px #d4af37}
-.trip-pick .tp-item.on::after{content:'담김';font-size:12px;color:#b8932a}
-.trip-pick form{display:grid;gap:8px;padding:12px;border:1px dashed var(--line-strong);border-radius:10px;margin:0 0 12px}
-.trip-pick form label{display:grid;gap:4px;font-size:12px;color:var(--fg3)}
-.trip-pick input{font:400 14px/1.3 var(--font);padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)}
-@media (max-width:760px){.trip-pick input{font-size:16px}}   /* iOS 사파리는 16px 미만 입력칸을 누르면 화면을 확대함 */
-.trip-pick .tp-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.trip-pick .tp-btns{display:flex;gap:8px;justify-content:flex-end}
-.trip-pick .tp-btns button,.trip-pick form button{padding:9px 14px;border-radius:10px;border:1px solid var(--line-strong);background:transparent;color:inherit;font:600 13px/1 var(--font);cursor:pointer}
-.trip-pick .tp-btns .ink,.trip-pick form button{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
-`;
-  document.head.appendChild(s);
-}
-export function openPicker(p) {
-  ensureCss();
-  const pid = p.id, name = p.name || p.n || '';
-  document.querySelector('.trip-pick')?.remove();
-  const el = document.createElement('div'); el.className = 'trip-pick'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', '여행에 넣기');
+/* 배낭(12-23 대표): 아직 어느 여행인지 안 정한 곳. ac:bag = [{ id, name, lat, lon, area }]. 좋아요는 ac:favs 그대로 */
+const BK = 'ac:bag';
+export const bag = () => { try { return JSON.parse(localStorage.getItem(BK)) || []; } catch { return []; } };
+export const setBag = l => { try { localStorage.setItem(BK, JSON.stringify(l)); } catch { /* */ } dispatchEvent(new Event('gonogo:prefs')); };
+export const inBag = pid => bag().some(x => x.id === pid);
+export const packed = pid => inBag(pid) || tripsOf(pid).length > 0;
+const NM = 'ac:tripnames';   // 색인에 없는 옛 장소·찍은 지점의 이름과 좌표
+export const names = () => { try { return JSON.parse(localStorage.getItem(NM)) || {}; } catch { return {}; } };
+const keepName = p => { if (/^w[0-9a-f]{8}$/.test(p.id)) return; const m = names(); m[p.id] = { id: p.id, name: p.name || p.n || '', lat: p.lat, lon: p.lon, area: p.region || '' }; try { localStorage.setItem(NM, JSON.stringify(m)); } catch { /* */ } };
+export const toBag = p => { keepName(p); const l = bag(); if (!l.some(x => x.id === p.id)) { l.unshift({ id: p.id, name: p.name || p.n || '', lat: p.lat, lon: p.lon, area: p.area || p.region || '' }); setBag(l); } };
+export const outBag = pid => setBag(bag().filter(x => x.id !== pid));
+
+const VQ = (import.meta.url.match(/v=(\d+)/) || [])[1] || '';
+export const tpCss = () => ['nh', 'tp'].map(n => { if (document.getElementById(n + '-css')) return null; const l = document.createElement('link'); l.id = n + '-css'; l.rel = 'stylesheet'; l.href = `/css/${n}.css?v=${VQ}`; document.head.append(l); return new Promise(r => { l.onload = l.onerror = r; setTimeout(r, 1500); }); });
+const ic = n => `<i class="ph ph-${n}" aria-hidden="true"></i>`;
+const dark = () => { const t = document.documentElement.dataset.theme; return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; };
+
+/* 배낭 단추를 누르면: 우선 배낭에 담고, 갈 여행을 고르는 판 */
+export async function openPicker(p) {
+  await Promise.all(tpCss()); const pid = p.id; document.querySelector('.nhov')?.remove(); if (!packed(pid)) toBag(p); else keepName(p);
+  const el = document.createElement('div'); el.className = `nhov nh tpk${dark() ? ' dk' : ''}`; let mk = false;
+  const it = (k, i, n, d, on) => `<button type="button" class="ro" data-go="${esc(k)}" aria-pressed="${on}"><span class="t">${i}</span><span><b${k[0] === 't' ? ' data-noi18n' : ''}>${esc(n)}</b><small>${esc(d)}</small></span><span class="ck${on ? ' on' : ''}">${on ? ic('check') : ''}</span></button>`;
   const draw = () => {
-    const l = read();
-    el.innerHTML = `<div class="tp-box"><h3>어느 여행에 넣을까요?</h3><p class="tp-sub">${esc(name)} · 찜 목록에 담았습니다</p>
-      ${l.length ? `<div class="tp-list">${l.map(t => `<button type="button" class="tp-item${t.ids.includes(pid) ? ' on' : ''}" data-t="${esc(t.id)}"><span>${esc(t.name)}<br><small>${esc(dates(t))} · ${t.ids.length}곳</small></span></button>`).join('')}</div>` : ''}
-      <form><b style="font-size:13px">새 여행 만들기</b><label>여행 이름<input name="n" placeholder="예: 칭다오 1월 여행" maxlength="30" required></label>
-      <div class="tp-row"><label>가는 날<input type="date" name="f"></label><label>오는 날<input type="date" name="t"></label></div><button type="submit">만들고 넣기</button></form>
-      <div class="tp-btns"><button type="button" class="ink" data-close>${l.some(t => t.ids.includes(pid)) ? '다 됐어요' : '찜만 하기'}</button></div></div>`;
-    el.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { const t = read().find(x => x.id === b.dataset.t); if (!t) return; if (t.ids.includes(pid)) removeFrom(t.id, pid); else addTo(t.id, pid); paintLine(pid); draw(); });
-    el.querySelector('form').onsubmit = e => { e.preventDefault(); const f = new FormData(e.target); create(String(f.get('n') || ''), String(f.get('f') || ''), String(f.get('t') || ''), pid); paintLine(pid); draw(); };
-    el.querySelector('[data-close]').onclick = close;
+    const l = read(), b = inBag(pid), T = l.filter(t => t.ids.includes(pid));
+    el.innerHTML = `<div class="sheet" role="dialog" aria-modal="true" aria-label="배낭에 담기"><h3>${b ? '배낭에 담았습니다' : T.length ? '여행에 담았습니다' : '배낭에서 뺐습니다'}</h3><p class="sub">갈 여행을 고르면 그 여행으로 들어갑니다. 고르지 않으면 배낭에 남습니다.</p>
+      <div class="rol">${it('bag', ic('suitcase-rolling'), '배낭에 두기', '나중에 나누기', b)}${l.map(t => it(t.id, ic('map-trifold'), t.name, `${dates(t)} · ${t.ids.length}곳`, t.ids.includes(pid))).join('')}
+      ${mk ? `<form class="mk"><input name="n" placeholder="여행 이름" aria-label="여행 이름" maxlength="30" required><button class="bt">만들기</button></form>` : `<button type="button" class="ro" data-mk><span class="t">${ic('plus')}</span><span><b>새 여행 만들기</b><small>이름만 적어도 됩니다</small></span></button>`}</div>
+      <button type="button" class="bt wd" data-close>완료</button>${b || T.length ? '<button type="button" class="lk rm" data-rm>담은 것 빼기</button>' : ''}</div>`;
+    if (mk) el.querySelector('input').focus();
   };
-  const close = () => { el.remove(); removeEventListener('keydown', onKey, true); removeEventListener('hashchange', close); };
-  addEventListener('hashchange', close);   // 12-22 Fable 검수: 판을 안 닫고 다른 탭으로 가면 판이 따라와 아래 탭 막대를 덮던 것
-  const onKey = e => { if (e.key === 'Escape') { e.stopPropagation(); close(); } };
-  el.addEventListener('click', e => { if (e.target === el) close(); });
-  addEventListener('keydown', onKey, true);
-  draw(); document.body.appendChild(el);
-  el.querySelector('.tp-item, input')?.focus({ preventScroll: true });
+  const end = () => { paintLine(pid); paintBag(pid); };
+  el.onclick = e => {
+    if (e.target === el || e.target.closest('[data-close]')) return close(); const b = e.target.closest('button'); if (!b) return;
+    if ('mk' in b.dataset) { mk = true; return draw(); }
+    if ('rm' in b.dataset) { outBag(pid); removeEverywhere(pid); draw(); return end(); }
+    const k = b.dataset.go; if (!k) return;
+    if (k === 'bag') { inBag(pid) ? outBag(pid) : toBag(p); } else if (tripsOf(pid).some(t => t.id === k)) { removeFrom(k, pid); if (!packed(pid)) toBag(p); } else { addTo(k, pid); outBag(pid); }
+    draw(); end();
+  };
+  el.onsubmit = e => { e.preventDefault(); const n = e.target.n.value.trim(); if (!n) return; create(n, '', '', pid); outBag(pid); mk = false; draw(); end(); };
+  const close = () => { el.remove(); removeEventListener('keydown', onKey, true); removeEventListener('hashchange', close); }, onKey = e => { if (e.key === 'Escape') { e.stopPropagation(); close(); } };
+  addEventListener('hashchange', close); addEventListener('keydown', onKey, true); draw(); document.body.append(el); end();
 }
-/* 별을 눌렀을 때 공통: 켜지면 판, 꺼지면 모든 여행에서 뺌 */
-export function onFavToggled(p, on) { if (on) openPicker(p); else { removeEverywhere(p.id); paintLine(p.id); } }
+export const paintBag = pid => document.querySelectorAll(`[data-bag="${CSS.escape(pid)}"]`).forEach(b => { const on = packed(pid); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+export const bagBtn = (p, cls = 'pa pa-fav') => `<button type="button" class="${cls}${packed(p.id) ? ' on' : ''}" data-bag="${esc(p.id)}" aria-pressed="${packed(p.id)}" aria-label="배낭에 담기" title="배낭에 담기">${ic('suitcase-rolling')}</button>`;
+export const wireBag = (root, p) => root.querySelectorAll('[data-bag]').forEach(b => { b.onclick = e => { e.preventDefault(); e.stopPropagation(); openPicker(p); }; });
+/* 별(옛 지도 화면)은 좋아요와 같은 목록. 여행·배낭은 건드리지 않음 */
+export function onFavToggled() { /* 좋아요 저장은 부른 쪽이 함 */ }

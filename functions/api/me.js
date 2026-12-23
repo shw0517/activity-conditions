@@ -12,13 +12,13 @@ export async function onRequestGet({ request, env }) {
   return json({ login: true, user: { nick: u.nick, email: u.email, prefs: prefsOf(u.prefs), alerts: n?.c || 0 } });
 }
 
-// 설정 저장: prefs 는 화면이 보내는 작은 JSON(최대 20KB). nick 은 따로(겹치면 거절)
+// 설정 저장: prefs 는 화면이 보내는 작은 JSON(최대 100KB, 여행 계획이 들어가서). nick 은 따로(겹치면 거절)
 export async function onRequestPut({ request, env }) {
   const u = await userOf(request, env); if (!u) return bad('로그인이 필요합니다', 401);
   const b = await request.json().catch(() => ({}));
   if (b.prefs !== undefined) {
     const s = JSON.stringify(b.prefs || {});
-    if (s.length > 20000) return bad('설정이 너무 큽니다');
+    if (s.length > 100000) return bad('설정이 너무 큽니다');
     await env.DB.prepare('UPDATE users SET prefs=? WHERE id=?').bind(s, u.id).run();
   }
   if (b.nick !== undefined) {
