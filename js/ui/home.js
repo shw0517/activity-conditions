@@ -1,27 +1,27 @@
 // 첫 화면: 지구본에서 장소를 고르고(찍기·지명·주소·좌표) → 확대 전환 → 판정 카드 → 자세히 보기.
 // 지도 스타일은 하나(positron)를 쓰고 다크는 색만 바꾼다(라이트·다크에서 글씨 배치가 같다).
-import * as TR from './trips.js?v=20261223193302';
-import { wireMapI18n } from './map_i18n.js?v=20261223193302';
-import { placeHit, placeTime, searchHit } from '../stats.js?v=20261223193302';
-import { placeMatch, regionMatch } from '../searchkey.js?v=20261223193302';
-import { notifyHtml, wireNotify, bellBtn, wantLine, alertHintOnce } from './notify.js?v=20261223193302';
-import { dayWx, wxCell, extCells } from '../engine/wx.js?v=20261223193302';
-import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261223193302';
-import { SKILLS, skillOf, setSkill, skillInfo, criteriaRows } from '../engine/skill.js?v=20261223193302';
-import { ACT_COLOR, MULTI_COLOR, tileWait, fixBorder, addWorldZones, worldOn } from './map.js?v=20261223193302';
-import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261223193302';
-import { mediaOf, photoStrip, wirePhotos, askHtml, wireAsk } from './placemedia.js?v=20261223193302';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261223193302';
-import { startTour } from './tour.js?v=20261223193302';
-import { climOf, sstOf, months, rangePct, band, BAND_WORD, seasonMonthsOf, seasonText, seasonHtml, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays, monthSay } from '../engine/climate.js?v=20261223193302';
-import { metaPills, statusBanner, noJudge, inNogo, lockOf, areaPolygon, placeActs, coordPop } from './pointmeta.js?v=20261223193302';
-import { likeBig, wireLike } from './like.js?v=20261223193302';
-import { cardReviews } from './together.js?v=20261223193302';
-import { mountAdvisory } from './advisory.js?v=20261223193302';
-import { nearOf, kmText, safetyGlobe, sfHit, sfOpen } from './safety.js?v=20261223193302';
-import { mountS5Map } from './s5_map.js?v=20261223193302';
-import { vword as a7Vw, quickV } from './a7.js?v=20261223193302';   /* 6차 perf */
-import { verdictCore as a7Verdict, checkFold as a7Check, bestLine as a7Best, modelLine as a7Model, vbLab as a7Lab, weekHtml as a7Week, gates2Html as a7Gates, whenText as a7When, verdictText as a7Word, VC as A7VC, photosPhone as a7Photos, photosGrid as a7Grid, wireSlides as a7Slides, qrPop as a7QrPop, wireQr as a7Qr, CROSS as A7CROSS } from './a7.js?v=20261223193302';
+import * as TR from './trips.js?v=20261223194925';
+import { wireMapI18n } from './map_i18n.js?v=20261223194925';
+import { placeHit, placeTime, searchHit } from '../stats.js?v=20261223194925';
+import { placeMatch, regionMatch } from '../searchkey.js?v=20261223194925';
+import { notifyHtml, wireNotify, bellBtn, wantLine, alertHintOnce } from './notify.js?v=20261223194925';
+import { dayWx, wxCell, extCells } from '../engine/wx.js?v=20261223194925';
+import { buildDays, dayBest, local, hhmm, agreement } from '../engine/engine.js?v=20261223194925';
+import { SKILLS, skillOf, setSkill, skillInfo, criteriaRows } from '../engine/skill.js?v=20261223194925';
+import { ACT_COLOR, MULTI_COLOR, tileWait, fixBorder, addWorldZones, worldOn } from './map.js?v=20261223194925';
+import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261223194925';
+import { mediaOf, photoStrip, wirePhotos, askHtml, wireAsk } from './placemedia.js?v=20261223194925';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261223194925';
+import { startTour } from './tour.js?v=20261223194925';
+import { climOf, sstOf, months, rangePct, band, BAND_WORD, seasonMonthsOf, seasonText, seasonHtml, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays, monthSay } from '../engine/climate.js?v=20261223194925';
+import { metaPills, statusBanner, noJudge, inNogo, lockOf, areaPolygon, placeActs, coordPop } from './pointmeta.js?v=20261223194925';
+import { likeBig, wireLike } from './like.js?v=20261223194925';
+import { cardReviews } from './together.js?v=20261223194925';
+import { mountAdvisory } from './advisory.js?v=20261223194925';
+import { nearOf, kmText, safetyGlobe, sfHit, sfOpen } from './safety.js?v=20261223194925';
+import { mountS5Map } from './s5_map.js?v=20261223194925';
+import { vword as a7Vw, quickV } from './a7.js?v=20261223194925';   /* 6차 perf */
+import { verdictCore as a7Verdict, checkFold as a7Check, bestLine as a7Best, modelLine as a7Model, vbLab as a7Lab, weekHtml as a7Week, gates2Html as a7Gates, whenText as a7When, verdictText as a7Word, VC as A7VC, photosPhone as a7Photos, photosGrid as a7Grid, wireSlides as a7Slides, qrPop as a7QrPop, wireQr as a7Qr, CROSS as A7CROSS } from './a7.js?v=20261223194925';
 
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
@@ -105,9 +105,9 @@ export function judgeFrom(data, act, p, force = false) {
   const day = days.find(d => d.hours.some(h => h.ms + 3600e3 > Date.now())) || days[0];
   // 기준 시각은 상세 화면과 같게: 앞으로 남은 시간 중 가장 좋은 구간의 시작. '지금' 값은 따로(now) 두고 다르면 한 줄로 알린다.
   // (12-09: 지도 카드는 '지금 18시 부적합', 상세는 '19시 적합'으로 같은 장소 판정이 클릭 한 번에 뒤집혀 보였다)
-  const ahead = day.hours.filter(h => h.ms + 3600e3 > Date.now()), best = ahead.length ? bestWindow(ahead) : day.best;
+  const ahead = day.hours.filter(h => h.ms + 3600e3 > Date.now()), best = dayBest(day);
   const cur = ahead[0] && ahead[0].ms <= Date.now() ? ahead[0] : null;   // 지금 시각이 들어 있는 칸(밤 종목 낮 시간처럼 판정 구간 밖이면 없음)
-  const now = cur, h = day.hours.find(x => x.ms === best.from) || ahead[0] || day.hours[0];
+  const now = cur, h = day.hours.find(x => x.ms === (best.at ?? best.from)) || ahead[0] || day.hours[0];
   return { data, days, day, h, now, best, check };
 }
 
@@ -445,7 +445,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
       // 12-22 대표 '회사 PC 버벅임': 활동 지도에 필요 없는 바탕 층(공항 활주로·기찻길 점선·부두·건물·도로 번호판 등 17개)을 빼서 움직일 때마다 그리는 양을 줄임
       for (const id of ['building', 'aeroway-taxiway', 'aeroway-runway-casing', 'aeroway-area', 'aeroway-runway', 'road_area_pier', 'road_pier', 'tunnel_motorway_casing', 'tunnel_motorway_inner', 'railway_transit', 'railway_transit_dashline', 'railway_service', 'railway_service_dashline', 'railway_dashline', 'highway-shield-non-us', 'highway-shield-us-interstate', 'road_shield_us']) try { if (map.getLayer(id)) map.removeLayer(id); } catch { /* 스타일에 없으면 넘어감 */ }
       paint(map, dark());
-      if (worldOn()) { addWorldZones(map, !dark()).catch(e => console.warn('world layer', e)); import('./world_home.js?v=20261223193302').then(m => { m.mountWorldSides(map.getContainer().parentElement, map); setTimeout(() => m.mountWorldSheet(map.getContainer().parentElement, map), 800); }).catch(e => console.warn('world sides', e)); import('./world_entry.js?v=20261223193302').then(m => m.mountEntry(map.getContainer().parentElement, map)).catch(e => console.warn('world entry', e));   /* 첫 화면 '어디 가세요?'(12-20) */ }   /* 공사 4단계·개편 B 미리보기 */
+      if (worldOn()) { addWorldZones(map, !dark()).catch(e => console.warn('world layer', e)); import('./world_home.js?v=20261223194925').then(m => { m.mountWorldSides(map.getContainer().parentElement, map); setTimeout(() => m.mountWorldSheet(map.getContainer().parentElement, map), 800); }).catch(e => console.warn('world sides', e)); import('./world_entry.js?v=20261223194925').then(m => m.mountEntry(map.getContainer().parentElement, map)).catch(e => console.warn('world entry', e));   /* 첫 화면 '어디 가세요?'(12-20) */ }   /* 공사 4단계·개편 B 미리보기 */
       // 밤의 지구(별 사진): NASA 밤 위성 불빛. 밝을수록 광해가 크다. 글자 아래, 점 아래에 깐다.
       const firstSym = map.getStyle().layers.find(l => l.type === 'symbol')?.id;
       map.addSource('lights', { type: 'raster', tiles: [LIGHTS], tileSize: 256, maxzoom: 8, attribution: 'NASA GIBS Black Marble' });
@@ -578,7 +578,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
 
   // ---------- 찍기: 지구본 상태에서는 확인 말풍선, 판정 상태에서는 바로 옮긴다 ----------
   // 새 자료(world) 장소를 기존 카드로(12-20): 장소 목록에 넣고 사진을 붙인 뒤 같은 카드 흐름(go)으로
-  window.__worldPick = async (p, photos, extra) => { try { const pm = await import('./placemedia.js?v=20261223193302'); await pm.addMedia(p.id, photos, extra); } catch { /* 사진 없이 */ } if (!places.some(x => x.id === p.id)) places.push(p); go(p, 'stay'); };
+  window.__worldPick = async (p, photos, extra) => { try { const pm = await import('./placemedia.js?v=20261223194925'); await pm.addMedia(p.id, photos, extra); } catch { /* 사진 없이 */ } if (!places.some(x => x.id === p.id)) places.push(p); go(p, 'stay'); };
   function pick(p0, isSpot) {
     if (state === 'place' || isSpot) return go(p0);
     pauseSpin();
@@ -763,7 +763,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     const same = places.filter(x => x.id !== p.id && fitsAct(x) && x.lat != null).map(x => ({ x, d: km(x, p) })).filter(o => o.d <= 40).sort((m, n) => m.d - n.d).slice(0, 2);
     same.forEach(o => warm(o.x));   /* 6차 perf: 근처 같은 종목 장소 자료 미리 */
     same.forEach(o => mk('sport', `<i style="background:${ACT_COLOR[act.id] || '#a99cf5'}"></i><span>${esc(o.x.name)} <small>${o.d < 10 ? o.d.toFixed(1) : Math.round(o.d)}km</small></span>`, [o.x.lon, o.x.lat]));
-    import('./safety.js?v=20261223193302').then(m => m.safetyOf(p.id)).then(sf => {
+    import('./safety.js?v=20261223194925').then(m => m.safetyOf(p.id)).then(sf => {
       if (my !== req || state === 'globe' || chosen?.id !== p.id || !sf?.f?.length) return;
       const er = sf.f.filter(f => f.t === 'er' && f.lat != null).map(f => ({ f, d: km(f, p) })).sort((m, n) => m.d - n.d)[0];
       if (er) mk('er', `<i class="erdot"></i><span>${esc((er.f.e || er.f.n || '').replace(/ (Medical Centre|Hospital|Clinic).*$/, ''))} 응급 <small>${er.d < 10 ? er.d.toFixed(1) : Math.round(er.d)}km</small></span>`, [er.f.lon, er.f.lat]);
@@ -865,7 +865,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     // 이 장소 날씨·환경 자료: 종목과 상관없이 모든 값을 겹치지 않게 묶어 맨 아래 접어 둔다(장소 화면·판정 화면과 같은 규칙)
     if (p.id && !String(p.id).startsWith('pt:')) mountAdvisory(box, p, '.hs-head');   // 여행경보 띠(12-10)
     wireLike(box, p);   // 좋아요(12-11)
-    if (r.loading && worldOn()) import('./world_home.js?v=20261223193302').then(m => m.mountAlt(box, p)).catch(() => {});   /* 개편 F 미리보기: 맨 아래 대안 칸 */
+    if (r.loading && worldOn()) import('./world_home.js?v=20261223194925').then(m => m.mountAlt(box, p)).catch(() => {});   /* 개편 F 미리보기: 맨 아래 대안 칸 */
     { const rvs = box.querySelector('.hs-rvslot');   // 카드 후기 최대 3개(12-11). '더보기'·'첫 후기'는 상세 소개 탭의 후기 칸으로
       if (rvs) { const sa = p.acts?.includes(act.id) ? act.id : (p.acts?.[0] || act.id), go = k => { try { sessionStorage.setItem('ac:t3go', k); } catch { /* */ } expandTo(`#/detail/${encodeURIComponent(p.id)}/${sa}`); };
         cardReviews(rvs, p, { icon: ico, onMore: () => go('reviews'), onWrite: () => go('reviewsw'), onSize: () => { if (box === $('#h2sheet') && !wide() && stageNow >= 1) requestAnimationFrame(() => setStage(stageNow)); } }); } }

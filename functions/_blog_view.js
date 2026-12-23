@@ -196,7 +196,7 @@ function navLinks(lang) {
   return L.map(([k, i, h]) => `<a href="${h}"${k === 'together' ? ' class="on" aria-current="page"' : ''}>${ico(i)}<span>${esc(t[k])}</span></a>`).join('');
 }
 const LOGO_SVG = '<svg viewBox="0 0 96 48" aria-hidden="true"><circle cx="24" cy="24" r="17" fill="var(--logo-go)"/><circle cx="70" cy="24" r="13.5" fill="none" stroke="var(--logo-no)" stroke-width="5"/></svg>';
-const logo = lang => `<a class="gn-logo" href="${lang === 'en' ? '/en/' : '/'}#/map" aria-label="GONOGO">${LOGO_SVG}<b class="wm">G<i class="d"></i>N<i class="r"></i>G<i class="d"></i></b></a>`;
+const logo = lang => `<a class="gn-logo" href="${lang === 'en' ? '/en/' : '/'}#/" aria-label="GONOGO">${LOGO_SVG}<b class="wm">G<i class="d"></i>N<i class="r"></i>G<i class="d"></i></b></a>`;
 function titleBlock(lang, title, phone) {
   const back = title.back ? `<a class="sq" href="${esc(title.back)}" aria-label="${esc(T[lang].back)}">${ico('arrow-left')}</a>` : '';
   const sub = phone ? title.subPhone ?? title.sub : title.sub;
@@ -425,7 +425,7 @@ function row(ctx, it, i) {
     `<small class="pl">${esc(it.placeLabel)}${d.cover?.key ? ` · ${esc(credit(d, ctx.lang))}` : it.stats?.months ? ` · ${esc(L.ourGraph)}` : ''}</small></span>` +
     `<span class="th has-tb">${th}</span></a></li>`;
 }
-const emptyBox = (lang, filtered) => `<div class="emp">${ico('article')}<b>${esc(filtered ? T[lang].emptyF : T[lang].emptyB)}</b>${filtered ? '' : `<small>${esc(T[lang].emptyS)}</small>`}<a href="${lang === 'en' ? '/en/' : '/'}#/map" class="btn">${ico('map-trifold')}${esc(T[lang].mapBtn)}</a></div>`;
+const emptyBox = (lang, filtered) => `<div class="emp">${ico('article')}<b>${esc(filtered ? T[lang].emptyF : T[lang].emptyB)}</b>${filtered ? '' : `<small>${esc(T[lang].emptyS)}</small>`}<a href="${lang === 'en' ? '/en/' : '/'}#/m" class="btn">${ico('map-trifold')}${esc(T[lang].mapBtn)}</a></div>`;
 
 async function enrich(ctx, list) {
   for (const it of list) {
@@ -449,7 +449,7 @@ export async function renderHome(ctx, { view, filter }) {
   const keys = ['all', ...TYPES];
   let h = '';
   if (view === 'list') {
-    h += `<header class="mast"><div><h1>${esc(L.name)}</h1><p>${esc(L.introList)}</p></div><a href="${lang === 'en' ? '/en/' : '/'}#/map" class="btn">${ico('map-trifold')}${esc(L.mapBtn)}</a></header>`;
+    h += `<header class="mast"><div><h1>${esc(L.name)}</h1><p>${esc(L.introList)}</p></div><a href="${lang === 'en' ? '/en/' : '/'}#/m" class="btn">${ico('map-trifold')}${esc(L.mapBtn)}</a></header>`;
     h += `<nav class="tabs-u m-tabs" aria-label="${esc(L.typesAria)}">${keys.map(k => `<a href="${q({ view, f: k })}" class="${f === k ? 'on' : ''}"${f === k ? ' aria-current="page"' : ''}>${esc(L.types[k])} <span class="num">${count(k)}</span></a>`).join('')}</nav>`;
     let main;
     if (!list.length) main = `<section class="pan">${emptyBox(lang, all.length > 0)}</section>`;

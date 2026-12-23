@@ -66,6 +66,12 @@ def main():
     for p in places:
         t = C.tile_of(FINE, p["lat"], p["lon"])
         if t in cand: want.add(t)
+    # 새 지도 장소 4만 곳이 있는 칸도(작은 섬은 육지 비율로 안 잡혀 예보가 통째로 없던 것: 쿡제도·니우에 등, 12-23)
+    cs = set(cand)
+    for r in json.load(open(os.path.join(C.SITE, "data", "nh", "idx.json"), encoding="utf-8"))["r"]:
+        if r[4] is not None:
+            t = C.tile_of(FINE, r[4], r[5])
+            if t in cs: want.add(t)
     ftiles = sorted(want)
     ctiles = sorted({(i // 2, j // 2) for i, j in ftiles})
     log(f"fine tiles {len(ftiles)} / coarse tiles {len(ctiles)}")

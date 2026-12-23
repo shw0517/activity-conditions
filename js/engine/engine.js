@@ -78,7 +78,9 @@ function gateLines(h) {
 }
 
 // 활동의 시간 창(낮 6~18시, 밤 18~다음 6시)으로 날짜를 나눈다. 오늘부터.
+let WORLD = null; export const setWorldDays = f => { WORLD = f; };   // 새 장소(4만 곳)는 목록·지도와 같은 계산식(ui/world_judge.js worldDays)
 export function buildDays(activity, data, place) {
+  if (WORLD && place?.world) { const r = WORLD(place, activity, data); if (r) return r; }
   const { from, to } = activity.window;
   const overnight = to <= from;
   const now = Date.now();
@@ -109,6 +111,9 @@ export function buildDays(activity, data, place) {
   return list.slice(start).filter(d => d.hours.length >= 3).map(d => { const rest = d.hours.filter(h => h.ms + 3600e3 > now); return { ...d, best: bestWindow(rest.length ? rest : d.hours) }; });
 }
 
+// 그날 남은 시간의 최선. 새 장소는 목록과 같은 식으로 이미 골라 둔 값을 그대로(best.at = 이유를 대표하는 시간)
+export function dayBest(day) { if (day.w) return day.best; const l = day.hours.filter(h => h.ms + 3600e3 > Date.now()); return l.length ? bestWindow(l) : day.best; }
+export const bestAt = (day, best) => Math.max(0, day.hours.findIndex(x => x.ms === (best?.at ?? best?.from)));
 // 가장 낮은(좋은) 단계가 가장 길게 이어지는 구간
 export function bestWindow(hours) {
   const min = Math.min(...hours.map(h => h.level));
@@ -128,7 +133,7 @@ export function nextSummary(activity, data, place) {
   const now = Date.now();
   for (const d of days) {
     const rest = d.hours.filter(h => h.ms + 3600e3 > now);
-    if (rest.length) return { day: d, best: bestWindow(rest) };
+    if (rest.length) return { day: d, best: d.w ? d.best : bestWindow(rest) };
   }
   return null;
 }

@@ -1,4 +1,7 @@
-import { shutOn, seasonHard } from '../engine/shut.js?v=20261223193302';
+import { shutOn, seasonHard } from '../engine/shut.js?v=20261223194925';
+import { derive, evaluateHour, local, setWorldDays } from '../engine/engine.js?v=20261223194925';
+import { activityById } from '../activities/index.js?v=20261223194925';
+import { SUB_ACT } from '../activities/scenic.js?v=20261223194925';
 // 새 지도 장소 판정(12-20 대표 '되는 대로 적용해서 보여 줘'): GONOGO 서버 예보(16일, 12-21부터) + 판정 기준표(reports/GONOGO 구경·활동 판정 기준표 (2026-12-20))
 // 2차(12-21): 세부 종류마다 자기 기준. 숫자 기준은 아래 SPEC, 출처는 기준표 md 의 '2차 판정 코드 기준' 절.
 //  - 예전 11종목(프리다이빙·스쿠버·서핑·별 사진·등산·캠핑·낚시·패러·스카이다이빙·경비행기)은 site/js/activities/ 의 관문 판정을 그대로 돌린다(engine.js evaluateHour).
@@ -79,10 +82,15 @@ const fcOf = async (p, sea) => { const f = await forecast(p.lat, p.lon, sea, p.i
 async function forecast(lat, lon, sea = false, id = '') {   // id: 미리 계산해 둔 땅 높이를 찾는 데 씀(12-23)
   const k = `${lat.toFixed(2)},${lon.toFixed(2)},${sea ? 's' : 'l'}`;
   if (!_fc.has(k)) _fc.set(k, (async () => {
-    const { fetchConditions } = await import('../sources/gonogo.js?v=20261223193302');
-    const { derive } = await import('../engine/engine.js?v=20261223193302');
+    const { fetchConditions } = await import('../sources/gonogo.js?v=20261223194925');
     const w = await fetchConditions({ id, lat, lon, sea, custom: true, world: true });   // custom: 등록 장소 id 로 먼저 묻지 않고 바로 지점으로
-    const shape = w => {
+    const o = shape(w, lat, lon), alt = new Map(); o.alt = m => { if (!alt.has(m)) { const v = altV(w, m); alt.set(m, v ? shape({ ...w, v }, lat, lon) : null); } return alt.get(m); };
+    return o;
+  })().catch(() => null));
+  return _fc.get(k);
+}
+// 서버 값 → 판정 코드가 읽는 모양. 장소 화면(worldDays)도 이미 받은 값으로 같은 모양을 만든다
+function shape(w, lat, lon) {
     derive(w);   // rain48·dewSpread(예전 종목 관문이 씀)
     const off = (w.offset || 0) * 1000, V = w.v || {};
     const loc = ms => { const d = new Date(ms + off); return `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}T${pad(d.getUTCHours())}:00`; };
@@ -102,11 +110,6 @@ async function forecast(lat, lon, sea = false, id = '') {   // id: 미리 계산
     // 지난 비 합(시간 칸마다 직전 N시간, 자료가 시작된 뒤만): rs[i] = 0..i 합
     const rs = []; let acc = 0; for (const x of g('rain')) { acc += x || 0; rs.push(acc); }
     return { hourly, daily, source: w.source, raw: w, time, rs, offset: w.offset || 0, seaKm: w.seaFrom?.km ?? null };
-    };
-    const o = shape(w), alt = new Map(); o.alt = m => { if (!alt.has(m)) { const v = altV(w, m); alt.set(m, v ? shape({ ...w, v }) : null); } return alt.get(m); };
-    return o;
-  })().catch(() => null));
-  return _fc.get(k);
 }
 
 // 그날(현지) from~to 시 칸 → 시간 객체. to <= from 이면 밤(그날 from 시 ~ 다음 날 to 시)
@@ -129,7 +132,8 @@ function hoursOf(fc, dateStr, from, to, p) {
 }
 
 // ── 시간별 규칙 조각. 각 조각은 {lv 0~3, k 무엇, t 이유 글(숫자 포함), c 원인} 을 돌려준다(없으면 null)
-const R = (lv, k, t, c) => ({ lv, k, t, c });
+const R = (lv, k, t, c, m) => ({ lv, k, t, c, ...m });
+const lim = (n, l, u) => (l[2] < 900 && l.every((x, i) => !i || x >= l[i - 1]) ? { n, lim: l, u } : { n, u });   // 숫자와 기준선(장소 화면 막대)
 const up = (v, [a, b, c]) => (v == null ? 0 : v <= a ? 0 : v <= b ? 1 : v < c ? 2 : 3);           // 클수록 나쁨: ≤a 적기, ≤b 가능, <c 주의, ≥c 불가
 const down = (v, [a, b, c]) => (v == null ? 0 : v >= a ? 0 : v >= b ? 1 : v >= c ? 2 : 3);         // 작을수록 나쁨(시야)
 const inr = (v, [lo, hi]) => v >= lo && v <= hi;
@@ -143,12 +147,12 @@ const tFeel = (x, ok = [12, 27], fair = [-5, 33], warn = [-15, 35]) => {
   const lv = inr(x.at, ok) ? 0 : inr(x.at, fair) ? 1 : inr(x.at, warn) ? 2 : 3;
   return R(lv, 'at', `체감 ${Math.round(x.at)}°C`, x.at > ok[1] ? 'heat' : 'cold');
 };
-const tWind = (x, s = [5, 8, 14]) => R(up(x.ws, s), 'ws', `바람 ${x.ws.toFixed(0)}m/s`, 'wind');
-const tGust = (x, s) => (x.g == null ? null : R(up(x.g, s), 'g', `돌풍 ${x.g.toFixed(0)}m/s`, 'wind'));
+const tWind = (x, s = [5, 8, 14]) => R(up(x.ws, s), 'ws', `바람 ${x.ws.toFixed(0)}m/s`, 'wind', lim(x.ws, s, 'm/s'));
+const tGust = (x, s) => (x.g == null ? null : R(up(x.g, s), 'g', `돌풍 ${x.g.toFixed(0)}m/s`, 'wind', lim(x.g, s, 'm/s')));
 const tVis = (x, s) => (x.vis == null ? null : R(Math.max(down(x.vis, s), [45, 48].includes(x.wc) ? 3 : 0), 'vis', `시야 ${km(x.vis)}`, 'view'));
-const tLow = (x, s) => R(up(x.cl, s), 'cl', `낮은 구름 ${x.cl}%`, 'view');
-const tCloud = (x, s) => R(up(x.c, s), 'c', `구름 ${x.c}%`, 'cloud');
-const tWave = (x, s) => (x.wave == null ? null : R(up(x.wave, s), 'wave', `파고 ${x.wave.toFixed(1)}m`, 'wave'));
+const tLow = (x, s) => R(up(x.cl, s), 'cl', `낮은 구름 ${x.cl}%`, 'view', lim(x.cl, s, '%'));
+const tCloud = (x, s) => R(up(x.c, s), 'c', `구름 ${x.c}%`, 'cloud', lim(x.c, s, '%'));
+const tWave = (x, s) => (x.wave == null ? null : R(up(x.wave, s), 'wave', `파고 ${x.wave.toFixed(1)}m`, 'wave', lim(x.wave, s, 'm')));
 const base = (x, o = {}) => [tRain(x, o.block, o.warn), tStorm(x), tFeel(x, o.ok, o.fair, o.warn2), tWind(x, o.ws)];
 const ice = x => (x.t != null && x.t <= 0 && (x.mm >= 0.1 || x.sn > 0) ? R(3, 'ice', `기온 ${Math.round(x.t)}°C · 비·눈 결빙 위험`, 'ice') : null);
 const rainSum = (x, n) => (x.cov >= n ? x[`r${n}`] : null);   // 자료가 그만큼 거슬러 올라가지 않으면 모름
@@ -311,7 +315,7 @@ async function trendOf(p, dateStr, zid, fc, sub) {
   return { level, text: `${sentence(rule, level, r, worst >= r ? bad[0]?.[1] : '')} · 8일 이후 예보는 바뀔 수 있음`, facts: facts.join(' · ') + (c ? ` · ${c.facts}` : ''), why, date: dateStr, trend: 1 };
 }
 const noFc = async (p, dateStr, zid, fc, sub) => (await trendOf(p, dateStr, zid, fc, sub).catch(() => null)) || (await climLevel(p, dateStr, zid)) || { level: '', text: `${dateLabel(dateStr)} 예보 전`, date: dateStr, nodata: 1 };
-const restOf = (hs, dateStr) => { if (daysAhead(dateStr) !== 0) return hs; const now = Date.now(), r = hs.filter(x => x.ms + 3600e3 > now); return r.length ? r : hs; };
+const restOf = hs => { const now = Date.now(), r = hs.filter(x => x.ms + 3600e3 > now); return r.length ? r : hs; };
 
 // 문장: 좋은 날은 판정표 문구, 나쁜 날은 '왜 나쁜지'에 맞는 문구 — 비·추위 때문인데 더위 문구가 붙던 것(12-20)
 const KW = { rain: /비|폭우|젖|우산|호우/, storm: /천둥|번개|뇌우/, heat: /더위|더운|덥|달궈|뜨거|폭염/, cold: /추위|추운|춥|얼|한파|차가/, wind: /바람|강풍|풍랑/, view: /구름|안개|시야|뿌옇|흐린|가려/,
@@ -347,45 +351,51 @@ function oldReason(it, x) {
     : /구름|하늘|시정|해무|미세먼지/.test(it.label) ? 'view' : /달/.test(it.label) ? 'moon' : /체감|기온/.test(it.label) ? (/-/.test(first) ? 'cold' : 'heat') : '';
   return R(it.level, it.label, t.replace(/(-?\d+(?:\.\d+)?)°C/g, (_, n) => `${Math.round(+n)}°C`), c);
 }
-async function judgeOld(p, dateStr, sub, rule, zid) {
-  const id = OLD[sub];
-  const [{ activityById }, { evaluateHour }] = await Promise.all([import('../activities/index.js?v=20261223193302'), import('../engine/engine.js?v=20261223193302')]);
-  const act = activityById(id); if (!act) return null;
-  const want = OLD_SEA[id];
-  const fc = await fcOf(p, !!want); if (!fc?.raw) return { level: '', text: '날씨를 못 불러왔어요', date: dateStr, nodata: 1 };
+function evOld(p, dateStr, sub, fc) {
+  const id = OLD[sub], act = activityById(id), want = OLD_SEA[id];
   let data = fc.raw, noSea = false;
   if (want && fc.seaKm != null && fc.seaKm > want) {   // 너무 먼 바다 지점 값은 쓰지 않는다
     data = { ...fc.raw, sea: false, v: { ...fc.raw.v } }; noSea = true;
     for (const k of ['wave', 'waveDir', 'wavePeriod', 'swell', 'swellDir', 'swellPeriod', 'sst', 'current', 'currentDir', 'tide']) delete data.v[k];
   }
-  const hs = restOf(hoursOf(fc, dateStr, act.window.from, act.window.to, p), dateStr);
-  if (!hs.length) return noFc(p, dateStr, zid, fc, sub);   // 시간별 예보가 그 날짜까지 안 닿음 → 경향·기록
-  const place = { id: p.id, lat: p.lat, lon: p.lon, name: p.n, sea: data.sea };
-  const ev = hs.map(x => {
+  const all = hoursOf(fc, dateStr, act.window.from, act.window.to, p); if (!all.length) return null;
+  const place = { id: p.id, lat: p.lat, lon: p.lon, name: p.n, sea: data.sea, fresh: isFresh(p) };
+  const one = x => {
     const h = evaluateHour(act, data, x.i, place);
     const rs = h.gates.flatMap(g => g.items).filter(it => !SKIP.test(it.label)).map(it => oldReason(it, x)).filter(Boolean);
-    return { x, rs, lv: h.level };
-  });
+    return { x, rs, lv: h.level, h };
+  };
   const noWave = want && !isFresh(p) && (noSea || !(data.v.wave || []).some(v => v != null));
-  const run = bestRun(ev, 2), r = noWave ? Math.max(run.lv, 2) : run.lv, level = LV[r];   // 12-23 파도 자료가 없으면 GO 라고 하지 않음(장소 화면 showLv 와 같은 규칙)
+  const evAll = all.map(one), left = new Set(restOf(all)), ev = evAll.filter(e => left.has(e.x));
+  const run = bestRun(ev, 2), r = noWave ? Math.max(run.lv, 2) : run.lv;   // 12-23 파도 자료가 없으면 GO 라고 하지 않음
+  return { ev, evAll, run, r, noWave, floor: noWave ? 2 : 0 };
+}
+async function judgeOld(p, dateStr, sub, rule, zid) {
+  const id = OLD[sub], fc = await fcOf(p, !!OLD_SEA[id] && !isFresh(p)); if (!fc?.raw) return { level: '', text: '날씨를 못 불러왔어요', date: dateStr, nodata: 1 };
+  const e = evOld(p, dateStr, sub, fc); if (!e) return noFc(p, dateStr, zid, fc, sub);   // 시간별 예보가 그 날짜까지 안 닿음 → 경향·기록
+  const { ev, run, r, noWave } = e, hs = ev.map(z => z.x), level = LV[r];
   const { why, rep } = whyLine(ev, run, OLD_KEYS[id] || []);
   return { level, text: sentence(rule, level, r, mainCause(rep, r)) + (noWave && r <= 2 ? ' · 파고·수온 자료 없음, 날씨만 반영' : ''), facts: factsOf(hs), why, date: dateStr, kind: id };
 }
 
 // ── 일출·일몰: 해 뜨고 지는 그 시각의 구름 층(이름에 일출/일몰이 있으면 그것만, 없으면 둘 중 나은 쪽)
-function judgeSunset(fc, p, dateStr, rule) {
+function evSunset(fc, p, dateStr) {
   const di = fc.daily.time.indexOf(dateStr); if (di < 0) return null;
   const nm = String(p.n || ''), want = /일출|해돋이|sunrise/i.test(nm) ? ['rise'] : /일몰|노을|낙조|sunset/i.test(nm) ? ['set'] : ['set', 'rise'];
-  const opts = want.map(w => {
+  const score = (x, vis = x.vis ?? 1e9, mh = Math.min(100, x.cm + x.ch), tot = Math.max(x.cl, x.cm, x.ch, x.c)) => Math.max((x.cl > 70 || tot > 90 || x.mm >= 0.1 || vis < 1000) ? 3 : (x.cl > 40 || vis < 5000 || x.pp >= 40) ? 2 : (x.cl <= 20 && mh >= 30 && mh <= 70 && vis >= 10000) ? 0 : 1, STORM.includes(x.wc) ? 3 : 0);
+  let opts = want.map(w => {
     const hm = (w === 'rise' ? fc.daily.sunrise : fc.daily.sunset)[di].slice(11, 16), sh = +hm.slice(0, 2);
     const x = hoursOf(fc, dateStr, sh, sh + 1, p)[0]; if (!x) return null;
-    const mh = Math.min(100, x.cm + x.ch), tot = Math.max(x.cl, x.cm, x.ch, x.c), vis = x.vis ?? 1e9;
-    const s = (x.cl > 70 || tot > 90 || x.mm >= 0.1 || vis < 1000) ? 3 : (x.cl > 40 || vis < 5000 || x.pp >= 40) ? 2 : (x.cl <= 20 && mh >= 30 && mh <= 70 && vis >= 10000) ? 0 : 1;
-    const r = Math.max(s, STORM.includes(x.wc) ? 3 : 0);
+    const mh = Math.min(100, x.cm + x.ch), r = score(x);
     return { w, hm, x, r, why: `${w === 'rise' ? '일출' : '일몰'} ${hm} · 낮은 구름 ${x.cl}% · 중·상층 구름 ${mh}%${x.mm >= 0.1 || x.pp >= 40 ? ` · ${rainT(x)}` : x.vis != null && x.vis < 10000 ? ` · 시야 ${km(x.vis)}` : ''}` };
   }).filter(Boolean);
   if (!opts.length) return null;
-  const b = opts.reduce((a, c) => (c.r < a.r ? c : a)), level = LV[b.r];
+  const left = opts.filter(o => o.x.ms + 3600e3 > Date.now()); if (left.length) opts = left;   // 이미 지난 일출은 빼고 고름
+  return { opts, score, b: opts.reduce((a, c) => (c.r < a.r ? c : a)) };
+}
+function judgeSunset(fc, p, dateStr, rule) {
+  const e = evSunset(fc, p, dateStr); if (!e) return null;
+  const b = e.b, level = LV[b.r];
   const cause = b.r >= 2 ? (b.x.mm >= 0.1 || b.x.pp >= 40 ? 'rain' : 'view') : '';
   let text = sentence(rule, level, b.r, cause);
   if (b.w === 'rise') text = text.replace('일몰', '일출');
@@ -400,7 +410,7 @@ async function judgeIndoor(p, dateStr) {
   const hs = hoursOf(fc, dateStr, 9, 18, p); if (!hs.length) return plain;
   const pp = Math.max(...hs.map(x => x.pp)), mm = Math.max(...hs.map(x => x.mm)), at = hs.map(x => x.at).filter(x => x != null);
   const hot = at.length && Math.max(...at) >= 33, cold = at.length && Math.min(...at) <= -5, storm = hs.some(x => STORM.includes(x.wc)), heavy = mm >= 10;
-  if (storm || heavy) return { ...plain, level: '주의', text: '실내 관람은 괜찮고 오가는 길만 조심할 날', facts: factsOf(hs), why: `실내 시설 · ${storm ? '천둥·번개 예보' : `시간당 강수 ${mm.toFixed(0)}mm`}` };
+  if (storm || heavy) return { ...plain, text: '실내 관람은 괜찮고 오가는 길만 조심할 날', facts: factsOf(hs), why: `실내 시설 · ${storm ? '천둥·번개 예보' : `시간당 강수 ${mm.toFixed(0)}mm`}` };
   const tag = pp >= 60 || mm >= 0.1 ? ['우천 시에도 관람 가능', `비 ${pp}%`] : hot ? ['더위를 피하기 좋은 실내 시설', `체감 ${Math.round(Math.max(...at))}°C`] : cold ? ['추위를 피하기 좋은 실내 시설', `체감 ${Math.round(Math.min(...at))}°C`] : null;
   return { ...plain, text: tag ? tag[0] : plain.text, facts: factsOf(hs), why: tag ? `실내 시설 · ${tag[1]}` : plain.why };
 }
@@ -408,11 +418,10 @@ async function judgeIndoor(p, dateStr) {
 // 지난 5년 기록 판정(평년): data/clim/z-<zid>.json(tools/clim_zone.py) 의 종목별 반달 24칸 '갈 만했던 날 %'.
 // 기록만으로는 위험을 못 알아서 '불가'는 내지 않는다(대표 결정 ②: 불가는 진짜 위험할 때만).
 const _zc = new Map();
-const zoneClim = zid => { if (!_zc.has(zid)) _zc.set(zid, import('../engine/wpack.js?v=20261223193302').then(m => m.zoneClimRec(zid))); return _zc.get(zid); };   // 나라 묶음(tools/pack_world.py)
+const zoneClim = zid => { if (!_zc.has(zid)) _zc.set(zid, import('../engine/wpack.js?v=20261223194925').then(m => m.zoneClimRec(zid))); return _zc.get(zid); };   // 나라 묶음(tools/pack_world.py)
 async function climPct(p, dateStr, zid) {
   if (!zid) return null;
   const z = await zoneClim(zid); if (!z?.a) return null;
-  const { SUB_ACT } = await import('../activities/scenic.js?v=20261223193302');
   const act = SUB_ACT[p.a] || 'sightsee', d = new Date(dateStr + 'T12:00'), k = d.getMonth() * 2 + (d.getDate() <= 15 ? 0 : 1);
   const v = (z.a[act] || z.a.sightsee)?.b?.[k];   // experience(체험)는 기록이 없어 야외 구경 기록을 씀(기준 같음)
   return v == null ? null : v;
@@ -456,7 +465,7 @@ const shutGate = (p, dateStr) => { const t = shutOn(p.cx, dateStr); return t ? {
 const IN_ANY = /실내|수족관|아쿠아리움|aquarium|아쿠아플라넷|박물관|미술관|museum|과학관|과학 ?체험|돌피나리움|플라네타[륨리]|천문관|planetari|콘서트홀|극장|도서관|갤러리|온실|컨서버토리/i, IN_WATER = /실내|딥 ?다이브|deep ?dive/i, IN_NIGHT = /반딧불|글로우 ?웜|글로웜|glow ?worm/i;
 const A_WATER = new Set(['freedive', 'scuba', 'snorkel', 'surf', 'paddle', 'raft', 'fish']), A_OUT = new Set(['swim', 'boat', 'whale', 'hike', 'mountain', 'coast', 'waterfall', 'bike', 'paraglide', 'skydive', 'balloon', 'flower', 'glacier', 'ski', 'sunset', 'camp', 'stars', 'aurora', 'horse', 'climb', 'zip', 'safari', 'flight', 'park', 'view', 'city', 'ruin', 'oldtown', 'scene_etc', 'sky_etc', 'water_etc', 'spring']);
 // 민물(샘·세노테·호수·맑은 강): 파도 자료가 원래 없으니 '파도 자료 없음 → 주의' 규칙에서 뺌(12-23 지니 스프링스)
-export const isFresh = p => A_WATER.has(p.a) && /용천|스프링스|\bsprings?\b|세노테|cenote|맑은 강|강 스노클|동굴 ?호수|해파리 ?호수|호수 다이빙|\blagoa? |tanganyika|말라위호|그레벨링언|\briver\b.*스노클/i.test(`${p.n || ''} ${p.d || ''}`);
+export const isFresh = p => (p.a === 'fish' && /호수|강(?!릉|진|화|정|원)|하천|계곡|저수지|댐|\blake\b|\briver\b|\bloch\b|\blago\b/i.test(`${p.n || ''} ${p.d || ''} ${p.l || ''}`)) || A_WATER.has(p.a) && /용천|스프링스|\bsprings?\b|세노테|cenote|맑은 강|강 스노클|동굴 ?호수|해파리 ?호수|호수 다이빙|\blagoa? |tanganyika|말라위호|그레벨링언|\briver\b.*스노클/i.test(`${p.n || ''} ${p.d || ''}`);
 export function isIndoor(p) {
   if (p.in1 != null) return !!p.in1;
   const n = String(p.n || ''), t = `${n} ${p.d || ''}`, wa = String(p.wa || '').trim() === '실내';
@@ -491,33 +500,111 @@ async function judge1(p, dateStr, zid) {
   if (p.lat == null) return { level: '', text: '정확한 위치가 없어 날씨 판정을 못 해요', date: dateStr, nodata: 1 };
   if (OLD[sub]) return judgeOld(p, dateStr, sub, rule, zid);
   const S = SPEC[sub] || SPEC.outdoor_etc;
-  const fc0 = await fcOf(p, !!S.sea); if (!fc0?.hourly) return { level: '', text: '날씨를 못 불러왔어요', date: dateStr, nodata: 1 };
+  const fc0 = await fcOf(p, !!S.sea && !isFresh(p)); if (!fc0?.hourly) return { level: '', text: '날씨를 못 불러왔어요', date: dateStr, nodata: 1 };
   if (sub === 'sunset' && fc0.time.some(t => t.startsWith(dateStr))) { const s = judgeSunset(fc0, p, dateStr, rule); if (s) return s; }
-  let fc = fc0;
-  if (S.sea && fc0.seaKm != null && fc0.seaKm > S.sea) fc = { ...fc0, raw: { ...fc0.raw, v: { ...fc0.raw.v, wave: null, sst: null } } };   // 너무 먼 바다 지점 값은 안 씀
-  const ctx = { rise: sunHour(dateStr, p.lat, p.lon, fc.offset, true), set: sunHour(dateStr, p.lat, p.lon, fc.offset) };
-  const [from, to] = typeof S.win === 'function' ? S.win(ctx) : S.win;
-  const hs = restOf(hoursOf(fc, dateStr, from, to, p), dateStr);
-  if (!hs.length) return noFc(p, dateStr, zid, fc, sub);   // 시간별 예보(7일)가 안 닿음 → 8~16일 경향·그 뒤 기록
-  const ev = hs.map(x => { const rs = S.hour(x, ctx).filter(Boolean); return { x, rs, lv: lvOf(rs) }; });
-  const run = bestRun(ev, S.L || 2);
-  let r = run.lv;
-  const extra = [];
-  // 시즌(꽃·단풍): 장소의 좋은 달 밖이면 그만큼 낮춤. 고래·행사·오로라·야생동물은 판정은 날씨로만, 시즌은 이유 줄에
-  const sf = seasonFit(p, dateStr);
-  if (sub === 'flower' && sf != null) { const s = [0, 2, 3][sf]; if (s > r) r = s; extra.push(sf === 0 ? `시즌 ${monthsTxt(p)}` : `시즌 밖 · ${monthsTxt(p)}`); }
-  else if (['whale', 'event', 'aurora', 'safari', 'raft', 'swim', 'ski', 'glacier'].includes(sub) && sf >= 1) extra.push(`${sub === 'event' ? '행사는' : '시즌은'} ${monthsTxt(p)}`);
-  if (sub === 'aurora') {
-    if (ev.every(e => e.rs.some(z => z.k === 'dark'))) extra.unshift('백야라 어두운 시간 없음');
-  }
-  if (S.sea && (S.keys || []).includes('wave') && !hs.some(x => x.wave != null) && ['snorkel', 'whale'].includes(sub)) { r = Math.max(r, 2); extra.push('파고 자료 없음'); }   // 강·호수 카약처럼 파도가 원래 없는 곳은 말하지 않음
-  if ((inh === 'indoor_like' && sub !== 'cave') || inh === 'mixed') r = Math.min(r, 2);   // 실내 비중 큰 곳은 '불가'까지 안 내림(동굴은 침수로 닫을 수 있어 예외)
-  const level = LV[r];
+  const E = evSpec(p, dateStr, sub, inh, fc0); if (!E) return noFc(p, dateStr, zid, fc0, sub);   // 시간별 예보(7일)가 안 닿음 → 8~16일 경향·그 뒤 기록
+  const { ev, run, r, extra, sf } = E, hs = ev.map(z => z.x), level = LV[r];
   let { why, rep } = whyLine(ev, run, S.keys || [], extra);
   if (sub === 'aurora' && !/백야/.test(why)) why += ' · 태양 활동(Kp) 예보는 아직 안 봐요';
   let cause = mainCause(rep, r);
   if (sub === 'flower' && sf >= 1 && r === [0, 2, 3][sf] && r > run.lv) cause = 'season';
   return { level, text: sentence(rule, level, r, cause), facts: factsOf(hs), why, date: dateStr, kind: sub };
+}
+function evSpec(p, dateStr, sub, inh, fc0) {
+  const S = SPEC[sub] || SPEC.outdoor_etc;
+  let fc = fc0;
+  if (S.sea && fc0.seaKm != null && fc0.seaKm > S.sea) fc = { ...fc0, raw: { ...fc0.raw, v: { ...fc0.raw.v, wave: null, sst: null } } };   // 너무 먼 바다 지점 값은 안 씀
+  const ctx = { rise: sunHour(dateStr, p.lat, p.lon, fc.offset, true), set: sunHour(dateStr, p.lat, p.lon, fc.offset) };
+  const [from, to] = typeof S.win === 'function' ? S.win(ctx) : S.win;
+  const all = hoursOf(fc, dateStr, from, to, p); if (!all.length) return null;
+  const evAll = all.map(x => { const rs = S.hour(x, ctx).filter(Boolean); return { x, rs, lv: lvOf(rs) }; }), left = new Set(restOf(all)), ev = evAll.filter(e => left.has(e.x)), hs = ev.map(e => e.x);
+  const run = bestRun(ev, S.L || 2);
+  let r = run.lv, floor = 0;
+  const extra = [], add = [];
+  // 시즌(꽃·단풍): 장소의 좋은 달 밖이면 그만큼 낮춤. 고래·행사·오로라·야생동물은 판정은 날씨로만, 시즌은 이유 줄에
+  const sf = seasonFit(p, dateStr);
+  if (sub === 'flower' && sf != null) { const s = [0, 2, 3][sf]; if (s > r) r = s; if (s) { floor = s; add.push(R(s, 'season', `시즌 ${monthsTxt(p)}`, 'season')); } extra.push(sf === 0 ? `시즌 ${monthsTxt(p)}` : `시즌 밖 · ${monthsTxt(p)}`); }
+  else if (['whale', 'event', 'aurora', 'safari', 'raft', 'swim', 'ski', 'glacier'].includes(sub) && sf >= 1) extra.push(`${sub === 'event' ? '행사는' : '시즌은'} ${monthsTxt(p)}`);
+  if (sub === 'aurora') {
+    if (ev.every(e => e.rs.some(z => z.k === 'dark'))) extra.unshift('백야라 어두운 시간 없음');
+  }
+  if (S.sea && (S.keys || []).includes('wave') && !hs.some(x => x.wave != null) && ['snorkel', 'whale'].includes(sub)) { r = Math.max(r, 2); floor = 2; add.push(R(2, 'wave', '파고 자료 없음', 'wave')); extra.push('파고 자료 없음'); }   // 강·호수 카약처럼 파도가 원래 없는 곳은 말하지 않음
+  const cap = (inh === 'indoor_like' && sub !== 'cave') || inh === 'mixed' ? 2 : 3; r = Math.min(r, cap);   // 실내 비중 큰 곳은 '불가'까지 안 내림(동굴은 침수로 닫을 수 있어 예외)
+  return { ev, evAll, run, r, extra, add, sf, floor, cap, from, to };
+}
+/* ── 장소 화면(12-23 대표 '목록과 장소 화면 판정이 다르다 → 싹 바꿔'): 목록·지도와 같은 계산(evOld·evSpec·evSunset)을 시간 칸으로 풀어 준다.
+   engine.js buildDays 가 새 장소(place.world)면 이걸 부른다 → 장소 화면·카드·비교·공유 그림이 모두 같은 판정. 기준을 고칠 땐 SPEC 한 곳만 */
+export const ready = () => rules();
+const qOf = x => ({ id: x.id, lat: x.lat, lon: x.lon, a: x.a0, n: x.n0, d: x.desc, l: x.note, wa: x.rainy, m: x.m, cx: x.cx });
+const kindOf = q => { const sub = isIndoor(q) ? 'indoor_etc' : subOf(q), rule = _J?.[sub] || _J?.outdoor_etc, inh = rule?.inh || (sub === 'museum' || sub === 'indoor_etc' ? 'indoor' : 'outdoor'); return { sub, inh, act: inh === 'indoor' ? 'indoor' : OLD[sub] || SUB_ACT[q.a] || 'sightsee' }; };
+export const wantsSea = q => !isFresh(q) && !!(OLD[subOf(q)] ? OLD_SEA[OLD[subOf(q)]] : SPEC[subOf(q)]?.sea) && !isIndoor(q);
+const GATE = [['weather', '날씨', ['rain', 'storm', 'snow']], ['past', '지난 비와 물', ['flood', 'dry']], ['sea', '바다', ['wave', 'water']], ['wind', '바람', ['wind']], ['view', '하늘과 시야', ['view', 'cloud', 'moon', 'dark']], ['temp', '기온', ['heat', 'cold', 'melt', 'ice']], ['time', '시기와 시간', ['season', 'time']]];
+const EFF = ['좋습니다.', '무난합니다.', '주의할 수준입니다.', '기준을 넘어 피하는 편이 좋습니다.'];
+// '체감 31°C · 돌바닥 과열' → 이름 '체감', 값 '31°C', 풀이 '돌바닥 과열'
+function itemOf(r, cap) {
+  const [head, ...rest] = r.t.split(' · '), m = /^(.*?)\s((?:시간당 )?-?[\d.]+\S*)$/.exec(head), level = Math.min(r.lv, cap);
+  const [label, value] = m ? [m[1], m[2]] : r.c === 'storm' ? ['천둥·번개', '예보됨'] : r.c === 'moon' ? ['달', rest[0] || head] : r.c === 'dark' ? ['시간대', head] : r.c === 'time' ? ['시간대', head] : r.c === 'season' ? ['시즌', head.replace(/^시즌 /, '')] : r.k === 'wave' ? ['파고', '자료 없음'] : [r.c === 'rain' ? '강수' : head, head];
+  return { label, value, level, num: r.n, unit: r.u, lim: r.lim, effect: (m && rest.length ? `${rest.join(' · ')}. ` : '') + EFF[level] };
+}
+function gatesOf(rs, cap) {
+  const by = new Map(); for (const r of rs) { const o = by.get(r.k); if (!o || r.lv > o.lv) by.set(r.k, r); }   // 같은 값(바람 둘)은 나쁜 쪽 하나만
+  const L = [...by.values()], of = r => (/^r\d+$/.test(r.k) ? 'past' : (GATE.find(g => g[2].includes(r.c)) || GATE[0])[0]);
+  return GATE.map(([id, name]) => { const items = L.filter(r => of(r) === id).map(r => itemOf(r, cap)); return { id, name, items, level: items.reduce((m, x) => Math.max(m, x.level), 0) }; }).filter(g => g.items.length);
+}
+const hourOf = (x, gates) => ({ i: x.i, ms: x.ms, level: gates.reduce((m, g) => Math.max(m, g.level), 0), gates, blockedAt: gates.findIndex(g => g.level >= 3) });
+const bestOfRun = (H, lv) => ({ level: lv, from: H[0].ms, to: H[H.length - 1].ms + 3600e3, count: H.length, at: (H.find(h => h.level === lv) || H[0]).ms });
+const sunItems = (x, near, w) => [
+  { id: 'sun', name: '해 뜨고 지는 때', items: [{ label: '시간대', value: near ? (w === 'rise' ? '일출 무렵' : '일몰 무렵') : '일출·일몰 아님', level: near ? 0 : 2, effect: near ? '해가 뜨고 지는 무렵입니다.' : '해가 뜨고 지는 시간이 아닙니다.' }] },
+  { id: 'weather', name: '날씨', items: [...(STORM.includes(x.wc) ? [{ label: '천둥·번개', value: '예보됨', level: 3, effect: EFF[3] }] : []), itemOf(R(x.mm >= 0.1 ? 3 : x.pp >= 40 ? 2 : 0, 'pp', rainT(x), 'rain'), 3)] },
+  { id: 'view', name: '구름과 시야', items: (() => { const mh = Math.min(100, x.cm + x.ch), tot = Math.max(x.cl, x.cm, x.ch, x.c), vis = x.vis ?? 1e9, pretty = x.cl <= 20 && mh >= 30 && mh <= 70 && vis >= 10000;
+    return [{ label: '낮은 구름', value: `${x.cl}%`, num: x.cl, unit: '%', lim: [20, 40, 70], level: x.cl > 70 ? 3 : x.cl > 40 ? 2 : pretty ? 0 : 1, effect: x.cl > 40 ? '수평선 쪽 구름이 해를 가릴 수 있습니다.' : pretty ? '높은 구름이 빛을 받아 붉게 물들 수 있습니다.' : '해는 보이고 노을 색은 단조로울 수 있습니다.' },
+      { label: '전체 구름', value: `${tot}%`, num: tot, unit: '%', level: tot > 90 ? 3 : 0, effect: tot > 90 ? '구름이 하늘을 덮어 해가 보이지 않습니다.' : EFF[0] }, ...(x.vis == null ? [] : [{ label: '시야', value: km(x.vis), level: vis < 1000 ? 3 : vis < 5000 ? 2 : 0, effect: EFF[vis < 1000 ? 3 : vis < 5000 ? 2 : 0] }])]; })() }].map(g => ({ ...g, level: g.items.reduce((m, i) => Math.max(m, i.level), 0) }));
+export function worldDays(place, activity, data) {
+  if (!_J || !data?.times?.length || place.lat == null) return null; const q = qOf(place), { sub, inh, act } = kindOf(q); if (activity.id !== act) return null;   // 그 장소의 종목이 아니면 예전 계산
+  const fc = shape(data, q.lat, q.lon), today = loc10(Date.now() + fc.offset * 1000), out = [];
+  for (const d of new Set(fc.time.map(t => t.slice(0, 10)))) {
+    if (d < today) continue; let hours, best;
+    if (inh === 'indoor') {
+      const hs = hoursOf(fc, d, 9, 18, q); if (!hs.length) continue;
+      hours = hs.map(x => { const h = evaluateHour(activityById('indoor'), data, x.i, place), gates = h.gates.map(g => ({ ...g, level: Math.min(g.level, 1), items: g.items.map(i => ({ ...i, level: Math.min(i.level, 1) })) })); return hourOf(x, gates); });
+      const left = restOf(hours); best = bestOfRun(left, Math.max(...left.map(h => h.level)));
+    } else if (sub === 'sunset') {
+      const e = evSunset(fc, q, d); if (!e) continue; const near = x => e.opts.find(o => Math.abs(o.x.ms - x.ms) <= 3600e3), hs = hoursOf(fc, d, 0, 24, q).filter(x => (x.hr >= 4 && x.hr < 21) || near(x));
+      hours = hs.map(x => { const n = near(x); return hourOf(x, sunItems(x, !!n, n?.w)); }); const h = hours.find(z => z.ms === e.b.x.ms); if (!h) continue; best = { ...bestOfRun([h], e.b.r), sun: e.b.w, hm: e.b.hm };
+    } else {
+      const old = OLD[sub], e = old ? evOld(q, d, sub, fc) : evSpec(q, d, sub, inh, fc); if (!e || !e.evAll.length) continue;
+      hours = e.evAll.map(z => {
+        if (!old) return hourOf(z.x, gatesOf([...z.rs, ...e.add], e.cap));
+        if (!e.floor || z.h.level >= e.floor) return z.h; const g0 = { id: 'nosea', name: '바다 자료', level: 2, items: [{ label: '파고', value: '자료 없음', level: 2, effect: '파고와 수온 자료가 없어 날씨만 반영했습니다.' }] }; return { ...z.h, level: 2, gates: [...z.h.gates, g0] };
+      });
+      const k0 = e.evAll.indexOf(e.ev[0]); best = bestOfRun(hours.slice(k0 + e.run.s, k0 + e.run.e + 1), e.r);
+    }
+    out.push({ key: d, label: local(Date.parse(d + 'T12:00Z') - fc.offset * 1000, fc.offset), hours, best, w: 1 });
+  }
+  return out;
+}
+const loc10 = ms => new Date(ms).toISOString().slice(0, 10);
+setWorldDays(worldDays);
+// 장소 화면이 쓰는 종목: 이름은 그대로, 시간대·기준표·그림은 그 종류 것으로. 기준표는 SPEC 을 실제로 돌려서 뽑으므로 숫자가 어긋날 수 없다
+const PROBE = [['ws', '바람', 'm/s', 0, 30, .1, ['ws']], ['g', '돌풍', 'm/s', 0, 40, .1, ['g']], ['at', '체감온도', '°C', -50, 50, 1, ['at']], ['t', '기온', '°C', -40, 45, 1, ['t']], ['mm', '비', 'mm', 0, 20, .1, ['pp', 'r12']], ['pp', '비 올 확률', '%', 0, 100, 1, ['pp', 'r12']], ['wave', '파고', 'm', 0, 6, .1, ['wave']], ['sst', '수온', '°C', 0, 35, 1, ['sst']],
+  ['vis', '시야', 'km', 0, 30, .1, ['vis']], ['cl', '낮은 구름', '%', 0, 100, 1, ['cl']], ['c', '구름', '%', 0, 100, 1, ['c']], ['r72', '최근 3일 비', 'mm', 0, 200, 1, ['r72']], ['r48', '이틀 비', 'mm', 0, 60, .1, ['r48']], ['r24', '하루 비', 'mm', 0, 60, 1, ['r24']], ['sn24', '하루 눈', 'cm', 0, 60, 1, ['sn']]];
+const _crit = new Map();
+function critOf(sub) {
+  if (_crit.has(sub)) return _crit.get(sub); const S = SPEC[sub] || SPEC.outdoor_etc, rows = [], dark = sub === 'aurora';
+  const x0 = { hr: 9, ms: dark ? Date.UTC(2027, 0, 8, 0) : Date.UTC(2027, 5, 1, 9), t: 18, at: 18, pp: 0, mm: 0, wc: 0, cl: 0, cm: 0, ch: 0, c: 0, vis: 3e4, ws: 0, g: 0, w120: null, sn: 0, wave: 0, sst: 26, r3: 0, r12: 0, r24: 0, r48: 0, r72: 30, sn24: 0, cov: 999, lat: dark ? 69 : 0, lon: 0 };
+  for (const [k, label, u, lo, hi, st, ks] of PROBE) {
+    const n = Math.round((hi - lo) / st), V = []; for (let j = 0; j <= n; j++) { const v = Math.round((lo + j * st) * 10) / 10, rs = S.hour({ ...x0, [k]: k === 'vis' ? v * 1000 : v }, { rise: 6, set: 18 }).filter(r => r && ks.includes(r.k)); V.push([v, Math.max(0, ...rs.map(r => r.lv))]); }
+    const go = V.filter(z => z[1] < 2), bad = V.filter(z => z[1] === 3); if (!go.length || go.length === V.length) continue; const a = go[0][0], b = go[go.length - 1][0], parts = [a === lo ? `GO ${b}${u}까지` : b === hi ? `GO ${a}${u}부터` : `GO ${a}~${b}${u}`];
+    const low = bad.filter(z => z[0] < a), high = bad.filter(z => z[0] > b); if (low.length) parts.push(`NO-GO ${low[low.length - 1][0]}${u}까지`); if (high.length) parts.push(`NO-GO ${high[0][0]}${u}부터`); rows.push({ label, parts });
+  }
+  if (S.hour({ ...x0, wc: 95 }, { rise: 6, set: 18 }).some(r => r?.lv === 3 && r.c === 'storm')) rows.push({ label: '천둥·번개', parts: ['예보되면 NO-GO'] });
+  _crit.set(sub, rows); return rows;
+}
+const SEA_CH = { key: 'wave', label: '파고', unit: 'm', max: 4, lines: [1, 2] };
+export function actFor(place, a) {
+  if (!_J || !place?.world || !a) return a; const q = qOf(place), { sub, inh, act } = kindOf(q); if (a.id !== act || inh === 'indoor' || OLD[sub] || sub === 'sunset') return a;
+  const S = SPEC[sub] || SPEC.outdoor_etc, w = typeof S.win === 'function' ? S.win({ rise: 6, set: 18 }) : S.win;
+  return { ...a, window: { from: w[0], to: w[1] }, criteria: critOf(sub), charts: S.sea ? [SEA_CH, ...a.charts] : a.charts };
 }
 
 // 여러 곳 한 번에(사진 줄 작은 표시용): 종류별 기준 그대로(judgePlace), 최대 30곳. 실내는 표시 없음

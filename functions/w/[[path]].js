@@ -129,7 +129,7 @@ function page({ title, body, canon, index = false, desc = '', image = '', extra 
 <meta property="og:type" content="website"><meta property="og:site_name" content="GONOGO"><meta property="og:title" content="${esc(title)}"><meta property="og:url" content="${esc(canon)}">${d ? `<meta property="og:description" content="${esc(d)}">` : ''}${image ? `<meta property="og:image" content="${esc(image)}">` : ''}
 <link rel="icon" href="/img/brand/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>${CSS}</style>${extra}</head><body>
-<header class="bar"><a class="logo" href="/" aria-label="GONOGO 처음으로">${LOGO}</a><nav aria-label="메뉴"><a class="on" href="/#/map">지도</a><a href="/#/activities">활동</a><a href="/#/together">소식</a><a href="/#/mine">찜 목록</a><a href="/#/settings">내 정보</a></nav></header>
+<header class="bar"><a class="logo" href="/" aria-label="GONOGO 처음으로">${LOGO}</a><nav aria-label="메뉴"><a class="on" href="/#/m">지도</a><a href="/#/activities">활동</a><a href="/#/together">소식</a><a href="/#/mine">찜 목록</a><a href="/#/settings">내 정보</a></nav></header>
 <main>${body}
 <footer class="foot"><p>좋은 시기는 장소마다 모은 자료 기준이며, 그해 날씨에 따라 달라질 수 있습니다.</p><p>운영 시간과 가격은 자주 바뀌어 싣지 않습니다. 가기 전에 공식 사이트나 지도 앱에서 확인해 주세요.</p></footer></main></body></html>`;
 }
@@ -188,7 +188,7 @@ function dotMap(pts, zid) {
     const x = 50 + ((xs[i] - x0) / sx - 0.5) * fw * 100, y = 50 - ((lats[i] - y0) / sy - 0.5) * fh * 100;
     return `<a${i >= 40 ? ' class="s"' : ''} href="#p-${esc(p.id)}" data-k="${p.k.join(' ')}" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;z-index:${pts.length - i}" aria-label="${i + 1}번 ${esc(p.n)}">${i < 40 ? i + 1 : ''}</a>`;
   }).reverse().join('');
-  return `<div class="dmw"><div class="dm" style="aspect-ratio:${ar.toFixed(2)}" role="group" aria-label="장소 위치 점 지도"><div class="in">${dots}</div><span class="cp">번호는 목록과 같습니다</span><a class="btn" href="/#/map/z/${esc(zid)}">지도로 보기</a></div></div>`;
+  return `<div class="dmw"><div class="dm" style="aspect-ratio:${ar.toFixed(2)}" role="group" aria-label="장소 위치 점 지도"><div class="in">${dots}</div><span class="cp">번호는 목록과 같습니다</span><a class="btn" href="/#/m/${esc(zid)}">지도로 보기</a></div></div>`;
 }
 
 async function zonePage(env, req, zid) {
@@ -260,7 +260,7 @@ async function countryPage(env, req, cc) {
   const body = `<div class="crumb"><a href="/">세계</a> › ${esc(c.n)}</div>
 <h1>${esc(c.n)}</h1><p class="sub">장소 ${num(c.c)}곳 · 도시·지역 ${num(live.length)}곳</p>
 ${bars}
-<div class="hd"><h2>도시·지역</h2><a class="btn" href="/#/map/c/${esc(cc)}">지도로 보기</a></div>
+<div class="hd"><h2>도시·지역</h2><a class="btn" href="/#/m/${esc(cc)}">지도로 보기</a></div>
 <ul class="zl">${live.map(z => { const k = kname(z); return `<li><a href="/w/z/${esc(z.id)}">${img(zph(z), '', 120)}<span><span class="nm" style="display:block">${esc(k)}</span><span class="mt">${k !== z.n ? `${esc(z.n)} · ` : ''}장소 ${num(z.c)}곳</span></span><span class="chev" aria-hidden="true">›</span></a></li>`; }).join('')}</ul>
 ${wait.length ? `<p class="wait">장소를 준비하고 있는 지역 ${wait.length}곳: ${wait.map(z => esc(kname(z))).join(', ')}</p>` : ''}
 ${reps.length ? `<h2>대표 포인트</h2><ul class="rc">${reps.map(({ p, z }) => `<li><a href="/w/${esc(p.id)}">${img(p.ph[0].u, p.ph[0].w || p.n, 330, 'ph')}<span class="nm">${esc(p.n)}</span><span class="mt" style="display:block">${esc(kname(z))}</span></a></li>`).join('')}</ul>` : ''}
@@ -287,7 +287,7 @@ async function monthPage(env, req, mo) {
 <h1>${mo}월에 가기 좋은 여행지</h1>
 <p class="lead">${mo}월이 좋은 시기에 드는 장소가 많은 도시·지역을 모았습니다. 전 세계 장소 ${num(MJ.all)}곳에 적어 둔 좋은 달로 셌고, 숫자는 ${mo}월이 좋은 시기인 장소 수와 그 지역 전체 장소 수입니다.</p>
 ${monthLinks(mo)}
-<div class="hd"><h2>${mo}월이 좋은 시기인 장소가 많은 곳</h2><a class="btn" href="/#/map">지도로 보기</a></div>
+<div class="hd"><h2>${mo}월이 좋은 시기인 장소가 많은 곳</h2><a class="btn" href="/#/m">지도로 보기</a></div>
 <ul class="rc mc">${N.slice(0, 12).map(card).join('')}</ul>
 <div class="two"><section><h2>장소 수 순 13~${N.length}위</h2><ol class="rk">${N.slice(12).map((x, i) => line(x, i + 13, frac(x))).join('')}</ol></section>
 <section><h2>비율 순 · 장소 15곳 이상인 지역</h2><ol class="rk">${R.map((x, i) => line(x, i + 1, `${Math.round(100 * x.good / x.all)}%<small>${frac(x)}</small>`)).join('')}</ol></section></div>
