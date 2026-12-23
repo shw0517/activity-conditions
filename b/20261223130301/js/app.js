@@ -345,7 +345,7 @@ const TAGLINE = { diving: '한 번의 숨으로 들어가는 바다', scuba: '�
 const TABS = [   // 12-23 새 화면: 찾기(첫 화면) · 체험 · 지도 · 내 여행. 소식·찜 목록·소개는 첫 화면 맨 아래와 내 여행 안에, 내 정보는 PC 위 막대 끝·폰 위 막대 단추
   { id: 'home', name: '찾기', icon: 'magnifying-glass', href: '#/' },
   { id: 'acts', name: '체험', icon: 'squares-four', href: '#/acts' },
-  { id: 'map', name: '지도', icon: 'map-trifold', href: '#/map' },
+  { id: 'map', name: '지도', icon: 'map-trifold', href: '#/m' },
   { id: 'mine', name: '내 여행', icon: 'suitcase-rolling', href: '#/trips' },
   { id: 'settings', name: '내 정보', icon: 'user-circle', href: '#/settings' },
 ];
@@ -1386,6 +1386,7 @@ async function detail(pid, aid, o = {}) {
     return mountDetail(pre, p, a, { pre: true, t3: o.t3, skyAr: o.skyAr });
   }
   frame(p.name, `<div id="d"><div class="skel-wait">${skeleton(4)}</div></div>`, { back: backTo, sub: a.name });
+  { const b = $app.querySelector('.bar .title'), d = document.getElementById('d'); b?.classList.add('ghost'); setTimeout(() => { if (!d.__dtObs) b?.classList.remove('ghost'); }, 4000); }   // 위 막대 이름이 잠깐 떴다 사라지던 것(12-23)
   return mountDetail(document.getElementById('d'), p, a, { t3: o.t3, skyAr: o.skyAr });
 }
 // 상세 본문: 상세 화면(#/detail)과 조건 화면(장소 칸 아래)이 같은 것을 그린다. root 안에만 그린다.
@@ -1395,7 +1396,7 @@ async function mountDetail(root, p, a, o = {}) {
   const pre = !!o.pre;
   WHY_OPEN = false; FIGS_OPEN = false;   // 12-15 L1·L2: 상세를 새로 열면 판정 근거·시간별 값 그림은 접힌 채로
   let data;
-  try { data = await loadPlace(p); } catch (e) { if (!stale()) { const box = pre ? root.querySelector('.dl, [data-pre-v]') || root : root; box.innerHTML = errRetry(e); box.querySelector('[data-retry]').onclick = () => mountDetail(root, p, a, o); } return; }
+  try { data = await loadPlace(p); data.fresh = p.sea === false && !p.custom; } catch (e) { if (!stale()) { const box = pre ? root.querySelector('.dl, [data-pre-v]') || root : root; box.innerHTML = errRetry(e); box.querySelector('[data-retry]').onclick = () => mountDetail(root, p, a, o); } return; }
   if (stale()) return;
   const pl = { ...p, sea: data.sea, fresh: p.sea === false && !p.custom };
   // 지도에서 아무 데나 찍은 지점: 바다 위 땅 종목·지정 장소 종목은 판정하지 않고, 나머지는 "날씨만" 표시
@@ -2384,12 +2385,14 @@ function syncUrl(h, extra = {}) {
 }
 let curRoute = null;
 // 12-23 새 화면: 첫 화면(#/) 찾기 체험 여행지 비교 소식지. 장소(#/w/<id>)는 예전 자세히 보기로 이어 줌
-const NHR = ['find', 'acts', 'act', 'go', 'vs', 'paper', 'w'];
-const NHT = { '': 'home', find: 'home', acts: 'acts', act: 'acts', go: 'home', vs: 'home', paper: 'home' };
+const NHR = ['find', 'acts', 'act', 'go', 'vs', 'paper', 'w', 'm'];
+const NHT = { '': 'home', find: 'home', acts: 'acts', act: 'acts', go: 'home', vs: 'home', paper: 'home', m: 'map' };
 async function nhPage(r, x, y) {
-  const n = NAV;
+  const n = NAV; if (r === 'm') { const o = document.querySelector('#nh .nmx.rd'); if (o?.__go) return o.__go(x && decodeURIComponent(x)); }   // 새 지도: 한 장을 그대로 두고 자리만 옮김
   if (r === 'w') { const m = await import('./ui/nh.js?v=20261223130301'); history.replaceState(null, '', '#/'); if (!document.querySelector('#app > main')) nhPage(''); return m.openPlace(decodeURIComponent(x || '')); }
-  frame('', '<div id="nh"></div>', { wide: true, tab: NHT[r] }); const m = await import('./ui/nh.js?v=20261223130301'); if (n !== NAV) return;
+  const bk = document.documentElement.dataset.nav === 'back' ? (await import('./ui/nh.js?v=20261223130301')).backTo(location.hash) : null; if (n !== NAV) return;   // 장소에서 뒤로: 보던 목록 그대로
+  frame('', '<div id="nh"></div>', { wide: true, tab: NHT[r] }); if (bk) return bk(document.getElementById('nh'));
+  const m = await import('./ui/nh.js?v=20261223130301'); if (n !== NAV) return;
   return m.render(document.getElementById('nh'), r, x, y);
 }
 addEventListener('nh:again', () => { const [, r = '', x, y] = (location.hash || '#/').split('/'); if (!r || NHR.includes(r)) { NAV++; nhPage(r, x, y); } });
@@ -2469,7 +2472,7 @@ function onNav() {
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // 새 화면이 다 그려질 때까지(최대 0.7초) 기다렸다가 넘긴다. 그래야 빈 화면·로딩이 번쩍 보였다가 바뀌지 않는다.
   // 화면이 안 보일 때(백그라운드)는 전환 없이 바로. 전환이 끊기거나 시간 초과여도 새 화면은 반드시 그린다.
-  if (document.startViewTransition && !inHome && !calm && !document.hidden) {
+  if (document.startViewTransition && !inHome && !calm && !document.hidden && !document.querySelector('.nhopen:not(.out)')) {
     let done = false;
     const run = () => { if (done) return; done = true; return route(); };
     try {
@@ -2478,7 +2481,7 @@ function onNav() {
       vt.finished?.catch(() => {}).then(() => { if (!done) run(); });
       setTimeout(() => { if (!done) run(); }, 1200);   // 화면이 그려지지 않는 상황(가려진 창 등)에서 전환이 안 시작돼도 새 화면은 그린다
     } catch { run(); }
-  } else { document.documentElement.classList.toggle('no-vt', !calm && !inHome); route(); }
+  } else { document.documentElement.classList.remove('no-vt'); route(); }
 }
 window.addEventListener('hashchange', onNav);
 window.addEventListener('popstate', onNav);

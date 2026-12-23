@@ -37,7 +37,7 @@ function ensureCss() {
 .rc-nm b{display:block;font-size:17px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rc-nm em{display:block;font-style:normal;font-size:13px;color:var(--fg-2)}
 .rc-mt{display:block;font-size:13px;color:var(--fg-2)}
-.rc-pg{justify-self:start;font-size:12px;color:var(--fg-3);text-decoration:underline;text-underline-offset:3px}
+.rc-pg{justify-self:start;font-size:12px;color:var(--fg-3);text-decoration:none;text-underline-offset:3px}
 .rc-list{display:grid;grid-template-columns:minmax(0,1fr);gap:0 24px}
 @media (min-width:900px){.rc-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .rc-row{min-width:0;padding:10px 0;border-bottom:1px solid var(--line);display:grid;gap:2px}

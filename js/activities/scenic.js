@@ -1,7 +1,7 @@
 // 구경 판정(12-20 대표 '예전 화면·엔진을 그대로 쓰고 구경 종목을 추가'): 새 지도 장소(3만 8천 곳) 중 구경하는 곳.
 // 기준 숫자: reports/GONOGO 구경·활동 판정 기준표 (2026-12-20) — 비·천둥·체감·바람의 '불가'선은 기상청 특보 기준, 적기·가능 선은 경험칙(표에 〔경험칙〕 표시).
 // 활동 목록(ACTIVITIES, 종목 칩·활동 탭)에는 안 넣고 activityById 로만 찾음 — 여행자 화면을 어지럽히지 않게.
-import { sunAlt } from '../engine/astro.js?v=20261223130301';
+import { sunAlt } from '../engine/astro.js?v=20261223135654';
 
 const f0 = x => (x == null ? '-' : Math.round(x));
 const f1 = x => (x == null ? '-' : x.toFixed(1));

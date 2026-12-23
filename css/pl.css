@@ -162,7 +162,7 @@ body.sk-on #app :is(.sec-title,.panel>h2,.panel>h3){font-size:19px;font-weight:7
 body.sk-on #app .panel>h2>.ph,body.sk-on #app .panel>h3>.ph{display:none}
 body.sk-on #app .sec-title small{font-size:14px;font-weight:500;color:var(--fg-3);background:none;padding:0;border:0}
 @media (min-width:900px){body.sk-on #app:not(:has(.s5a,.s5tg,.s5m,.ng-grid))>main{max-width:880px}}
-@media (hover:hover){body.sk-on #app .list li>a:hover b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}}
+@media (hover:hover){body.sk-on #app .list li>a:hover b{text-decoration:none;text-underline-offset:4px;text-decoration-thickness:1px}}
 .safety .sf-tags{margin-top:8px}
 .sk-on .sk-h1{margin:26px 0 8px;font-size:32px;line-height:1.25;font-weight:780;letter-spacing:-.035em;color:var(--fg)}
 @media (max-width:899px){.sk-on .sk-h1{margin:18px 0 6px;font-size:26px}}
@@ -174,10 +174,10 @@ body.sk-on #app .sec-title small{font-size:14px;font-weight:500;color:var(--fg-3
 .ng-grid small{display:block;font-size:14px;line-height:1.5;color:var(--fg-3)}.ng-grid .nogo-why{margin-top:4px;color:var(--fg-2)}
 @media (max-width:599px){.ng-grid{grid-template-columns:1fr 1fr;gap:22px 12px}.ng-grid b{font-size:15px}.ng-grid small{font-size:13px}}
 /* 내 장소 */
-.sk-on .s5m-tabs .ctry{color:var(--fg);text-decoration:underline;text-underline-offset:4px;font-weight:600}
+.sk-on .s5m-tabs .ctry{color:var(--fg);text-decoration:none;text-underline-offset:4px;font-weight:600}
 .sk-on .s5m-one{max-width:560px}.sk-on .s5m-empty{align-items:start!important;justify-items:start!important;text-align:left!important;padding:28px 0!important;border-top:0!important}.sk-on .s5m-empty>.ph{display:none}.sk-on .s5m-empty b{font-size:19px}.sk-on .s5m-empty small{font-size:15px;max-width:none!important}
 .sk-on .al-count{border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;padding-left:0!important;padding-right:0!important;background:none!important}
-.sk-on .s5m-mytrip{border:0!important;padding-left:0!important;padding-right:0!important;text-decoration:underline;text-underline-offset:4px;background:none!important}
+.sk-on .s5m-mytrip{border:0!important;padding-left:0!important;padding-right:0!important;text-decoration:none;text-underline-offset:4px;background:none!important}
 /* 설정 */
 .sk-on #acct .seg,.sk-on #acct [role=group]{margin-top:6px}.sk-on #acct .ac-row,.sk-on #acct .ac-set{margin-top:16px}
 /* 종목: 무지개 점은 걷음 */

@@ -17,7 +17,7 @@ export const vword = (a, lv) => ['GO', 'GO', '주의', 'NO-GO'][lv] || '';   /* 
 const WO = ['좋음', '괜찮음', '주의', '나쁨'];
 /* 12-23 새 화면: 큰 판정 글자는 어디서나 GO / 주의 / NO-GO, 종목별 말(입수 가능 등)은 옆 작은 글자로 */
 /* 바다 종목인데 파도 자료가 없으면 GO라고 크게 쓰지 않는다 */
-export const showLv = (a, data, lv) => (a.needsSea && !data.sea && lv <= 1 ? 2 : lv);
+export const showLv = (a, data, lv) => (a.needsSea && !data.sea && !data.fresh && lv <= 1 ? 2 : lv);
 /* 화면에 찍는 판정 낱말은 어디서나 셋(12-23) */
 export const goWord = lv => (lv <= 1 ? 'GO' : lv === 2 ? '주의' : 'NO-GO');
 export const verdictText = (a, lv, weatherOnly) => (weatherOnly ? `날씨 ${WO[lv]}` : ['GO', 'GO', '주의', 'NO-GO'][lv] || '');   /* 12-23 판정 낱말은 GO·주의·NO-GO 셋뿐 */

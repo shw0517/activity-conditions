@@ -2,6 +2,7 @@
 // + NASA GIBS 위성·야간광(CC0) + 구름 위성(히마와리·GOES) + AWS Terrain Tiles 지형.
 // 근거: reports/ 의 지도·위성·사진, 3D 하늘·지형, 별자리·구름위성·태풍 약관 (2026-12-01).
 // 바탕 지도는 지도마다 따로 고른다(라이트 / 다크 / 위성). 앱 화면 모드와 별개다.
+import { isIndoor, isFresh } from './world_judge.js?v=20261223130301';
 import * as TR from './trips.js?v=20261223130301';
 import { wireMapI18n } from './map_i18n.js?v=20261223130301';
 import { actsButton, wireActs, mapFilter, zoneFilter, noneOn, rowOk, filtering, easyOf, setScope } from './world_acts.js?v=20261223130301';
@@ -915,7 +916,7 @@ body.wl-on.wl-fd:not(.wl-card) .wl-tab{display:flex}
 .wl .rail{display:flex;gap:10px;overflow-x:auto;padding:0 16px 4px;scroll-snap-type:x proximity;scrollbar-width:thin}
 .wl .rail .tl{all:unset;cursor:pointer;flex:0 0 148px;scroll-snap-align:start;display:flex;flex-direction:column;gap:3px}.wl .rail .ti{position:relative;display:block}.wl li .rail .ti img{width:148px;height:111px;object-fit:cover;border-radius:10px;display:block;background:rgba(127,127,127,.18)}
 .wl .rail .ti u{position:absolute;left:6px;bottom:6px;text-decoration:none;background:rgba(0,0,0,.62);color:#fff;font-size:12px;border-radius:6px;padding:0 6px}.wl .rail .ti em{position:absolute;left:6px;top:6px;font-style:normal;background:#d4af37;color:#1b1b1b;font-weight:700;font-size:12px;border-radius:6px;padding:0 6px}.wl .rail .tn{font-size:13px;font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.wl .rail .tk{font-size:12px;opacity:.7;display:flex;align-items:center;gap:5px}.wl .rail .tk i{width:7px;height:7px;border-radius:50%;display:inline-block}.wl .rail .tl:hover .tn{text-decoration:underline}
+.wl .rail .tk{font-size:12px;opacity:.7;display:flex;align-items:center;gap:5px}.wl .rail .tk i{width:7px;height:7px;border-radius:50%;display:inline-block}.wl .rail .tl:hover .tn{text-decoration:none}
 .wl .pc{position:absolute;inset:0;z-index:3;background:var(--surface,var(--bg,#fff));display:flex;flex-direction:column}
 .wl .pch{display:flex;align-items:center;gap:6px;padding:8px 8px 8px 10px;border-bottom:1px solid rgba(127,127,127,.25)}.wl .pch .bk{all:unset;cursor:pointer;font-size:13px;padding:6px 8px;border-radius:8px;flex:1;opacity:.85}.wl .pch .bk:hover{background:rgba(127,127,127,.13);opacity:1}
 .wl .pch .x{all:unset;cursor:pointer;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;font-size:20px}.wl .pch .x:hover{background:rgba(127,127,127,.15)}
@@ -1629,12 +1630,12 @@ export function worldToOld(p, cn, zn, force) {
   const txt = [p.n, p.d, p.l].join(' ');
   const rx = ACT_RX.filter(([, r]) => r.test(txt)).map(([a]) => a).filter((a, i, l) => !(a === 'scuba' && l.includes('diving') && !/스쿠버|scuba/i.test(txt)));
   // 12-22 뮤즈·피클 재검: 실내인데 '야외 방문'(몬터레이베이 수족관 wa=실내, 부르즈 할리파 전망대) → 실내 관람
-  const inside = String(p.wa || '').trim() === '실내' || /수족관|아쿠아리움|aquarium|박물관|미술관|museum/i.test(p.n || '') || (/전망대|observ|at the top|sky ?deck/i.test(p.n || '') && /타워|tower|빌딩|building|할리파|khalifa|스카이|sky/i.test(p.n || ''));
+  const inside = isIndoor(p);
   const acts = force || (inside ? ['indoor'] : SUB_ACT[p.a] ? [SUB_ACT[p.a]] : rx.length ? rx : ['sightsee']);
   const nm = (n => { const parts = String(n).split(/\s*[·(（)）]\s*/).filter(Boolean); return parts.find(x => /[가-힣]/.test(x)) || parts[0] || n; })(p.n);
   // 12-22 재검: 다른 언어 화면에서 이름 사전에 없는 장소는 한국어 이름 대신 원래 이름의 로마자·현지어 표기(Burj Khalifa At The Top)
   const nmL = (() => { const L = window.__lang || 'ko'; if (L === 'ko') return nm; const t = window.__tr?.(nm, false) || nm, ps = String(t !== nm ? t : p.n).split(/\s*[·(（)）]\s*/).filter(Boolean); return (L === 'ja' || L === 'zh') && t !== nm ? t : ps.find(x => /[A-Za-z]/.test(x) && !/[가-힣]/.test(x)) || ps.find(x => !/[가-힣]/.test(x)) || nm; })();   // 사전 값이 '아랍어·로마자' 처럼 둘이면 로마자(en·es), ja·zh 는 사전 값 그대로
-  const place = { id: p.id, name: nmL, region: cn, area: zn, lat: p.lat, lon: p.lon, acts, sea: acts.some(a => ['diving', 'scuba', 'surf'].includes(a) || (a === 'fishing' && !/호수|강|하천|계곡|저수지|댐|lake|river|loch|lago/i.test(txt))) ? undefined : false, m: p.m || null,   /* 바다 예보(7일)는 바다 종목일 때만 — 아니면 16일 판정 */ note: p.l || '', src: p.src || '', checked: p.ck || '', world: 1, desc: p.d || '', best: p.s || '', first: p.ft || '', rainy: p.wa || '' };
+  const place = { id: p.id, name: nmL, region: cn, area: zn, lat: p.lat, lon: p.lon, acts, sea: !isFresh(p) && acts.some(a => ['diving', 'scuba', 'surf'].includes(a) || (a === 'fishing' && !/호수|강|하천|계곡|저수지|댐|lake|river|loch|lago/i.test(txt))) ? undefined : false, m: p.m || null,   /* 바다 예보(7일)는 바다 종목일 때만 — 아니면 16일 판정 */ note: p.l || '', src: p.src || '', checked: p.ck || '', world: 1, desc: p.d || '', best: p.s || '', first: p.ft || '', rainy: p.wa || '' };
   const photos = (p.ph || []).map(x => ({ url: thumb(x.u, 960), page: x.pg || x.u, author: x.by || '', license: x.lic || '', caption: (x.w || '').replace(/\s*\(?\d{3,5}\s*[x×]\s*\d{3,5}\)?/g, '').replace(/\s*[(（][^)）]*(대체|특정|아님|미확정|확인|명시|원본|출처|대표 이미지|Commons|검색|위키백과)[^)）]*[)）]/g, '').replace(/^\s*(풍경\s*대체|장소 장면 전경|활동 장면|장소 자체 장면)[^:：—-]*[:：—-]\s*/, '').trim().replace(/^[^:：]{0,20}[:：]\s*File:.*$/i, '').replace(/File:.*$/i, '').trim() }));   /* 12-22 피클 10: 'File:…' 원본 파일 이름(과 그 앞 이름표)은 빼고 사람이 쓴 설명만 */   // 뮤즈 작업 메모는 손님 화면에 안 보이게(12-21)   // 사진 설명의 '(3000x2000)' 크기 숫자 빼기
   return { place, photos };
 }
