@@ -102,6 +102,7 @@ function loadPlace(place) {
   p.catch(() => memo.delete(place.id));
   return p;
 }
+window.__loadPlace = loadPlace;   // 새 화면에서 누르기 직전에 미리 받기(12-23)
 
 /* 12-16 저녁(사용자): 챙길 것 칸마다 아이콘(7안 시안 그대로). 물건 이름 낱말로 고른다, 없으면 가방 */
 const BRING_IC = [[/삼각대/, 'camera'], [/배터리/, 'battery-plus'], [/충전기/, 'charging-station'], [/프로펠러/, 'drone'], [/승인|보험/, 'shield-check'], [/신분증|예약/, 'identification-card'],

@@ -119,9 +119,9 @@ body.nh-home #app{padding-top:0!important}body.nh-home #app>header.bar{backgroun
 /* 누른 순간 까는 화면(장소 여는 동안) */
 .nhopen{position:fixed;left:0;right:0;z-index:900;background:#fff;color:#17181a;overflow:hidden}.nhopen.dk{background:#131314;color:#ececec}.nhopen.out{opacity:0;transition:opacity .12s}
 .nhopen .im{display:block;background:rgba(127,127,127,.16);overflow:hidden}.nhopen .im img{display:block;width:100%;height:100%;object-fit:cover}.nhopen .tx>b{display:block;font-size:22px;font-weight:700;line-height:1.3;letter-spacing:-.03em}.nhopen small{display:block;margin-top:8px;font-size:14px;opacity:.65}
-.nhopen .cvv{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:34px;font-size:16px;background:none!important;padding:0!important;min-height:0}.nhopen .cvv .gt{font-size:32px}
-.nhopen .bx{display:flex;flex-direction:column}.nhopen .im{height:240px;margin-top:8px}.nhopen .tx{padding:66px 16px 0}
-@media (min-width:900px){.nhopen .bx{width:1000px;max-width:calc(100vw - 80px);margin:0 auto;display:grid;grid-template-rows:233px 388px}.nhopen .tx{order:-1;padding:145px 0 0}.nhopen .tx>b{font-size:26px}.nhopen .cvv{display:none}.nhopen .im{height:388px;margin:0;border-radius:12px}}
+.nhopen .cvv{display:block;margin-top:0;font-size:16px;background:none!important;padding:0!important;min-height:0}.nhopen .cvv>small{margin:0 0 4px}.nhopen .cvv .gt{font-size:34px}.nhopen .cvv>span{display:block;margin-top:6px}.nhopen .cvv>.gt.so{display:inline-block}.nhopen .cvv:empty{display:none}
+.nhopen .bx{display:flex;flex-direction:column}.nhopen .im{height:240px;margin-top:8px}.nhopen .tx{order:2;padding:66px 16px 0}.nhopen .cvv{order:3;padding:26px 16px 0!important}.nhopen .av:empty{display:none}
+@media (min-width:900px){.nhopen .bx{display:block;width:1000px;max-width:calc(100vw - 80px);margin:0 auto}.nhopen .tx{padding:145px 0 18px}.nhopen .dg{display:grid;grid-template:190px 190px/2fr 1fr 1fr;gap:8px;background:none}.nhopen .dg img{min-height:0}.nhopen .dg img:first-child{grid-row:1/3}.nhopen .dg.n2,.nhopen .dg.n3{grid-template-columns:2fr 1fr}.nhopen .dg.n2 img:nth-child(2){grid-row:1/3}.nhopen .dg.n4 img:nth-child(4){grid-row:1/3;grid-column:3}.nhopen .tx>b{font-size:26px}.nhopen .im{height:388px;margin:0;border-radius:12px}.nhopen .cvv{width:380px;margin:20px 0 0 auto;padding:18px 20px!important;border:1px solid rgba(127,127,127,.35);border-radius:12px}}
 @keyframes nhop{from{opacity:0}}@keyframes nhpu{to{opacity:.45}}
 .nh .w1{touch-action:manipulation;-webkit-tap-highlight-color:transparent}.nh .w1:active .bz{transform:scale(.97)}
 
@@ -166,7 +166,6 @@ body.nh-home #app{padding-top:0!important}body.nh-home #app>header.bar{backgroun
 .nh .sbt{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none;padding:22px var(--p) 0}.nh .sbt a{flex:none;padding:8px 0;font-size:17px;color:var(--mut);border-bottom:2px solid transparent}.nh .sbt i{font-style:normal;font-size:14px;margin-left:5px}.nh .sbt .on{color:var(--nf);font-weight:680;border-color:#E9B949}
 .nh .apj{display:none}
 @media (max-width:899px){
-.nh #nh-ag{display:none}
 .nh #nh-good,.nh #nh-bad{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--p)*-1);padding:0 var(--p);scroll-snap-type:x proximity;scroll-padding:var(--p)}.nh #nh-good>*,.nh #nh-bad>*{flex:0 0 172px;scroll-snap-align:start}
 .nh .sec.tight+.srw{padding-top:18px}
 .nh .apj{display:flex;gap:20px;position:sticky;top:var(--barh,56px);z-index:5;background:var(--nb);overflow-x:auto;scrollbar-width:none;padding:10px var(--p) 0;border-bottom:1px solid var(--ln);margin-top:10px}.nh .apj button{flex:none;padding:8px 0 9px;font-size:16px;color:var(--mut);border-bottom:2px solid transparent}.nh .apj .on{color:var(--nf);font-weight:680;border-color:#E9B949}
@@ -206,3 +205,8 @@ body.nm-on{overflow:hidden}body.nm-on footer,body.nm-on #app>footer{display:none
 .nh .cd .pw .gt.no{--u:#FF5548!important}.nh .cd .pw .gt.so2{--u:#FFC02E!important}.nh .cd .pw .gt.so{--u:transparent!important;font-size:clamp(15px,7.4cqw,20px);font-weight:620}.nh .cd .pw .gt.wt{display:none}
 .nh .cd .rs{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin-top:4px;font-size:14.5px;line-height:1.4;color:var(--sub);min-height:1.4em}
 :lang(en) .nh .fhd .sub b+span,:lang(es) .nh .fhd .sub b+span{margin-left:.3em}
+
+/* 12-23 대표: 분야 46줄이 다 펼쳐져 있던 것 → 한 줄로 접고 누른 것만 펼침(폰·PC 같음) */
+.nh .agr{display:block;margin-top:20px}.nh .agt{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--p)*-1);padding:0 var(--p);border-bottom:1px solid var(--ln)}.nh .agt button{flex:none;display:inline-flex;align-items:baseline;gap:5px;padding:10px 0;font-size:16px;color:var(--sub);border-bottom:2px solid transparent}.nh .agt .ph{font-size:13px;align-self:center;transition:transform .2s;color:var(--mut)}.nh .agt [aria-expanded=true]{color:var(--nf);font-weight:680;border-color:#E9B949}.nh .agt [aria-expanded=true] .ph{transform:rotate(180deg)}
+.nh .agr .agp>p:first-child{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px;padding-top:6px}.nh .agr .agp a{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid var(--ln)}.nh .agr .agp .sub{margin-top:10px}.nh .agr .agp[hidden]{display:none}
+@media (min-width:900px){.nh .agr{margin-top:28px}.nh .agt{gap:34px;margin:0;padding:0}.nh .agt button{font-size:17px}.nh .agr .agp>p:first-child{grid-template-columns:repeat(5,minmax(0,1fr));gap:0 32px}}
