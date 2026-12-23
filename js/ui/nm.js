@@ -3,7 +3,9 @@
    - 땅 색 = 그 지역에서 바깥 장소가 오늘 얼마나 GO 인지(4만 곳 미리 판정, STAT 와 같은 자료). 동그라미 숫자는 쓰지 않음(대표가 싫어함).
    - 별 보기·오로라를 고르면 광해(도시 불빛, NASA)로 바꿔 볼 수 있고, 지역에서는 응급실을 켤 수 있다.
    - 경계: data/world/t(gtiles.js) · 지역 모양: data/world/regions/<나라>.json · 응급실: data/world/safety/<나라>.json */
-import { useTiles } from '../engine/gtiles.js?v=20261223181516';
+import { useTiles } from '../engine/gtiles.js?v=20261223193302';
+import { stack, near as nearPts } from './tapstack.js?v=20261223193302';
+import { advisoryData, GOV } from './advisory.js?v=20261223193302';
 
 const GRP = [['', '모두'], ['dive', '다이빙', ['scuba', 'freedive']], ['snorkel', '스노클링', ['snorkel']], ['surf', '서핑', ['surf']], ['hike', '하이킹', ['hike', 'mountain']], ['stars', '별 보기', ['stars']], ['aurora', '오로라', ['aurora']], ['balloon', '열기구', ['balloon']], ['view', '전망', ['view']], ['sight', '명소', ['landmark', 'castle', 'ruin', 'oldtown', 'religion']]];
 const PAL = { l: { g1: '#74bd8f', g2: '#c3e3cd', y: '#f5d999', r: '#e9a79c', n: '#dfe3e6', bg: '#ffffff', sea: '#e6eef2', line: '#ffffff', reg: '#e9edef', edge: '#c9d0d5', tx: '#17181a', halo: 'rgba(255,255,255,.85)' }, d: { g1: '#3b8a5c', g2: '#2b5a42', y: '#8a6c2c', r: '#8c4a42', n: '#303338', bg: '#131314', sea: '#1b2229', line: '#131314', reg: '#26292d', edge: '#4a4f55', tx: '#f2f2f2', halo: 'rgba(15,16,18,.85)' } };
@@ -11,26 +13,28 @@ const PT = { g: '#2B9A57', h: '#F2A51A', x: '#D8453C', i: '#2B9A57', s: '#b4babf
 const GIBS = 'https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_Black_Marble/default/2016-01-01/GoogleMapsCompatible_Level8/{z}/{y}/{x}.png';
 const SHORT = { 제주특별자치도: '제주', 강원특별자치도: '강원', 강원도: '강원', 경기도: '경기', 경상북도: '경북', 경상남도: '경남', 전라북도: '전북', 전북특별자치도: '전북', 전라남도: '전남', 충청북도: '충북', 충청남도: '충남' };
 const FIT = ['US', 'ES', 'PT', 'EC'];   // 멀리 떨어진 섬이 많은 나라는 본토 기준(t/fit.json)
-let act = '', lights = false, er = false;   // 화면을 나갔다 와도 고른 것은 남음
+let act = '', lights = false, er = false, road = false, ME = null, KEEP = false;   // 화면을 나갔다 와도 고른 것은 남음. 지구본을 새로 열면 '모두'부터(12-23)
 
 export async function mapPage(run, C, x) {
   const { ROOT, E, I, J, alive } = C, D = C.isDark() ? PAL.d : PAL.l, tr = s => ((window.__lang || 'ko') === 'ko' ? s : window.__tr?.(s) || s);
-  document.body.classList.add('nm-on');
-  ROOT.innerHTML = `<div class="nmx"><div class="nmh"><div class="nmt"><a class="bk" hidden aria-label="뒤로">${I('arrow-left')}</a><h1></h1><button class="sc" aria-label="찾기">${I('magnifying-glass')}</button></div><nav class="nma" aria-label="종목">${GRP.map(([k, n]) => `<button data-a="${k}">${n}</button>`).join('')}</nav></div>
-  <div class="nmm"><div class="nmc" aria-label="지도"></div><div class="nmb"><button data-ly aria-label="지도에 보일 것">${I('stack')}</button><button data-me aria-label="내 위치">${I('crosshair')}</button></div><div class="nmy" hidden></div></div>
+  document.body.classList.add('nm-on'); if (!x && !KEEP) { act = ''; lights = er = false; } KEEP = false;
+  ROOT.innerHTML = `<div class="nmx"><div class="nmh"><div class="nmt"><a class="bk" hidden aria-label="뒤로">${I('arrow-left')}</a><h1></h1><button class="sc" aria-label="찾기">${I('magnifying-glass')}</button><div class="bar-r">${window.__mapTop?.() || ''}</div></div><nav class="nma" aria-label="종목">${GRP.map(([k, n]) => `<button data-a="${k}">${n}</button>`).join('')}</nav></div>
+  <div class="nmm"><div class="nmc" aria-label="지도"></div><div class="nmb"><button data-ly aria-label="지도에 보일 것">${I('stack')}</button><button data-me aria-label="내 위치">${I('crosshair')}</button></div><div class="nmy" hidden></div><p class="nmo2" data-noi18n hidden><a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></p></div>
   <div class="nmp"><div class="nmk"></div><p class="nml"></p><div class="nmd"></div><div class="nmr"></div></div></div>`;
   const $ = s => ROOT.querySelector(s), box = $('.nmx'), el = $('.nmc');
-  const [X, P, cs, zs] = await Promise.all([C.IDX(), C.PRE(), C.CTRY(), C.ZONES(), C.lib()]); if (!alive(run)) return;
+  const [X, P, cs, zs, , em] = await Promise.all([C.IDX(), C.PRE(), C.CTRY(), C.ZONES(), C.lib(), J(`/data/world/empty.json?v=${C.VQ}`).catch(() => [])]); if (!alive(run)) return;
   const ml = window.maplibregl; useTiles(ml);
   const days = P?.days || [], ok = P && P.n === X.r.length && P.h === X.h; let day = days.includes(C.D()) ? C.D() : days[0] || C.D();
-  const Z = new Map(zs.map(z => [z[0], z])), cn = Object.fromEntries(cs.map(c => [c.code, c.n])), zShort = n => tr(SHORT[n] || n.replace(/(특별자치시|특별시|광역시)$/, '')), byZ = new Map(), byC = new Map();
+  const Z = new Map(zs.map(z => [z[0], z])), cn = Object.fromEntries(cs.map(c => [c.code, c.n])), zShort = n => tr(SHORT[n] || n.replace(/(특별자치시|특별시|광역시)$/, '')), byZ = new Map(), byC = new Map(), EM = new Map(em.map(c => [c.code, c]));
+  /* 장소가 0곳인 나라도 이름을 보이고 눌리게(12-23 대표). 이름은 기기의 나라 이름표에서 */
+  const DN = new Intl.DisplayNames([{ zh: 'zh-Hans' }[window.__lang] || window.__lang || 'ko'], { type: 'region' }); EM.forEach((c, k) => { try { cn[k] = DN.of(k) || k; } catch { cn[k] = k; } }); let ADV = null;
   X.r.forEach((r, i) => { const z = X.z[r[2]]; (byZ.get(z[0]) || byZ.set(z[0], []).get(z[0])).push(i); (byC.get(z[1]) || byC.set(z[1], []).get(z[1])).push(i); });
   const S = () => (ok ? P.d[day] || '' : ''), inA = i => { const g = GRP.find(q => q[0] === act)?.[2]; return !g || g.includes(X.a[X.r[i][3]]); };
   const cnt = L => { const s = S(), o = { g: 0, h: 0, x: 0, i: 0, s: 0, n: 0 }; for (const i of L) if (inA(i)) { o.n++; if (o[s[i]] != null) o[s[i]]++; } return o; };
   const code = c => { const n = c.g + c.h + c.x; if (!n) return 0; const g = c.g / n; return g >= .7 ? 1 : g >= .45 ? 2 : c.x >= c.h ? 4 : 3; };
   const HOME = { ko: 'KR', ja: 'JP', zh: 'TW', es: 'ES' }[window.__lang || 'ko'] || '';
   let LK = '';
-  let lv = 0, cc = '', zid = '', sel = '', shown = 20, marks = [], REG = null;
+  let lv = 0, cc = '', zid = '', sel = '', shown = 20, marks = [], REG = null, ph = 0, G = 0, hold = false, big = false; const ST = stack(), EASE = t => (t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 
   /* ---------- 지도 ---------- */
   const M = new ml.Map({ container: el, center: [118, 18], zoom: 1, minZoom: .2, maxZoom: 13, attributionControl: false, dragRotate: false, pitchWithRotate: false, localIdeographFontFamily: 'SUITv, "Apple SD Gothic Neo", sans-serif', style: { version: 8, glyphs: 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf', projection: { type: ['interpolate', ['linear'], ['zoom'], 3.6, 'vertical-perspective', 5.2, 'mercator'] }, sources: {}, layers: [{ id: 'bg', type: 'background', paint: { 'background-color': D.sea, 'background-color-transition': { duration: 500 } } }] } });
@@ -44,27 +48,35 @@ export async function mapPage(run, C, x) {
   V('c0', 'c', 'c', 'fill', { 'fill-color': D.n, 'fill-opacity': 1, 'fill-opacity-transition': fade });
   V('r0', 'r', 'r', 'fill', { 'fill-color': COL, 'fill-opacity': 1, 'fill-opacity-transition': fade });
   V('cl', 'c', 'c', 'line', { 'line-color': D.line, 'line-width': .9, 'line-opacity': 1, 'line-opacity-transition': fade });
-  V('sh', 'one', '', 'fill', { 'fill-color': '#1c2a36', 'fill-opacity': C.isDark() ? 0 : .13, 'fill-translate': [0, 7] });
-  V('r1', 'r', 'r', 'fill', { 'fill-color': COL }, NO); V('r2', 'one', '', 'fill', { 'fill-color': D.reg });
+  V('ce', 'c', 'c', 'fill', { 'fill-color': D.n }, NO);
+  V('sh', 'one', '', 'fill', { 'fill-color': '#1c2a36', 'fill-opacity': 0, 'fill-translate': [0, 7] });
+  V('r1', 'r', 'r', 'fill', { 'fill-color': COL, 'fill-opacity': 1, 'fill-opacity-transition': fade }, NO); V('r2', 'one', '', 'fill', { 'fill-color': D.reg });
   V('lt', 'lt', '', 'raster', { 'raster-opacity': .95, 'raster-saturation': -.15 }, null, { visibility: 'none' });
-  V('rl', 'r', 'r', 'line', { 'line-color': D.line, 'line-width': 1.4 }, NO); V('re', 'one', '', 'line', { 'line-color': D.edge, 'line-width': 1.1 });
-  V('pts', 'pts', '', 'circle', { 'circle-color': ['match', ['get', 'v'], 'g', PT.g, 'h', PT.h, 'x', PT.x, 'i', PT.i, PT.s], 'circle-radius': ['interpolate', ['linear'], ['zoom'], 1, ['match', ['get', 'v'], ['g', 'h', 'x', 'i'], 3, 1.9], 5, ['match', ['get', 'v'], ['g', 'h', 'x'], 5, 3.1], 10, ['match', ['get', 'v'], ['g', 'h', 'x'], 7.5, 4.7]], 'circle-stroke-color': '#fff', 'circle-stroke-width': 1.4 }, null, { 'circle-sort-key': ['match', ['get', 'v'], 'g', 5, 'h', 4, 'x', 3, 1] });
+  V('rl', 'r', 'r', 'line', { 'line-color': D.line, 'line-width': 1.4, 'line-opacity': 1, 'line-opacity-transition': fade }, NO); V('re', 'one', '', 'line', { 'line-color': D.edge, 'line-width': 1.1, 'line-opacity': 0 });
   V('ps', 'pts', '', 'circle', { 'circle-color': ['match', ['get', 'v'], 'g', PT.g, 'h', PT.h, 'x', PT.x, 'i', PT.i, PT.s], 'circle-radius': 12, 'circle-stroke-color': '#fff', 'circle-stroke-width': 3 }, ['==', ['get', 'id'], '']);
+  V('pts', 'pts', '', 'circle', { 'circle-color': ['match', ['get', 'v'], 'g', PT.g, 'h', PT.h, 'x', PT.x, 'i', PT.i, PT.s], 'circle-radius': ['interpolate', ['linear'], ['zoom'], 1, ['match', ['get', 'v'], ['g', 'h', 'x', 'i'], 3, 1.9], 5, ['match', ['get', 'v'], ['g', 'h', 'x'], 5, 3.1], 10, ['match', ['get', 'v'], ['g', 'h', 'x'], 7.5, 4.7]], 'circle-stroke-color': C.isDark() ? D.bg : '#fff', 'circle-stroke-width': 1.4 }, null, { 'circle-sort-key': ['match', ['get', 'v'], 'g', 5, 'h', 4, 'x', 3, 1] });
   V('er', 'er', '', 'circle', { 'circle-color': ['match', ['get', 't'], 'ch', '#17181a', '#fff'], 'circle-radius': 8, 'circle-stroke-color': '#D8453C', 'circle-stroke-width': 2 }); V('ert', 'er', '', 'symbol', { 'text-color': ['match', ['get', 't'], 'ch', '#fff', '#D8453C'] }, null, { 'text-field': '+', 'text-size': 19, 'text-font': ['Noto Sans Bold'], 'text-offset': [0, -.05], 'text-allow-overlap': true, 'text-ignore-placement': true });
-  V('nm', 'names', '', 'symbol', { 'text-color': D.tx, 'text-halo-color': D.halo, 'text-halo-width': 1.6 }, null, { 'text-field': ['get', 'n'], 'text-size': ['get', 'z'], 'text-font': ['Noto Sans Bold'], 'text-max-width': 7, 'symbol-sort-key': ['get', 'k'], 'text-padding': 6 });
+  V('nm', 'names', '', 'symbol', { 'text-color': D.tx, 'text-halo-color': D.halo, 'text-halo-width': 1.6, 'text-opacity': 1 }, null, { 'text-field': ['get', 'n'], 'text-size': ['get', 'z'], 'text-font': ['Noto Sans Bold'], 'text-max-width': 7, 'symbol-sort-key': ['get', 'k'], 'text-padding': 3 });
 
   /* ---------- 색·점·이름 ---------- */
-  const paint = () => { for (const [k, L] of byZ) M.setFeatureState({ source: 'r', sourceLayer: 'r', id: k }, { c: code(cnt(L)) }); };
+  const paint = () => {   // 지구본에서 종목을 고르면 나라째 칠함(12-23 대표: 회색 땅에 점만 있으니 오류로 보임)
+    const W = !lv && act ? new Map([...byC].map(([k, L]) => [k, code(cnt(L))])) : null; for (const z of X.z) M.setFeatureState({ source: 'r', sourceLayer: 'r', id: z[0] }, { c: W ? W.get(z[1]) || 0 : byZ.has(z[0]) ? code(cnt(byZ.get(z[0]))) : 0 });
+  };
   const narrow = () => act && ['stars', 'aurora', 'dive', 'surf', 'balloon'].includes(act);
-  const dots = () => { const L = lv === 2 ? byZ.get(zid) || [] : narrow() ? (lv ? byC.get(cc) || [] : X.r.keys()) : [], s = S(), f = []; for (const i of L) { const r = X.r[i]; if (r[4] != null && inA(i)) f.push(pt([r[5], r[4]], { id: r[0], i, v: s[i] || '-' })); } M.getSource('pts').setData(fc(f)); };
+  const dots = () => { const L = lv === 2 ? byZ.get(zid) || [] : lv && narrow() ? byC.get(cc) || [] : [], s = S(), f = []; for (const i of L) { const r = X.r[i]; if (r[4] != null && inA(i)) f.push(pt([r[5], r[4]], { id: r[0], i, v: s[i] || '-' })); } M.getSource('pts').setData(fc(f)); };
   const names = async () => {
-    let f = []; if (!lv) f = cs.map(c => pt([c.lon, c.lat], { n: tr(c.n), z: c.c > 700 ? 14 : 12.5, k: c.code === HOME ? -1e6 : -c.c }));
-    else if (lv === 1) { const R = await region(); if (!alive(run) || lv !== 1) return; f = (R?.features || []).filter(q => q.properties.lx != null && byZ.has(q.properties.zid)).map(q => pt([q.properties.lx, q.properties.ly], { n: zShort(Z.get(q.properties.zid)?.[2] || ''), z: 15, k: -(byZ.get(q.properties.zid)?.length || 0) })); }
+    let f = []; if (!lv) f = [...cs.map(c => pt([c.lon, c.lat], { n: tr(c.n), c: c.code, z: c.c > 700 ? 14 : 12.5, k: c.code === HOME ? -1e6 : -c.c })), ...em.map(c => pt([c.lon, c.lat], { n: cn[c.code], c: c.code, z: 12.5, k: -Math.min(60, c.a) }))];
+    else if (lv === 1 && !EM.has(cc)) { const R = await region(); if (!alive(run) || lv !== 1) return; f = (R?.features || []).filter(q => q.properties.lx != null && byZ.has(q.properties.zid)).map(q => pt([q.properties.lx, q.properties.ly], { n: zShort(Z.get(q.properties.zid)?.[2] || ''), z: 15, k: -(byZ.get(q.properties.zid)?.length || 0) })); }
     M.getSource('names').setData(fc(f)); const w = lights || C.isDark(); M.setPaintProperty('nm', 'text-color', w ? '#fff' : D.tx); M.setPaintProperty('nm', 'text-halo-color', w ? 'rgba(8,10,14,.8)' : D.halo);
   };
   const region = async () => { const k = cc; if (REG?.k !== k) REG = { k, p: J(`/data/world/regions/${k}.json`).catch(() => null) }; return REG.p; };
   const rings = f => (f.geometry?.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry?.coordinates || []).map(p => p[0]);
-  const land = async () => { let f = null; const k = zid; if (lv === 2) { const R = await region(); if (!alive(run) || k !== zid) return; f = R?.features.find(q => q.properties.zid === k); } M.getSource('one').setData(fc(f ? [f] : [])); };
+  const land = async () => { let f = null; const k = zid; if (lv === 2) { const R = await region(); if (!alive(run) || k !== zid) return; f = R?.features.find(q => q.properties.zid === k); } 
+    if (!f) return; const got = new Promise(ok => { const h = e => { if (e.sourceId === 'one' && e.isSourceLoaded && e.sourceDataType !== 'metadata') { M.off('sourcedata', h); ok(); } }; M.on('sourcedata', h); setTimeout(() => { M.off('sourcedata', h); ok(); }, 350); }); M.getSource('one').setData(fc([f])); await got; };
+  const T = (l, k, v, duration = 0, delay = 0) => { M.setPaintProperty(l, `${k}-transition`, { duration, delay }); M.setPaintProperty(l, k, v); };
+  const zcol = z => (lights ? '#14171d' : [D.n, D.g1, D.g2, D.y, D.r][code(cnt(byZ.get(z) || []))]);
+  const edge = (on, d = 0, w = 0) => { T('sh', 'fill-opacity', on && !C.isDark() ? .13 : 0, d, w); T('re', 'line-opacity', on ? 1 : 0, d, w); };
+  const ptsO = (o, d = 0, w = 0) => { T('pts', 'circle-opacity', o, d, w); T('pts', 'circle-stroke-opacity', o, d, w); };
   /* 광해: 도시 불빛 사진(NASA)을 고른 땅 모양으로 오려서 붙임. 지구본에서는 통째로 */
   const cutLight = async () => {
     const R = await region(); if (!RB || !R) return null; const turn = RB[1][0] > 180, L = R.features.filter(f => lv === 1 || f.properties.zid === zid).flatMap(rings).map(r => (turn ? r.map(p => (p[0] < 0 ? [p[0] + 360, p[1]] : p)) : r));
@@ -78,7 +90,7 @@ export async function mapPage(run, C, x) {
   };
   const light = async () => {
     const key = lights ? `${lv}:${cc}:${zid}` : ''; LK = key; M.setPaintProperty('bg', 'background-color', lv ? D.bg : lights ? '#0e1016' : D.sea); M.setLayoutProperty('lt', 'visibility', lights && !lv ? 'visible' : 'none'); if (M.getLayer('lc')) M.setLayoutProperty('lc', 'visibility', 'none');
-    M.setPaintProperty('rl', 'line-color', lights ? 'rgba(255,255,255,.35)' : D.line); M.setPaintProperty('cl', 'line-color', lights ? 'rgba(255,255,255,.28)' : D.line); M.setPaintProperty('r1', 'fill-color', lights ? DK : COL); M.setPaintProperty('r2', 'fill-color', lights ? '#14171d' : D.reg);
+    M.setPaintProperty('rl', 'line-color', lights ? 'rgba(255,255,255,.35)' : D.line); M.setPaintProperty('cl', 'line-color', lights ? 'rgba(255,255,255,.28)' : D.line); M.setPaintProperty('r1', 'fill-color', lights ? DK : COL); if (!hold) T('r2', 'fill-color', lights ? '#14171d' : D.reg, 300);
     if (!lights || !lv || !RB) return; const o = await cutLight(); if (!o || !alive(run) || LK !== key) return;
     if (M.getSource('lc')) M.getSource('lc').updateImage(o); else { M.addSource('lc', { type: 'image', ...o }); M.addLayer({ id: 'lc', type: 'raster', source: 'lc', paint: { 'raster-fade-duration': 300 } }, 'rl'); } M.setLayoutProperty('lc', 'visibility', 'visible');
   };
@@ -88,11 +100,42 @@ export async function mapPage(run, C, x) {
     M.getSource('er').setData(fc(f));
   };
 
+  /* 길(12-23 대표 '길이나오는지도는 예전 지도야??'): 옛 지도로 보내지 않고 이 지도 위에 길·물·역·이름을 얹음 */
+  const RD = [];
+  const roads = () => {
+    const on = road && lv === 2, dk = C.isDark(); $('.nmo2').hidden = !on; M.setMaxZoom(on ? 17 : 13); if (!on && !RD.length) return;
+    if (!RD.length) {
+      M.addSource('omt', { type: 'vector', url: 'https://tiles.openfreemap.org/planet' }); const c = dk ? { w: '#1d2b36', p: '#1f2a22', b: '#202327', a: '#3a3f45', m: '#4c5259', h: '#666d75', t: '#c9cdd1' } : { w: '#cfe0ea', p: '#e1ecdf', b: '#e4e7e9', a: '#fff', m: '#fff', h: '#f7e2ad', t: '#4a4f55' }, LN = { zh: 'zh-Hans' }[window.__lang] || window.__lang || 'ko', nm = ['coalesce', ['get', `name:${LN}`], ['get', 'name:en'], ['get', 'name']], w = (...z) => ['interpolate', ['exponential', 1.5], ['zoom'], ...z], cls = (...k) => ['match', ['get', 'class'], k, true, false], rl = { 'line-cap': 'round', 'line-join': 'round' };
+      const add = (id, lay, type, paint, filter, layout, minzoom) => { RD.push(id); M.addLayer({ id, source: 'omt', 'source-layer': lay, type, paint, ...(filter ? { filter } : {}), ...(layout ? { layout } : {}), ...(minzoom ? { minzoom } : {}) }, 're'); };
+      add('k-p', 'park', 'fill', { 'fill-color': c.p }); add('k-l', 'landcover', 'fill', { 'fill-color': c.p }, cls('wood', 'grass')); add('k-w', 'water', 'fill', { 'fill-color': c.w }); add('k-s', 'waterway', 'line', { 'line-color': c.w, 'line-width': w(8, .6, 14, 3) }); add('k-b', 'building', 'fill', { 'fill-color': c.b }, null, null, 14);
+      if (!dk) add('k-0', 'transportation', 'line', { 'line-color': '#c3c9ce', 'line-width': w(7, 1.2, 12, 4, 17, 22) }, cls('motorway', 'trunk', 'primary', 'secondary'), rl); if (!dk) add('k-00', 'transportation', 'line', { 'line-color': '#cdd2d6', 'line-width': w(12, 1.4, 17, 13) }, cls('tertiary', 'minor', 'service', 'path'), rl, 11.5);
+      add('k-1', 'transportation', 'line', { 'line-color': c.a, 'line-width': w(12, .8, 17, 11) }, cls('tertiary', 'minor', 'service', 'path'), rl, 11.5); add('k-2', 'transportation', 'line', { 'line-color': c.m, 'line-width': w(7, .7, 12, 2.8, 17, 19) }, cls('primary', 'secondary'), rl); add('k-3', 'transportation', 'line', { 'line-color': c.h, 'line-width': w(5, .7, 12, 3.2, 17, 20) }, cls('motorway', 'trunk'), rl); add('k-4', 'transportation', 'line', { 'line-color': c.t, 'line-width': 1, 'line-opacity': .5, 'line-dasharray': [4, 3] }, cls('rail', 'transit'), null, 10);
+      const tx = { 'text-color': c.t, 'text-halo-color': dk ? 'rgba(15,16,18,.85)' : 'rgba(255,255,255,.9)', 'text-halo-width': 1.4 }, F = ['Noto Sans Regular'];
+      add('k-5', 'transportation_name', 'symbol', tx, null, { 'symbol-placement': 'line', 'text-field': nm, 'text-size': 12, 'text-font': F }, 13); add('k-6', 'poi', 'symbol', tx, cls('railway', 'bus', 'airport'), { 'text-field': nm, 'text-size': 12, 'text-font': F, 'text-max-width': 7 }, 13); add('k-7', 'place', 'symbol', tx, cls('city', 'town', 'village', 'suburb', 'neighbourhood'), { 'text-field': nm, 'text-size': ['match', ['get', 'class'], 'city', 15, 'town', 13.5, 12], 'text-font': F, 'text-max-width': 7, 'symbol-sort-key': ['coalesce', ['get', 'rank'], 20] });
+    }
+    for (const id of RD) M.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none');
+  };
+  /* 내 위치(12-23 대표 '갑자기 미친듯이 빨려들어가고 위치도 안떠'): 점부터 찍고 그 자리로 천천히 돌림. 들어갈지는 손님이 고름 */
+  let mk = null;
+  const pin = () => { mk?.remove(); mk = null; if (!ME || (lv === 1 && ME.cc !== cc) || (lv === 2 && ME.z !== zid)) return; const e = document.createElement('div'); e.className = 'nmme'; e.setAttribute('aria-label', tr('내 위치')); mk = new ml.Marker({ element: e }).setLngLat([ME.lon, ME.lat]).addTo(M); };
+  const meCard = () => { const z = ME && Z.get(ME.z); if (!z || lv === 2) return; const n = zShort(z[2]), c2 = tr(cn[ME.cc] || ''); $('.nmk').innerHTML = `<a class="nmw" href="#/m/${ME.z}"><i></i><span><small>지금 계신 곳</small><b>${E(n)}${n !== c2 ? `<small>${E(c2)}</small>` : ''}</b></span><em>이 지역 보기</em></a>`; sizeP(); };
+  const inside = (f, x1, y1) => rings(f).some(r => { let k = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) if ((r[i][1] > y1) !== (r[j][1] > y1) && x1 < (r[j][0] - r[i][0]) * (y1 - r[i][1]) / (r[j][1] - r[i][1]) + r[i][0]) k = !k; return k; });
+  const locate = () => {
+    if (!navigator.geolocation) return C.say('이 기기에서는 위치를 쓸 수 없습니다'); const bt = $('[data-me]'); bt.classList.add('ld');
+    navigator.geolocation.getCurrentPosition(async p => {
+      const la = p.coords.latitude, lo = p.coords.longitude; let m = 1e9, z = ''; X.r.forEach(r => { if (r[4] == null) return; const k = Math.hypot(r[4] - la, (r[5] - lo) * Math.cos(la * Math.PI / 180)); if (k < m) { m = k; z = X.z[r[2]][0]; } });
+      const c2 = Z.get(z)?.[1], R = await J(`/data/world/regions/${c2}.json`).catch(() => null), f = R?.features.find(q => byZ.has(q.properties.zid) && inside(q, lo, la)); if (f) z = f.properties.zid; bt.classList.remove('ld'); if (!alive(run)) return; ME = { lat: la, lon: lo, z, cc: c2 };
+      if (lv && !((lv === 1 && cc === c2) || (lv === 2 && zid === z))) { location.hash = `#/m/${z}`; return; }
+      pin(); meCard(); if (lv === 2) { if (!M.getBounds().contains([lo, la])) M.easeTo({ center: [lo, la], offset: [0, -ph / 2], duration: C.calm() ? 0 : 900 }); return; }
+      if (!lv) M.easeTo({ center: [lo, Math.max(-50, Math.min(50, la * .8))], zoom: M.getZoom() + .35, offset: [0, -ph / 2], duration: C.calm() ? 0 : 1500, easing: EASE });
+    }, () => { bt.classList.remove('ld'); C.say('위치를 알 수 없습니다. 기기 설정에서 위치를 켜 주십시오'); }, { timeout: 12000, maximumAge: 300000 });
+  };
+
   /* ---------- 자리 잡기 ---------- */
   let RB = null; const q = (a, p) => a[Math.min(a.length - 1, Math.max(0, Math.round((a.length - 1) * p)))];
   const bounds = () => RB;
   const setB = async () => {
-    RB = null; if (lv === 1) {
+    RB = null; if (lv === 1 && EM.has(cc)) { const b = EM.get(cc).b; RB = [[b[0], b[1]], [b[2], b[3]]]; } else if (lv === 1) {
       if (FIT.includes(cc)) { const f = await J('/data/world/t/fit.json').catch(() => ({})), L = (Array.isArray(f[cc]?.[0]?.[0]) ? f[cc].flat() : f[cc]) || []; if (L.length) RB = [[Math.min(...L.map(p => p[0])), Math.min(...L.map(p => p[1]))], [Math.max(...L.map(p => p[0])), Math.max(...L.map(p => p[1]))]]; }
       if (!RB) { let L = (byC.get(cc) || []).map(i => X.r[i]).filter(r => r[4] != null), lo = L.map(r => r[5]); if (Math.max(...lo) - Math.min(...lo) > 190) lo = lo.map(v => (v < 0 ? v + 360 : v)); lo.sort((a, b) => a - b); const la = L.map(r => r[4]).sort((a, b) => a - b); RB = [[q(lo, .015), q(la, .015)], [q(lo, .985), q(la, .985)]]; const mx = Math.max(.15, (RB[1][0] - RB[0][0]) * .06), my = Math.max(.12, (RB[1][1] - RB[0][1]) * .06); RB = [[RB[0][0] - mx, RB[0][1] - my], [RB[1][0] + mx, RB[1][1] + my]]; }
     } else if (lv === 2) {
@@ -100,11 +143,18 @@ export async function mapPage(run, C, x) {
       const z = Z.get(zid)?.[11]; b ||= z; if (b) RB = [[b[0], b[1]], [b[2], b[3]]];
     }
   };
-  const pad = () => { const w = C.wide(); return { top: w ? 60 : 26, left: w ? 70 : 26, right: w ? 90 : 26, bottom: w ? 60 : 30 }; };
+  const pad = () => { const w = C.wide(); return { top: w ? 60 : 26, left: w ? 70 : 26, right: w ? 90 : 26, bottom: w ? 60 : 30 + ph }; };
+  /* 폰: 지도 칸은 그대로 두고 아래 판만 오르내림(칸 크기가 바뀌면 지도가 튐) */
+  const sizeP = first => {
+    const n = $('.nmp'), was = ph; ph = C.wide() ? 0 : lv === 2 ? Math.round(box.clientHeight * .47) : [...n.children].reduce((a, k) => a + k.offsetHeight, 1); box.style.setProperty('--ph', `${ph}px`);
+    n.style.height = ''; if (first || !was || !ph || was === ph || C.calm()) return; const o = { duration: 760, easing: 'cubic-bezier(.4,0,.15,1)' }, d = ph - was;
+    $('.nmb').animate([{ transform: `translateY(${d}px)` }, { transform: 'none' }], o); if (d > 0) return void n.animate([{ transform: `translateY(${d}px)` }, { transform: 'none' }], o);
+    const h = `${was}px`; n.style.height = h; n.animate([{ transform: 'none' }, { transform: `translateY(${-d}px)` }], o).onfinish = () => { if (n.style.height === h) n.style.height = ''; };   // 내려갈 때는 다 내려간 뒤에 줄임(밑으로 지도가 비치지 않게)
+  };
   const place = first => {
-    const dur = first || C.calm() ? 0 : 1150; M.resize();
-    if (!lv) { const w = el.clientWidth, h = el.clientHeight, R = Math.min(w, h) * (C.wide() ? .46 : .47), z = Math.log2(R * 2 * Math.PI / 512 * Math.cos(20 * Math.PI / 180) * 1.02); M.easeTo({ center: [first ? 118 : M.getCenter().lng, 20], zoom: z, duration: dur }); }
-    else if (RB) M.fitBounds(RB, { padding: pad(), duration: dur, maxZoom: 12, linear: false });
+    const dur = first || C.calm() ? 0 : 950;
+    if (!lv) { const w = el.clientWidth, h = el.clientHeight - ph, R = Math.min(w, h) * (C.wide() ? .46 : .47), z = Math.log2(R * 2 * Math.PI / 512 * Math.cos(20 * Math.PI / 180) * 1.02); M.easeTo({ center: [first ? 118 : M.getCenter().lng, 20], zoom: z, offset: [0, -ph / 2], duration: dur, easing: EASE }); }
+    else if (RB) M.fitBounds(RB, { padding: pad(), duration: dur, maxZoom: 12, linear: true, easing: EASE });
   };
 
   /* ---------- 아래(폰)·왼쪽(PC) 판 ---------- */
@@ -116,67 +166,98 @@ export async function mapPage(run, C, x) {
   const goTxt = c => (c.g ? `<b class="gt" data-noi18n>GO</b> <span>${C.NN(c.g)}곳</span>` : c.h ? `<b class="gt so2 cu">주의</b> <span>${C.NN(c.h)}곳</span>` : c.x ? `<b class="gt no" data-noi18n>NO-GO</b> <span>${C.NN(c.x)}곳</span>` : `<span class="mu">${c.i ? '실내' : '시즌 밖'}</span>`);
   const list = () => {
     const box = $('.nmr'), k = $('.nmk'); k.innerHTML = '';
+    if (lv === 1 && EM.has(cc)) { box.innerHTML = emptyC(); return; }
     if (lv < 2) {
       const L = (lv ? [...byZ].filter(([z]) => Z.get(z)?.[1] === cc).map(([z, l]) => ({ k: z, n: zShort(Z.get(z)[2]), c: cnt(l) })) : [...byC].map(([z, l]) => ({ k: z, n: tr(cn[z] || z), c: cnt(l) }))).filter(o => o.c.n).sort((a, b) => b.c.g - a.c.g || b.c.n - a.c.n);
       box.innerHTML = `<h2>${lv ? '지역 고르기' : 'GO가 많은 나라'}</h2><div class="nmg">${L.slice(0, lv ? 80 : 24).map(o => `<a href="#/m/${o.k}">${sw(code(o.c))}<b>${E(o.n)}</b><span class="c">${goTxt(o.c)}</span></a>`).join('')}</div>`; return;
     }
     const s = S(), top = new Map((rank || []).map((id, i) => [id, i])), V = { g: 0, i: 1, h: 2, x: 3, s: 4 }, L = (byZ.get(zid) || []).filter(inA).sort((a, b) => (V[s[a]] ?? 5) - (V[s[b]] ?? 5) || (top.get(X.r[a][0]) ?? 99) - (top.get(X.r[b][0]) ?? 99)), c = cnt(byZ.get(zid) || []);
     if (sel) { const p = L.map(i => C.fromIdx(X, i)).find(p => p.id === sel); if (p) k.innerHTML = C.row(p); }
-    box.innerHTML = L.length ? `<div class="hd"><h2>${c.g ? `<span>${C.DL()}</span> <b class="gt" data-noi18n>GO</b> <span>${c.g}곳</span>` : `<span>${C.DL()}</span> <span>${c.n}곳</span>`}</h2><a class="lk" href="#/go/${zid}">여행지 정보</a></div>${L.slice(0, shown).map(i => C.row(C.fromIdx(X, i), { dot: 1 })).join('')}${L.length > shown ? `<button class="bt l" data-mr>${L.length - shown}곳 더 보기</button>` : ''}` : '<p class="sub">이 종목으로 갈 만한 곳이 아직 없습니다</p>';
+    box.innerHTML = L.length ? `<div class="hd"><h2>${c.g ? `<span>${C.DL()}</span> <b class="gt" data-noi18n>GO</b> <span>${c.g}곳</span>` : `<span>${C.DL()}</span> <span>${c.n}곳</span>`}</h2><a class="lk" href="#/go/${zid}">여행지 정보</a></div>${L.slice(0, shown).map(i => C.row(C.fromIdx(X, i), { dot: 1 })).join('')}${L.length > shown ? `<button class="bt l" data-mr>${L.length - shown}곳 더 보기</button>` : ''}` : none();
     C.wire(box); C.wire(k);
   };
   let rank = null;
+  /* 장소가 0곳인 나라: 각 나라 정부가 공개한 여행경보를 그대로 */
+  const emptyC = () => {
+    const a = ADV?.c?.[cc] || {}, L = Object.keys(GOV).filter(k => a[k]), me = { ko: 'KR', ja: 'JP' }[window.__lang || 'ko'], stop = me && a[me]?.[0] === 4 && !a[me][1];
+    return `<div class="nme"><h2>${stop ? '갈 수 없는 나라입니다' : '아직 장소가 없는 나라입니다'}</h2>${L.length ? `<p>정부들이 공개한 여행경보입니다.</p><ul>${L.map(k => `<li><span>${GOV[k].n}</span><a href="${E(a[k][2] || GOV[k].src)}" target="_blank" rel="noopener"><b>${GOV[k].lv[a[k][0]]}</b>${a[k][1] ? '<small>일부 지역</small>' : ''}</a></li>`).join('')}</ul>` : ''}</div>`;
+  };
+  /* 고른 종목이 이 지역에 없을 때: 막다른 화면 대신 가장 가까운 곳 */
+  const none = () => {
+    const b = RB, c = b ? [(b[0][0] + b[1][0]) / 2, (b[0][1] + b[1][1]) / 2] : null, s = S(), km = r => Math.hypot((r[4] - c[1]) * 111, (r[5] - c[0]) * 111 * Math.cos(c[1] * Math.PI / 180));
+    const L = c ? X.r.map((r, i) => i).filter(i => inA(i) && X.r[i][4] != null && 'ghx'.includes(s[i] || '-')).map(i => [km(X.r[i]), i]).sort((m, n) => m[0] - n[0]).slice(0, 5) : [];
+    return `<div class="nme"><h2>이 지역에는 이 종목이 없습니다</h2><button class="bt l" data-a="">모든 장소 보기</button></div>${L.length ? `<div class="hd"><h2>가장 가까운 곳</h2></div>${L.map(o => C.row(C.fromIdx(X, o[1]))).join('')}` : ''}`;
+  };
   /* 대표 사진 몇 장을 지도 위에: 서로 겹치지 않게, 오늘 GO 인 곳부터 */
   const photos = async () => {
-    marks.forEach(m => m.remove()); marks = []; if (lv !== 2 || lights || er) return; const k = zid, s = S(), top = new Map((rank || []).map((id, i) => [id, i])), L = (byZ.get(zid) || []).filter(i => inA(i) && X.r[i][4] != null && (s[i] === 'g' || !ok)).sort((a, b) => (top.get(X.r[a][0]) ?? 99) - (top.get(X.r[b][0]) ?? 99)).slice(0, 26), at = [], used = new Set(), W = el.clientWidth, H = el.clientHeight;
+    marks.forEach(m => m.remove()); marks = []; if (lv !== 2 || lights || er) return; const k = zid, s = S(), top = new Map((rank || []).map((id, i) => [id, i])), L = (byZ.get(zid) || []).filter(i => inA(i) && X.r[i][4] != null && (s[i] === 'g' || !ok)).sort((a, b) => (top.get(X.r[a][0]) ?? 99) - (top.get(X.r[b][0]) ?? 99)).slice(0, 26), at = [], used = new Set(), W = el.clientWidth, H = el.clientHeight - ph;
     for (const i of L) {
       if (marks.length >= (C.wide() ? 6 : 4)) break; const r = X.r[i], q2 = M.project([r[5], r[4]]); if (q2.x < 34 || q2.x > W - 34 || q2.y < 66 || q2.y > H - 10 || at.some(a => Math.hypot(a.x - q2.x, a.y - q2.y) < 78)) continue;
       let u = ''; try { u = (await J(`/data/nh/ph/${Math.floor(i / 200)}.json?v=${C.VQ}`))[i % 200]; } catch { /* 사진 없음 */ } if (!alive(run) || zid !== k || lv !== 2) return; if (!u || used.has(u)) continue; used.add(u); at.push(q2);
-      const b = document.createElement('button'); b.type = 'button'; b.className = 'nmf'; b.setAttribute('aria-label', C.nameOf({ n: r[1] })); b.innerHTML = `<img src="${E(C.thumb(u, 330))}" alt="">`; b.onclick = e => { e.stopPropagation(); pick(r[0]); }; b.firstElementChild.onerror = () => m.remove();
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'nmf'; b.setAttribute('aria-label', C.nameOf({ n: r[1] })); b.innerHTML = `<img src="${E(C.thumb(u, 330))}" alt="">`; b.onclick = e => { e.stopPropagation(); const q = M.project([r[5], r[4]]), me = { id: r[0], x: q.x, y: q.y }; tapAt(q, [me, ...onMap().filter(o => o.id !== r[0] && Math.abs(o.x - q.x) < 25 && o.y < q.y + 8 && o.y > q.y - 60)]); }; b.firstElementChild.onerror = () => m.remove();
       const m = new ml.Marker({ element: b, anchor: 'bottom', offset: [0, -9] }).setLngLat([r[5], r[4]]).addTo(M); marks.push(m);
     }
   };
-  const pick = id => {
-    sel = id; M.setFilter('ps', ['==', ['get', 'id'], id || '']); if (!id) return list();
+  const onMap = () => (lv === 2 ? byZ.get(zid) || [] : []).filter(i => inA(i) && X.r[i][4] != null).map(i => { const r = X.r[i], q = M.project([r[5], r[4]]); return { id: r[0], x: q.x, y: q.y }; });
+  const tapAt = (pt, c) => { const o = ST.tap(pt, c); if (o) pick(o.id, o); };
+  /* 겹친 곳이 많을 때: 그 묶음만 화면에 꽉 차게 벌려 보여 줌 */
+  const spread = () => { const L = ST.all().map(id => X.r.find(r => r[0] === id)).filter(Boolean), b = new ml.LngLatBounds(); if (!L.length) return; L.forEach(r => b.extend([r[5], r[4]])); const id = sel, w = C.wide(); big = true; pick(id); M.fitBounds(b, { padding: { top: 84, left: 44, right: 64, bottom: w ? 60 : 40 + ph }, maxZoom: 13, linear: true, duration: C.calm() ? 0 : 800, easing: EASE }); M.once('moveend', photos); };
+  const pick = (id, st) => {
+    sel = id; if (!st) ST.clear(); M.setFilter('ps', ['==', ['get', 'id'], id || '']); if (!id) return list();
     const i = X.r.findIndex(r => r[0] === id); if (i < 0) return; const r = X.r[i]; if (lv !== 2) { location.hash = `#/m/${X.z[r[2]][0]}`; return; }
-    const k = $('.nmk'); k.innerHTML = C.row(C.fromIdx(X, i)); C.wire(k); $('.nmp').scrollTop = 0;
+    const k = $('.nmk'); k.innerHTML = (st?.n > 1 ? `<p class="nmn"><span>이 자리에 ${st.n}곳</span><i data-noi18n>${st.k}/${st.n}</i><button data-zi>크게 보기</button><button data-nx>다음 곳</button></p>` : big ? '<p class="nmn"><button data-zo>전체 보기</button></p>' : '') + C.row(C.fromIdx(X, i)); C.wire(k); $('.nmp').scrollTop = 0;
   };
 
   /* ---------- 단계 바꾸기 ---------- */
   const go = async (v, first) => {
-    v = v || ''; const z = Z.get(v); sel = ''; shown = 20;
-    if (z) { lv = 2; zid = z[0]; cc = z[1]; } else if (byC.has(v)) { cc = v; zid = ''; lv = 1; const L = [...byZ.keys()].filter(k => Z.get(k)?.[1] === v); if (L.length === 1) { lv = 2; zid = L[0]; } } else { lv = 0; cc = zid = ''; }
+    v = v || ''; const z = Z.get(v), was = lv, wz = zid, g = ++G, calm = first || C.calm(), still = () => alive(run) && g === G; sel = ''; shown = 20; big = false; ST.clear();
+    if (z) { lv = 2; zid = z[0]; cc = z[1]; } else if (byC.has(v) || EM.has(v)) { cc = v; zid = ''; lv = 1; const L = [...byZ.keys()].filter(k => Z.get(k)?.[1] === v); if (L.length === 1) { lv = 2; zid = L[0]; } } else { lv = 0; cc = zid = ''; }
+    if (lv === 1 && EM.has(cc) && !ADV) ADV = await advisoryData(); if (g !== G) return; box.classList.toggle('em', lv === 1 && EM.has(cc)); paint(); mk?.remove(); mk = null; if (lv !== 2) road = false; roads();
     box.dataset.lv = lv; const bk = $('.bk'), one = lv === 2 && [...byZ.keys()].filter(k => Z.get(k)?.[1] === cc).length === 1; bk.hidden = !lv; bk.href = lv === 2 && !one ? `#/m/${cc}` : '#/m';
     $('.nmt h1').innerHTML = lv === 0 ? '<span>오늘의 지도</span>' : lv === 1 ? `<span>${E(tr(cn[cc] || cc))}</span>` : `<span>${E(zShort(Z.get(zid)[2]))}</span>${zShort(Z.get(zid)[2]) !== tr(cn[cc]) ? `<small>${E(tr(cn[cc] || ''))}</small>` : ''}`;
     er = er && lv === 2; tabs(); legend(); dayBar(); menu(false); $('.nmp').scrollTop = 0;
+    if (!calm) { $('.nmt h1').animate([{ opacity: 0, transform: `translateX(${lv > was ? 14 : -14}px)` }, { opacity: 1, transform: 'none' }], { duration: 380, easing: 'ease-out' }); $('.nmr').animate([{ opacity: 0 }, { opacity: 1 }], { duration: 420, easing: 'ease-out' }); }
+    /* 움직임: 이름·점을 먼저 걷고 → 고른 땅은 제 색으로 남긴 채 둘레만 옅어지며 당겨지고 → 도착할 즈음 회색 바탕으로 바뀌며 점과 사진이 올라옴. 뒤로 갈 때는 거꾸로 */
+    marks.forEach(m => m.remove()); marks = []; M.setFilter('ps', ['==', ['get', 'id'], '']); T('nm', 'text-opacity', 0, calm ? 0 : 140); ptsO(0, calm ? 0 : 140);
+    list(); sizeP(first); hold = lv === 2 && !calm; if (hold) { T('r2', 'fill-color', zcol(zid)); edge(false); }
+    const t = v, FC = ['==', ['get', 'cc'], cc || '-']; if (lv) { M.setFilter('r1', FC); M.setFilter('rl', FC); } M.setFilter('ce', lv === 1 && EM.has(cc) ? FC : NO);
+    await Promise.all([lv === 2 ? land() : null, setB()]); if (!still()) return; if (hold) M.redraw();   // 제 색으로 한 번 그린 다음에 바꿔야 색이 이어짐
+    if (!lv || !lights) light(); else M.getLayer('lc') && M.setLayoutProperty('lc', 'visibility', 'none'); M.setLayoutProperty('lt', 'visibility', lights && !lv ? 'visible' : 'none');
     M.setPaintProperty('bg', 'background-color', lv ? D.bg : lights ? '#0e1016' : D.sea); for (const [l, p] of [['c0', 'fill-opacity'], ['r0', 'fill-opacity'], ['cl', 'line-opacity']]) M.setPaintProperty(l, p, lv ? 0 : 1);
-    const FC = ['==', ['get', 'cc'], cc || '-']; M.setFilter('r1', lv === 1 ? FC : NO); M.setFilter('rl', lv === 1 ? FC : NO); land(); M.setFilter('ps', ['==', ['get', 'id'], '']);
-    marks.forEach(m => m.remove()); marks = []; dots(); names(); if (!lv || !lights) light(); else M.getLayer('lc') && M.setLayoutProperty('lc', 'visibility', 'none'); M.setLayoutProperty('lt', 'visibility', lights && !lv ? 'visible' : 'none'); list(); const t = v; await setB(); if (!alive(run) || (lv === 2 ? zid : cc) !== (lv === 2 ? zid : t)) return; hosp(); if (lv && lights) light(); place(first);
-    if (lv === 2) { const me = zid; rank = (await J(`/data/world/zones/${cc}.json`).catch(() => [])).find(k => k.id === me)?.top || []; if (!alive(run) || zid !== me) return; list(); if (M.isMoving()) M.once('moveend', photos); else photos(); }
+    const o1 = lv === 2 || (!lv && was === 2) ? 0 : 1; T('r1', 'fill-opacity', o1, calm ? 0 : 480); T('rl', 'line-opacity', o1, calm ? 0 : o1 ? 480 : 260);
+    if (lv === 2) { hold = false; T('r2', 'fill-color', lights ? '#14171d' : D.reg, calm ? 0 : 520, calm ? 0 : 430); edge(true, calm ? 0 : 420, calm ? 0 : 520); }
+    else if (was === 2) { T('r2', 'fill-color', zcol(wz), calm ? 0 : 260); edge(false, calm ? 0 : 200); }
+    hosp(); if (lv && lights) light(); place(first);
+    const done = calm ? 0 : 950; setTimeout(async () => { if (!still()) return; dots(); pin(); await names(); if (!still()) return; ptsO(1, calm ? 0 : 320, calm ? 0 : lv === 2 ? 480 : 380); T('nm', 'text-opacity', 1, calm ? 0 : 320, calm ? 0 : 820); }, calm ? 0 : 160);
+    if (lv !== 2) setTimeout(() => { if (!still()) return; M.getSource('one').setData(fc([])); if (!lv) { M.setFilter('r1', NO); M.setFilter('rl', NO); T('r1', 'fill-opacity', 1); T('rl', 'line-opacity', 1); } }, done + 60);
+    if (lv === 2) { const me = zid; rank = (await J(`/data/world/zones/${cc}.json`).catch(() => [])).find(k => k.id === me)?.top || []; if (!alive(run) || !still()) return; list(); if (M.isMoving()) M.once('moveend', photos); else photos(); }
   };
   const tabs = () => { ROOT.querySelectorAll('.nma button').forEach(b => b.classList.toggle('on', b.dataset.a === act)); };
   const redo = () => { paint(); dots(); legend(); dayBar(); list(); photos(); };
   const menu = o => {
     const y = $('.nmy'); y.hidden = !o; if (!o) return; const on = '<i class="ph ph-check"></i>';
-    y.innerHTML = `<button data-l="v"><span>${I('sun')}판정 색</span>${lights ? '' : on}</button><button data-l="l"><span>${I('lightbulb')}광해 지도</span>${lights ? on : ''}</button><button data-l="e"${lv === 2 ? '' : ' class="off"'}><span>${I('first-aid')}응급실</span>${er ? on : ''}</button><a href="${lv === 2 ? `#/map/z/${zid}` : '#/map'}"><span>${I('map-trifold')}길이 나오는 지도</span></a><p data-noi18n>© OpenStreetMap · geoBoundaries · NASA GIBS</p>`;
+    y.innerHTML = `<button data-l="v"><span>${I('sun')}판정 색</span>${lights ? '' : on}</button><button data-l="l"><span>${I('lightbulb')}광해 지도</span>${lights ? on : ''}</button><button data-l="e"${lv === 2 ? '' : ' class="off"'}><span>${I('first-aid')}응급실</span>${er ? on : ''}</button><button data-l="r"${lv === 2 ? '' : ' class="off"'}><span>${I('map-trifold')}길과 역</span>${road ? on : ''}</button><p data-noi18n>© OpenStreetMap · geoBoundaries · NASA GIBS</p>`;
   };
   ROOT.querySelector('.nmx').addEventListener('click', e => {
     const b = e.target.closest('button,a'); if (!b) return; const d = b.dataset;
     if (d.a != null) { act = d.a; lights = ['stars', 'aurora'].includes(act); tabs(); light(); names(); redo(); b.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); }
-    else if (d.dd) { day = d.dd; C.setDay(day); redo(); } else if ('mr' in d) { shown += 30; list(); } else if (b.classList.contains('sc')) C.search();
+    else if (d.dd) { day = d.dd; C.setDay(day); redo(); } else if ('mr' in d) { shown += 30; list(); } else if ('nx' in d) { const o = ST.next(); if (o) pick(o.id, o); } else if ('zi' in d) spread(); else if ('zo' in d) { big = false; pick(sel); place(); M.once('moveend', photos); } else if (b.classList.contains('sc')) C.search();
     else if ('ly' in d) menu($('.nmy').hidden);
-    else if (d.l) { if (d.l === 'e') { if (lv !== 2) return C.say('지역을 고르시면 응급실을 보여 드립니다'); er = !er; hosp(); legend(); photos(); } else { lights = d.l === 'l'; light(); names(); legend(); photos(); } menu(false); }
-    else if ('me' in d) { if (!navigator.geolocation) return C.say('이 기기에서는 위치를 쓸 수 없습니다'); navigator.geolocation.getCurrentPosition(p => { let m = 1e9, z = ''; X.r.forEach(r => { if (r[4] == null) return; const k = Math.hypot(r[4] - p.coords.latitude, (r[5] - p.coords.longitude) * Math.cos(p.coords.latitude * Math.PI / 180)); if (k < m) { m = k; z = X.z[r[2]][0]; } }); if (z) location.hash = `#/m/${z}`; }, () => C.say('위치를 알 수 없습니다. 기기 설정에서 위치를 켜 주십시오')); }
+    else if (d.l) { if (d.l === 'e') { if (lv !== 2) return C.say('지역을 고르시면 응급실을 보여 드립니다'); er = !er; hosp(); legend(); photos(); } else if (d.l === 'r') { if (lv !== 2) return C.say('지역을 고르시면 길을 보여 드립니다'); road = !road; roads(); } else { lights = d.l === 'l'; light(); names(); legend(); photos(); } menu(false); }
+    else if ('me' in d) locate(); else if ('thm' in d) { KEEP = true; window.__nextTheme?.(); }
   });
   const near = (p, L, w) => M.queryRenderedFeatures([[p.x - w, p.y - w], [p.x + w, p.y + w]], { layers: L });
   M.on('click', e => {
     menu(false); const h = near(e.point, ['er'], 12)[0]; if (h) { const q3 = h.properties; new ml.Popup({ closeButton: false, className: 'nmo', maxWidth: '260px' }).setLngLat(h.geometry.coordinates).setHTML(`<b>${E(q3.n)}</b><span>${q3.t === 'ch' ? '감압챔버' : q3.t === 'er' ? '응급실' : '병원'}</span>${q3.tel ? `<a href="tel:${E(String(q3.tel).split(/[;,/]/)[0].replace(/[^0-9+]/g, ''))}" data-noi18n>${E(String(q3.tel).split(';')[0])}</a>` : ''}`).addTo(M); return; }
-    const d = near(e.point, ['pts'], lv === 2 ? 14 : 9)[0]; if (d) return pick(d.properties.id); if (lv === 2) return sel ? pick('') : null;
+    if (lv === 2) { const c = nearPts(onMap(), e.point, 16); return c.length ? tapAt(e.point, c) : sel ? pick('') : null; }
+    const d = near(e.point, ['pts'], 9)[0]; if (d) return pick(d.properties.id);
     if (lv === 1) { const f = near(e.point, ['r1'], 0)[0] || near(e.point, ['r1'], 14)[0]; if (f && byZ.has(f.properties.zid)) location.hash = `#/m/${f.properties.zid}`; return; }
-    const f = near(e.point, ['r0'], 0)[0] || near(e.point, ['r0'], 12)[0] || near(e.point, ['c0'], 6)[0]; if (f && byC.has(f.properties.cc)) location.hash = `#/m/${f.properties.cc}`; else if (f) C.say('이 나라는 아직 넣은 장소가 없습니다');
+    const t = near(e.point, ['nm'], 4)[0]; if (t?.properties.c) { location.hash = `#/m/${t.properties.c}`; return; }   // 이름을 눌러도 들어감(작은 섬나라)
+    const f = near(e.point, ['c0'], 0)[0] || near(e.point, ['r0'], 12)[0] || near(e.point, ['c0'], 6)[0]; if (f) location.hash = `#/m/${f.properties.cc}`;
   });
-  M.on('mousemove', e => { M.getCanvas().style.cursor = near(e.point, lv === 2 ? ['pts', 'er'] : lv ? ['r1', 'pts'] : ['r0', 'pts'], 2).length ? 'pointer' : ''; });
+  M.on('dragstart', () => ST.clear()); M.on('zoomstart', () => ST.clear());
+  M.on('mousemove', e => { M.getCanvas().style.cursor = near(e.point, lv === 2 ? ['pts', 'er'] : lv ? ['r1', 'pts'] : ['c0', 'pts'], 2).length ? 'pointer' : ''; });
   ROOT.querySelector('.nmr').addEventListener('mouseover', e => { const r = e.target.closest('.rw[data-pt]'); if (r && C.wide()) M.setFilter('ps', ['==', ['get', 'id'], r.dataset.pt]); });
-  let rs = 0; new ResizeObserver(() => { clearTimeout(rs); rs = setTimeout(() => { if (alive(run)) { M.resize(); place(true); } }, 180); }).observe(el);
+  let rs = 0, sz = `${el.clientWidth},${el.clientHeight}`; new ResizeObserver(() => { const n = `${el.clientWidth},${el.clientHeight}`; if (n === sz) return; clearTimeout(rs); rs = setTimeout(() => { if (!alive(run)) return; sz = n; const f = () => { if (!alive(run)) return; M.resize(); sizeP(true); place(true); photos(); }; M.isMoving() ? M.once('moveend', f) : f(); }, 180); }).observe(el);
   box.__go = v => go(v); paint(); await go(x, true); box.classList.add('rd');
 }

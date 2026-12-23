@@ -1,9 +1,9 @@
 // 계정·설정(12-11): 구글 로그인 · 닉네임 · 여권 국가 · 기본 실력 · 내 알림 · 이 기기 알림 · 로그아웃 · 계정 삭제.
 // 로그인은 선택이다. 안 해도 모든 판정·안전 정보는 그대로 쓴다(설정은 이 기기에만 저장).
 // 로그인하면 찜 목록·여권 국가·실력 기준을 계정에 저장해 다른 기기에서도 같게 보이고, '갈 만해지면 알림'을 걸 수 있다.
-import { passport, openPassport } from './advisory.js?v=20261223181516';
-import { SKILLS, skillOf, setSkill } from '../engine/skill.js?v=20261223181516';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261223181516';
+import { passport, openPassport } from './advisory.js?v=20261223193302';
+import { SKILLS, skillOf, setSkill } from '../engine/skill.js?v=20261223193302';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261223193302';
 
 const T = s => (window.__tr || (x => x))(s);   // 확인 창·알림 창 글도 고른 언어로
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -77,7 +77,7 @@ export async function googleButton(box, { onDone } = {}) {
     await me(true); await syncPrefs(true); onDone?.(j);
   } });
   const dark = document.documentElement.dataset.theme === 'dark' || (document.documentElement.dataset.theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
-  id.renderButton(box, { theme: dark ? 'filled_black' : 'outline', size: 'large', shape: 'pill', text: 'continue_with', locale: gLang(), width: Math.min(320, box.clientWidth || 320) });
+  id.renderButton(box, { theme: dark ? 'filled_black' : 'outline', size: 'large', shape: 'rectangular', text: 'continue_with', locale: gLang(), width: Math.min(320, box.clientWidth || 320) });
   return true;
 }
 
@@ -184,7 +184,7 @@ async function paintAlerts(box, icon) {   // 알림 목록·기준은 알림 창
   const { alerts = [], max = 20 } = await myAlerts(true);
   box.innerHTML = `<p class="ac-sub">${alerts.length ? `걸어 둔 곳 ${alerts.length}/${max} · 베타 기간에는 ${max}곳까지 무료입니다.` : '아직 걸어 둔 알림이 없습니다. 장소 카드의 종 단추를 누르면 받을 판정·기간을 정해 걸 수 있습니다.'}</p>
     <button type="button" class="ac-open-al" data-openal>${icon('bell')}<span>알림 창 열기</span><small>받은 알림 · 걸어 둔 곳 · 받는 시간 · 주말 브리핑</small></button>`;
-  box.querySelector('[data-openal]').onclick = () => import('./alerts.js?v=20261223181516').then(m => m.openPanel(alerts.length ? 'places' : 'inbox'));
+  box.querySelector('[data-openal]').onclick = () => import('./alerts.js?v=20261223193302').then(m => m.openPanel(alerts.length ? 'places' : 'inbox'));
 }
 
 // ---------- 내 활동(12-11): 내 후기·글 / 좋아요 누른 장소 ----------
@@ -217,20 +217,22 @@ export async function renderMyActivity(main, { icon, tab = 'posts', placeById = 
 export function openLoginModal({ icon, reason = '', onDone } = {}) {
   document.querySelector('.login-pop')?.remove();
   const el = document.createElement('div'); el.className = 'login-pop'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', '로그인');
-  el.innerHTML = `<div class="login-card"><button type="button" class="login-x" aria-label="닫기">${icon('x')}</button>
-    <h3>GONOGO 로그인</h3>
-    <p>${esc(reason || '로그인하면 찜 목록과 설정이 기기를 바꿔도 남고, 갈 만해지면 알림을 받을 수 있습니다.')}</p>
+  el.innerHTML = `<div class="login-card"><div class="login-ph"><img src="/img/nh/w580ef01e.jpg" alt=""><button type="button" class="login-x" aria-label="닫기">${icon('x')}</button><span><b>오늘의 카파도키아 열기구</b><small data-noi18n>John Cameron · Unsplash</small></span><em hidden></em></div>
+    <div class="login-tx"><h3>${reason ? '로그인이 필요합니다' : '여행이 어디서나 이어집니다'}</h3>
+    <p>${esc(reason || '좋아요와 배낭, 내 여행이 기기를 바꿔도 남고 판정이 바뀌면 알림을 받습니다.')}</p>
     <div class="ac-google login-g"></div>
-    <small>로그인하지 않아도 판정·안전 정보는 모두 볼 수 있습니다. 이메일은 다른 사람에게 보이지 않습니다.</small></div>`;
+    <small>로그인하지 않아도 판정과 안전 정보는 모두 볼 수 있습니다. 이메일은 다른 사람에게 보이지 않습니다.</small></div></div>`;
   const close = () => { el.remove(); removeEventListener('keydown', onKey); };
   const onKey = e => { if (e.key === 'Escape') close(); };
   addEventListener('keydown', onKey);
   el.onclick = e => { if (e.target === el) close(); };
   el.querySelector('.login-x').onclick = close;
   document.body.append(el);
+  /* 사진의 판정은 지어내지 않고 오늘 진짜 판정(없으면 안 보임) */
+  window.__gonogoJudge?.('w580ef01e', '', undefined, 1).then(r => { const l = r?.days?.[0]?.level, e = el.querySelector('.login-ph em'); if (l == null || !e) return; e.textContent = l < 2 ? 'GO' : l === 2 ? T('주의') : 'NO-GO'; e.style.borderColor = l < 2 ? '#45B872' : l === 2 ? '#F2B038' : '#E5645B'; e.hidden = false; }).catch(() => {});
   // 처음 로그인(닉네임 없음)이면 닫지 않고 '닉네임 정하기' 단계로(12-13 사용자). 추천 이름을 미리 채워 '시작하기'만 눌러도 된다
   const askNick = j => new Promise(res => {
-    const card = el.querySelector('.login-card'), sug = `${T('탐험가')}${Math.floor(1000 + Math.random() * 9000)}`;
+    const card = el.querySelector('.login-tx'), sug = `${T('탐험가')}${Math.floor(1000 + Math.random() * 9000)}`;
     card.innerHTML = `<h3>${esc(T('닉네임 정하기'))}</h3><p>${esc(T('글·후기에 이 이름이 표시됩니다. 나중에 설정에서 바꿀 수 있습니다.'))}</p>
       <form class="login-nick"><input name="nick" maxlength="20" required value="${esc(sug)}" aria-label="닉네임" autocomplete="nickname"><button class="tg-btn primary" type="submit">${esc(T('시작하기'))}</button></form>
       <p class="ac-msg" role="status"></p><button type="button" class="linkish login-skip">${esc(T('나중에 정하기'))}</button>`;

@@ -22,7 +22,7 @@ export async function onRequestPost({ request, env }) {
   const u = await userOf(request, env); if (!u) return bad('로그인이 필요합니다', 401);
   await ensureAlertDb(env);
   const b = await request.json().catch(() => ({}));
-  const place = clean(b.place, 80), act = ACTS.includes(b.act) ? b.act : null;
+  const place = clean(b.place, 80), act = ACTS.includes(b.act) || (/^w[0-9a-f]{8}$/.test(place) && /^[a-z]{2,20}$/.test(b.act || '')) ? b.act : null;   // 새 장소는 구경·스노클링 등 종목이 더 많음(12-23)
   if (!place || place.startsWith('pt:') || !act) return bad('장소와 종목을 확인해 주세요');
   let lv = [...new Set((Array.isArray(b.lv) ? b.lv : [0, 1]).map(Number).filter(x => [0, 1, 2, 3].includes(x)))].sort();
   if (!lv.length) return bad('알림 받을 단계를 하나 이상 골라 주세요');

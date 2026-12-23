@@ -38,14 +38,14 @@ const cells = new Map(); X.r.forEach((r, i) => { if (r[4] == null) return; const
 const CODE = v => (v.shut ? 'c' : v.season ? 's' : v.kind === 'indoor' ? 'i' : { 적기: 'g', 가능: 'g', 주의: 'h', 불가: 'x' }[v.level] || '-');
 // 첫 화면 창문 39곳: 판정 결과를 통째로(이유·숫자까지) → pre/win.json → /api/pre?win=1. 화면은 예보를 안 기다리고 바로 그림
 const W = JSON.parse(rd(path.join(SITE, 'data/nh/win.json'))), wd = Object.fromEntries(days.map(d => [d, {}]));
-await Promise.all(Object.entries(W.win).map(async ([id, w]) => { for (const d of days) { try { const r = await judgePlace({ id, ...w, zn: w.c }, d, w.zid); if (r && !r.shut && (r.season || !r.nodata) && (r.level || r.season || r.kind === 'indoor')) wd[d][id] = { season: r.season, kind: r.kind === 'indoor' ? 'indoor' : undefined, level: r.level, text: r.text, why: r.why, facts: r.facts, clim: r.clim }; } catch { /* 화면이 그 자리에서 판정 */ } } }));
+await Promise.all(Object.entries(W.win).map(async ([id, w]) => { for (const d of days) { try { const r = await judgePlace({ id, ...w, zn: w.c }, d, w.zid); if (r && !r.shut && (r.season || !r.nodata) && (r.level || r.season || r.kind === 'indoor')) wd[d][id] = { season: r.season, kind: r.kind === 'indoor' ? 'indoor' : undefined, level: r.level, text: r.text, why: r.why, facts: r.facts, clim: r.clim, split: r.split }; } catch { /* 화면이 그 자리에서 판정 */ } } }));
 fs.mkdirSync(path.join(OUT, 'pre'), { recursive: true }); fs.writeFileSync(path.join(OUT, 'pre', 'win.json'), JSON.stringify({ made: Date.now(), d: wd })); console.log('창문', Object.values(wd).map(o => Object.keys(o).length).join(' '));
 if (process.env.PRE_WIN) process.exit(0);
 const t0 = Date.now(), Q = process.env.PRE_LIMIT ? [...cells].slice(0, +process.env.PRE_LIMIT) : [...cells]; let done = 0;
 await Promise.all(Array.from({ length: CON }, async () => {
   for (;;) {
     const c = Q.pop(); if (!c) return; const [la, lo] = c[0].split(',').map(Number);
-    for (const i of c[1]) { const r = X.r[i], m = r[6] & 4095, a = X.a[r[3]]; if (a === 'museum' || r[6] & 4096) { for (const d of days) res[d][i] = 'i'; continue; } const p = { id: r[0], n: r[1], a, lat: la, lon: lo, zid: X.z[r[2]][0], m: m ? Array.from({ length: 12 }, (_, k) => k + 1).filter(k => m & (1 << (k - 1))) : [], wa: r[6] & 4096 ? '실내' : '', cx: X.cx?.[i] };
+    for (const i of c[1]) { const r = X.r[i], m = r[6] & 4095, a = X.a[r[3]]; if (a === 'museum' || r[6] & 4096) { for (const d of days) res[d][i] = 'i'; continue; } const p = { _one: 1, id: r[0], n: r[1], a, lat: la, lon: lo, zid: X.z[r[2]][0], m: m ? Array.from({ length: 12 }, (_, k) => k + 1).filter(k => m & (1 << (k - 1))) : [], wa: r[6] & 4096 ? '실내' : '', cx: X.cx?.[i] };
       for (const d of days) { try { res[d][i] = CODE(await judgePlace(p, d, p.zid)); } catch { bad++; } } }
     if (++done % 200 === 0) dropFc();
     if (done % 1000 === 0) console.log(done, '/', cells.size, '묶음', api, '번 받음 실패', bad, Math.round((Date.now() - t0) / 1000) + '초');
