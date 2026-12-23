@@ -15,8 +15,8 @@ export async function climOf(id, act) {
   const key = await climKey(id);
   if (key.startsWith('z-')) {   // 지역 기록: 종목마다 반달 24칸이 a[종목].b 에 있음
     const z = await zoneClim(key); if (!z) return null;
-    for (const k of [act.id, ...(act.matchActs || [])]) if (z.a?.[k]?.b) return { bins: z.a[k].b, wave: false, src: z.src, zone: 1 };
-    return null;
+    for (const k of [act.id, ...(act.matchActs || [])]) if (z.a?.[k]?.b) return { bins: z.a[k].b, fail: z.a[k].fail, m: z.m, wave: false, src: z.src, zone: 1 };
+    const s = z.a?.sightsee; return s?.b ? { bins: s.b, fail: s.fail, m: z.m, wave: false, src: z.src, zone: 1, base: 1 } : null;   // 체험처럼 따로 기록이 없는 종목은 야외 구경 기록(목록 판정과 같음, 12-24)
   }
   const c = (await loadClimate())[key]; if (!c) return null;
   const ids = [act.id, ...(act.matchActs || [])];
@@ -93,6 +93,20 @@ export function wireSeason(root, c, id) {
   if (!root || !c) return;
   const M = months(c.bins), say = root.querySelector('.ms-say');
   root.querySelectorAll('.ms [data-m]').forEach(bt => bt.onclick = e => { e.stopPropagation(); const m = +bt.dataset.m, v = M[m]; root.querySelectorAll('.ms .sel').forEach(x => x.classList.remove('sel')); bt.classList.add('sel'); sstOf(id).then(T => { if (say) say.innerHTML = monthSay(m, v, T?.[m]); }); });
+}
+
+/* 장소 화면 '언제 가면 좋은가요'(12-24 대표 '한 포인트 들어가면 달별 %가 안 나와'): 여행지 화면과 같은 달별 막대 + 누른 달 설명 */
+const WHYM = { rain: '비가 많이 오는 날이 잦습니다', wind: '바람이 센 날이 많습니다', gust: '돌풍이 부는 날이 많습니다', wave: '파도가 높은 날이 많습니다', cloud: '구름이 많은 날이 많습니다', heat: '한낮 기온이 35°C를 넘는 날이 많습니다', cold: '한낮에도 몹시 추운 날이 많습니다' };
+export function yearHtml(c, S = null, href = '') {
+  if (!c) return ''; const M = months(c.bins), t = getTrip(), now = (t ? +t.from.slice(5, 7) : new Date().getMonth() + 1) - 1;
+  return `<div class="yb" role="group" aria-label="달마다 갈 만했던 날 비율">${M.map((v, m) => `<button type="button" data-m="${m}" class="${v >= 70 ? 'g' : ''}${m === now ? ' on' : ''}" aria-pressed="${m === now}" aria-label="${m + 1}월 ${v ?? '-'}%"><em data-noi18n>${v ?? '-'}</em><i style="height:${Math.max(2, Math.round((v || 0) * .9))}px"></i><span data-noi18n>${m + 1}</span></button>`).join('')}</div><p class="yb-s" aria-live="polite"></p>
+    <p class="t-small">${c.wave ? '지난 5년 가운데 갈 만했던 날의 비율입니다. 초록은 70% 이상입니다' : '지난 5년 가운데 갈 만했던 날의 비율입니다. 초록은 70% 이상이고, 파도는 넣지 않았습니다'}</p>${c.base ? '<p class="t-small">이 체험만의 기록은 아직 없어 야외에서 다니기 좋았던 날로 계산했습니다</p>' : ''}${S ? `<p class="t-small">시즌은 ${seasonText(S)}입니다</p>` : ''}${href ? `<a class="yb-m" href="${href}">해마다의 기록까지 보기</a>` : ''}`;
+}
+export function wireYear(root, c) {
+  const M = months(c.bins), s = root.querySelector('.yb-s'), B = [...root.querySelectorAll('.yb button')]; if (!s) return;
+  const say = m => { const v = M[m], f = c.fail && v != null && v < 70 && Object.entries(c.fail).map(([k, a]) => [k, (a[m * 2] || 0) + (a[m * 2 + 1] || 0)]).sort((a, b) => b[1] - a[1])[0], w = f && f[1] ? WHYM[f[0]] : '', q = c.m?.tmax?.[m];
+    s.innerHTML = `<b>${m + 1}월은 ${v ?? '-'}%입니다</b>${w ? ` <span>${w}</span>` : ''}${q != null ? ` <span>낮 기온은 평균 ${Math.round(q)}°C이고, 비 오는 날은 한 달에 ${Math.round(c.m.rainDays[m])}일입니다</span>` : ''}`; B.forEach((b, i) => { b.classList.toggle('on', i === m); b.setAttribute('aria-pressed', i === m); }); };
+  B.forEach((b, i) => { b.onclick = () => say(i); }); say(Math.max(0, B.findIndex(b => b.classList.contains('on'))));
 }
 
 // 반달 칸 이름: 0 → '1월 초'(1~15일), 1 → '1월 말'(16일~)

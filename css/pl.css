@@ -195,3 +195,7 @@ html body.mp-on .s5p .we-rail .card{border-radius:8px}
 .sk-on #tg .s5tg-dot{display:none}.sk-on .s5tg-pbr:has(small:only-child:empty){display:none}
 /* 지도에서 아래 막대에 검은 줄·금색 줄이 겹치던 것 */
 body:is(.sk-on,.mp-on,.pl-on) .tabbar a.on::before{display:none!important}
+
+/* 12-24 장소 화면 달별 막대(여행지 화면과 같은 모양) */
+.a7 .yb{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;align-items:end;min-height:142px}.a7 .yb button{all:unset;cursor:pointer;display:grid;justify-items:stretch;align-content:end;gap:4px;text-align:center;font-size:14px;color:var(--fg-3);padding:4px 0;border-radius:6px}.a7 .yb em{font-style:normal;font-size:13px}.a7 .yb i{border-radius:3px 3px 0 0;background:var(--line-strong)}.a7 .yb .g i{background:var(--go)}.a7 .yb .on{color:var(--fg);font-weight:700}.a7 .yb button:focus-visible{outline:2px solid var(--fg)}
+.a7 .yb-s{margin:14px 0 8px;font-size:16px;line-height:1.55;word-break:keep-all}.a7 .yb-s>*{display:block}.a7 .yb-s b{font-weight:680}.a7 .yb-m{display:inline-block;padding:10px 0;font-size:15px;font-weight:600;color:var(--fg)}.a7 .trip-slot{min-height:230px}
