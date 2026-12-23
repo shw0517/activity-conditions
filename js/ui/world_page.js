@@ -1,7 +1,7 @@
 // 장소 페이지(12-20 대표 '장소 페이지도 만들어', 탭 = 소개 · 날씨 판정 · 가는 법). 카드의 '자세히 보기'로 열림, 지도 위에 덮어 뜨고 뒤로 가기·ESC·‹ 로 닫힘.
 // 주소 #/map/w/<장소id> — 뒤로 가기로 카드로 돌아감.
-import { thumb, KIND_COLOR } from './map.js?v=20261223114752';
-import * as W from './world_judge.js?v=20261223114752';
+import { thumb, KIND_COLOR } from './map.js?v=20261223130301';
+import * as W from './world_judge.js?v=20261223130301';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const KN = { water: '물', sky: '하늘', land: '산·땅', scene: '장면', sight: '명소' };
@@ -76,7 +76,7 @@ ${facts.length ? `<h2>이야기</h2><ul class="fx">${facts.filter(x => x.f && x.
 ${p.ac?.st === 'closed' ? `<p class="note">지금 갈 수 없습니다. ${esc(p.ac.why || '')}</p>` : ''}</section>`;
 
   // ── 판정 한 줄(맨 위, 누구에게나)
-  W.judgePlace(p).then(j => { const b = pg.querySelector('[data-j]'); if (!b || !j) return; b.innerHTML = `${j.level ? `<b class="lvb" style="background:${W.LV_COLOR[j.level]}">${j.level}</b>` : ''}<b class="t">${esc(W.dateLabel(j.date))} ${esc(j.text)}</b>${j.facts ? `<small>${esc(j.facts)}${j.why ? ` · ${esc(j.why)}` : ''}</small>` : ''}`; }).catch(() => {});
+  W.judgePlace(p).then(j => { const b = pg.querySelector('[data-j]'); if (!b || !j) return; b.innerHTML = `${j.level ? `<b class="lvb" style="background:${W.LV_COLOR[j.level]}">${W.GW[j.level]}</b>` : ''}<b class="t">${esc(W.dateLabel(j.date))} ${esc(j.text)}</b>${j.facts ? `<small>${esc(j.facts)}${j.why ? ` · ${esc(j.why)}` : ''}</small>` : ''}`; }).catch(() => {});
 
   // ── 날씨 판정: 16일 띠(날짜마다 판정) + 고른 날 시간별
   let wDone = false;
@@ -94,7 +94,7 @@ ${p.ac?.st === 'closed' ? `<p class="note">지금 갈 수 없습니다. ${esc(p.
       const j = js[days.indexOf(sel)];
       box.innerHTML = `<section><h2>날짜별 판정 <span class="src">7일 시간별 예보 · 8~16일 경향 · 그 뒤 지난 5년 기록</span></h2>
 <div class="days">${days.map((d, k) => `<button type="button" data-d="${d}" class="${d === sel ? 'sel' : ''}"><b>${esc(W.dateLabel(d))}</b>${js[k]?.level ? `<i style="background:${W.LV_COLOR[js[k].level]}">${js[k].level}</i>` : '<i style="background:#9aa0a6">-</i>'}</button>`).join('')}</div>
-${j ? `<h2>${esc(W.dateLabel(sel))} ${j.level ? `<b class="lvb" style="background:${W.LV_COLOR[j.level]}">${j.level}</b>` : ''}</h2><p style="margin:0 0 10px">${esc(j.text)}${j.why ? ` <span class="src">${esc(j.why)}</span>` : ''}</p>` : ''}
+${j ? `<h2>${esc(W.dateLabel(sel))} ${j.level ? `<b class="lvb" style="background:${W.LV_COLOR[j.level]}">${W.GW[j.level]}</b>` : ''}</h2><p style="margin:0 0 10px">${esc(j.text)}${j.why ? ` <span class="src">${esc(j.why)}</span>` : ''}</p>` : ''}
 <table><thead><tr><th>시각</th><th>체감</th><th>비</th><th>바람</th><th>구름(낮은 층)</th><th>시야</th></tr></thead><tbody>${i.map(([t, k]) => `<tr><td>${t.slice(11, 16)}</td><td>${Math.round(fc.hourly.apparent_temperature[k])}°C</td><td>${fc.hourly.precipitation_probability[k]}%</td><td>${fc.hourly.wind_speed_10m[k].toFixed(0)}m/s</td><td>${fc.hourly.cloud_cover_low[k]}%</td><td>${Math.round(fc.hourly.visibility[k] / 1000)}km</td></tr>`).join('')}</tbody></table>
 ${ctx.onJudge ? `<button type="button" class="old">${esc(ctx.onJudge.label)} 판정 자세히 (파도·시야·바람 기준) ›</button>` : ''}
 <p class="note">판정 기준: 비·천둥·체감 온도·바람은 기상청 특보 기준, 장소 종류별 기준(일몰 구름·전망 시야·폭포 최근 비 등)은 GONOGO 기준표. 예보: ECMWF·DWD ICON·NOAA GFS(GONOGO 서버 처리), 한국은 기상청 단기예보 포함.</p></section>`;

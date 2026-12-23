@@ -244,7 +244,7 @@ export function wireSlides(root, m) {
 /* ---------- 휴대폰 카메라 QR(PC). 주소는 그 장소 자세히 + 하늘 보기 카메라 바로 열기 ---------- */
 export const arUrl = (pid, aid) => `${location.origin}${(location.pathname.match(/^\/(en|ja|zh|es)(?=\/|$)/) || [''])[0]}/#/detail/${encodeURIComponent(pid)}/${aid}?sky=ar`;
 let qrLib;
-const loadQr = () => (qrLib ||= new Promise((ok, fail) => { if (window.qrcode) return ok(window.qrcode); const s = document.createElement('script'); s.src = '/vendor/qrcode/qrcode.js?v=1'; s.onload = () => ok(window.qrcode); s.onerror = () => fail(new Error('QR')); document.head.appendChild(s); }));
+export const loadQr = () => (qrLib ||= new Promise((ok, fail) => { if (window.qrcode) return ok(window.qrcode); const s = document.createElement('script'); s.src = '/vendor/qrcode/qrcode.js?v=1'; s.onload = () => ok(window.qrcode); s.onerror = () => fail(new Error('QR')); document.head.appendChild(s); }));
 export async function drawQr(box, text) {
   try {
     const q = (await loadQr())(0, 'M'); q.addData(text); q.make();

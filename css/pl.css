@@ -137,3 +137,61 @@ body.pl-on :is(.a7,.a7h,.a7bar){letter-spacing:-.012em}
 
 /* 12-23 다른 언어에서 판정 옆 설명이 길면 카드 밖으로 나가지 않고 옆에서 두 줄로 */
 .a7 .vd-w{gap:4px 14px}.a7 .vd-w>.t-sub{white-space:normal;min-width:0;flex:0 1 auto;text-align:right;margin-left:auto}
+
+/* ═══ 나머지 화면 공통 겉모양 (2026-12-23, 대표 '옛디자인이 물씬 나오는 페이지들'·'내 장소도 일단 디자인은 맞춰') ═══
+   body.sk-on = 새 화면(nh)·장소 화면(pl)·지도가 아닌 모든 화면. 새 화면과 같은 글꼴·흰 바탕·얇은 선·모서리 8, 상자와 그림자는 걷음. 내용과 순서는 그대로 */
+body.sk-on,body.mp-on{--bg:#fff;--surface:#fff;--surface-2:#f3f4f5;--card:#fff;--cell:#f3f4f5;--sunk:#f3f4f5;--line:#e3e5e7;--line2:#d5d8db;--line-strong:#d5d8db;--fg:#17181a;--fg-2:#3f4347;--fg-3:#63676c;--accent:#17181a;--accent-soft:#f3f4f5;--on-accent:#fff;
+--ok:#237f48;--fair:#237f48;--warn:#96610a;--bad:#c23a32;--r-card:8px;--r-ctl:8px;--rp:8px;--rb:8px;--font:SUITv,"Pretendard Variable",Pretendard,-apple-system,system-ui,sans-serif;font-family:var(--font);letter-spacing:-.012em}
+body.sk-on{--shadow:none;--lift:none;--lift-b:none;--pan-sh:none;--pan-bd:transparent;background:var(--bg)}
+:root[data-theme="dark"] body:is(.sk-on,.mp-on){--bg:#131314;--surface:#131314;--surface-2:#1e1f21;--card:#131314;--cell:#1e1f21;--sunk:#1e1f21;--line:#2d2e30;--line2:#3b3d40;--line-strong:#3b3d40;--fg:#f2f2f2;--fg-2:#c9cbce;--fg-3:#a3a6aa;--accent:#f2f2f2;--accent-soft:#1e1f21;--on-accent:#131314;--ok:#5cc98a;--fair:#5cc98a;--warn:#f2b038;--bad:#ef7f77}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body:is(.sk-on,.mp-on){--bg:#131314;--surface:#131314;--surface-2:#1e1f21;--card:#131314;--cell:#1e1f21;--sunk:#1e1f21;--line:#2d2e30;--line2:#3b3d40;--line-strong:#3b3d40;--fg:#f2f2f2;--fg-2:#c9cbce;--fg-3:#a3a6aa;--accent:#f2f2f2;--accent-soft:#1e1f21;--on-accent:#131314;--ok:#5cc98a;--fair:#5cc98a;--warn:#f2b038;--bad:#ef7f77}}
+body.sk-on :is(button,input,select,textarea){font-family:inherit}
+
+/* 위 막대 */
+.sk-on .bar{border-bottom:1px solid var(--line);box-shadow:none}
+.sk-on .bar .bar-back{border:0;box-shadow:none;background:none}
+.sk-on .bar .bar-r{box-shadow:none}
+
+/* 상자 → 얇은 선 */
+body.sk-on #app :is(.panel,.pan){box-shadow:none;border:0;border-radius:0;background:none}
+body.sk-on #app section.panel{border-top:1px solid var(--line);padding-left:0;padding-right:0}
+body.sk-on #app :is(ul,ol).panel{border-top:1px solid var(--fg);border-bottom:1px solid var(--line)}
+body.sk-on #app .list li>a{padding-left:0;padding-right:0}
+body.sk-on #app :is(.lead,.nogo-ic .lead){background:none!important;border:0;box-shadow:none}
+body.sk-on #app :is(.sec-title,.panel>h2,.panel>h3){font-size:19px;font-weight:720;letter-spacing:-.025em;color:var(--fg)}
+body.sk-on #app .panel>h2>.ph,body.sk-on #app .panel>h3>.ph{display:none}
+body.sk-on #app .sec-title small{font-size:14px;font-weight:500;color:var(--fg-3);background:none;padding:0;border:0}
+@media (min-width:900px){body.sk-on #app:not(:has(.s5a,.s5tg,.s5m,.ng-grid))>main{max-width:880px}}
+@media (hover:hover){body.sk-on #app .list li>a:hover b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}}
+.safety .sf-tags{margin-top:8px}
+.sk-on .sk-h1{margin:26px 0 8px;font-size:32px;line-height:1.25;font-weight:780;letter-spacing:-.035em;color:var(--fg)}
+@media (max-width:899px){.sk-on .sk-h1{margin:18px 0 6px;font-size:26px}}
+/* 갈 수 없는 곳: 사진 카드 */
+@media (min-width:900px){body.sk-on #app:has(.ng-grid){max-width:none;width:100%}body.sk-on #app:has(.ng-grid)>main{max-width:1600px;margin:0 auto;padding-left:40px;padding-right:40px}}
+.ng-grid{list-style:none;margin:0 0 40px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:26px 18px}
+.ng-grid a{display:block;color:var(--fg);text-decoration:none}.ng-grid .im{display:block;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:var(--cell);margin-bottom:10px}
+.ng-grid img{width:100%;height:100%;object-fit:cover;display:block;border-radius:0}.ng-grid b{display:block;font-size:16px;font-weight:680;line-height:1.35}
+.ng-grid small{display:block;font-size:14px;line-height:1.5;color:var(--fg-3)}.ng-grid .nogo-why{margin-top:4px;color:var(--fg-2)}
+@media (max-width:599px){.ng-grid{grid-template-columns:1fr 1fr;gap:22px 12px}.ng-grid b{font-size:15px}.ng-grid small{font-size:13px}}
+/* 내 장소 */
+.sk-on .s5m-tabs .ctry{color:var(--fg);text-decoration:underline;text-underline-offset:4px;font-weight:600}
+.sk-on .s5m-one{max-width:560px}.sk-on .s5m-empty{align-items:start!important;justify-items:start!important;text-align:left!important;padding:28px 0!important;border-top:0!important}.sk-on .s5m-empty>.ph{display:none}.sk-on .s5m-empty b{font-size:19px}.sk-on .s5m-empty small{font-size:15px;max-width:none!important}
+.sk-on .al-count{border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;padding-left:0!important;padding-right:0!important;background:none!important}
+.sk-on .s5m-mytrip{border:0!important;padding-left:0!important;padding-right:0!important;text-decoration:underline;text-underline-offset:4px;background:none!important}
+/* 설정 */
+.sk-on #acct .seg,.sk-on #acct [role=group]{margin-top:6px}.sk-on #acct .ac-row,.sk-on #acct .ac-set{margin-top:16px}
+/* 종목: 무지개 점은 걷음 */
+.sk-on .s5-side .nrow .dot,.sk-on .s5-side .nrow::before{display:none}
+/* 내 여행 */
+.sk-on .mt-form{border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;padding-left:0!important;padding-right:0!important;background:none!important;max-width:640px}
+/* 같이 만들기 */
+.sk-on #tg .tg-write,.sk-on #tg .s5tg-write{box-shadow:none}
+/* 지도 왼쪽 판: 12월 여행지 칸이 판보다 22px 넓어 '접기'가 잘리던 것 */
+html body.mp-on .s5p .we-rail{width:auto!important;max-width:100%!important;box-shadow:none!important;border:0!important;border-top:1px solid var(--line)!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;margin:0!important}
+html body.mp-on .s5p .we-rail h2>i{display:none}
+html body.mp-on .s5p .we-rail .card{border-radius:8px}
+.sk-on :is(.s5-side .cdot,.s5tg-rail .s5tg-dot){display:none}.sk-on .nogo-lede{margin:0 0 6px!important;padding:0!important;font-size:16px;color:var(--fg-2)}.sk-on .sec-title{margin-top:30px}
+
+.sk-on #tg .s5tg-dot{display:none}.sk-on .s5tg-pbr:has(small:only-child:empty){display:none}
+/* 지도에서 아래 막대에 검은 줄·금색 줄이 겹치던 것 */
+body:is(.sk-on,.mp-on,.pl-on) .tabbar a.on::before{display:none!important}

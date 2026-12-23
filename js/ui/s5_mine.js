@@ -5,15 +5,15 @@
    날짜별 = 주간 계획(폰 날짜 기둥 / PC 옆판 + 주 격자). 지도 = 지도 + 낮은 카드(PC 왼쪽 목록). 나라별 = 나라 → 지역 → 장소 + 별.
    판정은 저장한 장소만, 지도 카드와 같은 엔진(home.js judgeFrom)으로. 7일 = 카드 날짜 7칸과 같은 계산(판정 날 뒤는 날씨만).
    저장·알림 자료는 app.js(favs·toggleFav)·notify.js 것을 그대로 쓴다(모양을 바꾸지 않음). */
-import * as TR from './trips.js?v=20261223114752';
-import { judgeFrom } from './home.js?v=20261223114752';
-import { vword, verdictText, ic, esc } from './a7.js?v=20261223114752';
-import { local, hhmm } from '../engine/engine.js?v=20261223114752';
-import { dayWx, extDays } from '../engine/wx.js?v=20261223114752';
-import { bellBtn, wireNotify, alertCountLine } from './notify.js?v=20261223114752';
-import { mountMini, ACT_COLOR } from './map.js?v=20261223114752';
-import { noJudge, lockOf } from './pointmeta.js?v=20261223114752';
-import { placeMatch, skey } from '../searchkey.js?v=20261223114752';
+import * as TR from './trips.js?v=20261223130301';
+import { judgeFrom } from './home.js?v=20261223130301';
+import { vword, verdictText, ic, esc } from './a7.js?v=20261223130301';
+import { local, hhmm } from '../engine/engine.js?v=20261223130301';
+import { dayWx, extDays } from '../engine/wx.js?v=20261223130301';
+import { bellBtn, wireNotify, alertCountLine } from './notify.js?v=20261223130301';
+import { mountMini, ACT_COLOR } from './map.js?v=20261223130301';
+import { noJudge, lockOf } from './pointmeta.js?v=20261223130301';
+import { placeMatch, skey } from '../searchkey.js?v=20261223130301';
 
 const DAY = 86400e3;
 const isPC = () => matchMedia('(min-width: 900px)').matches;
@@ -118,7 +118,7 @@ function srch() {
 }
 function tabs() {
   const n = favList().length, it = [['place', `장소별 <span class="n">${n}</span>`], ['day', '날짜별'], ['map', '지도']];
-  return `<nav class="s5m-tabs" aria-label="보기">${it.map(([v, t]) => `<button type="button" data-view="${v}" class="${S.view === v ? 'on' : ''}" aria-pressed="${S.view === v}">${t}</button>`).join('')}<span class="sp"></span><button type="button" data-view="places" class="ctry${S.view === 'places' ? ' on' : ''}" aria-pressed="${S.view === 'places'}">나라별 장소 <span class="n">${countries().length}개 나라</span></button></nav>`;
+  return `<nav class="s5m-tabs" aria-label="보기">${it.map(([v, t]) => `<button type="button" data-view="${v}" class="${S.view === v ? 'on' : ''}" aria-pressed="${S.view === v}">${t}</button>`).join('')}<span class="sp"></span><a class="ctry" href="#/find">장소 찾기</a></nav>`;
 }
 /* 12-21 여행 폴더 칩: 전체 · 여행별(여행이 하나라도 있을 때만) */
 function tripChips() {
@@ -127,11 +127,11 @@ function tripChips() {
   const all = C.favs().length;
   return `<nav class="s5m-trips" aria-label="여행">${[`<button type="button" data-trip="" class="${!S.trip ? 'on' : ''}" aria-pressed="${!S.trip}">전체 <span class="n">${all}</span></button>`, ...L.map(t => `<button type="button" data-trip="${esc(t.id)}" class="${S.trip === t.id ? 'on' : ''}" aria-pressed="${S.trip === t.id}"><i class="tr-ring"></i>${esc(t.name)} <small>${esc(TR.dates(t))}</small> <span class="n">${t.ids.length}</span></button>`)].join('')}${TR.myTripLink(S.trip, '내 여행 · 날마다 판정')}</nav>`;
 }
-const topHtml = () => (isPC() ? `<div class="s5m-top">${tabs()}${srch()}</div>${tripChips()}` : `<div class="s5m-top">${srch()}${tabs()}</div>${tripChips()}`);
+const topHtml = () => '<h1 class="sk-h1">내 장소</h1>' + (isPC() ? `<div class="s5m-top">${tabs()}${srch()}</div>${tripChips()}` : `<div class="s5m-top">${srch()}${tabs()}</div>${tripChips()}`);
 const nudge = () => (C.nudge() || '').replace('class="ac-nudge panel"', 'class="ac-nudge panel s5m-nudge"');
 const headLine = sub => `<div class="s5m-head"><h2>저장한 장소</h2><small>${favList().length}곳 · ${sub}</small></div>`;
 function emptyPan(big = true) {
-  return `<section class="panel s5m-empty">${ic('star')}<b>저장한 장소가 없습니다</b><small>장소나 지도에서 고른 지점의 별 버튼을 누르면 여기에 모입니다.</small>${big ? `<a class="s5m-ink" href="#/map">${ic('map-trifold')}지도로 가기</a><button type="button" class="s5m-lk" data-view="places">나라별 장소 보기</button>` : ''}</section>`;
+  return `<section class="panel s5m-empty">${ic('star')}<b>저장한 장소가 없습니다</b><small>장소 화면에서 저장을 누르시면 여기에 모입니다.</small>${big ? `<a class="s5m-ink" href="#/find">장소 찾기</a>` : ''}</section>`;
 }
 const loadingTxt = '<span class="s5m-wait">불러오는 중</span>';
 
@@ -208,7 +208,7 @@ function table(e, f) {
   }
   return h + inf;
 }
-const legend = e => { const jn = judgedN(e), L = dLab(jn, offOf(e)); return `<p class="s5m-leg"><span><i data-lv="0"></i>적기</span><span><i data-lv="1"></i>가능</span><span><i data-lv="2"></i>주의</span><span><i data-lv="3"></i>불가 · 비권장</span>${jn < 7 ? `<span>${L.d}일부터 날씨만</span>` : ''}</p>`; };
+const legend = e => { const jn = judgedN(e), L = dLab(jn, offOf(e)); return `<p class="s5m-leg"><span><i data-lv="1"></i>GO</span><span><i data-lv="2"></i>주의</span><span><i data-lv="3"></i>NO-GO</span>${jn < 7 ? `<span>${L.d}일부터 날씨만</span>` : ''}</p>`; };
 function placeScreen(x) {
   const e = R.get(x.id) || { st: 'wait' };
   const reg = !x.custom && x.p.acts?.length;
@@ -268,7 +268,7 @@ function detailX(id, k, pop) {
   if (pop) return `<section class="panel s5m-pop" role="dialog" aria-label="${esc(x.n)}"><div class="phd"><div><h3>${esc(x.n)}</h3><small>${L.m}/${L.d}(${L.wd}) · ${esc(subOf(x))}${bell ? ' · 알림' : ''}</small></div><button type="button" class="s5m-sq" data-close aria-label="닫기">${ic('x')}</button></div>${ul}${bt}</section>`;
   return `<div class="s5m-x"><p class="sub">${esc(subOf(x))}${bell ? ' · 알림 걸어 둠' : ''}</p>${ul}${bt}</div>`;
 }
-const fltB = () => `<button type="button" class="s5m-flt" data-flt aria-pressed="${S.flt}"><span class="s5m-tg${S.flt ? ' on' : ''}"><i></i></span>적기·가능만</button>`;
+const fltB = () => `<button type="button" class="s5m-flt" data-flt aria-pressed="${S.flt}"><span class="s5m-tg${S.flt ? ' on' : ''}"><i></i></span>GO만</button>`;
 const navB = () => `<div class="s5m-sqg"><button type="button" disabled aria-label="지난주">${ic('caret-left')}</button><button type="button" data-next aria-label="다음 주">${ic('caret-right')}</button></div>`;
 const rangeTxt = () => { const a = wkLab(0), b = wkLab(6); return `${a.m}월 ${a.d}일 ~ ${b.m === a.m ? '' : `${b.m}월 `}${b.d}일`; };
 function agenda() {
@@ -278,7 +278,7 @@ function agenda() {
     else {
       const E = evs(k);
       body = E.list.length ? E.list.map(v => evBtn(v, k, false) + (S.sel && S.sel[0] === v.x.id && S.sel[1] === k ? detailX(v.x.id, k) : '')).join('') : `<p class="s5m-none">${E.wait ? '불러오는 중' : '갈 만한 곳 없음'}</p>`;
-      if (E.hidden && S.flt) body += `<p class="s5m-none">주의·불가 ${E.hidden}곳은 숨김</p>`;
+      if (E.hidden && S.flt) body += `<p class="s5m-none">주의·NO-GO ${E.hidden}곳은 숨겼습니다</p>`;
     }
     return `<section class="s5m-day${k === 0 ? ' today' : ''}"><div class="dn"><small>${k === 0 ? '오늘' : k === 1 ? '내일' : L.wd}</small><b>${L.d}</b></div><div class="evs">${body}</div></section>`;
   }).join('')}</div>`;
@@ -318,7 +318,7 @@ function week() {
     return `<section class="s5m-col${k === 0 ? ' today' : ''}${wo ? ' wonly' : ''}${S.fd === k ? ' fd' : ''}"><div class="ch"><small>${k === 0 ? '오늘 · ' : k === 1 ? '내일 · ' : ''}${L.wd}</small><b>${L.d}</b><span class="cnt">${wo ? '날씨만' : cnt}</span></div><div class="cb" data-col="${k}">${body}</div></section>`;
   }).join('');
   return `<div class="s5m-gwrap"><div class="s5m-grid">${cols}</div>${empty ? `<div class="s5m-efloat">${emptyPan(true).replace('panel s5m-empty', 'panel s5m-empty pop')}</div>` : ''}</div>`
-    + '<p class="s5m-leg"><span><i data-lv="0"></i>적기</span><span><i data-lv="1"></i>가능</span><span><i data-lv="2"></i>주의</span><span><i data-lv="3"></i>불가 · 비권장</span><span>칸 = 장소마다 그 날 가장 좋은 종목 · +N = 같은 날 갈 만한 다른 종목</span></p>';
+    + '<p class="s5m-leg"><span><i data-lv="1"></i>GO</span><span><i data-lv="2"></i>주의</span><span><i data-lv="3"></i>NO-GO</span><span>칸 = 장소마다 그 날 가장 좋은 종목 · +N = 같은 날 갈 만한 다른 종목</span></p>';
 }
 function dayView() {
   if (isPC()) return `<div class="s5m-wpc">${wkSide()}<div class="s5m-wmain"><div class="s5m-wtop">${navB()}<button type="button" class="s5m-btn" data-today>오늘</button><h2>${new Date().getFullYear()}년 ${rangeTxt()}</h2></div>${week()}</div></div>`;
@@ -457,7 +457,7 @@ function placesView() {
 function placeView() {
   const L = favList(), hd = headLine('종목마다 오늘 가장 좋은 때의 판정');
   if (!isPC()) return nudge() + alertCountLine() + hd + (L.length ? list(0) : emptyPan(true));
-  if (!L.length) return `<div class="s5m-two"><aside class="side">${nudge()}${alertCountLine()}${hd}<section class="panel s5m-empty sm">${ic('star')}<b>저장한 장소가 없습니다</b></section></aside><div class="main">${emptyPan(true)}</div></div>`;
+  if (!L.length) return `<div class="s5m-one">${nudge()}${emptyPan(true)}${alertCountLine()}</div>`;
   const c = byId(S.place) || L[0]; S.place = c.id;
   return `<div class="s5m-two"><aside class="side">${nudge()}${alertCountLine()}${hd}${list(0, c.id)}</aside><div class="main">${placeScreen(c)}</div></div>`;
 }

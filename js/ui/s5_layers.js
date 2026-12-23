@@ -4,14 +4,14 @@
 // 폰 = 지도 꽉 / 범례 접힌 칩 / 아래 탭 위 그림 타일 한 줄 / 장소 목록 한 줄 → 펼침 / 누른 자리 = 목록 줄 위 작은 카드.
 // 자료·동작은 예전 레이어 화면(app.js mapHome) 그대로: 바다·구름 계산 = buildField(화면 한 번 = 요청 1회), 지구 전체 = map.world(), 3D = toggleTerrain.
 // 목록의 값은 이 화면이 이미 계산한 값만(바다 = 파도 칸 값, 광해 + 오늘 밤 구름 = 구름 칸 값). 기본·구름·광해만일 때는 장소별 값이 없어 값 칸을 비우지 않고 빼 둔다.
-import { PLACES, placeById, pointId } from '../places.js?v=20261223114752';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261223114752';
-import { sectionsOf } from '../activities/hub.js?v=20261223114752';
-import { mountMap, latestCloudTime, ACT_COLOR } from './map.js?v=20261223114752';
-import { buildField, waveWord, MIN_ZOOM } from './quickmaps.js?v=20261223114752';
-import { openViewer } from './viewer.js?v=20261223114752';
-import { placeMatch } from '../searchkey.js?v=20261223114752';
-import { inNogo } from './pointmeta.js?v=20261223114752';
+import { PLACES, placeById, pointId } from '../places.js?v=20261223130301';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261223130301';
+import { sectionsOf } from '../activities/hub.js?v=20261223130301';
+import { mountMap, latestCloudTime, ACT_COLOR } from './map.js?v=20261223130301';
+import { buildField, waveWord, MIN_ZOOM } from './quickmaps.js?v=20261223130301';
+import { openViewer } from './viewer.js?v=20261223130301';
+import { placeMatch } from '../searchkey.js?v=20261223130301';
+import { inNogo } from './pointmeta.js?v=20261223130301';
 
 const LAYERS = [['', '기본', 'map-trifold', 'base'], ['star', '광해 지도', 'lightbulb', 'star'], ['sea', '바다 상태', 'waves', 'sea'], ['clouds', '구름·태풍', 'cloud', 'clouds']];
 const BASES = [['light', '라이트'], ['dark', '다크'], ['sat', '위성']];
@@ -120,7 +120,7 @@ export async function mountLayers(root, { initial, loadPlace, fits, nowAndBest, 
       b.setHTML(head(data.sea) + `<div class="lyc-b">
         ${fieldTxt ? `<p class="lyc-field">${esc(fieldTxt)}</p>` : ''}
         <div class="lyc-rows">${show.map(a => { const { now, best } = nowAndBest(a, p, data); const L = now || best;
-          return `<a class="lyc-r" href="#/detail/${encodeURIComponent(p.id)}/${a.id}">${icon(a.icon)}<span>${esc(a.short)}</span>${L ? `<b data-lv="${L.level}">${esc(a.verdicts[L.level].split(' ')[1])}</b>` : '<small>-</small>'}</a>`; }).join('')}</div>
+          return `<a class="lyc-r" href="#/detail/${encodeURIComponent(p.id)}/${a.id}">${icon(a.icon)}<span>${esc(a.short)}</span>${L ? `<b data-lv="${L.level}">${['GO', 'GO', '주의', 'NO-GO'][L.level]}</b>` : '<small>-</small>'}</a>`; }).join('')}</div>
         <a class="lyc-go" href="${href}">자세히 보기 ${icon('caret-right')}</a></div>`);
     } catch (e) { b.setHTML(head(null) + `<p class="err">${esc(e.message)}</p>`); }
   };

@@ -4,7 +4,8 @@
 //  - 나머지 종류는 SPEC 의 시간별 규칙 → 그날 '가장 좋은 연속 시간대'로 판정(오전 추천 같은 시간대 이유가 여기서 나옴).
 // 판정 말 4단계: 적기·가능·주의·불가(대표 12-20 확정). 16일 넘은 날짜는 지난 5년 기록(평년)으로 — 불가는 안 냄(12-21).
 const LV = ['적기', '가능', '주의', '불가'];
-export const LV_COLOR = { 적기: '#d4af37', 가능: '#5fb36a', 주의: '#e3a33b', 불가: '#e5484d' };
+export const LV_COLOR = { 적기: '#237f48', 가능: '#237f48', 주의: '#96610a', 불가: '#c23a32' };
+export const GW = { 적기: 'GO', 가능: 'GO', 주의: '주의', 불가: 'NO-GO' };   // 화면에 찍는 낱말(12-23)
 let _J = null;
 let _Jp; const rules = () => _J ? Promise.resolve(_J) : (_Jp ||= fetch('/data/world/index/judge.json').then(r => r.ok ? r.json() : {}).catch(() => ({})).then(x => (_J = x)));   // 한 번만 받음(12-23)
 const ETC = { water_etc: 'outdoor_etc', sky_etc: 'outdoor_etc', land_etc: 'outdoor_etc', scene_etc: 'outdoor_etc', sight_etc: 'outdoor_etc', sightsee: 'outdoor_etc' };
@@ -68,8 +69,8 @@ const _fc = new Map();
 async function forecast(lat, lon, sea = false) {
   const k = `${lat.toFixed(2)},${lon.toFixed(2)},${sea ? 's' : 'l'}`;
   if (!_fc.has(k)) _fc.set(k, (async () => {
-    const { fetchConditions } = await import('../sources/gonogo.js?v=20261223114752');
-    const { derive } = await import('../engine/engine.js?v=20261223114752');
+    const { fetchConditions } = await import('../sources/gonogo.js?v=20261223130301');
+    const { derive } = await import('../engine/engine.js?v=20261223130301');
     const w = await fetchConditions({ lat, lon, sea, custom: true, world: true });   // custom: 등록 장소 id 로 먼저 묻지 않고 바로 지점으로
     derive(w);   // rain48·dewSpread(예전 종목 관문이 씀)
     const off = (w.offset || 0) * 1000, V = w.v || {};
@@ -334,7 +335,7 @@ function oldReason(it, x) {
 }
 async function judgeOld(p, dateStr, sub, rule, zid) {
   const id = OLD[sub];
-  const [{ activityById }, { evaluateHour }] = await Promise.all([import('../activities/index.js?v=20261223114752'), import('../engine/engine.js?v=20261223114752')]);
+  const [{ activityById }, { evaluateHour }] = await Promise.all([import('../activities/index.js?v=20261223130301'), import('../engine/engine.js?v=20261223130301')]);
   const act = activityById(id); if (!act) return null;
   const want = OLD_SEA[id];
   const fc = await forecast(p.lat, p.lon, !!want); if (!fc?.raw) return { level: '', text: '날씨를 못 불러왔어요', date: dateStr, nodata: 1 };
@@ -351,10 +352,10 @@ async function judgeOld(p, dateStr, sub, rule, zid) {
     const rs = h.gates.flatMap(g => g.items).filter(it => !SKIP.test(it.label)).map(it => oldReason(it, x)).filter(Boolean);
     return { x, rs, lv: h.level };
   });
-  const run = bestRun(ev, 2), r = run.lv, level = LV[r];
   const noWave = want && (noSea || !(data.v.wave || []).some(v => v != null));
+  const run = bestRun(ev, 2), r = noWave ? Math.max(run.lv, 2) : run.lv, level = LV[r];   // 12-23 파도 자료가 없으면 GO 라고 하지 않음(장소 화면 showLv 와 같은 규칙)
   const { why, rep } = whyLine(ev, run, OLD_KEYS[id] || []);
-  return { level, text: sentence(rule, level, r, mainCause(rep, r)) + (noWave && r <= 1 ? ' · 파고·수온 자료 없음, 날씨만 반영' : ''), facts: factsOf(hs), why, date: dateStr, kind: id };
+  return { level, text: sentence(rule, level, r, mainCause(rep, r)) + (noWave && r <= 2 ? ' · 파고·수온 자료 없음, 날씨만 반영' : ''), facts: factsOf(hs), why, date: dateStr, kind: id };
 }
 
 // ── 일출·일몰: 해 뜨고 지는 그 시각의 구름 층(이름에 일출/일몰이 있으면 그것만, 없으면 둘 중 나은 쪽)
@@ -393,11 +394,11 @@ async function judgeIndoor(p, dateStr) {
 // 지난 5년 기록 판정(평년): data/clim/z-<zid>.json(tools/clim_zone.py) 의 종목별 반달 24칸 '갈 만했던 날 %'.
 // 기록만으로는 위험을 못 알아서 '불가'는 내지 않는다(대표 결정 ②: 불가는 진짜 위험할 때만).
 const _zc = new Map();
-const zoneClim = zid => { if (!_zc.has(zid)) _zc.set(zid, import('../engine/wpack.js?v=20261223114752').then(m => m.zoneClimRec(zid))); return _zc.get(zid); };   // 나라 묶음(tools/pack_world.py)
+const zoneClim = zid => { if (!_zc.has(zid)) _zc.set(zid, import('../engine/wpack.js?v=20261223130301').then(m => m.zoneClimRec(zid))); return _zc.get(zid); };   // 나라 묶음(tools/pack_world.py)
 async function climPct(p, dateStr, zid) {
   if (!zid) return null;
   const z = await zoneClim(zid); if (!z?.a) return null;
-  const { SUB_ACT } = await import('../activities/scenic.js?v=20261223114752');
+  const { SUB_ACT } = await import('../activities/scenic.js?v=20261223130301');
   const act = SUB_ACT[p.a] || 'sightsee', d = new Date(dateStr + 'T12:00'), k = d.getMonth() * 2 + (d.getDate() <= 15 ? 0 : 1);
   const v = (z.a[act] || z.a.sightsee)?.b?.[k];   // experience(체험)는 기록이 없어 야외 구경 기록을 씀(기준 같음)
   return v == null ? null : v;
@@ -432,7 +433,7 @@ function seasonGate(p, dateStr, sub) {
   const m = (p.m || []).map(Number).filter(x => x >= 1 && x <= 12);
   if (!m.length || m.length > 9 || seasonFit(p, dateStr) !== 2) return null;
   const t = seasonTxt(p);
-  return { level: '', nodata: 1, season: 1, text: `시즌은 ${t}입니다`, short: `시즌 ${t}`, why: '시즌 밖이라 날씨 판정을 쉽니다', date: dateStr, kind: sub };
+  return { level: '', nodata: 1, season: 1, text: `시즌은 ${t}입니다`, short: `시즌 ${t}`, why: '시즌 밖이라 판정하지 않습니다', date: dateStr, kind: sub };
 }
 export { seasonTxt };
 
@@ -472,7 +473,7 @@ export async function judgePlace(p, dateStr = tripDate(), zid = p.zid) {
   if (sub === 'aurora') {
     if (ev.every(e => e.rs.some(z => z.k === 'dark'))) extra.unshift('백야라 어두운 시간 없음');
   }
-  if (S.sea && (S.keys || []).includes('wave') && !hs.some(x => x.wave != null)) extra.push('파고 자료 없음');
+  if (S.sea && (S.keys || []).includes('wave') && !hs.some(x => x.wave != null) && ['snorkel', 'whale'].includes(sub)) { r = Math.max(r, 2); extra.push('파고 자료 없음'); }   // 강·호수 카약처럼 파도가 원래 없는 곳은 말하지 않음
   if ((inh === 'indoor_like' && sub !== 'cave') || inh === 'mixed') r = Math.min(r, 2);   // 실내 비중 큰 곳은 '불가'까지 안 내림(동굴은 침수로 닫을 수 있어 예외)
   const level = LV[r];
   let { why, rep } = whyLine(ev, run, S.keys || [], extra);
@@ -496,4 +497,5 @@ export async function judgeMany(list, dateStr = tripDate(), zid) {
   await Promise.all(pts.map(async p => { try { const j = await judgePlace(p, dateStr, zid || p.zid); if (j?.level) out[p.id] = j.level; } catch { /* 표시 없이 */ } }));
   return out;
 }
+export const dropFc = () => _fc.clear();   // 4만 곳 미리 판정(.github/wx/pre_all.mjs)에서 메모리 비우기
 export { forecast };   // 장소 페이지(world_page.js) 시간별 표

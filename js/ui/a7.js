@@ -1,10 +1,10 @@
 /* 7안(12-16 사용자 확정) 공유 부품: 지도 카드(home.js)와 자세히 보기(app.js)가 같은 마크업을 쓴다.
    정답 시안: reports/GONOGO 디자인 시안 3차/만져보기 묶음/a7 (a7.js · detail.js). 모양은 styles.css 맨 끝 '7안' 묶음(.a7 안쪽).
    판정 부품(DJI) · 날짜 7칸 · 15일 달력 · 판정 근거 두 줄 · 한눈에 칸 · 시간별 판 · 사진 넘기기 · 아래 바 · QR. */
-import { local, hhmm, agreement, farLabel } from '../engine/engine.js?v=20261223114752';
-import { dayWx, extDays } from '../engine/wx.js?v=20261223114752';
-import { skillInfo } from '../engine/skill.js?v=20261223114752';
-import { easyFeels, easyAction } from './easy.js?v=20261223114752';
+import { local, hhmm, agreement, farLabel } from '../engine/engine.js?v=20261223130301';
+import { dayWx, extDays } from '../engine/wx.js?v=20261223130301';
+import { skillInfo } from '../engine/skill.js?v=20261223130301';
+import { easyFeels, easyAction } from './easy.js?v=20261223130301';
 
 export const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 export const ic = (n, c) => `<i class="ph ph-${n}${c ? ` ${c}` : ''}" aria-hidden="true"></i>`;
@@ -13,13 +13,14 @@ export const CROSS = '<svg class="cross" width="22" height="22" viewBox="0 0 24 
 /* 6차 perf: 지도 라벨·카드 줄에서 이미 받은 오늘 판정(장소|종목 → {lv, word}). 카드가 자료를 기다리는 동안 판정 자리에 먼저 보인다 */
 export const quickV = new Map();
 /* 판정 낱말 뒤쪽(촬영 주의 → 주의) */
-export const vword = (a, lv) => ((a.verdicts[lv] || '').split(' ').slice(1).join(' ') || a.verdicts[lv] || '').replace(/^가능 · 적기$/, '적기');   /* 12-20 판정 3단어: 단계 줄에선 0단계를 '적기'로(가능이 두 번 보이지 않게) */
+export const vword = (a, lv) => ['GO', 'GO', '주의', 'NO-GO'][lv] || '';   /* 12-20 판정 3단어: 단계 줄에선 0단계를 '적기'로(가능이 두 번 보이지 않게) */
 const WO = ['좋음', '괜찮음', '주의', '나쁨'];
 /* 12-23 새 화면: 큰 판정 글자는 어디서나 GO / 주의 / NO-GO, 종목별 말(입수 가능 등)은 옆 작은 글자로 */
 /* 바다 종목인데 파도 자료가 없으면 GO라고 크게 쓰지 않는다 */
 export const showLv = (a, data, lv) => (a.needsSea && !data.sea && lv <= 1 ? 2 : lv);
+/* 화면에 찍는 판정 낱말은 어디서나 셋(12-23) */
 export const goWord = lv => (lv <= 1 ? 'GO' : lv === 2 ? '주의' : 'NO-GO');
-export const verdictText = (a, lv, weatherOnly) => (weatherOnly ? `날씨 ${WO[lv]}` : (a.verdicts[lv] || '').replace(/ · 적기$/, ''));   /* 12-23 판정 낱말은 GO·주의·NO-GO 셋뿐 */
+export const verdictText = (a, lv, weatherOnly) => (weatherOnly ? `날씨 ${WO[lv]}` : ['GO', 'GO', '주의', 'NO-GO'][lv] || '');   /* 12-23 판정 낱말은 GO·주의·NO-GO 셋뿐 */
 
 const fmtN = x => (x == null ? '-' : Math.abs(x) >= 10 ? String(Math.round(x)) : (Math.round(x * 10) / 10).toString());
 export const fmtIt = it => (it.num == null ? it.value : `${it.lim && it.num < 10 && it.lim.some(l => Math.abs(l - Math.round(it.num * 10) / 10) < 1e-9 && Math.abs(l - it.num) > 1e-9) ? it.num.toFixed(2) : fmtN(it.num)}${it.unit || ''}`);
@@ -244,7 +245,7 @@ export function wireSlides(root, m) {
 /* ---------- 휴대폰 카메라 QR(PC). 주소는 그 장소 자세히 + 하늘 보기 카메라 바로 열기 ---------- */
 export const arUrl = (pid, aid) => `${location.origin}${(location.pathname.match(/^\/(en|ja|zh|es)(?=\/|$)/) || [''])[0]}/#/detail/${encodeURIComponent(pid)}/${aid}?sky=ar`;
 let qrLib;
-const loadQr = () => (qrLib ||= new Promise((ok, fail) => { if (window.qrcode) return ok(window.qrcode); const s = document.createElement('script'); s.src = '/vendor/qrcode/qrcode.js?v=1'; s.onload = () => ok(window.qrcode); s.onerror = () => fail(new Error('QR')); document.head.appendChild(s); }));
+export const loadQr = () => (qrLib ||= new Promise((ok, fail) => { if (window.qrcode) return ok(window.qrcode); const s = document.createElement('script'); s.src = '/vendor/qrcode/qrcode.js?v=1'; s.onload = () => ok(window.qrcode); s.onerror = () => fail(new Error('QR')); document.head.appendChild(s); }));
 export async function drawQr(box, text) {
   try {
     const q = (await loadQr())(0, 'M'); q.addData(text); q.make();
@@ -269,7 +270,7 @@ export function wireQr(root, pid, aid) {
 export function pickList(a, data, days, di, night, lock = false) {
   const ext = extDays(data, new Set(days.map(d => d.label.key)));
   return `<div class="picklist" id="picklist" role="listbox" aria-label="날짜 고르기" hidden>${days.map((d, k) => { const w = dayWx(data, d.label.key), lv = d.best.level;
-    return `<button type="button" class="pk${k === di ? ' sel' : ''}" role="option" data-day="${k}" aria-selected="${k === di}"><span class="pk-d num">${esc(dateLab(days, k, night))}</span>${w ? ic(w.icon) : '<span></span>'}<span class="pk-w ${lock ? '' : VC[lv]}">${esc(lock ? (w?.word || '') : a.verdicts[lv])}</span><span class="pk-t num">${w ? `<b>${w.tmax}°</b> ${w.tmin}°` : ''}</span></button>`; }).join('')}
+    return `<button type="button" class="pk${k === di ? ' sel' : ''}" role="option" data-day="${k}" aria-selected="${k === di}"><span class="pk-d num">${esc(dateLab(days, k, night))}</span>${w ? ic(w.icon) : '<span></span>'}<span class="pk-w ${lock ? '' : VC[lv]}">${esc(lock ? (w?.word || '') : goWord(lv))}</span><span class="pk-t num">${w ? `<b>${w.tmax}°</b> ${w.tmin}°` : ''}</span></button>`; }).join('')}
     ${ext.length ? `<div class="pk-split">여기부터 날씨만</div>${ext.map(x => `<div class="pk wonly" aria-disabled="true"><span class="pk-d num">${x.label.m}/${x.label.d}(${x.label.wd})</span>${ic(x.icon)}<span class="pk-w">${esc(x.trend || x.word)}</span><span class="pk-t num"><b>${x.tmax}°</b> ${x.tmin}°</span></div>`).join('')}` : ''}</div>`;
 }
 export const dateText = (days, di, night) => dateLab(days, di, night);

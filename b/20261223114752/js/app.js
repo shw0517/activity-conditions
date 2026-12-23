@@ -406,9 +406,10 @@ document.addEventListener('click', e => {
     if (r.left < 8) pop.style.transform = `translateX(${Math.round(8 - r.left)}px)`; }
 });
 const toast = msg => { const t = document.createElement('div'); t.className = 'share-toast'; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 1800); };
+/* 12-23 세계 장소(w…)는 /p/ 페이지가 없어 받은 사람이 '페이지를 찾을 수 없습니다'를 봤음 → /w/<id>(한국어 미리보기 있음), 다른 언어는 앱 주소로 */
+const shareUrl = id => { const L = window.__lang || 'ko', pre = L === 'ko' ? '' : `/${L}`; return !/^w[0-9a-f]{8}$/.test(id) ? `${location.origin}${pre}/p/${id}/` : L === 'ko' ? `${location.origin}/w/${id}` : `${location.origin}${pre}/#/w/${id}`; };
 async function shareLink(id, name) {
-  const L = window.__lang || 'ko', pre = L === 'ko' ? '' : `/${L}`;
-  const url = id ? `${location.origin}${pre}/p/${id}/` : location.href;
+  const url = id ? shareUrl(id) : location.href;
   const title = `${(window.__tr || (x => x))(name || '')} · GONOGO`;
   try { if (navigator.share) { await navigator.share({ title, url }); return; } } catch (err) { if (err?.name === 'AbortError') return; }
   try { await navigator.clipboard.writeText(url); } catch { /* */ }
@@ -423,8 +424,8 @@ document.addEventListener('click', async e => {
     const p = placeById(id); if (!p) return;
     const act = (window.__hash().match(/#\/(?:map\/p|detail)\/[^/]+\/([a-z]+)/) || [])[1];
     toast('카드를 만드는 중…');
-    try { const { shareCard } = await import('./ui/sharecard.js?v=20261223114752'); const L = window.__lang || 'ko';
-      const r = await shareCard(p, act, `${location.origin}${L === 'ko' ? '' : `/${L}`}/p/${id}/`); if (r === 'saved') toast('카드 이미지를 저장했어요'); }
+    try { const { shareCard } = await import('./ui/sharecard.js?v=20261223114752'); 
+      const r = await shareCard(p, act, shareUrl(id), { shut: key => pracClosed(p.prac, key) }); if (r === 'saved') toast('카드 이미지를 저장했어요'); }
     catch { toast('카드를 만들지 못했어요'); }
     return;
   }

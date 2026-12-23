@@ -3,10 +3,10 @@
 //  폰 = 위 가로 밑줄 탭 6칸(공지·업데이트 · 자유 · 장소 후기 · 오류·피드백 · 이용 규칙 · 정보) → 쓰기 줄 → 글 수 · 종목 ▾ → 글(첫 글 뒤에 사진을 기다리는 곳 한 줄)
 //  목록엔 본문 미리보기 없음(글 = 제목 + 위치, 공지 = 제목만, 쓴 사람·시간 작은 줄은 둠). 공지·업데이트엔 쓰기 줄 없음(운영자는 관리자 화면에서 씀).
 //  글 보기·글쓰기·제보·사진 보내기·로그인 잠금은 together.js 그대로(서버 /api/* 그대로). 숫자는 /api/posts 가 주는 값과 사진 없는 장소 수만.
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261223114752';
-import { ACT_COLOR } from './map.js?v=20261223114752';
-import { renderRules, openWrite, showPost, HINT, EMPTY, INTRO, ago, ACT_BOARDS, tgAct, firstLine, shown } from './together.js?v=20261223114752';
-import { waitingPlaces, renderWaiting } from './waiting.js?v=20261223114752';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261223130301';
+import { ACT_COLOR } from './map.js?v=20261223130301';
+import { renderRules, openWrite, showPost, HINT, EMPTY, INTRO, ago, ACT_BOARDS, tgAct, firstLine, shown } from './together.js?v=20261223130301';
+import { waitingPlaces, renderWaiting } from './waiting.js?v=20261223130301';
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const BOARDS = [['notice', '공지·업데이트', 'megaphone-simple'], ['free', '자유게시판', 'chats-circle'], ['trip', '장소 후기', 'map-pin-line'], ['feedback', '오류·피드백', 'bug-beetle']];
@@ -33,19 +33,18 @@ const waitSorted = l => [...l].sort((a, b) => (a.region !== '한국') - (b.regio
 export function renderTogether5(root, { icon, sub }) {
   const tab = TABS.includes(sub) || sub === 'photos' ? sub : 'free';
   const board = BOARDS.some(b => b[0] === tab) ? tab : null, withAct = ACT_BOARDS.includes(board);
-  let act = withAct ? tgAct.get() : '', acts = null;
+  let act = '', acts = null;   // 12-23 대표 '분야별 저거 옛흔적': 종목으로 거르던 칸·단추를 걷음(글이 적어 빈 방 11개로 보임). 글마다 붙는 종목 이름표는 그대로
   root.className = 's5tg'; root.dataset.tab = tab;
 
   const tabsHtml = `<nav class="tg-tabs s5tg-tabs" aria-label="게시판">${TABS.map(k => `<a href="#/together/${k}" class="${k === tab ? 'on' : ''}"${k === tab ? ' aria-current="page"' : ''}>${SHORT[k]}</a>`).join('')}</nav>`;
   const railItems = [...BOARDS, ['photos', '사진을 기다리는 곳', 'camera-plus']];
   const railHtml = `<nav class="s5tg-rail" aria-label="게시판"><p class="s5tg-rh">게시판</p>
     <ul>${railItems.map(([k, n, ic]) => `<li><a href="#/together/${k}" class="${k === tab ? 'on' : ''}"${k === tab ? ' aria-current="page"' : ''}>${icon(ic)}<span>${n}</span><em data-cnt="${k}"></em></a></li>`).join('')}</ul>
-    <hr class="s5tg-hr"><ul>${[['rules', '이용 규칙', 'scroll'], ['info', '정보', 'info']].map(([k, n, ic]) => `<li><a href="#/together/${k}" class="${k === tab ? 'on' : ''}"${k === tab ? ' aria-current="page"' : ''}>${icon(ic)}<span>${n}</span></a></li>`).join('')}</ul>
-    <hr class="s5tg-hr"><p class="s5tg-rh">종목${withAct ? '' : ' <small>자유게시판·장소 후기</small>'}</p><div class="s5tg-acts${withAct ? '' : ' off'}" data-acts></div></nav>`;
+    <hr class="s5tg-hr"><ul>${[['rules', '이용 규칙', 'scroll'], ['info', '정보', 'info']].map(([k, n, ic]) => `<li><a href="#/together/${k}" class="${k === tab ? 'on' : ''}"${k === tab ? ' aria-current="page"' : ''}>${icon(ic)}<span>${n}</span></a></li>`).join('')}</ul></nav>`;
   const about = cls => `<section class="s5tg-about ${cls}"><p class="tg-open">${icon('lock-open')}누구나 로그인 없이 바로 쓸 수 있습니다</p><div class="s5tg-ai"><p class="tg-intro">${esc(INTRO)}</p><button type="button" class="linkish tg-morebtn" data-more aria-expanded="false">더 보기</button></div><button type="button" class="tg-btn s5tg-tip" data-tip>${icon('paper-plane-tilt')}제보하기</button></section>`;
   const head = board ? `<div class="s5tg-bh s5tg-pc"><h2>${icon((BOARDS.find(b => b[0] === board))[2])}${boardName(board)}</h2><small data-n></small></div>` : '';
   const composer = board && board !== 'notice' ? `<div class="s5tg-comp"><button type="button" class="s5tg-fake" data-write>${icon('pencil-simple-line')}<span>${board === 'trip' ? '후기 쓰기' : esc(HINT[board])}</span></button><button type="button" class="s5tg-sq" data-write aria-label="사진 붙여 글쓰기">${icon('image')}</button><button type="button" class="tg-btn primary" data-write>${icon('pencil-simple-line')}글쓰기</button></div>` : '';
-  const pbr = board ? `<div class="s5tg-pbr s5tg-ph"><small data-n></small>${withAct ? '<button type="button" class="s5tg-dd" data-sheet aria-haspopup="dialog"></button>' : ''}</div>` : '';
+  const pbr = board ? `<div class="s5tg-pbr s5tg-ph"><small data-n></small></div>` : '';
   const rulesLk = tab === 'rules' || tab === 'photos' ? '' : '<p class="s5tg-rl s5tg-ph"><a href="#/together/rules">이용 규칙 · 개인정보 처리방침</a></p>';
 
   root.innerHTML = `${tabsHtml}${railHtml}

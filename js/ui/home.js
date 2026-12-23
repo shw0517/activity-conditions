@@ -1,27 +1,27 @@
 // 첫 화면: 지구본에서 장소를 고르고(찍기·지명·주소·좌표) → 확대 전환 → 판정 카드 → 자세히 보기.
 // 지도 스타일은 하나(positron)를 쓰고 다크는 색만 바꾼다(라이트·다크에서 글씨 배치가 같다).
-import * as TR from './trips.js?v=20261223114752';
-import { wireMapI18n } from './map_i18n.js?v=20261223114752';
-import { placeHit, placeTime, searchHit } from '../stats.js?v=20261223114752';
-import { placeMatch, regionMatch } from '../searchkey.js?v=20261223114752';
-import { notifyHtml, wireNotify, bellBtn, wantLine, alertHintOnce } from './notify.js?v=20261223114752';
-import { dayWx, wxCell, extCells } from '../engine/wx.js?v=20261223114752';
-import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261223114752';
-import { SKILLS, skillOf, setSkill, skillInfo, criteriaRows } from '../engine/skill.js?v=20261223114752';
-import { ACT_COLOR, MULTI_COLOR, tileWait, fixBorder, addWorldZones, worldOn } from './map.js?v=20261223114752';
-import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261223114752';
-import { mediaOf, photoStrip, wirePhotos, askHtml, wireAsk } from './placemedia.js?v=20261223114752';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261223114752';
-import { startTour } from './tour.js?v=20261223114752';
-import { climOf, sstOf, months, rangePct, band, BAND_WORD, seasonMonthsOf, seasonText, seasonHtml, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays, monthSay } from '../engine/climate.js?v=20261223114752';
-import { metaPills, statusBanner, noJudge, inNogo, lockOf, areaPolygon, placeActs, coordPop } from './pointmeta.js?v=20261223114752';
-import { likeBig, wireLike } from './like.js?v=20261223114752';
-import { cardReviews } from './together.js?v=20261223114752';
-import { mountAdvisory } from './advisory.js?v=20261223114752';
-import { nearOf, kmText, safetyGlobe, sfHit, sfOpen } from './safety.js?v=20261223114752';
-import { mountS5Map } from './s5_map.js?v=20261223114752';
-import { vword as a7Vw, quickV } from './a7.js?v=20261223114752';   /* 6차 perf */
-import { verdictCore as a7Verdict, checkFold as a7Check, bestLine as a7Best, modelLine as a7Model, vbLab as a7Lab, weekHtml as a7Week, gates2Html as a7Gates, whenText as a7When, verdictText as a7Word, VC as A7VC, photosPhone as a7Photos, photosGrid as a7Grid, wireSlides as a7Slides, qrPop as a7QrPop, wireQr as a7Qr, CROSS as A7CROSS } from './a7.js?v=20261223114752';
+import * as TR from './trips.js?v=20261223130301';
+import { wireMapI18n } from './map_i18n.js?v=20261223130301';
+import { placeHit, placeTime, searchHit } from '../stats.js?v=20261223130301';
+import { placeMatch, regionMatch } from '../searchkey.js?v=20261223130301';
+import { notifyHtml, wireNotify, bellBtn, wantLine, alertHintOnce } from './notify.js?v=20261223130301';
+import { dayWx, wxCell, extCells } from '../engine/wx.js?v=20261223130301';
+import { buildDays, bestWindow, local, hhmm, agreement } from '../engine/engine.js?v=20261223130301';
+import { SKILLS, skillOf, setSkill, skillInfo, criteriaRows } from '../engine/skill.js?v=20261223130301';
+import { ACT_COLOR, MULTI_COLOR, tileWait, fixBorder, addWorldZones, worldOn } from './map.js?v=20261223130301';
+import { pointCheck, SITE, forcedNote } from '../engine/spotcheck.js?v=20261223130301';
+import { mediaOf, photoStrip, wirePhotos, askHtml, wireAsk } from './placemedia.js?v=20261223130301';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261223130301';
+import { startTour } from './tour.js?v=20261223130301';
+import { climOf, sstOf, months, rangePct, band, BAND_WORD, seasonMonthsOf, seasonText, seasonHtml, getTrip, setTrip, daysUntil, tripLabel, tripLine, tripDays, monthSay } from '../engine/climate.js?v=20261223130301';
+import { metaPills, statusBanner, noJudge, inNogo, lockOf, areaPolygon, placeActs, coordPop } from './pointmeta.js?v=20261223130301';
+import { likeBig, wireLike } from './like.js?v=20261223130301';
+import { cardReviews } from './together.js?v=20261223130301';
+import { mountAdvisory } from './advisory.js?v=20261223130301';
+import { nearOf, kmText, safetyGlobe, sfHit, sfOpen } from './safety.js?v=20261223130301';
+import { mountS5Map } from './s5_map.js?v=20261223130301';
+import { vword as a7Vw, quickV } from './a7.js?v=20261223130301';   /* 6차 perf */
+import { verdictCore as a7Verdict, checkFold as a7Check, bestLine as a7Best, modelLine as a7Model, vbLab as a7Lab, weekHtml as a7Week, gates2Html as a7Gates, whenText as a7When, verdictText as a7Word, VC as A7VC, photosPhone as a7Photos, photosGrid as a7Grid, wireSlides as a7Slides, qrPop as a7QrPop, wireQr as a7Qr, CROSS as A7CROSS } from './a7.js?v=20261223130301';
 
 const ML = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
@@ -157,7 +157,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
         <nav class="h2-acts" aria-label="종목"></nav>
       </div>
       <button class="h2-reset" hidden aria-label="지구본으로 돌아가기" title="지구본으로"><span class="gl" aria-hidden="true"></span></button><button class="h2-locate" type="button" aria-label="내 위치로" title="내 위치로">${ico('crosshair-simple')}</button>
-      <div class="h2-top"><div class="h2-tools"><a class="h2-layer h2-tool" href="#/map/layers" title="광해·바다·구름을 크게 보는 날씨 지도">${ico('stack')}<span>날씨 지도</span></a><button class="h2-night h2-tool" type="button" aria-pressed="false" title="광해 지도(밤 위성 불빛) 켜고 끄기">${ico('lightbulb')}<span>광해 지도</span></button><button class="h2-safe h2-tool" type="button" aria-pressed="false" title="감압챔버·응급실 위치 켜고 끄기">${ico('first-aid')}<span>안전 시설</span></button><button class="h2-drone h2-tool" type="button" aria-pressed="false" title="드론 비행 장소(예전 드론 종목) 켜고 끄기">${ico('drone')}<span>드론 비행</span></button><button class="h2-nogo h2-tool" type="button" aria-pressed="false" title="금지·중단·여행 금지 권고 장소 켜고 끄기">${ico('prohibit')}<span>제한구역</span></button></div>${topRight}</div>
+      <div class="h2-top"><div class="h2-tools"><a class="h2-layer h2-tool" href="#/map/layers" title="광해·바다·구름을 크게 보는 날씨 지도">${ico('stack')}<span>날씨 지도</span></a><button class="h2-night h2-tool" type="button" aria-pressed="false" title="광해 지도(밤 위성 불빛) 켜고 끄기">${ico('lightbulb')}<span>광해 지도</span></button><button class="h2-safe h2-tool" type="button" aria-pressed="false" title="감압챔버·응급실 위치 켜고 끄기">${ico('first-aid')}<span>안전 시설</span></button><button class="h2-drone h2-tool" type="button" aria-pressed="false" title="드론 비행 장소(예전 드론 종목) 켜고 끄기">${ico('drone')}<span>드론 비행</span></button><button class="h2-nogo h2-tool" type="button" aria-pressed="false" title="금지·중단·여행 금지 권고 장소 켜고 끄기">${ico('prohibit')}<span>갈 수 없는 곳</span></button></div>${topRight}</div>
       <aside class="h2-sheet" aria-live="polite" aria-label="고른 장소의 판정"><button class="h2-grip" aria-label="크게/작게"></button><div class="h2-body" id="h2sheet"></div></aside>
     </div>`;
   const $ = s => root.querySelector(s), app = $('.h2');
@@ -199,7 +199,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     const allOn = SHOW.every(id => on(id));
     $('.h2-acts').innerHTML = `<button type="button" class="all-btn" data-all aria-pressed="${allOn}" aria-label="${allOn ? '전체 해제' : '전체 선택'}" title="${allOn ? '전체 해제' : '전체 선택'}">${ico(allOn ? 'x-circle' : 'check-circle')}<span>${allOn ? '전체 해제' : '전체 선택'}</span></button>` + SHOW.map(id => activityById(id)).filter(Boolean).map(a => `<button data-act="${a.id}" class="${on(a.id) ? 'on' : ''}${a.id === act.id && acts.length > 1 ? ' main' : ''}" aria-pressed="${on(a.id)}" style="--ac:${ACT_COLOR[a.id] || 'var(--accent)'}"><i class="ad" aria-hidden="true"></i>${ico(a.icon)}${esc(a.short)}<small class="cnt" aria-label="장소 ${places.filter(p => fitsOne(a, p)).length}곳">${places.filter(p => fitsOne(a, p)).length}</small></button>`).join('')
       + (() => { const all = places.filter(p => inNogo(p)).length; return all ? `<button type="button" data-nogo class="nogo${nogoOn ? ' on' : ''}" aria-pressed="${nogoOn}"><i class="ad" aria-hidden="true"></i>${ico('prohibit')}제한구역<small class="cnt">${all}</small></button>` : ''; })()
-      + (actsOff ? (nogoOn ? `<span class="h2-acts-hint"><b>제한구역 ${places.filter(p => inNogo(p)).length}곳</b> · <a href="#/nogo">목록으로 보기</a></span>` : '<span class="h2-acts-hint"><b>종목을 골라 주세요</b> · 지금은 지도에 점이 없습니다</span>') : '')
+      + (actsOff ? (nogoOn ? `<span class="h2-acts-hint"><b>갈 수 없는 곳 ${places.filter(p => inNogo(p)).length}곳</b> · <a href="#/nogo">목록으로 보기</a></span>` : '<span class="h2-acts-hint"><b>종목을 골라 주세요</b> · 지금은 지도에 점이 없습니다</span>') : '')
       + (actsOff ? '' : `<span class="h2-acts-hint"><b>점 ${places.filter(p => fitsAny(p) || (nogoOn && inNogo(p))).length}곳</b>${(() => { const w = window.__waitIds ? places.filter(fitsAny).filter(p => window.__waitIds.has(p.id)).length : 0; return w ? ` · <a class="h2-wait" href="#/together/photos">사진 보내 주실 곳 ${w}곳</a>` : ''; })()} · ${acts.length > 1 ? `종목 ${acts.length}개 · <i class="ad multi"></i>흰 점은 여러 종목이 되는 곳` : '여러 개 고를 수 있어요'}</span>`);
     // 전체 선택 ↔ 전체 해제(해제하면 지금 보던 대표 종목 하나만 남긴다 — 종목이 하나도 없으면 판정할 게 없어서)
     $('.h2-acts [data-all]').onclick = () => {
@@ -445,7 +445,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
       // 12-22 대표 '회사 PC 버벅임': 활동 지도에 필요 없는 바탕 층(공항 활주로·기찻길 점선·부두·건물·도로 번호판 등 17개)을 빼서 움직일 때마다 그리는 양을 줄임
       for (const id of ['building', 'aeroway-taxiway', 'aeroway-runway-casing', 'aeroway-area', 'aeroway-runway', 'road_area_pier', 'road_pier', 'tunnel_motorway_casing', 'tunnel_motorway_inner', 'railway_transit', 'railway_transit_dashline', 'railway_service', 'railway_service_dashline', 'railway_dashline', 'highway-shield-non-us', 'highway-shield-us-interstate', 'road_shield_us']) try { if (map.getLayer(id)) map.removeLayer(id); } catch { /* 스타일에 없으면 넘어감 */ }
       paint(map, dark());
-      if (worldOn()) { addWorldZones(map, !dark()).catch(e => console.warn('world layer', e)); import('./world_home.js?v=20261223114752').then(m => { m.mountWorldSides(map.getContainer().parentElement, map); setTimeout(() => m.mountWorldSheet(map.getContainer().parentElement, map), 800); }).catch(e => console.warn('world sides', e)); import('./world_entry.js?v=20261223114752').then(m => m.mountEntry(map.getContainer().parentElement, map)).catch(e => console.warn('world entry', e));   /* 첫 화면 '어디 가세요?'(12-20) */ }   /* 공사 4단계·개편 B 미리보기 */
+      if (worldOn()) { addWorldZones(map, !dark()).catch(e => console.warn('world layer', e)); import('./world_home.js?v=20261223130301').then(m => { m.mountWorldSides(map.getContainer().parentElement, map); setTimeout(() => m.mountWorldSheet(map.getContainer().parentElement, map), 800); }).catch(e => console.warn('world sides', e)); import('./world_entry.js?v=20261223130301').then(m => m.mountEntry(map.getContainer().parentElement, map)).catch(e => console.warn('world entry', e));   /* 첫 화면 '어디 가세요?'(12-20) */ }   /* 공사 4단계·개편 B 미리보기 */
       // 밤의 지구(별 사진): NASA 밤 위성 불빛. 밝을수록 광해가 크다. 글자 아래, 점 아래에 깐다.
       const firstSym = map.getStyle().layers.find(l => l.type === 'symbol')?.id;
       map.addSource('lights', { type: 'raster', tiles: [LIGHTS], tileSize: 256, maxzoom: 8, attribution: 'NASA GIBS Black Marble' });
@@ -578,7 +578,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
 
   // ---------- 찍기: 지구본 상태에서는 확인 말풍선, 판정 상태에서는 바로 옮긴다 ----------
   // 새 자료(world) 장소를 기존 카드로(12-20): 장소 목록에 넣고 사진을 붙인 뒤 같은 카드 흐름(go)으로
-  window.__worldPick = async (p, photos, extra) => { try { const pm = await import('./placemedia.js?v=20261223114752'); await pm.addMedia(p.id, photos, extra); } catch { /* 사진 없이 */ } if (!places.some(x => x.id === p.id)) places.push(p); go(p, 'stay'); };
+  window.__worldPick = async (p, photos, extra) => { try { const pm = await import('./placemedia.js?v=20261223130301'); await pm.addMedia(p.id, photos, extra); } catch { /* 사진 없이 */ } if (!places.some(x => x.id === p.id)) places.push(p); go(p, 'stay'); };
   function pick(p0, isSpot) {
     if (state === 'place' || isSpot) return go(p0);
     pauseSpin();
@@ -763,7 +763,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     const same = places.filter(x => x.id !== p.id && fitsAct(x) && x.lat != null).map(x => ({ x, d: km(x, p) })).filter(o => o.d <= 40).sort((m, n) => m.d - n.d).slice(0, 2);
     same.forEach(o => warm(o.x));   /* 6차 perf: 근처 같은 종목 장소 자료 미리 */
     same.forEach(o => mk('sport', `<i style="background:${ACT_COLOR[act.id] || '#a99cf5'}"></i><span>${esc(o.x.name)} <small>${o.d < 10 ? o.d.toFixed(1) : Math.round(o.d)}km</small></span>`, [o.x.lon, o.x.lat]));
-    import('./safety.js?v=20261223114752').then(m => m.safetyOf(p.id)).then(sf => {
+    import('./safety.js?v=20261223130301').then(m => m.safetyOf(p.id)).then(sf => {
       if (my !== req || state === 'globe' || chosen?.id !== p.id || !sf?.f?.length) return;
       const er = sf.f.filter(f => f.t === 'er' && f.lat != null).map(f => ({ f, d: km(f, p) })).sort((m, n) => m.d - n.d)[0];
       if (er) mk('er', `<i class="erdot"></i><span>${esc((er.f.e || er.f.n || '').replace(/ (Medical Centre|Hospital|Clinic).*$/, ''))} 응급 <small>${er.d < 10 ? er.d.toFixed(1) : Math.round(er.d)}km</small></span>`, [er.f.lon, er.f.lat]);
@@ -821,7 +821,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
       const pickH = k => { if (k === 0) return { h: r.h, best: r.best }; const d = days[k], b = d.best; return { h: d.hours.find(x => x.ms === b.from) || d.hours[0], best: b }; };
       const seg = () => (criteriaRows(act).some(x => x.scaled) ? `<span class="seg" role="radiogroup" aria-label="판정 기준">${SKILLS.map(sk => `<button type="button" role="radio" data-cskill="${sk.id}" aria-checked="${skillOf(act.id) === sk.id}" class="${skillOf(act.id) === sk.id ? 'on' : ''}">${sk.name}</button>`).join('')}</span>` : '');
       const vbox = k => { const { h, best } = pickH(k);
-        const nowl = k === 0 && r.now && r.now.ms !== h.ms && r.now.level !== h.level && !wo ? (() => { const n = local(r.now.ms, data.offset), nk = keyItem(r.now); return `<p class="hs-nowline" data-lv="${r.now.level}"><span>지금(${String(n.h).padStart(2, '0')}:00)은</span> <span>${esc(act.verdicts[r.now.level])}</span>${nk ? ` · <span>${esc(nk.label)}</span> <span>${esc(fmtIt(nk))}</span>` : ''}</p>`; })() : '';
+        const nowl = k === 0 && r.now && r.now.ms !== h.ms && r.now.level !== h.level && !wo ? (() => { const n = local(r.now.ms, data.offset), nk = keyItem(r.now); return `<p class="hs-nowline" data-lv="${r.now.level}"><span>지금(${String(n.h).padStart(2, '0')}:00)은</span> <span>${['GO', 'GO', '주의', 'NO-GO'][r.now.level]}</span>${nk ? ` · <span>${esc(nk.label)}</span> <span>${esc(fmtIt(nk))}</span>` : ''}</p>`; })() : '';
         return a7Lab(days, k, night) + (v => { const c = wo ? '' : a7Check(act, p, data, h, days[k]), i = v.indexOf('<div class="wx5'); return i < 0 ? v + c : v.slice(0, i) + c + v.slice(i); })(a7Verdict({ a: act, data, days, di: k, h, weatherOnly: wo, skillSeg: seg() })) + nowl +   /* 12-22 대표: 접기 줄은 판정 글 밑·날씨 칸 위 */ a7Best({ a: act, data, best, weatherOnly: wo }); };
       const gsec = k => { const { h } = pickH(k); return `<div class="sec-head"><h2 class="t-h2">판정 근거</h2><span class="t-sub">관문 순서대로 확인합니다</span></div>${a7Gates(act, p, data, h, days[k])}${a7Model({ a: act, data, h, di: k })}`; };
       const wk = a7Week(act, data, days, cardDi, night);
@@ -865,7 +865,7 @@ export function mountHome(root, { loadPlace, places, dark, initial, onDetail, on
     // 이 장소 날씨·환경 자료: 종목과 상관없이 모든 값을 겹치지 않게 묶어 맨 아래 접어 둔다(장소 화면·판정 화면과 같은 규칙)
     if (p.id && !String(p.id).startsWith('pt:')) mountAdvisory(box, p, '.hs-head');   // 여행경보 띠(12-10)
     wireLike(box, p);   // 좋아요(12-11)
-    if (r.loading && worldOn()) import('./world_home.js?v=20261223114752').then(m => m.mountAlt(box, p)).catch(() => {});   /* 개편 F 미리보기: 맨 아래 대안 칸 */
+    if (r.loading && worldOn()) import('./world_home.js?v=20261223130301').then(m => m.mountAlt(box, p)).catch(() => {});   /* 개편 F 미리보기: 맨 아래 대안 칸 */
     { const rvs = box.querySelector('.hs-rvslot');   // 카드 후기 최대 3개(12-11). '더보기'·'첫 후기'는 상세 소개 탭의 후기 칸으로
       if (rvs) { const sa = p.acts?.includes(act.id) ? act.id : (p.acts?.[0] || act.id), go = k => { try { sessionStorage.setItem('ac:t3go', k); } catch { /* */ } expandTo(`#/detail/${encodeURIComponent(p.id)}/${sa}`); };
         cardReviews(rvs, p, { icon: ico, onMore: () => go('reviews'), onWrite: () => go('reviewsw'), onSize: () => { if (box === $('#h2sheet') && !wide() && stageNow >= 1) requestAnimationFrame(() => setStage(stageNow)); } }); } }

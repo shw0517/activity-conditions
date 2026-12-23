@@ -1,13 +1,13 @@
 // 안전 묶음(12-09): 긴급번호 · 작은 지도(장소 + 챔버·응급실·대피소…) · 시설 목록(주소·전화·길찾기·출처).
 // 자료: data/safety/p/<id>.json (tools/safety/build.py). 시설은 OpenStreetMap(© 기여자, ODbL) + 사람이 조사한 감압챔버.
 // 거리는 직선. 이동 시간은 출처가 있을 때만(손으로 넣은 지역 자료).
-import { navMenu } from './pointmeta.js?v=20261223114752';
-import { passportLine, passport, advisoryData } from './advisory.js?v=20261223114752';
-import { mountMini } from './map.js?v=20261223114752';
+import { navMenu } from './pointmeta.js?v=20261223130301';
+import { passportLine, passport, advisoryData } from './advisory.js?v=20261223130301';
+import { mountMini } from './map.js?v=20261223130301';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const icon = n => `<i class="ph ph-${n}" aria-hidden="true"></i>`;
-const BUILD = '20261223114752';   // tools/stamp.py 가 바꾼다
+const BUILD = '20261223130301';   // tools/stamp.py 가 바꾼다
 const ver = () => BUILD;
 
 export const SF_T = {
@@ -43,7 +43,24 @@ const HAND = { 'bunaken-area': SULUT, bunaken: SULUT, 'manado-bay': SULUT, 'lemb
 const NOFLY_SRC = 'https://dan.org/health-medicine/health-resources/diseases-conditions/flying-after-diving/';
 
 const cache = new Map();
+// 12-23 세계 장소(w…): 나라 파일 하나(data/world/safety/<나라>.json, tools/safety/build_world.py)에서 이 장소가 가리키는 시설만 꺼낸다
+const wjs = u => { if (!cache.has(u)) cache.set(u, fetch(u).then(r => (r.ok ? r.json() : null)).catch(() => null)); return cache.get(u); };
+async function worldSafety(id) {
+  const z = (await wjs(`/data/world/index/loc/${id.slice(1, 3)}.json`))?.[id]; if (!z) return null;
+  const d = await wjs(`/data/world/safety/${z[0]}.json?v=${ver()}`); if (!d) return null;
+  const q = d.p[id] || {};
+  const f = (q.f || []).map(([i, km, r = '']) => {
+    const x = { ...d.f[i], km }, rr = [r.includes('n') && 'near', r.includes('e') && 'er', r.includes('b') && 'big'].filter(Boolean);
+    if (rr.length) x.r = rr;
+    if (km > 150) x.far = 1;
+    if (r.includes('x')) x.xb = '이웃 나라';
+    if (x.osm && !x.osm.startsWith('http')) x.osm = `https://www.openstreetmap.org/${x.osm}`;
+    return x;
+  });
+  return { country: d.country, em: d.em, hot: d.hot, f, ap: (q.ap || []).map(([i, km]) => ({ ...d.ap[i], km })) };
+}
 export function safetyOf(id) {
+  if (/^w[0-9a-f]{8}$/.test(id)) { const k = `w:${id}`; if (!cache.has(k)) cache.set(k, worldSafety(id)); return cache.get(k); }
   if (!cache.has(id)) cache.set(id, fetch(`data/safety/p/${encodeURIComponent(id)}.json?v=${ver()}`).then(r => (r.ok ? r.json() : null)).catch(() => null));
   return cache.get(id);
 }
@@ -97,7 +114,7 @@ function facRow(f, no, a) {
     if (f.big) rt.push(`<b class="st ok">큰 병원 · ${esc(f.big)}</b>`);
     tags.unshift(...rt);
   } else if (f.big && (f.t === 'er' || f.t === 'hos')) tags.unshift(`<b class="st ok">큰 병원 · ${esc(f.big)}</b>`);
-  else { if (f.kind) tags.push(`<b class="st ok">${esc(f.kind)}</b>`); if (f.telNote) tags.push(esc(f.telNote)); if (f.hours) tags.push(esc(f.hours)); }
+  else if (f.t !== 'ch') { if (f.kind) tags.push(`<b class="st ok">${esc(f.kind)}</b>`); if (f.telNote) tags.push(esc(f.telNote)); if (f.hours) tags.push(esc(f.hours)); }
   if (f.t !== 'ch' && f.conf) notes.push(...noteParts(f.conf).map(esc));   // 사람이 넣은 병원의 위치 기준 메모
   const note = notes.join(' · ');
   const src = f.src?.length ? (f.src || []).filter(u => !/exa\.ai|\/\/(www\.)?google\./.test(u)).map((u, i) => srcLink(u, host(u) || `출처 ${i + 1}`)).join('') : srcLink(f.osm, 'OpenStreetMap');
@@ -148,7 +165,7 @@ const telBtn = (label, n) => `<a class="tel2" href="tel:${esc(telHref(n))}">${ic
 async function embassyHtml(p, d) {
   if (passport() !== 'KR' || p.lat == null) return '';
   const [E, adv] = await Promise.all([embData(), advisoryData()]);
-  const iso = adv?.r?.[p.region] || null;
+  const iso0 = adv?.r?.[p.region] || null, iso = ['GU', 'MP', 'PR', 'VI', 'AS'].includes(iso0) ? 'US' : iso0;   // 미국령은 미국에 있는 공관이 관할(12-23: 괌에 출장소가 있는데 '이 나라에는 없어'라고 나오던 것)
   if (!E?.e?.length || iso === 'KR' || iso === 'KP' || p.region === '한국' || d?.country === '한국') return '';
   const rows = E.e.map(r => ({ r, km: kmBetween(p.lat, p.lon, r[0], r[1]) }));
   const same = iso ? rows.filter(x => x.r[6] === iso) : [];
@@ -186,7 +203,8 @@ export async function wireSafety(sec, p, a, { dark } = {}) {
   const rank = t => order.indexOf(t === 'hos' && order.includes('er') ? 'er' : t);   // 응급실·병원은 한 묶음(거리순)
   const fac = (d?.f || []).filter(f => order.includes(f.t)).sort((x, y) => rank(x.t) - rank(y.t) || x.km - y.km);
   fac.forEach((f, i) => (f.no = i + 1));
-  const em = [...(d?.em || []), ...(diveish ? d?.hot || [] : [])];
+  const em0 = d?.em || [], uni = em0.find(e => e.k === '긴급(통합)');   // 통합 번호와 같은 번호가 또 있으면 한 칸만
+  const em = [...em0.filter(e => !uni || e === uni || e.n !== uni.n), ...(diveish ? d?.hot || [] : [])];
   let html = '';
   if (em.length) html += `<h3 class="sf-h">${icon('phone-call')}긴급 번호<small>${esc(d.country || '')}</small></h3><ul class="sf-em">${em.map(e => `<li><span>${esc(e.k)}</span>${tel(e.n)}${e.note ? `<small>${esc(e.note)}</small>` : ''}${srcLink(e.src)}</li>`).join('')}</ul>`;
   html += '<div class="sf-emb-slot"></div>';   // 가까운 한국 공관(한국 여권일 때, 비동기로 채움)

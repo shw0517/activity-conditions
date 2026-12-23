@@ -33,7 +33,7 @@ function pump() {
 }
 const lim = fn => new Promise((ok, no) => { queue.push([fn, ok, no]); pump(); });
 
-const word = (a, lv) => { const v = a.verdicts[lv] || ''; return v.split(' ').slice(1).join(' ') || v; };
+const word = (a, lv) => ['GO', 'GO', '주의', 'NO-GO'][lv] || '';   // 판정 낱말은 셋(12-23)
 const shortName = p => String(p.name).replace(/\s*\([^)]*\)/g, '').trim() || p.name;
 const lastPlace = a => { const id = LS.get(`ac:cplace:${a.id}`); return id ? C.placeById(id) || null : null; };
 const countOf = a => C.PLACES.filter(p => !p.custom && !C.noJudge(p) && C.fits(a, p)).length;
@@ -92,7 +92,7 @@ const groupOf = a => groups().find(g => g.acts.some(x => x.id === a.id));
 const cover = (a, li) => `img/covers/${a.id}.jpg?v=${C.BUILD}`;
 const wideOf = (a, li, im) => { const w = li?.covers?.[`${a.id}-wide`]; if (w) return { url: `${w}?v=${C.BUILD}`, own: true }; const c = im?.covers?.[a.id]; return c ? c : { url: cover(a), own: true }; };
 const seg = (label, key, cur, opts) => `<span class="seg s5-seg" role="group" aria-label="${label}">${opts.map(([v, ic, t]) => `<button type="button" class="${cur === v ? 'on' : ''}" data-${key}="${v}" aria-pressed="${cur === v}">${I(ic)}<span>${t}</span></button>`).join('')}</span>`;
-const vword = (a, lv, full) => `<b class="v-${LVK[lv]}">${E(full ? a.verdicts[lv] : word(a, lv))}</b>`;
+const vword = (a, lv, full) => `<b class="v-${LVK[lv]}">${['GO', 'GO', '주의', 'NO-GO'][lv] || ''}</b>`;
 function shelf(title, small, inner, { cls = '', id = '', more = '' } = {}) {
   const arr = isPC() ? `<span class="s5-arr" role="group" aria-label="옆으로 넘기기"><button type="button" aria-label="이전" data-dir="-1">${I('caret-left')}</button><button type="button" aria-label="다음" data-dir="1">${I('caret-right')}</button></span>` : '';
   return `<section class="s5-shelf ${cls}"${id ? ` id="${id}"` : ''}><div class="s5-head"><h2 class="s5-h">${title}</h2>${small != null && small !== '' ? `<small>${small}</small>` : ''}${more}${arr}</div><div class="s5-rail">${inner}</div></section>`;
@@ -100,7 +100,7 @@ function shelf(title, small, inner, { cls = '', id = '', more = '' } = {}) {
 const nophoto = () => `<span class="s5-nophoto">${I('camera')}<span>사진을 기다립니다</span></span>`;
 const dbar = r => `<span class="s5-dbar${r && r.lv != null && !r.spans.length ? ' bad-all' : ''}">${r && r.lv != null ? r.spans.map(([s, e]) => `<i style="left:${(s / 24 * 100).toFixed(2)}%;width:${((e - s) / 24 * 100).toFixed(2)}%;background:var(--${LVK[r.lv]})"></i>`).join('') : ''}</span>`;
 const quad = (a, res) => `<span class="s5-quad" aria-label="오늘 장소 4곳 판정">${res ? res.rows.map(r => `<i title="${E(shortName(r.p))} ${r.lv != null ? E(word(a, r.lv)) : ''}" style="background:${r.lv != null ? `var(--${LVK[r.lv]})` : 'var(--cell)'}"></i>`).join('') : '<i></i><i></i><i></i><i></i>'}</span>`;
-const vtag = (a, lv, full) => `<span class="s5-vtag ${LVK[lv]}">${E(full ? a.verdicts[lv] : word(a, lv))}</span>`;
+const vtag = (a, lv, full) => `<span class="s5-vtag ${LVK[lv]}">${word(a, lv)}</span>`;
 function moveFoot(main) { const f = C.$app.querySelector(':scope > footer.foot'); if (f && main) main.append(f); }
 function wireArrows(root) {
   root.querySelectorAll('.s5-arr button').forEach(b => { b.onclick = () => { const r = b.closest('.s5-shelf')?.querySelector('.s5-rail'); if (r) r.scrollBy({ left: r.clientWidth * 0.8 * +b.dataset.dir, behavior: 'smooth' }); }; });
@@ -118,7 +118,7 @@ function sideHtml(cur, feat) {
     h += '</div></div>';
   }
   const ng = C.PLACES.filter(p => C.inNogo(p) && !p.custom).length;
-  if (ng) h += `<div class="nsep"></div><a class="nrow" href="#/nogo"><span class="ic">${I('prohibit')}</span><span class="nm"><span>제한구역</span><small>그 활동의 명소지만 들어갈 수 없는 곳</small></span><span></span><span class="n">${ng}</span></a>`;
+  if (ng) h += `<div class="nsep"></div><a class="nrow" href="#/nogo"><span class="ic">${I('prohibit')}</span><span class="nm"><span>갈 수 없는 곳</span><small>그 활동의 명소지만 들어갈 수 없는 곳</small></span><span></span><span class="n">${ng}</span></a>`;
   return `<aside class="s5-side" aria-label="종목"><div class="side-in">${h}</div></aside>`;
 }
 function wireSide(root, my, feat) {
@@ -177,7 +177,7 @@ function drawList(my, li, im) {
     G.forEach(g => { main += shelf(E(g.name), g.acts.length, g.acts.map(poster).join(''), { cls: 's5-posters', id: `g-${g.k}` }); });
   } else main += todayList(G, pc);
   if (!pc) { const ng = C.PLACES.filter(p => C.inNogo(p) && !p.custom).length;
-    if (ng) main += `<section class="s5-shelf"><div class="s5-head"><h2 class="s5-h">제한구역</h2><small>${ng}</small></div><a class="pan s5-nogo" href="#/nogo"><span class="lead">${I('prohibit')}</span><span><b>그 활동의 명소지만 들어갈 수 없는 곳</b><small>금지 · 중단 · 여행 금지 권고</small></span>${I('caret-right')}</a></section>`; }
+    if (ng) main += `<section class="s5-shelf"><div class="s5-head"><h2 class="s5-h">갈 수 없는 곳</h2><small>${ng}</small></div><a class="pan s5-nogo" href="#/nogo"><span class="lead">${I('prohibit')}</span><span><b>그 활동의 명소지만 들어갈 수 없는 곳</b><small>금지 · 중단 · 여행 금지 권고</small></span>${I('caret-right')}</a></section>`; }
   C.frame('활동', `<div class="s5a s5-list${pc ? ' is-pc' : ''}">${pc ? sideHtml(null, F.cont ? feat : null) : ''}<div class="s5-main">${main}</div></div>`, { tab: 'acts' });
   const root = C.$app.querySelector('.s5a');
   moveFoot(root.querySelector('.s5-main'));

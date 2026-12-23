@@ -107,6 +107,19 @@ jobs:
         run: |
           node .github/wx/pre.mjs
           python .github/wx/pre_up.py
+      # 12-23: 세계 4만 곳을 7일치 미리 판정(사이트와 같은 판정 코드) → R2 pre/all.json(곳마다 글자 하나)·pre/win.json(첫 화면 창문) → /api/pre?all=1, ?win=1
+      # 날씨는 방금 만든 WX_OUT/grid 를 직접 읽어 사이트 함수 호출(하루 10만 번 무료 한도)을 쓰지 않는다. 안 되면 성긴 칸(0.5도)으로 사이트에서 받음
+      - name: 4만 곳 미리 판정
+        if: steps.build.outputs.skip != 'true'
+        continue-on-error: true
+        timeout-minutes: 40
+        env:
+          TZ: Asia/Seoul
+          PRE_DAYS: '7'
+        run: |
+          python .github/wx/pre_sea.py
+          WX_LOCAL=1 PRE_CELL=0.1 PRE_CON=16 node --max-old-space-size=5000 .github/wx/pre_all.mjs || PRE_CELL=0.5 PRE_CON=12 node --max-old-space-size=5000 .github/wx/pre_all.mjs
+          python .github/wx/pre_up.py all win
       - name: 요약
         if: always() && steps.build.outputs.skip != 'true'
         run: |

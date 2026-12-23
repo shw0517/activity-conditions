@@ -3,8 +3,8 @@
    - 이번 주말: 첫 화면 '날씨 좋은 지역' 줄과 같은 계산(index/popular.json 인기 지역 40곳의 대표 지점을 world_judge.judgePlace 로) → 토·일 두 날 가운데 낮은 판정, 좋은 순
    - 이름은 data/known_names.json({지역 id: 아는 이름})으로 바꿈. 카드를 누르면 지도 판(window.__world.openZone), 카드 아래 작은 링크는 /w/z/<zid> 페이지
    - 판정은 낱말만 색(적기·가능·주의·불가). CSS 는 이 파일에서 넣음(styles.css 안 건드림) */
-import { thumb } from './map.js?v=20261223114752';
-import * as W from './world_judge.js?v=20261223114752';
+import { thumb } from './map.js?v=20261223130301';
+import * as W from './world_judge.js?v=20261223130301';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const pad = n => String(n).padStart(2, '0');
@@ -115,7 +115,7 @@ export async function renderPicks(root, tab0) {
       if (my !== run || !document.body.contains(box)) return;
       const best = [...got].sort((a, b) => a.r - b.r).slice(0, 24);
       box.querySelector('.rc-list')?.remove(); box.querySelector('.rc-wait')?.remove();
-      box.insertAdjacentHTML('beforeend', best.length ? `<div class="rc-list">${best.map(({ z, j, r }) => `<div class="rc-row"><button type="button" data-z="${esc(z.id)}"><span class="rc-th">${imgTag(z.hero, 250)}</span><span>${nameOf(KN, z)}<span class="rc-mt">${esc(fact(j))}</span></span><b class="rc-v k${r}">${LVS[r]}</b></button>${pageLink(z)}</div>`).join('')}</div>${done ? '' : '<p class="rc-wait">나머지 지역을 보는 중입니다.</p>'}`
+      box.insertAdjacentHTML('beforeend', best.length ? `<div class="rc-list">${best.map(({ z, j, r }) => `<div class="rc-row"><button type="button" data-z="${esc(z.id)}"><span class="rc-th">${imgTag(z.hero, 250)}</span><span>${nameOf(KN, z)}<span class="rc-mt">${esc(fact(j))}</span></span><b class="rc-v k${r}">${['GO', 'GO', '주의', 'NO-GO'][r]}</b></button>${pageLink(z)}</div>`).join('')}</div>${done ? '' : '<p class="rc-wait">나머지 지역을 보는 중입니다.</p>'}`
         : (done ? '<p class="rc-wait">이번 주말 판정을 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.</p>' : '<p class="rc-wait">날씨를 보는 중입니다.</p>'));
       wire(box);
     };

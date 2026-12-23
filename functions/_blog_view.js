@@ -14,7 +14,7 @@ const ico = (n, c) => `<i class="ph ph-${n}${c ? ' ' + c : ''}" aria-hidden="tru
 const band = v => (v >= 70 ? 'ok' : v >= 45 ? 'fair' : 'bad');
 const MO_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const MO_EN_L = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-const VW = { ko: { ok: '적기', fair: '가능', warn: '주의', bad: '불가' }, en: { ok: 'Good', fair: 'OK', warn: 'Caution', bad: 'Not suitable' } };
+const VW = { ko: { ok: 'GO', fair: 'GO', warn: '주의', bad: 'NO-GO' }, en: { ok: 'GO', fair: 'GO', warn: 'Caution', bad: 'NO-GO' } };
 export const ACTS = {
   diving: ['프리다이빙', 'Freediving', 'person-simple-swim'], scuba: ['스쿠버', 'Scuba diving', 'anchor'], astrophoto: ['별 사진', 'Astrophotography', 'moon-stars'],
   surf: ['서핑', 'Surfing', 'waves'], drone: ['드론', 'Drone', 'drone'], camping: ['캠핑', 'Camping', 'tent'], hike: ['등산', 'Hiking', 'mountains'],

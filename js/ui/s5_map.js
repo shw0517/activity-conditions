@@ -4,13 +4,13 @@
 //  PC: 왼쪽 떠 있는 판(검색 → 제목·여행 날짜 → 종목 → 오늘 좋은 곳 → 최근 본 곳 → 범례) + 판 접기. 점을 누르면 판 자리에 7안 카드
 // 지구본 화면(home.js)의 검색칸·여행 날짜·제목·종목 칩은 새로 만들지 않고 그 요소를 판 안으로 옮긴다(동작·저장·번역은 그대로).
 // '오늘 좋은 곳'은 지금 고른 종목(앞에서 3개까지)마다 4곳만 판정한다(찜 목록 → 마지막으로 본 곳 → 최근 본 곳 → 등록 장소 순).
-import { activityById } from '../activities/index.js?v=20261223114752';
-import { mediaOf } from './placemedia.js?v=20261223114752';
-import { verdictText, VC, quickV } from './a7.js?v=20261223114752';
-import { actsButton, wireActs, picked, easyOn, noneOn } from './world_acts.js?v=20261223114752';
-import { judgePlace, tripDate, dateLabel } from './world_judge.js?v=20261223114752';
-import { pickCands, judgeArg } from './world_cands.js?v=20261223114752';
-import { thumb } from './map.js?v=20261223114752';
+import { activityById } from '../activities/index.js?v=20261223130301';
+import { mediaOf } from './placemedia.js?v=20261223130301';
+import { verdictText, VC, quickV } from './a7.js?v=20261223130301';
+import { actsButton, wireActs, picked, easyOn, noneOn } from './world_acts.js?v=20261223130301';
+import { judgePlace, tripDate, dateLabel } from './world_judge.js?v=20261223130301';
+import { pickCands, judgeArg } from './world_cands.js?v=20261223130301';
+import { thumb } from './map.js?v=20261223130301';
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ico = n => `<i class="ph ph-${n}" aria-hidden="true"></i>`;
@@ -43,7 +43,7 @@ export function mountS5Map(c) {
         <section class="s5-sec s5-actsec" hidden></section>
         <section class="s5-sec" aria-label="오늘 좋은 곳"><div class="s5-sh"><h2 class="s5-h">오늘 좋은 곳</h2><small>판정 좋은 순</small></div><ul class="s5-rows" data-good></ul><button type="button" class="s5-more" data-more hidden></button></section>
         <section class="s5-sec" aria-label="최근 본 곳" data-recsec hidden><div class="s5-sh"><h2 class="s5-h">최근 본 곳</h2></div><ul class="s5-rows" data-recent></ul></section>
-        <section class="s5-sec s5-lgsec"><p class="s5-lg" aria-label="판정 색"><span><i class="l0"></i>적기</span><span><i class="l1"></i>가능</span><span><i class="l2"></i>주의</span><span><i class="l3"></i>불가</span></p></section>
+        <section class="s5-sec s5-lgsec"><p class="s5-lg" aria-label="판정 색"><span><i class="l1"></i>GO</span><span><i class="l2"></i>주의</span><span><i class="l3"></i>NO-GO</span></p></section>
       </div>
     </div>`;
   app.appendChild(pnl);
@@ -261,7 +261,7 @@ export function mountS5Map(c) {
       if (my !== job) return;
       for (const it of items) {
         const jr = res[it.p.id] || {}, lv = jr.level; it.why = jr.why || (jr.level ? '' : jr.text) || '';
-        if (lv != null && LVN[lv] != null) { it.st = 'ok'; it.lv = LVN[lv]; it.word = lv; quickV.set(`${it.p.id}|${it.a.id}`, { lv: it.lv, word: it.word }); }
+        if (lv != null && LVN[lv] != null) { it.st = 'ok'; it.lv = LVN[lv]; it.word = { 적기: 'GO', 가능: 'GO', 주의: '주의', 불가: 'NO-GO' }[lv]; quickV.set(`${it.p.id}|${it.a.id}`, { lv: it.lv, word: it.word }); }
         else it.st = J[it.a.id]?.inh === 'indoor' ? 'in' : 'none';
       }
       const rank = it => (it.st === 'ok' ? it.lv : it.st === 'in' ? 1.5 : 9);
