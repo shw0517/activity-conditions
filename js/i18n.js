@@ -57,6 +57,7 @@
       const m = k.match(/^([\s·,:;/()\-–~]*)([\s\S]*?)([\s·,:;/()\-–~.]*)$/);
       if (m && (m[1] || m[3]) && m[2] && X[m[2]] != null) out = m[1] + X[m[2]] + m[3];
     }
+    if (out == null && /입니다\.?$/.test(k)) { const t = X[k.replace(/입니다\.?$/, '')]; if (t != null) out = t + (k.endsWith('.') && !/[.。]$/.test(t) ? '.' : ''); }   // 12-24 뮤즈: 판정 이유 뒤에 '입니다'를 붙인 문장이 외국어 화면에 한국어로 남던 것
     if (out == null && /\((?:[일월화수목금토])\)/.test(k)) {   // 날짜 옆 요일 12/8(화)
       const t = k.replace(/\(([일월화수목금토])\)/g, (_, w) => `(${wd(w)})`);
       out = HANG.test(t) ? tr(t, false) : t;

@@ -1,4 +1,4 @@
-import { swipePhotos } from './drag.js?v=20261224133606';
+import { swipePhotos } from './drag.js?v=20261224204430';
 // 장소 사진·볼거리(data/placemedia.json). 그 장소에서 실제로 찍힌 사진만(위치·제목으로 확인), 출처·저작권 표기를 붙인다.
 // 아무 데나 찍은 지점에는 사진을 띄우지 않는다(그곳 사진이 아니므로).
 const V = new URL(import.meta.url).searchParams.get('v') || '';

@@ -2702,6 +2702,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .ac-mail .ph { font-size: 15px; color: var(--fg-3); }
 /* 구글 단추 바깥 사각 틀(12-13 다시): 단추 모양(알약)만 남기고 잘라 낸다 */
 .ac-google, .tg-google { width: fit-content; max-width: 100%; border-radius: 4px; overflow: hidden; line-height: 0; }
+.ac-google > div, .tg-google > div, .ac-google p, .tg-google p { line-height: normal; }   /* 12-24: 줄 높이 0 이 구글 단추 글자까지 내려가 몇 초 동안 빈 칸으로 보이던 것 */
 /* 작은 로그인 창(12-13) */
 .login-pop { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 16px; background: rgb(0 0 0 / .5); }
 .login-card { position: relative; width: min(380px, 100%); padding: 22px 20px 18px; border-radius: 16px; border: 1px solid var(--line); background: var(--surface); box-shadow: 0 12px 40px rgb(0 0 0 / .35); text-align: center; }

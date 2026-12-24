@@ -2,7 +2,7 @@
    - 묶음과 대표 사진은 data/nh/ex.json(tools/ex_build.py, 눈으로 보고 고른 곳만).
    - 판정은 미리 해 둔 7일 판정(pre)으로 세고, 화면에 보이는 줄은 그 자리에서 다시 판정해 장소 화면과 맞춤.
    - 주소: #/acts/<묶음>[/all] · #/acts/nation[/<대륙>] · #/acts/c-JP[/<취향>|/all] · #/acts/pick[/2~8] · #/acts/me[/all] · #/acts/edit · #/acts/t-<공유> */
-import * as T from './taste.js?v=20261224133606';
+import * as T from './taste.js?v=20261224204430';
 const OV = new Map(), FIX = new Set();   // OV: 그 자리에서 다시 본 판정, FIX: 다 다시 본 묶음+날
 let C, B = null, run0 = 0;   // C: nh.js 부품, B: 자료
 const F = { s: 'best', ct: '', cc: '', zid: '', a: '', go: 0 }, FQ0 = { ...F }; let fk = '', here = null;
@@ -24,8 +24,9 @@ async function base() {
   B = { ov: OV, X, E, CT, co, ds, days, k: Math.max(0, at - st), out: at < 0, S: days.map(d => C.CXS(X, P.d[d], d)), bad: new Set(E.bad), skip: new Set(E.skip), cc: i => X.z[X.r[i][2]][1], a: i => X.a[X.r[i][3]] };
   return B;
 }
-const code = (i, j = B.k) => (OV.size && OV.get(i + '|' + B.days[j])) || B.S[j]?.[i] || '', wkN = i => B.S.reduce((n, s, j) => n + (isG(code(i, j)) ? 1 : 0), 0), PC1 = v => (v.o === 'shut' ? 'c' : v.o === 'off' ? 's' : v.in ? 'i' : v.g === 1 ? 'g' : v.g === -1 ? 'x' : 'h');
-const goN = L => B.S.map((s, j) => { let n = 0; for (const i of L) if (isG(code(i, j))) n++; return n; });
+const isGi = (i, j) => { const c = code(i, j); return c === 'g' || (c === 'i' && !C.OUTA.has(B.a(i))); };   // 별 보기의 천문관처럼 밖에서 하는 활동의 실내는 GO 로 세지 않음(12-24)
+const code = (i, j = B.k) => (OV.size && OV.get(i + '|' + B.days[j])) || B.S[j]?.[i] || '', wkN = i => B.S.reduce((n, s, j) => n + (isGi(i, j) ? 1 : 0), 0), PC1 = v => (v.o === 'shut' ? 'c' : v.o === 'off' ? 's' : v.in ? 'i' : v.g === 1 ? 'g' : v.g === -1 ? 'x' : 'h');
+const goN = L => B.S.map((s, j) => { let n = 0; for (const i of L) if (isGi(i, j)) n++; return n; });
 const ids = g => g.L.map(x => B.X.pos.get(x[0])).filter(i => i != null);
 const photo = (i, w) => { const r = B.X.r[i], u = B.E.u[r[0]]; return u ? C.thumb(u, w) : ''; };
 const nameI = i => { const d = B.ds.get(i); if (d) { if (ko()) return C.E(d[1]); const t = window.__tr?.(d[1]); if (t && !/[가-힣]/.test(t)) return C.E(t); } return C.E(C.nameOf(C.fromIdx(B.X, i))); };
@@ -78,7 +79,7 @@ const order = L => {
   const K = new Map(L.map(i => [i, F.s === 'near' && POS ? [X.r[i][4] == null ? 1e9 : C.km(POS[0], POS[1], X.r[i][4], X.r[i][5])] : F.s === 'week' ? [-wkN(i), rk(i), pic(i), i] : [rk(i), pic(i), like(i), B.ds.has(i) ? 0 : 1, -wkN(i), i]]));
   return [...L].sort((a, b) => { const p = K.get(a), r = K.get(b); for (let n = 0; n < p.length; n++) if (p[n] !== r[n]) return p[n] - r[n]; return 0; });
 };
-const pass = (i, no) => { const z = B.X.z[B.X.r[i][2]]; return (no === 'ct' || !F.ct || B.co[z[1]] === F.ct) && (no === 'cc' || !F.cc || z[1] === F.cc) && (no === 'zid' || !F.zid || z[0] === F.zid) && (no === 'a' || !F.a || TK.find(t => t[0] === F.a)?.[2].includes(B.a(i))) && (!F.go || isG(code(i))); };
+const pass = (i, no) => { const z = B.X.z[B.X.r[i][2]]; return (no === 'ct' || !F.ct || B.co[z[1]] === F.ct) && (no === 'cc' || !F.cc || z[1] === F.cc) && (no === 'zid' || !F.zid || z[0] === F.zid) && (no === 'a' || !F.a || TK.find(t => t[0] === F.a)?.[2].includes(B.a(i))) && (!F.go || isGi(i)); };
 const fbar = one => { const b = (k, t, on) => `<button data-xf="${k}" class="${on ? 'on' : ''}"><span>${t}</span>${CV}</button>`, z = F.zid && B.X.z.find(x => x[0] === F.zid)?.[2];
   return `<div class="efl"><div>${b('s', SORT.find(s => s[0] === F.s)[1], 1)}${one ? b('zid', z ? C.E(z) : '지역', F.zid) + (one === 'cc' ? b('a', TK.find(t => t[0] === F.a)?.[1] || '취향', F.a) : '') : b('ct', C.CONT.find(k => k[0] === F.ct)?.[1] || '대륙', F.ct) + b('cc', C.E(B.X.cn[F.cc] || '') || '나라', F.cc)}</div>${B.days.length ? `<button class="tg${F.go ? ' go' : ''}" data-xf="go" role="switch" aria-checked="${!!F.go}"><span>GO만 보기</span><i></i></button>` : ''}</div>`; };
 /* 목록 화면 하나: H = { n 제목, sub, img, op, L 전체 색인, one 나라가 정해짐, mid, foot, best } */
@@ -95,7 +96,7 @@ function listPage(H) {
 }
 function rows() {
   const H = LIST, R = C.ROOT(), box = R.querySelector('#ex-l'); if (!box) return; R.querySelector('#ex-f').innerHTML = H.L.length > 6 ? fbar(H.one) : '';
-  const go1 = x => (B.days.length ? [...x.filter(i => isG(code(i))), ...x.filter(i => !isG(code(i)))] : x), L = (H.keep && F.s === 'best' ? go1 : order)(H.L.filter(i => pass(i))); let at = 0; io?.disconnect(); box.innerHTML = L.length ? '' : '<p class="none">조건에 맞는 곳이 없습니다. 위에서 하나를 풀어 보세요</p>';
+  const go1 = x => (B.days.length ? [...x.filter(i => isGi(i)), ...x.filter(i => !isGi(i))] : x), L = (H.keep && F.s === 'best' ? go1 : order)(H.L.filter(i => pass(i))); let at = 0; io?.disconnect(); box.innerHTML = L.length ? '' : '<p class="none">조건에 맞는 곳이 없습니다. 위에서 하나를 풀어 보세요</p>';
   const more = () => { const h = document.createElement('div'); h.innerHTML = L.slice(at, at + 20).map(row).join(''); at += 20; const n = [...h.children]; box.append(...n); n.forEach(e => { see.observe(e); const m = e.querySelector('img'); if (m) m.onerror = () => m.remove(); }); };
   more(); if (at < L.length) { const s = document.createElement('div'); s.className = 'end'; box.after(s); R.querySelectorAll('.end').forEach(e => e !== s && e.remove()); io = new IntersectionObserver(e => { if (!e.some(x => x.isIntersecting)) return; more(); io.unobserve(s); if (at < L.length) requestAnimationFrame(() => io.observe(s)); }, { rootMargin: '900px' }); io.observe(s); } else R.querySelectorAll('.end').forEach(e => e.remove());
 }
@@ -176,10 +177,10 @@ function pickPage(y) {
 async function match(t) {
   const w = T.weights(t), X = B.X, K = Object.keys(w).sort((a, b) => w[b] - w[a]), free = t.q.fee === -1 ? await FREE() : null, far = t.q.fly === -1 ? await home() : null, by = new Map(K.map(a => [a, []]));
   X.r.forEach((r, i) => { const L = by.get(X.a[r[3]]); if (!L || !(r[6] & 8192) || r[6] & 1 << 19 || r[4] == null || B.bad.has(X.z[r[2]][1]) || B.skip.has(r[0])) return; if (far && C.km(far[0], far[1], r[4], r[5]) > 5000) return; L.push(i); });
-  const Q = K.map(a => { const L = by.get(a).sort((p, q) => (free ? free.has(q) - free.has(p) : 0) || B.ds.has(q) - B.ds.has(p) || isG(code(q)) - isG(code(p)) || wkN(q) - wkN(p) || p - q), h = new Map(); L.slice(0, 400).forEach(i => { const c = B.cc(i); (h.get(c) || h.set(c, []).get(c)).push(i); }); const o = []; for (; h.size;) for (const [c, l] of h) { o.push(l.shift()); if (!l.length) h.delete(c); } return o.concat(L.slice(400)); }).filter(l => l.length);
+  const Q = K.map(a => { const L = by.get(a).sort((p, q) => (free ? free.has(q) - free.has(p) : 0) || B.ds.has(q) - B.ds.has(p) || isGi(q) - isGi(p) || wkN(q) - wkN(p) || p - q), h = new Map(); L.slice(0, 400).forEach(i => { const c = B.cc(i); (h.get(c) || h.set(c, []).get(c)).push(i); }); const o = []; for (; h.size;) for (const [c, l] of h) { o.push(l.shift()); if (!l.length) h.delete(c); } return o.concat(L.slice(400)); }).filter(l => l.length);
   const o = [], last = []; for (let n = 0; Q.some(l => l.length); n++) { const l = Q[n % Q.length]; if (!l.length) continue; let j = l.slice(0, 8).findIndex(i => !last.includes(B.cc(i))); if (j < 0) j = 0; const [i] = l.splice(j, 1); last.push(B.cc(i)); if (last.length > 3) last.shift(); o.push(i); }
   /* 그날 GO인 곳(비가 좋음이면 주의도). 비가 싫음이면 앞쪽은 비 확률 50% 미만만 */
-  const ok = o.filter(i => !B.days.length || isG(code(i)) || (t.q.rain === 1 && code(i) === 'h')); let top = null;
+  const ok = o.filter(i => !B.days.length || isGi(i) || (t.q.rain === 1 && code(i) === 'h')); let top = null;
   if (t.q.rain === -1 && B.days.length && ok.length > 3) { const c = ok.slice(0, 24), day = B.days[B.k], late = new Promise(z => setTimeout(z, 7000)); top = Promise.all(c.map(i => Promise.race([C.PV(C.fromIdx(X, i), day).catch(() => null), late]))).then(v => { const dry = c.filter((_, n) => v[n] && (v[n].in || (v[n].g === 1 && +(/비 (\d+)%/.exec(v[n].f || '')?.[1] ?? 0) < 50))); return (dry.length > 2 ? dry : ok).slice(0, 5); }); }
   return { L: o, ok, top, far: !!far, free: !!free };
 }
@@ -214,7 +215,7 @@ function editPage() {
 export async function homeRow(ctx, el, day) {
   C = ctx; await Promise.all([exCss(C.VQ), base()]); if (!C.alive() || !el.isConnected) return; const t = T.loadT();
   if (!t) { el.innerHTML = `<a class="tmi" href="#/acts/pick"><span class="t3">${['canal', 'spa', 'cliff'].map(k => `<img src="${C.E(C.thumb(B.E.u[T.PICS.find(p => p[0] === k)[4]], 250))}" alt="">`).join('')}</span><span><b>여행 성향 테스트</b><small>여덟 장면에 답하면 어울리는 곳을 찾아 드립니다</small></span>${C.I('caret-right')}</a>`; return; }
-  const m = await match(t); let L = [...new Set([...(await m.top || []), ...m.ok])].slice(0, 12); await recheck(L, B.k); L = L.filter(i => isG(code(i)) || (t.q.rain === 1 && code(i) === 'h')).slice(0, 8); if (L.length > 1) L.length -= L.length % 2; if (!C.alive() || !el.isConnected) return;
+  const m = await match(t); let L = [...new Set([...(await m.top || []), ...m.ok])].slice(0, 12); await recheck(L, B.k); L = L.filter(i => isGi(i) || (t.q.rain === 1 && code(i) === 'h')).slice(0, 8); if (L.length > 1) L.length -= L.length % 2; if (!C.alive() || !el.isConnected) return;
   el.innerHTML = `<div class="hd"><h2 data-noi18n>${C.E(T.nickOf(t, lang()))}</h2><a class="lk" href="#/acts/me">취향 결과 보기</a><p class="sub"><span>${day} 떠나도 좋은 곳을 취향대로 골랐습니다</span></p></div>${L.length ? `<div class="cg">${L.map(i => C.card(C.fromIdx(B.X, i), code(i))).join('')}</div>` : '<p class="sub">이날은 취향에 맞는 GO가 없습니다. 날짜를 바꿔 보십시오</p>'}`; C.wireN(el);
 }
 

@@ -65,3 +65,6 @@
   background-repeat: no-repeat !important; background-position: 4px 0 !important; background-size: 100% 100% !important;
 }
 :root .wl .rail .ti .jb.jb-in { background: #000c !important; color: #fff; padding: 0 6px; }
+
+/* 구글 단추가 다 뜰 때까지 덮어 두는 안내(12-24) */
+.gwait{position:relative;min-width:min(320px,100%);min-height:44px}.gwait::after{content:attr(data-w);position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;background:var(--bg,#fff);color:var(--mut,#5f6368);border:1px solid var(--line,#dadce0);border-radius:4px;font-size:14px;line-height:1.3}
