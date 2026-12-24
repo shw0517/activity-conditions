@@ -4,7 +4,11 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from upload import store  # noqa: E402
 from common import OUT  # noqa: E402
 
-for n in sys.argv[1:] or ["latest"]:
+import glob  # noqa: E402
+
+# "hours" = 시각마다 만든 묶음(pre/h/*.json, 이름이 시각%48 이라 이틀마다 덮어써짐)
+names = [x for a in (sys.argv[1:] or ["latest"]) for x in (sorted("h/" + os.path.basename(p)[:-5] for p in glob.glob(os.path.join(OUT, "pre", "h", "*.json"))) if a == "hours" else [a])]
+for n in names:
     p = os.path.join(OUT, "pre", n + ".json")
     if not os.path.exists(p):
         print(f"pre/{n}: 파일 없음, 건너뜀"); continue

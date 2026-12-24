@@ -119,7 +119,7 @@ jobs:
         run: |
           python .github/wx/pre_sea.py
           WX_LOCAL=1 PRE_CELL=0.1 PRE_CON=16 node --max-old-space-size=5000 .github/wx/pre_all.mjs || PRE_CELL=0.5 PRE_CON=12 node --max-old-space-size=5000 .github/wx/pre_all.mjs
-          python .github/wx/pre_up.py all win
+          python .github/wx/pre_up.py all win hours
       - name: 요약
         if: always() && steps.build.outputs.skip != 'true'
         run: |
