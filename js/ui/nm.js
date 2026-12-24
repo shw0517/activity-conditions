@@ -3,9 +3,9 @@
    - 땅 색 = 그 지역에서 바깥 장소가 오늘 얼마나 GO 인지(4만 곳 미리 판정, STAT 와 같은 자료). 동그라미 숫자는 쓰지 않음(대표가 싫어함).
    - 별 보기·오로라를 고르면 광해(도시 불빛, NASA)로 바꿔 볼 수 있고, 지역에서는 응급실을 켤 수 있다.
    - 경계: data/world/t(gtiles.js) · 지역 모양: data/world/regions/<나라>.json · 응급실: data/world/safety/<나라>.json */
-import { useTiles } from '../engine/gtiles.js?v=20261224054630';
-import { stack, near as nearPts } from './tapstack.js?v=20261224054630';
-import { advisoryData, GOV } from './advisory.js?v=20261224054630';
+import { useTiles } from '../engine/gtiles.js?v=20261224125347';
+import { stack, near as nearPts } from './tapstack.js?v=20261224125347';
+import { advisoryData, GOV } from './advisory.js?v=20261224125347';
 
 const GRP = [['', '모두'], ['dive', '다이빙', ['scuba', 'freedive']], ['snorkel', '스노클링', ['snorkel']], ['surf', '서핑', ['surf']], ['hike', '하이킹', ['hike', 'mountain']], ['stars', '별 보기', ['stars']], ['aurora', '오로라', ['aurora']], ['balloon', '열기구', ['balloon']], ['view', '전망', ['view']], ['sight', '명소', ['landmark', 'castle', 'ruin', 'oldtown', 'religion']]];
 const PAL = { l: { g1: '#74bd8f', g2: '#c3e3cd', y: '#f5d999', r: '#e9a79c', n: '#dfe3e6', bg: '#ffffff', sea: '#e6eef2', line: '#ffffff', reg: '#e9edef', edge: '#c9d0d5', tx: '#17181a', halo: 'rgba(255,255,255,.85)' }, d: { g1: '#3b8a5c', g2: '#2b5a42', y: '#8a6c2c', r: '#8c4a42', n: '#303338', bg: '#131314', sea: '#1b2229', line: '#131314', reg: '#26292d', edge: '#4a4f55', tx: '#f2f2f2', halo: 'rgba(15,16,18,.85)' } };
@@ -18,7 +18,7 @@ let act = '', lights = false, er = false, road = false, ME = null, KEEP = false;
 export async function mapPage(run, C, x) {
   const { ROOT, E, I, J, alive } = C, D = C.isDark() ? PAL.d : PAL.l, tr = s => ((window.__lang || 'ko') === 'ko' ? s : window.__tr?.(s) || s);
   document.body.classList.add('nm-on'); if (!x && !KEEP) { act = ''; lights = er = false; } KEEP = false;
-  ROOT.innerHTML = `<div class="nmx"><div class="nmh"><div class="nmt"><a class="bk" hidden aria-label="뒤로">${I('arrow-left')}</a><h1></h1><button class="sc" aria-label="찾기">${I('magnifying-glass')}</button><div class="bar-r">${window.__mapTop?.() || ''}</div></div><nav class="nma" aria-label="종목">${GRP.map(([k, n]) => `<button data-a="${k}">${n}</button>`).join('')}</nav></div>
+  ROOT.innerHTML = `<div class="nmx"><div class="nmh"><div class="nmt"><a class="bk" hidden aria-label="뒤로">${I('arrow-left')}</a><h1></h1><button class="sc" aria-label="찾기">${I('magnifying-glass')}</button><div class="bar-r">${window.__mapTop?.() || ''}</div></div><nav class="nma" aria-label="활동">${GRP.map(([k, n]) => `<button data-a="${k}">${n}</button>`).join('')}</nav></div>
   <div class="nmm"><div class="nmc" aria-label="지도"></div><div class="nmb"><button data-ly aria-label="지도에 보일 것">${I('stack')}</button><button data-me aria-label="내 위치">${I('crosshair')}</button></div><div class="nmy" hidden></div><p class="nmo2" data-noi18n hidden><a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></p></div>
   <div class="nmp"><button class="nmg0" type="button" aria-label="목록 올리기"><i></i></button><div class="nmk"></div><p class="nml"></p><div class="nmd"></div><div class="nmr"></div></div></div>`;
   const $ = s => ROOT.querySelector(s), box = $('.nmx'), el = $('.nmc');
@@ -56,7 +56,7 @@ export async function mapPage(run, C, x) {
   V('ps', 'pts', '', 'circle', { 'circle-color': ['match', ['get', 'v'], 'g', PT.g, 'h', PT.h, 'x', PT.x, 'i', PT.i, PT.s], 'circle-radius': 12, 'circle-stroke-color': '#fff', 'circle-stroke-width': 3 }, ['==', ['get', 'id'], '']);
   V('pts', 'pts', '', 'circle', { 'circle-color': ['match', ['get', 'v'], 'g', PT.g, 'h', PT.h, 'x', PT.x, 'i', PT.i, PT.s], 'circle-radius': ['interpolate', ['linear'], ['zoom'], 1, ['match', ['get', 'v'], ['g', 'h', 'x', 'i'], 3, 1.9], 5, ['match', ['get', 'v'], ['g', 'h', 'x'], 5, 3.1], 10, ['match', ['get', 'v'], ['g', 'h', 'x'], 7.5, 4.7]], 'circle-stroke-color': C.isDark() ? D.bg : '#fff', 'circle-stroke-width': 1.4 }, null, { 'circle-sort-key': ['match', ['get', 'v'], 'g', 5, 'h', 4, 'x', 3, 1] });
   V('er', 'er', '', 'circle', { 'circle-color': ['match', ['get', 't'], 'ch', '#17181a', '#fff'], 'circle-radius': 8, 'circle-stroke-color': '#D8453C', 'circle-stroke-width': 2 }); V('ert', 'er', '', 'symbol', { 'text-color': ['match', ['get', 't'], 'ch', '#fff', '#D8453C'] }, null, { 'text-field': '+', 'text-size': 19, 'text-font': ['Noto Sans Bold'], 'text-offset': [0, -.05], 'text-allow-overlap': true, 'text-ignore-placement': true });
-  V('nm', 'names', '', 'symbol', { 'text-color': D.tx, 'text-halo-color': D.halo, 'text-halo-width': 1.6, 'text-opacity': 1 }, null, { 'text-field': ['get', 'n'], 'text-size': ['get', 'z'], 'text-font': ['Noto Sans Bold'], 'text-max-width': 7, 'symbol-sort-key': ['get', 'k'], 'text-padding': 3 });
+  V('nm', 'names', '', 'symbol', { 'text-color': D.tx, 'text-halo-color': D.halo, 'text-halo-width': 1.6, 'text-opacity': 1 }, null, { 'text-field': ['case', ['!=', ['coalesce', ['get', 'q'], ''], ''], ['format', ['get', 'n'], {}, '\n', {}, ['get', 'q'], { 'font-scale': .82 }], ['get', 'n']], 'text-size': ['get', 'z'], 'text-font': ['Noto Sans Bold'], 'text-max-width': 7, 'symbol-sort-key': ['get', 'k'], 'text-padding': 3 });
 
   /* ---------- 색·점·이름 ---------- */
   const paint = () => {   // 지구본에서 종목을 고르면 나라째 칠함(12-23 대표: 회색 땅에 점만 있으니 오류로 보임)
@@ -77,7 +77,7 @@ export async function mapPage(run, C, x) {
   };
   const names = async () => {
     let f = []; if (!lv) { const at = labs(), big = k => (LAB[k]?.[0]?.[2] || 0), sz = (k, n) => (big(k) > 7 ? 16 : n > 700 || big(k) > 3.4 ? 14 : 12.5); f = [...cs.map(c => [c.code, at(c.code, c.lon, c.lat), { n: tr(c.n), c: c.code, z: sz(c.code, c.c), k: c.code === HOME ? -1e6 : big(c.code) > 5 ? -1e5 * big(c.code) : -c.c }]), ...em.map(c => [c.code, at(c.code, c.lon, c.lat), { n: cn[c.code], c: c.code, z: 12.5, k: -Math.min(60, c.a) }])].filter(q => q[1]).map(q => pt([q[1][0], q[1][1]], q[2])); const key = f.map(q => q.properties.c + q.geometry.coordinates[0]).join(); if (key === nmk) return; nmk = key; }
-    else if (lv === 1 && !EM.has(cc)) { const R = await region(); if (!alive(run) || lv !== 1) return; f = (R?.features || []).filter(q => q.properties.lx != null && byZ.has(q.properties.zid)).map(q => pt([q.properties.lx, q.properties.ly], { n: zShort(Z.get(q.properties.zid)?.[2] || ''), z: 15, k: -(byZ.get(q.properties.zid)?.length || 0) })); }
+    else if (lv === 1 && !EM.has(cc)) { const R = await region(); if (!alive(run) || lv !== 1) return; f = (R?.features || []).filter(q => q.properties.lx != null && byZ.has(q.properties.zid)).map(q => pt([q.properties.lx, q.properties.ly], { n: zShort(Z.get(q.properties.zid)?.[2] || ''), z: 15, q: ((k, L) => (k ? `${k.toLocaleString('en-US')}${L === 'ko' ? '곳' : ''}` : ''))(cnt(byZ.get(q.properties.zid) || []).n, window.__lang || 'ko'), k: -(byZ.get(q.properties.zid)?.length || 0) })); }
     if (lv) nmk = ''; M.getSource('names').setData(fc(f)); const w = lights || C.isDark(); M.setPaintProperty('nm', 'text-color', w ? '#fff' : D.tx); M.setPaintProperty('nm', 'text-halo-color', w ? 'rgba(8,10,14,.8)' : D.halo);
   };
   const region = async () => { const k = cc; if (REG?.k !== k) REG = { k, p: J(`/data/world/regions/${k}.json`).catch(() => null) }; return REG.p; };
@@ -181,14 +181,21 @@ export async function mapPage(run, C, x) {
   const sw = c => `<i class="sq" style="background:${[D.n, D.g1, D.g2, D.y, D.r][c]}"></i>`;
   const lg = (b, t) => `<span class="lg1">${b}<span${/[가-힣]/.test(t) ? '' : ' data-noi18n'}>${t}</span></span>`, dt = c => `<i class="sq o" style="background:${PT[c]}"></i>`;
   const legend = () => { $('.nml').innerHTML = lights ? `<span>${I('lightbulb')}밝은 곳이 도시 불빛입니다. 어두울수록 별이 잘 보입니다</span>` : !ok ? '<span>판정을 준비하고 있습니다</span>' : lv === 2 ? lg(dt('g'), 'GO') + lg(dt('h'), '주의') + lg(dt('x'), 'NO-GO') + lg(dt('s'), '시즌 밖') + (er ? lg('<i class="sq o er"></i>', '응급실') : '') : lg(sw(1), '대부분 GO') + lg(sw(2), '절반쯤 GO') + lg(sw(3), '주의 많음') + lg(sw(4), 'NO-GO 많음'); };
-  const dayBar = () => { if (!lv) $('.nmt h1').innerHTML = `<span>${C.ahead(day) ? '지도' : '오늘의 지도'}</span>`; $('.nmd').innerHTML = days.map((d, k) => `<button data-dd="${d}" class="${d === day ? 'on' : ''}">${k === 0 && C.ahead(d) === 0 ? '오늘' : `<span>${C.wd(d)}</span> <span data-noi18n>${+d.slice(8)}</span>`}</button>`).join(''); };
+  /* 제목 밑에 포인트 수(12-24 대표 '나라 선택하면 나라의 포인트가 몇개인지, 지역마다'). 활동을 고르면 그 활동 수 */
+  const title = () => {
+    const n = l => cnt(l).n, sub = (a, k) => `<small class="pn">${a}${a ? ', ' : ''}<span>포인트 ${C.NN(k)}곳</span></small>`, zn = lv === 2 ? zShort(Z.get(zid)[2]) : '', c = tr(cn[cc] || cc);
+    if (!lv) { const L = [...byC.values()].map(n).filter(Boolean); $('.nmt h1').innerHTML = `<span>${C.ahead(day) ? '지도' : '오늘의 지도'}</span>${sub(`<span>${L.length}개 나라</span>`, L.reduce((a, b) => a + b, 0))}`; }
+    else if (lv === 1) { const L = [...byZ].filter(([z]) => Z.get(z)?.[1] === cc).map(q => n(q[1])).filter(Boolean); $('.nmt h1').innerHTML = `<span>${E(c)}</span>${EM.has(cc) ? '' : sub(`<span>${L.length}개 지역</span>`, L.reduce((a, b) => a + b, 0))}`; }
+    else $('.nmt h1').innerHTML = `<span>${E(zn)}</span>${sub(zn !== c ? `<span>${E(c)}</span>` : '', n(byZ.get(zid) || []))}`;
+  };
+  const dayBar = () => { $('.nmd').innerHTML = days.map((d, k) => `<button data-dd="${d}" class="${d === day ? 'on' : ''}">${k === 0 && C.ahead(d) === 0 ? '오늘' : `<span>${C.wd(d)}</span> <span data-noi18n>${+d.slice(8)}</span>`}</button>`).join(''); };
   const goTxt = c => (c.g ? `<b class="gt" data-noi18n>GO</b> <span>${C.NN(c.g)}곳</span>` : c.h ? `<b class="gt so2 cu">주의</b> <span>${C.NN(c.h)}곳</span>` : c.x ? `<b class="gt no" data-noi18n>NO-GO</b> <span>${C.NN(c.x)}곳</span>` : `<span class="mu">${c.i ? '실내' : '시즌 밖'}</span>`);
   const list = () => {
-    const box = $('.nmr'), k = $('.nmk'); k.innerHTML = '';
+    const box = $('.nmr'), k = $('.nmk'); k.innerHTML = ''; title(); if (lv === 1) names();
     if (lv === 1 && EM.has(cc)) { box.innerHTML = emptyC(); return; }
     if (lv < 2) {
       const L = (lv ? [...byZ].filter(([z]) => Z.get(z)?.[1] === cc).map(([z, l]) => ({ k: z, n: zShort(Z.get(z)[2]), c: cnt(l) })) : [...byC].map(([z, l]) => ({ k: z, n: tr(cn[z] || z), c: cnt(l) }))).filter(o => o.c.n).sort((a, b) => b.c.g - a.c.g || b.c.n - a.c.n);
-      box.innerHTML = `<h2>${lv ? '지역 고르기' : 'GO가 많은 나라'}</h2><div class="nmg">${L.slice(0, lv ? 80 : 24).map(o => `<a href="#/m/${o.k}">${sw(code(o.c))}<b>${E(o.n)}</b><span class="c">${goTxt(o.c)}</span></a>`).join('')}</div>`; return;
+      box.innerHTML = `<h2>${lv ? '지역 고르기' : 'GO가 많은 나라'}</h2><div class="nmg">${L.slice(0, lv ? 80 : 24).map(o => `<a href="#/m/${o.k}">${sw(code(o.c))}<b>${E(o.n)} <i class="pn">${C.NN(o.c.n)}곳</i></b><span class="c">${goTxt(o.c)}</span></a>`).join('')}</div>`; return;
     }
     const mo = +day.slice(5, 7), inS = i => { const m = C.fromIdx(X, i).m; return m?.length && !m.map(Number).includes(mo) ? 0 : 1; }, s = S(), top = new Map((rank || []).map((id, i) => [id, i])), V = { g: 0, i: 1, h: 2, x: 3, s: 4 }, rk = i => V[s[i]] ?? (inS(i) ? 3.5 : 5), L = (byZ.get(zid) || []).filter(inA).sort((a, b) => rk(a) - rk(b) || (top.get(X.r[a][0]) ?? 99) - (top.get(X.r[b][0]) ?? 99)), c = cnt(byZ.get(zid) || []);
     if (sel) { const p = L.map(i => C.fromIdx(X, i)).find(p => p.id === sel); if (p) k.innerHTML = C.row(p); }
@@ -205,7 +212,7 @@ export async function mapPage(run, C, x) {
   const none = () => {
     const b = RB, c = b ? [(b[0][0] + b[1][0]) / 2, (b[0][1] + b[1][1]) / 2] : null, s = S(), km = r => Math.hypot((r[4] - c[1]) * 111, (r[5] - c[0]) * 111 * Math.cos(c[1] * Math.PI / 180));
     const L = c ? X.r.map((r, i) => i).filter(i => inA(i) && X.r[i][4] != null && 'ghx'.includes(s[i] || '-')).map(i => [km(X.r[i]), i]).sort((m, n) => m[0] - n[0]).slice(0, 5) : [];
-    return `<div class="nme"><h2>이 지역에는 이 종목이 없습니다</h2><button class="bt l" data-a="">모든 장소 보기</button></div>${L.length ? `<div class="hd"><h2>가장 가까운 곳</h2></div>${L.map(o => C.row(C.fromIdx(X, o[1]))).join('')}` : ''}`;
+    return `<div class="nme"><h2>이 지역에는 이 활동이 없습니다</h2><button class="bt l" data-a="">모든 장소 보기</button></div>${L.length ? `<div class="hd"><h2>가장 가까운 곳</h2></div>${L.map(o => C.row(C.fromIdx(X, o[1]))).join('')}` : ''}`;
   };
   /* 대표 사진 몇 장을 지도 위에: 서로 겹치지 않게, 오늘 GO 인 곳부터 */
   const photos = async () => {
@@ -233,7 +240,7 @@ export async function mapPage(run, C, x) {
     if (z) { lv = 2; zid = z[0]; cc = z[1]; } else if (byC.has(v) || EM.has(v)) { cc = v; zid = ''; lv = 1; const L = [...byZ.keys()].filter(k => Z.get(k)?.[1] === v); if (L.length === 1) { lv = 2; zid = L[0]; } } else { lv = 0; cc = zid = ''; }
     if (lv === 1 && EM.has(cc) && !ADV) ADV = await advisoryData(); if (g !== G) return; box.classList.toggle('em', lv === 1 && EM.has(cc)); paint(); mk?.remove(); mk = null; if (lv !== 2) road = false; roads();
     box.dataset.lv = lv; const bk = $('.bk'), one = lv === 2 && [...byZ.keys()].filter(k => Z.get(k)?.[1] === cc).length === 1; bk.hidden = !lv; bk.href = lv === 2 && !one ? `#/m/${cc}` : '#/m';
-    $('.nmt h1').innerHTML = lv === 0 ? '<span>오늘의 지도</span>' : lv === 1 ? `<span>${E(tr(cn[cc] || cc))}</span>` : `<span>${E(zShort(Z.get(zid)[2]))}</span>${zShort(Z.get(zid)[2]) !== tr(cn[cc]) ? `<small>${E(tr(cn[cc] || ''))}</small>` : ''}`;
+    title();
     er = er && lv === 2; tabs(); legend(); dayBar(); menu(false); $('.nmp').scrollTop = 0;
     if (!calm) { $('.nmt h1').animate([{ opacity: 0, transform: `translateX(${lv > was ? 14 : -14}px)` }, { opacity: 1, transform: 'none' }], { duration: 380, easing: 'ease-out' }); $('.nmr').animate([{ opacity: 0 }, { opacity: 1 }], { duration: 420, easing: 'ease-out' }); }
     /* 움직임: 이름·점을 먼저 걷고 → 고른 땅은 제 색으로 남긴 채 둘레만 옅어지며 당겨지고 → 도착할 즈음 회색 바탕으로 바뀌며 점과 사진이 올라옴. 뒤로 갈 때는 거꾸로 */

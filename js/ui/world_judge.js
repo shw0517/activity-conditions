@@ -1,7 +1,7 @@
-import { shutOn, seasonHard } from '../engine/shut.js?v=20261224054630';
-import { derive, evaluateHour, local, setWorldDays } from '../engine/engine.js?v=20261224054630';
-import { activityById } from '../activities/index.js?v=20261224054630';
-import { SUB_ACT } from '../activities/scenic.js?v=20261224054630';
+import { shutOn, seasonHard } from '../engine/shut.js?v=20261224125347';
+import { derive, evaluateHour, local, setWorldDays } from '../engine/engine.js?v=20261224125347';
+import { activityById } from '../activities/index.js?v=20261224125347';
+import { SUB_ACT } from '../activities/scenic.js?v=20261224125347';
 // 새 지도 장소 판정(12-20 대표 '되는 대로 적용해서 보여 줘'): GONOGO 서버 예보(16일, 12-21부터) + 판정 기준표(reports/GONOGO 구경·활동 판정 기준표 (2026-12-20))
 // 2차(12-21): 세부 종류마다 자기 기준. 숫자 기준은 아래 SPEC, 출처는 기준표 md 의 '2차 판정 코드 기준' 절.
 //  - 예전 11종목(프리다이빙·스쿠버·서핑·별 사진·등산·캠핑·낚시·패러·스카이다이빙·경비행기)은 site/js/activities/ 의 관문 판정을 그대로 돌린다(engine.js evaluateHour).
@@ -82,7 +82,7 @@ const fcOf = async (p, sea) => { const f = await forecast(p.lat, p.lon, sea, p.i
 async function forecast(lat, lon, sea = false, id = '') {   // id: 미리 계산해 둔 땅 높이를 찾는 데 씀(12-23)
   const k = `${lat.toFixed(2)},${lon.toFixed(2)},${sea ? 's' : 'l'}`;
   if (!_fc.has(k)) _fc.set(k, (async () => {
-    const { fetchConditions } = await import('../sources/gonogo.js?v=20261224054630');
+    const { fetchConditions } = await import('../sources/gonogo.js?v=20261224125347');
     const w = await fetchConditions({ id, lat, lon, sea, custom: true, world: true });   // custom: 등록 장소 id 로 먼저 묻지 않고 바로 지점으로
     const o = shape(w, lat, lon), alt = new Map(); o.alt = m => { if (!alt.has(m)) { const v = altV(w, m); alt.set(m, v ? shape({ ...w, v }, lat, lon) : null); } return alt.get(m); };
     return o;
@@ -418,7 +418,7 @@ async function judgeIndoor(p, dateStr) {
 // 지난 5년 기록 판정(평년): data/clim/z-<zid>.json(tools/clim_zone.py) 의 종목별 반달 24칸 '갈 만했던 날 %'.
 // 기록만으로는 위험을 못 알아서 '불가'는 내지 않는다(대표 결정 ②: 불가는 진짜 위험할 때만).
 const _zc = new Map();
-const zoneClim = zid => { if (!_zc.has(zid)) _zc.set(zid, import('../engine/wpack.js?v=20261224054630').then(m => m.zoneClimRec(zid))); return _zc.get(zid); };   // 나라 묶음(tools/pack_world.py)
+const zoneClim = zid => { if (!_zc.has(zid)) _zc.set(zid, import('../engine/wpack.js?v=20261224125347').then(m => m.zoneClimRec(zid))); return _zc.get(zid); };   // 나라 묶음(tools/pack_world.py)
 export async function binsOf(p, zid) { const z = zid && await zoneClim(zid), a0 = SUB_ACT[p.a] || 'sightsee', act = a0 === 'indoor' && !isIndoor(p) ? 'sightsee' : a0; return (z?.a?.[act] || z?.a?.sightsee)?.b || null; }   // 비교 화면(12-24)
 async function climPct(p, dateStr, zid) {
   if (!zid) return null;

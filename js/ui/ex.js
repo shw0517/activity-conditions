@@ -2,11 +2,12 @@
    - 묶음과 대표 사진은 data/nh/ex.json(tools/ex_build.py, 눈으로 보고 고른 곳만).
    - 판정은 미리 해 둔 7일 판정(pre)으로 세고, 화면에 보이는 줄은 그 자리에서 다시 판정해 장소 화면과 맞춤.
    - 주소: #/acts/<묶음>[/all] · #/acts/nation[/<대륙>] · #/acts/c-JP[/<취향>|/all] · #/acts/pick[/2~8] · #/acts/me[/all] · #/acts/edit · #/acts/t-<공유> */
-import * as T from './taste.js?v=20261224054630';
+import * as T from './taste.js?v=20261224125347';
+const OV = new Map(), FIX = new Set();   // OV: 그 자리에서 다시 본 판정, FIX: 다 다시 본 묶음+날
 let C, B = null, run0 = 0;   // C: nh.js 부품, B: 자료
 const F = { s: 'best', ct: '', cc: '', zid: '', a: '', go: 0 }, FQ0 = { ...F }; let fk = '', here = null;
 const lang = () => window.__lang || 'ko', ko = () => lang() === 'ko', WD = '일월화수목금토';
-const TAB = [['', '취향'], ['nation', '나라'], ['sport', '종목']];
+const TAB = [['', '취향'], ['nation', '나라'], ['sport', '활동']];
 export const tabs = i => `<nav class="tb" aria-label="둘러보기">${TAB.map(([k, t], j) => `<a href="#/acts${k ? `/${k}` : ''}" class="${i === j ? 'on' : ''}"${i === j ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>`;
 const V = { g: '<b class="gt" data-noi18n>GO</b>', i: '<b class="gt" data-noi18n>GO</b>', h: '<b class="gt so2 cu">주의</b>', x: '<b class="gt no" data-noi18n>NO-GO</b>', s: '<span class="gt so">시즌 밖</span>', c: '<span class="gt so">휴무</span>' };
 const VW = c => V[c] || '<span class="gt so">예보 전</span>', isG = c => c === 'g' || c === 'i', nn = x => `<span data-noi18n>${C.NN(x)}</span>`;
@@ -20,10 +21,10 @@ async function base() {
   const ok = P && P.n === X.r.length && P.h === X.h, t = C.D0(), L = ok ? Object.keys(P.d).sort().filter(d => d >= t) : [], at = C.MO() ? -1 : L.indexOf(C.D()), st = at < 7 ? 0 : Math.min(at, L.length - 7), days = L.slice(st, st + 7);
   const co = Object.fromEntries(CT.map(c => [c.code, C.CONT.find(k => k[1] === c.cont)?.[0] || ''])), ds = new Map(); X.pos ||= new Map(X.r.map((q, i) => [q[0], i]));
   for (const g of Object.values(E.g)) for (const x of g.L) { const i = X.pos.get(x[0]); if (i != null && !ds.has(i)) ds.set(i, x); }
-  B = { ov: new Map(), X, E, CT, co, ds, days, k: Math.max(0, at - st), out: at < 0, S: days.map(d => C.CXS(X, P.d[d], d)), bad: new Set(E.bad), skip: new Set(E.skip), cc: i => X.z[X.r[i][2]][1], a: i => X.a[X.r[i][3]] };
+  B = { ov: OV, X, E, CT, co, ds, days, k: Math.max(0, at - st), out: at < 0, S: days.map(d => C.CXS(X, P.d[d], d)), bad: new Set(E.bad), skip: new Set(E.skip), cc: i => X.z[X.r[i][2]][1], a: i => X.a[X.r[i][3]] };
   return B;
 }
-const code = (i, j = B.k) => (B.ov.size && B.ov.get(i + '|' + j)) || B.S[j]?.[i] || '', wkN = i => B.S.reduce((n, s, j) => n + (isG(code(i, j)) ? 1 : 0), 0), PC1 = v => (v.o === 'shut' ? 'c' : v.o === 'off' ? 's' : v.in ? 'i' : v.g === 1 ? 'g' : v.g === -1 ? 'x' : 'h');
+const code = (i, j = B.k) => (OV.size && OV.get(i + '|' + B.days[j])) || B.S[j]?.[i] || '', wkN = i => B.S.reduce((n, s, j) => n + (isG(code(i, j)) ? 1 : 0), 0), PC1 = v => (v.o === 'shut' ? 'c' : v.o === 'off' ? 's' : v.in ? 'i' : v.g === 1 ? 'g' : v.g === -1 ? 'x' : 'h');
 const goN = L => B.S.map((s, j) => { let n = 0; for (const i of L) if (isG(code(i, j))) n++; return n; });
 const ids = g => g.L.map(x => B.X.pos.get(x[0])).filter(i => i != null);
 const photo = (i, w) => { const r = B.X.r[i], u = B.E.u[r[0]]; return u ? C.thumb(u, w) : ''; };
@@ -33,6 +34,17 @@ let freeP; const FREE = () => (freeP ||= C.J(`/data/nh/free.json?v=${C.VQ}`).the
 const ofActs = (acts, extra) => { const A = new Set(acts.map(a => B.X.a.indexOf(a))), o = []; B.X.r.forEach((r, i) => { if (A.has(r[3]) && (!extra || extra(r, i))) o.push(i); }); return o; };
 async function allOf(k) { const a = B.E.g[k]?.a || TK.find(t => t[0] === k)?.[2]; if (!a) return []; if (a[0] === '*free') return [...await FREE()]; if (a[0] === '*in') return B.X.r.flatMap((r, i) => (r[6] & 4096 ? [i] : [])); return ofActs(a); }
 const dn = d => { const n = Math.round((new Date(d + 'T12:00') - new Date(C.D0() + 'T12:00')) / 864e5); return n === 0 ? '오늘' : n === 1 ? '내일' : `${+d.slice(5, 7)}월 ${+d.slice(8)}일 ${WD[new Date(d + 'T12:00').getDay()]}요일`; };
+
+/* 고른 날 판정을 장소 화면과 같은 식으로 다시 봄. 바뀐 곳 수를 돌려줌 */
+async function recheck(L, k) {
+  const d = B.days[k], key = `${d}|${L.join()}`; if (FIX.has(key)) return 0; FIX.add(key); let ch = 0;
+  const go = L.slice(), one = async () => { while (go.length) { const i = go.shift(), v = await C.PV(C.fromIdx(B.X, i), d).catch(() => ({ o: 'na' })); if (v.o !== 'na' && PC1(v) !== code(i, k)) { OV.set(`${i}|${d}`, PC1(v)); ch++; } } };
+  await Promise.all(Array.from({ length: 6 }, one)); return ch;
+}
+/* 카드 이름은 한 줄(12-24 대표 '두 줄로 밀리는 거 마음에 안 듦'): 칸에 들어갈 때까지 글씨를 줄임. 번역이 뒤에 들어와도 다시 잼 */
+const fitB = e => { e.style.fontSize = ''; const w = e.clientWidth; if (!w || e.scrollWidth <= w) return; const z = parseFloat(getComputedStyle(e).fontSize); let n = Math.max(14, Math.floor(z * w / e.scrollWidth * 2) / 2); e.style.fontSize = `${n}px`; while (e.scrollWidth > w && n > 14) e.style.fontSize = `${n -= .5}px`; };
+const fitAll = box => { const L = [...box.querySelectorAll('.ecd b')]; if (!L.length) return; L.forEach(fitB); const o = new MutationObserver(m => new Set(m.map(x => (x.target.closest ? x.target : x.target.parentElement)?.closest('.ecd b'))).forEach(e => e && fitB(e))); L.forEach(e => o.observe(e, { childList: true, subtree: true, characterData: true })); document.fonts?.ready.then(() => L.forEach(e => e.isConnected && fitB(e))); };
+addEventListener('resize', () => document.querySelectorAll('.bq .ecd b').forEach(fitB));
 
 /* ---------- 부품 ---------- */
 const strip = go => (B.days.length ? `<div class="wday">${B.days.map((d, j) => { const w = new Date(d + 'T12:00').getDay(); return `<button class="${j === B.k ? 'sel' : ''}" data-xd="${j}" aria-pressed="${j === B.k}"><span>${WD[w]}</span><b data-noi18n>${+d.slice(8)}</b><small><i data-noi18n>GO</i> <span data-noi18n>${C.NN(go[j])}</span></small></button>`; }).join('')}</div>` : '');
@@ -51,10 +63,10 @@ const see = new IntersectionObserver(es => es.forEach(e => {
   if (el.dataset.xi) { const i = +el.dataset.xi; if (!el.firstElementChild) phOf(i).then(u => { if (u) el.innerHTML = `<img src="${C.E(C.thumb(u, 250))}" alt="">`; }).catch(() => {}); return; }
   if (el.dataset.xc) { const i = +el.dataset.xc; if (!el.querySelector('img')) phOf(i).then(u => { if (u) el.insertAdjacentHTML('afterbegin', `<img src="${C.E(C.thumb(u, 500))}" alt="">`); }).catch(() => {}); return; }
   const i = +el.dataset.xr, im = el.querySelector('.pim'); if (!im.querySelector('img')) phOf(i).then(u => { if (u) im.insertAdjacentHTML('afterbegin', `<img src="${C.E(C.thumb(u, 500))}" alt="">`); else im.classList.add('np'); }).catch(() => {});
-  const day = B.days[B.k] || C.D(), p = C.fromIdx(B.X, i), b = B; q.push(async () => { if (!el.isConnected || b !== B) return; const v = await C.PV(p, day); if (!el.isConnected || b !== B || v.o === 'na') return; const k = PC1(v);
+  const day = B.days[B.k] || C.D(), p = C.fromIdx(B.X, i), b = B; q.push(async () => { if (!el.isConnected || b !== B) return; const v = await C.PV(p, day); if (!el.isConnected || b !== B || v.o === 'na') return; const k = PC1(v); OV.set(`${i}|${day}`, k);
     el.querySelector('.pim em').innerHTML = VW(k); const w = el.querySelector('.wk .on'); if (w) { w.className = `zz${isG(k) ? 'g' : k} on`; if (C.wide()) w.innerHTML = VW(k); } const ds = el.querySelector('.ds'); if (!ds.textContent) ds.innerHTML = `<span>${C.E(C.RS(p, v)[1])}</span>`; }); pump();
 }), { rootMargin: '500px 0px' });
-const wire = box => { box.querySelectorAll('.erw[data-xr],.mi[data-xi],.ecd[data-xc]').forEach(e => see.observe(e)); box.querySelectorAll('img').forEach(m => { m.onerror = () => m.remove(); }); };
+const wire = box => { fitAll(box); box.querySelectorAll('.erw[data-xr],.mi[data-xi],.ecd[data-xc]').forEach(e => see.observe(e)); box.querySelectorAll('img').forEach(m => { m.onerror = () => m.remove(); }); };
 
 /* ---------- 순서와 필터 ---------- */
 let POS = null; const CV = '<svg width="11" height="7" viewBox="0 0 11 7" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1l4.5 4.5L10 1"/></svg>';
@@ -79,7 +91,7 @@ function listPage(H) {
     ${H.mid || ''}${H.L.length ? `<div class="wrow${pc ? ' hd7' : ''}">${strip(go)}</div><div id="ex-f"></div><div class="els" id="ex-l"></div>` : ''}${H.foot ? `<div class="ebts"><a class="bt l" href="${H.foot[0]}">${H.foot[1]}</a></div>` : '<div class="sp"></div>'}</div></div>`;
   wire(C.ROOT()); if (H.L.length) rows();
   /* 짧은 목록은 모두 그 자리에서 다시 판정해, 순서와 개수까지 장소 화면과 맞춤 */
-  if (B.days.length && H.L.length && H.L.length <= 12 && !H.ok?.[B.k]) { const b = B, k = B.k; (H.ok ||= {})[k] = 1; Promise.all(H.L.map(i => C.PV(C.fromIdx(B.X, i), B.days[k]).catch(() => ({ o: 'na' })))).then(vs => { let ch = 0; vs.forEach((v, n) => { const i = H.L[n]; if (v.o !== 'na' && PC1(v) !== code(i, k)) { b.ov.set(i + '|' + k, PC1(v)); ch++; } }); if (ch && LIST === H && b.k === B.k && C.ROOT().querySelector('#ex-l') && scrollY < 500) listPage(H); }); }
+  if (B.days.length && H.L.length && H.L.length <= 40) { const k = B.k; recheck(H.L, k).then(ch => { if (ch && LIST === H && k === B.k && C.ROOT().querySelector('#ex-l') && scrollY < 500) listPage(H); }); }
 }
 function rows() {
   const H = LIST, R = C.ROOT(), box = R.querySelector('#ex-l'); if (!box) return; R.querySelector('#ex-f').innerHTML = H.L.length > 6 ? fbar(H.one) : '';
@@ -106,11 +118,11 @@ const inMo = g => !g.mo || g.mo.includes(+C.D().slice(5, 7));
 function tasteTab() {
   const t = T.loadT(), G = B.E.g, OR = ['onsen', 'alley', 'castle', 'sunset', 'sea', 'fall', 'night'], my = t ? [...new Set(T.nouns(t).map(n => MAPK[n]).filter(k => k && G[k] && inMo(G[k])))].slice(0, 3) : [];
   const rate = k => { const L = ids(G[k]); return (goN(L)[B.k] || 0) / L.length; }, one = t && my.length ? [] : [[...OR].sort((a, b) => rate(b) - rate(a))[0]], first = my.length ? my : one, rest = OR.filter(k => !first.includes(k)), pics = (t?.p.length ? t.p : ['canal', 'spa', 'cliff']).slice(0, 3).map(k => T.PICS.find(p => p[0] === k)?.[4]).filter(Boolean);
-  C.ROOT().innerHTML = `<div class="bq"><div class="in">${tabs(0)}<a class="nr" href="#/acts/${t ? 'me' : 'pick'}"><span class="t3">${pics.map(i => `<img src="${C.E(C.thumb(B.E.u[i], 250))}" alt="">`).join('')}</span><span class="nt3">${t ? `<b data-noi18n>${C.E(T.nickOf(t, lang()))}</b><small>내 취향에 맞는 곳 보기</small>` : '<b>내 취향</b><small>사진을 고르면 맞는 곳부터 보여 드립니다</small>'}</span>${C.I('caret-right')}</a>
-    <section class="es"><h2>${my.length ? '내 취향' : dn(B.days[B.k] || C.D())}</h2>${first.length > 1 ? `<div class="stk">${gcd(first[0], 'w')}<div class="gr${first.length === 2 ? ' n1' : ' n2'}">${first.slice(1).map(k => gcd(k)).join('')}</div></div>` : gcd(first[0], 'w')}</section>
-    <section class="es"><h2>${my.length ? '다른 묶음' : '풍경'}</h2><div class="gr${rest.length === 4 ? ' n4' : ''}">${rest.map(k => gcd(k)).join('')}</div></section>
-    <section class="es"><h2>함께 가는 사람</h2><div class="gr n2">${gcd('parents')}${gcd('kids')}</div></section>
-    <section class="es"><h2>날씨와 비용</h2><div class="gr n2">${gcd('indoor')}${gcd('free')}</div>${inMo(G.winter) ? `<div class="gap"></div>${gcd('winter', 'w')}` : ''}</section><div class="sp"></div></div></div>`;
+  C.ROOT().innerHTML = `<div class="bq"><div class="in">${tabs(0)}<a class="nr" href="#/acts/${t ? 'me' : 'pick'}"><span class="t3">${pics.map(i => `<img src="${C.E(C.thumb(B.E.u[i], 250))}" alt="">`).join('')}</span><span class="nt3">${t ? `<b data-noi18n>${C.E(T.nickOf(t, lang()))}</b><small>내 취향에 맞는 곳 보기</small>` : '<b>여행 성향 테스트</b><small>여덟 장면에 답하면 어울리는 곳을 찾아 드립니다</small>'}</span>${C.I('caret-right')}</a>
+    <section class="es"><h2>${my.length ? '내 취향' : rate(one[0]) ? `${dn(B.days[B.k] || C.D())} 떠나기 좋은 곳` : '오늘의 여행지'}</h2>${first.length > 1 ? `<div class="stk">${gcd(first[0], 'w')}<div class="gr${first.length === 2 ? ' n1' : ' n2'}">${first.slice(1).map(k => gcd(k)).join('')}</div></div>` : gcd(first[0], 'w')}</section>
+    <section class="es"><h2>${my.length ? '다른 풍경' : '오래 남을 풍경'}</h2><div class="gr${rest.length === 4 ? ' n4' : ''}">${rest.map(k => gcd(k)).join('')}</div></section>
+    <section class="es"><h2>소중한 사람과 함께</h2><div class="gr n2">${gcd('parents')}${gcd('kids')}</div></section>
+    <section class="es"><h2>비가 와도, 가볍게 떠나도</h2><div class="gr n2">${gcd('indoor')}${gcd('free')}</div>${inMo(G.winter) ? `<div class="gap"></div>${gcd('winter', 'w')}` : ''}</section><div class="sp"></div></div></div>`;
   wire(C.ROOT());
 }
 
@@ -137,17 +149,17 @@ async function nationPage(cc, y) {
 /* ---------- 묶음 ---------- */
 async function groupPage(k, y) {
   const g = B.E.g[k], L = ids(g), img = C.thumb(B.E.u[g.cv], 1920);
+  g.L.forEach(x => { const i = B.X.pos.get(x[0]); if (i != null) B.ds.set(i, x); });   // 여러 묶음에 있는 곳은 지금 묶음의 설명으로(부모님 묶음엔 부모님께 좋은 까닭)
   if (y === 'all' && g.a) { const A = await allOf(k); return listPage({ n: g.n, sub: `<span>${C.NN(A.length)}곳의 이번 주 판정입니다</span>`, img, op: g.op, L: A, back: `#/acts/${k}` }); }
   const n = g.a ? (await allOf(k)).length : 0; listPage({ n: g.n, sub: `<span>사진과 자료를 확인하고 고른 ${L.length}곳입니다</span>`, img, op: g.op, L, foot: n ? [`#/acts/${k}/all`, `<span>${C.NN(n)}곳 모두 보기</span>`] : null });
 }
 
 /* ---------- 내 취향 ---------- */
 let DR = null;   // 고르는 중인 답
-const blank = () => ({ p: [], a: [], n: [], q: {}, nk: 0 }), sel = (l, k) => (l.includes(k) ? l.filter(x => x !== k) : [...l, k]);
+const blank = () => ({ p: [], a: [], n: [], q: {} }), sel = (l, k) => (l.includes(k) ? l.filter(x => x !== k) : [...l, k]);
 const picGrid = t => `<div class="pg" data-pgx="p">${T.PICS.map(([k, n, , , id]) => `<button class="${t.p.includes(k) ? 'on' : ''}" data-tp="${k}" aria-pressed="${t.p.includes(k)}"><img src="${C.E(C.thumb(B.E.u[id], 330))}" alt=""><b>${n}</b><em></em></button>`).join('')}</div>`;
 const actGrid = t => T.ACTG.map(([g, n, L]) => { const off = t.n.includes(g); return `<div class="ah"><h2>${n}</h2><button class="${off ? 'on' : ''}" data-tn="${g}" aria-pressed="${off}"><span>관심 없음</span><i></i></button></div><div class="pg ac${off ? ' off' : ''}">${L.map(([a, m]) => `<button class="${!off && t.a.includes(a) ? 'on' : ''}" data-ta="${a}" aria-pressed="${!off && t.a.includes(a)}"${off ? ' disabled' : ''}><img src="/img/nh/a-${a}-s.jpg" alt=""><b>${m}</b><em></em></button>`).join('')}</div>`; }).join('');
-const ANL = { 1: ['좋음', 'I like it', '好き', '喜欢', 'Me gusta'], 0: ['보통', 'Okay', '普通', '一般', 'Normal'], [-1]: ['싫음', 'Dislike', '苦手', '不喜欢', 'No me gusta'] };   // 다른 화면의 '좋음'(날씨)과 뜻이 달라 따로 둠
-const ansB = (t, k) => T.ANS.map(([v, w, , c]) => `<button class="zz${c}${t.q[k] === v ? ' on' : ''}" data-tq="${k}" data-tv="${v}" aria-pressed="${t.q[k] === v}"><u${w === '주의' ? '' : ' data-noi18n'}>${w}</u><small data-noi18n>${ANL[v][Math.max(0, ['ko', 'en', 'ja', 'zh', 'es'].indexOf(lang()))]}</small></button>`).join('');
+const ansB = (t, k) => T.ASKS.find(a => a[0] === k)[4].map(([v, w]) => `<button class="${t.q[k] === v ? 'on' : ''}" data-tq="${k}" data-tv="${v}" aria-pressed="${t.q[k] === v}"><span>${w}</span></button>`).join('');
 function toggle(t, d, el) {   // 사진·활동·답 하나를 바꿈
   if (d.tp) t.p = sel(t.p, d.tp); else if (d.ta) t.a = sel(t.a, d.ta); else if (d.tn) { t.n = sel(t.n, d.tn); if (t.n.includes(d.tn)) { const g = T.ACTG.find(x => x[0] === d.tn)[2].map(a => a[0]); t.a = t.a.filter(a => !g.includes(a)); } } else if (d.tq) t.q[d.tq] = +d.tv; else return false;
   if (d.tn) { const b = el.closest('[data-acg]'); if (b) b.innerHTML = actGrid(t); } else if (d.tq) el.parentNode.querySelectorAll('button').forEach(x => { x.classList.toggle('on', x === el); x.setAttribute('aria-pressed', x === el); }); else { const on = el.classList.toggle('on'); el.setAttribute('aria-pressed', on); } return true;
@@ -155,10 +167,10 @@ function toggle(t, d, el) {   // 사진·활동·답 하나를 바꿈
 const nextL = (n, one) => (n ? `<span>${n}${one} 골랐습니다. 다음</span>` : '고르지 않고 다음');
 function pickPage(y) {
   const s = Math.max(1, Math.min(8, +y || 1)), t = DR ||= (() => { const o = T.loadT(); return o ? { ...blank(), ...JSON.parse(JSON.stringify(o)) } : blank(); })(), R = C.ROOT(), go = n => { location.hash = n > 8 ? '#/acts/me' : `#/acts/pick/${n}`; };
-  if (s < 3) { const p = s === 1; R.innerHTML = `<div class="bq"><div class="in"><section class="es pk"><p class="st"><span>${s} / 8</span></p><h1>${p ? '가고 싶은 곳' : '해 보고 싶은 활동'}</h1><p class="sub">${p ? '몇 장이든 고를 수 있습니다' : '몇 개든 고를 수 있습니다'}</p>${p ? picGrid(t) : `<div data-acg>${actGrid(t)}</div>`}</section><div class="ebts stick"><button class="bt" data-nx>${nextL(p ? t.p.length : t.a.length, p ? '장' : '개')}</button></div></div></div>`;
+  if (s < 3) { const p = s === 1; R.innerHTML = `<div class="bq"><div class="in"><section class="es pk"><p class="st"><span>${s} / 8</span></p><h1>${p ? '언젠가 꼭 서 보고 싶은 풍경' : '살면서 한 번은 해 보고 싶은 일'}</h1><p class="sub">${p ? '보자마자 마음이 먼저 가는 사진을 고르십시오. 몇 장이든 좋습니다' : '아직 못 해 봤어도 좋습니다. 몇 개든 고르십시오'}</p>${p ? picGrid(t) : `<div data-acg>${actGrid(t)}</div>`}</section><div class="ebts stick"><button class="bt" data-nx>${nextL(p ? t.p.length : t.a.length, p ? '장' : '개')}</button></div></div></div>`;
     R.firstElementChild.onclick = e => { const b = e.target.closest('button'); if (!b) return; if ('nx' in b.dataset) return go(s + 1); if (toggle(t, b.dataset, b)) R.querySelector('[data-nx]').innerHTML = nextL(p ? t.p.length : t.a.length, p ? '장' : '개'); }; wire(R); return; }
-  const [k, n, sub, id] = T.ASKS[s - 3]; R.innerHTML = `<div class="bq"><div class="qb"><img src="${C.E(C.thumb(B.E.u[id], C.wide() ? 1920 : 960))}" alt=""><div class="pr" aria-hidden="true">${T.ASKS.map((_, i) => `<i class="${i <= s - 3 ? 'on' : ''}"></i>`).join('')}</div><div class="q"><h1>${n}</h1><p>${sub}</p><div class="an">${ansB(t, k)}</div></div></div></div>`;
-  let w = 0; R.firstElementChild.onclick = e => { const b = e.target.closest('[data-tq]'); if (!b || w) return; toggle(t, b.dataset, b); w = 1; setTimeout(() => { if (s === 8) { t.nk = 0; T.saveT(t); DR = null; } go(s + 1); }, C.calm() ? 0 : 260); }; const nx = T.ASKS[s - 2]; if (nx) new Image().src = C.thumb(B.E.u[nx[3]], C.wide() ? 1920 : 960);
+  const [k, n, id] = T.ASKS[s - 3]; R.innerHTML = `<div class="bq"><div class="qb"><img src="${C.E(C.thumb(B.E.u[id], C.wide() ? 1920 : 960))}" alt=""${k === 'dawn' ? ' class="dw"' : ''}><div class="pr" aria-hidden="true">${T.ASKS.map((_, i) => `<i class="${i <= s - 3 ? 'on' : ''}"></i>`).join('')}</div><div class="q"><h1>${n}</h1><div class="an">${ansB(t, k)}</div></div></div></div>`;
+  let w = 0; R.firstElementChild.onclick = e => { const b = e.target.closest('[data-tq]'); if (!b || w) return; toggle(t, b.dataset, b); w = 1; setTimeout(() => { if (s === 8) { T.saveT(t); DR = null; } go(s + 1); }, C.calm() ? 0 : 260); }; const nx = T.ASKS[s - 2]; if (nx) new Image().src = C.thumb(B.E.u[nx[2]], C.wide() ? 1920 : 960);
 }
 /* 취향에 맞는 곳: 고른 종목 · 고른 날 GO · 싫음은 빼기. 종목과 나라를 번갈아 놓음 */
 async function match(t) {
@@ -172,32 +184,38 @@ async function match(t) {
   return { L: o, ok, top, far: !!far, free: !!free };
 }
 async function home() { try { const z = Intl.DateTimeFormat().resolvedOptions().timeZone.split('/').pop().replace(/_/g, ' ').toLowerCase(), c = (await C.CITY()).filter(r => String(r[2] || '').toLowerCase() === z).sort((a, b) => b[12] - a[12])[0]; return c ? [c[8], c[9]] : null; } catch { return null; } }
-const how = (t, m) => ['고르신 풍경과 활동에 맞는 곳 가운데 그날 GO인 곳을 보여 드립니다', t.q.rain === 1 && '비가 좋음이라 주의인 곳도 함께 보여 드립니다', t.q.rain === -1 && '비가 싫음이라 비 확률이 50% 미만인 곳을 먼저 보여 드립니다', t.q.cold === -1 && '추위가 싫음이라 직접 고르지 않은 스키와 오로라는 뺍니다', t.q.dawn === -1 && '새벽 출발이 싫음이라 직접 고르지 않은 열기구는 뺍니다', t.q.stair === -1 && '계단이 싫음이라 직접 고르지 않은 하이킹과 클라이밍은 뺍니다', m.far && '긴 비행이 싫음이라 5,000km 안쪽만 보여 드립니다', m.free && '비싼 입장료가 싫음이라 입장료 없는 곳이 앞에 옵니다', '판정과 안전 기준은 취향에 따라 바뀌지 않습니다'].filter(Boolean);
-const enc = t => { const m = (all, l) => all.reduce((s, k, i) => s + (l.includes(k) ? 2 ** i : 0), 0).toString(36), A = T.ACTG.flatMap(g => g[2].map(a => a[0])); return [m(T.PICS.map(p => p[0]), t.p), m(A, t.a), T.ASKS.map(a => (t.q[a[0]] ?? 0) + 1).join(''), t.nk || 0].join('.'); };
-const dec = s => { const [p, a, q, k] = String(s).split('.'), b = (all, v) => { const n = parseInt(v, 36) || 0; return all.filter((_, i) => Math.floor(n / 2 ** i) % 2); }; if (!/^[012]{6}$/.test(q || '')) return null; return { p: b(T.PICS.map(x => x[0]), p), a: b(T.ACTG.flatMap(g => g[2].map(x => x[0])), a), n: [], q: Object.fromEntries(T.ASKS.map((x, i) => [x[0], +q[i] - 1])), nk: +k || 0 }; };
+const how = t => ['고르신 풍경과 활동에 맞는 곳 가운데 그날 GO인 곳을 보여 드립니다', ...T.whys(t), '판정과 안전 기준은 취향에 따라 바뀌지 않습니다'];
+const enc = t => { const m = (all, l) => all.reduce((s, k, i) => s + (l.includes(k) ? 2 ** i : 0), 0).toString(36), A = T.ACTG.flatMap(g => g[2].map(a => a[0])); return [m(T.PICS.map(p => p[0]), t.p), m(A, t.a), T.ASKS.map(a => (t.q[a[0]] ?? 0) + 1).join('')].join('.'); };
+const dec = s => { const [p, a, q] = String(s).split('.'), b = (all, v) => { const n = parseInt(v, 36) || 0; return all.filter((_, i) => Math.floor(n / 2 ** i) % 2); }; if (!/^[012]{6}$/.test(q || '')) return null; return { p: b(T.PICS.map(x => x[0]), p), a: b(T.ACTG.flatMap(g => g[2].map(x => x[0])), a), n: [], q: Object.fromEntries(T.ASKS.map((x, i) => [x[0], +q[i] - 1])) }; };
 async function mePage(y, shared) {
   const t = shared || T.loadT(), R = C.ROOT(), run = run0; if (!t) return location.replace('#/acts/pick'); const m = await match(t); if (run !== run0) return; const nick = C.E(T.nickOf(t, lang())), P = t.p.map(k => T.PICS.find(p => p[0] === k)).filter(Boolean), cv = P[0]?.[4] || 'w8d56c6c5';
   if (y === 'all') return listPage({ n: `<span data-noi18n>${nick}</span>`, sub: `<span>${C.NN(m.L.length)}곳의 이번 주 판정입니다</span>`, img: C.thumb(B.E.u[cv], 1920), L: m.L, keep: 1, back: '#/acts/me' });
-  const tri = [...new Set([...P.map(p => p[4]), 'w8d56c6c5', 'wae6516f9', 'wfcad1bde'])].slice(0, 3), vl = (a, c) => `<div class="vl"><b>${a}</b><em>${VW(c)}</em></div>`, dt = dn(B.days[B.k] || C.D());
-  R.innerHTML = `<div class="bq"><div class="in"><section class="rs"><p class="sub">${shared ? '친구의 취향' : '내 취향'}</p><h1 data-noi18n>${nick}</h1>${shared || T.nicks(t).length < 2 ? '' : '<button class="lk" data-nks>다른 별칭 고르기</button>'}<div class="p2"><div class="tri">${tri.map(i => `<img src="${C.E(C.thumb(B.E.u[i], 960))}" alt="">`).join('')}</div><div>${P.map(p => vl(p[1], 'g')).join('')}${t.a.map(a => vl(T.actName(a), 'g')).join('')}${T.ASKS.map(a => vl(a[4], { 1: 'g', 0: 'h', [-1]: 'x' }[t.q[a[0]] ?? 0])).join('')}</div></div></section>
-    <section class="es"><h2>취향에 맞는 GO</h2><p class="sub">${dt}</p></section>${m.ok.length ? `<div class="els" id="ex-top">${m.top ? '<p class="none">비 예보를 확인하고 있습니다</p>' : m.ok.slice(0, C.wide() ? 5 : 3).map(row).join('')}</div>` : '<p class="none">이날은 맞는 곳이 없습니다. 취향을 더 고르시거나 날짜를 바꿔 보십시오</p>'}
+  const tri = [...new Set([...P.map(p => p[4]), 'w8d56c6c5', 'wae6516f9', 'wfcad1bde'])].slice(0, 3), vl = (a, c, x) => `<div class="vl"><b>${a}${x ? `<small>${x}</small>` : ''}</b><em>${VW(c)}</em></div>`, dt = dn(B.days[B.k] || C.D());
+  R.innerHTML = `<div class="bq"><div class="in"><section class="rs"><p class="sub">${shared ? '친구의 취향' : '내 취향'}</p><h1 data-noi18n>${nick}</h1><div class="p2"><div class="tri">${tri.map(i => `<img src="${C.E(C.thumb(B.E.u[i], 960))}" alt="">`).join('')}</div><div>${P.map(p => vl(p[1], 'g')).join('')}${t.a.map(a => vl(T.actName(a), 'g')).join('')}${T.ASKS.map(a => vl(a[3], { 1: 'g', 0: 'h', [-1]: 'x' }[t.q[a[0]] ?? 0], a[4].find(o => o[0] === (t.q[a[0]] ?? 0))[1])).join('')}</div></div></section>
+    <section class="es"><h2>지금 떠나도 좋은 곳</h2><p class="sub">${dt}</p></section>${m.ok.length ? `<div class="els" id="ex-top">${m.top ? '<p class="none">비 예보를 확인하고 있습니다</p>' : m.ok.slice(0, C.wide() ? 5 : 3).map(row).join('')}</div>` : '<p class="none">이날은 맞는 곳이 없습니다. 취향을 더 고르시거나 날짜를 바꿔 보십시오</p>'}
     ${m.L.length > 3 && !shared ? `<div class="ebts"><a class="bt l" href="#/acts/me/all"><span>${C.NN(m.L.length)}곳 모두 보기</span></a></div>` : ''}
-    ${shared ? '<div class="ebts two"><a class="bt" href="#/acts/pick">내 취향 고르기</a></div>' : `<section class="es how"><h2>추천 기준</h2><ul>${how(t, m).map(x => `<li>${x}</li>`).join('')}</ul></section><div class="ebts two"><a class="bt l" href="#/acts/edit">취향 바꾸기</a><button class="bt" data-shr>친구에게 보내기</button></div><p class="sub ft0">고른 내용은 이 기기에만 저장됩니다</p>`}<div class="sp"></div></div></div>`;
+    ${shared ? '<div class="ebts two"><a class="bt" href="#/acts/pick">내 취향 고르기</a></div>' : `<section class="es how"><h2>이렇게 고른 이유</h2><ul>${how(t).map(x => `<li>${x}</li>`).join('')}</ul></section><div class="ebts two"><a class="bt l" href="#/acts/edit">취향 바꾸기</a><button class="bt" data-shr>친구에게 보내기</button></div><p class="sub ft0" id="ex-sv">고른 내용은 이 기기에 저장됩니다. 로그인하면 다른 기기에서도 이어집니다</p>`}<div class="sp"></div></div></div>`;
   m.top?.then(L => { const b = R.querySelector('#ex-top'); if (b && run === run0) { b.innerHTML = L.slice(0, C.wide() ? 5 : 3).map(row).join(''); wire(b); } });
   wire(R); R.firstElementChild.onclick = async e => { const b = e.target.closest('button'); if (!b) return;
-    if ('nks' in b.dataset) return nickSheet(t, () => mePage(y));
     if ('shr' in b.dataset) { const u = `${location.origin}/${location.search.includes('lang=') || ko() ? '' : `?lang=${lang()}`}#/acts/t-${enc(t)}`, x = T.nickOf(t, lang()); try { if (navigator.share) await navigator.share({ title: 'GONOGO', text: x, url: u }); else { await navigator.clipboard.writeText(`${x} ${u}`); C.say('주소를 복사했습니다'); } } catch { /* 닫음 */ } } };
 }
-function nickSheet(t, done) { const L = T.nicks(t), o = C.sheet('별칭', `<div class="exs">${L.map((n, i) => `<button data-xv="${i}" class="${(t.nk || 0) % L.length === i ? 'on' : ''}"><b data-noi18n>${C.E(T.nickText(n, lang()))}</b></button>`).join('')}</div>`); o.querySelector('.exs').onclick = e => { const b = e.target.closest('[data-xv]'); if (!b) return; t.nk = +b.dataset.xv; T.saveT(t); o.remove(); done(); }; }
 function editPage() {
   const t = T.loadT(), R = C.ROOT(); if (!t) return location.replace('#/acts/pick'); t.n ||= []; const head = () => `<h1 data-noi18n>${C.E(T.nickOf(t, lang()))}</h1>`;
-  R.innerHTML = `<div class="bq ed"><div class="in"><section class="es pk"><p class="sub">내 취향 바꾸기</p><div id="ex-nk">${head()}</div><button class="lk" data-nks>다른 별칭 고르기</button><p class="sub">누르면 바로 저장됩니다</p></section>
-    <section class="es"><h2>날씨와 이동</h2>${T.ASKS.map(([k, n]) => `<div class="ar"><b>${n}</b><div class="an">${ansB(t, k)}</div></div>`).join('')}</section>
-    <section class="es"><h2>풍경</h2>${picGrid(t)}</section><section class="es"><div data-acg>${actGrid(t)}</div></section>
+  R.innerHTML = `<div class="bq ed"><div class="in"><section class="es pk"><p class="sub">내 취향 바꾸기</p><div id="ex-nk">${head()}</div><p class="sub">누르면 바로 저장됩니다</p></section>
+    <section class="es"><h2>여행 장면</h2>${T.ASKS.map(([k, n]) => `<div class="ar"><b>${n}</b><div class="an">${ansB(t, k)}</div></div>`).join('')}</section>
+    <section class="es"><h2>서 보고 싶은 풍경</h2>${picGrid(t)}</section><section class="es"><div data-acg>${actGrid(t)}</div></section>
     <div class="ebts two"><a class="bt" href="#/acts/me">취향에 맞는 곳 보기</a></div><div class="ebts two"><button class="bt l" data-re>처음부터 다시 고르기</button><button class="bt l" data-del>취향 지우기</button></div><div class="sp"></div></div></div>`;
   wire(R); R.firstElementChild.onclick = e => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
-    if ('nks' in d) return nickSheet(t, () => { R.querySelector('#ex-nk').innerHTML = head(); }); if ('re' in d) { DR = blank(); location.hash = '#/acts/pick'; return; }
-    if ('del' in d) { T.clearT(); DR = null; C.say('취향을 지웠습니다'); location.hash = '#/acts'; return; } if (toggle(t, d, b)) { t.nk = 0; T.saveT(t); R.querySelector('#ex-nk').innerHTML = head(); } };
+    if ('re' in d) { DR = blank(); location.hash = '#/acts/pick'; return; }
+    if ('del' in d) { T.clearT(); DR = null; C.say('취향을 지웠습니다'); location.hash = '#/acts'; return; } if (toggle(t, d, b)) { T.saveT(t); R.querySelector('#ex-nk').innerHTML = head(); } };
+}
+
+/* 첫 화면 한 칸(12-24 대표 '로그인하면 취향을 자동으로, 지금은 내가 선택할 때만 나오잖아'): 취향이 있으면 맞는 GO, 없으면 성향 테스트로 가는 줄 */
+export async function homeRow(ctx, el, day) {
+  C = ctx; await Promise.all([exCss(C.VQ), base()]); if (!C.alive() || !el.isConnected) return; const t = T.loadT();
+  if (!t) { el.innerHTML = `<a class="tmi" href="#/acts/pick"><span class="t3">${['canal', 'spa', 'cliff'].map(k => `<img src="${C.E(C.thumb(B.E.u[T.PICS.find(p => p[0] === k)[4]], 250))}" alt="">`).join('')}</span><span><b>여행 성향 테스트</b><small>여덟 장면에 답하면 어울리는 곳을 찾아 드립니다</small></span>${C.I('caret-right')}</a>`; return; }
+  const m = await match(t); let L = [...new Set([...(await m.top || []), ...m.ok])].slice(0, 12); await recheck(L, B.k); L = L.filter(i => isG(code(i)) || (t.q.rain === 1 && code(i) === 'h')).slice(0, 8); if (L.length > 1) L.length -= L.length % 2; if (!C.alive() || !el.isConnected) return;
+  el.innerHTML = `<div class="hd"><h2 data-noi18n>${C.E(T.nickOf(t, lang()))}</h2><a class="lk" href="#/acts/me">취향 결과 보기</a><p class="sub"><span>${day} 떠나도 좋은 곳을 취향대로 골랐습니다</span></p></div>${L.length ? `<div class="cg">${L.map(i => C.card(C.fromIdx(B.X, i), code(i))).join('')}</div>` : '<p class="sub">이날은 취향에 맞는 GO가 없습니다. 날짜를 바꿔 보십시오</p>'}`; C.wireN(el);
 }
 
 /* ---------- 들어오는 곳 ---------- */
