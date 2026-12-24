@@ -2,11 +2,11 @@
 // - 오른쪽 위 종(모든 화면에 고정) → 오른쪽에서 덮는 알림 창: 받은 알림 · 걸어 둔 곳(지금 7일 판정 줄) · 주말 브리핑
 // - 장소의 종 단추 → 알림 설정 창: 받을 판정(여러 개) · 기간(예보 7일 / 달력) · 요일 · 받는 방식
 // - 받는 시간·주말 브리핑은 사람마다 하나(알림 창에서)
-import { me, myAlerts, enablePush, pushState, isIOS, standalone } from './account.js?v=20261224125347';
-import { skillOf } from '../engine/skill.js?v=20261224125347';
-import { getTrip } from '../engine/climate.js?v=20261224125347';
-import { placeById } from '../places.js?v=20261224125347';
-import { activityById } from '../activities/index.js?v=20261224125347';
+import { me, myAlerts, enablePush, pushState, isIOS, standalone } from './account.js?v=20261224133606';
+import { skillOf } from '../engine/skill.js?v=20261224133606';
+import { getTrip } from '../engine/climate.js?v=20261224133606';
+import { placeById } from '../places.js?v=20261224133606';
+import { activityById } from '../activities/index.js?v=20261224133606';
 
 const T = s => (window.__tr || (x => x))(s);
 const ico = n => `<i class="ph ph-${n}" aria-hidden="true"></i>`;
@@ -29,7 +29,7 @@ const lvOf = a => (a.lv ? String(a.lv).split(',').map(Number) : (+a.lvl === 0 ? 
 const isW = id => /^w[0-9a-f]{8}$/.test(id), WN = new Map();
 const nameOf = id => (n => n && (window.__tr?.(n, false) || n))(placeById(id)?.name) || WN.get(id) || (isW(id) ? '…' : id);
 // 다른 기기에서 건 새 장소는 이름을 받아 와서 채움
-const fillNames = box => box.querySelectorAll('[data-nm]').forEach(async e => { const id = e.dataset.nm; if (e.textContent !== '…') return; try { const [N, M] = await Promise.all([import('./nh.js?v=20261224125347'), import('./map.js?v=20261224125347')]), p = await N.placeOf(id); if (p) { const n = M.worldToOld(p, '', '').place.name; WN.set(id, n); e.textContent = n; } } catch { /* 그대로 */ } });
+const fillNames = box => box.querySelectorAll('[data-nm]').forEach(async e => { const id = e.dataset.nm; if (e.textContent !== '…') return; try { const [N, M] = await Promise.all([import('./nh.js?v=20261224133606'), import('./map.js?v=20261224133606')]), p = await N.placeOf(id); if (p) { const n = M.worldToOld(p, '', '').place.name; WN.set(id, n); e.textContent = n; } } catch { /* 그대로 */ } });
 const hrefOf = a => (isW(a.place) ? `#/w/${a.place}` : `#/detail/${encodeURIComponent(a.place)}/${a.act}`);
 const actShort = id => activityById(id)?.short || id;
 const hh = h => `${String(h).padStart(2, '0')}시`;

@@ -1,7 +1,7 @@
 // 장소 페이지(12-20 대표 '장소 페이지도 만들어', 탭 = 소개 · 날씨 판정 · 가는 법). 카드의 '자세히 보기'로 열림, 지도 위에 덮어 뜨고 뒤로 가기·ESC·‹ 로 닫힘.
 // 주소 #/map/w/<장소id> — 뒤로 가기로 카드로 돌아감.
-import { thumb, KIND_COLOR } from './map.js?v=20261224125347';
-import * as W from './world_judge.js?v=20261224125347';
+import { thumb, KIND_COLOR } from './map.js?v=20261224133606';
+import * as W from './world_judge.js?v=20261224133606';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const KN = { water: '물', sky: '하늘', land: '산·땅', scene: '장면', sight: '명소' };
