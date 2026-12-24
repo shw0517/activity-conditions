@@ -5,7 +5,7 @@ const local = /^(localhost|127\.|\[::1\])|\.localhost$/.test(location.hostname);
 // 운영자 기기 빼기: 스튜디오의 '이 기기 통계에서 빼기' 또는 주소에 ?nostat=1 (?nostat=0 이면 다시 셈)
 try { const q = new URLSearchParams(location.search).get('nostat'); if (q != null) localStorage.setItem('ac:nostat', q === '0' ? '0' : '1'); } catch { /* */ }
 // 보낼 때마다 다시 읽는다: 이미 열려 있던 창도 스튜디오에서 '빼기'를 누른 순간부터 안 센다(전에는 창을 연 순간 값으로 굳어 있었다)
-const isOff = () => { try { return localStorage.getItem('ac:nostat') === '1'; } catch { return false; } };
+const isOff = () => { if (window.top !== window) return true; try { return localStorage.getItem('ac:nostat') === '1'; } catch { return false; } };
 // ?nostat=1 / ?nostat=0 로 열었을 때 바뀐 걸 눈으로 알 수 있게 잠깐 알림
 try {
   const q = new URLSearchParams(location.search).get('nostat');

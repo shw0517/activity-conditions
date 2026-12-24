@@ -3,7 +3,7 @@
    적중 = 전날 예보로 낸 판정과 그날 실제 값(Open-Meteo 과거 값, 바다·대기질은 Copernicus 분석)으로 낸 판정이 같은 쪽(적합·가능 / 주의·비권장). */
 let P = null;
 const load = () => (P ||= fetch('/data/verify/summary.json', { cache: 'no-cache' }).then(r => (r.ok ? r.json() : null)).catch(() => null));
-const OM = '<a href="https://open-meteo.com/" target="_blank" rel="noopener">Weather data by Open-Meteo.com</a>';
+const OM = '<span>비교에 쓴 지난 날씨</span> <a href="https://open-meteo.com/" target="_blank" rel="noopener" data-noi18n>Open-Meteo (CC BY 4.0)</a>';
 const ic = n => `<i class="ph ph-${n}" aria-hidden="true"></i>`;
 /* 프리다이빙·스쿠버는 관문이 같아 같은 장소 기록을 서로 쓴다 */
 const pick = (s, pid, aid) => { const L = s?.places || {}, x = L[`${pid}|${aid}`] || (aid === 'diving' ? L[`${pid}|scuba`] : aid === 'scuba' ? L[`${pid}|diving`] : null); return x && x[1] > 0 ? x : null; };

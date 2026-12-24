@@ -7,7 +7,10 @@
 // 12-22 대표 결정: 검색에 여는 기준은 그 페이지 글만 본다(사진·지역 크기 무관).
 //   장소 = 소개 한 줄 + 출처 + 이야기 있음 / 지역 = 장소 2곳 이상(1곳이면 장소 페이지와 같은 내용) / 나라 = 장소 있음 / 월별 = 12쪽 모두. 나머지는 noindex.
 //   사이트맵은 tools/sitemap_w.py 가 같은 기준으로 만듦(stamp 때). 달 막대·월별 순위 자료는 tools/months_w.py → data/world/index/months.json
-// 겉모양(3판): 사이트 다크 색 한 벌, 칩 모서리 6 · 단추 8, 글자 12 이상, 금색(--sig)은 로고와 켜진 메뉴 밑줄에만.
+// 겉모양(12-24 대표 승인): 앱 장소 화면(js/ui/vd.js heroHtml, css/nh.css .vhero)과 같은 모양 — 큰 사진 위 이름·오늘은·큰 판정. 밝게·어둡게는 기기 설정대로. 칩 모서리 6 · 단추 8, 글자 12 이상, 금색은 로고에만.
+// 판정 = R2 pre/h/all-<시각%48>.json(앱 목록과 같은 값). 장소 순번은 index/loc 의 셋째 값(tools/loc_idx.py), 목록 지문(_h)이 다르면 판정 없이 앱으로 안내
+import { polite } from '../../js/engine/polite.js';
+import { shutOn, seasonHard, inSeason } from '../../js/engine/shut.js';
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const KIND = { exp: '체험', scene: '장면', sight: '명소' };
 const KORDER = ['exp', 'scene', 'sight'];
@@ -62,115 +65,147 @@ const listLd = (name, items) => ({ '@context': 'https://schema.org', '@type': 'I
 const credits = list => { const seen = new Set(); const li = list.filter(x => x && x.pg && !seen.has(x.pg) && seen.add(x.pg)); return li.length ? `<details class="cred"><summary>사진 출처 ${li.length}장</summary><ul>${li.map(x => `<li>${esc(x.n)}${x.by ? ` · ${esc(x.by)}` : ''}${x.lic ? ` · ${esc(x.lic)}` : ''} · <a href="${esc(x.pg)}" rel="nofollow noopener">원본</a></li>`).join('')}</ul></details>` : ''; };
 const monthLinks = cur => `<nav class="mn" aria-label="월별 가기 좋은 여행지">${Array.from({ length: 12 }, (_, i) => `<a href="/w/m/${i + 1}"${cur === i + 1 ? ' class="on" aria-current="page"' : ''}>${i + 1}월</a>`).join('')}</nav>`;
 
-const CSS = `:root{color-scheme:dark;--bg:#131313;--card:#1f1f1f;--cell:#2a2a2a;--line:#2e2e2e;--line2:#4a4a4a;--fg:#e8e8e8;--fg2:#b0b0b0;--fg3:#949494;--sig:#E9B949}
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:anywhere}
-a{color:inherit}img{max-width:100%}
-.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;height:56px;padding:0 16px;background:var(--bg);border-bottom:1px solid var(--line)}
+const CSS = `@font-face{font-family:SUITv;src:url(/fonts/suit.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light dark;--bg:#fff;--card:#f6f7f8;--cell:#eceef0;--line:#e3e5e7;--line2:#c4c8cc;--fg:#17181a;--fg2:#4a4d52;--fg3:#63676c;--sig:#E9B949;--go:#2B9A57;--cau:#F2A51A;--nog:#D8453C}
+@media (prefers-color-scheme:dark){:root{--bg:#131314;--card:#1e1f21;--cell:#2a2b2e;--line:#2d2e30;--line2:#4b4e52;--fg:#f2f2f2;--fg2:#c2c5c9;--fg3:#a3a6aa;--go:#45B872;--cau:#F2B038;--nog:#E5645B}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 SUITv,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;letter-spacing:-.015em;font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:anywhere;padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+a{color:inherit;text-decoration:none}img{max-width:100%}p{margin:0}:focus-visible{outline:2px solid var(--sig);outline-offset:2px}
+.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;height:56px;padding:0 16px;background:var(--bg);border-bottom:1px solid var(--line)}
 .bar .logo{display:flex;align-items:center;flex:none;height:40px}.logo-wm{height:20px;width:auto;display:block}
-.bar nav{margin-left:auto;display:flex;gap:14px;overflow-x:auto;scrollbar-width:none;white-space:nowrap}.bar nav::-webkit-scrollbar{display:none}
-.bar nav a{display:flex;align-items:center;height:40px;font-size:13px;color:var(--fg2);text-decoration:none;border-bottom:2px solid transparent}.bar nav a.on{color:var(--fg);font-weight:700;border-bottom-color:var(--sig)}
-main{max-width:1120px;margin:0 auto;padding:16px 16px 56px}
-.crumb{font-size:13px;color:var(--fg3);margin:0 0 4px}.crumb a{text-decoration:none}.crumb a:hover{text-decoration:underline}
-h1{font-size:22px;line-height:1.3;font-weight:800;margin:0 0 2px}h2{font-size:15px;font-weight:700;margin:28px 0 8px}
-.sub{font-size:13px;color:var(--fg2);margin:0 0 12px}.lead{font-size:15px;color:var(--fg2);margin:8px 0 16px;max-width:720px}
-.hd{display:flex;align-items:center;gap:12px;margin:28px 0 8px}.hd h2{margin:0}.hd .btn{margin-left:auto}
-.btn{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 14px;border:1px solid var(--line2);border-radius:8px;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap;background:transparent}.btn:hover{background:var(--cell)}
-.th{display:block;width:56px;height:44px;border-radius:8px;object-fit:cover;background:var(--cell);flex:none}
+.nav{position:fixed;z-index:6;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);padding:6px 4px calc(6px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
+.nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:48px;font-size:12px;color:var(--fg2)}.nav i{font-size:22px;line-height:1}@media (max-width:759px){.nav{grid-template-columns:repeat(4,1fr)!important}.nav a:last-child{display:none}}
+main{max-width:1000px;margin:0 auto;padding:0 16px 40px}
+.crumb{font-size:14px;color:var(--fg3);margin:18px 0 4px}
+h1{font-size:27px;line-height:1.3;font-weight:720;letter-spacing:-.035em;margin:0 0 2px}h2{font-size:21px;font-weight:700;letter-spacing:-.035em;line-height:1.35;margin:0}section{margin-top:38px}
+.sub{font-size:15px;color:var(--fg2);margin:2px 0 0}.lead{font-size:16px;color:var(--fg2);margin:8px 0 16px;max-width:720px}
+.hd{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:38px 0 6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:8px;font-weight:650;background:var(--fg);color:var(--bg);white-space:nowrap}.btn.l{background:none;color:var(--fg);box-shadow:inset 0 0 0 1px var(--line2)}.bts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.vhero{position:relative;height:468px;margin:0 -16px;color:#fff;overflow:hidden;background:#24282d}.vhero>img{display:block;width:100%;height:100%;object-fit:cover}
+.vhero::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(8,10,14,.28),rgba(8,10,14,.04) 24%,rgba(8,10,14,.2) 44%,rgba(8,10,14,.6) 68%,rgba(8,10,14,.86))}
+.vt{position:absolute;z-index:2;left:20px;right:20px;bottom:34px;letter-spacing:-.025em;text-shadow:0 1px 10px rgba(8,10,14,.35)}.vt h1{font-size:24px;font-weight:700;margin:0;line-height:1.25}
+.vt h1 small{display:block;font-size:15px;font-weight:500;opacity:.86}.vat{margin:6px 0 0;font-size:19px;font-weight:600;line-height:1.35}.vgo{margin:2px 0 12px;font-size:92px;font-weight:760;line-height:1;letter-spacing:-.055em}.vgo>span{display:inline-block;padding-bottom:3px;border-bottom:7px solid var(--vc,#b9bdc2)}
+.vgo.s2{font-size:80px}.vgo.off{font-size:52px;font-weight:640;margin:6px 0 14px}.vgo.off>span{border-bottom-width:5px;padding-bottom:6px}.vgo.go{--vc:#45B872}.vgo.cau{--vc:#F2B038}.vgo.nog{--vc:#E5645B}
+.vsay p{font-size:17px;font-weight:600;line-height:25px}.cr{position:absolute;z-index:3;right:12px;bottom:7px;max-width:88%;font-size:12px;line-height:1.4;color:rgba(255,255,255,.72);text-align:right}
+.vhero.nop{height:auto;background:var(--card);color:var(--fg)}.vhero.nop::after{display:none}.vhero.nop .vt{position:static;padding:34px 20px 26px;text-shadow:none}
+.meta{margin-top:14px;font-size:15px;color:var(--fg2)}.stop{margin-top:14px;padding:14px 16px;border-radius:8px;background:var(--card);font-weight:650}
+.vds{display:flex;gap:4px;margin:14px -16px 0;padding:0 16px;overflow-x:auto;scrollbar-width:none}.vds::-webkit-scrollbar{display:none}.vds div{flex:1 0 84px;padding:8px 0;text-align:center}.vds small{display:block;font-size:14px;color:var(--fg2);line-height:1.5}
+.vw{display:inline-block;margin-top:3px;font-size:18px;font-weight:720;line-height:1.3;white-space:nowrap;border-bottom:3px solid var(--fg3)}.vw.go{border-color:var(--go)}.vw.cau{border-color:var(--cau)}.vw.nog{border-color:var(--nog)}.vw.off{font-size:15px;font-weight:600;color:var(--fg2)}
+.intro{margin-top:10px;max-width:720px}.intro p{margin:0 0 10px;font-size:17px;line-height:1.65}.intro p a{font-size:14px;color:var(--fg3);margin-left:6px;white-space:nowrap}
+.sm{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;margin-top:14px;max-width:560px}.sm span{text-align:center;font-size:14px;color:var(--fg3)}.sm i{display:block;height:10px;background:var(--cell);margin-bottom:5px}.sm .in i{background:var(--fg)}.sm .in{color:var(--fg);font-weight:700}
+dl{display:grid;grid-template-columns:84px minmax(0,1fr);margin:12px 0 0;max-width:760px}dt,dd{padding:12px 0;border-top:1px solid var(--line);margin:0}dt{color:var(--fg2);font-size:15px}dd{font-size:16px}
+.note{margin-top:12px;font-size:14px;color:var(--fg3)}.note a,.foot a{color:var(--fg2)}
+.phg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}.phg figure{margin:0}.phg img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;background:var(--cell);display:block}.phg figcaption{font-size:12px;color:var(--fg3);margin-top:4px;line-height:1.4}
+.th{display:block;width:72px;height:56px;border-radius:8px;object-fit:cover;background:var(--cell);flex:none}
 .none{display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--fg3);line-height:1.2;text-align:center}
-.nm{font-size:15px;font-weight:700;line-height:1.35}.mt{font-size:13px;color:var(--fg3);line-height:1.45}.ssn{color:var(--fg3);font-weight:700}
-.mb{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;align-items:end;max-width:560px;margin:4px 0}
-.mb a{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:96px;padding:2px 2px 0;border:1px solid transparent;border-radius:6px;text-decoration:none}
-.mb i{display:block;width:100%;background:var(--line2);border-radius:3px 3px 0 0}.mb small{font-size:12px;color:var(--fg3);line-height:1.7}
-.mb .se i{background:var(--fg)}.mb .se small{color:var(--fg);font-weight:700}.mb .cur{border-color:var(--fg3)}.mb a:hover{background:var(--card)}
-.cap{font-size:13px;color:var(--fg3);margin:6px 0 0;max-width:560px}
-.zl,.rk,.pl{list-style:none;margin:0;padding:0}
-.zl{display:grid;grid-template-columns:minmax(0,1fr);column-gap:24px}
-.zl a,.rk a{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:64px;padding:10px 0;border-top:1px solid var(--line);text-decoration:none}
-.zl a:hover .nm,.rk a:hover .nm,.pl a:hover .nm,.rc a:hover .nm{text-decoration:underline}
-.chev{color:var(--fg3);font-size:15px}
-.rc{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}
-.rc a{display:block;text-decoration:none}.rc .ph{display:block;width:100%;height:auto;aspect-ratio:4/3;border-radius:8px;object-fit:cover;background:var(--cell);margin-bottom:6px}
-.rc em{font-style:normal;font-size:13px;color:var(--fg2);margin-left:6px;font-weight:400}
-.wait{font-size:13px;color:var(--fg3);margin:12px 0 0}
-.zw{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
-.dm{position:relative;width:100%;max-height:320px;background:var(--card);border:1px solid var(--line2);border-radius:12px;overflow:hidden}
-.dm .in{position:absolute;inset:20px 20px 44px}.dm .in a{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#f1f1f1;color:#111;font-size:12px;font-weight:800;text-decoration:none;box-shadow:0 0 0 2px var(--card)}
-.dm .in a[hidden]{display:none}.dm .in a.s{width:8px;height:8px;background:var(--fg3);box-shadow:none}.dm .in a:hover{background:#fff;z-index:99!important}
-.dm .cp{position:absolute;left:12px;bottom:10px;font-size:12px;color:var(--fg3)}.dm .btn{position:absolute;right:8px;bottom:8px;height:32px;background:var(--card);font-size:12px}
-.tabs{display:flex;gap:18px;border-bottom:1px solid var(--line);margin:0 0 4px;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
-.tabs button{appearance:none;background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:10px 0;min-height:40px;font:inherit;font-size:13px;color:var(--fg3);cursor:pointer}.tabs button.on{color:var(--fg);font-weight:700;border-bottom-color:var(--fg)}
-.pl li{border-top:1px solid var(--line)}.pl li:first-child{border-top:0}.pl li[hidden]{display:none}
-.pl a{display:grid;grid-template-columns:22px 64px minmax(0,1fr);gap:10px;align-items:center;padding:10px 0;text-decoration:none;scroll-margin-top:72px}.pl .th{width:64px;height:48px}
-.pl li:target{background:var(--card);box-shadow:-8px 0 0 var(--card),8px 0 0 var(--card)}
-.n{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#f1f1f1;color:#111;font-size:12px;font-weight:800}.n.x{background:none}
-.ln{font-size:13px;color:var(--fg2);line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.mn{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:12px 0 0}
-.mn a{display:flex;align-items:center;justify-content:center;height:40px;border:1px solid var(--line);border-radius:8px;font-size:13px;color:var(--fg2);text-decoration:none}.mn a:hover{background:var(--card)}.mn a.on{background:var(--cell);color:var(--fg);font-weight:700;box-shadow:inset 0 -2px 0 var(--fg)}
-.rk .r{font-size:13px;color:var(--fg2);white-space:nowrap;text-align:right}.rk .r small{display:block;font-size:12px;color:var(--fg3)}
-.rk a{grid-template-columns:22px 56px minmax(0,1fr) auto;gap:10px}.rk .k{font-size:13px;color:var(--fg3);text-align:center}
+.nm{font-size:16px;font-weight:650;line-height:1.35}.mt{font-size:14px;color:var(--fg3);line-height:1.45}
+.mb{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;align-items:end;max-width:560px;margin:10px 0 4px}
+.mb a{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100px;padding:2px 0 0}
+.mb i{display:block;width:100%;background:var(--line2)}.mb small{font-size:14px;color:var(--fg3);line-height:1.8}
+.mb .se i{background:var(--fg)}.mb .se small{color:var(--fg);font-weight:700}.mb .cur small{box-shadow:inset 0 -2px var(--fg)}
+.cap{font-size:14px;color:var(--fg3);margin:6px 0 0;max-width:620px}
+.zl,.rk{list-style:none;margin:8px 0 0;padding:0}
+.zl{display:grid;grid-template-columns:minmax(0,1fr);column-gap:28px}
+.zl a,.rk a{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:72px;padding:10px 0;border-top:1px solid var(--line)}
+.chev{color:var(--fg3)}
+.rc{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}.rc li[hidden]{display:none}
+.rc a{display:block}.rc .ph{display:block;width:100%;height:auto;aspect-ratio:4/3;border-radius:8px;object-fit:cover;background:var(--cell);margin-bottom:8px}.rc .ph.none{display:flex}
+.rc em{font-style:normal;font-size:14px;color:var(--fg2);margin-left:6px;font-weight:400}.ln{display:block;font-size:14px;color:var(--fg2);line-height:1.5;margin-top:2px}
+.wait{font-size:14px;color:var(--fg3);margin:16px 0 0}
+.tabs{display:flex;gap:20px;border-bottom:1px solid var(--line);margin:20px 0 0;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
+.tabs button{appearance:none;background:none;border:0;padding:10px 0;min-height:44px;font:inherit;color:var(--fg2);cursor:pointer}.tabs button.on{color:var(--fg);font-weight:700;box-shadow:inset 0 -3px 0 var(--sig)}
+.mn{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:14px 0 0}
+.mn a{display:flex;align-items:center;justify-content:center;height:44px;border-radius:8px;font-size:15px;color:var(--fg2);background:var(--card)}.mn a.on{background:var(--fg);color:var(--bg);font-weight:700}
+.rk .r{font-size:14px;color:var(--fg2);white-space:nowrap;text-align:right}.rk .r small{display:block;font-size:13px;color:var(--fg3)}
+.rk a{grid-template-columns:24px 72px minmax(0,1fr) auto;gap:10px}.rk .k{font-size:14px;color:var(--fg3)}
 .two{display:grid;grid-template-columns:minmax(0,1fr);gap:0 40px}
-.cred{margin-top:32px;font-size:13px;color:var(--fg3)}.cred summary{cursor:pointer;min-height:32px}.cred ul{margin:8px 0 0;padding-left:18px}.cred li{margin:2px 0}
-.foot{margin-top:32px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--fg3)}.foot p{margin:0 0 4px}
-.tags{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 12px}.tag{font-size:13px;border:1px solid var(--line2);border-radius:6px;padding:2px 8px;color:var(--fg2)}
-.place{max-width:760px}.place .lead{color:var(--fg);font-size:17px}
-dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0}dt{color:var(--fg3);font-size:13px;padding-top:2px}dd{margin:0}
-.phg{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}.phg figure{margin:0}.phg img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;background:var(--cell);display:block}
-.phg figcaption{font-size:12px;color:var(--fg3);margin-top:2px}
-ul.f{padding-left:18px;margin:0}ul.f li{margin:4px 0}.src{font-size:13px;color:var(--fg3)}
-@media (min-width:600px){.rc{grid-template-columns:repeat(3,minmax(0,1fr))}.mc{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (min-width:760px){.bar{padding:0 24px}.bar nav{gap:22px}.bar nav a{font-size:15px}.logo-wm{height:24px}main{padding:24px 24px 72px}h1{font-size:28px}.zl{grid-template-columns:repeat(2,minmax(0,1fr))}.mn{grid-template-columns:repeat(12,minmax(0,1fr))}}
-@media (min-width:960px){.zl{grid-template-columns:repeat(3,minmax(0,1fr))}.rc{grid-template-columns:repeat(6,minmax(0,1fr))}.rc.mc{grid-template-columns:repeat(4,minmax(0,1fr))}.two{grid-template-columns:repeat(2,minmax(0,1fr))}
-.zw{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}.zw .dmw{order:2;position:sticky;top:72px}.dm{max-height:none}}`;
+.cred{margin-top:32px;font-size:14px;color:var(--fg3)}.cred summary{cursor:pointer;min-height:44px;line-height:44px}.cred ul{margin:4px 0 0;padding-left:18px}.cred li{margin:2px 0}
+.foot{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--fg3)}.foot p{margin:0 0 4px}
+@media (max-width:380px){.vgo{font-size:84px}.vgo.s2{font-size:70px}}
+@media (min-width:600px){.rc{grid-template-columns:repeat(3,minmax(0,1fr))}.phg{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:760px){body{padding-bottom:0}.bar{padding:0 32px}.logo-wm{height:24px}.bar .nav{position:static;display:flex;gap:26px;margin-left:auto;padding:0;border:0;background:none}.nav a{flex-direction:row;gap:7px;font-size:14px}.nav i{font-size:17px}main{padding:0 32px 72px}h1{font-size:34px}.zl{grid-template-columns:repeat(2,minmax(0,1fr))}.mn{grid-template-columns:repeat(12,minmax(0,1fr))}.crumb{margin-top:28px}
+.vhero{height:520px;margin:24px 0 0;border-radius:12px}.vhero::after{background:linear-gradient(90deg,rgba(8,10,14,.72),rgba(8,10,14,.42) 42%,rgba(8,10,14,.04) 72%),linear-gradient(transparent 55%,rgba(8,10,14,.5))}.vt{left:40px;right:40px;bottom:38px}.vt h1{font-size:34px}.vat{font-size:22px;margin-top:4px}.vgo{font-size:136px;margin:4px 0 18px}.vgo.s2{font-size:124px}.vgo.off{font-size:76px;margin-bottom:20px}.vgo>span{border-bottom-width:9px}.vsay p{font-size:20px;line-height:30px}.cr{right:20px;bottom:14px}.vhero.nop .vt{padding:36px 40px 34px}
+.vds{margin:14px 0 0;padding:0}}
+@media (min-width:960px){.rc{grid-template-columns:repeat(4,minmax(0,1fr))}.two{grid-template-columns:repeat(2,minmax(0,1fr))}}`;
+const MENU = [['/#/', 'magnifying-glass', '찾기'], ['/#/acts', 'squares-four', '둘러보기'], ['/#/m', 'map-trifold', '지도'], ['/#/trips', 'suitcase-rolling', '내 여행'], ['/#/settings', 'user-circle', '내 정보']];
 
 function page({ title, body, canon, index = false, desc = '', image = '', extra = '' }) {
   const d = desc.replace(/\s+/g, ' ').trim().slice(0, 160);
-  return `<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#131313">
+  return `<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#131314" media="(prefers-color-scheme:dark)">
 <meta name="robots" content="${index ? 'index,follow,max-image-preview:large' : 'noindex'}"><title>${esc(title)} · GONOGO</title><link rel="canonical" href="${esc(canon)}">${d ? `<meta name="description" content="${esc(d)}">` : ''}
 <meta property="og:type" content="website"><meta property="og:site_name" content="GONOGO"><meta property="og:title" content="${esc(title)}"><meta property="og:url" content="${esc(canon)}">${d ? `<meta property="og:description" content="${esc(d)}">` : ''}${image ? `<meta property="og:image" content="${esc(image)}"><meta name="twitter:card" content="summary_large_image">` : ''}
-<link rel="icon" href="/img/brand/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="icon" href="/img/brand/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/vendor/phosphor/style.css">
 <style>${CSS}</style>${extra}</head><body>
-<header class="bar"><a class="logo" href="/" aria-label="GONOGO 처음으로">${LOGO}</a><nav aria-label="메뉴"><a class="on" href="/#/m">지도</a><a href="/#/activities">활동</a><a href="/#/together">소식</a><a href="/#/mine">찜 목록</a><a href="/#/settings">내 정보</a></nav></header>
+<header class="bar"><a class="logo" href="/" aria-label="GONOGO 처음으로">${LOGO}</a><nav class="nav" aria-label="메뉴">${MENU.map(([h, i, t]) => `<a href="${h}"><i class="ph ph-${i}" aria-hidden="true"></i><span>${t}</span></a>`).join('')}</nav></header>
 <main>${body}
-<footer class="foot"><p>좋은 시기는 장소마다 모은 자료 기준이며, 그해 날씨에 따라 달라질 수 있습니다.</p><p>운영 시간과 가격은 자주 바뀌어 싣지 않습니다. 가기 전에 공식 사이트나 지도 앱에서 확인해 주세요.</p></footer></main></body></html>`;
+<footer class="foot"><p>판정은 예보로 계산한 참고용 정보입니다. 안전은 현장 안내를 따르십시오.</p><p>날씨 예보: ECMWF(CC BY 4.0), 한국은 기상청</p></footer></main></body></html>`;
 }
 
+const SUB = { freedive: '프리다이빙', scuba: '스쿠버다이빙', snorkel: '스노클링', surf: '서핑', paddle: '카약·패들보드', raft: '래프팅', whale: '고래·돌고래', fish: '낚시', boat: '보트·유람선', swim: '해변·물놀이', aurora: '오로라', stars: '별 보기', paraglide: '패러글라이딩', skydive: '스카이다이빙', balloon: '열기구', flight: '경비행기·헬기', climb: '등반', ski: '스키·눈', glacier: '빙하', cave: '동굴', bike: '자전거', zip: '짚라인', safari: '사파리', horse: '승마', camp: '캠핑', spring: '온천', hike: '하이킹', culture: '문화 체험', sunset: '일출·일몰', waterfall: '폭포', flower: '꽃·단풍', view: '전망·풍경', coast: '해안', mountain: '산', city: '도시 풍경', event: '축제·행사', museum: '박물관·미술관', religion: '사원·성당', castle: '성·궁전', ruin: '유적', oldtown: '옛 거리', landmark: '상징 건축', park: '공원·정원', zoo: '동물원·수족관', theme: '테마파크' };
+const V = { g: ['go', 'GO', '가도 좋습니다.'], i: ['go', 'GO', '실내라 날씨와 상관없이 갈 수 있습니다.'], h: ['cau', '주의', '조심해서 갈 날씨입니다.'], x: ['nog', 'NO-GO', '미루는 편이 좋습니다.'], s: ['off', '시즌 밖', ''], c: ['off', '휴무', ''] };
+const WD = '일월화수목금토', kst = (n = 0) => new Date(Date.now() + 9 * 36e5 + n * 864e5).toISOString().slice(0, 10), dow = d => WD[new Date(d + 'T12:00:00Z').getUTCDay()], dk = d => `${+d.slice(5, 7)}월 ${+d.slice(8)}일`;
+// 4만 곳 판정 글자(지금 시각 것). 한 시간 동안 메모리에 둠
+let _pre = null;
+async function preAll(env) {
+  const H = Math.floor(Date.now() / 36e5); if (_pre?.H === H) return _pre.o; if (!env.GRID) return null;
+  let o = null;
+  for (const k of [`pre/h/all-${H % 48}.json`, 'pre/all.json']) { try { const r = await env.GRID.get(k); if (r && Date.now() - new Date(r.uploaded).getTime() < (k[4] === 'h' ? 16 : 30) * 36e5) { o = await r.json(); break; } } catch { /* 다음 */ } }
+  if (o) _pre = { H, o }; return o;
+}
+const kname = n => { const m = /^[^A-Za-z(（]*[가-힣][^A-Za-z(（]*/.exec(n); return m && m[0].trim().length > 1 ? m[0].trim() : n; };   // 우리말 이름만
+const km = (a, b) => { const r = Math.PI / 180, x = (b.lon - a.lon) * r * Math.cos((a.lat + b.lat) / 2 * r), y = (b.lat - a.lat) * r; return Math.hypot(x, y) * 6371; };
 async function placePage(env, req, id) {
   const loc = await getJSON(env, req, `/data/world/index/loc/${id.slice(1, 3)}.json`);
   const at = loc?.[id];
   if (!at) return null;
-  const [cc, zid] = at;
-  const [list, zones, storyCC, countries, KN] = await Promise.all([
+  const [cc, zid, no] = at;
+  const [list, zones, storyCC, countries, KN, prCC, pre] = await Promise.all([
     getJSON(env, req, `/data/world/pt/${cc}/${zid}.json`),
     getJSON(env, req, `/data/world/zones/${cc}.json`),
     getJSON(env, req, `/data/world/story/${cc}.json`),   // 나라 묶음(tools/pack_world.py, 12-21 파일 수 한도)
     getJSON(env, req, `/data/world/countries.json`),
     getJSON(env, req, `/data/known_names.json`),
+    getJSON(env, req, `/data/world/prac/${cc}.json`),
+    preAll(env).catch(() => null),
   ]);
   const p = (list || []).find(x => x.id === id);
   if (!p) return null;
-  const story = (storyCC || {})[zid] || null;
   const z = (zones || []).find(x => x.id === zid) || { n: '' };
   const zn = (KN || {})[zid] || z.n;
   const c = (countries || []).find(x => x.code === cc) || { n: cc };
-  const facts = story?.[id] || [];
-  const closed = p.ac?.st === 'closed';
-  const rows = [
-    ['좋은 시기', p.s || MON(p.m)],
-    ['처음이어도', p.ft],
-    ['비 오는 날', p.wa],
-    ['자세히', p.d],
-    ['확인일', p.ck],
-  ].filter(r => r[1]);
-  const body = `<div class="place"><div class="crumb"><a href="/w/c/${esc(cc)}">${esc(c.n)}</a> › <a href="/w/z/${esc(zid)}">${esc(zn)}</a></div>
-<h1>${esc(p.n)}</h1>
-<div class="tags">${p.k.map(k => `<span class="tag">${KIND[k] || k}</span>`).join('')}${closed ? '<span class="tag">지금 갈 수 없음</span>' : ''}</div>
-${p.l ? `<p class="lead">${esc(p.l)}</p>` : ''}
-${closed ? `<p><b>지금 갈 수 없습니다.</b> ${esc(p.ac.why || '')}</p>` : ''}
-<dl>${rows.map(r => `<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>
-${p.ph?.length ? `<h2>사진</h2><div class="phg">${p.ph.map(x => `<figure><img loading="lazy" decoding="async" src="${esc(thumb(x.u, 500))}" alt="${esc(x.w || p.n)}"><figcaption>${esc(x.by || '')} · ${esc(x.lic || '')} · <a href="${esc(x.pg || x.u)}" rel="nofollow noopener">원본</a></figcaption></figure>`).join('')}</div>` : ''}
-${facts.length ? `<h2>알아 두면 좋은 것</h2><ul class="f">${facts.map(f => `<li>${esc(f.f)} ${f.u ? `<a class="src" href="${esc(f.u)}" rel="nofollow noopener">근거</a>` : ''}</li>`).join('')}</ul>` : ''}
-<h2>출처</h2><p class="src">${p.src ? `<a href="${esc(p.src)}" rel="nofollow noopener">${esc(p.src.slice(0, 80))}</a>` : ''}${p.of ? ` · <a href="${esc(p.of)}" rel="nofollow noopener">공식 사이트</a>` : ''}${p.lat != null ? ` · 좌표 ${p.lat}, ${p.lon}` : ' · 좌표는 지역 대표점'}</p></div>`;
-  return page({ title: p.n, body, canon: `${BASE}/w/${id}`, index: !!(p.l && p.src && facts.length), desc: p.l || '', image: p.ph?.[0] ? `${BASE}/og/w/ko/${id}.jpg` : '' });
+  const facts = storyCC?.[zid]?.[id] || [], pr = prCC?.[id] || null;
+  const closed = p.ac?.st === 'closed', ssn = MON(p.m);
+  // 판정: 앱 목록과 같은 글자
+  const days = Array.from({ length: 7 }, (_, i) => kst(i)), L = pre && no != null && (pre.h === loc._h || (loc._p && pre.h === loc._p[1] && no < loc._p[0])) && !closed ? days.map(d => pre.d[d]?.[no] || '-') : days.map(() => '-');
+  // 낮에 가는 곳인데 그곳이 이미 저녁(18시 뒤)이면 '오늘은' 대신 내일 판정부터(12-24)
+  const lt = p.lon == null ? null : new Date(Date.now() + Math.round(p.lon / 15) * 36e5), T0 = !!lt && lt.toISOString().slice(0, 10) === days[0] && lt.getUTCHours() >= 18 && !/stars|aurora|camp|night|firefly/.test([].concat(p.a || []).join()) && /[ghx]/.test(L[0]) && /[ghx]/.test(L[1]) ? 1 : 0;
+  const t = closed ? ['off', '갈 수 없음', p.ac.why ? `${String(p.ac.why).replace(/[.\s]+$/, '')}.` : '지금은 닫혀 있습니다.'] : V[L[T0]], nx = L.findIndex((x, i) => i > T0 && (x === 'g' || x === 'i')), nGo = L.filter(x => x === 'g' || x === 'i').length;
+  const say = []; if (t) { if (T0) say.push(t[2]); else if (L[0] === 's') say.push(`시즌은 ${ranges(p.m)}입니다.`); else if (L[0] === 'c') say.push(`${shutOn(p.cx, days[0]) || '오늘은 휴무입니다'}.`); else say.push(t[2]); }
+  if (t && !closed && L[0] !== 's') say.push(L[T0] === 'g' ? `이번 주는 7일 가운데 ${nGo}일이 GO입니다.` : L[0] === 'i' ? '' : nx > 0 ? `다음 GO는 ${dk(days[nx])} ${dow(days[nx])}요일입니다.` : '7일 안에는 GO인 날이 없습니다.');
+  const ko = /^([^A-Za-z(（]*[가-힣][^A-Za-z(（]*)\s*[(（]?(.+?)[)）]?$/.exec(p.n), nm = ko && ko[1].trim().length > 1 ? ko[1].trim() : p.n, sub = nm === p.n ? '' : ko[2].replace(/^[(（]|[)）]+$/g, '').replace(/\s*[(（]/, ' · ');
+  const app = `/#/w/${id}`, ph = p.ph || [], h0 = ph[0];
+  const hero = `<div class="vhero${h0 ? '' : ' nop'}">${h0 ? `<img src="${esc(thumb(h0.u, 960))}" alt="${esc(p.n)}" fetchpriority="high" onerror="this.remove()">` : ''}<div class="vt"><h1>${esc(nm)}${sub ? ` <small>${esc(sub)}</small>` : ''}</h1>${t ? `<p class="vat">${closed ? '지금은' : T0 ? '내일은' : '오늘은'}</p><p class="vgo ${t[0]}${t[1] === 'NO-GO' ? ' s2' : ''}"><span>${t[1]}</span></p><div class="vsay">${say.filter(Boolean).map(x => `<p>${esc(x)}</p>`).join('')}</div>` : `<div class="vsay" style="margin-top:8px"><p>${esc(p.l || '')}</p></div>`}</div>${h0 ? `<span class="cr">${esc([h0.by, h0.lic].filter(Boolean).join(' · '))}</span>` : ''}</div>`;
+  const wk = L.some(x => x !== '-') ? `<section><h2>날짜별 판정</h2><p class="sub">${dk(days[0])} ${new Date(Date.now() + 9 * 36e5).getUTCHours()}시 기준입니다</p><div class="vds">${days.map((d, i) => `<div><small>${i ? (i === 1 ? '내일' : `${+d.slice(5, 7)}/${+d.slice(8)}`) : '오늘'} ${dow(d)}</small>${V[L[i]] ? `<span class="vw ${V[L[i]][0]}">${V[L[i]][1]}</span>` : '<span class="vw off">예보 전</span>'}</div>`).join('')}</div><div class="bts"><a class="btn" href="${app}">시간별 날씨와 판정 이유 보기</a></div></section>` : `<div class="bts"><a class="btn" href="${app}">날씨와 판정 보기</a></div>`;
+  // 같은 말 되풀이 빼기(js/ui/map.js worldExtra 와 같은 방법: 두 글자 묶음이 절반 넘게 겹치면)
+  const bg = x => { const k = String(x).replace(/[^가-힣a-z0-9]/gi, ''), o = new Set(); for (let i = 0; i < k.length - 1; i++) o.add(k.slice(i, i + 2)); return o; }, used = p.l ? [bg(p.l)] : [];
+  const fresh = x => { const A = bg(x); if (used.some(B => { let n = 0; for (const y of A) if (B.has(y)) n++; return n / Math.min(A.size, B.size) > .5; })) return false; used.push(A); return true; };
+  const warn = x => /주의|시기/.test(x.t || ''), F = facts.filter(x => x.f && fresh(x.f));
+  const dot = x0 => { const x = polite(x0); return /[.!?]$/.test(x) ? x : x + (/[다요]$/.test(x) ? '.' : ''); }, fact = f => `<p>${esc(dot(f.f))}${f.u ? `<a href="${esc(f.u)}" rel="nofollow noopener">출처</a>` : ''}</p>`;
+  const main = F.filter(x => !warn(x)), wr = F.filter(warn);
+  const intro = p.l || main.length ? `<section><h2>${/[가-힣]/.test(p.n) ? '어떤 곳인가요' : '소개'}</h2><div class="intro">${p.l ? `<p>${esc(dot(p.l))}</p>` : ''}${main.slice(0, 6).map(fact).join('')}</div></section>` : '';
+  const seasonS = (p.m || []).length && p.m.length < 12 ? `<section><h2>시즌은 ${ranges(p.m)}입니다</h2><div class="sm">${Array.from({ length: 12 }, (_, i) => `<span${p.m.includes(i + 1) ? ' class="in"' : ''}><i></i>${i + 1}</span>`).join('')}</div>${seasonHard(p.a, p.n) && inSeason(p.m, nowMonth()) === 2 ? `<p class="note">${nowMonth()}월은 시즌 밖이라 날씨가 좋아도 GO로 보지 않습니다.</p>` : ''}</section>` : '';
+  const RS = { 필요: '예약해야 합니다', 권장: '예약하는 편이 좋습니다', 불필요: '예약 없이 갑니다', '필요 없음': '예약 없이 갑니다' };
+  const rows = pr ? [['운영 시간', pr.h], ['휴무', pr.off], ['요금', pr.fee], ['예약', pr.rsv && (RS[pr.rsv] || pr.rsv)], ['가는 법', pr.go], ['주소', pr.ad]].filter(r => r[1]) : [];
+  const of = pr?.ou || p.of, bt = [pr?.ru && [pr.ru, '예약 페이지'], of && [of, '공식 사이트']].filter(Boolean).filter(x => /^https?:/.test(x[0]));
+  const prac = rows.length || bt.length ? `<section><h2>${rows.some(r => /시간|요금/.test(r[0])) ? '운영 시간과 요금' : '가기 전에'}</h2>${rows.length ? `<dl>${rows.map(r => `<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>` : ''}${bt.length ? `<div class="bts">${bt.map(([u, x]) => `<a class="btn l" href="${esc(u)}" rel="nofollow noopener">${x}</a>`).join('')}</div>` : ''}${rows.length ? `<p class="note">${pr.ck ? `${+pr.ck.slice(0, 4)}년 ${dk(pr.ck)}에 확인했습니다. ` : ''}바뀔 수 있으니 가기 전에 공식 안내를 확인하십시오.</p>` : ''}</section>` : '';
+  const more = ph.slice(1, 7), pics = more.length ? `<section><h2>사진</h2><div class="phg">${more.map(x => `<figure><img loading="lazy" decoding="async" src="${esc(thumb(x.u, 500))}" alt="${esc(p.n)}" onerror="this.parentNode.remove()"><figcaption>${esc([x.by, x.lic].filter(Boolean).join(' · '))}</figcaption></figure>`).join('')}</div></section>` : '';
+  const N = p.lat == null ? [] : (list || []).filter(x => x.id !== id && x.lat != null && x.ph?.[0] && x.ac?.st !== 'closed').map(x => [km(p, x), x]).sort((a, b) => a[0] - b[0]).filter(x => x[0] < 150).slice(0, 8);
+  const nearS = N.length >= 2 ? `<section><h2>가까운 곳</h2><ul class="rc">${N.map(([d, x]) => `<li><a href="/w/${esc(x.id)}">${img(x.ph[0].u, x.n, 330, 'ph')}<span class="nm">${esc(kname(x.n))}</span><span class="mt" style="display:block">${d < 1 ? '1km 안' : `${Math.round(d)}km`}${SUB[x.a] ? ` · ${SUB[x.a]}` : ''}</span></a></li>`).join('')}</ul><div class="bts"><a class="btn l" href="/w/z/${esc(zid)}">${esc(zn)} 장소 모두 보기</a></div></section>` : '';
+  const body = `${hero}<p class="meta">${[SUB[p.a], `<a href="/w/z/${esc(zid)}">${esc(zn)}</a>`, `<a href="/w/c/${esc(cc)}">${esc(c.n)}</a>`].filter(Boolean).join(' · ')}</p>
+${wk}${intro}${wr.length ? `<section><h2>알아 둘 점</h2><div class="intro">${wr.slice(0, 4).map(fact).join('')}</div></section>` : ''}${seasonS}${prac}${pics}${nearS}
+<p class="note" style="margin-top:36px">${[p.src && `<a href="${esc(p.src)}" rel="nofollow noopener">장소 자료 출처</a>`, ...ph.slice(0, 7).map((x, i) => `<a href="${esc(x.pg || x.u)}" rel="nofollow noopener">사진 ${i + 1} 원본</a>`), p.ck && `정보 확인 ${p.ck.replace(/-/g, '.')}`].filter(Boolean).join(' · ')}</p>`;
+  const url = `${BASE}/w/${id}`, og = h0 ? `${BASE}/og/w/ko/${id}.jpg` : '';
+  const extra = ld(crumbLd([['GONOGO', BASE + '/'], [c.n, `${BASE}/w/c/${cc}`], [zn, `${BASE}/w/z/${zid}`], [p.n, url]])) + ld({ '@context': 'https://schema.org', '@type': 'TouristAttraction', name: p.n, description: p.l || undefined, url, image: h0 ? thumb(h0.u, 960) : undefined, geo: p.lat != null ? { '@type': 'GeoCoordinates', latitude: p.lat, longitude: p.lon } : undefined, address: { '@type': 'PostalAddress', addressCountry: cc, addressRegion: zn } });
+  return page({ title: `${p.n} 날씨 판정과 시즌`, body, canon: url, index: !!(p.l && p.src && facts.length), desc: [p.l && dot(p.l).replace(/([^.!?])$/, '$1.'), ssn && ssn !== '연중' ? `시즌은 ${ssn}입니다.` : '', `${zn}, ${c.n}. 오늘부터 7일 동안 가도 좋은 날씨인지 GO, 주의, NO-GO로 보여 드립니다.`].filter(Boolean).join(' '), image: og, extra });
 }
 
 // 공유 링크 /w/<id>?l=<언어> (12-23): 메신저에는 가로 티켓 미리보기, 사람이 누르면 바로 앱의 그 장소(판정 화면)로
@@ -191,24 +226,6 @@ async function sharePage(env, req, id, l) {
   return `<!doctype html><html lang="${l}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${esc(name)} · GONOGO</title><link rel="canonical" href="${BASE}/w/${id}">
 <meta name="description" content="${esc(desc)}"><meta property="og:type" content="website"><meta property="og:site_name" content="GONOGO"><meta property="og:title" content="${esc(name)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${B}/w/${id}?l=${l}"><meta property="og:image" content="${B}${im}"><meta property="og:image:width" content="${p.ph?.[0] ? 1000 : 1200}"><meta property="og:image:height" content="${p.ph?.[0] ? 525 : 630}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${B}${im}">
 <style>html{background:#131314;color:#fff;font:16px system-ui}a{color:#fff}body{margin:24px}</style><script>location.replace(${JSON.stringify(to)})</script></head><body><a href="${to}">${esc(name)}</a></body></html>`;
-}
-
-// 번호 점 지도: 장소 좌표를 지역 범위에 맞춰 찍는다(바탕 지도 없음). 앞 40곳은 번호 점, 그 뒤는 작은 점.
-function dotMap(pts, zid) {
-  if (!pts.length) return '';
-  let lons = pts.map(p => p.lon);
-  if (Math.max(...lons) - Math.min(...lons) > 180) lons = lons.map(x => (x < 0 ? x + 360 : x));   // 날짜 변경선에 걸친 지역
-  const lats = pts.map(p => p.lat), k = Math.cos(((Math.min(...lats) + Math.max(...lats)) / 2) * Math.PI / 180) || 1;
-  const xs = lons.map(x => x * k), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...lats), y1 = Math.max(...lats);
-  const sx = Math.max(x1 - x0, 1e-4), sy = Math.max(y1 - y0, 1e-4);
-  const ar = Math.min(2.2, Math.max(1.3, sx / sy));   // 칸 가로:세로
-  // 칸 안에 비율을 지켜 가운데 맞춤
-  const fw = sx / sy >= ar ? 1 : (sx / sy) / ar, fh = sx / sy >= ar ? ar / (sx / sy) : 1;
-  const dots = pts.map((p, i) => {
-    const x = 50 + ((xs[i] - x0) / sx - 0.5) * fw * 100, y = 50 - ((lats[i] - y0) / sy - 0.5) * fh * 100;
-    return `<a${i >= 40 ? ' class="s"' : ''} href="#p-${esc(p.id)}" data-k="${p.k.join(' ')}" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;z-index:${pts.length - i}" aria-label="${i + 1}번 ${esc(p.n)}">${i < 40 ? i + 1 : ''}</a>`;
-  }).reverse().join('');
-  return `<div class="dmw"><div class="dm" style="aspect-ratio:${ar.toFixed(2)}" role="group" aria-label="장소 위치 점 지도"><div class="in">${dots}</div><span class="cp">번호는 목록과 같습니다</span><a class="btn" href="/#/m/${esc(zid)}">지도로 보기</a></div></div>`;
 }
 
 async function zonePage(env, req, zid) {
@@ -232,21 +249,21 @@ async function zonePage(env, req, zid) {
   const withPt = sorted.filter(p => p.lat != null && p.lon != null), noPt = sorted.filter(p => p.lat == null || p.lon == null);
   const kn = k => list.filter(p => (p.k || []).includes(k)).length;
   const good = list.filter(p => (p.m || []).includes(mo)).length;
-  const row = (p, i) => {
+  const row = p => {
     const s = season(p), closed = p.ac?.st === 'closed';
-    const meta = [(p.k || []).map(k => KIND[k] || k).join(' · '), s ? `<b class="ssn">${esc(s)}</b>` : '', closed ? '지금 갈 수 없음' : '', i == null ? '지도 위치 없음' : ''].filter(Boolean).join(' · ');
-    return `<li id="p-${esc(p.id)}" data-k="${(p.k || []).join(' ')}"><a href="/w/${esc(p.id)}"><b class="n${i == null ? ' x' : ''}">${i == null ? '' : i + 1}</b>${img(p.ph?.[0]?.u, p.ph?.[0]?.w || p.n, 250)}<span><span class="nm">${esc(p.n)}</span><span class="mt" style="display:block">${meta}</span>${p.l ? `<span class="ln">${esc(p.l)}</span>` : ''}</span></a></li>`;
+    return `<li data-k="${(p.k || []).join(' ')}"><a href="/w/${esc(p.id)}">${img(p.ph?.[0]?.u, p.n, 330, 'ph')}<span class="nm">${esc(kname(p.n))}</span><span class="mt" style="display:block">${[SUB[p.a], closed ? '갈 수 없음' : s].filter(Boolean).map(esc).join(' · ')}</span>${p.l ? `<span class="ln">${esc(polite(p.l))}</span>` : ''}</a></li>`;
   };
   const tabs = `<div class="tabs" role="tablist" aria-label="종류"><button type="button" class="on" data-t="">전체 ${num(list.length)}</button>${KORDER.filter(kn).map(k => `<button type="button" data-t="${k}">${KIND[k]} ${num(kn(k))}</button>`).join('')}</div>`;
-  const body = `<div class="crumb"><a href="/">세계</a> › <a href="/w/c/${esc(cc)}">${esc(c.n)}</a> › ${esc(name)}</div>
-<h1>${esc(name)}</h1><p class="sub">${esc(c.n)}${orig ? ` ${esc(orig)}` : ''} · 장소 ${num(list.length)}곳${good ? ` · <a href="/w/m/${mo}">${mo}월</a>이 좋은 시기인 곳 ${num(good)}곳` : ''}</p>
-<div class="zw">${dotMap(withPt, zid)}<div>${tabs}<ol class="pl">${withPt.map((p, i) => row(p, i)).join('')}${noPt.map(p => row(p, null)).join('')}</ol></div></div>
+  const body = `<div class="crumb"><a href="/w/c/${esc(cc)}">${esc(c.n)}</a></div>
+<h1>${esc(name)}</h1><p class="sub">${orig ? `${esc(orig)} · ` : ''}장소 ${num(list.length)}곳${good ? ` · <a href="/w/m/${mo}">${mo}월</a>이 시즌인 곳 ${num(good)}곳` : ''}</p>
+<div class="bts"><a class="btn" href="/#/go/${esc(zid)}">오늘 GO인 곳 보기</a><a class="btn l" href="/#/m/${esc(zid)}">지도로 보기</a></div>
+${tabs}<ul class="rc">${[...withPt, ...noPt].map(row).join('')}</ul>
 ${credits(list.filter(p => p.ph?.[0]).map(p => ({ n: p.n, ...p.ph[0] })))}
-<script>(function(){var t=document.querySelectorAll('.tabs button'),r=document.querySelectorAll('.pl li,.dm .in a');t.forEach(function(b){b.onclick=function(){t.forEach(function(x){x.classList.toggle('on',x===b)});var k=b.dataset.t;r.forEach(function(e){e.hidden=!!k&&(' '+e.dataset.k+' ').indexOf(' '+k+' ')<0})}})})()</script>`;
+<script>(function(){var t=document.querySelectorAll('.tabs button'),r=document.querySelectorAll('.rc li');t.forEach(function(b){b.onclick=function(){t.forEach(function(x){x.classList.toggle('on',x===b)});var k=b.dataset.t;r.forEach(function(e){e.hidden=!!k&&(' '+e.dataset.k+' ').indexOf(' '+k+' ')<0})}})})()</script>`;
   const kinds = KORDER.filter(kn).map(k => `${KIND[k]} ${kn(k)}곳`).join(', ');
   const hero = z.hero?.u || z.cover || list.find(p => p.ph?.[0])?.ph[0].u || '';
   const extra = ld(crumbLd([['GONOGO', BASE + '/'], [c.n, `${BASE}/w/c/${cc}`], [name, `${BASE}/w/z/${zid}`]])) + ld(listLd(`${name} 가볼 만한 곳`, [...withPt, ...noPt].slice(0, 100).map(p => [p.n, `${BASE}/w/${p.id}`])));
-  return page({ title: `${name} 가볼 만한 곳 ${list.length}곳 · ${c.n}`, body, canon: `${BASE}/w/z/${zid}`, index: list.length >= 2, desc: `${c.n} ${name}에서 가볼 만한 장소 ${list.length}곳을 모았습니다. ${kinds}. 장소마다 좋은 시기와 사진을 함께 볼 수 있습니다.`, image: hero ? thumb(hero, 960) : '', extra });
+  return page({ title: `${name} 가볼 만한 곳 ${list.length}곳 · ${c.n}`, body, canon: `${BASE}/w/z/${zid}`, index: list.length >= 2, desc: `${c.n} ${name}에서 가볼 만한 장소 ${list.length}곳을 모았습니다. ${kinds}. 장소마다 오늘 판정과 시즌, 사진을 함께 볼 수 있습니다.`, image: hero ? thumb(hero, 960) : '', extra });
 }
 
 async function countryPage(env, req, cc) {
@@ -265,8 +282,8 @@ async function countryPage(env, req, cc) {
   if (max > 0) {
     const best = mc.map((v, i) => (v >= max * 0.9 ? i + 1 : 0)).filter(Boolean);
     const flat = Math.min(...mc) >= max * 0.9;
-    bars = `<h2>언제 가면 좋은지</h2><div class="mb">${mc.map((v, i) => `<a class="${!flat && best.includes(i + 1) ? 'se' : ''}${mo === i + 1 ? ' cur' : ''}" href="/w/m/${i + 1}" aria-label="${i + 1}월 좋은 시기인 장소 ${num(v)}곳"><i style="height:${Math.round(4 + 64 * v / max)}px"></i><small>${i + 1}</small></a>`).join('')}</div>
-<p class="cap">달마다 좋은 시기인 장소 수입니다. ${flat ? '달마다 큰 차이가 없습니다.' : `가장 많은 달은 ${ranges(best)}입니다.`} ${mo}월은 ${num(mc[mo - 1])}곳입니다.</p>`;
+    bars = `<div class="hd"><h2>언제 가면 좋은가요</h2></div><div class="mb">${mc.map((v, i) => `<a class="${!flat && best.includes(i + 1) ? 'se' : ''}${mo === i + 1 ? ' cur' : ''}" href="/w/m/${i + 1}" aria-label="${i + 1}월 시즌인 장소 ${num(v)}곳"><i style="height:${Math.round(4 + 64 * v / max)}px"></i><small>${i + 1}</small></a>`).join('')}</div>
+<p class="cap">달마다 시즌인 장소 수입니다. ${flat ? '달마다 큰 차이가 없습니다.' : `가장 많은 달은 ${ranges(best)}입니다.`} ${mo}월은 ${num(mc[mo - 1])}곳입니다.</p>`;
   }
   // ③ 대표 포인트: 장소 많은 지역 6곳에서 사진 있는 대표 장소 하나씩
   const reps = (await Promise.all(live.slice(0, 6).map(async z => {
@@ -277,19 +294,20 @@ async function countryPage(env, req, cc) {
     return p ? { p, z } : null;
   }))).filter(Boolean);
   const zph = z => z.hero?.u || z.cover || '';
-  const body = `<div class="crumb"><a href="/">세계</a> › ${esc(c.n)}</div>
+  const body = `<div class="crumb"></div>
 <h1>${esc(c.n)}</h1><p class="sub">장소 ${num(c.c)}곳 · 도시·지역 ${num(live.length)}곳</p>
+<div class="bts"><a class="btn" href="/#/m/${esc(cc)}">지도에서 오늘 판정 보기</a></div>
 ${bars}
-<div class="hd"><h2>도시·지역</h2><a class="btn" href="/#/m/${esc(cc)}">지도로 보기</a></div>
+<div class="hd"><h2>도시와 지역</h2></div>
 <ul class="zl">${live.map(z => { const k = kname(z); return `<li><a href="/w/z/${esc(z.id)}">${img(zph(z), '', 120)}<span><span class="nm" style="display:block">${esc(k)}</span><span class="mt">${k !== z.n ? `${esc(z.n)} · ` : ''}장소 ${num(z.c)}곳</span></span><span class="chev" aria-hidden="true">›</span></a></li>`; }).join('')}</ul>
 ${wait.length ? `<p class="wait">장소를 준비하고 있는 지역 ${wait.length}곳: ${wait.map(z => esc(kname(z))).join(', ')}</p>` : ''}
-${reps.length ? `<h2>대표 포인트</h2><ul class="rc">${reps.map(({ p, z }) => `<li><a href="/w/${esc(p.id)}">${img(p.ph[0].u, p.ph[0].w || p.n, 330, 'ph')}<span class="nm">${esc(p.n)}</span><span class="mt" style="display:block">${esc(kname(z))}</span></a></li>`).join('')}</ul>` : ''}
+${reps.length ? `<div class="hd"><h2>먼저 볼 만한 곳</h2></div><ul class="rc">${reps.map(({ p, z }) => `<li><a href="/w/${esc(p.id)}">${img(p.ph[0].u, p.ph[0].w || p.n, 330, 'ph')}<span class="nm">${esc(p.n)}</span><span class="mt" style="display:block">${esc(kname(z))}</span></a></li>`).join('')}</ul>` : ''}
 ${credits([...reps.map(({ p }) => ({ n: p.n, ...p.ph[0] })), ...live.filter(zph).map(z => ({ n: kname(z), by: z.hero?.by, lic: z.hero?.lic, pg: photoPage(zph(z), z.hero?.pg) }))])}`;
   const tops = live.slice(0, 5).map(kname).join(', ');
   const best = max > 0 ? ranges(mc.map((v, i) => (v >= max * 0.9 ? i + 1 : 0)).filter(Boolean)) : '';
   const extra = ld(crumbLd([['GONOGO', BASE + '/'], [c.n, `${BASE}/w/c/${cc}`]])) + ld(listLd(`${c.n} 도시·지역`, live.slice(0, 100).map(z => [kname(z), `${BASE}/w/z/${z.id}`])));
   const hero = live.map(zph).find(Boolean);
-  return page({ title: `${c.n} 여행 · 언제 가면 좋은지와 도시·지역 ${live.length}곳`, body, canon: `${BASE}/w/c/${cc}`, index: c.c > 0, desc: `${c.n} 여행 장소 ${num(c.c)}곳을 도시·지역 ${live.length}곳으로 나눠 보여 드립니다.${best ? ` 좋은 시기인 장소가 가장 많은 달은 ${best}입니다.` : ''}${tops ? ` ${tops}.` : ''}`, image: hero ? thumb(hero, 960) : '', extra });
+  return page({ title: `${c.n} 여행 · 언제 가면 좋은지와 도시·지역 ${live.length}곳`, body, canon: `${BASE}/w/c/${cc}`, index: c.c > 0, desc: `${c.n} 여행 장소 ${num(c.c)}곳을 도시·지역 ${live.length}곳으로 나눠 보여 드립니다.${best ? ` 시즌인 장소가 가장 많은 달은 ${best}입니다.` : ''}${tops ? ` ${tops}.` : ''}`, image: hero ? thumb(hero, 960) : '', extra });
 }
 
 async function monthPage(env, req, mo) {
@@ -303,11 +321,11 @@ async function monthPage(env, req, mo) {
   const card = x => `<li><a href="/w/z/${esc(x.id)}">${img(x.ph, '', 500, 'ph')}<span class="nm">${esc(x.name)}<em>${esc(x.c)}</em></span><span class="mt" style="display:block">${frac(x)}</span></a></li>`;
   const line = (x, i, right) => `<li><a href="/w/z/${esc(x.id)}"><span class="k">${i}</span>${img(x.ph, '', 120)}<span><span class="nm" style="display:block">${esc(x.name)}</span><span class="mt">${esc(x.c)}</span></span><span class="r">${right}</span></a></li>`;
   const prev = mo === 1 ? 12 : mo - 1, next = mo === 12 ? 1 : mo + 1;
-  const body = `<div class="crumb"><a href="/">세계</a> › 월별 여행지</div>
+  const body = `<div class="crumb"></div>
 <h1>${mo}월에 가기 좋은 여행지</h1>
-<p class="lead">${mo}월이 좋은 시기에 드는 장소가 많은 도시·지역을 모았습니다. 전 세계 장소 ${num(MJ.all)}곳에 적어 둔 좋은 달로 셌고, 숫자는 ${mo}월이 좋은 시기인 장소 수와 그 지역 전체 장소 수입니다.</p>
+<p class="lead">${mo}월이 시즌인 장소가 많은 도시와 지역을 모았습니다. 숫자는 ${mo}월이 시즌인 장소 수와 그 지역 전체 장소 수입니다.</p>
 ${monthLinks(mo)}
-<div class="hd"><h2>${mo}월이 좋은 시기인 장소가 많은 곳</h2><a class="btn" href="/#/m">지도로 보기</a></div>
+<div class="hd"><h2>${mo}월이 시즌인 장소가 많은 곳</h2></div>
 <ul class="rc mc">${N.slice(0, 12).map(card).join('')}</ul>
 <div class="two"><section><h2>장소 수 순 13~${N.length}위</h2><ol class="rk">${N.slice(12).map((x, i) => line(x, i + 13, frac(x))).join('')}</ol></section>
 <section><h2>비율 순 · 장소 15곳 이상인 지역</h2><ol class="rk">${R.map((x, i) => line(x, i + 1, `${Math.round(100 * x.good / x.all)}%<small>${frac(x)}</small>`)).join('')}</ol></section></div>
@@ -315,7 +333,7 @@ ${monthLinks(mo)}
 ${credits([...N, ...R].map(x => ({ n: x.name, pg: x.pg })))}`;
   const tops = N.slice(0, 6).map(x => x.name).join(', ');
   const extra = ld(crumbLd([['GONOGO', BASE + '/'], [`${mo}월에 가기 좋은 여행지`, `${BASE}/w/m/${mo}`]])) + ld(listLd(`${mo}월에 가기 좋은 여행지`, N.map(x => [`${x.name} · ${x.c}`, `${BASE}/w/z/${x.id}`])));
-  return page({ title: `${mo}월에 가기 좋은 여행지`, body, canon: `${BASE}/w/m/${mo}`, index: true, desc: `${mo}월이 좋은 시기인 장소가 많은 도시와 지역 순위입니다. ${tops} 등 전 세계 장소 ${num(MJ.all)}곳의 좋은 달 자료로 셌습니다.`, image: N[0]?.ph ? thumb(N[0].ph, 960) : '', extra });
+  return page({ title: `${mo}월에 가기 좋은 여행지`, body, canon: `${BASE}/w/m/${mo}`, index: true, desc: `${mo}월이 시즌인 장소가 많은 도시와 지역 순위입니다. ${tops} 등 전 세계 장소 ${num(MJ.all)}곳의 시즌 자료로 셌습니다.`, image: N[0]?.ph ? thumb(N[0].ph, 960) : '', extra });
 }
 
 export async function onRequestGet({ request, env, params }) {
@@ -323,8 +341,8 @@ export async function onRequestGet({ request, env, params }) {
   const cache = caches.default;
   // 12-22 피클 09: 자료를 고쳐 올려도 하루 동안 옛 페이지(내부 메모)가 나오던 것 → 캐시 열쇠에 사이트 버전
   const ver = (await getJSON(env, request, '/version.json'))?.v || '';
-  // 나라·지역 페이지는 '이번 달' 칸이 있어 달이 바뀌면 새로 그린다
-  const key = new Request(request.url.split('#')[0] + (request.url.includes('?') ? '&' : '?') + '__v=' + ver + '.' + nowMonth(), { method: 'GET' });
+  // 오늘 판정이 시각마다 바뀌므로 한 시간마다 새로 그린다(12-24)
+  const key = new Request(request.url.split('#')[0] + (request.url.includes('?') ? '&' : '?') + '__v=' + ver + '.' + Math.floor(Date.now() / 36e5), { method: 'GET' });
   const hit = await cache.match(key);
   if (hit) return hit;
   let html = null;
@@ -333,7 +351,7 @@ export async function onRequestGet({ request, env, params }) {
   else if (parts[0] === 'm' && /^([1-9]|1[0-2])$/.test(parts[1] || '') && parts.length === 2) html = await monthPage(env, request, +parts[1]);
   else if (/^w[0-9a-f]{8}\d*$/.test(parts[0] || '')) { const l = new URL(request.url).searchParams.get('l'); html = l && Object.hasOwn(SL, l) ? await sharePage(env, request, parts[0], l) : await placePage(env, request, parts[0]); }
   if (!html) return new Response('찾는 장소가 없습니다.', { status: 404, headers: { 'content-type': 'text/plain; charset=utf-8' } });
-  const res = new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=3600, s-maxage=86400' } });
+  const res = new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': `public, max-age=${Math.max(30, Math.min(900, Math.floor((36e5 - Date.now() % 36e5) / 1000)))}` } });
   await cache.put(key, res.clone());
   return res;
 }
