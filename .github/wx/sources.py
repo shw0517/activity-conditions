@@ -241,7 +241,9 @@ def gfs_url(run, step):
 
 
 GFS_WANT = [("VIS", "surface"), ("UGRD", "10 m above ground"), ("VGRD", "10 m above ground"),
-            ("TCDC", "entire atmosphere"), ("PRATE", "surface")]
+            ("TCDC", "entire atmosphere"), ("PRATE", "surface"),
+            ("TMP", "2 m above ground"), ("GUST", "surface"), ("HGT", "surface")]   # 기온·돌풍·모델 땅 높이(12-25)
+LAPSE = 0.0065   # functions/_wxlib.js 와 같은 값
 
 
 def gfs_worker(target):
@@ -266,6 +268,8 @@ def gfs_worker(target):
         if "VIS" in got: out["vis"] = got["VIS"][1]
         if "UGRD" in got and "VGRD" in got: out["m_wind_gfs_seamless"] = wind(got["UGRD"][1], got["VGRD"][1])
         if "TCDC" in got: out["m_cloud_gfs_seamless"] = got["TCDC"][1]
+        if "TMP" in got and "HGT" in got: out["m_temp_gfs_seamless"] = got["TMP"][1] - 273.15 + LAPSE * got["HGT"][1]
+        if "GUST" in got: out["m_gust_gfs_seamless"] = got["GUST"][1]
         if "PRATE" in got:
             m = got["PRATE"][0]; a_, b_ = (int(x) for x in m["stepRange"].split("-"))
             out["m_rain_gfs_seamless"] = (a_, b_, got["PRATE"][1])
@@ -311,7 +315,7 @@ def icon_url(var, run, step, lev=None):
 
 
 ICON_FILES = [("HZEROCL", None), ("U", 85000), ("V", 85000), ("U", 70000), ("V", 70000),
-              ("U_10M", None), ("V_10M", None), ("TOT_PREC", None), ("CLCT", None)]
+              ("U_10M", None), ("V_10M", None), ("TOT_PREC", None), ("CLCT", None), ("T_2M", None), ("VMAX_10M", None)]
 
 
 def icon_prepare(target, run):
@@ -328,6 +332,11 @@ def icon_prepare(target, run):
     LO = np.broadcast_to(target.lons[:, None, :], (nt, n, n)).astype(np.float64)
     _, idx = tree.query(xyz(LA, LO).reshape(-1, 3))
     target.set_points(idx.reshape(nt, n, n))
+    target.hsurf = None
+    try:   # 모델 땅 높이. 못 받으면 독일 기온만 빠지고(합친 판정은 쉬고 유럽만) 나머지는 그대로
+        target.hsurf = target.gather_points(decode_one(http_get(icon_url("HSURF", run, 0)))[1])
+    except Exception as e:
+        print("ICON HSURF 실패", e, flush=True)
 
 
 def icon_worker(target):
@@ -348,6 +357,8 @@ def icon_worker(target):
         if "U_10M" in f and "V_10M" in f: out["m_wind_icon_seamless"] = wind(f["U_10M"], f["V_10M"])
         if "TOT_PREC" in f: out["m_rain_icon_seamless"] = f["TOT_PREC"]
         if "CLCT" in f: out["m_cloud_icon_seamless"] = f["CLCT"]
+        if "T_2M" in f and target.hsurf is not None: out["m_temp_icon_seamless"] = f["T_2M"] - 273.15 + LAPSE * target.hsurf
+        if "VMAX_10M" in f: out["m_gust_icon_seamless"] = f["VMAX_10M"]
         return out
     return w
 

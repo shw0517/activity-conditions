@@ -21,7 +21,7 @@ const nowMonth = () => new Date(Date.now() + 9 * 3600e3).getUTCMonth() + 1;   //
 const LOGO = `<svg viewBox="-16 -16 315 72" class="logo-wm" aria-hidden="true" focusable="false"><path d="M33.4 8.8 A17.5 17.5 0 1 0 37.5 20 L21.0 20" fill="none" stroke="var(--fg)" stroke-width="5" stroke-linecap="butt" stroke-linejoin="miter"/><circle cx="67" cy="20" r="17.5" fill="none" stroke="var(--fg)" stroke-width="5"/><path d="M96.5 40 L96.5 2.5 L121.5 37.5 L121.5 0" fill="none" stroke="var(--fg)" stroke-width="5" stroke-linejoin="miter"/><circle cx="151" cy="20" r="17.5" fill="none" stroke="var(--fg)" stroke-width="5"/><path d="M211.4 8.8 A17.5 17.5 0 1 0 215.5 20 L199.0 20" fill="none" stroke="var(--fg)" stroke-width="5" stroke-linecap="butt" stroke-linejoin="miter"/><circle cx="254" cy="20" r="20" fill="var(--sig)" stroke="var(--sig)" stroke-width="0"/><line class="ray" x1="254.0" y1="-4.0" x2="254.0" y2="-12.0" stroke="var(--sig)" stroke-width="3.2" stroke-linecap="round"/><line class="ray" x1="266.0" y1="-0.8" x2="270.0" y2="-7.7" stroke="var(--sig)" stroke-width="3.2" stroke-linecap="round"/><line class="ray" x1="274.8" y1="8.0" x2="281.7" y2="4.0" stroke="var(--sig)" stroke-width="3.2" stroke-linecap="round"/><line class="ray" x1="278.0" y1="20.0" x2="286.0" y2="20.0" stroke="var(--sig)" stroke-width="3.2" stroke-linecap="round"/><line class="ray" x1="274.8" y1="32.0" x2="281.7" y2="36.0" stroke="var(--sig)" stroke-width="3.2" stroke-linecap="round"/><line class="ray" x1="266.0" y1="40.8" x2="270.0" y2="47.7" stroke="var(--sig)" stroke-width="3.2" stroke-linecap="round"/><line class="ray" x1="254.0" y1="44.0" x2="254.0" y2="52.0" stroke="var(--sig)" stroke-width="3.2" stroke-linecap="round"/><line class="ray" x1="242.0" y1="40.8" x2="238.0" y2="47.7" stroke="var(--sig)" stroke-width="3.2" stroke-linecap="round"/><line class="ray" x1="233.2" y1="32.0" x2="226.3" y2="36.0" stroke="var(--sig)" stroke-width="3.2" stroke-linecap="round"/><line class="ray" x1="230.0" y1="20.0" x2="222.0" y2="20.0" stroke="var(--sig)" stroke-width="3.2" stroke-linecap="round"/><line class="ray" x1="233.2" y1="8.0" x2="226.3" y2="4.0" stroke="var(--sig)" stroke-width="3.2" stroke-linecap="round"/><line class="ray" x1="242.0" y1="-0.8" x2="238.0" y2="-7.7" stroke="var(--sig)" stroke-width="3.2" stroke-linecap="round"/></svg>`;
 
 // 좋은 달 배열 → '6~8월', '11~2월', '4~5월, 9~10월'
-function ranges(ms) {
+export function ranges(ms) {
   const a = [...new Set((ms || []).filter(x => x >= 1 && x <= 12))].sort((x, y) => x - y);
   if (!a.length) return '';
   const g = [];
@@ -34,7 +34,7 @@ const MON = m => (m || []).length === 12 ? '연중' : ranges(m);
 
 // 원본(수천 px) 대신 작은 사진 — js/ui/map.js thumb 과 같은 규칙(위키미디어는 정해진 너비만 줌)
 const WS = [120, 250, 330, 500, 960, 1280];
-function thumb(u, w = 330) {
+export function thumb(u, w = 330) {
   try {
     u = String(u || ''); const tw = WS.find(x => x >= w) || 1280;
     if (/^https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\/[0-9a-f]\//.test(u)) u = u.split('?')[0];
@@ -54,7 +54,7 @@ const img = (u, alt, w, cls = 'th') => u
   ? `<img class="${cls}" loading="lazy" decoding="async" src="${esc(thumb(u, w))}" alt="${esc(alt || '')}" onerror="this.style.visibility='hidden'">`
   : `<span class="${cls} none">사진 없음</span>`;
 
-async function getJSON(env, req, path) {
+export async function getJSON(env, req, path) {
   const r = await env.ASSETS.fetch(new URL(path, req.url));
   if (!r.ok) return null;
   try { return await r.json(); } catch { return null; }
@@ -145,7 +145,7 @@ const V = { g: ['go', 'GO', '가도 좋습니다.'], i: ['go', 'GO', '실내라 
 const WD = '일월화수목금토', kst = (n = 0) => new Date(Date.now() + 9 * 36e5 + n * 864e5).toISOString().slice(0, 10), dow = d => WD[new Date(d + 'T12:00:00Z').getUTCDay()], dk = d => `${+d.slice(5, 7)}월 ${+d.slice(8)}일`;
 // 4만 곳 판정 글자(지금 시각 것). 한 시간 동안 메모리에 둠
 let _pre = null;
-async function preAll(env) {
+export async function preAll(env) {
   const H = Math.floor(Date.now() / 36e5); if (_pre?.H === H) return _pre.o; if (!env.GRID) return null;
   let o = null;
   for (const k of [`pre/h/all-${H % 48}.json`, 'pre/all.json']) { try { const r = await env.GRID.get(k); if (r && Date.now() - new Date(r.uploaded).getTime() < (k[4] === 'h' ? 16 : 30) * 36e5) { o = await r.json(); break; } } catch { /* 다음 */ } }

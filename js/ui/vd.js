@@ -1,9 +1,9 @@
 // 장소 화면의 판정 자리(12-24 대표 확정: 시안 1 '판정이 주인공' + 판정 항목 쫘르륵 + 공휴일 + 문 닫기까지 남은 시간 + 옷차림)
 // 큰 사진 위 판정 → 왜 GO인가요(항목마다 값·기준·통과) → 몇 시에 갈까요 → 다른 날은 어떤가요. 판정 계산은 여기서 하지 않음(world_judge.js·engine 결과를 보여 주기만)
-import { esc, ic, goWord, showLv, fmtIt, limText, creditIn } from './a7.js?v=20261225162525';
-import { local } from '../engine/engine.js?v=20261225162525';
-import { loadT, noteFor } from './taste.js?v=20261225162525';
-import { whySay, unusedOf } from './why.js?v=20261225162525';
+import { esc, ic, goWord, showLv, fmtIt, limText, creditIn } from './a7.js?v=20261225191831';
+import { local } from '../engine/engine.js?v=20261225191831';
+import { loadT, noteFor } from './taste.js?v=20261225191831';
+import { whySay, unusedOf } from './why.js?v=20261225191831';
 const p2 = n => String(n).padStart(2, '0'), WD = '일월화수목금토';
 export const key10 = k => String(k).split('-').map(p2).join('-');
 const COL = ['go', 'go', 'cau', 'nog'], STI = ['check', 'check', 'warning', 'x'];
@@ -77,11 +77,11 @@ export function notesOf({ a, p, data, day, h, di, H, cc, pracDay, ssn, now = Dat
 }
 
 /* 왜 GO인가요 */
-export function whyHtml({ rows, notes, lv, when, seg = '', folds = '', note = '', off = '', rest = '' }) {
+export function whyHtml({ rows, notes, lv, when, seg = '', folds = '', note = '', off = '', rest = '', split = '' }) {
   const S = [...rows].sort((x, y) => y.lv - x.lv), ok = rows.filter(r => r.lv < 2).length, W = goWord(lv), bad = rows.length - ok;
   return `<section class="a7s vwhy" id="why" data-jump="why"><div class="vh"><h2>${off ? '날씨' : '판정 이유'}</h2>${seg}</div>
     <p class="vs"><span>${when}</span> · <span>${bad ? `${rows.length}가지 가운데 ${ok}가지를 통과했습니다` : `${rows.length}가지를 모두 통과했습니다`}</span></p>${note}
-    <ul class="vit">${S.map(itemLi).join('')}</ul>${rest ? `<div class="folds vrf">${rest}</div>` : ''}${notes ? `<h3 class="vh3">가기 전에 확인하십시오</h3><ul class="vit nts">${notes}</ul>` : ''}${folds}</section>`;
+    <ul class="vit">${S.map(itemLi).join('')}</ul>${split}${rest ? `<div class="folds vrf">${rest}</div>` : ''}${notes ? `<h3 class="vh3">가기 전에 확인하십시오</h3><ul class="vit nts">${notes}</ul>` : ''}${folds}</section>`;
 }
 
 /* 몇 시에 갈까요 */

@@ -1,42 +1,64 @@
 <!doctype html>
-<html lang="ko" data-device="pc">
+<html lang="ko">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=430, viewport-fit=cover">
-<script>(function(){var w=Math.min(screen.width,screen.height);if(w>=440)document.querySelector('meta[name=viewport]').setAttribute('content','width=device-width, initial-scale=1, viewport-fit=cover');})();</script>
-<script>(function(){var d=document.documentElement;function dev(){d.setAttribute('data-device',innerWidth>=900?'pc':'phone');}dev();addEventListener('resize',dev);var t=null;try{t=JSON.parse(localStorage.getItem('ac:theme'));}catch(e){}d.setAttribute('data-theme',t==='light'||t==='dark'?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));})();</script>
-<meta name="color-scheme" content="light dark">
-<title>업체용 판정 카드 위젯 · GONOGO</title>
-<meta name="description" content="다이빙샵·서핑 스쿨·패러글라이딩·별 사진 투어 홈페이지에 GONOGO 이번 주 판정 카드를 붙이는 방법입니다. 장소와 종목을 고르고 붙이기 코드 한 줄을 복사하면 됩니다.">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>가게 홈페이지에 붙이는 판정 카드 · GONOGO</title>
+<meta name="description" content="다이빙숍, 서핑 스쿨, 투어 가게의 홈페이지에 오늘의 GO, 주의, NO-GO를 보여 주는 카드입니다. 장소를 고르고 코드 한 줄을 붙이면 됩니다.">
 <link rel="canonical" href="https://gonogo.kr/widget/">
-<link rel="alternate" hreflang="ko" href="https://gonogo.kr/widget/"><link rel="alternate" hreflang="en" href="https://getgonogo.com/en/widget/"><link rel="alternate" hreflang="x-default" href="https://getgonogo.com/en/widget/">
-<meta property="og:type" content="website"><meta property="og:site_name" content="GONOGO"><meta property="og:title" content="업체용 판정 카드 위젯 · GONOGO"><meta property="og:description" content="다이빙샵·서핑 스쿨·패러글라이딩·별 사진 투어 홈페이지에 GONOGO 이번 주 판정 카드를 붙이는 방법입니다. 장소와 종목을 고르고 붙이기 코드 한 줄을 복사하면 됩니다."><meta property="og:url" content="https://gonogo.kr/widget/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="GONOGO"><meta property="og:title" content="가게 홈페이지에 붙이는 판정 카드"><meta property="og:description" content="장소를 고르고 코드 한 줄을 붙이면 됩니다."><meta property="og:url" content="https://gonogo.kr/widget/">
 <link rel="icon" href="/img/brand/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="/vendor/phosphor/style.css">
-<link rel="stylesheet" href="/blog-assets/frame.css?v=20261216e">
-<link rel="stylesheet" href="/blog-assets/page.css?v=20261216e">
-<link rel="stylesheet" href="/blog-assets/blog.css?v=20261216e">
-<link rel="stylesheet" href="/blog-assets/site.css?v=20261216e">
-<link rel="stylesheet" href="/blog-assets/widget-page.css?v=20261216e">
+<style>
+@font-face{font-family:SUITv;src:url(/fonts/suit.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light dark;--bg:#fff;--card:#f6f7f8;--line:#e3e5e7;--line2:#c4c8cc;--fg:#17181a;--fg2:#4a4d52;--fg3:#63676c;--sig:#E9B949}
+@media (prefers-color-scheme:dark){:root{--bg:#131314;--card:#1e1f21;--line:#2d2e30;--line2:#4b4e52;--fg:#f2f2f2;--fg2:#c2c5c9;--fg3:#a3a6aa}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 SUITv,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;letter-spacing:-.015em;word-break:keep-all;overflow-wrap:anywhere}
+a{color:inherit}:focus-visible{outline:2px solid var(--sig);outline-offset:2px}button,input,textarea,select{font:inherit;color:inherit;letter-spacing:inherit}
+.bar{height:56px;display:flex;align-items:center;padding:0 16px;border-bottom:1px solid var(--line)}.bar a{display:flex;height:44px;align-items:center}.logo-wm{height:20px;width:auto;display:block}
+main{max-width:1080px;margin:0 auto;padding:28px 16px 56px}h1{font-size:27px;line-height:1.3;font-weight:720;letter-spacing:-.035em;margin:0}.lead{margin:8px 0 0;color:var(--fg2);max-width:640px}
+.g{display:grid;gap:32px;margin-top:28px}h2{font-size:17px;font-weight:700;margin:0 0 8px}.st+.st{margin-top:26px}
+input,select,textarea{width:100%;border:1px solid var(--line2);border-radius:8px;background:var(--bg);padding:0 14px;height:48px}textarea{height:auto;min-height:104px;padding:12px 14px;font-size:14px;line-height:1.5;background:var(--card);word-break:break-all;resize:vertical}
+ul{list-style:none;margin:8px 0 0;padding:0;max-height:300px;overflow:auto}li button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:10px 2px;min-height:48px;cursor:pointer}li b{font-weight:650}li small{display:block;font-size:14px;color:var(--fg3)}
+.pk{margin:8px 0 0;font-weight:650}.pk small{font-weight:400;font-size:14px;color:var(--fg3)}
+.two{display:flex;gap:20px;border-bottom:1px solid var(--line)}.two button{background:none;border:0;padding:0;height:44px;color:var(--fg2);cursor:pointer}.two button[aria-pressed=true]{color:var(--fg);font-weight:700;box-shadow:inset 0 -3px 0 var(--sig)}
+.btn{height:48px;padding:0 20px;border:0;border-radius:8px;background:var(--fg);color:var(--bg);font-weight:650;cursor:pointer;margin-top:10px}.ok{margin-left:12px;color:var(--fg2);font-size:15px}
+iframe{border:0;display:block;color-scheme:light;max-width:100%}.nt{margin:10px 0 0;font-size:14px;color:var(--fg3)}
+@media (min-width:900px){main{padding:44px 32px 72px}h1{font-size:34px}.g{grid-template-columns:minmax(0,1fr) 600px;gap:48px}.pv{position:sticky;top:24px;align-self:start}}
+</style>
 </head>
-<body class="blog-page tabs6" data-lang="ko">
-<header class="gn-bar only-pc"><a class="gn-logo" href="/#/m" aria-label="GONOGO"><svg viewBox="0 0 96 48" aria-hidden="true"><circle cx="24" cy="24" r="17" fill="var(--logo-go)"/><circle cx="70" cy="24" r="13.5" fill="none" stroke="var(--logo-no)" stroke-width="5"/></svg><b class="wm">G<i class="d"></i>N<i class="r"></i>G<i class="d"></i></b></a><div class="gn-mid"><span class="vline"></span><div class="gn-title"><a class="sq" href="/#/m" aria-label="뒤로"><i class="ph ph-arrow-left" aria-hidden="true"></i></a><div class="tt"><b>업체용 위젯</b><small>홈페이지에 붙이는 판정 카드</small></div></div></div><div class="gn-right"><a class="sq txt" href="/en/widget/" hreflang="en" aria-label="언어: 한국어">KO</a><button type="button" class="sq" data-theme-btn aria-label="화면 모드"><i class="ph ph-circle-half" aria-hidden="true"></i></button><nav class="gn-nav" aria-label="menu"><a href="/#/m"><i class="ph ph-map-trifold" aria-hidden="true"></i><span>지도</span></a><a href="/#/activities"><i class="ph ph-squares-four" aria-hidden="true"></i><span>활동</span></a><a href="/#/together"><i class="ph ph-users-three" aria-hidden="true"></i><span>같이 만들기</span></a><a href="/blog/"><i class="ph ph-article" aria-hidden="true"></i><span>블로그</span></a><a href="/#/mine"><i class="ph ph-star" aria-hidden="true"></i><span>내 장소</span></a><a href="/#/settings" data-tab-settings><i class="ph ph-gear-six" aria-hidden="true"></i><span>설정</span></a><a class="tab-about" href="/#/about">운영 정보</a></nav></div></header><header class="gn-ptop solid only-phone"><div class="gn-title"><a class="sq" href="/#/m" aria-label="뒤로"><i class="ph ph-arrow-left" aria-hidden="true"></i></a><a class="gn-logo" href="/#/m" aria-label="GONOGO"><svg viewBox="0 0 96 48" aria-hidden="true"><circle cx="24" cy="24" r="17" fill="var(--logo-go)"/><circle cx="70" cy="24" r="13.5" fill="none" stroke="var(--logo-no)" stroke-width="5"/></svg><b class="wm">G<i class="d"></i>N<i class="r"></i>G<i class="d"></i></b></a><div class="tt"><b>업체용 위젯</b><small>홈페이지에 붙이는 판정 카드</small></div></div><div class="sqg" role="group"><a class="txt" href="/en/widget/" hreflang="en" aria-label="언어: 한국어">KO</a><button type="button" class="" data-theme-btn aria-label="화면 모드"><i class="ph ph-circle-half" aria-hidden="true"></i></button></div></header><nav class="gn-tab only-phone" aria-label="menu"><a href="/#/m"><i class="ph ph-map-trifold" aria-hidden="true"></i><span>지도</span></a><a href="/#/activities"><i class="ph ph-squares-four" aria-hidden="true"></i><span>활동</span></a><a href="/#/together"><i class="ph ph-users-three" aria-hidden="true"></i><span>같이 만들기</span></a><a href="/blog/"><i class="ph ph-article" aria-hidden="true"></i><span>블로그</span></a><a href="/#/mine"><i class="ph ph-star" aria-hidden="true"></i><span>내 장소</span></a><a href="/#/settings" data-tab-settings><i class="ph ph-gear-six" aria-hidden="true"></i><span>설정</span></a></nav>
-<main class="wg"><header class="wg-hd"><span class="mark">무료 시험 중</span><h1>업체 홈페이지에 붙이는 이번 주 판정 카드</h1><p>다이빙샵·서핑 스쿨·패러글라이딩·별 사진 투어 홈페이지에 GONOGO 판정 카드를 붙일 수 있습니다. 장소와 종목을 고르면 손님이 보게 될 카드가 아래에 바로 보이고, 붙이기 코드 한 줄을 복사해 홈페이지에 넣으면 됩니다.</p></header>
-<div class="wg-body"><section class="pan wg-build">
-<div class="wg-step"><b>종목</b><div class="seg" id="wg-act" role="radiogroup"><button type="button" role="radio" data-v="scuba" class="" aria-checked="false">스쿠버</button><button type="button" role="radio" data-v="diving" class="" aria-checked="false">프리다이빙</button><button type="button" role="radio" data-v="surf" class="" aria-checked="false">서핑</button><button type="button" role="radio" data-v="paraglide" class="" aria-checked="false">패러글라이딩</button><button type="button" role="radio" data-v="astrophoto" class="on" aria-checked="true">별 사진</button></div></div>
-<div class="wg-step"><b>장소</b><span class="wg-pick" id="wg-pick"></span><input id="wg-q" class="wg-q" type="search" placeholder="장소 이름 검색" aria-label="장소 이름 검색" autocomplete="off"><ul class="wg-res" id="wg-res"></ul></div>
-<div class="wg-step"><b>크기</b><div class="seg" id="wg-size" role="radiogroup"><button type="button" role="radio" data-v="sm" class="on" aria-checked="true">작게 320</button><button type="button" role="radio" data-v="wide" class="" aria-checked="false">넓게 600</button></div></div>
-<div class="wg-step"><b>화면 모드</b><div class="seg" id="wg-theme" role="radiogroup"><button type="button" role="radio" data-v="dark" class="on" aria-checked="true">다크</button><button type="button" role="radio" data-v="light" class="" aria-checked="false">라이트</button></div></div>
-<div class="wg-step"><b>미리보기(지금 예보로 계산)</b><div class="wg-prev dark"><iframe title="미리보기(지금 예보로 계산)" loading="lazy"></iframe></div></div>
-<div class="wg-step"><b>붙이기 코드</b><textarea id="wg-code" class="wg-code" readonly aria-label="붙이기 코드"></textarea><button type="button" class="btn-ink wg-copy" id="wg-copy"><i class="ph ph-copy" aria-hidden="true"></i>코드 복사</button><p class="wg-note">홈페이지 편집기의 HTML 넣기 칸에 그대로 붙여 넣습니다. 카드 값은 손님이 볼 때마다 GONOGO 예보로 다시 계산됩니다.</p></div>
-</section><aside class="wg-side">
-<section class="pan"><h2>카드에 보이는 것</h2><ul><li>오늘부터 날짜별 판정(작게 5일, 넓게 7일): 적합·가능·주의·부적합과 최고·최저 기온</li><li>오늘 가장 좋은 시간과 이유 한 줄</li><li>자료 출처(ECMWF open data)와 GONOGO 표시</li><li>누르면 그 장소의 GONOGO 판정 화면이 새 창으로 열림</li></ul></section>
-<section class="pan"><h2>이런 곳에 맞습니다</h2><ul><li>다이빙샵·스쿠버 센터: 이번 주 입수 조건</li><li>서핑 스쿨: 파도·바람 판정</li><li>패러글라이딩: 이륙장 바람 판정</li><li>별 사진 투어: 맑은 밤과 달 조건</li></ul></section>
-<section class="pan"><h2>무료 시험 중</h2><p>지금은 무료로 시험하고 있습니다. 가격과 결제는 없습니다.</p><p>판정은 정보 제공용 추정치입니다. 안전 판단의 단독 근거로 사용하지 마십시오.</p><p>문의: <a href="/#/about">운영 정보 페이지</a></p></section>
-</aside></div></main>
-<div class="toast-zone" aria-live="polite"></div>
-<script type="module" src="/blog-assets/blog.js?v=20261216e"></script>
-<script type="module" src="/blog-assets/widget-page.js?v=20261216e"></script>
+<body>
+<header class="bar"><a href="/" aria-label="GONOGO 처음으로"><svg viewBox="-16 -16 315 72" class="logo-wm" aria-hidden="true" focusable="false"><path d="M33.4 8.8 A17.5 17.5 0 1 0 37.5 20 L21.0 20" fill="none" stroke="var(--fg)" stroke-width="5" stroke-linecap="butt" stroke-linejoin="miter"/><circle cx="67" cy="20" r="17.5" fill="none" stroke="var(--fg)" stroke-width="5"/><path d="M96.5 40 L96.5 2.5 L121.5 37.5 L121.5 0" fill="none" stroke="var(--fg)" stroke-width="5" stroke-linejoin="miter"/><circle cx="151" cy="20" r="17.5" fill="none" stroke="var(--fg)" stroke-width="5"/><path d="M211.4 8.8 A17.5 17.5 0 1 0 215.5 20 L199.0 20" fill="none" stroke="var(--fg)" stroke-width="5" stroke-linecap="butt" stroke-linejoin="miter"/><circle cx="254" cy="20" r="20" fill="var(--sig)" stroke="var(--sig)" stroke-width="0"/><line class="ray" x1="254.0" y1="-4.0" x2="254.0" y2="-12.0" stroke="var(--sig)" stroke-width="3.2" stroke-linecap="round"/><line class="ray" x1="266.0" y1="-0.8" x2="270.0" y2="-7.7" stroke="var(--sig)" stroke-width="3.2" stroke-linecap="round"/><line class="ray" x1="274.8" y1="8.0" x2="281.7" y2="4.0" stroke="var(--sig)" stroke-width="3.2" stroke-linecap="round"/><line class="ray" x1="278.0" y1="20.0" x2="286.0" y2="20.0" stroke="var(--sig)" stroke-width="3.2" stroke-linecap="round"/><line class="ray" x1="274.8" y1="32.0" x2="281.7" y2="36.0" stroke="var(--sig)" stroke-width="3.2" stroke-linecap="round"/><line class="ray" x1="266.0" y1="40.8" x2="270.0" y2="47.7" stroke="var(--sig)" stroke-width="3.2" stroke-linecap="round"/><line class="ray" x1="254.0" y1="44.0" x2="254.0" y2="52.0" stroke="var(--sig)" stroke-width="3.2" stroke-linecap="round"/><line class="ray" x1="242.0" y1="40.8" x2="238.0" y2="47.7" stroke="var(--sig)" stroke-width="3.2" stroke-linecap="round"/><line class="ray" x1="233.2" y1="32.0" x2="226.3" y2="36.0" stroke="var(--sig)" stroke-width="3.2" stroke-linecap="round"/><line class="ray" x1="230.0" y1="20.0" x2="222.0" y2="20.0" stroke="var(--sig)" stroke-width="3.2" stroke-linecap="round"/><line class="ray" x1="233.2" y1="8.0" x2="226.3" y2="4.0" stroke="var(--sig)" stroke-width="3.2" stroke-linecap="round"/><line class="ray" x1="242.0" y1="-0.8" x2="238.0" y2="-7.7" stroke="var(--sig)" stroke-width="3.2" stroke-linecap="round"/></svg></a></header>
+<main>
+<h1>가게 홈페이지에 붙이는 판정 카드</h1>
+<p class="lead">다이빙숍, 서핑 스쿨, 투어 가게의 손님이 오늘 가도 되는 날인지 홈페이지에서 바로 봅니다. 장소를 고르고 코드 한 줄을 붙이면 됩니다.</p>
+<div class="g"><div>
+<section class="st"><h2>장소</h2><input id="q" type="search" placeholder="장소나 도시 이름" aria-label="장소나 도시 이름" autocomplete="off"><p class="pk" id="pk"></p><ul id="rs"></ul></section>
+<section class="st"><h2>크기</h2><div class="two" id="sz"><button type="button" data-v="sm" aria-pressed="true">작게, 5일</button><button type="button" data-v="wide" aria-pressed="false">넓게, 7일</button></div></section>
+<section class="st"><h2>카드에 쓰는 언어</h2><select id="lg" aria-label="카드에 쓰는 언어"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option><option value="es">Español</option></select></section>
+<section class="st"><h2>붙이는 코드</h2><textarea id="cd" readonly aria-label="붙이는 코드"></textarea><button type="button" class="btn" id="cp">코드 복사</button><span class="ok" id="ok" role="status"></span><p class="nt">홈페이지 편집기에서 HTML을 넣는 칸에 그대로 붙입니다. 판정은 6시간마다 새 예보로 바뀝니다.</p></section>
+</div>
+<section class="pv"><h2>손님에게 보이는 모습</h2><iframe id="pv" title="판정 카드 미리보기"></iframe><p class="nt">지금은 무료로 시험하고 있습니다. 판정은 예보로 계산한 참고용 정보이며, 안전은 현장 안내를 따르셔야 합니다.</p><p class="nt"><a href="/#/about">궁금한 점은 운영 정보 화면의 문의로 보내 주십시오</a></p></section>
+</div>
+</main>
+<script type="module">
+const $ = s => document.querySelector(s), E = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const st = { w: 'wc8dff105', n: '', z: '', size: 'sm', lang: 'ko' }; let X = null, wait = null, H = 440;
+const src = abs => `${abs ? (st.lang === 'ko' ? 'https://gonogo.kr' : 'https://getgonogo.com') : ''}/w/verdict?w=${st.w}${st.lang === 'ko' ? '' : `&lang=${st.lang}`}${st.size === 'wide' ? '&size=wide' : ''}`;
+const W = () => (st.size === 'wide' ? 600 : 320), code = () => { $('#cd').value = `<iframe src="${src(1)}" width="${W()}" height="${H}" style="border:0;max-width:100%;color-scheme:light" loading="lazy" title="GONOGO"></iframe>`; };
+function draw() { const f = $('#pv'); f.width = W(); f.onload = () => { const fit = () => { try { const h = Math.ceil(f.contentDocument.querySelector('.c').getBoundingClientRect().height); if (h > 100) { H = h; f.height = h; code(); } } catch { /* 그대로 */ } }; fit(); f.contentDocument?.fonts?.ready.then(fit); }; f.src = src(0); $('#pk').innerHTML = st.n ? `${E(st.n)} <small>${E(st.z)}</small>` : ''; code(); }
+const load = () => (wait ||= fetch('/data/nh/idx.json').then(r => r.json()).then(j => { X = j; const r = j.r.find(x => x[0] === st.w); if (r && !st.n) { st.n = r[1]; st.z = j.z[r[2]][2]; $('#pk').innerHTML = `${E(st.n)} <small>${E(st.z)}</small>`; } }).catch(() => { wait = null; }));
+const key = s => String(s || '').toLowerCase().replace(/\s+/g, '');
+async function find() {
+  const q = $('#q').value.trim().toLowerCase().split(/\s+/).filter(Boolean), u = $('#rs'); if (!q.length) { u.innerHTML = ''; return; } if (!X) { u.innerHTML = '<li><small>장소를 불러오고 있습니다</small></li>'; await load(); }
+  if (!X) { u.innerHTML = '<li><small>장소를 불러오지 못했습니다. 잠시 뒤 다시 해 주십시오</small></li>'; return; }
+  const L = []; for (const r of X.r) { const n = key(r[1]), z = key(X.z[r[2]][2]); if (q.every(w => n.includes(w) || z.includes(w))) { L.push([q.every(w => n.includes(w)) ? 0 : 1, r]); if (L.length > 400) break; } }
+  u.innerHTML = L.sort((a, b) => a[0] - b[0]).slice(0, 30).map(([, r]) => `<li><button type="button" data-id="${r[0]}"><b>${E(r[1])}</b><small>${E(X.z[r[2]][2])}</small></button></li>`).join('') || '<li><small>맞는 장소가 없습니다</small></li>';
+}
+$('#q').addEventListener('focus', load, { once: true }); $('#q').addEventListener('input', find);
+$('#rs').addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (!b) return; st.w = b.dataset.id; st.n = b.querySelector('b').textContent; st.z = b.querySelector('small').textContent; $('#rs').innerHTML = ''; $('#q').value = ''; draw(); });
+$('#sz').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; st.size = b.dataset.v; for (const x of $('#sz').children) x.setAttribute('aria-pressed', x === b); draw(); });
+$('#lg').addEventListener('change', e => { st.lang = e.target.value; draw(); });
+$('#cp').addEventListener('click', async () => { try { await navigator.clipboard.writeText($('#cd').value); $('#ok').textContent = '복사했습니다'; } catch { $('#cd').select(); $('#ok').textContent = '코드를 골라 두었습니다. 복사해 주십시오'; } });
+const w0 = new URLSearchParams(location.search).get('w'); if (/^w[0-9a-f]{8}\d*$/.test(w0 || '')) { st.w = w0; load(); } else { st.n = '문섬'; st.z = '제주특별자치도'; } draw();
+</script>
 </body>
 </html>

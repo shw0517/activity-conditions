@@ -13,9 +13,9 @@ export async function onRequestGet({ env }) {
   const urls = [];
   const homeMod = l => { const L = l === 'ko' ? ko : en; return L.length ? `<lastmod>${day(Math.max(...L.map(x => x.mod || x.first)))}</lastmod>` : ''; };
   for (const l of ['ko', 'en']) urls.push(`<url><loc>${esc(urlOf(l))}</loc>${homeMod(l)}<xhtml:link rel="alternate" hreflang="ko" href="${esc(urlOf('ko'))}"/><xhtml:link rel="alternate" hreflang="en" href="${esc(urlOf('en'))}"/><xhtml:link rel="alternate" hreflang="x-default" href="${esc(urlOf('en'))}"/></url>`);
-  /* 업체용 위젯 견본(정적 /widget/ · /en/widget/) */
-  const wk = 'https://gonogo.kr/widget/', we = 'https://getgonogo.com/en/widget/', wl = `<xhtml:link rel="alternate" hreflang="ko" href="${wk}"/><xhtml:link rel="alternate" hreflang="en" href="${we}"/><xhtml:link rel="alternate" hreflang="x-default" href="${we}"/>`;
-  urls.push(`<url><loc>${wk}</loc>${wl}</url>`, `<url><loc>${we}</loc>${wl}</url>`);
+  /* 가게용 판정 카드 만들기(정적 /widget/). 영어 주소는 없는 페이지(404)여서 뺌(12-25) */
+  const wk = 'https://gonogo.kr/widget/';
+  urls.push(`<url><loc>${wk}</loc></url>`);
   /* 운영 정보(정적 /about/ · /en/about/) */
   const ak = 'https://gonogo.kr/about/', ae = 'https://getgonogo.com/en/about/', al = `<xhtml:link rel="alternate" hreflang="ko" href="${ak}"/><xhtml:link rel="alternate" hreflang="en" href="${ae}"/><xhtml:link rel="alternate" hreflang="x-default" href="${ae}"/>`;
   urls.push(`<url><loc>${ak}</loc>${al}</url>`, `<url><loc>${ae}</loc>${al}</url>`);

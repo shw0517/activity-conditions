@@ -145,10 +145,12 @@ for (const u of due) {
       const next = {}; for (const d of (['all', 'chg'].includes(a.mode) ? win.filter(x => x.level != null) : M)) next[d.key] = d.level; next._r = RULE;
       if (!parts.length) { upd.push({ id: a.id, state: next }); continue; }
       const body = parts.slice(0, 4).join(' · ') + (parts.length > 4 ? ' …' : '');
+      /* 12-25: 알림함 카드에 이유 한 줄. 여러 날이면 맨 앞에 적은 날의 것. 화면에서 고른 언어로 바꿔 보이고, 폰 알림에는 한국어일 때만 붙임 */
+      const whyD = win.find(d => d.why && parts[0].startsWith(dname(L, d.key, today))), why = whyD?.why || '';
       const url = urlOf(a);
-      if (DRY) console.log('[알림]', u.uid, r.name, '|', body);
-      if (await sendTo(a.uid, { title: r.name, body, url, tag: `gonogo-${a.id}` })) pushed++;
-      notes.push({ uid: a.uid, kind: 'alert', title: r.name, body: parts.join(' · '), url });
+      if (DRY) console.log('[알림]', u.uid, r.name, '|', body, '|', why);
+      if (await sendTo(a.uid, { title: r.name, body: why && L === T.ko && parts.length === 1 ? `${body}\n${why}` : body, url, tag: `gonogo-${a.id}` })) pushed++;
+      notes.push({ uid: a.uid, kind: 'alert', title: r.name, body: parts.join(' · ') + (why ? ` ¶ ${why}` : ''), url });
       upd.push({ id: a.id, state: next, sent: today });
     }
     runs.push({ uid: u.uid, date: u.now.date });

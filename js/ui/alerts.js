@@ -2,11 +2,11 @@
 // - 오른쪽 위 종(모든 화면에 고정) → 오른쪽에서 덮는 알림 창: 받은 알림 · 걸어 둔 곳(지금 7일 판정 줄) · 주말 브리핑
 // - 장소의 종 단추 → 알림 설정 창: 받을 판정(여러 개) · 기간(예보 7일 / 달력) · 요일 · 받는 방식
 // - 받는 시간·주말 브리핑은 사람마다 하나(알림 창에서)
-import { me, myAlerts, enablePush, pushState, isIOS, standalone } from './account.js?v=20261225162525';
-import { skillOf } from '../engine/skill.js?v=20261225162525';
-import { getTrip } from '../engine/climate.js?v=20261225162525';
-import { placeById } from '../places.js?v=20261225162525';
-import { activityById } from '../activities/index.js?v=20261225162525';
+import { me, myAlerts, enablePush, pushState, isIOS, standalone } from './account.js?v=20261225191831';
+import { skillOf } from '../engine/skill.js?v=20261225191831';
+import { getTrip } from '../engine/climate.js?v=20261225191831';
+import { placeById } from '../places.js?v=20261225191831';
+import { activityById } from '../activities/index.js?v=20261225191831';
 
 const T = s => (window.__tr || (x => x))(s);
 const ico = n => `<i class="ph ph-${n}" aria-hidden="true"></i>`;
@@ -19,6 +19,19 @@ const vw = l => `<b class="v3 ${gOf(l)}"${l === 2 ? '' : ' data-noi18n'}>${T(LV[
 const OLD_W = '(?:촬영|입수|비행|점프|서핑|산행|출조|캠핑|노을|방문|체험|관람|이동) ?';
 const nowWords = t => String(t || '').replace(new RegExp(`${OLD_W}가능(?: · 적기)?`, 'g'), 'GO').replace(new RegExp(`${OLD_W}주의`, 'g'), '주의').replace(new RegExp(`${OLD_W}불가`, 'g'), 'NO-GO').replace(/어제 (?:적합|가능)/g, '어제 GO').replace(/어제 비권장/g, '어제 NO-GO').replace(/ \(어제 GO\)/g, (m, i, all) => (/GO$/.test(all.slice(0, i)) && !/NO-GO$/.test(all.slice(0, i)) ? '' : m)).replace(/은 (GO|주의|NO-GO)\(으\)로 바뀜/g, ' $1로 바뀌었습니다').replace(/(\d+)곳 갈 만해요/g, '$1곳이 GO입니다').replace(/갈 만한 날이 없어요/g, 'GO인 날이 없습니다');
 const noteHtml = t => esc(nowWords(t)).replace(/NO-GO|(?<![A-Za-z-])GO(?![A-Za-z])|주의/g, m => `<b class="v3 ${m === 'GO' ? 'g' : m === 'NO-GO' ? 'x' : 'h'}">${m}</b>`);
+/* 알림함 카드(12-25 대표 확정, 시안 '알림과 가게 카드 꾸미기'): 장소 사진 위에 날짜 · 바뀐 판정 · 이유. 글은 다섯 언어로 저장돼 있어 판정 말만 찾아 크게 */
+const TK = /NO-GO|(?<![A-Za-z-])GO(?![A-Za-z])|주의|Caution|注意|Precaución/g, tkc = m => (m === 'GO' ? 'g' : m === 'NO-GO' ? 'x' : 'h');
+/* 한 토막을 [날짜, 판정들, 덧글]로: '28일(월) 주의에서 GO로 바뀌었습니다' → 28일(월) | 주의 → GO. 문장째 쓰면 글자 크기가 섞여 읽기 어려움(12-25 대표 '가독성이 좀 떨어지는 것 같은데') */
+const cut3 = s => {
+  const par = s.match(/^(.*\S) (\([^()]*\))$/), ok = par && par[1].match(TK) && par[2].match(TK), m = ok ? par[1] : s, w = m.match(TK); if (!w) return null; const i = m.search(TK), j = m.lastIndexOf(w[w.length - 1]) + w[w.length - 1].length, mid = w.length > 1 ? m.slice(i + w[0].length, m.lastIndexOf(w[w.length - 1])) : '';
+  return { d: m.slice(0, i).replace(/\s*(?:is now|pasa a|变为|由|は|:\s*de|:)\s*$/, '').trim(), w: w.length > 1 ? [w[0], w[w.length - 1]] : w, mv: w.length > 1 && !/^\s*·\s*$/.test(mid), x: [(m.slice(j).match(/ · .*$/) || [''])[0].slice(3), ok ? par[2] : ''].filter(Boolean).join(' ') };
+};
+const v3 = m => `<b class="v3 ${tkc(m)}">${m}</b>`, vrow = o => `<span class="vv">${o.w.map(v3).join(o.mv ? '<i class="ph ph-arrow-right" aria-hidden="true"></i>' : '<i>·</i>')}${o.x ? `<small>${esc(o.x)}</small>` : ''}</span>`;
+const cardOf = n => {
+  const [tx, why = ''] = nowWords(n.body).split(' ¶ '), P = []; for (const s of tx.split(' · ')) { if (P.length && !s.match(TK)) P[P.length - 1] += ` · ${s}`; else P.push(s); }
+  const L = P.map(cut3); if (!L.length || L.some(o => !o)) return ''; const [m, ...R] = L;
+  return `<span class="dd" data-noi18n>${esc(m.d)}</span><span class="mv" data-noi18n>${vrow(m)}</span>${why ? `<span class="wy">${esc(T(why))}</span>` : ''}${R.length ? `<span class="ot" data-noi18n>${R.slice(0, 3).map(o => `<span>${esc(o.d)}</span>${vrow(o)}`).join('')}${R.length > 3 ? `<span>+${R.length - 3}</span>` : ''}</span>` : ''}`;
+};
 const WD = ['일', '월', '화', '수', '목', '금', '토'];
 const toast = (msg, ms = 2600) => { const t = document.createElement('div'); t.className = 'share-toast'; t.textContent = T(msg); document.body.appendChild(t); setTimeout(() => t.remove(), ms); };
 const tz = () => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Seoul'; } catch { return 'Asia/Seoul'; } };
@@ -29,7 +42,7 @@ const lvOf = a => (a.lv ? String(a.lv).split(',').map(Number) : (+a.lvl === 0 ? 
 const isW = id => /^w[0-9a-f]{8}$/.test(id), WN = new Map();
 const nameOf = id => (n => n && (window.__tr?.(n, false) || n))(placeById(id)?.name) || WN.get(id) || (isW(id) ? '…' : id);
 // 다른 기기에서 건 새 장소는 이름을 받아 와서 채움
-const fillNames = box => box.querySelectorAll('[data-nm]').forEach(async e => { const id = e.dataset.nm; if (e.textContent !== '…') return; try { const [N, M] = await Promise.all([import('./nh.js?v=20261225162525'), import('./map.js?v=20261225162525')]), p = await N.placeOf(id); if (p) { const n = M.worldToOld(p, '', '').place.name; WN.set(id, n); e.textContent = n; } } catch { /* 그대로 */ } });
+const fillNames = box => box.querySelectorAll('[data-nm]').forEach(async e => { const id = e.dataset.nm; if (e.textContent !== '…') return; try { const [N, M] = await Promise.all([import('./nh.js?v=20261225191831'), import('./map.js?v=20261225191831')]), p = await N.placeOf(id); if (p) { const n = M.worldToOld(p, '', '').place.name; WN.set(id, n); e.textContent = n; } } catch { /* 그대로 */ } });
 const hrefOf = a => (isW(a.place) ? `#/w/${a.place}` : `#/detail/${encodeURIComponent(a.place)}/${a.act}`);
 const actShort = id => activityById(id)?.short || id;
 const hh = h => `${String(h).padStart(2, '0')}시`;
@@ -131,8 +144,9 @@ async function paintInbox(body) {
   const L = j.notes || [];
   const day = t => { const d = new Date(t), n = new Date(), k = Math.round((new Date(n.getFullYear(), n.getMonth(), n.getDate()) - new Date(d.getFullYear(), d.getMonth(), d.getDate())) / 864e5); return k < 1 ? T('오늘') : k < 2 ? T('어제') : `${d.getMonth() + 1}/${d.getDate()}`; };
   const go = u => (String(u || '').replace(/^https?:\/\/[^/]+\/?/, '') || '#/').replace(/^#\/detail\/(w[0-9a-f]{8})\/.*$/, '#/w/$1'); let last = '';
-  body.innerHTML = L.length ? `<ul class="al-notes">${L.map(n => { const d = day(n.created), h = d !== last ? `<li class="d">${d}</li>` : ''; last = d; return `${h}<li class="${n.seen ? '' : 'new'}"><a href="${esc(go(n.url))}"><span class="t"><b data-noi18n>${esc(n.title)}</b><small>${ago(n.created)}</small></span><span class="bd" data-noi18n>${n.kind === 'blog' ? esc(n.body) : noteHtml(n.body)}</span></a></li>`; }).join('')}</ul><p class="al-foot">${T('받은 알림은 30일 동안 모아 둡니다.')}</p>`
+  body.innerHTML = L.length ? `<ul class="al-notes">${L.map(n => { const d = day(n.created), h = d !== last ? `<li class="d">${d}</li>` : ''; last = d; const wid = String(n.url || '').match(/w[0-9a-f]{8}/)?.[0] || '', cd = n.kind === 'alert' ? cardOf(n) : ''; if (cd) return `${h}<li class="cd${n.seen ? '' : ' new'}"><a href="${esc(go(n.url))}" data-ph="${wid}"><span class="t"><b data-noi18n>${esc(n.title)}</b><small>${ago(n.created)}</small></span>${cd}</a></li>`; return `${h}<li class="${n.seen ? '' : 'new'}"><a href="${esc(go(n.url))}"><span class="t"><b data-noi18n>${esc(n.title)}</b><small>${ago(n.created)}</small></span><span class="bd" data-noi18n>${n.kind === 'blog' ? esc(n.body) : noteHtml(n.body)}</span></a></li>`; }).join('')}</ul><p class="al-foot">${T('받은 알림은 30일 동안 모아 둡니다.')}</p>`
     : `<div class="al-empty"><p>${T('아직 받은 알림이 없습니다.')}</p><small>${T('장소의 종 단추로 알림을 걸면, 보낸 알림이 폰을 놓쳐도 여기에 쌓입니다.')}</small></div>`;
+  { const A = [...body.querySelectorAll('[data-ph]')].filter(a => a.dataset.ph); if (A.length) import('./nh.js?v=20261225191831').then(async N => { for (const a of A) { const p = await N.photoOf(a.dataset.ph).catch(() => null); if (!p || !a.isConnected) continue; const im = new Image(); im.alt = ''; if (p.at) im.style.objectPosition = p.at; im.onload = () => a.prepend(im); im.src = p.u; } }).catch(() => {}); }
   if (L.some(n => !n.seen)) { fetch('/api/notes', { method: 'POST', credentials: 'same-origin' }).catch(() => {}); unread = 0; paintBell(); }
 }
 

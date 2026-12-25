@@ -179,6 +179,8 @@ export async function readPoint(store, man, lat, lon, opts = {}) {
     const mw = hc(`m_wind_${id}`);
     if (!mw.some(x => x != null)) continue;
     V[`m_wind_${id}`] = mw.map(r1); V[`m_rain_${id}`] = hc(`m_rain_${id}`).map(r2); V[`m_cloud_${id}`] = hc(`m_cloud_${id}`).map(r0);
+    const mt = hc(`m_temp_${id}`), mg = hc(`m_gust_${id}`), z = opts.elev ?? zModel;   // 12-25 셋을 합친 판정. 기온은 해수면 값으로 저장돼 있어 그 장소 높이로
+    if (z != null && mt.some(x => x != null) && mg.some(x => x != null)) { V[`m_temp_${id}`] = mt.map(x => r1(x == null ? null : x - LAPSE * z)); V[`m_gust_${id}`] = mg.map((g, i) => r1(g == null ? null : Math.max(g, mw[i] ?? 0))); }
     models.push({ id, name });
   }
   const times = Array.from({ length: nh }, (_, h) => man.t0Ms + h * H);

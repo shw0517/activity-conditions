@@ -47,6 +47,9 @@ COARSE_VARS = [
     ("m_wind_ecmwf_ifs025", 0.01, "inst"), ("m_rain_ecmwf_ifs025", 0.01, "acc"), ("m_cloud_ecmwf_ifs025", 0.01, "inst"),
     ("m_wind_gfs_seamless", 0.01, "inst"), ("m_rain_gfs_seamless", 0.01, "acc"), ("m_cloud_gfs_seamless", 0.01, "inst"),
     ("m_wind_icon_seamless", 0.01, "inst"), ("m_rain_icon_seamless", 0.01, "acc"), ("m_cloud_icon_seamless", 0.01, "inst"),
+    # 12-25 셋을 합친 판정: 기온은 해수면 높이로 고친 값(읽을 때 그 장소 높이로 되돌림, functions/_wxlib.js). 돌풍은 그 시각 값
+    ("m_temp_gfs_seamless", 0.01, "inst"), ("m_gust_gfs_seamless", 0.01, "inst"),
+    ("m_temp_icon_seamless", 0.01, "inst"), ("m_gust_icon_seamless", 0.01, "inst"),
 ]
 FV = {n: i for i, (n, _, _) in enumerate(FINE_VARS)}
 CV = {n: i for i, (n, _, _) in enumerate(COARSE_VARS)}
