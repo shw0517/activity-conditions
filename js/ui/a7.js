@@ -1,10 +1,11 @@
+import { cap } from './placemedia.js?v=20261225233526';
 /* 7안(12-16 사용자 확정) 공유 부품: 지도 카드(home.js)와 자세히 보기(app.js)가 같은 마크업을 쓴다.
    정답 시안: reports/GONOGO 디자인 시안 3차/만져보기 묶음/a7 (a7.js · detail.js). 모양은 styles.css 맨 끝 '7안' 묶음(.a7 안쪽).
    판정 부품(DJI) · 날짜 7칸 · 15일 달력 · 판정 근거 두 줄 · 한눈에 칸 · 시간별 판 · 사진 넘기기 · 아래 바 · QR. */
-import { local, hhmm, agreement, farLabel } from '../engine/engine.js?v=20261225214922';
-import { dayWx, extDays } from '../engine/wx.js?v=20261225214922';
-import { skillInfo } from '../engine/skill.js?v=20261225214922';
-import { easyFeels, easyAction } from './easy.js?v=20261225214922';
+import { local, hhmm, agreement, farLabel } from '../engine/engine.js?v=20261225233526';
+import { dayWx, extDays } from '../engine/wx.js?v=20261225233526';
+import { skillInfo } from '../engine/skill.js?v=20261225233526';
+import { easyFeels, easyAction } from './easy.js?v=20261225233526';
 
 export const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 export const ic = (n, c) => `<i class="ph ph-${n}${c ? ` ${c}` : ''}" aria-hidden="true"></i>`;
@@ -66,7 +67,7 @@ export function verdictCore({ a, data, days, di, h, weatherOnly = false, skillSe
   const head = lock ? band : `<div class="vd-r1">${scale}${skillSeg}</div>
     <div class="vd-w"><span class="t-verdict gonogo gn${showLv(a, data, h.level)}" data-b="word"${showLv(a, data, h.level) === 2 ? '' : ' data-noi18n'}>${goWord(showLv(a, data, h.level))}</span><span class="t-sub num"><span>${esc(verdictText(a, h.level, weatherOnly))}</span> · ${esc(whenText(days, data, h))}</span></div>
     ${k ? `<p class="vc-reason num"><span class="rz"><b><span>${esc(k.label)}</span> <span>${esc(fmtIt(k))}</span></b></span>${lt ? ` <span class="rz">· ${esc(lt)}</span>` : ''}</p>` : ''}`;
-  const wet = w ? (w.snow >= 0.1 ? ['cloud-snow', `${w.snow}cm`, '하루 적설'] : ['drop', w.rain >= 0.1 ? `${w.rain}mm` : '없음', '하루 비']) : null;
+  const wet = w ? (w.snow >= 0.1 ? ['cloud-snow', `${w.snow}cm`, '하루 내린 눈'] : ['drop', w.rain >= 0.1 ? `${w.rain}mm` : '없음', '하루 비']) : null;
   const wx = w ? `<div class="wx5 ico" role="group" aria-label="그날 하루 날씨">
       <div>${ic(w.icon)}<span class="v">${esc(w.word)}</span><span class="k">날씨</span></div>
       <div>${ic('thermometer-hot')}<span class="v num">${w.tmax}°</span><span class="k">최고</span></div>
@@ -195,7 +196,7 @@ export function glanceHtml(a, p, data, h, day) {
 export function whyLine(a, h) { const k = keyItem(h); if (!k) return ''; const lt = limText(k, a); return `<p class="why-line num"><span>왜?</span> <b><span>${esc(k.label)}</span> <span>${esc(fmtIt(k))}</span></b>${lt ? ` <span>· ${esc(lt)}</span>` : ''} <span>· 칸을 누르면 막대와 숫자 풀이가 열립니다</span></p>`; }
 export function sayLine(a, h, best, data) {
   const t = best && best.level < 3 ? `${hhmm(best.from, data.offset)}~${hhmm(best.to, data.offset)}` : null;
-  try { return esc(easyAction(a, Math.max(0, Math.min(3, h.level)), t)); } catch { return ''; }
+  try { return easyAction(a, Math.max(0, Math.min(3, h.level)), t).split(/(?<=\.)\s+/).map(s => `<span>${esc(s)}</span>`).join(' '); } catch { return ''; }
 }
 
 /* ---------- 시간별 판(12칸, 폰은 옆으로 밂) ---------- */
@@ -226,22 +227,26 @@ const fpos = x => (x?.focus ? ` style="object-position:${esc(x.focus)}"` : '');
 export function photosPhone(m, ask = '') {
   const ph = m?.photos || []; if (!ph.length) return ask ? `<div class="credit-row only-ask">${ask}</div>` : '';
   const n = ph.length;
-  return `<div class="ph-wrap ph-under" data-pm><div class="slides" data-slides>${ph.map((x, i) => `<button type="button" class="slide" data-pi="${i}" aria-label="${esc(x.caption || '사진')} 크게 보기"><img src="${esc(x.url)}" alt="${esc(x.caption || '')}" draggable="false"${i ? ' loading="lazy"' : ''}${fpos(x)}></button>`).join('')}</div>${n > 1 ? `<span class="cnt-pill num" data-cnt aria-label="사진 순서">1/${n}</span>` : ''}<span class="ph-cr" data-credit>${creditIn(ph[0])}</span></div>${ask}`;
+  return `<div class="ph-wrap ph-under" data-pm><div class="slides" data-slides>${ph.map((x, i) => `<button type="button" class="slide" data-pi="${i}" aria-label="${esc(cap(x) || '사진')} 크게 보기"><img src="${esc(x.url)}" alt="${esc(cap(x))}" draggable="false"${i ? ' loading="lazy"' : ''}${fpos(x)}></button>`).join('')}</div>${n > 1 ? `<span class="cnt-pill num" data-cnt aria-label="사진 순서">1/${n}</span>` : ''}<span class="ph-cr" data-credit>${creditIn(ph[0])}</span></div>${ask}`;
 }
 export function photosGrid(m, ask = '', { big = false } = {}) {
   const ph = m?.photos || []; if (!ph.length) return ask ? `<div class="credit-row only-ask">${ask}</div>` : '';
   const k = big ? 5 : 3, sh = ph.slice(0, k);
-  return `<div class="${big ? 'dgrid7' : 'pgrid'} n${sh.length}" data-pm>${sh.map((x, i) => `<button type="button" class="pg${i === 0 ? ' big' : ''}" data-pi="${i}" aria-label="${esc(x.caption || '사진')} 크게 보기"><img src="${esc(x.url)}" alt="${esc(x.caption || '')}"${fpos(x)}></button>`).join('')}
+  return `<div class="${big ? 'dgrid7' : 'pgrid'} n${sh.length}" data-pm>${sh.map((x, i) => `<button type="button" class="pg${i === 0 ? ' big' : ''}" data-pi="${i}" aria-label="${esc(cap(x) || '사진')} 크게 보기"><img src="${esc(x.url)}" alt="${esc(cap(x))}"${fpos(x)}></button>`).join('')}
     ${ph.length > 1 ? `<button type="button" class="all" data-pi="0">${ic('dots-nine')}사진 모두 보기 · ${ph.length}장</button>` : ''}<span class="ph-cr">${creditIn(ph[0])}</span></div>${ask}`;
 }
 export function wireSlides(root, m) {
   const sl = root.querySelector('[data-slides]'); if (!sl) return;
   const ph = m?.photos || [], cnt = root.querySelector('[data-cnt]'), cr = root.querySelector('[data-credit]'); let cur = 0;
-  sl.addEventListener('scroll', () => { const i = Math.round(sl.scrollLeft / Math.max(1, sl.clientWidth)); if (i === cur || !ph[i]) return; cur = i; if (cnt) cnt.textContent = `${i + 1}/${ph.length}`; if (cr) cr.innerHTML = creditIn(ph[i]); }, { passive: true });
+  /* 12-25 피클: 사진 파일이 안 뜨면 그 칸을 빼고 다음 사진을 보여 줌(문섬 첫 화면이 까맣던 것). 마지막 한 장은 남겨 둠 */
+  let vis = ph.map((_, i) => i); const show = () => { const k = Math.max(0, Math.min(vis.length - 1, Math.round(sl.scrollLeft / Math.max(1, sl.clientWidth)))), i = vis[k]; if (!ph[i]) return; cur = i; if (cnt) { cnt.textContent = `${k + 1}/${vis.length}`; cnt.hidden = vis.length < 2; } if (cr) cr.innerHTML = creditIn(ph[i]); };
+  const drop = i => { if (vis.length < 2 || !vis.includes(i)) return; vis = vis.filter(x => x !== i); root.querySelectorAll(`[data-slides] [data-pi="${i}"],.vth [data-pi="${i}"]`).forEach(b => { b.style.display = 'none'; }); show(); const f = sl.querySelector(`[data-pi="${vis[0]}"] img`); if (f) f.loading = 'eager'; };
+  sl.querySelectorAll('[data-pi]').forEach(b => { const im = b.querySelector('img'), i = +b.dataset.pi, o = im?.dataset.o; if (!im) return; let left = o && new URL(o, location.href).href !== im.src ? 2 : 1; if (im.complete && !im.naturalWidth && im.src && left === 1) return drop(i); im.addEventListener('error', () => { if (--left < 1) drop(i); }); });
+  sl.addEventListener('scroll', () => { const i = vis[Math.round(sl.scrollLeft / Math.max(1, sl.clientWidth))]; if (i === cur || !ph[i]) return; show(); }, { passive: true });
   let sx = 0, s0 = 0, down = false, moved = false;
   sl.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; down = true; moved = false; sx = e.clientX; s0 = sl.scrollLeft; sl.classList.add('drag'); });
   addEventListener('pointermove', e => { if (!down) return; if (Math.abs(e.clientX - sx) > 4) moved = true; sl.scrollLeft = s0 - (e.clientX - sx); });
-  addEventListener('pointerup', e => { if (!down) return; down = false; sl.classList.remove('drag'); const dx = e.clientX - sx, w = sl.clientWidth, i = Math.round(s0 / w) + (dx < -40 ? 1 : dx > 40 ? -1 : 0); sl.scrollTo({ left: Math.max(0, Math.min(ph.length - 1, i)) * w, behavior: 'smooth' }); });
+  addEventListener('pointerup', e => { if (!down) return; down = false; sl.classList.remove('drag'); const dx = e.clientX - sx, w = sl.clientWidth, i = Math.round(s0 / w) + (dx < -40 ? 1 : dx > 40 ? -1 : 0); sl.scrollTo({ left: Math.max(0, Math.min(vis.length - 1, i)) * w, behavior: 'smooth' }); });
   sl.addEventListener('click', e => { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
 }
 

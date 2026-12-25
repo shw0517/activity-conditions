@@ -61,7 +61,7 @@ export async function openPicker(p) {
   const it = (k, i, n, d, on) => `<button type="button" class="ro" data-go="${esc(k)}" aria-pressed="${on}"><span class="t">${i}</span><span><b${k[0] === 't' ? ' data-noi18n' : ''}>${esc(n)}</b><small>${esc(d)}</small></span><span class="ck${on ? ' on' : ''}">${on ? ic('check') : ''}</span></button>`;
   const draw = () => {
     const l = read(), b = inBag(pid), T = l.filter(t => t.ids.includes(pid));
-    el.innerHTML = `<div class="sheet" role="dialog" aria-modal="true" aria-label="배낭에 담기"><h3>${b ? '배낭에 담았습니다' : T.length ? '여행에 담았습니다' : '배낭에서 뺐습니다'}</h3><p class="sub">갈 여행을 고르면 그 여행으로 들어갑니다. 고르지 않으면 배낭에 남습니다.</p>
+    el.innerHTML = `<div class="sheet" role="dialog" aria-modal="true" aria-label="배낭에 담기"><h3>${b ? '배낭에 담았습니다' : T.length ? '여행에 담았습니다' : '배낭에서 뺐습니다'}</h3><p class="sub">${b || T.length ? '갈 여행을 고르면 그 여행으로 들어갑니다. 고르지 않으면 배낭에 남습니다.' : '다시 담으려면 아래에서 고르십시오.'}</p>
       <div class="rol">${it('bag', ic('suitcase-rolling'), '배낭에 두기', '나중에 나누기', b)}${l.map(t => it(t.id, ic('map-trifold'), t.name, `${dates(t)} · ${t.ids.length}곳`, t.ids.includes(pid))).join('')}
       ${mk ? `<form class="mk"><input name="n" placeholder="여행 이름" aria-label="여행 이름" maxlength="30" required><button class="bt">만들기</button></form>` : `<button type="button" class="ro" data-mk><span class="t">${ic('plus')}</span><span><b>새 여행 만들기</b><small>이름만 적어도 됩니다</small></span></button>`}</div>
       <button type="button" class="bt wd" data-close>완료</button>${b || T.length ? '<button type="button" class="lk rm" data-rm>담은 것 빼기</button>' : ''}</div>`;
@@ -80,8 +80,9 @@ export async function openPicker(p) {
   const close = () => { el.remove(); removeEventListener('keydown', onKey, true); removeEventListener('hashchange', close); }, onKey = e => { if (e.key === 'Escape') { e.stopPropagation(); close(); } };
   addEventListener('hashchange', close); addEventListener('keydown', onKey, true); draw(); document.body.append(el); end();
 }
-export const paintBag = pid => document.querySelectorAll(`[data-bag="${CSS.escape(pid)}"]`).forEach(b => { const on = packed(pid); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
-export const bagBtn = (p, cls = 'pa pa-fav') => `<button type="button" class="${cls}${packed(p.id) ? ' on' : ''}" data-bag="${esc(p.id)}" aria-pressed="${packed(p.id)}" aria-label="배낭에 담기" title="배낭에 담기">${ic('suitcase-rolling')}</button>`;
+export const paintBag = pid => document.querySelectorAll(`[data-bag="${CSS.escape(pid)}"]`).forEach(b => { const on = packed(pid); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', bagT(on)); b.title = bagT(on); });
+const bagT = on => (on ? '배낭에 담은 곳' : '배낭에 담기');
+export const bagBtn = (p, cls = 'pa pa-fav') => `<button type="button" class="${cls}${packed(p.id) ? ' on' : ''}" data-bag="${esc(p.id)}" aria-pressed="${packed(p.id)}" aria-label="${bagT(packed(p.id))}" title="${bagT(packed(p.id))}">${ic('suitcase-rolling')}</button>`;
 export const wireBag = (root, p) => root.querySelectorAll('[data-bag]').forEach(b => { b.onclick = e => { e.preventDefault(); e.stopPropagation(); openPicker(p); }; });
 /* 별(옛 지도 화면)은 좋아요와 같은 목록. 여행·배낭은 건드리지 않음 */
 export function onFavToggled() { /* 좋아요 저장은 부른 쪽이 함 */ }

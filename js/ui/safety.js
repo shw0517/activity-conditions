@@ -1,13 +1,13 @@
 // 안전 묶음(12-09): 긴급번호 · 작은 지도(장소 + 챔버·응급실·대피소…) · 시설 목록(주소·전화·길찾기·출처).
 // 자료: data/safety/p/<id>.json (tools/safety/build.py). 시설은 OpenStreetMap(© 기여자, ODbL) + 사람이 조사한 감압챔버.
 // 거리는 직선. 이동 시간은 출처가 있을 때만(손으로 넣은 지역 자료).
-import { navMenu } from './pointmeta.js?v=20261225214922';
-import { passportLine, passport, advisoryData } from './advisory.js?v=20261225214922';
-import { mountMini } from './map.js?v=20261225214922';
+import { navMenu } from './pointmeta.js?v=20261225233526';
+import { passportLine, passport, advisoryData } from './advisory.js?v=20261225233526';
+import { mountMini } from './map.js?v=20261225233526';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const icon = n => `<i class="ph ph-${n}" aria-hidden="true"></i>`;
-const BUILD = '20261225214922';   // tools/stamp.py 가 바꾼다
+const BUILD = '20261225233526';   // tools/stamp.py 가 바꾼다
 const ver = () => BUILD;
 
 export const SF_T = {
@@ -59,13 +59,16 @@ async function worldSafety(id) {
   });
   return { country: d.country, em: d.em, hot: d.hot, f, ap: (q.ap || []).map(([i, km]) => ({ ...d.ap[i], km })) };
 }
+/* 12-25: 처음에 넣은 네 곳은 응급실 자료가 다른 이름으로 있어 못 찾던 것 */
+const SAME = { 'jeju-munseom': 'munseom', anbandegi: 'gangneung-anbandeogi', kohtao: 'ko-tao' };
 export function safetyOf(id) {
+  id = SAME[id] || id;
   if (/^w[0-9a-f]{8}$/.test(id)) { const k = `w:${id}`; if (!cache.has(k)) cache.set(k, worldSafety(id)); return cache.get(k); }
   if (!cache.has(id)) cache.set(id, fetch(`data/safety/p/${encodeURIComponent(id)}.json?v=${ver()}`).then(r => (r.ok ? r.json() : null)).catch(() => null));
   return cache.get(id);
 }
 let nearP;
-export const nearOf = id => (nearP ||= fetch(`data/safety/near.json?v=${ver()}`).then(r => (r.ok ? r.json() : {})).catch(() => ({}))).then(m => m[id] || null);
+export const nearOf = id => (nearP ||= fetch(`data/safety/near.json?v=${ver()}`).then(r => (r.ok ? r.json() : {})).catch(() => ({}))).then(m => m[SAME[id] || id] || null);
 
 const kmTxt = k => (k < 1 ? `${Math.round(k * 1000)}m` : k < 10 ? `${k.toFixed(1)}km` : `${Math.round(k)}km`);
 export const kmText = kmTxt;

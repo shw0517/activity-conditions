@@ -36,6 +36,8 @@ const lim = fn => new Promise((ok, no) => { queue.push([fn, ok, no]); pump(); })
 const word = (a, lv) => ['GO', 'GO', '주의', 'NO-GO'][lv] || '';   // 판정 낱말은 셋(12-23)
 const shortName = p => String(p.name).replace(/\s*\([^)]*\)/g, '').trim() || p.name;
 const lastPlace = a => { const id = LS.get(`ac:cplace:${a.id}`); return id ? C.placeById(id) || null : null; };
+/* 12-25 피클: 옛 활동 화면에만 남은 옛 장소 수(프리다이빙 69곳)와 옛 판정 말을 없애고 새 목록(#/act/…) 하나로. 드론은 새 목록이 없어 그대로 */
+export const NEWA = { diving: 'freedive', scuba: 'scuba', surf: 'surf', astrophoto: 'stars', paraglide: 'paraglide', skydive: 'skydive', hike: 'hike', fishing: 'fish', camping: 'camp', aviation: 'flight' };
 const countOf = a => C.PLACES.filter(p => !p.custom && !C.noJudge(p) && C.fits(a, p)).length;
 const toH = t => { const m = /^(\d+):(\d+)$/.exec(t || ''); return m ? +m[1] + +m[2] / 60 : null; };
 function spansOf(f, t) {
@@ -114,7 +116,7 @@ function sideHtml(cur, feat) {
   h += `<a class="nrow${cur ? '' : ' on'}" href="#/activities"${cur ? '' : ' aria-current="page"'}><span class="ic">${I('squares-four')}</span><span class="nm">모든 종목</span><span></span><span class="n">${all}</span></a>`;
   for (const g of groups()) {
     h += `<div class="ngrp${shut[g.k] ? ' shut' : ''}"><button type="button" class="ngh" data-g="${g.k}" aria-expanded="${!shut[g.k]}">${I('caret-down')}<span>${E(g.name)}</span><span class="n">${g.acts.length}</span></button><div class="ngb">`;
-    for (const a of g.acts) h += `<a class="nrow${cur === a.id ? ' on' : ''}" href="#/activity/${a.id}" data-side="${a.id}"${cur === a.id ? ' aria-current="page"' : ''}><span class="ic"><i class="cdot" style="background:${C.ACT_COLOR[a.id] || 'var(--fg3)'}"></i>${I(a.icon)}</span><span class="nm">${E(a.name)}</span><span class="vb" data-vb></span><span class="n">${countOf(a)}</span></a>`;
+    for (const a of g.acts) h += `<a class="nrow${cur === a.id ? ' on' : ''}" href="#/activity/${a.id}" data-side="${a.id}"${cur === a.id ? ' aria-current="page"' : ''}><span class="ic"><i class="cdot" style="background:${C.ACT_COLOR[a.id] || 'var(--fg3)'}"></i>${I(a.icon)}</span><span class="nm">${E(a.name)}</span><span class="vb" data-vb></span>${NEWA[a.id] ? '' : `<span class="n">${countOf(a)}</span>`}</a>`;
     h += '</div></div>';
   }
   const ng = C.PLACES.filter(p => C.inNogo(p) && !p.custom).length;
@@ -262,11 +264,11 @@ export async function activityHub(ctx, a) {
 }
 
 function hubData(a, li, im, content, deep, guide) {
-  const secs = C.sectionsOf(a.id), S = id => secs.find(s => s.id === id);
+  const secs = C.sectionsOf(a.id).filter(s => !(NEWA[a.id] && s.id === 'spots')), S = id => secs.find(s => s.id === id);
   /* 장소: 장소 화면(spots)과 같은 목록을 대륙 → 나라로 */
   const ps = C.PLACES.filter(p => C.fits(a, p) || (p.acts || []).includes(a.id)), tree = {};
   for (const p of ps) { const c = C.contOf(p); (tree[c] ||= {})[p.region || '기타'] = ((tree[c] ||= {})[p.region || '기타'] || 0) + 1; }
-  const regions = Object.keys(tree).map(c => ({ c, n: Object.values(tree[c]).reduce((x, y) => x + y, 0), countries: Object.entries(tree[c]).sort((x, y) => y[1] - x[1]) })).sort((x, y) => y.n - x.n);
+  const regions = Object.keys(tree).map(c => ({ c, n: Object.values(tree[c]).reduce((x, y) => x + y, 0), countries: Object.entries(tree[c]).sort((x, y) => y[1] - x[1]) })).sort((x, y) => y.n - x.n).filter(() => !NEWA[a.id]);
   /* 배우기: 깊은 배우기(data/learn) 있으면 그것, 없으면 짧은 글(data/content) */
   let learn = [];
   if (deep?.tabs) learn = deep.tabs.flatMap(tb => tb.items.map((it, n) => ({ t: it.title, s: it.summary || '', img: li?.learn?.[`${a.id}:${tb.id}:${n}`] ? `${li.learn[`${a.id}:${tb.id}:${n}`]}?v=${C.BUILD}` : '', href: `#/activity/${a.id}/learn/${it.id}`, tab: tb.name })));
@@ -300,7 +302,7 @@ function peek(a, H, s) {
 function drawHub(my, a, H) {
   C.tilesStop?.();
   const pc = isPC(), doc = LS.get(K_HUB) === 'doc', g = groupOf(a), cond = H.S('conditions');
-  const cta = `<div class="cta"><a class="btn-ink" href="#/activity/${a.id}/conditions">${I(cond.icon)}<span>${E(cond.name)} 보기</span></a>${seg('허브 보기', 'hub', doc ? 'doc' : 'tv', [['tv', 'image', '사진'], ['doc', 'article', '문서']])}${doc ? '' : `<span class="t-small">장소 ${countOf(a)}곳</span>`}</div>`;
+  const cta = `<div class="cta">${NEWA[a.id] ? `<a class="btn-ink" href="#/act/${NEWA[a.id]}">${I('map-pin')}<span>장소와 판정 보기</span></a>` : `<a class="btn-ink" href="#/activity/${a.id}/conditions">${I(cond.icon)}<span>${E(cond.name)} 보기</span></a>`}${seg('허브 보기', 'hub', doc ? 'doc' : 'tv', [['tv', 'image', '사진'], ['doc', 'article', '문서']])}${doc || NEWA[a.id] ? '' : `<span class="t-small">장소 ${countOf(a)}곳</span>`}</div>`;
   const body = doc ? hubDoc(a, H, g, cta) : hubTV(a, H, cta);
   C.frame(a.name, `<div class="s5a s5-hub${doc ? ' is-doc' : ''}${pc ? ' is-pc' : ''}">${pc ? sideHtml(a.id, a) : ''}<div class="s5-main">${body}</div></div>`, { back: '#/activities', tab: 'acts' });
   const root = C.$app.querySelector('.s5a');
@@ -354,7 +356,7 @@ function hubTV(a, H, cta) {
   let h = `<section class="s5-hero s5-hh"><div class="himg"><img src="${E(W.url)}" alt="${E(W.alt || a.name)}" fetchpriority="high"></div>
     <div class="info"><div class="tx"><h1 class="t-name">${E(a.name)}</h1><p class="t-sub">${E(C.TAGLINE[a.id] || '')}</p></div>${cta}</div>
     ${W.own ? '' : `<small class="s5-credit">${E(W.author || '')} · ${E(W.license || '')}</small>`}</section>`;
-  const tc = todayCards(a);
+  const tc = NEWA[a.id] ? '' : todayCards(a);
   h += tc ? shelf('오늘', '찜 목록 · 추천', tc, { cls: 's5-today' }) : '';
   h += shelf('메뉴', H.secs.length, H.secs.map(s => `<a class="pan s5-mtile" href="#/activity/${a.id}/${s.id}" data-m="${s.id}"><span class="lead">${I(s.icon)}</span><b>${E(s.name)}</b><small>${peek(a, H, s)}</small>${s.ready ? '' : '<small class="soon">준비 중</small>'}</a>`).join(''), { cls: 's5-menu' });
   const more = id => `<a class="s5-more" href="#/activity/${a.id}/${id}"><span>더 보기</span>${I('caret-right')}</a>`;
@@ -387,7 +389,7 @@ function inner(a, H, k) {
 }
 function hubDoc(a, H, g, cta) {
   const open = SS.get(K_OPEN + a.id) || ['conditions'], lp = lastPlace(a);
-  const props = [['text-align-left', '한 줄', E(C.TAGLINE[a.id] || '')], ['tag', '묶음', `<span class="s5-chip">${E(g?.name || '')}</span>`], ['hash', '장소', `${countOf(a)}곳`],
+  const props = [['text-align-left', '한 줄', E(C.TAGLINE[a.id] || '')], ['tag', '묶음', `<span class="s5-chip">${E(g?.name || '')}</span>`], ...(NEWA[a.id] ? [] : [['hash', '장소', `${countOf(a)}곳`]]),
     ['sun-horizon', '오늘 가장 좋은 곳', '<span data-best><span class="s5-wait">확인 중…</span></span>']];
   if (lp) props.push(['clock-counter-clockwise', '마지막으로 본 장소', `<span>${E(shortName(lp))}</span> · <span data-lastlv><span class="s5-wait">확인 중…</span></span>`]);
   const ps = picks(a);

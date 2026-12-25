@@ -4,12 +4,14 @@
 // 지도에서 찍은 지점은 서버가 가까운 등록 장소 값을 붙여 준다(바다 30km·대기질 50km 안). 그보다 멀면 바다·대기질 없이 간다.
 // 12-09부터 사이트 기본이자 유일한 자료처. 서버가 실패해도 다른 곳(Open-Meteo 등)으로 가지 않는다:
 // 오류에 code('offline'|'outside'|'server')를 붙여 던지고, 화면(app.js loadPlace)이 저장본이나 안내 문구를 보인다.
+const KO = () => (globalThis.__lang || 'ko') === 'ko';   // 12-25: 한국어 화면에 영어 이름표가 남지 않게
+const WX_CREDIT = 'ECMWF open data (CC BY 4.0, processed by GONOGO) · DWD ICON · NOAA GFS · 기상청 단기예보(공공누리 제1유형)';
 export const SOURCE_CREDIT = {
-  text: 'Weather: ECMWF open data (CC BY 4.0, processed by GONOGO) · DWD ICON · NOAA GFS · 기상청 단기예보(공공누리 제1유형)',
+  get text() { return `${KO() ? '날씨' : 'Weather'}: ${WX_CREDIT}`; },
   url: 'https://www.ecmwf.int/en/forecasts/datasets/open-data',
 };
-export const AIR_CREDIT = { text: 'Air quality: Copernicus Atmosphere Monitoring Service (CAMS)', url: 'https://atmosphere.copernicus.eu/' };
-export const MARINE_CREDIT = { text: 'Marine: Copernicus Marine Service (E.U. Copernicus Marine Service Information)', url: 'https://marine.copernicus.eu/' };
+export const AIR_CREDIT = { get text() { return `${KO() ? '대기질' : 'Air quality'}: Copernicus Atmosphere Monitoring Service (CAMS)`; }, url: 'https://atmosphere.copernicus.eu/' };
+export const MARINE_CREDIT = { get text() { return `${KO() ? '바다' : 'Marine'}: Copernicus Marine Service (E.U. Copernicus Marine Service Information)`; }, url: 'https://marine.copernicus.eu/' };
 
 const API = '/api/wx';
 async function getJSON(url) {

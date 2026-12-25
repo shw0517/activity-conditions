@@ -1,4 +1,4 @@
-import { swipePhotos } from './drag.js?v=20261225214922';
+import { swipePhotos } from './drag.js?v=20261225233526';
 // 장소 사진·볼거리(data/placemedia.json). 그 장소에서 실제로 찍힌 사진만(위치·제목으로 확인), 출처·저작권 표기를 붙인다.
 // 아무 데나 찍은 지점에는 사진을 띄우지 않는다(그곳 사진이 아니므로).
 const V = new URL(import.meta.url).searchParams.get('v') || '';
@@ -46,7 +46,7 @@ const credit = ph => (/unsplash/i.test(ph.license || '') ? `${who(ph.author)} / 
 const fpos = x => (x?.focus ? ` style="object-position:${esc(x.focus)}"` : '');
 export function photoStrip(m, { big = false } = {}) {
   const ph = m?.photos || []; if (!ph.length) return '';
-  return `<div class="pm-strip ${big ? 'big' : ''}" data-pm>${ph.map((x, i) => `<button class="pm-th" data-pi="${i}" aria-label="${esc(x.caption || '사진')} 크게 보기"><img src="${esc(x.url)}" alt="${esc(x.caption || '')}" loading="lazy"${fpos(x)}></button>`).join('')}</div>`;
+  return `<div class="pm-strip ${big ? 'big' : ''}" data-pm>${ph.map((x, i) => `<button class="pm-th" data-pi="${i}" aria-label="${esc(cap(x) || '사진')} 크게 보기"><img src="${esc(x.url)}" alt="${esc(cap(x))}" loading="lazy"${fpos(x)}></button>`).join('')}</div>`;
 }
 // 상세 머리: 큰 사진 + 사진 설명·출처, 그 아래 볼거리·시기(작은 글씨 나열)
 export function heroHtml(m, { lock = false } = {}) {
@@ -56,7 +56,7 @@ export function heroHtml(m, { lock = false } = {}) {
   return `<section class="pm-hero">
     ${ph.length ? `<figure class="pm-main" data-pm><button class="pm-th" data-pi="0" aria-label="사진 크게 보기"><img src="${esc(ph[0].url)}" alt="${esc(ph[0].caption || '')}"${fpos(ph[0])}></button>
       <figcaption><span>${esc(ph[0].caption || '')}</span><a href="${esc(ph[0].page)}" target="_blank" rel="noopener">${credit(ph[0])}</a></figcaption>
-      ${ph.length > 1 ? `<div class="pm-more">${ph.slice(1, 5).map((x, i) => `<button class="pm-th" data-pi="${i + 1}"><img src="${esc(x.url)}" alt="${esc(x.caption || '')}"></button>`).join('')}</div>` : ''}</figure>` : ''}
+      ${ph.length > 1 ? `<div class="pm-more">${ph.slice(1, 5).map((x, i) => `<button class="pm-th" data-pi="${i + 1}"><img src="${esc(x.url)}" alt="${esc(cap(x))}"></button>`).join('')}</div>` : ''}</figure>` : ''}
     <div class="ps-slot" data-story></div>
     ${highlights(m, lock)}
   </section>`;
@@ -102,7 +102,8 @@ export const storyOf = id => {
   return id && !String(id).startsWith('pt:') ? (ST[id] ||= fetch(`data/story/${encodeURIComponent(id)}.json?v=${V}`).then(r => (r.ok ? r.json() : null)).catch(() => null)) : Promise.resolve(null);
 };
 const para = t => String(t || '').split(/\n+/).filter(Boolean).map(x => `<p>${esc(x)}</p>`).join('');
-const fig = (ph, i, big = false) => (ph?.[i] ? `<figure class="ps-fig${big ? ' big' : ''}" data-pm><button class="pm-th" data-pi="${i}" aria-label="${esc(ph[i].caption || '사진')} 크게 보기"><img src="${esc(ph[i].url)}" alt="${esc(ph[i].caption || '')}" loading="lazy"${fpos(ph[i])}></button>${ph[i].caption ? `<figcaption>${esc(ph[i].caption)}</figcaption>` : ''}</figure>` : '');
+export const cap = x => { const s = x?.caption || ''; if ((window.__lang || 'ko') === 'ko') return s; const t = window.__tr?.(s) || s; return /[가-힣]/.test(t) ? '' : t; };   // 외국어 화면에 한국어 사진 설명이 남지 않게
+const fig = (ph, i, big = false) => (ph?.[i] ? `<figure class="ps-fig${big ? ' big' : ''}" data-pm><button class="pm-th" data-pi="${i}" aria-label="${esc(cap(ph[i]) || '사진')} 크게 보기"><img src="${esc(ph[i].url)}" alt="${esc(cap(ph[i]))}" loading="lazy"${fpos(ph[i])}></button>${cap(ph[i]) ? `<figcaption>${esc(cap(ph[i]))}</figcaption>` : ''}</figure>` : '');
 /* 같은 말 두 번 안 하기(12-24 대표 '이거 소개글 한 줄이야? 이럴 거면 뭐하러 접누'): 앞에서 한 말과 같거나 거의 같은 문장은 뺌 */
 const NM = t => String(t || '').replace(/[^0-9A-Za-z가-힣\u3040-\u30ff\u4e00-\u9fff\u00c0-\u024f]/g, ''), SEN = t => String(t || '').split(/\n+|(?<=[.!?。！？])\s*/).map(x => x.trim()).filter(Boolean);
 const same = (a, seen) => { const n = NM(a); if (!n) return true; if (seen.some(x => x.includes(n))) return true; const w = [...new Set(String(a).split(/[\s.,·]+/).filter(x => x.length > 1))]; return w.length > 3 && seen.some(x => w.filter(q => x.includes(NM(q))).length / w.length >= .85); };
@@ -114,7 +115,7 @@ export function storyHtml(st, m) {
   if (L) { const t = st.tr?.[L]; if (!t || !(t.why || t.see)) return '';
     st = { ...st, card: t.card || null, why: t.why || null, see: t.see || null, story: t.story || null,
       zone: st.zone && t.zone ? { ...st.zone, t: t.zone_t || st.zone.t, text: t.zone } : null, region: st.region && t.region ? { ...st.region, t: t.region_t || st.region.t, text: t.region } : null }; }
-  const seen = !matchMedia('(min-width:1100px)').matches && m?.card ? [NM(m.card)] : [];   // 폰은 바로 위 소개 문단에 이미 있는 말, PC 는 소개가 맨 위 따로 있어 여기서 온전히
+  const seen = m?.card ? [NM(m.card), L ? NM(window.__tr?.(m.card) || '') : ''].filter(Boolean) : [];   // 바로 위 소개 문단에 이미 있는 말은 뺌(12-25 피클: PC에서 같은 문장이 두 번 나오던 것)
   st = { ...st, card: fresh(st.card, seen), why: fresh(st.why, seen), see: fresh(st.see, seen), story: fresh(st.story, seen) };
   const ph = m?.photos || [];
   const bigI = ph.length > 3 ? 3 : ph.length === 3 ? null : null;   // 4장 이상이면 4번째를 크게(그 지역 사진, 12-11 사용자)
@@ -153,12 +154,12 @@ export function wirePhotos(root, m) {
 }
 export function openPhotos(ph, i = 0) {
   const n = ph.length, ov = document.createElement('div'); ov.className = 'pm-box'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', '사진');
-  ov.innerHTML = `<div class="pm-rail">${ph.map(x => `<figure><img alt="${esc(x.caption || '')}" draggable="false"></figure>`).join('')}</div><button class="pm-x" aria-label="닫기"><i class="ph ph-x"></i></button><div class="pm-cap"></div>
+  ov.innerHTML = `<div class="pm-rail">${ph.map(x => `<figure><img alt="${esc(cap(x))}" draggable="false"></figure>`).join('')}</div><button class="pm-x" aria-label="닫기"><i class="ph ph-x"></i></button><div class="pm-cap"></div>
     ${n > 1 ? '<button class="pm-nav prev" aria-label="이전"><i class="ph ph-caret-left"></i></button><button class="pm-nav next" aria-label="다음"><i class="ph ph-caret-right"></i></button>' : ''}`;
   const strip = ov.querySelector('.pm-rail'), im = [...strip.querySelectorAll('img')];
   const small = j => { const q = document.querySelector(`[data-pm] [data-pi="${j}"] img`); return q?.complete && q.naturalWidth ? q.currentSrc || q.src : /\/\d+px-/.test(ph[j].url) ? ph[j].url.replace(/\/\d+px-/, '/330px-') : ''; };
   const set = k => { i = k; const x = ph[i]; [i, i + 1, i - 1].forEach(j => { const e = im[j]; if (!e || e.src) return; const s = small(j); if (!s) { e.src = ph[j].url; return; } e.src = s; const b = new Image(); b.onload = () => { e.src = b.src; }; b.src = ph[j].url; });   // 이미 받은 작은 사진을 먼저 깔고, 선명한 것이 오면 바꿔 끼움
-    ov.querySelector('.pm-cap').innerHTML = `<b>${esc((x.caption || '').replace(/( 장면)?\s*:?\s*[^:\s][^:]*\.(jpe?g|png|webp|tiff?|gif)$/i, ''))}</b>${x.authorUrl ? `<a href="${esc(x.authorUrl)}" target="_blank" rel="noopener">${esc(x.author || '')}</a>` : ''}<a href="${esc(x.page)}" target="_blank" rel="noopener">${credit(x)} · 원본</a>${n > 1 ? `<span>${i + 1} / ${n}</span>` : ''}`;
+    ov.querySelector('.pm-cap').innerHTML = `<b>${esc(cap(x).replace(/( 장면)?\s*:?\s*[^:\s][^:]*\.(jpe?g|png|webp|tiff?|gif)$/i, ''))}</b>${x.authorUrl ? `<a href="${esc(x.authorUrl)}" target="_blank" rel="noopener">${esc(x.author || '')}</a>` : ''}<a href="${esc(x.page)}" target="_blank" rel="noopener">${credit(x)} · 원본</a>${n > 1 ? `<span>${i + 1} / ${n}</span>` : ''}`;
     ov.querySelector('.prev')?.toggleAttribute('hidden', i === 0); ov.querySelector('.next')?.toggleAttribute('hidden', i === n - 1); };
   let at = () => {}; const go = d => { const k = i + d; if (k < 0 || k >= n) return; set(k); at(0, 1); };
   const key = e => { if (e.key === 'Escape') close(); if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); };
