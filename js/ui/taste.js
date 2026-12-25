@@ -98,6 +98,10 @@ export function nicks(t) {
 }
 export const nickOf = (t, l) => nickText(nicks(t)[0], l);
 
+/* 별칭의 뒷말을 만든 종목(12-25 점검 32번): '바닷속 탐험가'면 스노클링·다이빙이 추천 첫 줄에 오게 */
+export const mainActs = t => { const n = nicks(t)[0][1]; return [...new Set([...t.a.filter(a => ANOUN[a] === n), ...t.p.flatMap(k => { const p = PICS.find(x => x[0] === k); return p?.[2] === n ? p[3] : []; })])]; };
+/* 추천마다 붙는 이유 한 줄: 직접 고른 활동 → 고른 풍경 → 답 */
+export const whyAct = (t, a) => { const n = t.a.includes(a) ? AN[a] : t.p.map(k => PICS.find(p => p[0] === k)).find(p => p?.[3].includes(a))?.[1] || ASKS.find(x => t.q[x[0]] === 1 && PLUS[x[0]] === a)?.[3]; if (!n) return ''; const c = n.charCodeAt(n.length - 1), b = c >= 0xac00 && c <= 0xd7a3 ? (c - 0xac00) % 28 > 0 : /[BPMNL]$/.test(n); return `${n}${b ? '을' : '를'} 고르셔서 추천합니다`; };
 /* 맞는 종목과 무게. 사진이나 활동에서 직접 고른 것은 답 때문에 빠지지 않고, 답에서 읽힌 성향은 종목을 하나씩 더함 */
 export const chose = t => new Set([...t.a, ...t.p.flatMap(k => PICS.find(p => p[0] === k)?.[3] || [])]);
 const PLUS = { dawn: 'balloon', stair: 'hike', cold: 'aurora', fee: 'castle' }, MINUS = { dawn: ['balloon'], stair: ['hike', 'climb'], cold: ['ski', 'aurora', 'glacier'] };

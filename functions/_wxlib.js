@@ -185,7 +185,7 @@ export async function readPoint(store, man, lat, lon, opts = {}) {
   return {
     times, v: V, models, run: man.run,
     grid: { lat: Math.round(fc.lat * 1000) / 1000, lon: Math.round(fc.lon * 1000) / 1000, land, modelElev: r0(zModel) },
-    elevation: opts.elev ?? r0(zModel),
+    elevation: opts.elev ?? r0(zModel), dz,
   };
 }
 

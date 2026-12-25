@@ -97,15 +97,30 @@ export function wireSeason(root, c, id) {
 
 /* 장소 화면 '언제 가면 좋은가요'(12-24 대표 '한 포인트 들어가면 달별 %가 안 나와'): 여행지 화면과 같은 달별 막대 + 누른 달 설명 */
 const WHYM = { rain: '비가 많이 오는 날이 잦습니다', wind: '바람이 센 날이 많습니다', gust: '돌풍이 부는 날이 많습니다', wave: '파도가 높은 날이 많습니다', cloud: '구름이 많은 날이 많습니다', heat: '한낮 기온이 35°C를 넘는 날이 많습니다', cold: '한낮에도 몹시 추운 날이 많습니다' };
-export function yearHtml(c, S = null, href = '', sea = false) {   // sea: 바다 활동일 때만 파도 얘기를 함(12-24 산 화면에 파도 문구가 나오던 것)
-  if (!c) return ''; const M = months(c.bins), t = getTrip(), now = (t ? +t.from.slice(5, 7) : new Date().getMonth() + 1) - 1;
-  return `<div class="yb" role="group" aria-label="달마다 갈 만했던 날 비율">${M.map((v, m) => `<button type="button" data-m="${m}" class="${v >= 70 ? 'g' : ''}${m === now ? ' on' : ''}" aria-pressed="${m === now}" aria-label="${m + 1}월 ${v ?? '-'}%"><em data-noi18n>${v ?? '-'}</em><i style="height:${Math.max(2, Math.round((v || 0) * .9))}px"></i><span data-noi18n>${m + 1}</span></button>`).join('')}</div><p class="yb-s" aria-live="polite"></p>
-    <p class="t-small">${c.wave || !sea ? '지난 5년 가운데 갈 만했던 날의 비율입니다. 초록은 70% 이상입니다' : '지난 5년 가운데 갈 만했던 날의 비율입니다. 초록은 70% 이상이고, 파도는 넣지 않았습니다'}</p>${c.base ? '<p class="t-small">이 체험만의 기록은 아직 없어 야외에서 다니기 좋았던 날로 계산했습니다</p>' : ''}${S ? `<p class="t-small">시즌은 ${seasonText(S)}입니다</p>` : ''}${href ? `<a class="yb-m" href="${href}">해마다의 기록까지 보기</a>` : ''}`;
+/* 그 달에 아예 없는 곳(12-25 대표 결정 3번): 축제는 기간 밖 모든 달, 스키장·개썰매는 시즌에서 한 달 넘게 벗어난 달. 숫자도 숨기고 회색 막대만.
+   1년 내내 서 있는 곳(시청·사원·광장), 여름에도 여는 산, 시즌 달이 이상한 곳은 넣지 않음 */
+export function goneOf({ a, n = '', m, lat = 0 }) {
+  const M = [...new Set((m || []).map(Number))].filter(x => x >= 1 && x <= 12); if (!M.length || M.length > 9) return null;
+  if (a === 'event') { if (/시청|모스크|사원|왓 |광장|공원/.test(n) && !/축제|페스티벌/.test(n)) return null; return { w: '축제 기간 아님', off: new Set(Array.from({ length: 12 }, (_, i) => i + 1).filter(x => !M.includes(x))) }; }
+  if (a !== 'ski' || M.length < 2 || M.length > 7 || Math.abs(lat) < 25 || M.includes(lat > 0 ? 7 : 1)) return null;
+  const off = new Set(Array.from({ length: 12 }, (_, i) => i + 1).filter(x => M.every(y => Math.min((x - y + 12) % 12, (y - x + 12) % 12) > 1))); return off.size ? { w: '운영 안 함', off } : null;
 }
-export function wireYear(root, c) {
+/* 축제 날짜(12-25 묶음 4): 언제 것인지 적고, 고른 날이 기간 밖이면 off. 날짜가 딱 적힌 것만 날짜로, 아니면 '보통 N월' */
+export function festOf({ a, n, m, s = '', key }) {
+  if (a !== 'event' || !m?.length || !goneOf({ a, n, m })) return null; const [Y, Mo, D] = String(key).split('-').map(Number);
+  const x = /음력/.test(s.split('(')[0]) ? null : /^(?:(20\d\d)년 ?)?(\d{1,2})월 ?(\d{1,2})일?(?: ?[~\-–] ?(?:(\d{1,2})월 ?)?(\d{1,2})일)?(?: ?\(.*| ?\d+일간)?$/.exec(s.trim());
+  if (x && /일/.test(s) && !(x[1] && +x[1] < Y)) { const a1 = +x[2] * 100 + +x[3], b1 = +(x[4] || x[2]) * 100 + +(x[5] || x[3]), t = Mo * 100 + D; return { off: (x[1] && +x[1] !== Y) || t < a1 || t > b1, y: x[1] || '', from: [+x[2], +x[3]], to: x[5] ? [+(x[4] || x[2]), +x[5]] : null }; }
+  return { off: !m.map(Number).includes(Mo) };
+}
+export function yearHtml(c, S = null, href = '', sea = false, G = null) {   // sea: 바다 활동일 때만 파도 얘기를 함(12-24 산 화면에 파도 문구가 나오던 것)
+  if (!c) return ''; const M = months(c.bins), t = getTrip(), now = (t ? +t.from.slice(5, 7) : new Date().getMonth() + 1) - 1;
+  return `<div class="yb${S ? ' hs' : ''}" role="group" aria-label="달마다 갈 만했던 날 비율">${M.map((v, m) => { const x = G?.off.has(m + 1); return `<button type="button" data-m="${m}" class="${x ? 'x' : v >= 70 ? 'g' : ''}${S?.has(m + 1) ? ' sn' : ''}${m === now ? ' on' : ''}" aria-pressed="${m === now}" aria-label="${m + 1}월 ${x ? G.w : `${v ?? '-'}%`}"><em data-noi18n>${x ? '' : v ?? '-'}</em><i style="height:${x ? 8 : Math.max(2, Math.round((v || 0) * .9))}px"></i><span data-noi18n>${m + 1}</span></button>`; }).join('')}</div><p class="yb-s" aria-live="polite"></p>
+    <p class="t-small">${c.wave || !sea ? '지난 5년 가운데 갈 만했던 날의 비율입니다. 초록은 70% 이상입니다' : '지난 5년 가운데 갈 만했던 날의 비율입니다. 초록은 70% 이상이고, 파도는 넣지 않았습니다'}</p>${c.base ? '<p class="t-small">이 체험만의 기록은 아직 없어 야외에서 다니기 좋았던 날로 계산했습니다</p>' : ''}${S ? `<p class="t-small">${G ? `시즌은 ${seasonText(S)}입니다` : `시즌은 ${seasonText(S)}이고, 그 달을 진하게 적었습니다`}</p>` : ''}${href ? `<a class="yb-m" href="${href}">해마다의 기록까지 보기</a>` : ''}`;
+}
+export function wireYear(root, c, G = null) {
   const M = months(c.bins), s = root.querySelector('.yb-s'), B = [...root.querySelectorAll('.yb button')]; if (!s) return;
-  const say = m => { const v = M[m], f = c.fail && v != null && v < 70 && Object.entries(c.fail).map(([k, a]) => [k, (a[m * 2] || 0) + (a[m * 2 + 1] || 0)]).sort((a, b) => b[1] - a[1])[0], w = f && f[1] ? WHYM[f[0]] : '', q = c.m?.tmax?.[m];
-    s.innerHTML = `<b>${m + 1}월은 ${v ?? '-'}%입니다</b>${w ? ` <span>${w}</span>` : ''}${q != null ? ` <span>낮 기온은 평균 ${Math.round(q)}°C이고, 비 오는 날은 한 달에 ${Math.round(c.m.rainDays[m])}일입니다</span>` : ''}`; B.forEach((b, i) => { b.classList.toggle('on', i === m); b.setAttribute('aria-pressed', i === m); }); };
+  const say = m => { if (G?.off.has(m + 1)) { s.innerHTML = `<b>${m + 1}월은 ${G.w}</b>`; B.forEach((b, i) => { b.classList.toggle('on', i === m); b.setAttribute('aria-pressed', i === m); }); return; } const v = M[m], f = c.fail && v != null && v < 70 && Object.entries(c.fail).map(([k, a]) => [k, (a[m * 2] || 0) + (a[m * 2 + 1] || 0)]).sort((a, b) => b[1] - a[1])[0], q = c.m?.tmax?.[m], cold = q != null && q <= 5, w = f && f[1] ? (cold && f[0] === 'rain' ? '비나 눈이 오는 날이 잦습니다' : WHYM[f[0]]) : '';
+    s.innerHTML = `<b>${m + 1}월은 ${v ?? '-'}%입니다</b>${w ? ` <span>${w}</span>` : ''}${q != null ? ` <span>낮 기온은 평균 ${Math.round(q)}°C이고, ${cold ? '비나 눈이' : '비'} 오는 날은 한 달에 ${Math.round(c.m.rainDays[m])}일입니다</span>` : ''}`; B.forEach((b, i) => { b.classList.toggle('on', i === m); b.setAttribute('aria-pressed', i === m); }); };
   B.forEach((b, i) => { b.onclick = () => say(i); }); say(Math.max(0, B.findIndex(b => b.classList.contains('on'))));
 }
 

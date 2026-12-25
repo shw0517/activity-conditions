@@ -41,6 +41,9 @@
   const mname = v => /^[\d~·]+$/.test(String(v).trim()) ? String(v).trim().split('·').map(q => q.split('~').map(mname1).join(MN ? '–' : '~')).join(MN ? ', ' : '·') : mname1(v);   // 12-24 '4~5·10월' → April–May, October
     // 12-23 '4~10월' → April–October
   const mname1 = v => (MN && /^\d{1,2}$/.test(String(v).trim()) && +v >= 1 && +v <= 12) ? MN[+v - 1] : v;
+  /* 스페인어는 '12/25'를 25월로도 읽으므로 '25 dic'처럼 달 이름으로(12-25 점검 14번) */
+  const esD = (m, d) => (+m >= 1 && +m <= 12 && +d >= 1 && +d <= 31 ? `${+d} ${MN[+m - 1].slice(0, 3)}` : `${m}/${d}`);
+  if (L === 'es') window.__md = esD;
   const WD = '일월화수목금토';
   // 요일은 번역 사전(X)에 두지 않는다: 사전에서 '월'이 '달(Month/mes)'로, '일'이 'Day'로 섞여 있었음
   const WDX = { en: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], ja: ['日', '月', '火', '水', '木', '金', '土'], zh: ['周日', '周一', '周二', '周三', '周四', '周五', '周六'], es: ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'] }[L];
@@ -59,13 +62,13 @@
     }
     if (out == null && /입니다\.?$/.test(k)) { const t = X[k.replace(/입니다\.?$/, '')]; if (t != null) out = t + (k.endsWith('.') && !/[.。]$/.test(t) ? '.' : ''); }   // 12-24 뮤즈: 판정 이유 뒤에 '입니다'를 붙인 문장이 외국어 화면에 한국어로 남던 것
     if (out == null && /\((?:[일월화수목금토])\)/.test(k)) {   // 날짜 옆 요일 12/8(화)
-      const t = k.replace(/\(([일월화수목금토])\)/g, (_, w) => `(${wd(w)})`);
+      const t = (L === 'es' ? k.replace(/(\d{1,2})\/(\d{1,2})(?=\s*\()/g, (_, m, d) => esD(m, d) + ' ') : k).replace(/\(([일월화수목금토])\)/g, (_, w) => `(${wd(w)})`);
       out = HANG.test(t) ? tr(t, false) : t;
       if (HANG.test(out)) out = null;
     }
     if (out == null) for (const p of P) {
       const m = k.match(p.re); if (!m) continue;
-      let t = p.t; p.order.forEach((n, i) => { t = t.split(`{${n}}`).join(p.mon.has(n) ? mname(m[i + 1]) : tr(m[i + 1], false)); });
+      let t = p.t; if (L === 'es' && !/alertas|aciertos|seguimiento/i.test(t)) t = t.replace(/\{(\d)\}\/\{(\d)\}/g, (w, a, b) => { const M = m[p.order.indexOf(+a) + 1], D = m[p.order.indexOf(+b) + 1]; return /^\d{1,2}$/.test(M) && /^\d{1,2}$/.test(D) ? esD(M, D) : w; }); p.order.forEach((n, i) => { t = t.split(`{${n}}`).join(p.mon.has(n) ? mname(m[i + 1]) : tr(m[i + 1], false)); });
       if (HANG.test(t)) continue;   // 끼운 값이 번역 안 되면 반쪽 번역이 되므로 버린다
       out = t; break;
     }
@@ -133,8 +136,8 @@
   const done = () => { root.classList.remove('i18n-wait'); readyOk(); };
   setTimeout(done, 5000);
   // 12-22: 나라별 이름 묶음(장소·도시, names/<lang>/<나라>.json). 그 나라 자료(pt·cities·story)를 받을 때 같이 받아 사전에 더한 뒤 자료를 돌려줌 → 화면이 그릴 땐 이미 번역됨
-  const NMC = new Map();
-  const loadCC = cc => { if (!NMC.has(cc)) NMC.set(cc, fetch0(`/data/i18n/names/${L}/${cc}.json?v=${V}`).then(r => (r.ok ? r.json() : {})).then(j => { for (const [k, v] of Object.entries(j.x || {})) if (!(k in X)) X[k] = v; cache.clear(); }).catch(() => {})); return NMC.get(cc); };
+  const NMC = new Map(); let agT = 0; const again = () => { clearTimeout(agT); agT = setTimeout(() => { if (ready) walk(root); }, 80); };   // 이름 묶음이 늦게 와도 이미 그린 한국어 이름을 바꿈(12-25 점검 14번)
+  const loadCC = cc => { if (!NMC.has(cc)) NMC.set(cc, fetch0(`/data/i18n/names/${L}/${cc}.json?v=${V}`).then(r => (r.ok ? r.json() : {})).then(j => { for (const [k, v] of Object.entries(j.x || {})) if (!(k in X)) X[k] = v; cache.clear(); again(); }).catch(() => {})); return NMC.get(cc); };
   window.__i18nCC = loadCC;
   const fetch0 = window.fetch.bind(window);
   window.fetch = (u, o) => { const s = typeof u === 'string' ? u : (u && u.url) || ''; const m = s.match(/\/data\/world\/(?:pt|cities|story)\/([A-Z]{2})\//); if (!m) return fetch0(u, o); return Promise.all([fetch0(u, o), loadCC(m[1])]).then(([r]) => r); };

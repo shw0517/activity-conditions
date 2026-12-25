@@ -3,16 +3,16 @@
    - 조각 k: p 장소{id,h,d,fx} · dm 지도 · h 제목 · t 글 · tb 표{c} · ck 챙길 것{it} · mo 돈 계산{n,rows} · fl 비행기와 숙소{rows} · im 사진{key} · hr 줄
    - 두 가지로 봄: 틀에 맞춰(위에서 아래로) / 자유 배치(PC 에서 끌어다 놓기, 조각마다 x·y·w). 내용은 같은 것이라 바꿔도 안 사라짐
    - 판정은 nh.js 의 PV(그날, 그 장소). 자동 배치: 판정이 좋은 날에, 가까운 곳끼리 */
-import * as TR from './trips.js?v=20261225102323';
-import { evalCell, show, num, colName } from './tp_calc.js?v=20261225102323';
-import { placePrac } from '../engine/wpack.js?v=20261225102323';
-import { shutOn } from '../engine/shut.js?v=20261225102323';
-import { drawQr } from './a7.js?v=20261225102323';
-import * as OC from './tp_ocr.js?v=20261225102323';
-import { PK, isU, pinSheet, cleanU } from './tp_pin.js?v=20261225102323';
-import * as OF from './tp_off.js?v=20261225102323';
-import { stack, near as nearPts } from './tapstack.js?v=20261225102323';
-import { sunTimes } from '../engine/astro.js?v=20261225102323';
+import * as TR from './trips.js?v=20261225105803';
+import { evalCell, show, num, colName } from './tp_calc.js?v=20261225105803';
+import { placePrac } from '../engine/wpack.js?v=20261225105803';
+import { shutOn } from '../engine/shut.js?v=20261225105803';
+import { drawQr } from './a7.js?v=20261225105803';
+import * as OC from './tp_ocr.js?v=20261225105803';
+import { PK, isU, pinSheet, cleanU } from './tp_pin.js?v=20261225105803';
+import * as OF from './tp_off.js?v=20261225105803';
+import { stack, near as nearPts } from './tapstack.js?v=20261225105803';
+import { sunTimes } from '../engine/astro.js?v=20261225105803';
 
 let A, E, I, t = null, dy = 0, MAPS = [], V = new Map(), snap = '';
 const $ = (s, r = A.ROOT) => r.querySelector(s), $$ = (s, r = A.ROOT) => [...r.querySelectorAll(s)];
@@ -258,8 +258,10 @@ async function maps(P, ok) {
   for (const e of box) {
     const M = new maplibregl.Map({ container: e, style: `https://tiles.openfreemap.org/styles/${A.isDark() ? 'dark' : 'positron'}`, attributionControl: { compact: true }, dragRotate: false, pitchWithRotate: false, cooperativeGestures: true, fadeDuration: 0, locale: { 'CooperativeGesturesHandler.MobileHelpText': TX('지도는 두 손가락으로 움직입니다'), 'CooperativeGesturesHandler.WindowsHelpText': TX('Ctrl을 누른 채 굴리면 커집니다'), 'CooperativeGesturesHandler.MacHelpText': TX('⌘를 누른 채 굴리면 커집니다') } }); MAPS.push(M);
     const pw = Math.min(e.clientWidth * .28, Math.max(56, ...L.map(p => nmOf(p).length * (/[가-힣ぁ-ん一-龥]/.test(nmOf(p)) ? 6.5 : 4) + 26))), b = new maplibregl.LngLatBounds(); L.forEach(p => b.extend([p.lon, p.lat])); M.fitBounds(b, { padding: { top: 62, bottom: 28, left: pw, right: pw }, duration: 0, maxZoom: 14 });
-    M.on('load', () => { try { for (const l of M.getStyle().layers) { if (l.type !== 'symbol') continue; if (!/place|city|town|suburb/.test(l.id)) M.setLayoutProperty(l.id, 'visibility', 'none'); else M.setLayoutProperty(l.id, 'text-field', ['coalesce', ['get', `name:${{ zh: 'zh-Hans' }[window.__lang] || window.__lang || 'ko'}`], ['get', 'name:en'], ['get', 'name']]); }
+    M.on('load', () => { try { for (const l of M.getStyle().layers) { if (l.type !== 'symbol') continue; if (!/place|city|town|suburb/.test(l.id)) M.setLayoutProperty(l.id, 'visibility', 'none'); else { if (A.isDark()) { M.setPaintProperty(l.id, 'text-color', '#d6d9dd'); M.setPaintProperty(l.id, 'text-halo-color', '#111'); } } if (l.type === 'symbol' && /place|city|town|suburb/.test(l.id)) M.setLayoutProperty(l.id, 'text-field', ['coalesce', ['get', `name:${{ zh: 'zh-Hans' }[window.__lang] || window.__lang || 'ko'}`], ['get', 'name:en'], ['get', 'name']]); }
       if (!A.isDark()) for (const l of M.getStyle().layers) if (l.type === 'fill' && /water/.test(l.id)) M.setPaintProperty(l.id, 'fill-color', '#cfdde6');
+      /* 산속은 빈 바탕에 선만 보이던 것(12-25 점검 34번): 높낮이 그림자를 글자 아래에 깖. 지형 자료는 AWS 공개 자료(Terrain Tiles)라 우리 서버 요청이 늘지 않음 */
+      try { M.addSource('dem', { type: 'raster-dem', tiles: ['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'], encoding: 'terrarium', tileSize: 256, maxzoom: 13, attribution: '<a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">Terrain Tiles</a>' }); M.addLayer({ id: 'hs', type: 'hillshade', source: 'dem', paint: A.isDark() ? { 'hillshade-exaggeration': .5, 'hillshade-shadow-color': '#000', 'hillshade-highlight-color': '#5b5e63', 'hillshade-accent-color': '#111' } : { 'hillshade-exaggeration': .45, 'hillshade-shadow-color': '#6d7278', 'hillshade-highlight-color': '#ffffff', 'hillshade-accent-color': '#8b9096' } }, M.getStyle().layers.find(l => l.type === 'symbol' || /water/.test(l.id) && l.type === 'fill')?.id); } catch { /* 그림자 없이 */ }
       e.querySelector('.maplibregl-compact-show')?.classList.replace('maplibregl-compact-show', 'x');
       if (dy && WAY.length > 1) { M.addSource('r', { type: 'geojson', data: { type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: WAY.map(p => [p.lon, p.lat]) } } }); M.addLayer({ id: 'r', type: 'line', source: 'r', paint: { 'line-color': A.isDark() ? '#fff' : '#17181a', 'line-width': 2, 'line-dasharray': [1.4, 1.6] } }); } } catch { /* */ } fit(); let n = 0; const PL = M.getStyle().layers.filter(l => l.type === 'symbol' && /place|city|town|suburb/.test(l.id)).map(l => l.id), wide9 = () => { const Q = L.map(p => M.project([p.lon, p.lat])); return Math.max(0, ...Q.flatMap(a => Q.map(b => Math.hypot(a.x - b.x, a.y - b.y)))); }, see = () => { if (n++ > 4 || M.getZoom() <= 10 || (L.length > 1 && wide9() < 170) || M.queryRenderedFeatures({ layers: PL }).some(f => { if (f.geometry.type !== 'Point' || !/city|town|village|suburb|quarter|borough/.test(f.properties.class || '')) return false; const q = M.project(f.geometry.coordinates), W = e.clientWidth, H = e.clientHeight; return q.x > W * .14 && q.x < W * .8 && q.y > H * .1 && q.y < H * .9 && L.every(p => { const k = M.project([p.lon, p.lat]); return Math.abs(k.x - q.x) > 70 || q.y - k.y > 16 || k.y - q.y > 62; }); })) return; M.jumpTo({ zoom: M.getZoom() - 1 }); M.once('idle', see); }; M.once('idle', see); });   // 산속처럼 마을 이름이 하나도 안 보이면 보일 때까지 조금씩 넓힘(12-24)
     const ST = stack(), K = L.map((p, i) => { const k = document.createElement('div'); k.className = p.u ? 'kp ku' : 'kp'; k.innerHTML = `<b>${p.u ? `<i>${I((PK[p.u.c] || PK['그밖'])[0])}</i>` : dy ? `<i>${WAY.indexOf(p) + 1}</i>` : ''}<u data-pin="${E(p.id)}" data-g="${sg(V.get(vk(p.id, dOf(t, dy)))) ?? ''}">${E(nmOf(p))}</u></b><s></s>`; k.onclick = () => { const at = z => { const q = M.project([z.lon, z.lat]); return { id: z.id, x: q.x, y: q.y }; }, me = at(p), o = ST.tap(me, [me, ...nearPts(L.filter(z => z !== p).map(at), me, 14)]), p2 = L.find(z => z.id === o.id); K.forEach((e2, j) => e2.classList.toggle('on', L[j] === p2)); fit(); const q = p2.u ? $(`.bk[data-i="${t.days[dy].b.findIndex(b => b.id === p2.id)}"]`) : $(`.bk a[href="${link(p2)}"]`); q?.scrollIntoView({ block: 'center', behavior: A.calm() ? 'auto' : 'smooth' }); }; new maplibregl.Marker({ element: k, anchor: 'bottom', offset: [0, 6] }).setLngLat([p.lon, p.lat]).addTo(M); return k; });

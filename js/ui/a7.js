@@ -1,10 +1,10 @@
 /* 7안(12-16 사용자 확정) 공유 부품: 지도 카드(home.js)와 자세히 보기(app.js)가 같은 마크업을 쓴다.
    정답 시안: reports/GONOGO 디자인 시안 3차/만져보기 묶음/a7 (a7.js · detail.js). 모양은 styles.css 맨 끝 '7안' 묶음(.a7 안쪽).
    판정 부품(DJI) · 날짜 7칸 · 15일 달력 · 판정 근거 두 줄 · 한눈에 칸 · 시간별 판 · 사진 넘기기 · 아래 바 · QR. */
-import { local, hhmm, agreement, farLabel } from '../engine/engine.js?v=20261225102323';
-import { dayWx, extDays } from '../engine/wx.js?v=20261225102323';
-import { skillInfo } from '../engine/skill.js?v=20261225102323';
-import { easyFeels, easyAction } from './easy.js?v=20261225102323';
+import { local, hhmm, agreement, farLabel } from '../engine/engine.js?v=20261225105803';
+import { dayWx, extDays } from '../engine/wx.js?v=20261225105803';
+import { skillInfo } from '../engine/skill.js?v=20261225105803';
+import { easyFeels, easyAction } from './easy.js?v=20261225105803';
 
 export const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 export const ic = (n, c) => `<i class="ph ph-${n}${c ? ` ${c}` : ''}" aria-hidden="true"></i>`;
@@ -46,7 +46,8 @@ const critOf = (it, a) => (it?.lim ? `${skillInfo(a.id).name} 기준 ${it.lim[1]
 /* 날짜 이름: 오늘(밤)·내일·12/18 */
 /* 시차로 그곳 날짜가 내 날짜와 다르면 '오늘·내일' 대신 날짜로(12-25 점검 31번: 위는 12월 25일, 아래 막대는 내일이던 것) */
 export const sameDay = days => { const d = new Date(), L = days[0]?.label; return !!L && L.d === d.getDate() && L.m === d.getMonth() + 1; };
-export const dayName = (days, k, night) => (!sameDay(days) ? `${days[k].label.m}/${days[k].label.d}` : k === 0 ? (night ? '오늘 밤' : '오늘') : k === 1 ? (night ? '내일 밤' : '내일') : `${days[k].label.m}/${days[k].label.d}`);
+const MDT = (m, d) => window.__md?.(m, d) || `${m}/${d}`;   // 스페인어는 '25 dic'
+export const dayName = (days, k, night) => (!sameDay(days) ? MDT(days[k].label.m, days[k].label.d) : k === 0 ? (night ? '오늘 밤' : '오늘') : k === 1 ? (night ? '내일 밤' : '내일') : MDT(days[k].label.m, days[k].label.d));
 export function whenText(days, data, h) {
   const L = local(h.ms, data.offset), k = days.findIndex(d => d.hours.some(x => x.ms === h.ms));
   const nm = k === 0 && sameDay(days) ? '오늘' : k === 1 && sameDay(days) ? '내일' : `${L.m}/${L.d}`;
@@ -273,6 +274,6 @@ export function pickList(a, data, days, di, night, lock = false) {
   const ext = extDays(data, new Set(days.map(d => d.label.key)));
   return `<div class="picklist" id="picklist" role="listbox" aria-label="날짜 고르기" hidden>${days.map((d, k) => { const w = dayWx(data, d.label.key), lv = d.best.level;
     return `<button type="button" class="pk${k === di ? ' sel' : ''}" role="option" data-day="${k}" aria-selected="${k === di}"><span class="pk-d num">${esc(dateLab(days, k, night))}</span>${w ? ic(w.icon) : '<span></span>'}<span class="pk-w ${lock ? '' : VC[lv]}">${esc(lock ? (w?.word || '') : goWord(lv))}</span><span class="pk-t num">${w ? `<b>${w.tmax}°</b> ${w.tmin}°` : ''}</span></button>`; }).join('')}
-    ${ext.length ? `<div class="pk-split">여기부터 날씨만</div>${ext.map(x => `<div class="pk wonly" aria-disabled="true"><span class="pk-d num">${x.label.m}/${x.label.d}(${x.label.wd})</span>${ic(x.icon)}<span class="pk-w">${esc(x.trend || x.word)}</span><span class="pk-t num"><b>${x.tmax}°</b> ${x.tmin}°</span></div>`).join('')}` : ''}</div>`;
+    ${ext.length ? `<div class="pk-split">여기부터 날씨만</div>${ext.map(x => `<div class="pk wonly" aria-disabled="true"><span class="pk-d num">${MDT(x.label.m, x.label.d)}(${x.label.wd})</span>${ic(x.icon)}<span class="pk-w">${esc(x.trend || x.word)}</span><span class="pk-t num"><b>${x.tmax}°</b> ${x.tmin}°</span></div>`).join('')}` : ''}</div>`;
 }
 export const dateText = (days, di, night) => dateLab(days, di, night);

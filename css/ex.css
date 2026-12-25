@@ -35,3 +35,4 @@
 .bq .rs .els .erw,.bq .es+.els .erw{border-top:1px solid var(--ln)}.bq .ct{padding-top:16px;gap:30px}.bq .ct a{font-size:18px}.bq .tl2{grid-template-columns:repeat(4,1fr);gap:0 34px}.bq .pg{grid-template-columns:repeat(6,1fr);gap:12px}.bq .pg button{height:210px}.bq .pg.ac button{height:130px}.bq .p2{display:grid;grid-template-columns:1fr 1fr;gap:0 56px}.bq .rs{padding:36px 0 0}.bq .rs h1{font-size:46px}.bq .tri{grid-template-rows:170px 170px;align-content:start}.bq .ebts .bt{flex:none;min-width:220px}.bq .ebts{justify-content:center}.bq .stick{bottom:0}.bq .qb{height:calc(100svh - 70px)}.bq .q,.bq .pr{left:50%;right:auto;width:680px;translate:-50% 0}.bq .q h1{font-size:36px}.bq .ar{display:grid;grid-template-columns:1fr 460px;align-items:center;gap:24px}.bq .ar>b{margin:0}}
 :lang(ja) .bq,:lang(zh) .bq{word-break:normal;line-break:strict}
 #ex-top .none{min-height:150px}
+.bq .why{display:block;margin-top:5px;font-size:14px;color:var(--sub);word-break:keep-all}

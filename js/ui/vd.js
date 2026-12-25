@@ -1,8 +1,8 @@
 // 장소 화면의 판정 자리(12-24 대표 확정: 시안 1 '판정이 주인공' + 판정 항목 쫘르륵 + 공휴일 + 문 닫기까지 남은 시간 + 옷차림)
 // 큰 사진 위 판정 → 왜 GO인가요(항목마다 값·기준·통과) → 몇 시에 갈까요 → 다른 날은 어떤가요. 판정 계산은 여기서 하지 않음(world_judge.js·engine 결과를 보여 주기만)
-import { esc, ic, goWord, showLv, fmtIt, limText, creditIn } from './a7.js?v=20261225102323';
-import { local } from '../engine/engine.js?v=20261225102323';
-import { loadT, noteFor } from './taste.js?v=20261225102323';
+import { esc, ic, goWord, showLv, fmtIt, limText, creditIn } from './a7.js?v=20261225105803';
+import { local } from '../engine/engine.js?v=20261225105803';
+import { loadT, noteFor } from './taste.js?v=20261225105803';
 const p2 = n => String(n).padStart(2, '0'), WD = '일월화수목금토';
 export const key10 = k => String(k).split('-').map(p2).join('-');
 const COL = ['go', 'go', 'cau', 'nog'], STI = ['check', 'check', 'warning', 'x'];
@@ -97,7 +97,7 @@ const same0 = days => { const d = new Date(), L = days[0].label; return L.d === 
 const dayWd = (days, k, night) => (!same0(days) ? '' : k === 0 ? (night ? '오늘 밤' : '오늘') : k === 1 ? (night ? '내일 밤' : '내일') : '');
 export function daysHtml({ a, data, days, di, night, lock, closed, H, extra = '' }) {
   return `<section class="a7s vday" id="dates" data-jump="dates"><div class="vh"><h2>날짜별 판정</h2></div>
-    <div class="vds">${days.slice(0, 10).map((d, k) => { const c = closed?.(d.label.key), l = showLv(a, data, d.best.level), hol = holOf(H, d.label.key), red = hol || d.label.wd === '일'; return `<button type="button" data-day="${k}" class="${k === di ? 'on' : ''}" aria-pressed="${k === di}"><small class="${red ? 'red' : ''}"><span>${dayWd(days, k, night) || `<span class="num">${d.label.m}/${d.label.d}</span>`}</span> <span>${d.label.wd}</span></small>${lock ? '<b class="vw off">-</b>' : c ? `<b class="vw off">${esc(c)}</b>` : `<b class="vw ${COL[l]}">${goWord(l)}</b>`}${hol ? '<em>공휴일</em>' : ''}</button>`; }).join('')}</div>
+    <div class="vds">${days.slice(0, 10).map((d, k) => { const c = closed?.(d.label.key), l = showLv(a, data, d.best.level), hol = holOf(H, d.label.key), red = hol || d.label.wd === '일'; return `<button type="button" data-day="${k}" class="${k === di ? 'on' : ''}" aria-pressed="${k === di}"><small class="${red ? 'red' : ''}"><span>${dayWd(days, k, night) || `<span class="num">${window.__md?.(d.label.m, d.label.d) || `${d.label.m}/${d.label.d}`}</span>`}</span> <span>${d.label.wd}</span></small>${lock ? '<b class="vw off">-</b>' : c ? `<b class="vw off">${esc(c)}</b>` : `<b class="vw ${COL[l]}">${goWord(l)}</b>`}${hol ? '<em>공휴일</em>' : ''}</button>`; }).join('')}</div>
     <p class="vky"><span><b>GO</b> 가도 좋은 날씨</span><span><b>주의</b> 조심해서 갈 날씨</span><span><b>NO-GO</b> 미루는 편이 나은 날씨</span></p>${extra}</section>`;
 }
 
@@ -138,6 +138,10 @@ export function sayOf({ rows, lv, a, data, h, facts = {}, off, lockMsg, next, in
   else if (!indoor && lv < 3 && best && !picked) { const H = ms => local(ms, data.offset).h, x = H(best.from), y = H(best.to) || 24; if (y !== x) two.push(`${x}시부터 ${y}시까지가 가장 좋습니다.`); }
   return two;
 }
+/* 축제 날짜 한 줄(12-25 묶음 4): 몇 년 날짜인지 적음 */
+export const festLine = (f, mon) => { if (!f) return ''; const d = ([m, x]) => `${m}월 ${x}일`; if (!f.from) return mon ? `<p class="vfd">축제는 보통 ${mon}에 열리고 날짜는 해마다 다릅니다</p>` : ''; const t = f.to ? `${d(f.from)}부터 ${f.to[0] === f.from[0] ? `${f.to[1]}일` : d(f.to)}까지` : d(f.from); return `<p class="vfd">${f.y ? `${f.y}년 축제 날짜는 ${t}입니다` : `축제는 해마다 ${t}입니다`}</p>`; };
+/* 태그(12-25 묶음 5): 제목 밑 한 줄, 누르면 그 태그가 붙은 곳이 다 나옴 */
+export const tagLine = tg => (tg?.length ? `<p class="vtag">${tg.map(t => `<a href="#/find/q%3D${encodeURIComponent(encodeURIComponent(t))}">${esc(t)}</a>`).join('')}</p>` : '');
 /* m: 사진, w: 판정 낱말, c: 색, s: 문장 배열 */
 const big = u => { const x = String(u).replace(/([?&]width=)(?:500|960|1280)\b/, '$11920').replace(/\/(?:500|960|1280)px-/, '/1920px-'); return x; };
 export function heroHtml({ m, name, sub, at, w, c, s, ask = '', acts = '', chips = '', hol = '', side = '' }) {   // side: 판정 바로 옆 '시즌은 3~5월입니다' · '휴무일 수 있음'(12-25 점검 27·28번)

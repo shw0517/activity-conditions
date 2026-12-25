@@ -221,6 +221,8 @@ export async function onRequestGet({ request, env, waitUntil }) {
     em ? extPoint(env, man.run, em, la, lo).catch(() => null) : null,
   ]);
   if (!s) return out({ error: 'outside', note: '이 지점은 아직 자료 범위 밖입니다' }, 404);
+  /* 12-25 점검 17번: 8일째부터 쓰는 자료에도 앞 7일과 같은 높이 보정(100m에 0.65도). 산속 마을에서 하루 만에 7도 떨어져 보이던 것 */
+  if (ext?.t && Math.abs(s.dz || 0) >= 50) ext.t = ext.t.map(x => (x == null ? null : Math.round(x + s.dz * 0.065)));
   if (kr) {
     const k = await kmaFor(env, ctx, url.origin, la, lo).catch(() => null);
     if (k) overlayKma(s, k, LIB);
