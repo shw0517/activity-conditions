@@ -1,5 +1,10 @@
 // 미리 넣은 장소. 좌표는 대략이다(지도에서 어림한 값). 나중에 사용자가 직접 고친다.
 // kinds: 이 장소에서 의미 있는 활동. 바다 자료가 필요한 활동은 sea:true 인 곳에서만 계산한다.
+import { OLD, oldOf } from './oldmap.js?v=20261226004729';
+// 새 장소(w…)와 합친 옛 장소(12-26, tools/old_merge.py): 목록에서는 빼고, 이름·규정·제한 안내만 새 장소 화면이 가져다 씀
+const OLDP = Object.create(null); let gotSpots; const spotsP = new Promise(r => { gotSpots = r; });
+export const newOf = id => OLD[id] || OLD[ALIAS[id]] || '';
+export const oldPlace = async wid => { const k = oldOf(wid); if (!k) return null; await Promise.race([spotsP, new Promise(r => setTimeout(r, 4000))]); return OLDP[k] || null; };
 export const PLACES = [
   { id: 'jeju-munseom', name: '제주 서귀포 문섬', region: '한국', area: '제주 서귀포', lat: 33.227, lon: 126.568, sea: true, acts: ['diving', 'fishing'] },
   { id: 'jeju-hwasun', name: '제주 화순 금모래', region: '한국', area: '제주 서귀포', lat: 33.236, lon: 126.334, sea: true, acts: ['diving', 'astrophoto', 'surf'] },
@@ -32,7 +37,7 @@ export async function loadSpots(ver) {
     // 근거 출처 종류(tools/classify_sources.py): official·guide·community·report·pending
     try { const sk = await (await fk).json(); for (const p of PLACES) if (sk[p.id]) p.srcKinds = [].concat(sk[p.id]); } catch { /* 없으면 표시 없이 */ }
     try { const sw = await (await fw).json(); for (const p of PLACES) if (sw[p.id] != null) p.seaward = sw[p.id]; } catch { /* 없으면 방향 보정 없이 */ }
-  } catch { /* 없으면 기본 장소만 */ }
+  } catch { /* 없으면 기본 장소만 */ } finally { for (let k = PLACES.length - 1; k >= 0; k--) if (OLD[PLACES[k].id]) OLDP[PLACES[k].id] = PLACES.splice(k, 1)[0]; gotSpots(); }
 }
 
 // 기본 장소와 겹쳐 합쳐진 장소의 id → 기본 장소 id (정적 페이지 /p/munseom/ 의 '지구본에서 보기' 링크가 열리게)
@@ -48,10 +53,10 @@ export function placeById(id) {
     return { id, name: nm?.name || '지도에서 고른 지점', area: nm?.area, region: `${ns}, ${ew}`, lat, lon, sea: undefined, custom: true };
   }
   const hit = PLACES.find(p => p.id === id) || (ALIAS[id] ? PLACES.find(p => p.id === ALIAS[id]) : null);
-  if (hit) return hit;
+  if (hit || OLDP[id] || OLDP[ALIAS[id]]) return hit || OLDP[id] || OLDP[ALIAS[id]];
   // 새 지도 장소(w…): 지도에서 연 적이 있으면 그 자료로(새로고침·뒤로 가기에도 자세히 보기가 열리게, 12-20)
   // 새 지도 장소는 사진도 다시 넣기(새로고침해도 자세히 보기에 사진, 12-20)
-  if (/^w[0-9a-f]{8}/.test(id || '')) { try { const w = JSON.parse(sessionStorage.getItem(`ac:wp:${id}`) || 'null'); if (w) { PLACES.push(w); try { const ph = JSON.parse(sessionStorage.getItem(`ac:wpm:${id}`) || 'null'); if (ph?.length) import('./ui/placemedia.js?v=20261225233526').then(m => m.addMedia(id, ph)).catch(() => {}); } catch { /* */ } return w; } } catch { /* */ } }
+  if (/^w[0-9a-f]{8}/.test(id || '')) { try { const w = JSON.parse(sessionStorage.getItem(`ac:wp:${id}`) || 'null'); if (w) { PLACES.push(w); try { const ph = JSON.parse(sessionStorage.getItem(`ac:wpm:${id}`) || 'null'); if (ph?.length) import('./ui/placemedia.js?v=20261226004729').then(m => m.addMedia(id, ph)).catch(() => {}); } catch { /* */ } return w; } } catch { /* */ } }
   return null;
 }
 // 새 지도 장소를 예전 장소 목록에 넣기(예전 카드·자세히 보기 화면을 그대로 쓰려고)

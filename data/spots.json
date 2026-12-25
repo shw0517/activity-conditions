@@ -15518,7 +15518,7 @@
   "status": {
    "type": "restricted",
    "since": "2019",
-   "reason": "자연보호구역, 다이빙·드론은 환경청 허가 필수",
+   "reason": "자연보호구역이라 다이빙과 드론은 환경청 허가를 받아야 합니다.",
    "src": "https://ea.gov.om/en/knowledge-center/nature-reserves/daymanyiat-islands-nature-reserve"
   },
   "note": "무스카트 앞 9개 섬 보호구역, 22곳 이상 다이빙 포인트",
@@ -18217,7 +18217,7 @@
   "status": {
    "type": "restricted",
    "since": "1986",
-   "reason": "A구역은 전면 보호(지정 센터 통한 방문)",
+   "reason": "A구역은 전면 보호 구역이라 지정된 다이빙 센터를 통해서만 들어갈 수 있습니다.",
    "src": "https://mase.gov.it/sites/default/files/dm_12_11_1986_amp_ustica.pdf"
   },
   "note": "이탈리아 최초 해양보호구역, 수중 탐방로",
@@ -18262,7 +18262,7 @@
   "status": {
    "type": "restricted",
    "since": "",
-   "reason": "해양보호구역, 다이빙은 허가제",
+   "reason": "해양보호구역이라 다이빙은 허가를 받아야 합니다.",
    "src": "https://www.mapa.gob.es/es/pesca/temas/proteccion-recursos-pesqueros/reservas-marinas-de-espana/la-restinga/informacion-de-interes"
   },
   "note": "라 레스팅가 부두 방문자센터, 센터 여럿",
@@ -19150,7 +19150,7 @@
   "status": {
    "type": "restricted",
    "since": "2024",
-   "reason": "Via dell'Amore 예약·유료, 일부 구간 닫힘(2026 기사끼리 구간 상충)",
+   "reason": "해안 길 가운데 사랑의 길(Via dell'Amore)은 예약제 유료 구간이고, 일부 구간은 닫혀 있습니다. 출발 전에 공식 안내에서 열린 구간을 확인하십시오.",
    "src": "https://it.euronews.com/2024/07/27/cinque-terre-riapre-la-via-dellamore-ecco-quanto-costa-e-come-prenotare"
   },
   "note": "5개 마을 연결 12km, 일부 구간 닫힘(자료 상충)",
@@ -21422,7 +21422,7 @@
   "status": {
    "type": "restricted",
    "since": "2027-04-22(시행 예정)",
-   "reason": "김녕포구(동김녕항)가 어항구역으로 보도됨. 세기알 구간이 포함되는지는 확인 못 함",
+   "reason": "김녕포구가 2027년 4월부터 어항구역으로 바뀔 예정입니다. 세기알해변까지 포함되는지는 출발 전에 확인하십시오.",
    "src": "https://www.jejusori.net/news/articleView.html?idxno=507396"
   },
   "note": "김녕 바로 옆 포구형 해변, 빨간 등대 아래쪽이 깊어 물고기·시야가 낫다는 후기",
@@ -23979,7 +23979,7 @@
   "status": {
    "type": "restricted",
    "since": "2022-05",
-   "reason": "외지 방문객은 주립공원 사전 예약(입장·주차) 필수",
+   "reason": "하와이 주민이 아니면 주립공원 입장과 주차를 미리 예약해야 합니다.",
    "src": "https://www.gohawaii.com/islands/oahu/regions/honolulu/leahi-diamond-head"
   },
   "note": "왕복 1.6마일·고도차 약 560ft, 와이키키 근처 짧은 분화구 등산. 한낮 더위·노출 주의. 2026년 폭풍 후 일부 날짜 폐쇄·환불 공지가 있었으니 예약 사이트 확인.",
@@ -27210,7 +27210,7 @@
   "status": {
    "type": "restricted",
    "since": "미상",
-   "reason": "USS New York은 항만 순찰대 사전 허가 필요, Oryoku Maru는 SBMA가 다이빙 전면 폐쇄(전쟁 묘역, 2026년 미군 유해 수습 작업 보도)",
+   "reason": "뉴욕함은 항만 순찰대의 사전 허가를 받아야 하고, 오료쿠마루는 전쟁 묘역이라 다이빙이 전면 금지되어 있습니다.",
    "src": "https://philippinedives.com/dive-guide/subic-bay/"
   },
   "note": "전 미군기지 수빅 만의 2차대전·미해군 난파선군(USS New York 110m급). 한국인 거주·방문 많은 지역. 폐쇄·허가 규정은 최신 확인 필요.",

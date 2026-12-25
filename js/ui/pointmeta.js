@@ -61,18 +61,18 @@ export function metaPills(p) {
   return out.length ? `<span class="mps">${out.join('')}</span>` : '';
 }
 
-const since = s => { if (!s) return ''; const [y, m] = String(s).split('-'); return m ? `${y}년 ${+m}월부터` : `${y}년부터`; };
+const since = s => { if (!/^\d{4}/.test(s || '')) return ''; const [y, m] = String(s).split('-'); return m ? `${y}년 ${+m}월부터` : `${y}년부터`; };
 // 금지·폐업 같은 상태 안내(판정 자리 위에 따로 띄운다)
 // 상태 안내 글 조각: 상태 띠(statusBanner)와 상세 판정 띠(12-15 P2, app.js topBlock)가 같은 글을 쓴다
 export const LOCK_MSG = '지금은 할 수 없는 곳이라 판정하지 않습니다. 아래 날씨 값은 참고로만 보십시오.';
 export function statusParts(st) {
   if (!st?.type) return null;
-  return { type: st.type, title: st.lock || STATUS[st.type] || '확인 필요', since: since(st.since), reason: st.reason || '', src: st.src || '',   // lock: 장소마다 고정 문구(하니파루 '스쿠버 금지 · 스노클링만')
+  return { type: st.type, title: st.lock || (st.type === 'restricted' ? '이용 제한' : STATUS[st.type]) || '확인 필요', since: since(st.since), reason: st.reason || '', src: st.src || '',   // lock: 장소마다 고정 문구(하니파루 '스쿠버 금지 · 스노클링만')
     msg: st.type === 'restricted' ? '허가·예약이 필요한 곳입니다. 판정은 날씨만 본 값입니다.' : LOCK_MSG };
 }
 export function statusBanner(st) {
   const x = statusParts(st); if (!x) return '';
-  return `<div class="st-banner" data-type="${esc(x.type)}" role="note"><i class="ph ph-${x.type === 'restricted' ? 'warning' : 'prohibit'}" aria-hidden="true"></i><div><b>${x.title}${x.since ? ` · ${x.since}` : ''}</b><span>${esc(x.reason)}</span><small>${x.msg}${x.src ? ` <a href="${esc(x.src)}" target="_blank" rel="noopener">출처</a>` : ''}</small></div></div>`;
+  return `<div class="st-banner" data-type="${esc(x.type)}" role="note"><i class="ph ph-${x.type === 'restricted' ? 'warning' : 'prohibit'}" aria-hidden="true"></i><div><b><bdi>${x.title}</bdi>${x.since ? ` · <bdi>${x.since}</bdi>` : ''}</b><span>${esc(x.reason)}</span><small><bdi>${x.msg}</bdi>${x.src ? ` <a href="${esc(x.src)}" target="_blank" rel="noopener">출처</a>` : ''}</small></div></div>`;
 }
 
 // 일대 포인트의 원(지도용 GeoJSON 다각형)
