@@ -19,7 +19,8 @@ export async function climOf(id, act) {
   const key = await climKey(id);
   if (key.startsWith('z-')) {   // 지역 기록: 종목마다 반달 24칸이 a[종목].b 에 있음
     const z = await zoneClim(key); if (!z) return null;
-    const mk = await modeKey(id); if (mk && z.a?.[mk]?.b) return { bins: z.a[mk].b, fail: z.a[mk].fail, m: z.m, wave: false, src: z.src, zone: 1, ak: mk };
+    const mk = await modeKey(id); if (mk === 'snow' && z.a?.[mk]?.b && Math.max(...z.a[mk].b.map(x => x ?? 0)) <= 10) return null;   // 평지 기록이 산 위 눈을 대신 못 함(world_judge.js lowland 와 같은 규칙)
+    if (mk && z.a?.[mk]?.b) return { bins: z.a[mk].b, fail: z.a[mk].fail, m: z.m, wave: false, src: z.src, zone: 1, ak: mk };
     for (const k of [act.id, ...(act.matchActs || [])]) if (z.a?.[k]?.b) return { bins: z.a[k].b, fail: z.a[k].fail, m: z.m, wave: false, src: z.src, zone: 1 };
     const s = z.a?.sightsee; return s?.b ? { bins: s.b, fail: s.fail, m: z.m, wave: false, src: z.src, zone: 1, base: 1 } : null;   // 체험처럼 따로 기록이 없는 종목은 야외 구경 기록(목록 판정과 같음, 12-24)
   }

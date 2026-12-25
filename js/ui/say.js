@@ -84,6 +84,8 @@ function good(sub, x, o) {
   if ((sub === 'stars' || sub === 'aurora') && x.c <= 35) return [`구름이 ${n0(x.c)}%로 적어 하늘이 잘 보입니다.`, '하늘이 맑습니다'];
   if ((sub === 'sunset' || sub === 'sunrise') && x.cl <= 40) return [`낮은 구름이 ${n0(x.cl)}%로 적어 해가 잘 보입니다.`, '해가 잘 보입니다'];
   if (COLD.has(sub) && at <= 5) return [`체감 온도가 ${deg(at)}이니 방한에 대비하시기 바랍니다.`, at <= -15 ? '춥지만 즐기기 좋은 날씨입니다' : '즐기기 좋은 날씨입니다'];
+  if (late?.past) return [`${wetW === '눈' ? '눈이' : '비가'} 그쳤지만 길이 젖어 있을 수 있으니 조심하시기 바랍니다.`, `${wetW === '눈' ? '눈이' : '비가'} 그쳤습니다`];
+  if (late?.now) return wetW === '눈' ? ['지금 눈이 내리고 있으니 미끄러운 길을 조심하시기 바랍니다.', '지금 눈이 옵니다'] : ['지금 비가 내리고 있으니 우산을 준비하시기 바랍니다.', '지금 비가 옵니다'];
   if (late) return wetW === '눈' ? [`${late.hr}시부터 눈이 올 수 있으니 그 전에 다녀오시기 바랍니다.`, `${late.hr}시부터 눈이 옵니다`] : [`${late.hr}시부터 비가 올 수 있으니 그 전에 다녀오시기 바랍니다.`, `${late.hr}시부터 비가 옵니다`];
   if (SEA.has(sub) && x.wave != null) return x.wave <= .5 ? [`파도가 ${n1(x.wave)}m로 잔잔합니다.`, '바다가 잔잔합니다'] : [`파도가 ${n1(x.wave)}m로 세지 않습니다.`, '파도가 세지 않습니다'];
   if (o.part) return [`${o.part[0]}시부터 ${o.part[1]}시까지가 가장 좋습니다.`, `${o.part[0]}시부터 ${o.part[1]}시까지 좋습니다`];
@@ -99,5 +101,5 @@ export function tell({ sub, lv, x, rs, today, part, late, fresh, rise, dusk }) {
   const key = fresh && /^(freedive|snorkel|scuba)$/.test(sub) ? 'fresh' : sub === 'sunset' && rise ? 'sunrise' : sub, lead = LEAD[key] || LEAD.outdoor_etc;
   const L = lv >= 2 ? rs.filter(r => r && r.lv >= 2).sort((a, b) => Math.min(b.lv, 3) - Math.min(a.lv, 3) || PRI.indexOf(a.c) - PRI.indexOf(b.c)) : [];
   const [say, list] = lv >= 2 ? bad(sub, L[0] ? { ...L[0], lv, dusk } : { lv, k: '', c: '' }, x) : good(key, x, { part, late });
-  return { lead, say: today && !/^\d|^(비 걱정|최근|시즌|운해|파도 자료|해가 지지|아직|한낮)/.test(say) ? `오늘은 ${say}` : say, list };
+  return { lead, say: today && !/^\d|^(지금|비가 그쳤|눈이 그쳤|비 걱정|최근|시즌|운해|파도 자료|해가 지지|아직|한낮)/.test(say) ? `오늘은 ${say}` : say, list };
 }
