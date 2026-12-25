@@ -17,7 +17,7 @@ export const pointId = (lat, lon) => `pt:${lat.toFixed(4)},${lon.toFixed(4)}`;
 // 주의: 좌표 일부는 OpenStreetMap(ODbL, 동일조건) 출처다. 상업 전환 전에 다른 출처로 바꾼다.
 export async function loadSpots(ver) {
   try {
-    const [fs, fm, fk, fw] = ['spots', 'placemeta', 'srckind', 'seaward'].map(n => { const q = fetch(`data/${n}.json?v=${ver}`); q.catch(() => {}); return q; });   // 12-25: 하나씩 줄 서서 받던 것을 나란히
+    const [fs, fm, fk, fw] = ['spots', 'placemeta', 'srckind', 'seaward'].map(n => { const q = fetch(`data/${n}.json?v=${ver}`, /^#?\/?$/.test(location.hash) && !window.__placePath?.() ? { priority: "low" } : undefined); q.catch(() => {}); return q; });   // 12-25: 하나씩 줄 서서 받던 것을 나란히
     const r = await fs; if (!r.ok) return;
     const list = await r.json(), have = new Set(PLACES.map(p => p.id));
     // 기본 장소의 실제 활동·규정(출처 확인, data/placemeta.json). 근거 있는 활동이 없으면 목록에서 뺀다.
@@ -51,7 +51,7 @@ export function placeById(id) {
   if (hit) return hit;
   // 새 지도 장소(w…): 지도에서 연 적이 있으면 그 자료로(새로고침·뒤로 가기에도 자세히 보기가 열리게, 12-20)
   // 새 지도 장소는 사진도 다시 넣기(새로고침해도 자세히 보기에 사진, 12-20)
-  if (/^w[0-9a-f]{8}/.test(id || '')) { try { const w = JSON.parse(sessionStorage.getItem(`ac:wp:${id}`) || 'null'); if (w) { PLACES.push(w); try { const ph = JSON.parse(sessionStorage.getItem(`ac:wpm:${id}`) || 'null'); if (ph?.length) import('./ui/placemedia.js?v=20261225112257').then(m => m.addMedia(id, ph)).catch(() => {}); } catch { /* */ } return w; } } catch { /* */ } }
+  if (/^w[0-9a-f]{8}/.test(id || '')) { try { const w = JSON.parse(sessionStorage.getItem(`ac:wp:${id}`) || 'null'); if (w) { PLACES.push(w); try { const ph = JSON.parse(sessionStorage.getItem(`ac:wpm:${id}`) || 'null'); if (ph?.length) import('./ui/placemedia.js?v=20261225114554').then(m => m.addMedia(id, ph)).catch(() => {}); } catch { /* */ } return w; } } catch { /* */ } }
   return null;
 }
 // 새 지도 장소를 예전 장소 목록에 넣기(예전 카드·자세히 보기 화면을 그대로 쓰려고)

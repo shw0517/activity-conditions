@@ -1,11 +1,11 @@
 // 공유 카드(12-23): 길쭉한 비행기 탑승권 모양 1080×1920(12-23 대표 "짜리몽땅하다"). 장소 사진 + 이름 + 7일 판정 + QR(찍으면 그 장소가 열림). 저장하거나 카톡·인스타·스레드로 바로 공유.
 // 캔버스 글은 번역 층이 못 바꾸므로 window.__tr 로 직접 번역한다.
-import { fetchConditions } from '../sources/index.js?v=20261225112257';
-import { derive, buildDays } from '../engine/engine.js?v=20261225112257';
-import { activityById } from '../activities/index.js?v=20261225112257';
-import { dayWx } from '../engine/wx.js?v=20261225112257';
-import { mediaOf } from './placemedia.js?v=20261225112257';
-import { loadQr } from './a7.js?v=20261225112257';
+import { fetchConditions } from '../sources/index.js?v=20261225114554';
+import { derive, buildDays } from '../engine/engine.js?v=20261225114554';
+import { activityById } from '../activities/index.js?v=20261225114554';
+import { dayWx } from '../engine/wx.js?v=20261225114554';
+import { mediaOf } from './placemedia.js?v=20261225114554';
+import { loadQr } from './a7.js?v=20261225114554';
 
 const ICON = { sun: 'sun', part: 'cloud-sun', cloud: 'cloud', fog: 'cloud-fog', rain: 'cloud-rain', snow: 'cloud-snow', storm: 'cloud-lightning' };
 const COL = { go: '#2B9A57', cau: '#F2A51A', no: '#D8453C', off: '#9aa0a6' };

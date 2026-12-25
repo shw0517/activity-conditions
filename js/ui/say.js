@@ -31,7 +31,7 @@ function bad(sub, r, x) {
   const no = r.lv >= 3, k = r.k, c = r.c, W = WATER.has(sub);
   if (c === 'storm') return ['천둥과 번개가 예보되어 실내에 머무르시기 바랍니다.', '천둥과 번개가 예보됐습니다'];
   if (c === 'ice') return ['길이 얼어 미끄러울 수 있으니 조심하시기 바랍니다.', '길이 얼 수 있습니다'];
-  if (c === 'dark') return ['해가 지지 않아 어두운 시간이 없습니다.', '어두운 시간이 없습니다'];
+  if (c === 'dark') return arguments[1]?.dusk ? ['아직 하늘이 밝은 시간입니다.', '아직 하늘이 밝은 시간입니다'] : ['해가 지지 않아 어두운 시간이 없습니다.', '어두운 시간이 없습니다'];
   if (c === 'season') return ['시즌이 지났거나 아직 이른 때입니다.', '시즌이 아닌 때입니다'];
   if (c === 'time') return ['한낮에는 동물이 쉬어 잘 안 보일 수 있습니다.', '한낮에는 동물이 쉽니다'];
   if (c === 'moon') return sub === 'aurora' ? ['달이 밝아 오로라가 흐리게 보일 수 있습니다.', '달이 밝습니다'] : ['달이 밝아 희미한 별은 잘 안 보일 수 있습니다.', '달이 밝습니다'];
@@ -95,9 +95,9 @@ function good(sub, x, o) {
 }
 const PRI = ['storm', 'nowave', 'dark', 'season', 'ice', 'wave', 'lowwave', 'weak', 'flood', 'snow', 'rain', 'cur', 'view', 'vis', 'low', 'cloud', 'wind', 'haze', 'unst', 'period', 'heat', 'cold', 'water', 'melt', 'dry', 'moon', 'time', 'dew'];
 /* sub 종류 · lv 단계 · x 대표 시간의 값 · rs 그 시간의 항목들 · today 오늘인지 · part [시작, 끝] · late 나중에 비나 눈이 시작하는 시간 */
-export function tell({ sub, lv, x, rs, today, part, late, fresh, rise }) {
+export function tell({ sub, lv, x, rs, today, part, late, fresh, rise, dusk }) {
   const key = fresh && /^(freedive|snorkel|scuba)$/.test(sub) ? 'fresh' : sub === 'sunset' && rise ? 'sunrise' : sub, lead = LEAD[key] || LEAD.outdoor_etc;
   const L = lv >= 2 ? rs.filter(r => r && r.lv >= 2).sort((a, b) => Math.min(b.lv, 3) - Math.min(a.lv, 3) || PRI.indexOf(a.c) - PRI.indexOf(b.c)) : [];
-  const [say, list] = lv >= 2 ? bad(sub, L[0] ? { ...L[0], lv } : { lv, k: '', c: '' }, x) : good(key, x, { part, late });
-  return { lead, say: today && !/^\d|^(비 걱정|최근|시즌|운해|파도 자료|해가 지지|한낮)/.test(say) ? `오늘은 ${say}` : say, list };
+  const [say, list] = lv >= 2 ? bad(sub, L[0] ? { ...L[0], lv, dusk } : { lv, k: '', c: '' }, x) : good(key, x, { part, late });
+  return { lead, say: today && !/^\d|^(비 걱정|최근|시즌|운해|파도 자료|해가 지지|아직|한낮)/.test(say) ? `오늘은 ${say}` : say, list };
 }

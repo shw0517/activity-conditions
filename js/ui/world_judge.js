@@ -1,8 +1,8 @@
-import { shutOn, seasonHard } from '../engine/shut.js?v=20261225112257';
-import { derive, evaluateHour, local, setWorldDays } from '../engine/engine.js?v=20261225112257';
-import { activityById } from '../activities/index.js?v=20261225112257';
-import { SUB_ACT } from '../activities/scenic.js?v=20261225112257';
-import { tell, INDOOR, COLD } from './say.js?v=20261225112257';
+import { shutOn, seasonHard } from '../engine/shut.js?v=20261225114554';
+import { derive, evaluateHour, local, setWorldDays } from '../engine/engine.js?v=20261225114554';
+import { activityById } from '../activities/index.js?v=20261225114554';
+import { SUB_ACT } from '../activities/scenic.js?v=20261225114554';
+import { tell, INDOOR, COLD } from './say.js?v=20261225114554';
 // 새 지도 장소 판정(12-20 대표 '되는 대로 적용해서 보여 줘'): GONOGO 서버 예보(16일, 12-21부터) + 판정 기준표(reports/GONOGO 구경·활동 판정 기준표 (2026-12-20))
 // 2차(12-21): 세부 종류마다 자기 기준. 숫자 기준은 아래 SPEC, 출처는 기준표 md 의 '2차 판정 코드 기준' 절.
 //  - 예전 11종목(프리다이빙·스쿠버·서핑·별 사진·등산·캠핑·낚시·패러·스카이다이빙·경비행기)은 site/js/activities/ 의 관문 판정을 그대로 돌린다(engine.js evaluateHour).
@@ -16,6 +16,7 @@ const _get = u => fetch(u).then(r => (r.ok ? r.json() : {})).catch(() => ({}));
 /* 조건 꼬리표(12-25, tools/mode_build.py): 추워야·바람이 있어야·파도가 볼거리·밤에 보는 곳은 보통 기준으로 재면 거꾸로 나와서 따로 잼. MODE_ON 을 false 로 하면 옛 기준으로 돌아감 */
 const MODE_ON = true; let _M = {};
 let _Jp; const rules = () => _J ? Promise.resolve(_J) : (_Jp ||= Promise.all([_get('/data/world/index/judge.json'), MODE_ON ? _get('/data/nh/mode.json') : {}]).then(([x, m]) => { _M = m || {}; return (_J = x); }));   // 한 번만 받음(12-23)
+export const warmRules = () => { rules(); };   // 창문을 고르는 동안 기준표를 미리(12-25)
 const ETC = { water_etc: 'outdoor_etc', sky_etc: 'outdoor_etc', land_etc: 'outdoor_etc', scene_etc: 'outdoor_etc', sight_etc: 'outdoor_etc', sightsee: 'outdoor_etc' };
 const subOf = p => _M[p.id] || ETC[p.a] || p.a || 'outdoor_etc';
 
@@ -88,7 +89,7 @@ const _fk = new Map();
 function forecast(lat, lon, sea = false, id = '', zk = '') {   // id·zk(나라~지역이나 도시 열쇠): 미리 계산해 둔 땅 높이를 찾는 데 씀(12-23)
   const k0 = `${id || zk || `${lat.toFixed(4)},${lon.toFixed(4)}`}${sea ? 's' : 'l'}`;
   if (!_fk.has(k0)) _fk.set(k0, (async () => {
-    const { fetchConditions, elevOf } = await import('../sources/gonogo.js?v=20261225112257');
+    const { fetchConditions, elevOf } = await import('../sources/gonogo.js?v=20261225114554');
     const elev = await elevOf({ id, zk, lat, lon }), k = `${lat.toFixed(2)},${lon.toFixed(2)},${sea ? 's' : 'l'},${elev == null ? '' : Math.round(elev / 100)}`;
     if (!_fc.has(k)) _fc.set(k, (async () => {
       const w = await fetchConditions({ id, lat, lon, sea, elev, custom: true, world: true });   // custom: 등록 장소 id 로 먼저 묻지 않고 바로 지점으로
@@ -465,7 +466,7 @@ async function judgeIndoor(p, dateStr) {
 // 지난 5년 기록 판정(평년): data/clim/z-<zid>.json(tools/clim_zone.py) 의 종목별 반달 24칸 '갈 만했던 날 %'.
 // 기록만으로는 위험을 못 알아서 '불가'는 내지 않는다(대표 결정 ②: 불가는 진짜 위험할 때만).
 const _zc = new Map();
-const zoneClim = zid => { if (!_zc.has(zid)) _zc.set(zid, import('../engine/wpack.js?v=20261225112257').then(m => m.zoneClimRec(zid))); return _zc.get(zid); };   // 나라 묶음(tools/pack_world.py)
+const zoneClim = zid => { if (!_zc.has(zid)) _zc.set(zid, import('../engine/wpack.js?v=20261225114554').then(m => m.zoneClimRec(zid))); return _zc.get(zid); };   // 나라 묶음(tools/pack_world.py)
 const climMode = k => (['ski', 'icefest', 'snowview', 'snowact'].includes(k) ? 'snow' : k === 'kite' ? 'kite' : '');
 const climAct = async (p, z) => { await rules(); const k = climMode(subOf(p)); return k && z?.a?.[k] ? k : ''; };   // 12-25: 추워야·바람이 있어야 하는 곳
 export async function binsOf(p, zid) { const z = zid && await zoneClim(zid), mk = await climAct(p, z); if (mk) return z.a[mk].b; const a0 = SUB_ACT[p.a] || 'sightsee', act = a0 === 'indoor' && !isIndoor(p) ? 'sightsee' : a0; return (z?.a?.[act] || z?.a?.sightsee)?.b || null; }   // 비교 화면(12-24)
@@ -526,11 +527,12 @@ export function isIndoor(p) {
 /* 해설(12-25): 장소 화면도 목록도 이 함수 하나로. e = evOld·evSpec 결과, h = 장소 화면에서 고른 시간 하나면 그 칸 */
 function sayDay(p, dateStr, sub, fc, e, r, one) {
   if (p._one) return null;   // 단계만 쓰는 미리 계산
-  const L = one ? [one] : e.ev.slice(e.run.s, e.run.e + 1), rep = L.find(z => z.lv === Math.max(...L.map(y => y.lv))) || L[0]; if (!rep) return null;
+  const dk = z => z.rs.some(q => q && q.c === 'dark' && q.lv >= 2), dusk = !e.ev.every(dk);   // 밤새 안 어두운 것(백야)과 초저녁이라 아직 밝은 것을 가름(12-25 브로모)
+  let L = one ? [one] : e.ev.slice(e.run.s, e.run.e + 1); if (!one && dusk && L.some(dk)) { const q = L.filter(z => !dk(z)); L = q.length ? q : e.ev.filter(z => !dk(z)); } const rep = L.find(z => z.lv === Math.max(...L.map(y => y.lv))) || L[0]; if (!rep) return null;
   const rs = [...rep.rs, ...(e.add || []), ...(e.noWave ? [R(2, 'wave', '파고 자료 없음', 'nowave')] : [])], all = e.ev, lv = one ? Math.max(rep.lv, e.floor || 0) : r, last = L[L.length - 1].x;
   const today = !one && dateStr === loc10(Date.now() + (fc.offset || 0) * 1000), night = all.length && all[0].x.d !== all[all.length - 1].x.d;
   const wetAt = night || one ? null : hoursOf(fc, dateStr, last.hr + 1, 24, p).find(z => z.mm >= .3 || z.pp >= 70), part = !one && L.length < all.length * .7 && all.some((z, k) => (k < e.run.s || k > e.run.e) && z.lv > lv) ? [L[0].x.hr, (last.hr + 1) % 24 || 24] : null;
-  return tell({ sub, lv, x: rep.x, rs, today, part, late: wetAt, fresh: isFresh(p) });
+  return tell({ sub, lv, x: rep.x, rs, today, part, late: wetAt, fresh: isFresh(p), dusk });
 }
 export async function judgePlace(p0, dateStr = tripDate(), zid = p0.zid) {
   const p = { ...p0 }, r = await judge1(p, dateStr, zid), f = p._f;
