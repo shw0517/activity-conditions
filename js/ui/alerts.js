@@ -2,11 +2,11 @@
 // - 오른쪽 위 종(모든 화면에 고정) → 오른쪽에서 덮는 알림 창: 받은 알림 · 걸어 둔 곳(지금 7일 판정 줄) · 주말 브리핑
 // - 장소의 종 단추 → 알림 설정 창: 받을 판정(여러 개) · 기간(예보 7일 / 달력) · 요일 · 받는 방식
 // - 받는 시간·주말 브리핑은 사람마다 하나(알림 창에서)
-import { me, myAlerts, enablePush, pushState, isIOS, standalone } from './account.js?v=20261224222814';
-import { skillOf } from '../engine/skill.js?v=20261224222814';
-import { getTrip } from '../engine/climate.js?v=20261224222814';
-import { placeById } from '../places.js?v=20261224222814';
-import { activityById } from '../activities/index.js?v=20261224222814';
+import { me, myAlerts, enablePush, pushState, isIOS, standalone } from './account.js?v=20261225102323';
+import { skillOf } from '../engine/skill.js?v=20261225102323';
+import { getTrip } from '../engine/climate.js?v=20261225102323';
+import { placeById } from '../places.js?v=20261225102323';
+import { activityById } from '../activities/index.js?v=20261225102323';
 
 const T = s => (window.__tr || (x => x))(s);
 const ico = n => `<i class="ph ph-${n}" aria-hidden="true"></i>`;
@@ -29,7 +29,7 @@ const lvOf = a => (a.lv ? String(a.lv).split(',').map(Number) : (+a.lvl === 0 ? 
 const isW = id => /^w[0-9a-f]{8}$/.test(id), WN = new Map();
 const nameOf = id => (n => n && (window.__tr?.(n, false) || n))(placeById(id)?.name) || WN.get(id) || (isW(id) ? '…' : id);
 // 다른 기기에서 건 새 장소는 이름을 받아 와서 채움
-const fillNames = box => box.querySelectorAll('[data-nm]').forEach(async e => { const id = e.dataset.nm; if (e.textContent !== '…') return; try { const [N, M] = await Promise.all([import('./nh.js?v=20261224222814'), import('./map.js?v=20261224222814')]), p = await N.placeOf(id); if (p) { const n = M.worldToOld(p, '', '').place.name; WN.set(id, n); e.textContent = n; } } catch { /* 그대로 */ } });
+const fillNames = box => box.querySelectorAll('[data-nm]').forEach(async e => { const id = e.dataset.nm; if (e.textContent !== '…') return; try { const [N, M] = await Promise.all([import('./nh.js?v=20261225102323'), import('./map.js?v=20261225102323')]), p = await N.placeOf(id); if (p) { const n = M.worldToOld(p, '', '').place.name; WN.set(id, n); e.textContent = n; } } catch { /* 그대로 */ } });
 const hrefOf = a => (isW(a.place) ? `#/w/${a.place}` : `#/detail/${encodeURIComponent(a.place)}/${a.act}`);
 const actShort = id => activityById(id)?.short || id;
 const hh = h => `${String(h).padStart(2, '0')}시`;
@@ -216,7 +216,7 @@ export async function openSheet(p, act, a = null, pre = null) {
   const th = document.documentElement.dataset.theme, dk = th ? th === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches, w = document.createElement('div'); w.className = `nhov nh al-new${dk ? ' dk' : ''}`;
   const name = (window.__tr?.(p.name || '', false) || p.name || nameOf(p.id) || '').replace(/\s*\(.*?\)/g, '');
   w.innerHTML = `<div class="sheet" role="dialog" aria-modal="true" aria-label="${T('알림 받기')}"><div class="hd"><h2>${T('판정이 바뀌면 알려 드립니다')}</h2><button type="button" data-x aria-label="${T('닫기')}">${ico('x')}</button></div>
-    <p class="sub sm aln-c">${T('이런 알림이 폰으로 옵니다')}</p><div class="aln-demo" aria-hidden="true"><img src="/img/brand/icon-192.png" alt=""><span><b data-noi18n>${esc(name)}</b><span data-demo></span></span><small>GONOGO</small></div>
+    <p class="sub sm aln-c">${T('이런 알림이 폰으로 옵니다')}</p><div class="aln-demo" aria-hidden="true"><img src="/img/brand/icon-192.png" alt=""><span><b data-noi18n>${esc(name)}</b><span data-demo></span></span><small>GONOGO</small></div>${m.user ? '' : `<p class="sub sm aln-c">${T('구글 로그인 한 번이면 받을 수 있습니다')}</p>`}
     ${acts.length > 1 ? `<h3>${T('무엇을 하러 가시나요')}</h3><div class="aln-ch">${acts.map(x => `<button type="button" data-act="${x}">${esc(T(actShort(x)))}</button>`).join('')}</div>` : ''}
     <h3>${T('언제 가시나요')}</h3><div class="seg"><button type="button" data-any="">${T('날짜 고르기')}</button><button type="button" data-any="1">${T('아직 안 정했습니다')}</button></div>
     <div data-cal></div><p class="sub sm" data-wn></p>

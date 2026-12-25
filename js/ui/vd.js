@@ -1,8 +1,8 @@
 // 장소 화면의 판정 자리(12-24 대표 확정: 시안 1 '판정이 주인공' + 판정 항목 쫘르륵 + 공휴일 + 문 닫기까지 남은 시간 + 옷차림)
 // 큰 사진 위 판정 → 왜 GO인가요(항목마다 값·기준·통과) → 몇 시에 갈까요 → 다른 날은 어떤가요. 판정 계산은 여기서 하지 않음(world_judge.js·engine 결과를 보여 주기만)
-import { esc, ic, goWord, showLv, fmtIt, limText, creditIn } from './a7.js?v=20261224222814';
-import { local } from '../engine/engine.js?v=20261224222814';
-import { loadT, noteFor } from './taste.js?v=20261224222814';
+import { esc, ic, goWord, showLv, fmtIt, limText, creditIn } from './a7.js?v=20261225102323';
+import { local } from '../engine/engine.js?v=20261225102323';
+import { loadT, noteFor } from './taste.js?v=20261225102323';
 const p2 = n => String(n).padStart(2, '0'), WD = '일월화수목금토';
 export const key10 = k => String(k).split('-').map(p2).join('-');
 const COL = ['go', 'go', 'cau', 'nog'], STI = ['check', 'check', 'warning', 'x'];
@@ -117,11 +117,14 @@ export function dayAt(days, k, night, hr = null) {   // '오늘은' · '내일 1
   return LNG() === 'ko' ? `${d.m}월 ${d.d}일 ${d.wd}요일${hr == null ? '은' : ` ${hr}시에는`}` : `${dfmt(d)}${hr == null ? '' : ` ${p2(hr)}:00`}`;
 }
 export const dayName2 = (days, k, night) => dayWd(days, k, night) || (LNG() === 'ko' ? `${days[k].label.m}월 ${days[k].label.d}일` : dfmt(days[k].label));
-export function sayOf({ rows, lv, a, data, h, facts = {}, off, lockMsg, next, indoor, picked, best }) {   // 쉬운 말 두 문장
+export function sayOf({ rows, lv, a, data, h, facts = {}, off, lockMsg, next, indoor, picked, best, tell }) {   // 쉬운 말 두 문장
   const v = data.v || {}, t = v.feels?.[h.i] ?? v.temp?.[h.i], two = [];
   if (lockMsg) return [lockMsg]; const nx = next ? `다음 GO는 ${next}입니다.` : '';
   if (off) return [`${off}.`, nx].filter(Boolean);
   if (facts.closed && lv < 3) return ['오늘 운영은 이미 끝났습니다.', nx].filter(Boolean);
+  if (tell?.lead && !indoor) {   // 12-25 대표 확정: 첫 문장은 어떤 곳인지, 둘째 문장은 그날 날씨와 대비할 것(ui/say.js, 목록과 같은 해설)
+    const L = [tell.lead, tell.say]; if (facts.left) L.push(`문 닫기까지 ${span(facts.left)} 남아 서둘러야 합니다.`); else if (lv === 3) L.push(nx || '예보가 나온 날 중에는 다음 GO가 없습니다.'); return L.filter(Boolean);
+  }
   if (indoor) two.push('실내라 날씨와 상관없이 갈 수 있습니다.');
   else if (lv < 2) {
     const wet = (v.pop?.[h.i] || 0) >= 30 || (v.rain?.[h.i] || 0) > 0, calm = (v.wind?.[h.i] ?? 9) < 4.5, saw = v.pop?.[h.i] != null || v.rain?.[h.i] != null;
@@ -137,11 +140,11 @@ export function sayOf({ rows, lv, a, data, h, facts = {}, off, lockMsg, next, in
 }
 /* m: 사진, w: 판정 낱말, c: 색, s: 문장 배열 */
 const big = u => { const x = String(u).replace(/([?&]width=)(?:500|960|1280)\b/, '$11920').replace(/\/(?:500|960|1280)px-/, '/1920px-'); return x; };
-export function heroHtml({ m, name, sub, at, w, c, s, ask = '', acts = '', chips = '', hol = '' }) {
+export function heroHtml({ m, name, sub, at, w, c, s, ask = '', acts = '', chips = '', hol = '', side = '' }) {   // side: 판정 바로 옆 '시즌은 3~5월입니다' · '휴무일 수 있음'(12-25 점검 27·28번)
   const ph = m?.photos || [], n = ph.length, long = w.length > 5 ? ' s3' : w.length > 3 ? ' s2' : '';
   return `<section class="vhero${n ? '' : ' nop'}" id="verdict" data-jump="verdict" ${n ? 'data-pm' : ''}>${n ? `<div class="slides" data-slides>${ph.map((x, i) => `<button type="button" class="slide" data-pi="${i}" aria-label="${esc(x.caption || '사진')} 크게 보기"><img src="${esc(i ? x.url : big(x.url))}" data-o="${esc(x.url)}" onerror="if(this.src!==this.dataset.o)this.src=this.dataset.o" alt="${esc(x.caption || '')}" draggable="false"${i ? ' loading="lazy"' : ` fetchpriority="high" onload="if(innerWidth>1099&&this.naturalWidth<820)this.closest('.vhero').classList.add('sm')"`}${x.focus ? ` style="object-position:${esc(x.focus)}"` : ''}></button>`).join('')}</div>` : ''}
     ${n > 1 ? `<span class="cnt-pill num" data-cnt aria-label="사진 순서">1/${n}</span>` : ''}
-    <div class="vt d-title"><h2 data-noi18n>${esc(name)}</h2><p class="vat"><span>${esc(at)}</span>${hol ? ` <em>${esc(hol)}</em>` : ''}</p><p class="vgo ${c}${long}"${w === 'GO' || w === 'NO-GO' ? ' data-noi18n' : ''}><span>${esc(w)}</span></p><div class="vsay">${s.map(x => `<p>${x}</p>`).join('')}</div></div>
+    <div class="vt d-title"><h2 data-noi18n>${esc(name)}</h2><p class="vat"><span>${esc(at)}</span>${hol ? ` <em>${esc(hol)}</em>` : ''}</p><div class="vgr"><p class="vgo ${c}${long}"${w === 'GO' || w === 'NO-GO' ? ' data-noi18n' : ''}><span>${esc(w)}</span></p>${side ? `<b class="vsd">${side}</b>` : ''}</div><div class="vsay">${s.map(x => `<p>${x}</p>`).join('')}</div></div>
     ${n > 1 ? `<div class="vth">${ph.slice(1, 4).map((x, i) => `<button type="button" data-pi="${i + 1}" aria-label="${esc(x.caption || '사진')} 크게 보기"><img src="${esc(x.url)}" alt="" loading="lazy" draggable="false">${i === 2 && n > 4 ? `<b class="num">+${n - 4}</b>` : ''}</button>`).join('')}</div>` : ''}
     ${n ? `<span class="ph-cr" data-credit>${creditIn(ph[0])}</span>` : ''}</section>
     <div class="vmeta"><p>${sub}</p>${acts}</div>${chips}${ask}`;

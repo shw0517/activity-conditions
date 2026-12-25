@@ -12,6 +12,7 @@ import webpush from 'web-push';
 
 const SITE = process.env.SITE || 'https://gonogo.kr';
 const { CRON_SECRET, VAPID_PUBLIC, VAPID_PRIVATE } = process.env;
+const RULE = '1225';   // 판정 기준 판(12-25 활동마다 기준을 나눔). 기준을 바꾸면 이 값도 바꾼다: 첫날은 '날씨가 바뀐 것'이 아니라 '기준이 바뀐 것'이라 바뀜 알림을 보내지 않고 새 판정만 기억해 둔다
 const DRY = process.env.DRY === '1';   // 1이면 보내지도 기록하지도 않고 글만 찍는다(시험용)
 if (!CRON_SECRET || !VAPID_PUBLIC || !VAPID_PRIVATE) { console.log('비밀값이 없어 알림을 건너뜁니다'); process.exit(0); }
 webpush.setVapidDetails(`${SITE}/`, VAPID_PUBLIC, VAPID_PRIVATE);
@@ -125,21 +126,23 @@ for (const u of due) {
       const win = r.days.filter(d => inWin(d) && (a.days !== 'weekend' || [0, 6].includes(wdOf(d.key))));
       const lv = lvOf(a), M = win.filter(d => lv.includes(d.level));
       let S = {}; try { S = JSON.parse(a.state || '{}') || {}; } catch { /* */ }
+      const rebase = Object.keys(S).length > 0 && S._r !== RULE; delete S._r;
       for (const k of Object.keys(S)) if (dayOf(k) < t0) delete S[k];
       const parts = [];
-      if (a.mode === 'chg') {   // 12-23: 바뀔 때마다(좋아져도 나빠져도). 처음 예보에 들어온 날은 첫 판정을 묶어서 한 번
+      if (rebase && !['all', 'daily'].includes(a.mode)) { /* 기준이 바뀐 첫날: 조용히 새로 기억 */ }
+      else if (a.mode === 'chg') {   // 12-23: 바뀔 때마다(좋아져도 나빠져도). 처음 예보에 들어온 날은 첫 판정을 묶어서 한 번
         const D = win.filter(d => d.level != null), first = D.filter(d => S[d.key] == null);
         for (const d of D) { const was = S[d.key]; if (was != null && cls(was) !== cls(d.level)) parts.push(L.moved(dname(L, d.key, today), L.lv[+was], L.lv[d.level])); }
         const g = []; for (const d of first) { const l = g[g.length - 1]; if (l && cls(l[0].level) === cls(d.level) && dayOf(d.key) - dayOf(l[l.length - 1].key) === 864e5) l.push(d); else g.push([d]); }
         g.forEach(run => parts.push(runText(L, a, run, today, r.offset)));
       } else if (a.mode === 'all') {   // 매일 그날 판정(좋든 나쁘든): 고른 날마다 판정 한 줄, 어제 알린 것과 달라졌으면 그것도
-        for (const d of win) { if (d.level == null && !d.off) continue; const was = S[d.key]; parts.push(`${dname(L, d.key, today)} ${wordOf(L, a, d)}${was != null && cls(was) !== cls(d.level) ? ` (${L.was(L.lv[+was])})` : ''}`); }
+        for (const d of win) { if (d.level == null && !d.off) continue; const was = S[d.key]; parts.push(`${dname(L, d.key, today)} ${wordOf(L, a, d)}${was != null && !rebase && cls(was) !== cls(d.level) ? ` (${L.was(L.lv[+was])})` : ''}`); }
       } else if (a.mode === 'daily') { runsOf(M).forEach(run => parts.push(runText(L, a, run, today, r.offset))); }
       else {
         for (const run of runsOf(M)) if (!run.some(d => d.key in S)) parts.push(runText(L, a, run, today, r.offset));   // 이미 알린 구간에 이어 붙은 날은 조용히
         for (const k of Object.keys(S)) { if (M.some(d => d.key === k)) continue; const d = win.find(x => x.key === k); if (d && (d.level != null || d.off)) parts.push(L.became(dname(L, k, today), wordOf(L, a, d))); }
       }
-      const next = {}; for (const d of (['all', 'chg'].includes(a.mode) ? win.filter(x => x.level != null) : M)) next[d.key] = d.level;
+      const next = {}; for (const d of (['all', 'chg'].includes(a.mode) ? win.filter(x => x.level != null) : M)) next[d.key] = d.level; next._r = RULE;
       if (!parts.length) { upd.push({ id: a.id, state: next }); continue; }
       const body = parts.slice(0, 4).join(' · ') + (parts.length > 4 ? ' …' : '');
       const url = urlOf(a);

@@ -157,6 +157,7 @@ async function placePage(env, req, id) {
   const loc = await getJSON(env, req, `/data/world/index/loc/${id.slice(1, 3)}.json`);
   const at = loc?.[id];
   if (!at) return null;
+  if (at[3]) return placePage(env, req, at[3]);   // 합쳐서 없어진 옛 주소(12-25) → 남은 곳. canonical 도 남은 곳
   const [cc, zid, no] = at;
   const [list, zones, storyCC, countries, KN, prCC, pre] = await Promise.all([
     getJSON(env, req, `/data/world/pt/${cc}/${zid}.json`),

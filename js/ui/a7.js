@@ -1,10 +1,10 @@
 /* 7안(12-16 사용자 확정) 공유 부품: 지도 카드(home.js)와 자세히 보기(app.js)가 같은 마크업을 쓴다.
    정답 시안: reports/GONOGO 디자인 시안 3차/만져보기 묶음/a7 (a7.js · detail.js). 모양은 styles.css 맨 끝 '7안' 묶음(.a7 안쪽).
    판정 부품(DJI) · 날짜 7칸 · 15일 달력 · 판정 근거 두 줄 · 한눈에 칸 · 시간별 판 · 사진 넘기기 · 아래 바 · QR. */
-import { local, hhmm, agreement, farLabel } from '../engine/engine.js?v=20261224222814';
-import { dayWx, extDays } from '../engine/wx.js?v=20261224222814';
-import { skillInfo } from '../engine/skill.js?v=20261224222814';
-import { easyFeels, easyAction } from './easy.js?v=20261224222814';
+import { local, hhmm, agreement, farLabel } from '../engine/engine.js?v=20261225102323';
+import { dayWx, extDays } from '../engine/wx.js?v=20261225102323';
+import { skillInfo } from '../engine/skill.js?v=20261225102323';
+import { easyFeels, easyAction } from './easy.js?v=20261225102323';
 
 export const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 export const ic = (n, c) => `<i class="ph ph-${n}${c ? ` ${c}` : ''}" aria-hidden="true"></i>`;
@@ -44,16 +44,18 @@ export function limText(it, a) {
 const critOf = (it, a) => (it?.lim ? `${skillInfo(a.id).name} 기준 ${it.lim[1]}${it.unit || ''}` : '');
 
 /* 날짜 이름: 오늘(밤)·내일·12/18 */
-export const dayName = (days, k, night) => (k === 0 ? (night ? '오늘 밤' : '오늘') : k === 1 ? (night ? '내일 밤' : '내일') : `${days[k].label.m}/${days[k].label.d}`);
+/* 시차로 그곳 날짜가 내 날짜와 다르면 '오늘·내일' 대신 날짜로(12-25 점검 31번: 위는 12월 25일, 아래 막대는 내일이던 것) */
+export const sameDay = days => { const d = new Date(), L = days[0]?.label; return !!L && L.d === d.getDate() && L.m === d.getMonth() + 1; };
+export const dayName = (days, k, night) => (!sameDay(days) ? `${days[k].label.m}/${days[k].label.d}` : k === 0 ? (night ? '오늘 밤' : '오늘') : k === 1 ? (night ? '내일 밤' : '내일') : `${days[k].label.m}/${days[k].label.d}`);
 export function whenText(days, data, h) {
   const L = local(h.ms, data.offset), k = days.findIndex(d => d.hours.some(x => x.ms === h.ms));
-  const nm = k === 0 ? '오늘' : k === 1 ? '내일' : `${L.m}/${L.d}`;
+  const nm = k === 0 && sameDay(days) ? '오늘' : k === 1 && sameDay(days) ? '내일' : `${L.m}/${L.d}`;
   /* 12-17(피드백 '같은 날 판정이 위와 날짜 칸이 다름'): 지금 시각 칸이면 '지금'으로. 날짜 칸은 그날 가장 좋은 시간이라 달력 밑에 따로 적음 */
   const lc = data.offset != null && Math.abs(data.offset + new Date().getTimezoneOffset() * 60) >= 1800 ? '현지 ' : '';   // 12-22 피클 26: 나와 시간대가 다른 곳이면 '현지'
   if (Date.now() >= h.ms && Date.now() < h.ms + 36e5) return `지금 ${lc}${String(L.h).padStart(2, '0')}:00 기준`;
   return `${nm} ${lc}${String(L.h).padStart(2, '0')}:00 기준`;
 }
-const dateLab = (days, di, night) => { const L = days[di].label; return `${di <= 1 ? `${dayName(days, di, night)} · ` : ''}${L.m}/${L.d}(${L.wd})`; };
+const dateLab = (days, di, night) => { const L = days[di].label; return `${di <= 1 && sameDay(days) ? `${dayName(days, di, night)} · ` : ''}${L.m}/${L.d}(${L.wd})`; };
 
 /* ---------- 판정 부품 (DJI): 단계 띠 + 기준 · 낱말 28 + 기준 시각 · 이유 값 · 날씨 다섯 칸 ---------- */
 export function verdictCore({ a, data, days, di, h, weatherOnly = false, skillSeg = '', lock = '', band = '' }) {

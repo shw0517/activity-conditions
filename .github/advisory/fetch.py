@@ -24,7 +24,9 @@ for p in json.load(open(os.path.join(SITE, "data", "spots.json"))):
     r = p.get("region"); iso = REG_OV.get(r) or NM["ko"].get(r)
     if r and iso: REG[r] = iso
 EXTRA = "UA RU BY PS IR IQ SY AF YE LB SD SS LY ML NE BF SO MM VE HT SA KP PK ET CD CF NG".split()
-CC = sorted(set(REG.values()) | set(EXTRA))
+try: WORLD = {z[1] for z in json.load(open(os.path.join(SITE, "data", "nh", "idx.json")))["z"]}   # 12-25: 새 장소 4만 곳의 나라 전부(전에는 옛 장소 나라만 받아 이란·캄보디아 등에 경보가 안 떴음)
+except Exception: WORLD = set()
+CC = sorted(set(REG.values()) | set(EXTRA) | WORLD)
 
 # 일본 외무성 나라 번호(국제전화 번호 기반). 받은 뒤 일본어 이름을 찍어 사람이 맞는지 본다
 JPC = {"AE": "0971", "AR": "0054", "AU": "0061", "BO": "0591", "BQ": "0599", "BR": "0055", "BS": "1242", "BZ": "0501", "CA": "9001", "CH": "0041",
@@ -188,13 +190,16 @@ def kr_items(key, path, n=300):
     return items if isinstance(items, list) else [items] if items else []
 
 
+KR_TXT = {}   # 한국 경보의 지역 이름(12-25): {ISO: [[단계, 지역 글, 유형]]}
 def lv_kr(key):
     if not key: return {}
     items = kr_items(key, "TravelAlarmService2/getTravelAlarmList2")
     if not items: print("  한국 외교부: 자료 없음(공공데이터포털에서 '외교부_국가·지역별 여행경보' 활용신청 필요)", file=sys.stderr); return {}
     out = {}
+    KR_TXT.clear()
     for it in items:
         iso = it.get("country_iso_alp2"); lv = int(it.get("alarm_lvl") or 0)
+        if iso and lv >= 3: KR_TXT.setdefault(iso, []).append([float(lv), (it.get("remark") or "").strip(), it.get("region_ty") or ""])
         if not iso or not lv: continue
         o = out.setdefault(iso, {"lv": 0, "part": 0, "url": "https://www.0404.go.kr/", "t": ""})
         if lv > o["lv"]: o["lv"] = lv
@@ -218,6 +223,7 @@ def sp_kr(key):
         if it.get("forbidden_region_ty") or it.get("forbidden_rcmnd_remark"):
             print("  특보 목록에 '즉시대피' 칸이 찬 나라(코드 확인 필요):", iso, file=sys.stderr)
         if not iso or not (ty or rm): continue
+        KR_TXT.setdefault(iso, []).append([2.5, rm, ty])
         whole = ty.replace(" ", "") in ("전지역", "전체") or rm.replace(" ", "") in ("전지역", "전체")
         out[iso] = 0 if whole else 1
     return out
@@ -349,6 +355,21 @@ def main():
             G[g]["_n"] = n
     out = {"updated": time.strftime("%Y-%m-%d"), "gov": {k: v.pop("_n", None) or len(v) for k, v in G.items()}, "r": REG, "c": {},
            "sp": {k: v for k, v in sorted(sp.items()) if k in CC}, "adj": {k: v for k, v in sorted(adj.items()) if k in CC}}   # sp: 한국 특별여행주의보(1=일부 지역) · adj: 한국 외교부가 최근 30일 안에 단계를 바꾼 날
+    # 어느 지역의 경보인지(12-25): 사람이 짝지은 표 zones_kr.json. 외교부 글이 바뀌면(지문이 다르면) 표를 쓰지 않는다 → 화면은 나라 전체에 띠를 띄움(안전한 쪽)
+    if kr:
+        import hashlib, html
+        try: ZT = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "zones_kr.json")))
+        except Exception: ZT = {}
+        out["kz"], out["kt"] = {}, {}
+        for iso, L in KR_TXT.items():
+            if iso not in CC or not any(t[2] not in ("전체", "전 지역") for t in L): continue
+            L = sorted(L, key=lambda x: -x[0]); out["kt"][iso] = [[a, html.unescape(b)[:220]] for a, b, _ in L if b]
+            z = ZT.get(iso); h = hashlib.md5(json.dumps([[a, b] for a, b, _ in L], ensure_ascii=False).encode()).hexdigest()[:8]
+            if z and z.get("h") == h: out["kz"][iso] = {k: v for k, v in z.items() if k != "h"}
+            else: print("  한국 경보 지역 글이 표와 다름(zones_kr.json 다시 볼 것):", iso, h, file=sys.stderr)
+    else:
+        for k in ("kz", "kt"):
+            if prev.get(k): out[k] = prev[k]
     for iso in CC:
         row = {g: [v[iso]["lv"], v[iso]["part"], v[iso]["url"]] + ([v[iso]["x"]] if v[iso].get("x") else []) for g, v in G.items() if iso in v and iso != g}   # 4번째 = 단계 대신 보일 말(adv 독일 본문 만류, jsk 일본 도항 자제 요청)
         if row: out["c"][iso] = row

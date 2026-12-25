@@ -19,3 +19,8 @@ const HARD = new Set(['mountain', 'hike', 'climb', 'glacier', 'ski', 'flower', '
 const PASS = /고개|고갯길|패스\b|\bpass\b|빙하|스키|단풍|벚꽃|설경|눈꽃|상고대|개화|축제|festival|glacier/i;
 export const seasonHard = (a, n = '') => HARD.has(a) || PASS.test(n);
 export const inSeason = (m, mo) => { const s = (m || []).map(Number).filter(x => x >= 1 && x <= 12); return !s.length || s.length > 9 ? 0 : s.includes(mo) ? 0 : s.some(x => (x - mo + 12) % 12 === 1 || (mo - x + 12) % 12 === 1) ? 1 : 2; };   // 0 안(또는 모름) · 1 앞뒤 한 달 · 2 밖
+
+/* 대부분 문을 닫는 큰 명절(12-25 점검 27번): 표를 사고 들어가는 곳은 GO 옆에 '휴무일 수 있음'. 판정은 그대로. 자료 = data/nh/bigday.json (tools/bigday.py) */
+let BIG = null, _big; export const loadBig = () => (_big ||= fetch('/data/nh/bigday.json').then(r => (r.ok ? r.json() : null)).then(j => { BIG = j?.d || null; }).catch(() => {}));
+const TICKET = new Set(['museum', 'castle', 'zoo', 'spring', 'culture', 'ruin', 'cave', 'boat', 'whale', 'landmark']);
+export const mayShut = (a, cc, key, prac) => !!(BIG && (a === 'indoor' || TICKET.has(a)) && BIG[String(key || '').slice(0, 10)]?.includes(cc) && !/연중무휴|상시|24시간/.test(`${prac?.h || ''} ${prac?.off || ''}`));
