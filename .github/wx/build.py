@@ -170,8 +170,11 @@ def main():
         sources["icon"] = {"runs": [run_str(s[0]) for s in segs]}
         S.drive(R, segs, S.icon_worker(CTi), coarse_factory, 6, "ICON", None)
 
-    th = [threading.Thread(target=job, args=(n, f)) for n, f in
-          (("ecmwf_ifs_0p1", j_ec01), ("ecmwf_ifs025", j_ec025), ("ecmwf_ens", j_ens), ("gfs", j_gfs), ("icon", j_icon))]
+    # 12-25: 다섯을 한꺼번에 돌리면 메모리가 모자라 러너가 끊김(12-24 22시 UTC부터 네 번 연속) → 제일 큰 0.1° 하나와, 나머지 넷은 차례로
+    def lane(jobs):
+        for n, f in jobs: job(n, f)
+    th = [threading.Thread(target=lane, args=(L,)) for L in
+          ([("ecmwf_ifs_0p1", j_ec01)], [("ecmwf_ifs025", j_ec025), ("ecmwf_ens", j_ens), ("gfs", j_gfs), ("icon", j_icon)])]
     for t in th: t.start()
     for t in th: t.join()
     if "ecmwf_ifs_0p1" in errors:
