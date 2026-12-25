@@ -355,3 +355,5 @@ body.nm-on{overflow:hidden}body.nm-on footer,body.nm-on #app>footer{display:none
 .vfd{margin:0 0 6px;font-size:14px;line-height:1.5;color:var(--fg-2);word-break:keep-all}
 /* 스페인어 주의(Con precaución)는 길어서 폰에서 잘렸음(12-25) */
 @media (max-width:760px){:lang(es) .vhero .vgo.cau:not(.off){font-size:min(13.4vw,58px);white-space:nowrap}}
+/* 12-25: 폰 지도 아래 한 줄이 왼쪽 여백 없이 붙던 것 */
+@media (max-width:899px){.nmp p.sub.sm:has(+.nmg){padding:0 var(--p,22px)}}

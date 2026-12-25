@@ -17,10 +17,11 @@ export const pointId = (lat, lon) => `pt:${lat.toFixed(4)},${lon.toFixed(4)}`;
 // 주의: 좌표 일부는 OpenStreetMap(ODbL, 동일조건) 출처다. 상업 전환 전에 다른 출처로 바꾼다.
 export async function loadSpots(ver) {
   try {
-    const r = await fetch(`data/spots.json?v=${ver}`); if (!r.ok) return;
+    const [fs, fm, fk, fw] = ['spots', 'placemeta', 'srckind', 'seaward'].map(n => { const q = fetch(`data/${n}.json?v=${ver}`); q.catch(() => {}); return q; });   // 12-25: 하나씩 줄 서서 받던 것을 나란히
+    const r = await fs; if (!r.ok) return;
     const list = await r.json(), have = new Set(PLACES.map(p => p.id));
     // 기본 장소의 실제 활동·규정(출처 확인, data/placemeta.json). 근거 있는 활동이 없으면 목록에서 뺀다.
-    try { const m = await (await fetch(`data/placemeta.json?v=${ver}`)).json();
+    try { const m = await (await fm).json();
       for (let k = PLACES.length - 1; k >= 0; k--) { const pm = m[PLACES[k].id]; if (!pm) continue;
         if (pm.hidden) { PLACES.splice(k, 1); continue; } Object.assign(PLACES[k], { acts: pm.acts, actsSrc: pm.acts_src, rules: pm.rules }); } } catch { /* 없으면 그대로 */ }
     // 기본 장소와 1km 안에 겹치면 건너뛴다(같은 곳 중복 방지)
@@ -29,8 +30,8 @@ export async function loadSpots(ver) {
     for (const x of list) if (!x.hidden && !have.has(x.id) && !near(x)) PLACES.push({ id: x.id, name: x.name, region: x.region, area: x.area, lat: x.lat, lon: x.lon, sea: !!x.sea, acts: x.acts, note: x.note, src: x.src, rules: x.rules, actsSrc: x.acts_src, aliases: x.aliases, kind: x.kind, radius_km: x.radius_km, tier: x.tier, tierSrc: x.tier_src, status: x.status, approx: x.approx, ...(x.nogo != null ? { nogo: x.nogo } : {}), ...(x.nogo_kind ? { nogoKind: x.nogo_kind, hook: x.hook, alt: x.alt } : {}) });
     // 해안에서 바다 쪽 방향(tools/seaward.py): 바람이 바다에서 부는지 육지에서 부는지 가르는 데 쓴다
     // 근거 출처 종류(tools/classify_sources.py): official·guide·community·report·pending
-    try { const sk = await (await fetch(`data/srckind.json?v=${ver}`)).json(); for (const p of PLACES) if (sk[p.id]) p.srcKinds = [].concat(sk[p.id]); } catch { /* 없으면 표시 없이 */ }
-    try { const sw = await (await fetch(`data/seaward.json?v=${ver}`)).json(); for (const p of PLACES) if (sw[p.id] != null) p.seaward = sw[p.id]; } catch { /* 없으면 방향 보정 없이 */ }
+    try { const sk = await (await fk).json(); for (const p of PLACES) if (sk[p.id]) p.srcKinds = [].concat(sk[p.id]); } catch { /* 없으면 표시 없이 */ }
+    try { const sw = await (await fw).json(); for (const p of PLACES) if (sw[p.id] != null) p.seaward = sw[p.id]; } catch { /* 없으면 방향 보정 없이 */ }
   } catch { /* 없으면 기본 장소만 */ }
 }
 
@@ -50,7 +51,7 @@ export function placeById(id) {
   if (hit) return hit;
   // 새 지도 장소(w…): 지도에서 연 적이 있으면 그 자료로(새로고침·뒤로 가기에도 자세히 보기가 열리게, 12-20)
   // 새 지도 장소는 사진도 다시 넣기(새로고침해도 자세히 보기에 사진, 12-20)
-  if (/^w[0-9a-f]{8}/.test(id || '')) { try { const w = JSON.parse(sessionStorage.getItem(`ac:wp:${id}`) || 'null'); if (w) { PLACES.push(w); try { const ph = JSON.parse(sessionStorage.getItem(`ac:wpm:${id}`) || 'null'); if (ph?.length) import('./ui/placemedia.js?v=20261225105803').then(m => m.addMedia(id, ph)).catch(() => {}); } catch { /* */ } return w; } } catch { /* */ } }
+  if (/^w[0-9a-f]{8}/.test(id || '')) { try { const w = JSON.parse(sessionStorage.getItem(`ac:wp:${id}`) || 'null'); if (w) { PLACES.push(w); try { const ph = JSON.parse(sessionStorage.getItem(`ac:wpm:${id}`) || 'null'); if (ph?.length) import('./ui/placemedia.js?v=20261225112257').then(m => m.addMedia(id, ph)).catch(() => {}); } catch { /* */ } return w; } } catch { /* */ } }
   return null;
 }
 // 새 지도 장소를 예전 장소 목록에 넣기(예전 카드·자세히 보기 화면을 그대로 쓰려고)

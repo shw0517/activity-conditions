@@ -11,10 +11,15 @@ const ZC = {};
 const zoneClim = k => (ZC[k] ||= import(`./wpack.js?v=${V}`).then(m => m.zoneClimRec(String(k).replace(/^z-/, ''))));   // 나라 묶음(tools/pack_world.py, 12-21)
 // 기록 한 건: 지역(z-…)은 묶음에서, 예전 장소는 장소마다 파일
 export const climRec = async key => (String(key).startsWith('z-') ? zoneClim(key) : fetch(`/data/clim/${encodeURIComponent(key)}.json?v=${V}`).then(r => (r.ok ? r.json() : null)).catch(() => null));
+// 추워야 하는 곳·바람이 있어야 하는 곳은 5년 기록도 그 기준으로 따로 계산한 것을 씀(12-25, tools/clim_mode.py): 스키장·얼음 축제·눈 풍경·눈 활동 → snow, 카이트서핑 → kite
+const SNOW = new Set(['ski', 'icefest', 'snowview', 'snowact']); let MD = null;
+export const climMode = k => (SNOW.has(k) ? 'snow' : k === 'kite' ? 'kite' : '');
+const modeKey = async id => { const M = await (MD ||= fetch(`/data/nh/mode.json?v=${V}`).then(r => (r.ok ? r.json() : {})).catch(() => ({}))); return climMode(M[id] || (await import(`../places.js?v=${V}`)).placeById?.(id)?.a0); };
 export async function climOf(id, act) {
   const key = await climKey(id);
   if (key.startsWith('z-')) {   // 지역 기록: 종목마다 반달 24칸이 a[종목].b 에 있음
     const z = await zoneClim(key); if (!z) return null;
+    const mk = await modeKey(id); if (mk && z.a?.[mk]?.b) return { bins: z.a[mk].b, fail: z.a[mk].fail, m: z.m, wave: false, src: z.src, zone: 1, ak: mk };
     for (const k of [act.id, ...(act.matchActs || [])]) if (z.a?.[k]?.b) return { bins: z.a[k].b, fail: z.a[k].fail, m: z.m, wave: false, src: z.src, zone: 1 };
     const s = z.a?.sightsee; return s?.b ? { bins: s.b, fail: s.fail, m: z.m, wave: false, src: z.src, zone: 1, base: 1 } : null;   // 체험처럼 따로 기록이 없는 종목은 야외 구경 기록(목록 판정과 같음, 12-24)
   }
@@ -96,7 +101,7 @@ export function wireSeason(root, c, id) {
 }
 
 /* 장소 화면 '언제 가면 좋은가요'(12-24 대표 '한 포인트 들어가면 달별 %가 안 나와'): 여행지 화면과 같은 달별 막대 + 누른 달 설명 */
-const WHYM = { rain: '비가 많이 오는 날이 잦습니다', wind: '바람이 센 날이 많습니다', gust: '돌풍이 부는 날이 많습니다', wave: '파도가 높은 날이 많습니다', cloud: '구름이 많은 날이 많습니다', heat: '한낮 기온이 35°C를 넘는 날이 많습니다', cold: '한낮에도 몹시 추운 날이 많습니다' };
+const WHYM = { rain: '비가 많이 오는 날이 잦습니다', wind: '바람이 센 날이 많습니다', gust: '돌풍이 부는 날이 많습니다', wave: '파도가 높은 날이 많습니다', cloud: '구름이 많은 날이 많습니다', heat: '한낮 기온이 35°C를 넘는 날이 많습니다', cold: '한낮에도 몹시 추운 날이 많습니다', melt: '기온이 올라 눈과 얼음이 녹는 날이 많습니다', weak: '타기에는 바람이 약한 날이 많습니다' };
 /* 그 달에 아예 없는 곳(12-25 대표 결정 3번): 축제는 기간 밖 모든 달, 스키장·개썰매는 시즌에서 한 달 넘게 벗어난 달. 숫자도 숨기고 회색 막대만.
    1년 내내 서 있는 곳(시청·사원·광장), 여름에도 여는 산, 시즌 달이 이상한 곳은 넣지 않음 */
 export function goneOf({ a, n = '', m, lat = 0 }) {
