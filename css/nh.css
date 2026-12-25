@@ -357,3 +357,8 @@ body.nm-on{overflow:hidden}body.nm-on footer,body.nm-on #app>footer{display:none
 @media (max-width:760px){:lang(es) .vhero .vgo.cau:not(.off){font-size:min(13.4vw,58px);white-space:nowrap}}
 /* 12-25: 폰 지도 아래 한 줄이 왼쪽 여백 없이 붙던 것 */
 @media (max-width:899px){.nmp p.sub.sm:has(+.nmg){padding:0 var(--p,22px)}}
+
+/* 12-25 첫 화면을 기다리는 동안: 창문 뒤 네모 없음, 맨 위 높이를 다 떴을 때와 같게(아래가 밀리지 않음) */
+.nh .w1.sk,.nh .w1.sk .lb{background:none;animation:none}
+.nh .hb .hh:not(:has(.flap)){min-height:155px}
+@media (min-width:900px){.nh .hb .hh:not(:has(.flap)){min-height:284px}}
