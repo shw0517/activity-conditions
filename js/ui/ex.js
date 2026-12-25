@@ -2,7 +2,7 @@
    - 묶음과 대표 사진은 data/nh/ex.json(tools/ex_build.py, 눈으로 보고 고른 곳만).
    - 판정은 미리 해 둔 7일 판정(pre)으로 세고, 화면에 보이는 줄은 그 자리에서 다시 판정해 장소 화면과 맞춤.
    - 주소: #/acts/<묶음>[/all] · #/acts/nation[/<대륙>] · #/acts/c-JP[/<취향>|/all] · #/acts/pick[/2~8] · #/acts/me[/all] · #/acts/edit · #/acts/t-<공유> */
-import * as T from './taste.js?v=20261225120442';
+import * as T from './taste.js?v=20261225162525';
 const OV = new Map(), FIX = new Set();   // OV: 그 자리에서 다시 본 판정, FIX: 다 다시 본 묶음+날
 let C, B = null, run0 = 0;   // C: nh.js 부품, B: 자료
 const F = { s: 'best', ct: '', cc: '', zid: '', a: '', go: 0 }, FQ0 = { ...F }; let fk = '', here = null;

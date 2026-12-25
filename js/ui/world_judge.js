@@ -1,8 +1,8 @@
-import { shutOn, seasonHard } from '../engine/shut.js?v=20261225120442';
-import { derive, evaluateHour, local, setWorldDays } from '../engine/engine.js?v=20261225120442';
-import { activityById } from '../activities/index.js?v=20261225120442';
-import { SUB_ACT } from '../activities/scenic.js?v=20261225120442';
-import { tell, INDOOR, COLD } from './say.js?v=20261225120442';
+import { shutOn, seasonHard } from '../engine/shut.js?v=20261225162525';
+import { derive, evaluateHour, local, setWorldDays } from '../engine/engine.js?v=20261225162525';
+import { activityById } from '../activities/index.js?v=20261225162525';
+import { SUB_ACT } from '../activities/scenic.js?v=20261225162525';
+import { tell, INDOOR, COLD } from './say.js?v=20261225162525';
 // 새 지도 장소 판정(12-20 대표 '되는 대로 적용해서 보여 줘'): GONOGO 서버 예보(16일, 12-21부터) + 판정 기준표(reports/GONOGO 구경·활동 판정 기준표 (2026-12-20))
 // 2차(12-21): 세부 종류마다 자기 기준. 숫자 기준은 아래 SPEC, 출처는 기준표 md 의 '2차 판정 코드 기준' 절.
 //  - 예전 11종목(프리다이빙·스쿠버·서핑·별 사진·등산·캠핑·낚시·패러·스카이다이빙·경비행기)은 site/js/activities/ 의 관문 판정을 그대로 돌린다(engine.js evaluateHour).
@@ -89,7 +89,7 @@ const _fk = new Map();
 function forecast(lat, lon, sea = false, id = '', zk = '') {   // id·zk(나라~지역이나 도시 열쇠): 미리 계산해 둔 땅 높이를 찾는 데 씀(12-23)
   const k0 = `${id || zk || `${lat.toFixed(4)},${lon.toFixed(4)}`}${sea ? 's' : 'l'}`;
   if (!_fk.has(k0)) _fk.set(k0, (async () => {
-    const { fetchConditions, elevOf } = await import('../sources/gonogo.js?v=20261225120442');
+    const { fetchConditions, elevOf } = await import('../sources/gonogo.js?v=20261225162525');
     const elev = await elevOf({ id, zk, lat, lon }), k = `${lat.toFixed(2)},${lon.toFixed(2)},${sea ? 's' : 'l'},${elev == null ? '' : Math.round(elev / 100)}`;
     if (!_fc.has(k)) _fc.set(k, (async () => {
       const w = await fetchConditions({ id, lat, lon, sea, elev, custom: true, world: true });   // custom: 등록 장소 id 로 먼저 묻지 않고 바로 지점으로
@@ -296,7 +296,7 @@ const SPEC = {
     const alt = sunAltAt(x.ms, x.lat, x.lon);
     if (alt > -12) return [R(3, 'dark', alt > -0.8 ? '주간 시간대' : '박명 시간대', 'dark')];
     const m = moonAt(x.ms, x.lat, x.lon), above = m.alt == null || m.alt > 0, il = Math.round(m.il * 100);
-    return [x.mm >= 0.1 || x.sn > 0 ? R(3, 'pp', '비·눈', 'rain') : null, tStorm(x), tCloud(x, [15, 35, 60]),
+    return [x.mm >= 0.1 || x.sn > 0 ? R(3, 'pp', '비·눈', 'rain') : null, tStorm(x), tCloud(x, [15, 35, 60]), tChill(x), tWind(x, [8, 12, 17]),   // 12-25 대표: 밤새 밖에서 기다리는 곳이라 추위와 바람도 봄
       R(!above ? 0 : il > 70 ? 2 : il > 50 ? 1 : 0, 'moon', above ? `달 밝기 ${il}%` : `달 없음 · 밝기 ${il}%`, 'moon')];
   } },
 };
@@ -466,7 +466,7 @@ async function judgeIndoor(p, dateStr) {
 // 지난 5년 기록 판정(평년): data/clim/z-<zid>.json(tools/clim_zone.py) 의 종목별 반달 24칸 '갈 만했던 날 %'.
 // 기록만으로는 위험을 못 알아서 '불가'는 내지 않는다(대표 결정 ②: 불가는 진짜 위험할 때만).
 const _zc = new Map();
-const zoneClim = zid => { if (!_zc.has(zid)) _zc.set(zid, import('../engine/wpack.js?v=20261225120442').then(m => m.zoneClimRec(zid))); return _zc.get(zid); };   // 나라 묶음(tools/pack_world.py)
+const zoneClim = zid => { if (!_zc.has(zid)) _zc.set(zid, import('../engine/wpack.js?v=20261225162525').then(m => m.zoneClimRec(zid))); return _zc.get(zid); };   // 나라 묶음(tools/pack_world.py)
 const climMode = k => (['ski', 'icefest', 'snowview', 'snowact'].includes(k) ? 'snow' : k === 'kite' ? 'kite' : '');
 const climAct = async (p, z) => { await rules(); const k = climMode(subOf(p)); return k && z?.a?.[k] ? k : ''; };   // 12-25: 추워야·바람이 있어야 하는 곳
 export async function binsOf(p, zid) { const z = zid && await zoneClim(zid), mk = await climAct(p, z); if (mk) return z.a[mk].b; const a0 = SUB_ACT[p.a] || 'sightsee', act = a0 === 'indoor' && !isIndoor(p) ? 'sightsee' : a0; return (z?.a?.[act] || z?.a?.sightsee)?.b || null; }   // 비교 화면(12-24)
@@ -654,11 +654,11 @@ const _pr = new Map();
 function probeOf(sub) {
   if (_pr.has(sub)) return _pr.get(sub); const S = SPEC[sub] || SPEC.outdoor_etc, rows = [], dark = sub === 'aurora';
   const x0 = { hr: 9, ms: dark ? Date.UTC(2027, 0, 8, 0) : Date.UTC(2027, 5, 1, 9), t: 18, at: 18, pp: 0, mm: 0, wc: 0, cl: 0, cm: 0, ch: 0, c: 0, vis: 3e4, ws: 0, g: 0, w120: null, sn: 0, wave: 0, sst: 26, r3: 0, r12: 0, r24: 0, r48: 0, r72: 30, sn24: 0, cov: 999, lat: dark ? 69 : 0, lon: 0 };
-  const lvAt = (k, v, ks) => Math.max(0, ...S.hour({ ...x0, [k]: k === 'vis' ? v * 1000 : v }, { rise: 6, set: 18 }).filter(r => r && ks.includes(r.k)).map(r => r.lv));
+  const lvAt = (k, v, ks, o) => Math.max(0, ...S.hour({ ...x0, ...o, [k]: k === 'vis' ? v * 1000 : v }, { rise: 6, set: 18 }).filter(r => r && ks.includes(r.k)).map(r => r.lv));
   for (const [k, label, u, lo, hi, st, ks] of PROBE) {
     const n = Math.round((hi - lo) / st), V = []; for (let j = 0; j <= n; j++) { const v = Math.round((lo + j * st) * 10) / 10; V.push([v, lvAt(k, v, ks)]); }
     const go = V.filter(z => z[1] < 2), bad = V.filter(z => z[1] === 3); if (!go.length || go.length === V.length) continue; const a = go[0][0], b = go[go.length - 1][0], low = bad.filter(z => z[0] < a), high = bad.filter(z => z[0] > b);
-    rows.push({ k, label, u, lo, hi, a, b, ks, bl: low.length ? low[low.length - 1][0] : null, bh: high.length ? high[0][0] : null, at: v => lvAt(k, v, ks) });
+    rows.push({ k, label, u, lo, hi, a, b, ks, bl: low.length ? low[low.length - 1][0] : null, bh: high.length ? high[0][0] : null, at: (v, o) => lvAt(k, v, ks, o) });
   }
   const o = { rows, storm: S.hour({ ...x0, wc: 95 }, { rise: 6, set: 18 }).some(r => r?.lv === 3 && r.c === 'storm') }; _pr.set(sub, o); return o;
 }
@@ -676,7 +676,7 @@ export function itemsAt(place, data, key, i) {
   const cap = (inh === 'indoor_like' && sub !== 'cave') || inh === 'mixed' ? 2 : 3, P = probeOf(sub), rs = S.hour(x, ctx).filter(Boolean), out = [];
   for (const r of P.rows) {
     let v = /^r\d+$/.test(r.k) ? (x.cov >= +r.k.slice(1) ? x[r.k] : null) : x[r.k]; if (v == null) continue; if (r.k === 'vis') v = Math.min(v / 1000, 30); if (!isFinite(v)) continue;
-    let lv = r.at(v); if (r.k === 'vis' && [45, 48].includes(x.wc)) lv = 3;
+    let lv = r.at(v, (r.k === 'mm' || r.k === 'pp') && sub !== 'aurora' ? { wn: x.wn, t: x.t } : null); if (r.k === 'vis' && [45, 48].includes(x.wc)) lv = 3;
     out.push({ k: r.k, label: r.k === 'mm' ? (x.wn === '눈' ? '눈' : r.label) : r.k === 'pp' && x.wn !== '비' ? `${x.wn} 올 확률` : r.label, v, u: r.u, lv: Math.min(lv, cap), lo: r.lo, hi: r.hi, a: r.a, b: r.b, bl: cap > 2 ? r.bl : null, bh: cap > 2 ? r.bh : null, c: rs.find(z => r.ks.includes(z.k))?.c || '' });
   }
   if (P.storm) out.push({ k: 'storm', label: '천둥·번개', t: STORM.includes(x.wc) ? '예보됨' : '예보 없음', lv: STORM.includes(x.wc) ? Math.min(3, cap) : 0, c: 'storm' });
@@ -684,6 +684,8 @@ export function itemsAt(place, data, key, i) {
   for (const r of rs) { if (r.k === 'storm' || (seen.has(r.k) && Math.min(r.lv, cap) <= top(r.k))) continue; const it = itemOf(r, cap); out.push({ k: r.k, label: it.label, t: it.value, lv: it.level, c: r.c, add: 1 }); }   // 값 둘이 겹쳐 생기는 것(영하에 비 = 결빙)과 달빛·시간대
   return out;
 }
+/* 항목 밑 한 줄(ui/why.js)이 고르는 종류 이름: 새 종류는 SPEC 이름, 예전 종목은 종목 id */
+export const whyKind = (place, a) => { if (!_J || !place?.world) return a?.id || ''; const { sub, inh } = kindOf(qOf(place)); return inh === 'indoor' ? 'indoor' : OLD[sub] || sub; };
 const SEA_CH = { key: 'wave', label: '파고', unit: 'm', max: 4, lines: [1, 2] };
 export function actFor(place, a) {
   if (!_J || !place?.world || !a) return a; const q = qOf(place), { sub, inh, act } = kindOf(q); if (a.id === act && sub === 'sunset' && a.id !== 'sunset') { const s = activityById('sunset'); return { ...a, window: s.window, criteria: s.criteria, charts: s.charts || a.charts }; } if (a.id !== act || inh === 'indoor' || OLD[sub] || sub === 'sunset') return a;

@@ -1,8 +1,9 @@
 // 장소 화면의 판정 자리(12-24 대표 확정: 시안 1 '판정이 주인공' + 판정 항목 쫘르륵 + 공휴일 + 문 닫기까지 남은 시간 + 옷차림)
 // 큰 사진 위 판정 → 왜 GO인가요(항목마다 값·기준·통과) → 몇 시에 갈까요 → 다른 날은 어떤가요. 판정 계산은 여기서 하지 않음(world_judge.js·engine 결과를 보여 주기만)
-import { esc, ic, goWord, showLv, fmtIt, limText, creditIn } from './a7.js?v=20261225120442';
-import { local } from '../engine/engine.js?v=20261225120442';
-import { loadT, noteFor } from './taste.js?v=20261225120442';
+import { esc, ic, goWord, showLv, fmtIt, limText, creditIn } from './a7.js?v=20261225162525';
+import { local } from '../engine/engine.js?v=20261225162525';
+import { loadT, noteFor } from './taste.js?v=20261225162525';
+import { whySay, unusedOf } from './why.js?v=20261225162525';
 const p2 = n => String(n).padStart(2, '0'), WD = '일월화수목금토';
 export const key10 = k => String(k).split('-').map(p2).join('-');
 const COL = ['go', 'go', 'cau', 'nog'], STI = ['check', 'check', 'warning', 'x'];
@@ -30,26 +31,28 @@ const DRY = new Set(['diving', 'scuba', 'surf', 'indoor']);
 export function wearOf(a, data, i) {
   if (DRY.has(a.id)) return ''; const v = data.v || {}, t = v.feels?.[i] ?? v.temp?.[i]; if (t == null) return '';
   const w = t <= -10 ? '아주 두꺼운 패딩, 장갑, 모자' : t <= 0 ? '두꺼운 패딩, 목도리' : t <= 6 ? '두꺼운 외투' : t <= 12 ? '코트나 두꺼운 점퍼' : t <= 17 ? '재킷이나 가디건' : t <= 22 ? '얇은 긴소매' : t <= 27 ? '반소매와 얇은 겉옷' : '반소매와 모자';
-  const add = (v.rain?.[i] || 0) >= .3 || (v.pop?.[i] || 0) >= 40 ? '우산' : (v.wind?.[i] || 0) >= 8 ? '바람막이' : ''; return `<span>${w}</span>${add ? `, <span>${add}</span>` : ''}`;
+  const add = (v.rain?.[i] || 0) >= .3 || (v.pop?.[i] || 0) >= 40 ? (t <= 0 ? '방수 신발' : '우산') : (v.wind?.[i] || 0) >= 8 ? '바람막이' : ''; return `<span>${w}</span>${add ? `, <span>${add}</span>` : ''}`;
 }
 
 /* ---------- 판정 항목 ---------- */
+const near = r => { const q = num(r.v); return r.a != null && (q >= r.a && q <= r.b) !== (r.lv < 2) ? Math.round(r.v * 10) / 10 : q; };   // 14.6이 15로 보여 '15부터'와 어긋나는 일 막기
 const NOTE = /^(은하수 중심|비행 구역|물때|열기류|내 기종|일광)$/;
 export function rowsOf({ W, a, p, data, day, h }) {
   let L = null; try { L = W?.itemsAt(p, data, key10(day.label.key), h.i); } catch { /* 관문 항목으로 */ }
-  if (L?.length) return L.map(r => ({ ...r, val: r.v != null ? `${r.k === 'mm' ? Math.floor(r.v * 10 + 1e-6) / 10 : num(r.v)}${r.u}` : r.t }));
-  return h.gates.flatMap(g => g.items).filter(x => x.value !== '-' && !NOTE.test(x.label)).map(x => { const lim = x.lim && x.num != null ? x.lim : null; return { k: '', label: x.label, val: fmtIt(x), lv: x.level, v: lim ? x.num : null, u: x.unit || '', sub: String(limText(x, a) || (x.level > 1 ? x.effect : '')).replace(/^.*? 기준 (?=\S)/, ''), lim }; });
+  const s = W?.whyKind?.(p, a) || a.id, done = R => R.map(r => ({ ...r, why: a.id === 'indoor' ? r.sub || '' : whySay(r, s) }));
+  if (L?.length && h.gates.some(g => g.items.some(x => x.level > 1 && /자료 없음/.test(String(x.value))))) L.push({ k: 'nosea', old: 1, label: '파고', t: '자료 없음', lv: 2 });   // 파도 자료가 없어 '주의'로 묶인 곳: 이유 칸에도 보이게
+  if (L?.length) return done(L.map(r => ({ ...r, val: r.v != null ? `${r.k === 'mm' ? Math.floor(r.v * 10 + 1e-6) / 10 : near(r)}${r.u}` : r.t })));
+  return done(h.gates.flatMap(g => g.items).filter(x => !/^-(\D|$)/.test(fmtIt(x)) && !NOTE.test(x.label)).map(x => { const lim = x.lim && x.num != null ? x.lim : null; return { k: '', old: 1, label: x.label, val: fmtIt(x), lv: x.level, v: lim ? x.num : null, u: x.unit || '', sub: String(limText(x, a) || (x.level > 1 ? x.effect : '')).replace(/^.*? 기준 (?=\S)/, ''), lim }; }));
 }
-/* 색 막대는 뺌(12-24 대표: 밤티, 가독성 떨어짐). 숫자가 클수록 나쁜 항목인지만 확인해 '몇까지 GO'라고 씀 */
-const upLim = r => { if (r.lim?.length !== 3) return false; if (r.a != null && r.lo != null) return true; const [x, y, z] = r.lim; return x <= y && y <= z && z > 0 && (r.lv < 2 ? 1 : r.lv) === (r.v > z ? 3 : r.v > y ? 2 : 1); };
-const lim9 = (v, u) => (Math.abs(v * 10 % 10 - 9) < 1e-6 && u !== '%' ? [Math.round(v + .1), 1] : [v, 0]);   // 4.9까지 = 5 미만
-function rule(r) {
-  if (upLim(r)) return `${r.lim[1]}${r.u}까지 GO`;   // 기준 숫자는 통과·걸림과 상관없이 같은 말로
-  if (r.sub != null) return r.sub; if (r.a == null) return '';
-  if (r.a === r.lo) { const [x, lt] = lim9(r.b, r.u); return x === 0 ? '비가 없어야 GO' : lt ? `${x}${r.u} 미만이면 GO` : `${x}${r.u}까지 GO`; }
-  return r.b === r.hi ? `${r.a}${r.u}부터 GO` : `${r.a}~${r.b}${r.u}에서 GO`;
+/* 12-25 대표 확정: 두 칸, 채운 표시, 통과한 값은 한 톤 낮게. 밑 글은 'GO 조건'이 아니라 왜 GO를 안 주는지(ui/why.js). 값이나 글이 길면 한 줄을 다 씀 */
+const SVG = { nog: '<circle cx="12" cy="12" r="10.5" fill="var(--c)"/><path d="M8.3 8.3l7.4 7.4M15.7 8.3l-7.4 7.4" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>', cau: '<path d="M10.4 3.2a1.9 1.9 0 0 1 3.2 0l8.6 15a1.9 1.9 0 0 1-1.6 2.8H3.4a1.9 1.9 0 0 1-1.6-2.8z" fill="var(--c)"/><path d="M12 8.8v5" stroke="#1b1b1b" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="17.2" r="1.35" fill="#1b1b1b"/>', go: '<circle cx="12" cy="12" r="10.5" fill="var(--c)"/><path d="M7.4 12.4l3.1 3.1 6.1-6.6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>' };
+const em = t => [...String(t)].reduce((n, c) => n + (/[가-힣]/.test(c) ? .9 : c === ' ' ? .28 : .56), 0);
+const itemLi = r => { const c = COL[r.lv]; return `<li class="${c}${em(r.val) > 8.6 || em(r.why) > 14.6 ? ' wide' : ''}"><div class="l"><svg class="st" viewBox="0 0 24 24" role="img" aria-label="${c === 'go' ? 'GO' : c === 'cau' ? '주의' : 'NO-GO'}">${SVG[c]}</svg><span class="k">${esc(r.label)}</span></div><b class="num">${esc(r.val)}</b>${r.why ? `<small class="num">${esc(r.why)}</small>` : ''}</li>`; };
+/* 이번 판정에 쓰지 않은 항목(접어 둠): 통과 개수에는 안 넣음 */
+export function restHtml({ W, a, p, data, h, rows }) {
+  if (a.id === 'indoor' || !rows.length) return ''; const U = unusedOf(rows, W?.whyKind?.(p, a) || a.id, data.v || {}, h.i), one = ([k, v, t]) => `<div><dt>${k}</dt><dd class="num">${v}</dd><p>${t}</p></div>`;
+  return `<dl class="vrest">${U.list.map(one).join('')}${U.sea ? '<div class="w"><dt><span>파도</span>, <span>해류</span>, <span>수온</span></dt><p>바다에서 하는 활동이 아닙니다</p></div>' : ''}</dl>`;
 }
-const itemLi = r => { const g = rule(r); return `<li class="${COL[r.lv]}"><i class="ph ph-${STI[r.lv]} st" aria-hidden="true"></i><div class="l"><span class="k">${esc(r.label)}</span>${g ? `<small class="num">${esc(g)}</small>` : ''}</div><b class="num">${esc(r.val)}</b></li>`; };
 const noteLi = (icon, k, v, warn = '') => `<li class="nt${warn ? ' w' : ''}"><i class="ph ph-${icon} st" aria-hidden="true"></i><div class="l"><span class="k">${k}</span><b class="num">${v}</b></div></li>`;
 
 /* 확인할 것(판정은 안 바뀜): 운영 시간 · 남은 시간 · 공휴일 · 시즌 · 옷차림 */
@@ -74,11 +77,11 @@ export function notesOf({ a, p, data, day, h, di, H, cc, pracDay, ssn, now = Dat
 }
 
 /* 왜 GO인가요 */
-export function whyHtml({ rows, notes, lv, when, seg = '', folds = '', note = '', off = '' }) {
+export function whyHtml({ rows, notes, lv, when, seg = '', folds = '', note = '', off = '', rest = '' }) {
   const S = [...rows].sort((x, y) => y.lv - x.lv), ok = rows.filter(r => r.lv < 2).length, W = goWord(lv), bad = rows.length - ok;
   return `<section class="a7s vwhy" id="why" data-jump="why"><div class="vh"><h2>${off ? '날씨' : '판정 이유'}</h2>${seg}</div>
     <p class="vs"><span>${when}</span> · <span>${bad ? `${rows.length}가지 가운데 ${ok}가지를 통과했습니다` : `${rows.length}가지를 모두 통과했습니다`}</span></p>${note}
-    <ul class="vit">${S.map(itemLi).join('')}</ul>${notes ? `<h3 class="vh3">가기 전에 확인하십시오</h3><ul class="vit nts">${notes}</ul>` : ''}${folds}</section>`;
+    <ul class="vit">${S.map(itemLi).join('')}</ul>${rest ? `<div class="folds vrf">${rest}</div>` : ''}${notes ? `<h3 class="vh3">가기 전에 확인하십시오</h3><ul class="vit nts">${notes}</ul>` : ''}${folds}</section>`;
 }
 
 /* 몇 시에 갈까요 */
