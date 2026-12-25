@@ -1,8 +1,8 @@
-import { shutOn, seasonHard } from '../engine/shut.js?v=20261225191831';
-import { derive, evaluateHour, local, setWorldDays } from '../engine/engine.js?v=20261225191831';
-import { activityById } from '../activities/index.js?v=20261225191831';
-import { SUB_ACT } from '../activities/scenic.js?v=20261225191831';
-import { tell, INDOOR, COLD } from './say.js?v=20261225191831';
+import { shutOn, seasonHard } from '../engine/shut.js?v=20261225200937';
+import { derive, evaluateHour, local, setWorldDays } from '../engine/engine.js?v=20261225200937';
+import { activityById } from '../activities/index.js?v=20261225200937';
+import { SUB_ACT } from '../activities/scenic.js?v=20261225200937';
+import { tell, INDOOR, COLD } from './say.js?v=20261225200937';
 // 새 지도 장소 판정(12-20 대표 '되는 대로 적용해서 보여 줘'): GONOGO 서버 예보(16일, 12-21부터) + 판정 기준표(reports/GONOGO 구경·활동 판정 기준표 (2026-12-20))
 // 2차(12-21): 세부 종류마다 자기 기준. 숫자 기준은 아래 SPEC, 출처는 기준표 md 의 '2차 판정 코드 기준' 절.
 //  - 예전 11종목(프리다이빙·스쿠버·서핑·별 사진·등산·캠핑·낚시·패러·스카이다이빙·경비행기)은 site/js/activities/ 의 관문 판정을 그대로 돌린다(engine.js evaluateHour).
@@ -91,7 +91,7 @@ const _fk = new Map();
 function forecast(lat, lon, sea = false, id = '', zk = '') {   // id·zk(나라~지역이나 도시 열쇠): 미리 계산해 둔 땅 높이를 찾는 데 씀(12-23)
   const k0 = `${id || zk || `${lat.toFixed(4)},${lon.toFixed(4)}`}${sea ? 's' : 'l'}`;
   if (!_fk.has(k0)) _fk.set(k0, (async () => {
-    const { fetchConditions, elevOf } = await import('../sources/gonogo.js?v=20261225191831');
+    const { fetchConditions, elevOf } = await import('../sources/gonogo.js?v=20261225200937');
     const elev = await elevOf({ id, zk, lat, lon }), k = `${lat.toFixed(2)},${lon.toFixed(2)},${sea ? 's' : 'l'},${elev == null ? '' : Math.round(elev / 100)}`;
     if (!_fc.has(k)) _fc.set(k, (async () => {
       const w = await fetchConditions({ id, lat, lon, sea, elev, custom: true, world: true });   // custom: 등록 장소 id 로 먼저 묻지 않고 바로 지점으로
@@ -485,7 +485,7 @@ async function judgeIndoor(p, dateStr) {
 // 지난 5년 기록 판정(평년): data/clim/z-<zid>.json(tools/clim_zone.py) 의 종목별 반달 24칸 '갈 만했던 날 %'.
 // 기록만으로는 위험을 못 알아서 '불가'는 내지 않는다(대표 결정 ②: 불가는 진짜 위험할 때만).
 const _zc = new Map();
-const zoneClim = zid => { if (!_zc.has(zid)) _zc.set(zid, import('../engine/wpack.js?v=20261225191831').then(m => m.zoneClimRec(zid))); return _zc.get(zid); };   // 나라 묶음(tools/pack_world.py)
+const zoneClim = zid => { if (!_zc.has(zid)) _zc.set(zid, import('../engine/wpack.js?v=20261225200937').then(m => m.zoneClimRec(zid))); return _zc.get(zid); };   // 나라 묶음(tools/pack_world.py)
 const climMode = k => (['ski', 'icefest', 'snowview', 'snowact'].includes(k) ? 'snow' : k === 'kite' ? 'kite' : '');
 const climAct = async (p, z) => { await rules(); const k = climMode(subOf(p)); return k && z?.a?.[k] ? k : ''; };   // 12-25: 추워야·바람이 있어야 하는 곳
 export async function binsOf(p, zid) { const z = zid && await zoneClim(zid), mk = await climAct(p, z); if (mk) return z.a[mk].b; const a0 = SUB_ACT[p.a] || 'sightsee', act = a0 === 'indoor' && !isIndoor(p) ? 'sightsee' : a0; return (z?.a?.[act] || z?.a?.sightsee)?.b || null; }   // 비교 화면(12-24)
@@ -706,6 +706,8 @@ export function itemsAt(place, data, key, i) {
 /* 고른 시간에 예보 셋이 갈리면 누가 뭐라고 했고 왜 이 판정인지(12-25). 셋이 같으면 null */
 export function votesSay(h) {
   const L = h?.votes?.map(l => (l < 2 ? 'GO' : l === 2 ? '주의' : 'NO-GO')); if (!L || new Set(L).size < 2) return null;
+  const n = L.filter(x => x === 'NO-GO').length, c = L.filter(x => x !== 'GO').length, w = n > 1 ? 3 : n || c > 1 ? 2 : 1;
+  if (Math.max(1, h.level || 1) !== w) return null;   // 시즌·파도 자료 없음처럼 예보 밖의 까닭으로 판정이 바뀐 때: '셋 중 둘을 따랐다'가 틀린 말이 됨(12-25)
   return { who: splitText({ ec: L[0], icon: L[1], gfs: L[2] }), why: L.filter(x => x === 'NO-GO').length === 1 ? '하나라도 NO-GO면 GO로 하지 않습니다' : '셋 중 둘의 판정을 따랐습니다', from: h.model === 'icon' ? '숫자는 독일 예보 값입니다' : h.model === 'gfs' ? '숫자는 미국 예보 값입니다' : '' };
 }
 /* 항목 밑 한 줄(ui/why.js)이 고르는 종류 이름: 새 종류는 SPEC 이름, 예전 종목은 종목 id */
