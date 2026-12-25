@@ -26,8 +26,9 @@ const r2store = env => ({
 async function manifest(store) {
   if (!mem.latest || Date.now() - mem.latestAt > 60e3) { mem.latest = await store.json('grid/latest.json'); mem.latestAt = Date.now(); }
   const run = mem.latest?.run; if (!run) return null;
-  if (!mem.man.has(run)) { const m = await store.json(`grid/${run}/index.json`); if (!m) return null; mem.man.clear(); mem.man.set(run, m); }
-  return mem.man.get(run);
+  const id = `${run}-${mem.latest.made || 0}`;   // 12-25 같은 실행을 다시 만들면(force) 칸 수가 달라져 옛 목록으로는 엉뚱한 자리를 읽음 → 만든 시각까지 같아야 같은 것
+  if (!mem.man.has(id)) { const m = await store.json(`grid/${run}/index.json`); if (!m) return null; m.id = id; mem.man.clear(); mem.man.set(id, m); }
+  return mem.man.get(id);
 }
 
 const cacheApi = () => (typeof caches !== 'undefined' ? caches.default : null);
@@ -180,7 +181,7 @@ export async function onRequestGet({ request, env, waitUntil }) {
     if (box.length !== 4 || !box.every(isFinite) || box[2] <= box[0] || box[3] <= box[1] || box[2] - box[0] > 400 || cols < 1 || rows < 1 || cols * rows > 120) return out({ error: 'box' }, 400);
     const man = await manifest(store);
     if (!man) return out({ error: '자료 준비 중' }, 503);
-    const key = `${url.origin}/__wxcache/cloud/${man.run}/${Math.floor(Date.now() / 3600e3)}/${box.map(x => x.toFixed(2)).join(',')}/${cols}x${rows}`;
+    const key = `${url.origin}/__wxcache/cloud/${man.id}/${Math.floor(Date.now() / 3600e3)}/${box.map(x => x.toFixed(2)).join(',')}/${cols}x${rows}`;
     const hit = await cGet(key);
     if (hit) return out(hit, 200, 1800);
     const f = await cloudField(store, man, box, cols, rows);
@@ -212,7 +213,7 @@ export async function onRequestGet({ request, env, waitUntil }) {
   if (!man) return out({ error: '자료 준비 중' }, 503);
   const kr = inKorea(la, lo), base = kr ? baseTime() : null;
   const em = await extMeta(env, man.run).catch(() => null);
-  const ckey = `${url.origin}/__wxcache/pt/${man.run}/${em?.run || '-'}/${base ? base.date + base.time : '-'}/${la}/${lo}/${elev != null && isFinite(elev) ? Math.round(elev / 10) * 10 : '-'}/${land ?? '-'}`;
+  const ckey = `${url.origin}/__wxcache/pt/${man.id}/${em?.run || '-'}/${base ? base.date + base.time : '-'}/${la}/${lo}/${elev != null && isFinite(elev) ? Math.round(elev / 10) * 10 : '-'}/${land ?? '-'}`;
   const hit = await cGet(ckey);
   if (hit) return out(hit, 200, 1800);
 
