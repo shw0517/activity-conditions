@@ -1,5 +1,5 @@
-import { polite } from '../engine/polite.js?v=20261227024019';
-import { swipePhotos } from './drag.js?v=20261227024019';
+import { polite } from '../engine/polite.js?v=20261227042022';
+import { swipePhotos } from './drag.js?v=20261227042022';
 // 장소 사진·볼거리(data/placemedia.json). 그 장소에서 실제로 찍힌 사진만(위치·제목으로 확인), 출처·저작권 표기를 붙인다.
 // 아무 데나 찍은 지점에는 사진을 띄우지 않는다(그곳 사진이 아니므로).
 const V = new URL(import.meta.url).searchParams.get('v') || '';
@@ -77,7 +77,7 @@ if (typeof document !== 'undefined') document.addEventListener('click', e => {  
   box.querySelectorAll('.pm-hl-p').forEach((pnl, i) => { pnl.hidden = !(on && String(i) === b.dataset.hlt); });
 });
 export function highlights(m, lock = false) {
-  const said = NM(m?.card), hl = (m?.highlights || []).filter(h => !said || !said.includes(NM(h.t))), se = m?.season;
+  const said = NM(m?.card), hl = (m?.highlights || []).filter(h => (!said || !said.includes(NM(h.t))) && ((window.__lang || 'ko') === 'ko' || !/[가-힣]/.test(window.__tr?.(h.t) || h.t))), se = m?.season;   // 12-27 뮤즈 9차: 외국어 화면에서 번역이 없는 문장은 숨김
   if (!hl.length && !se) return '';
   const see = hl.filter(h => !BEFORE.test(h.t)), pre = hl.filter(h => BEFORE.test(h.t));
   // 12-15 P2: 판정 안 하는 곳은 판정 띠와 겹치는 문장을 '금지 내용은 위 판정 띠 · (여기에만 있는 조각)'으로(자료의 band), 출처는 그대로
