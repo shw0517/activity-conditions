@@ -1,5 +1,5 @@
 /* 땅만 잘라 낸 지도에 같이 쓰는 것(12-25): 지도 탭(nm.js)과 여행지 화면(nh.js)이 같은 모양·같은 색을 쓰게 한곳에 둠 */
-export const LAND = { l: { bg: '#ffffff', reg: '#e9edef', edge: '#c9d0d5' }, d: { bg: '#131314', reg: '#26292d', edge: '#4a4f55' } };
+export const LAND = { l: { bg: '#ffffff', reg: '#e9edef', edge: '#c9d0d5' }, d: { bg: '#131314', reg: '#3b424a', edge: '#6a727b' } };
 export const rings = f => (f.geometry?.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry?.coordinates || []).map(p => p[0]);
 /* 가장 큰 땅과, 그 12%보다 큰 섬까지 들어오는 네모. 멀리 떨어진 작은 섬 때문에 본땅이 작아지지 않게 */
 export const boxOf = f => {

@@ -1,10 +1,10 @@
-import { cap } from './placemedia.js?v=20261226184617';
+import { cap } from './placemedia.js?v=20261226212854';
 // 장소 화면의 판정 자리(12-24 대표 확정: 시안 1 '판정이 주인공' + 판정 항목 쫘르륵 + 공휴일 + 문 닫기까지 남은 시간 + 옷차림)
 // 큰 사진 위 판정 → 왜 GO인가요(항목마다 값·기준·통과) → 몇 시에 갈까요 → 다른 날은 어떤가요. 판정 계산은 여기서 하지 않음(world_judge.js·engine 결과를 보여 주기만)
-import { esc, ic, goWord, showLv, fmtIt, limText, creditIn } from './a7.js?v=20261226184617';
-import { local } from '../engine/engine.js?v=20261226184617';
-import { loadT, noteFor } from './taste.js?v=20261226184617';
-import { whySay, unusedOf } from './why.js?v=20261226184617';
+import { esc, ic, goWord, showLv, fmtIt, limText, creditIn } from './a7.js?v=20261226212854';
+import { local } from '../engine/engine.js?v=20261226212854';
+import { loadT, noteFor } from './taste.js?v=20261226212854';
+import { whySay, unusedOf } from './why.js?v=20261226212854';
 const p2 = n => String(n).padStart(2, '0'), WD = '일월화수목금토';
 export const key10 = k => String(k).split('-').map(p2).join('-');
 const COL = ['go', 'go', 'cau', 'nog'], STI = ['check', 'check', 'warning', 'x'];
@@ -12,7 +12,7 @@ const num = v => (Math.abs(v) >= 10 ? Math.round(v) : Math.round(v * 10) / 10);
 
 /* ---------- 공휴일 ---------- */
 const _hol = new Map();
-export const loadHol = cc => { if (!/^[A-Z]{2}$/.test(cc || '')) return Promise.resolve({}); if (!_hol.has(cc)) _hol.set(cc, fetch(`/data/world/hol/${cc}.json?v=20261226184617`).then(r => (r.ok ? r.json() : {})).catch(() => ({}))); return _hol.get(cc); };
+export const loadHol = cc => { if (!/^[A-Z]{2}$/.test(cc || '')) return Promise.resolve({}); if (!_hol.has(cc)) _hol.set(cc, fetch(`/data/world/hol/${cc}.json?v=20261226212854`).then(r => (r.ok ? r.json() : {})).catch(() => ({}))); return _hol.get(cc); };
 const LI = { ko: 0, en: 1, ja: 2, zh: 3, es: 4 };
 export function holOf(H, key) { const r = H?.[key10(key)]; return r ? { name: r[LI[window.__lang || 'ko'] ?? 0] || '' } : null; }
 const cname = cc => { try { if (cc === 'KR' && (window.__lang || 'ko') === 'ko') return '한국'; return new Intl.DisplayNames([window.__lang || 'ko'], { type: 'region' }).of(cc).replace(/\s*[(（].*$/, ''); } catch { return ''; } };
@@ -56,6 +56,9 @@ export function restHtml({ W, a, p, data, h, rows }) {
 }
 const noteLi = (icon, k, v, warn = '') => `<li class="nt${warn ? ' w' : ''}"><i class="ph ph-${icon} st" aria-hidden="true"></i><div class="l"><span class="k">${k}</span><b class="num">${v}</b></div></li>`;
 
+/* 오늘 문 닫는 시각이 지났는지(12-26 뮤즈 6차: '오늘은 GO'와 '오늘 운영 종료'가 같이 나오던 것 → 내일 판정부터) */
+export const doneToday = (prac, key, offset, pracDay, now = Date.now()) => { try { const L = local(now, offset); if (key10(key) !== `${L.y}-${p2(L.m)}-${p2(L.d)}`) return false; const o = hoursToday(prac, key, pracDay); return !!(o && !o.all && o.b > o.a && L.h * 60 + new Date(now + offset * 1000).getUTCMinutes() >= o.b); } catch { return false; } };
+
 /* 확인할 것(판정은 안 바뀜): 운영 시간 · 남은 시간 · 공휴일 · 시즌 · 옷차림 */
 export function notesOf({ a, p, data, day, h, di, H, cc, pracDay, ssn, now = Date.now() }) {
   const out = [], key = day.label.key, L = local(now, data.offset), isToday = key10(key) === `${L.y}-${p2(L.m)}-${p2(L.d)}`, o = hoursToday(p.prac, key, pracDay), hol = holOf(H, key), facts = {};
@@ -81,7 +84,7 @@ export function notesOf({ a, p, data, day, h, di, H, cc, pracDay, ssn, now = Dat
 export function whyHtml({ rows, notes, lv, when, seg = '', folds = '', note = '', off = '', rest = '', split = '' }) {
   const S = [...rows].sort((x, y) => y.lv - x.lv), ok = rows.filter(r => r.lv < 2).length, W = goWord(lv), bad = rows.length - ok;
   return `<section class="a7s vwhy" id="why" data-jump="why"><div class="vh"><h2>${off ? '날씨' : '판정 이유'}</h2>${seg}</div>
-    <p class="vs"><span>${when}</span> · <span>${bad ? `${rows.length}가지 가운데 ${ok}가지를 통과했습니다` : `${rows.length}가지를 모두 통과했습니다`}</span></p>${note}
+    <p class="vs"><span>${when}</span> · <span>${off ? '날씨만 본 내용입니다' : bad ? `${rows.length}가지 가운데 ${ok}가지를 통과했습니다` : `${rows.length}가지를 모두 통과했습니다`}</span></p>${note}
     <ul class="vit">${S.map(itemLi).join('')}</ul>${split}${rest ? `<div class="folds vrf">${rest}</div>` : ''}${notes ? `<h3 class="vh3">가기 전에 확인하십시오</h3><ul class="vit nts">${notes}</ul>` : ''}${folds}</section>`;
 }
 
@@ -120,7 +123,7 @@ export function dayAt(days, k, night, hr = null) {   // '오늘은' · '내일 1
   const d = days[k].label, near = k <= 1 && same0(days) ? (k ? (night ? '내일 밤' : '내일') : night ? '오늘 밤' : '오늘') : ''; if (near) return hr == null ? `${near}은` : `${near} ${hr}시에는`;
   return LNG() === 'ko' ? `${d.m}월 ${d.d}일 ${d.wd}요일${hr == null ? '은' : ` ${hr}시에는`}` : `${dfmt(d)}${hr == null ? '' : ` ${p2(hr)}:00`}`;
 }
-export const dayName2 = (days, k, night) => dayWd(days, k, night) || (LNG() === 'ko' ? `${days[k].label.m}월 ${days[k].label.d}일` : dfmt(days[k].label));
+export const dayName2 = (days, k, night, L) => { const D = night && L?.h < 12 && L.m ? L : days[k].label; return dayWd(days, k, night) || (LNG() === 'ko' ? `${D.m}월 ${D.d}일` : dfmt(D)); };   // L: 밤 활동에서 자정이 지난 시각이면 그 시각의 날짜(12-26, 아래 막대와 같게)
 export function sayOf({ rows, lv, a, data, h, facts = {}, off, lockMsg, next, indoor, picked, best, tell, ssn }) {   // 쉬운 말 두 문장
   const v = data.v || {}, t = v.feels?.[h.i] ?? v.temp?.[h.i], two = [];
   if (lockMsg) return [lockMsg]; const nx = next ? `다음 GO는 ${next}입니다.` : '';
@@ -144,6 +147,8 @@ export function sayOf({ rows, lv, a, data, h, facts = {}, off, lockMsg, next, in
 }
 /* 축제 날짜 한 줄(12-25 묶음 4): 몇 년 날짜인지 적음 */
 export const festLine = (f, mon) => { if (!f) return ''; const d = ([m, x]) => `${m}월 ${x}일`; if (!f.from) return mon ? `<p class="vfd">축제는 보통 ${mon}에 열리고 날짜는 해마다 다릅니다</p>` : ''; const t = f.to ? `${d(f.from)}부터 ${f.to[0] === f.from[0] ? `${f.to[1]}일` : d(f.to)}까지` : d(f.from); return `<p class="vfd">${f.y ? `${f.y}년 축제 날짜는 ${t}입니다` : `축제는 해마다 ${t}입니다`}</p>`; };
+/* 날짜표에 없는 축제는 행사 기간 표시(e0301-0319)에서 가져옴(12-26 피클 6차: 파야스에 기간 줄이 없던 것) */
+export const festCx = (cx, s = '') => { if (/음력/.test(s)) return null; const m = /^e(\d\d)(\d\d)-(\d\d)(\d\d)$/.exec((cx || []).find(x => /^e\d{4}-/.test(x)) || ''); return m ? { y: /(20\d\d)년/.exec(s)?.[1] || '', from: [+m[1], +m[2]], to: [+m[3], +m[4]] } : null; };
 /* 태그(12-25 묶음 5): 제목 밑 한 줄, 누르면 그 태그가 붙은 곳이 다 나옴 */
 export const tagLine = tg => (tg?.length ? `<p class="vtag">${tg.map(t => `<a href="#/find/q%3D${encodeURIComponent(encodeURIComponent(t))}">${esc(t)}</a>`).join('')}</p>` : '');
 /* m: 사진, w: 판정 낱말, c: 색, s: 문장 배열 */

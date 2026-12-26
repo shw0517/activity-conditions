@@ -3,6 +3,7 @@
 // 밑줄로 시작하는 파일이라 주소가 되지 않는다.
 import { clean } from './_lib.js';
 import SEED from './_blog_seed.js';
+import { OLD } from '../js/oldmap.js';
 
 export const LANGS = ['ko', 'en'];
 export const TYPES = ['GO', 'NOGO', 'when', 'safety'];
@@ -134,6 +135,16 @@ export async function spots(env, origin) {
   if (list.length) mem.set(k, m);
   return m;
 }
+/* 12-26 새 장소(w로 시작하는 번호)도 글에서 바로 부름. 옛 이름은 새 번호로 이어서 글과 장소 화면이 같은 곳을 가리키게 함 */
+const KIND = { stars: 'astrophoto', scuba: 'scuba', freedive: 'diving', snorkel: 'diving', surf: 'surf', hike: 'hike', camp: 'camping', paraglide: 'paraglide', skydive: 'skydive', fish: 'fishing', flight: 'aviation' };
+export async function placeOf(env, origin, id) {
+  const k = `__pl:${id}`; if (mem.has(k)) return mem.get(k);
+  const old = (await spots(env, origin)).get(id), wid = /^w[0-9a-f]{8}$/.test(id) ? id : OLD[id]; let at = wid ? (await asset(env, origin, `/data/world/index/loc/${wid.slice(1, 3)}.json`))?.[wid] : null, w = wid;
+  if (at?.[3]) { w = at[3]; at = (await asset(env, origin, `/data/world/index/loc/${w.slice(1, 3)}.json`))?.[w]; }
+  const p = at ? ((await asset(env, origin, `/data/world/pt/${at[0]}/${at[1]}.json`)) || []).find(x => x.id === w) : null;
+  const o = p ? { ...(old || {}), id, wid: w, cc: at[0], zid: at[1], full: p, name: old?.name || p.n.split(/ ?\(/)[0].trim(), lat: p.lat, lon: p.lon, acts: old?.acts || [KIND[p.a] || 'sightsee'], cover: old?.cover, ph: p.ph?.[0] } : old || null;
+  if (o) mem.set(k, o); return o;
+}
 export const climate = (env, origin) => asset(env, origin, '/data/climate.json').then(x => x || {});
 export const safetyOf = (env, origin, id) => asset(env, origin, `/data/safety/p/${encodeURIComponent(id)}.json`);
 export const embassies = (env, origin) => asset(env, origin, '/data/embassy.json');
@@ -141,7 +152,11 @@ let enDict = null;
 export async function dictEn(env, origin) { if (enDict) return enDict; const d = await asset(env, origin, '/data/i18n/en.json'); if (d?.x) { enDict = d.x; mem.delete('/data/i18n/en.json'); } return enDict || {}; }
 export const monthsOf = bins => Array.from({ length: 12 }, (_, m) => { const v = [bins[m * 2], bins[m * 2 + 1]].filter(x => x != null); return v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length) : null; });
 export async function climOf(env, origin, place, act) {
-  const c = await climate(env, origin), e = c[place]; if (!e?.a) return null;
+  const c = await climate(env, origin), e = c[place]; let own = null;
+  if (/^w/.test(place) || OLD[place]) own = (await asset(env, origin, '/data/nh/ob.json'))?.[/^w/.test(place) ? place : OLD[place]];   // 장소 화면과 같은 5년 기록
+  if (own && (!act || own[1] === act)) return { half: own[3], months: monthsOf(own[3]) };
+  if (!e?.a && /^w/.test(place)) { const s = await placeOf(env, origin, place), z = s && (await asset(env, origin, `/data/clim/z/${s.cc}.json`))?.[s.zid], b = z?.a?.[act || s.acts[0]]?.b || z?.a?.sightsee?.b; return b ? { half: b, months: monthsOf(b) } : null; }
+  if (!e?.a) return null;
   const bins = e.a[act] || (act ? null : Object.values(e.a)[0]); if (!bins) return null;
   return { half: bins, months: monthsOf(bins) };
 }
@@ -160,7 +175,7 @@ export async function checkDoc(env, origin, doc, lang) {
     if (!doc.cover.credit) add('cover.credit', '대표 사진 출처가 비었습니다.');
     if (!doc.cover.alt?.[lang]) add('cover.alt', '대표 사진 설명이 비었습니다.');
   }
-  const S = await spots(env, origin);
+  const S = new Map(await spots(env, origin)); for (const b of P.blocks || []) if (b.place && !S.has(b.place)) { const o = await placeOf(env, origin, b.place); if (o) S.set(b.place, o); }
   let notes = 0, figs = 0;
   P.blocks.forEach((b, i) => {
     if (b.type === 'note' && txt(b.runs)) notes++;
@@ -174,7 +189,7 @@ export async function checkDoc(env, origin, doc, lang) {
     if (b.type === 'graph' && !b.alt) warnings.push({ lang, msg: `그래프 ${i + 1}번 블록에 설명(alt)이 없습니다. '월별 비율 그래프'처럼 무슨 그래프인지 적어 주세요.`, block: i });
     if (b.type === 'widget' && !b.act) add('act', '판정 카드 종목이 비었습니다.', i);
   });
-  if (!notes) add('note', '한마디 블록이 비었습니다. 한마디가 없으면 발행할 수 없습니다.');
+  if (!notes) warnings.push({ lang, msg: '한마디 블록이 비어 있습니다. 없어도 발행할 수 있습니다.' });   // 12-26 대표: 한마디는 선택
   if (!figs) warnings.push({ lang, msg: '우리 그림(그래프·판정 카드·가기 전 확인·표)이 없습니다.' });
   const gk = P.blocks.filter(b => b.type === 'graph' && !b.values).map(b => `${b.place}:${b.act}:${b.style === 'bars' && b.half ? 'half' : 'month'}`);   /* 12-17: 같은 글에 같은 숫자 두 번 금지(단위가 다르면 됨) */
   if (new Set(gk).size < gk.length) warnings.push({ lang, msg: '같은 숫자를 그래프 두 개로 그렸습니다. 하나는 보름 단위(A 막대)나 원인 자료(B 선)로 바꾸세요.' });

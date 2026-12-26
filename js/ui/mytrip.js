@@ -5,8 +5,8 @@
    - 장소 자료: 세계 장소(w+8자리)는 위치 색인 data/world/index/loc/<2자리>.json → data/world/pt/<CC>/<zid>.json 에서 id 로. 그 밖(옛 장소·지도에서 찍은 지점)은 찜에 저장된 좌표로 야외 날씨만
    - 알림: 16일 전 · 7일 전 · 그날 토글만 저장. 실제 발송 연결은 아직 없어 '준비 중' 표시
    - CSS 는 이 파일에서 넣음(styles.css 안 건드림) */
-import * as TR from './trips.js?v=20261226184617';
-import * as W from './world_judge.js?v=20261226184617';
+import * as TR from './trips.js?v=20261226212854';
+import * as W from './world_judge.js?v=20261226212854';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const pad = n => String(n).padStart(2, '0');
@@ -89,12 +89,12 @@ function ensureCss() {
 const isW = id => /^w[0-9a-f]{8}/.test(id);
 async function resolve(id, fav) {
   if (isW(id)) {
-    const z = ((await getJ(`/data/world/index/loc/${id.slice(1, 3)}.json?v=20261226184617`)) || {})[id];
-    if (z) { const p = ((await getJ(`/data/world/pt/${z[0]}/${z[1]}.json?v=20261226184617`)) || []).find(x => x.id === (z[3] || id)); if (p) return { ...p, cc: z[0], zid: z[1] }; }
+    const z = ((await getJ(`/data/world/index/loc/${id.slice(1, 3)}.json?v=20261226212854`)) || {})[id];
+    if (z) { const p = ((await getJ(`/data/world/pt/${z[0]}/${z[1]}.json?v=20261226212854`)) || []).find(x => x.id === (z[3] || id)); if (p) return { ...p, cc: z[0], zid: z[1] }; }
   }
   return { id, n: fav?.name || '이름 없는 장소', a: 'sightsee', lat: fav?.lat ?? null, lon: fav?.lon ?? null, m: [], plain: 1 };
 }
-const zoneName = async zid => { const z = ((await getJ('/data/world/index/zones.json?v=20261226184617')) || []).find(x => x[0] === zid); const kn = (await getJ('/data/known_names.json')) || {}; return z ? (kn[zid] || z[2]) : ''; };
+const zoneName = async zid => { const z = ((await getJ('/data/world/index/zones.json?v=20261226212854')) || []).find(x => x[0] === zid); const kn = (await getJ('/data/known_names.json')) || {}; return z ? (kn[zid] || z[2]) : ''; };
 
 /* 한 칸: { r: 0~3 | null, html, clim } */
 function cell(j) {
@@ -112,7 +112,7 @@ const NEAR = 60;   // 대안은 그 장소에서 60km 안(지역이 성 하나�
 function altFor(src, date, worse, skip) {
   const { zid, cc } = src, k = `${src.id}|${date}|${worse}`;
   if (!_alt.has(k)) _alt.set(k, (async () => {
-    const list = ((await getJ(`/data/world/pt/${cc}/${zid}.json?v=20261226184617`)) || []).filter(p => p.lat != null && !skip.has(p.id) && (src.lat == null || km(src, p) <= NEAR)).sort((a, b) => (b.pop || 0) - (a.pop || 0)).slice(0, 12);
+    const list = ((await getJ(`/data/world/pt/${cc}/${zid}.json?v=20261226212854`)) || []).filter(p => p.lat != null && !skip.has(p.id) && (src.lat == null || km(src, p) <= NEAR)).sort((a, b) => (b.pop || 0) - (a.pop || 0)).slice(0, 12);
     if (!list.length) return null;
     const m = await W.judgeMany(list, date, zid).catch(() => ({}));
     const score = v => (v === '적기' ? 0 : v === '실내' ? 0.5 : v === '가능' ? 1 : 9);

@@ -1,7 +1,7 @@
 // 블로그 쓰기 API(12-16) — 관리자(/api/admin/blog/*)와 초안 열쇠(/api/blog/draft/*)가 같이 쓴다. 계약서: reports/GONOGO 블로그/블로그 API 계약 (2026-12-16).md
 //  관리자: Cloudflare Access 경로 잠금 + isAdmin()(서명 확인). 초안 열쇠: Authorization: Bearer <BLOG_DRAFT_TOKEN>, 초안 만들기·고치기·사진만.
 import { json, bad, now, sha, iphOf, rateOk } from './_lib.js';
-import { ensureBlog, normDoc, checkDoc, parse, published, spots, dictEn, SLUG_RX, LANGS } from './_blog.js';
+import { ensureBlog, normDoc, checkDoc, parse, published, spots, placeOf, dictEn, SLUG_RX, LANGS } from './_blog.js';
 import { renderPost } from './_blog_view.js';
 
 const err = (msg, status, code, extra) => json({ error: msg, code, ...(extra || {}) }, status);
@@ -145,6 +145,7 @@ export async function blogApi(role, { request, env, params }) {
   if (a === 'places' && m === 'GET') {
     const q = String(url.searchParams.get('q') || '').trim().toLowerCase().slice(0, 60);
     const S = await spots(env, origin), D = await dictEn(env, origin), out = [];
+    if (/^w[0-9a-f]{8}$/.test(q)) { const s = await placeOf(env, origin, q); return json({ places: s ? [{ id: q, name: s.name, en: '', region: '', acts: s.acts }] : [] }); }   // 새 장소는 번호로
     for (const s of S.values()) {
       const en = D[s.name] || '';
       const hay = [s.id, s.name, en, ...(s.aliases || [])].join(' ').toLowerCase();

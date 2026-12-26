@@ -166,3 +166,25 @@ body.blog-page { min-height: 100vh; }
 /* 글 안 판정: 바로 위 소제목 '이번 주 판정'과 겹치는 판 제목은 숨김(PC 오른쪽 칸은 그대로) */
 .art .vcard .vh b { display: none; }
 .art .vcard .vh .vat { margin-left: 0; }
+
+/* 12-26 새 사이트와 같은 머리·바탕(functions/w/[[path]].js 의 .bar·.nav 와 같은 값) */
+:root[data-theme="light"] { --bg: #fff; --bar: #fff; --cell: #f6f7f8; --line: #e3e5e7; --line2: #c4c8cc; --sig: #E9B949; --bar-h: 0px; --ptop-h: 0px; }
+:root { --sig: #E9B949; --bar-h: 0px; --ptop-h: 0px; }
+.nb { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; height: 56px; padding: 0 16px; background: var(--bg); border-bottom: 1px solid var(--line); }
+.nb-logo { display: flex; align-items: center; height: 44px; } .nb-logo svg { height: 20px; width: auto; display: block; }
+.nb a { color: var(--fg2); text-decoration: none; }
+.nb-lang { margin-left: auto; min-height: 44px; display: flex; align-items: center; font-size: 14px; }
+.nb-nav { position: fixed; z-index: 21; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(4, 1fr); padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); background: var(--bg); border-top: 1px solid var(--line); }
+.nb-nav a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 48px; font-size: 12px; } .nb-nav .ph { font-size: 22px; line-height: 1; } .nb-nav a:last-child { display: none; }
+.nb-back { margin: 0 auto; padding: 14px 16px 0; font-size: 14px; } .nb-back a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--fg2); text-decoration: none; }
+[data-device="pc"] .nb { padding: 0 32px; } [data-device="pc"] .nb-logo svg { height: 24px; }
+[data-device="pc"] .nb-nav { position: static; display: flex; gap: 26px; margin-left: auto; padding: 0; border: 0; } [data-device="pc"] .nb-nav a { flex-direction: row; gap: 7px; font-size: 14px; } [data-device="pc"] .nb-nav a:last-child { display: flex; } [data-device="pc"] .nb-nav .ph { font-size: 17px; }
+[data-device="pc"] .nb-lang { margin-left: 26px; } [data-device="pc"] .nb-back { max-width: 1072px; padding: 18px 0 0; }
+:root[data-theme="light"] .pan, .pan { box-shadow: none; border-radius: 12px; }
+.home.none .pan { border: 0; background: var(--cell); }
+.a2-tabs a.on { box-shadow: inset 0 -3px 0 var(--sig); border-bottom-color: transparent; }
+/* 판정 색도 사이트와 같게 */
+:root { --ok: #45B872; --fair: #45B872; --warn: #F2B038; --bad: #E5645B; }
+:root[data-theme="light"] { --ok: #2B9A57; --fair: #2B9A57; --warn: #A86A00; --bad: #D8453C; }
+.vdays { column-gap: 8px; }
+[data-device="pc"] .m-side .vdays b, [data-device="pc"] aside .vdays b, [data-device="pc"] .only-pc .vdays b { font-size: 13px; letter-spacing: -.02em; }

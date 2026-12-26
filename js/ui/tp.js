@@ -3,16 +3,16 @@
    - 조각 k: p 장소{id,h,d,fx} · dm 지도 · h 제목 · t 글 · tb 표{c} · ck 챙길 것{it} · mo 돈 계산{n,rows} · fl 비행기와 숙소{rows} · im 사진{key} · hr 줄
    - 두 가지로 봄: 틀에 맞춰(위에서 아래로) / 자유 배치(PC 에서 끌어다 놓기, 조각마다 x·y·w). 내용은 같은 것이라 바꿔도 안 사라짐
    - 판정은 nh.js 의 PV(그날, 그 장소). 자동 배치: 판정이 좋은 날에, 가까운 곳끼리 */
-import * as TR from './trips.js?v=20261226184617';
-import { evalCell, show, num, colName } from './tp_calc.js?v=20261226184617';
-import { placePrac } from '../engine/wpack.js?v=20261226184617';
-import { shutOn } from '../engine/shut.js?v=20261226184617';
-import { drawQr } from './a7.js?v=20261226184617';
-import * as OC from './tp_ocr.js?v=20261226184617';
-import { PK, isU, pinSheet, cleanU } from './tp_pin.js?v=20261226184617';
-import * as OF from './tp_off.js?v=20261226184617';
-import { stack, near as nearPts } from './tapstack.js?v=20261226184617';
-import { sunTimes } from '../engine/astro.js?v=20261226184617';
+import * as TR from './trips.js?v=20261226212854';
+import { evalCell, show, num, colName } from './tp_calc.js?v=20261226212854';
+import { placePrac } from '../engine/wpack.js?v=20261226212854';
+import { shutOn } from '../engine/shut.js?v=20261226212854';
+import { drawQr } from './a7.js?v=20261226212854';
+import * as OC from './tp_ocr.js?v=20261226212854';
+import { PK, isU, pinSheet, cleanU } from './tp_pin.js?v=20261226212854';
+import * as OF from './tp_off.js?v=20261226212854';
+import { stack, near as nearPts } from './tapstack.js?v=20261226212854';
+import { sunTimes } from '../engine/astro.js?v=20261226212854';
 
 let A, E, I, t = null, dy = 0, MAPS = [], V = new Map(), snap = '';
 const $ = (s, r = A.ROOT) => r.querySelector(s), $$ = (s, r = A.ROOT) => [...r.querySelectorAll(s)];
@@ -115,7 +115,7 @@ async function HOME() {
   const like = LS.get('ac:favs') || [], bag = TR.bag(), L = TR.trips().slice().sort((a, b) => ((a.to || a.from || '9') < A.D0()) - ((b.to || b.from || '9') < A.D0()) || (a.from || '9').localeCompare(b.from || '9')), N = news().slice(0, 3), nx = N.length ? null : L.find(x => x.from && x.days && A.ahead(x.from) >= 0);
   const alb = (k, ic, n, l, d) => `<a class="ab" href="#/trips/${k}"><span class="st"><span class="c"${l[0] ? ` data-ph="${E(l[0].id)}" data-w="960"` : ''}>${l[0] ? '' : I(ic)}</span></span><b>${I(ic)}${n}<span>${l.length}곳</span></b><small>${d}</small></a>`;
   A.ROOT.innerHTML = `<div class="tp"><div class="hh2 h1"><h1 class="tt">내 여행</h1><button class="nb" data-new>${I('plus')}새 여행</button></div>
-    ${L.length ? `<div class="trs">${L.map(x => `<a class="tr" href="#/trips/${E(x.id)}"${x.ids[0] ? ` data-ph="${E(x.ids[0])}" data-w="1280"` : ''}><span class="x"><span><b data-noi18n>${E(x.name)}</b><small>${span(x)} · ${x.ids.length}곳</small></span><span class="d" data-sum="${E(x.id)}"></span></span></a>`).join('')}</div>` : `<button class="emp" data-new><b>첫 여행을 만들어 보세요</b><span>${like.length + bag.length ? '이름과 날짜를 적으면 담아 둔 곳을 판정이 좋은 날에 나눠 담습니다' : '먼저 마음에 드는 장소를 배낭에 담아 보세요'}</span></button>${like.length + bag.length ? '' : '<a class="bt fst" href="#/acts">장소 둘러보기</a>'}`}
+    ${L.length ? `<div class="trs">${L.map(x => `<a class="tr" href="#/trips/${E(x.id)}"${x.ids[0] ? ` data-ph="${E(x.ids[0])}" data-w="1280"` : ''}><span class="x"><span><b data-noi18n>${E(x.name)}</b><small>${span(x)} · ${x.ids.length}곳</small></span><span class="d" data-sum="${E(x.id)}"></span></span></a>`).join('')}</div>` : `<button class="emp" data-new><b>첫 여행을 만들어 보십시오</b><span>${like.length + bag.length ? '이름과 날짜를 적으면 담아 둔 곳을 판정이 좋은 날에 나눠 담습니다' : '먼저 마음에 드는 장소를 배낭에 담아 보십시오'}</span></button>${like.length + bag.length ? '' : '<a class="bt fst" href="#/acts">장소 둘러보기</a>'}`}
     <div class="hh2"><h2>모아 둔 곳</h2></div><div class="al${N.length || nx ? '' : ' n0'}">${alb('like', 'heart', LIKE(), like, '마음에 든 곳 모두')}${alb('bag', 'suitcase-rolling', '배낭', bag, '아직 여행을 정하지 않은 곳')}${N.length ? `<div class="chl"><h3>바뀐 판정</h3>${N.map(c => `<a class="chg" href="#/trips/${E(c.x.id)}/${Math.round((new Date(c.d) - new Date(c.x.from)) / 864e5) + 1}">${I('bell')}<span><b data-nm="${E(c.id)}">&nbsp;</b><small><span data-noi18n>${E(c.x.name)}</span> · <span>${A.dTxt(c.d)}</span> ${gw(c.w)}${I('caret-right')}${gw(c.g)}</small></span>${I('caret-right')}</a>`).join('')}</div>` : nx ? `<div class="chl"><h3><span data-noi18n>${E(nx.name)}</span> <small>${A.ahead(nx.from) ? `${A.ahead(nx.from)}일 뒤 떠납니다` : '오늘 떠납니다'}</small></h3>${nx.days.slice(1, 7).map((d, i) => `<a class="nd" href="#/trips/${E(nx.id)}/${i + 1}"><span>${A.dTxt(dOf(nx, i + 1))} ${A.wd(dOf(nx, i + 1))}</span><b data-noi18n data-nl="${E(d.b.filter(b => b.k === 'p').map(b => b.id).join())}">${E(d.t || '')}</b><i data-nx="${i + 1}"></i></a>`).join('')}</div>` : ''}</div>
     <p class="nt">계획은 이 기기에 저장됩니다. 로그인하면 다른 기기에서도 볼 수 있습니다.</p></div>`;
   $$('[data-new]').forEach(b => { b.onclick = () => editSheet(null); }); paint(A.ROOT); for (const e of $$('[data-nm]')) place(e.dataset.nm).then(p => { e.textContent = nmOf(p); });

@@ -1,4 +1,5 @@
-import { swipePhotos } from './drag.js?v=20261226184617';
+import { polite } from '../engine/polite.js?v=20261226212854';
+import { swipePhotos } from './drag.js?v=20261226212854';
 // 장소 사진·볼거리(data/placemedia.json). 그 장소에서 실제로 찍힌 사진만(위치·제목으로 확인), 출처·저작권 표기를 붙인다.
 // 아무 데나 찍은 지점에는 사진을 띄우지 않는다(그곳 사진이 아니므로).
 const V = new URL(import.meta.url).searchParams.get('v') || '';
@@ -107,7 +108,7 @@ const capSay = w => { w = String(w || ''); if (/관련 Commons|위키데이터|�
   w = w.replace(/^\(?(?:장소|대표|일대|폭포|수중|활동|자연|도시|거리|건물|행사|야경|해변|호수|현장|공원|시장|사원|전경|풍경|바다)[ 가-힣·/]{0,8}\)?\s*(?::|—|–)\s*/, '').replace(/\s*-?\s*panoramio(?: *\(\d+\))?/i, '').trim();
   if (/[—–]/.test(w)) { const k = w.split(/\s*[—–]\s*/), h = k.filter(x => ko(x) > 2); if (h.length && h.length < k.length) w = h.join(' · '); }
   if (ko(w) < 3 || ko(w) * 3 < (w.match(/\p{L}/gu) || []).length) return ''; w = w.replace(/\s*\([^()가-힣]*$/, '').trim(); return w.length > 70 ? (w.split(/(?<=[.다])\s|; /)[0].length > 90 ? '' : w.split(/(?<=[.다])\s|; /)[0]) : w; };
-export const cap = x => { const s = capSay(x?.caption); if ((window.__lang || 'ko') === 'ko') return s; const t = window.__tr?.(s) || s; return /[가-힣]/.test(t) ? '' : t; };   // 외국어 화면에 한국어 사진 설명이 남지 않게
+export const cap = x => { const s = capSay(x?.caption); if ((window.__lang || 'ko') === 'ko') return polite(s); const t = window.__tr?.(s) || s; return /[가-힣]/.test(t) ? '' : t; };   // 외국어 화면에 한국어 사진 설명이 남지 않게
 const fig = (ph, i, big = false) => (ph?.[i] ? `<figure class="ps-fig${big ? ' big' : ''}" data-pm><button class="pm-th" data-pi="${i}" aria-label="${esc(cap(ph[i]) || '사진')} 크게 보기"><img src="${esc(ph[i].url)}" alt="${esc(cap(ph[i]))}" loading="lazy"${fpos(ph[i])}></button>${cap(ph[i]) ? `<figcaption>${esc(cap(ph[i]))}</figcaption>` : ''}</figure>` : '');
 /* 같은 말 두 번 안 하기(12-24 대표 '이거 소개글 한 줄이야? 이럴 거면 뭐하러 접누'): 앞에서 한 말과 같거나 거의 같은 문장은 뺌 */
 const NM = t => String(t || '').replace(/[^0-9A-Za-z가-힣\u3040-\u30ff\u4e00-\u9fff\u00c0-\u024f]/g, ''), SEN = t => String(t || '').split(/\n+|(?<=[.!?。！？])\s*/).map(x => x.trim()).filter(Boolean);

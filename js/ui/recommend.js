@@ -3,8 +3,8 @@
    - 이번 주말: 첫 화면 '날씨 좋은 지역' 줄과 같은 계산(index/popular.json 인기 지역 40곳의 대표 지점을 world_judge.judgePlace 로) → 토·일 두 날 가운데 낮은 판정, 좋은 순
    - 이름은 data/known_names.json({지역 id: 아는 이름})으로 바꿈. 카드를 누르면 지도 판(window.__world.openZone), 카드 아래 작은 링크는 /w/z/<zid> 페이지
    - 판정은 낱말만 색(적기·가능·주의·불가). CSS 는 이 파일에서 넣음(styles.css 안 건드림) */
-import { thumb } from './map.js?v=20261226184617';
-import * as W from './world_judge.js?v=20261226184617';
+import { thumb } from './map.js?v=20261226212854';
+import * as W from './world_judge.js?v=20261226212854';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const pad = n => String(n).padStart(2, '0');

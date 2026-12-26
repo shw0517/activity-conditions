@@ -3,9 +3,11 @@
 //   reports/GONOGO 블로그/블로그 시안 (2026-12-16)/만져보기/{a2,a3,a4,blog,shared}/
 // 서버(Pages Functions)가 완성된 HTML 을 내준다(구글이 읽게). 기기 모양(폰·PC)은 머리 스크립트가 html[data-device] 로 정하고,
 // 폰·PC 에서만 보이는 조각은 .only-phone / .only-pc 로 같이 넣어 둔다.
-import { TYPES, pathOf, urlOf, BASE, climOf, spots, safetyOf, embassies, dictEn, published, sumOf, monthsOf } from './_blog.js';
+import { LOGO, getJSON } from './w/[[path]].js';
+import { OLD } from '../js/oldmap.js';
+import { TYPES, pathOf, urlOf, BASE, climOf, placeOf, safetyOf, embassies, dictEn, published, sumOf, monthsOf } from './_blog.js';
 
-export const BLOG_V = '20261217b';   /* /blog-assets/ 파일을 고치면 올린다(브라우저 캐시 꼬리) */
+export const BLOG_V = '20261226a';   /* /blog-assets/ 파일을 고치면 올린다(브라우저 캐시 꼬리) */
 /* 가이드북 첫 화면 맨 위 '게시판 | 블로그 | 사진을 기다리는 곳' 탭 줄(시안 2안 그대로). 사용자 결정 대기 — 빼려면 false */
 export const SHOW_TOGETHER_TABS = true;
 
@@ -189,27 +191,14 @@ function badge(p, lang, stats) {
 }
 
 // ---------------- 틀(머리·아래 탭·바닥) ----------------
-function navLinks(lang) {
-  const t = T[lang].tabs, pre = lang === 'en' ? '/en/' : '/';
-  // 12-20 아래 탭 4개(사이트와 같게): 블로그는 '소식' 안이라 '소식'에 불이 들어옴. 설정은 사이트 위쪽 톱니
-  const L = [['map', 'map-trifold', `${pre}#/m`], ['acts', 'squares-four', `${pre}#/activities`], ['together', 'newspaper', `${pre}#/together`], ['mine', 'star', `${pre}#/mine`]];
-  return L.map(([k, i, h]) => `<a href="${h}"${k === 'together' ? ' class="on" aria-current="page"' : ''}>${ico(i)}<span>${esc(t[k])}</span></a>`).join('');
-}
-const LOGO_SVG = '<svg viewBox="0 0 96 48" aria-hidden="true"><circle cx="24" cy="24" r="17" fill="var(--logo-go)"/><circle cx="70" cy="24" r="13.5" fill="none" stroke="var(--logo-no)" stroke-width="5"/></svg>';
-const logo = lang => `<a class="gn-logo" href="${lang === 'en' ? '/en/' : '/'}#/" aria-label="GONOGO">${LOGO_SVG}<b class="wm">G<i class="d"></i>N<i class="r"></i>G<i class="d"></i></b></a>`;
-function titleBlock(lang, title, phone) {
-  const back = title.back ? `<a class="sq" href="${esc(title.back)}" aria-label="${esc(T[lang].back)}">${ico('arrow-left')}</a>` : '';
-  const sub = phone ? title.subPhone ?? title.sub : title.sub;
-  return `<div class="gn-title">${back}${phone ? logo(lang) : ''}<div class="tt"><b>${esc(title.text)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</div></div>`;
-}
+/* 12-26 새 사이트와 같은 머리: 해 모양 로고, 메뉴 다섯(폰은 아래 넷), 흰 바탕. 글 화면에서는 '블로그로 돌아가기'가 바로 아래에 */
+const MENU5 = { ko: ['찾기', '둘러보기', '지도', '내 여행', '내 정보'], en: ['Search', 'Explore', 'Map', 'My trips', 'My info'] };
+const navLinks = lang => { const pre = lang === 'en' ? '/en/' : '/'; return [['magnifying-glass', ''], ['squares-four', 'acts'], ['map-trifold', 'm'], ['suitcase-rolling', 'trips'], ['user-circle', 'settings']].map(([i, h], k) => `<a href="${pre}#/${h}">${ico(i)}<span>${esc((MENU5[lang] || MENU5.ko)[k])}</span></a>`).join(''); };
 function frame(lang, title, alt) {
   const L = T[lang], other = lang === 'en' ? 'ko' : 'en';
-  const langBtn = cls => `<a class="${cls}" href="${esc(alt || pathOf(other))}" hreflang="${other}" aria-label="${esc(L.lang)}" title="${other === 'en' ? 'English' : '한국어'}">${lang.toUpperCase()}</a>`;
-  const themeBtn = cls => `<button type="button" class="${cls}" data-theme-btn aria-label="${esc(L.theme)}">${ico('circle-half')}</button>`;
-  return `<header class="gn-bar only-pc">${logo(lang)}<div class="gn-mid"><span class="vline"></span>${titleBlock(lang, title, false)}</div>` +
-    `<div class="gn-right">${langBtn('sq txt')}${themeBtn('sq')}<nav class="gn-nav" aria-label="${esc(L.menu)}">${navLinks(lang)}<a class="tab-about" href="${lang === 'en' ? '/en/' : '/'}#/about">${esc(L.about6)}</a></nav></div></header>` +
-    `<header class="gn-ptop solid only-phone">${titleBlock(lang, title, true)}<div class="sqg" role="group">${langBtn('txt')}${themeBtn('')}</div></header>` +
-    `<nav class="gn-tab only-phone" aria-label="${esc(L.menu)}">${navLinks(lang)}</nav>`;
+  return `<header class="nb"><a class="nb-logo" href="${lang === 'en' ? '/en/' : '/'}" aria-label="GONOGO">${LOGO}</a><nav class="nb-nav" aria-label="${esc(L.menu)}">${navLinks(lang)}</nav>` +
+    `<a class="nb-lang" href="${esc(alt || pathOf(other))}" hreflang="${other}" aria-label="${esc(L.lang)}">${other === 'en' ? 'English' : '한국어'}</a></header>` +
+    (title.back ? `<p class="nb-back"><a href="${esc(title.back)}">${ico('arrow-left')}${esc(L.blog)}</a></p>` : '');
 }
 const foot = lang => `<footer class="foot bfoot">${T[lang].foot.map(x => `<p>${esc(x)}</p>`).join('')}</footer>`;
 
@@ -253,13 +242,18 @@ ${body}
 
 // ---------------- 장소 자료 → 카드 ----------------
 async function placeInfo(ctx, id) {
-  const S = await spots(ctx.env, ctx.origin), s = S.get(id); if (!s) return null;
+  const s = await placeOf(ctx.env, ctx.origin, id); if (!s) return null;
   let name = s.name, reg = [s.area, s.region].filter(Boolean).join(' · ');
   if (ctx.lang === 'en') { const d = await dictEn(ctx.env, ctx.origin); name = d[s.name] || s.aliases?.find(a => /^[\x20-\x7e]+$/.test(a)) || s.name; reg = [s.area, s.region].filter(Boolean).map(x => d[x] || x).join(', '); }
+  if (s.full && !s.area && !s.region) {   // 새 장소: 이름은 그 언어 사전, 지역은 지역 목록에서
+    const nm = ctx.lang === 'ko' ? null : await getJSON(ctx.env, ctx.req || new Request(ctx.origin), `/data/i18n/names/${ctx.lang}/${s.cc}.json`).catch(() => null);
+    if (nm?.x) name = nm.x[s.full.n] || nm.x[s.name] || (/\(([^()]*[A-Za-z][^()]*)\)/.exec(s.full.n)?.[1] || s.name);
+    const Z = await getJSON(ctx.env, ctx.req || new Request(ctx.origin), '/data/world/index/zones.json').catch(() => null), z = (Z || []).find(x => x[0] === s.zid); if (z && ctx.lang === 'ko') reg = z[2] || '';
+  }
   return { id, name, reg, lat: s.lat, lon: s.lon, acts: s.acts || [], spot: s };
 }
 const kmBetween = (a, b) => { const R = 6371, r = x => x * Math.PI / 180, dl = r(b.lat - a.lat), dn = r(b.lon - a.lon); const h = Math.sin(dl / 2) ** 2 + Math.cos(r(a.lat)) * Math.cos(r(b.lat)) * Math.sin(dn / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); };
-const placeHref = (lang, id) => (lang === 'en' ? `/en/p/${id}/` : `/p/${id}/`);
+const placeHref = (lang, id) => { const w = /^w[0-9a-f]{8}$/.test(id) ? id : OLD[id], q = lang === 'en' ? '/en' : ''; return w ? `${q}/w/${w}` : `${q}/p/${id}/`; };   // 12-26 새 장소 화면으로
 const HAS = new Map();
 async function hasAsset(ctx, path) {
   if (HAS.has(path)) return HAS.get(path);
@@ -309,10 +303,10 @@ export function verdictCard(lang, { place, act, name, snap, liveHref, spot, stan
   const L = T[lang], at = snap ? dateStr(snap.at, lang) : '';
   const days = snap?.data?.days?.length ? snap.data.days.slice(0, ndays) : null;
   const li = (days || Array.from({ length: ndays }, () => null)).map((d, i) => d
-    ? `<li${i === 0 ? ' class="now"' : ''}><small>${esc(lang === 'en' ? d.dlabEn || d.labEn || d.lab : d.dlab || d.lab)}</small><b class="v-${esc(d.v)}">${esc(VW[lang][d.v] || '')}</b><span class="num">${d.hi ?? '-'}° ${d.lo ?? '-'}°</span></li>`
+    ? `<li${i === 0 ? ' class="now"' : ''}><small>${esc(lang === 'en' ? d.dlabEn || d.labEn || d.lab : d.dlab || d.lab)}</small><b class="v-${esc(d.v)}">${esc(VW[lang][d.v] || '')}</b>${d.hi == null ? '' : `<span class="num">${d.hi}° ${d.lo}°</span>`}</li>`
     : `<li${i === 0 ? ' class="now"' : ''}><small>&nbsp;</small><b class="v-na">—</b><span class="num">&nbsp;</span></li>`).join('');
   const why = snap?.data ? (lang === 'en' ? snap.data.whyEn : snap.data.why) : '';
-  const placeJson = spot ? JSON.stringify({ id: spot.id, name: spot.name, region: spot.region, area: spot.area, lat: spot.lat, lon: spot.lon, sea: !!spot.sea, acts: spot.acts, kind: spot.kind, radius_km: spot.radius_km, tier: spot.tier, rules: spot.rules, nogo: spot.nogo }) : '';
+  const placeJson = spot?.full ? JSON.stringify({ ...spot.full, ph: undefined, zid: spot.zid, w: 1 }) : spot ? JSON.stringify({ id: spot.id, name: spot.name, region: spot.region, area: spot.area, lat: spot.lat, lon: spot.lon, sea: !!spot.sea, acts: spot.acts, kind: spot.kind, radius_km: spot.radius_km, tier: spot.tier, rules: spot.rules, nogo: spot.nogo }) : '';
   return `<section class="pan vcard" aria-label="${esc(L.week)}" data-live-place="${esc(place)}" data-live-act="${esc(act)}" data-lang="${lang}" data-ndays="${ndays}" style="--nd:${ndays}"${placeJson ? ` data-spot="${esc(placeJson)}"` : ''}>` +
     `<div class="vh"><b>${esc(L.week)}</b><small class="vat" data-v-at>${esc(at ? L.asOf(at) : L.liveNow)}</small></div>` +
     `<p class="vp">${esc(name)} · ${esc(actName(act, lang))}</p><ol class="vdays" data-v-days>${li}</ol>` +
@@ -488,7 +482,7 @@ export async function renderHome(ctx, { view, filter }) {
       h += rest.length ? `<ul class="g-grid">${rest.map(it => card(ctx, it)).join('')}</ul>` : f !== 'all' ? `<section class="pan">${emptyBox(lang, true)}</section>` : '';
       h += `<p class="t-small g-note">${esc(L.note)}</p>`;
     }
-    h = `<div class="a2 home a4v">${sw}${h}${foot(lang)}</div>`;
+    h = `<div class="a2 home a4v${all.length ? '' : ' none'}">${all.length ? sw : ''}${h}${foot(lang)}</div>`;
   }
   const title = { text: L.blog, sub: L.tagline, subPhone: L.taglineShort };
   const other = lang === 'en' ? 'ko' : 'en';

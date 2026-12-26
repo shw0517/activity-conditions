@@ -119,6 +119,7 @@ jobs:
         run: |
           python .github/wx/pre_sea.py
           WX_LOCAL=1 PRE_CELL=0.1 PRE_CON=16 node --max-old-space-size=5000 .github/wx/pre_all.mjs || PRE_CELL=0.5 PRE_CON=12 node --max-old-space-size=5000 .github/wx/pre_all.mjs
+          python .github/wx/pre_fit.py
           python .github/wx/pre_up.py all win hours
       # 12-26: 한국은 장소 화면이 기상청 단기예보(3시간마다)를 덮어 쓰므로 목록 판정도 같은 값으로 다시. 새 ECMWF 회차가 없어 위를 건너뛴 때에도 돎.
       # 이미 그 발표로 한 것이면 1초 만에 끝남(pre/all.json 의 kr 표시). 사이트 함수 약 800번 x 하루 8번, 기상청 호출은 캐시 덕에 그보다 적음
