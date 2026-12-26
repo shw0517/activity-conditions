@@ -1,0 +1,43 @@
+# 하루 한 번: 전 세계 바다 장소 칸(0.1도, 약 4,500칸)의 파도·너울·수온·해류·조위를 Copernicus Marine 에서 받아 R2 sea/g/ 에 올린다(12-26).
+# sea.yml(옛 등록 장소)과 따로 돈다. 비밀값은 sea.yml 과 같음
+name: sea-world
+on:
+  schedule:
+    - cron: '20 13 * * *'
+    - cron: '40 19 * * *'   # 앞 것이 빠졌을 때만 일함(SEA_FRESH_H)
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: sea-world
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5]
+    env:
+      COPERNICUSMARINE_SERVICE_USERNAME: ${{ secrets.CMEMS_USERNAME }}
+      COPERNICUSMARINE_SERVICE_PASSWORD: ${{ secrets.CMEMS_PASSWORD }}
+      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+      R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      R2_BUCKET: gonogo-grid
+      WX_OUT: /tmp/wxout
+      WX_CACHE: /tmp/wxcache
+      PYTHONUNBUFFERED: '1'
+      SHARD: ${{ matrix.shard }}
+      SHARDS: '6'
+      SEA_FRESH_H: ${{ github.event_name == 'schedule' && '10' || '0' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r .github/wx/requirements.txt copernicusmarine xarray pandas netCDF4
+      - run: python .github/wx/sea_world.py

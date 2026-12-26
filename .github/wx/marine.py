@@ -47,7 +47,10 @@ def open_ds(cm, dataset_id, variables, t0, t1, lat0, lat1, lon0, lon1):
         return cm.open_dataset(**kw)
 
 
-def sea_cell(field0, lats, lons, lat, lon, reach=4):
+REACH = int(os.environ.get("WX_SEA_REACH", "4"))   # sea_world.py 는 2칸(약 18km): 바다에서 먼 호수에 바다 값이 붙지 않게
+
+
+def sea_cell(field0, lats, lons, lat, lon, reach=REACH):
     """첫 시각 값(2차원)에서 장소에 가장 가까운, 값이 있는 칸의 (i, j, 거리km)."""
     i0 = int(np.abs(lats - lat).argmin()); j0 = int(np.abs(lons - lon).argmin())
     best = None
