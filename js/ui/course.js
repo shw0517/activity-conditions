@@ -1,12 +1,12 @@
 /* 같이 가기 좋은 곳(12-27 대표: '페이지에 보이게, 해치지 않게. 가방을 눌렀을 때도 뜨고 건너뛸 수 있게').
    재료는 tools/course_build.py 가 미리 뽑아 둔 것. 여기서는 고른 달에 시즌인 곳만 남기고, 코스를 누르면 앞으로 7일의 판정을 보고 가장 좋은 날을 고름.
    여행 만들기 = 내 여행에 날짜·순서까지 넣어 엶(js/ui/tp.js 의 pre) */
-import { PV, placeOf, nameOf, GT, lib, isDark } from './nh.js?v=20261227065728';
-import { create, update, tpCss, outBag, dates } from './trips.js?v=20261227065728';
-import { thumb } from './map.js?v=20261227065728';
-import { inSeason, shutOn } from '../engine/shut.js?v=20261227065728';
-import { seasonText } from '../engine/climate.js?v=20261227065728';
-import { placePrac } from '../engine/wpack.js?v=20261227065728';
+import { PV, placeOf, nameOf, GT, lib, isDark } from './nh.js?v=20261227071256';
+import { create, update, tpCss, outBag, dates } from './trips.js?v=20261227071256';
+import { thumb } from './map.js?v=20261227071256';
+import { inSeason, shutOn } from '../engine/shut.js?v=20261227071256';
+import { seasonText } from '../engine/climate.js?v=20261227071256';
+import { placePrac } from '../engine/wpack.js?v=20261227071256';
 const VQ = (import.meta.url.match(/v=(\d+)/) || [])[1] || '', E = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])), ic = n => `<i class="ph ph-${n}" aria-hidden="true"></i>`;
 const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`, addD = (s, n) => { const d = new Date(s + 'T12:00'); d.setDate(d.getDate() + n); return ymd(d); };
 const WD = '일월화수목금토', dTxt = s => `<span>${+s.slice(5, 7)}월 ${+s.slice(8)}일 ${WD[new Date(s + 'T12:00').getDay()]}요일</span>`;
@@ -68,7 +68,7 @@ function mini(box, name) {
     M.getSource('r').setData({ type: 'FeatureCollection', features: f.filter(c => c?.length > 1).map(c => ({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: c } })) });
     if (!L.length) return; const b = new maplibregl.LngLatBounds(); L.forEach(q => b.extend([q.lon, q.lat]));
     M.fitBounds(b, { padding: { top: 50, bottom: 22, left: 58, right: 58 }, maxZoom: 14, duration: 0 });
-    K = L.map((q, i) => { const k = document.createElement('div'); k.className = 'kp'; k.innerHTML = `<b><i data-noi18n>${i + 1}</i><u data-noi18n>${E(name(q))}</u></b><s></s>`; return new maplibregl.Marker({ element: k, anchor: 'bottom', offset: [0, 6] }).setLngLat([q.lon, q.lat]).addTo(M); }); fit(); setTimeout(fit, 60);
+    K = L.map((q, i) => { const k = document.createElement('div'); k.className = 'kp'; k.innerHTML = `<b><i data-noi18n>${i + 1}</i><u data-noi18n>${E(name(q))}</u></b><s></s>`; const mk = new maplibregl.Marker({ element: k, anchor: 'bottom', offset: [0, 6] }).setLngLat([q.lon, q.lat]).addTo(M); k.setAttribute('role', 'img'); k.removeAttribute('tabindex'); k.setAttribute('aria-label', `${i + 1} ${name(q)}`); return mk; }); fit(); setTimeout(fit, 60);
   };
   /* 이름표끼리 겹치면 번호만 남김 */
   const fit = () => { const O = [], el = K.map(k => k.getElement()); el.forEach(k => k.classList.remove('mi')); for (const k of el) { const q = k.querySelector('b'), r = q.getBoundingClientRect(), w = box.getBoundingClientRect(); if (r.left < w.left + 2 || r.right > w.right - 2 || O.some(z => r.left < z.right && r.right > z.left && r.top < z.bottom && r.bottom > z.top)) k.classList.add('mi'); O.push(q.getBoundingClientRect()); } O.forEach((a, i) => O.forEach((b, j) => { if (i < j && a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top) el[i].classList.add('mi'); })); };
@@ -120,7 +120,7 @@ export async function open(p, x, o = {}) {
   const bad = v => v && (v.o === 'shut' || v.o === 'off' || !v.o && v.g < 0), has = c => x.days.some(L => L.some(z => z.id === c.id));
   B = b0;
   for (let i = 0; i < x.days.length; i++) for (let k = 0; k < x.days[i].length; k++) {
-    const q = x.days[i][k]; if (q.me || !bad(b0.v(q, i))) continue; let done = false;
+    const q = x.days[i][k]; if (!bad(b0.v(q, i))) continue; if (q.me) { if (b0.v(q, i).o === 'shut') off.add(q.id); continue; } let done = false;
     while (x.more.length && live && !done) { const c = x.more.shift(); if (has(c)) continue; const v = await at(c, i); if (v && !bad(v)) { x.days[i][k] = c; S.set(`${c.id}|${i}`, v); done = true; } }
     if (!done) off.add(q.id);
   }

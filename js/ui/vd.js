@@ -1,11 +1,11 @@
-import { cap } from './placemedia.js?v=20261227065728';
+import { cap } from './placemedia.js?v=20261227071256';
 // 장소 화면의 판정 자리(12-24 대표 확정: 시안 1 '판정이 주인공' + 판정 항목 쫘르륵 + 공휴일 + 문 닫기까지 남은 시간 + 옷차림)
 // 큰 사진 위 판정 → 왜 GO인가요(항목마다 값·기준·통과) → 몇 시에 갈까요 → 다른 날은 어떤가요. 판정 계산은 여기서 하지 않음(world_judge.js·engine 결과를 보여 주기만)
-import { esc, ic, goWord, showLv, fmtIt, limText, creditIn } from './a7.js?v=20261227065728';
-import { local } from '../engine/engine.js?v=20261227065728';
-import { hoursPlus } from './hours.js?v=20261227065728';
-import { loadT, noteFor } from './taste.js?v=20261227065728';
-import { whySay, unusedOf } from './why.js?v=20261227065728';
+import { esc, ic, goWord, showLv, fmtIt, limText, creditIn } from './a7.js?v=20261227071256';
+import { local } from '../engine/engine.js?v=20261227071256';
+import { hoursPlus } from './hours.js?v=20261227071256';
+import { loadT, noteFor } from './taste.js?v=20261227071256';
+import { whySay, unusedOf } from './why.js?v=20261227071256';
 const p2 = n => String(n).padStart(2, '0'), WD = '일월화수목금토';
 export const key10 = k => String(k).split('-').map(p2).join('-');
 const COL = ['go', 'go', 'cau', 'nog'], STI = ['check', 'check', 'warning', 'x'];
@@ -13,7 +13,7 @@ const num = v => (Math.abs(v) >= 10 ? Math.round(v) : Math.round(v * 10) / 10);
 
 /* ---------- 공휴일 ---------- */
 const _hol = new Map();
-export const loadHol = cc => { if (!/^[A-Z]{2}$/.test(cc || '')) return Promise.resolve({}); if (!_hol.has(cc)) _hol.set(cc, fetch(`/data/world/hol/${cc}.json?v=20261227065728`).then(r => (r.ok ? r.json() : {})).catch(() => ({}))); return _hol.get(cc); };
+export const loadHol = cc => { if (!/^[A-Z]{2}$/.test(cc || '')) return Promise.resolve({}); if (!_hol.has(cc)) _hol.set(cc, fetch(`/data/world/hol/${cc}.json?v=20261227071256`).then(r => (r.ok ? r.json() : {})).catch(() => ({}))); return _hol.get(cc); };
 const LI = { ko: 0, en: 1, ja: 2, zh: 3, es: 4 };
 export function holOf(H, key) { const r = H?.[key10(key)]; return r ? { name: r[LI[window.__lang || 'ko'] ?? 0] || '' } : null; }
 const cname = cc => { try { if (cc === 'KR' && (window.__lang || 'ko') === 'ko') return '한국'; return new Intl.DisplayNames([window.__lang || 'ko'], { type: 'region' }).of(cc).replace(/\s*[(（].*$/, ''); } catch { return ''; } };
@@ -83,7 +83,7 @@ export function notesOf({ a, p, data, day, h, di, H, cc, pracDay, ssn, now = Dat
   if (hol) { facts.hol = `${cname(cc)}`; out.push(noteLi('calendar-star', isToday ? '오늘은 공휴일' : '공휴일', `<span>${esc(hol.name || cname(cc))}</span>`, 1, hol.name ? `<span>${esc(cname(cc))}</span>` : '')); }
   else if (cc && H && Object.keys(H).length) {
     const k0 = key10(key), nx = Object.keys(H).filter(k => k > k0).sort()[0], near = nx && Date.parse(nx) - Date.parse(k0) < 45 * 864e5 ? holOf(H, nx) : null;   // 45일 안의 다음 공휴일(12-24 대표: '아닙니다' 말고 '공휴일 아님')
-    out.push(noteLi('calendar-blank', '공휴일', isToday ? '오늘은 아님' : '이날은 아님', 'ok', near?.name ? `<span>다음은</span> ${new Intl.DateTimeFormat(window.__lang || 'ko', { month: 'short', day: 'numeric', timeZone: 'UTC' }).format(new Date(nx))} <span>${esc(near.name)}</span>` : ''));
+    out.push(noteLi('calendar-blank', '공휴일', '공휴일 아님', 'ok', near?.name ? `<span>다음은</span> ${new Intl.DateTimeFormat(window.__lang || 'ko', { month: 'short', day: 'numeric', timeZone: 'UTC' }).format(new Date(nx))} <span>${esc(near.name)}</span>` : ''));
   }
   if (ssn) out.push(noteLi('leaf', '시즌', '시즌 밖', 1, ssn));
   const w = wearOf(a, data, h.i); if (w) out.push(noteLi('t-shirt', '옷차림', w));
