@@ -82,7 +82,7 @@ function credit(h, L) {
   if (/^(작가 미상|미상|작자 미상)$/.test(by)) by = L.unk; else if (/^한국관광공사$/.test(by)) by = 'Korea Tourism Organization'; else by = by.replace(/\s*\([^()]*[가-힣][^()]*\)/g, '').trim();
   return HAN.test(by + lic) || (h.by && !by) ? null : [by, lic].filter(Boolean).join(' · ');
 }
-const link = u => { u = String(u || ''); if (!/^https?:\/\//.test(u)) return ''; try { return new URL(u).href; } catch { return ''; } };   // 주소 속 한글은 %xx 로
+const link = u => { u = String(u || ''); if (/^\/?img\//.test(u)) return `https://getgonogo.com/${u.replace(/^\//, '')}`; /* 12-26 뮤즈 7차: 우리 서버에 둔 사진(테카포·문섬)이 외국어 화면에서 빈칸이던 것 */ if (!/^https?:\/\//.test(u)) return ''; try { return new URL(u).href; } catch { return ''; } };   // 주소 속 한글은 %xx 로
 
 function page(l, { title, body, id, index, desc, image, extra = '', ix }) {
   const L = T[l], url = urlOf(l, id), d = desc.replace(/\s+/g, ' ').trim();

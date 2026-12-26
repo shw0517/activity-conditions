@@ -396,3 +396,4 @@ body.nm-on{overflow:hidden}body.nm-on footer,body.nm-on #app>footer{display:none
 
 .vgr .vsd small.vs2{color:inherit!important;opacity:.88;display:block;margin-top:4px;font-size:14px;font-weight:500;line-height:1.4;letter-spacing:-.01em}
 :root[data-theme="dark"] .nh .maplibregl-ctrl-group{background:#2a2b2e;box-shadow:0 0 0 1px #4b4e52}:root[data-theme="dark"] .nh .maplibregl-ctrl-group button+button{border-top-color:#4b4e52}:root[data-theme="dark"] .nh .maplibregl-ctrl-group .maplibregl-ctrl-icon{filter:invert(1)}
+.nh .ltz{padding:12px var(--p) 0}.nh .ltz .nt{margin:0!important}

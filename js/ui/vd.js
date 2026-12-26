@@ -1,10 +1,10 @@
-import { cap } from './placemedia.js?v=20261226212854';
+import { cap } from './placemedia.js?v=20261226230208';
 // 장소 화면의 판정 자리(12-24 대표 확정: 시안 1 '판정이 주인공' + 판정 항목 쫘르륵 + 공휴일 + 문 닫기까지 남은 시간 + 옷차림)
 // 큰 사진 위 판정 → 왜 GO인가요(항목마다 값·기준·통과) → 몇 시에 갈까요 → 다른 날은 어떤가요. 판정 계산은 여기서 하지 않음(world_judge.js·engine 결과를 보여 주기만)
-import { esc, ic, goWord, showLv, fmtIt, limText, creditIn } from './a7.js?v=20261226212854';
-import { local } from '../engine/engine.js?v=20261226212854';
-import { loadT, noteFor } from './taste.js?v=20261226212854';
-import { whySay, unusedOf } from './why.js?v=20261226212854';
+import { esc, ic, goWord, showLv, fmtIt, limText, creditIn } from './a7.js?v=20261226230208';
+import { local } from '../engine/engine.js?v=20261226230208';
+import { loadT, noteFor } from './taste.js?v=20261226230208';
+import { whySay, unusedOf } from './why.js?v=20261226230208';
 const p2 = n => String(n).padStart(2, '0'), WD = '일월화수목금토';
 export const key10 = k => String(k).split('-').map(p2).join('-');
 const COL = ['go', 'go', 'cau', 'nog'], STI = ['check', 'check', 'warning', 'x'];
@@ -12,7 +12,7 @@ const num = v => (Math.abs(v) >= 10 ? Math.round(v) : Math.round(v * 10) / 10);
 
 /* ---------- 공휴일 ---------- */
 const _hol = new Map();
-export const loadHol = cc => { if (!/^[A-Z]{2}$/.test(cc || '')) return Promise.resolve({}); if (!_hol.has(cc)) _hol.set(cc, fetch(`/data/world/hol/${cc}.json?v=20261226212854`).then(r => (r.ok ? r.json() : {})).catch(() => ({}))); return _hol.get(cc); };
+export const loadHol = cc => { if (!/^[A-Z]{2}$/.test(cc || '')) return Promise.resolve({}); if (!_hol.has(cc)) _hol.set(cc, fetch(`/data/world/hol/${cc}.json?v=20261226230208`).then(r => (r.ok ? r.json() : {})).catch(() => ({}))); return _hol.get(cc); };
 const LI = { ko: 0, en: 1, ja: 2, zh: 3, es: 4 };
 export function holOf(H, key) { const r = H?.[key10(key)]; return r ? { name: r[LI[window.__lang || 'ko'] ?? 0] || '' } : null; }
 const cname = cc => { try { if (cc === 'KR' && (window.__lang || 'ko') === 'ko') return '한국'; return new Intl.DisplayNames([window.__lang || 'ko'], { type: 'region' }).of(cc).replace(/\s*[(（].*$/, ''); } catch { return ''; } };
@@ -22,7 +22,8 @@ const mins = t => { const m = /(\d{1,2}):(\d\d)/.exec(t); return m ? +m[1] * 60 
 export function hoursToday(prac, key, pracDay) {   // {a,b}(분) · {all:1} · null(확실하지 않으면 안 씀)
   const h = String(prac?.h || '').trim(); if (!h) return null;
   if (/^(?:상시|24시간|연중무휴 24시간|매일 24시간)/.test(h) && !/\d{1,2}:\d\d/.test(h)) return { all: 1 };
-  const d = pracDay?.(h, key); let s = d?.map?.[d.wd] || ''; if (!s) { const m = /^(?:매일\s*)?(\d{1,2}:\d\d)\s*[–~\-]\s*(\d{1,2}:\d\d)(.*)$/s.exec(h); if (!m || /\d{1,2}:\d\d/.test(m[3].replace(/[(,·;.\s]*(?:최종|마지막|입장|매표|입장권)[^;,·)]*\d{1,2}:\d\d[^;,·)]*/g, '')) || /계절|겨울|여름|동절|하절|월~|요일/.test(m[3])) return null; s = `${m[1]}–${m[2]}`; }
+  const d = pracDay?.(h, key); let s = d?.map?.[d.wd] || ''; if (!s) { const w = /^([월화수목금토일])(?:요일)?\s*[–~\-]\s*([월화수목금토일])(?:요일)?\s+(\d{1,2}:\d\d)\s*[–~\-]\s*(\d{1,2}:\d\d)$/.exec(h), K = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(key || ''); if (w && K) { const W = '월화수목금토일', a = W.indexOf(w[1]), n = (W.indexOf(w[2]) - a + 7) % 7, x = (new Date(+K[1], K[2] - 1, +K[3]).getDay() + 6) % 7; if ((x - a + 7) % 7 <= n) s = `${w[3]}–${w[4]}`; else return null; } }
+  if (!s) { const m = /^(?:매일\s*)?(\d{1,2}:\d\d)\s*[–~\-]\s*(\d{1,2}:\d\d)(.*)$/s.exec(h); if (!m || /\d{1,2}:\d\d/.test(m[3].replace(/[(,·;.\s]*(?:최종|마지막|입장|매표|입장권)[^;,·)]*\d{1,2}:\d\d[^;,·)]*/g, '')) || /계절|겨울|여름|동절|하절|월~|요일/.test(m[3])) return null; s = `${m[1]}–${m[2]}`; }
   const t = s.split(/[–~\-]/); let a = mins(t[0]), b = mins(t[1]); if (a == null || b == null) return null; if (b <= a) b += 1440; return { a, b, t: `${p2(Math.floor(a / 60))}:${p2(a % 60)}~${p2(Math.floor(b / 60) % 24)}:${p2(b % 60)}` };
 }
 const span = m => (m >= 60 ? (m % 60 ? `${Math.floor(m / 60)}시간 ${m % 60}분` : `${Math.floor(m / 60)}시간`) : `${m}분`);
@@ -48,7 +49,7 @@ export function rowsOf({ W, a, p, data, day, h }) {
 /* 12-25 대표 확정: 두 칸, 채운 표시, 통과한 값은 한 톤 낮게. 밑 글은 'GO 조건'이 아니라 왜 GO를 안 주는지(ui/why.js). 값이나 글이 길면 한 줄을 다 씀 */
 const SVG = { nog: '<circle cx="12" cy="12" r="10.5" fill="var(--c)"/><path d="M8.3 8.3l7.4 7.4M15.7 8.3l-7.4 7.4" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>', cau: '<path d="M10.4 3.2a1.9 1.9 0 0 1 3.2 0l8.6 15a1.9 1.9 0 0 1-1.6 2.8H3.4a1.9 1.9 0 0 1-1.6-2.8z" fill="var(--c)"/><path d="M12 8.8v5" stroke="#1b1b1b" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="17.2" r="1.35" fill="#1b1b1b"/>', go: '<circle cx="12" cy="12" r="10.5" fill="var(--c)"/><path d="M7.4 12.4l3.1 3.1 6.1-6.6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>' };
 const em = t => [...String(t)].reduce((n, c) => n + (/[가-힣]/.test(c) ? .9 : c === ' ' ? .28 : .56), 0);
-const itemLi = r => { const c = COL[r.lv]; return `<li class="${c}${em(r.val) > 8.6 || em(r.why) > 14.6 ? ' wide' : ''}"><div class="l"><svg class="st" viewBox="0 0 24 24" role="img" aria-label="${c === 'go' ? 'GO' : c === 'cau' ? '주의' : 'NO-GO'}">${SVG[c]}</svg><span class="k">${esc(r.label)}</span></div><b class="num">${esc(r.val)}</b>${r.why ? `<small class="num">${esc(r.why)}</small>` : ''}</li>`; };
+const itemLi = (r, off) => { const c = COL[r.lv]; return `<li class="${off === true ? 'go' : c}${em(r.val) > 8.6 || em(r.why) > 14.6 ? ' wide' : ''}"><div class="l">${off === true ? '' : `<svg class="st" viewBox="0 0 24 24" role="img" aria-label="${c === 'go' ? 'GO' : c === 'cau' ? '주의' : 'NO-GO'}">${SVG[c]}</svg>`}<span class="k">${esc(r.label)}</span></div><b class="num">${esc(r.val)}</b>${r.why ? `<small class="num">${esc(r.why)}</small>` : ''}</li>`; };
 /* 이번 판정에 쓰지 않은 항목(접어 둠): 통과 개수에는 안 넣음 */
 export function restHtml({ W, a, p, data, h, rows }) {
   if (a.id === 'indoor' || !rows.length) return ''; const U = unusedOf(rows, W?.whyKind?.(p, a) || a.id, data.v || {}, h.i), one = ([k, v, t]) => `<div><dt>${k}</dt><dd class="num">${v}</dd><p>${t}</p></div>`;
@@ -57,6 +58,8 @@ export function restHtml({ W, a, p, data, h, rows }) {
 const noteLi = (icon, k, v, warn = '') => `<li class="nt${warn ? ' w' : ''}"><i class="ph ph-${icon} st" aria-hidden="true"></i><div class="l"><span class="k">${k}</span><b class="num">${v}</b></div></li>`;
 
 /* 오늘 문 닫는 시각이 지났는지(12-26 뮤즈 6차: '오늘은 GO'와 '오늘 운영 종료'가 같이 나오던 것 → 내일 판정부터) */
+/* 12-26: 밤에 여는 실내(카니발 매직 17:00~23:30)는 낮 예보 칸이 다 지나도 아직 갈 수 있음 */
+export const openYet = (prac, key, offset, pracDay, now = Date.now()) => { try { const L = local(now, offset); if (key10(key) !== `${L.y}-${p2(L.m)}-${p2(L.d)}`) return false; let o = hoursToday(prac, key, pracDay); if (!o) { const m = /^(?:매일\s*)?(\d{1,2}:\d\d)\s*[–~\-]\s*(\d{1,2}:\d\d)/.exec(String(prac?.h || '').trim()); if (!m) return false; o = { a: mins(m[1]), b: mins(m[2]) }; if (o.b <= o.a) o.b += 1440; } return !o.all && o.b - 60 > L.h * 60 + new Date(now + offset * 1000).getUTCMinutes(); } catch { return false; } };
 export const doneToday = (prac, key, offset, pracDay, now = Date.now()) => { try { const L = local(now, offset); if (key10(key) !== `${L.y}-${p2(L.m)}-${p2(L.d)}`) return false; const o = hoursToday(prac, key, pracDay); return !!(o && !o.all && o.b > o.a && L.h * 60 + new Date(now + offset * 1000).getUTCMinutes() >= o.b); } catch { return false; } };
 
 /* 확인할 것(판정은 안 바뀜): 운영 시간 · 남은 시간 · 공휴일 · 시즌 · 옷차림 */
@@ -85,16 +88,19 @@ export function whyHtml({ rows, notes, lv, when, seg = '', folds = '', note = ''
   const S = [...rows].sort((x, y) => y.lv - x.lv), ok = rows.filter(r => r.lv < 2).length, W = goWord(lv), bad = rows.length - ok;
   return `<section class="a7s vwhy" id="why" data-jump="why"><div class="vh"><h2>${off ? '날씨' : '판정 이유'}</h2>${seg}</div>
     <p class="vs"><span>${when}</span> · <span>${off ? '날씨만 본 내용입니다' : bad ? `${rows.length}가지 가운데 ${ok}가지를 통과했습니다` : `${rows.length}가지를 모두 통과했습니다`}</span></p>${note}
-    <ul class="vit">${S.map(itemLi).join('')}</ul>${split}${rest ? `<div class="folds vrf">${rest}</div>` : ''}${notes ? `<h3 class="vh3">가기 전에 확인하십시오</h3><ul class="vit nts">${notes}</ul>` : ''}${folds}</section>`;
+    <ul class="vit">${S.map(r => itemLi(r, !!off)).join('')}</ul>${split}${rest ? `<div class="folds vrf">${rest}</div>` : ''}${notes ? `<h3 class="vh3">가기 전에 확인하십시오</h3><ul class="vit nts">${notes}</ul>` : ''}${folds}</section>`;
 }
 
+/* 여는 시간 안의 시각인지(12-26 뮤즈 7차: 17시에 여는 야시장에 '9시부터 13시까지 GO'가 나오던 것) */
+export const inOpen = (o, h) => !o || o.all || (h * 60 >= o.a - 30 && h * 60 + 30 < o.b) || (h * 60 + 1440 + 30 < o.b);
+
 /* 몇 시에 갈까요 */
-export function runOf(a, data, day, pin = 0, now = Date.now()) {   // 남은 시간 중 추천 시각이 든 GO 구간, 없으면 가장 긴 구간(12-26 뮤즈 4차: 일몰 장소에 '5시부터 8시까지'가 나오던 것)
-  let b = null, c = null, k = null; const z = pin || day.best?.ms; for (const x of day.hours) { const go = showLv(a, data, x.level) < 2 && x.ms + 3600e3 > now; if (go) { if (c && x.ms - c.to < 1000) { c.to = x.ms + 3600e3; } else c = { from: x.ms, to: x.ms + 3600e3 }; if (x.ms === z) k = c; if (!b || c.to - c.from > b.to - b.from) b = c; } else c = null; } return k || b;
+export function runOf(a, data, day, pin = 0, now = Date.now(), op = null) {   // 남은 시간 중 추천 시각이 든 GO 구간, 없으면 가장 긴 구간(12-26 뮤즈 4차: 일몰 장소에 '5시부터 8시까지'가 나오던 것)
+  let b = null, c = null, k = null; const z = pin || day.best?.ms; for (const x of day.hours) { const go = showLv(a, data, x.level) < 2 && x.ms + 3600e3 > now && (!op || inOpen(op, local(x.ms, data.offset).h)); if (go) { if (c && x.ms - c.to < 1000) { c.to = x.ms + 3600e3; } else c = { from: x.ms, to: x.ms + 3600e3 }; if (x.ms === z) k = c; if (!b || c.to - c.from > b.to - b.from) b = c; } else c = null; } return k || b;
 }
-export function hoursHtml({ a, data, day, hi, h, lock, word, extra = '', pin = 0 }) {
-  const n = day.hours.length, st = n > 14 ? 3 : n > 9 ? 2 : 1, r = lock ? null : runOf(a, data, day, pin), H = ms => local(ms, data.offset).h, all = r && r.to - r.from >= day.hours.filter(x => x.ms + 3600e3 > Date.now()).length * 3600e3;
-  return `<section class="a7s vhour" id="hourly" data-jump="hourly"><div class="vh"><h2>시간별 판정</h2></div>${lock ? '' : `<p class="vs">${r ? `<b class="num">${H(r.from)}시부터 ${H(r.to) || 24}시까지</b> <span>${all ? '모두 GO입니다' : 'GO입니다'}</span>` : '<span>이날은 GO인 시간이 없습니다</span>'}</p>
+export function hoursHtml({ a, data, day, hi, h, lock, word, extra = '', pin = 0, op = null }) {
+  const n = day.hours.length, st = n > 14 ? 3 : n > 9 ? 2 : 1, r = lock ? null : runOf(a, data, day, pin, Date.now(), op), inN = op && !op.all ? day.hours.filter(x => inOpen(op, local(x.ms, data.offset).h)).length : 99, none = inN < 3 && op.b - op.a > (inN + 1) * 60,   /* 밤에 여는 곳: 막대가 닿는 시간이 거의 없으면 여는 시간만 */ H = ms => local(ms, data.offset).h, all = r && r.to - r.from >= day.hours.filter(x => x.ms + 3600e3 > Date.now()).length * 3600e3;
+  return `<section class="a7s vhour" id="hourly" data-jump="hourly"><div class="vh"><h2>시간별 판정</h2></div>${lock ? '' : `<p class="vs">${a.id === 'indoor' ? '<span>실내라 날씨와 상관없이 갈 수 있습니다</span>' : none ? `<span>운영 시간</span> <b class="num" data-noi18n>${op.t}</b>` : r ? `<b class="num">${H(r.from)}시부터 ${H(r.to) || 24}시까지</b> <span>${all ? '모두 GO입니다' : 'GO입니다'}</span>` : `<span>${op && !op.all ? '운영 시간에는 GO인 시간이 없습니다' : '이날은 GO인 시간이 없습니다'}</span>`}</p>
     <div class="vhr" style="--n:${n}">${day.hours.map((x, k) => { const l = showLv(a, data, x.level), t = H(x.ms); return `<button type="button" class="${COL[l]}${k === hi ? ' on' : ''}${x.ms + 3600e3 < Date.now() ? ' past' : ''}" data-hr="${k}" aria-pressed="${k === hi}" aria-label="${t}시 ${goWord(l)}"><i></i><small class="num">${k % st === 0 ? t : ''}</small></button>`; }).join('')}</div>
     <p class="vpk num"><b>${H(h.ms)}시</b> <b class="vw ${COL[showLv(a, data, h.level)]}">${goWord(showLv(a, data, h.level))}</b> <span>막대를 누르면 그 시간의 판정으로 바뀝니다</span></p>`}${extra}</section>`;
 }
