@@ -10,7 +10,10 @@
 // 겉모양(12-24 대표 승인): 앱 장소 화면(js/ui/vd.js heroHtml, css/nh.css .vhero)과 같은 모양 — 큰 사진 위 이름·오늘은·큰 판정. 밝게·어둡게는 기기 설정대로. 칩 모서리 6 · 단추 8, 글자 12 이상, 금색은 로고에만.
 // 판정 = R2 pre/h/all-<시각%48>.json(앱 목록과 같은 값). 장소 순번은 index/loc 의 셋째 값(tools/loc_idx.py), 목록 지문(_h)이 다르면 판정 없이 앱으로 안내
 import { polite } from '../../js/engine/polite.js';
-import { shutOn, seasonHard, inSeason } from '../../js/engine/shut.js';
+import { shutOn, shutWord, seasonHard, inSeason } from '../../js/engine/shut.js';
+import { tzAt, offAt } from '../_tz.js';
+import { offsetFor } from '../_wxlib.js';
+import { koName } from '../../js/ui/pname.js';
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const KIND = { exp: '체험', scene: '장면', sight: '명소' };
 const KORDER = ['exp', 'scene', 'sight'];
@@ -145,10 +148,16 @@ const V = { g: ['go', 'GO', '가도 좋습니다.'], i: ['go', 'GO', '실내라 
 const WD = '일월화수목금토', kst = (n = 0) => new Date(Date.now() + 9 * 36e5 + n * 864e5).toISOString().slice(0, 10), dow = d => WD[new Date(d + 'T12:00:00Z').getUTCDay()], dk = d => `${+d.slice(5, 7)}월 ${+d.slice(8)}일`;
 // 4만 곳 판정 글자(지금 시각 것). 한 시간 동안 메모리에 둠
 let _pre = null;
-export async function preAll(env) {
+export async function preAll(env, req) {
   const H = Math.floor(Date.now() / 36e5); if (_pre?.H === H) return _pre.o; if (!env.GRID) return null;
   let o = null;
   for (const k of [`pre/h/all-${H % 48}.json`, 'pre/all.json']) { try { const r = await env.GRID.get(k); if (r && Date.now() - new Date(r.uploaded).getTime() < (k[4] === 'h' ? 16 : 30) * 36e5) { o = await r.json(); break; } } catch { /* 다음 */ } }
+  /* 12-26 Fable: 곳을 합치거나 빼고 올린 뒤 다음 전체 계산까지(최대 6시간) 가게 카드가 '예보를 준비하고 있습니다'로 비어 있었음. 화면(nh.js PRE)처럼 옛 번호를 새 번호로 맞춰 씀 */
+  const M = o && req ? await getJSON(env, req, '/data/nh/prev.json').catch(() => null) : null;
+  if (M && o.h !== M.h && M.pv && o.h === M.pv[1] && o.n === M.pv[0]) {
+    const no = new Set(M.dl || []), d = {}; for (const k in o.d) { let s = no.size ? [...o.d[k]].filter((_, i) => !no.has(i)).join('') : o.d[k]; s = s.padEnd(M.n, '-'); if (M.ch) { const a = [...s]; for (const i of M.ch) a[i] = '-'; s = a.join(''); } d[k] = s; }
+    o = { ...o, h: M.h, n: M.n, d };
+  }
   if (o) _pre = { H, o }; return o;
 }
 const kname = n => { const m = /^[^A-Za-z(（]*[가-힣][^A-Za-z(（]*/.exec(n); return m && m[0].trim().length > 1 ? m[0].trim() : n; };   // 우리말 이름만
@@ -166,7 +175,7 @@ async function placePage(env, req, id) {
     getJSON(env, req, `/data/world/countries.json`),
     getJSON(env, req, `/data/known_names.json`),
     getJSON(env, req, `/data/world/prac/${cc}.json`),
-    preAll(env).catch(() => null),
+    preAll(env, req).catch(() => null),
   ]);
   const p = (list || []).find(x => x.id === id);
   if (!p) return null;
@@ -176,16 +185,16 @@ async function placePage(env, req, id) {
   const facts = storyCC?.[zid]?.[id] || [], pr = prCC?.[id] || null;
   const closed = p.ac?.st === 'closed', ssn = MON(p.m);
   // 판정: 앱 목록과 같은 글자
-  const days = Array.from({ length: 7 }, (_, i) => kst(i)), L = pre && no != null && (pre.h === loc._h || (loc._p && pre.h === loc._p[1] && no < loc._p[0])) && !closed ? days.map(d => pre.d[d]?.[no] || '-') : days.map(() => '-');
+  const days = Array.from({ length: 7 }, (_, i) => kst(i)), L = pre && no != null && (pre.h === loc._h || (loc._p && pre.h === loc._p[1] && no < loc._p[0])) && !closed ? days.map(d => (shutOn(p.cx, d) ? 'c' : pre.d[d]?.[no] || '-')) : days.map(d => (!closed && shutOn(p.cx, d) ? 'c' : '-')), vw = i => (L[i] === 'c' ? shutWord(shutOn(p.cx, days[i]) || '') : V[L[i]][1]);   // 12-26 휴무·행사 기간을 날짜마다 덮음(히메지성 12/29 가 GO 로 보이던 것)
   // 낮에 가는 곳인데 그곳이 이미 저녁(18시 뒤)이면 '오늘은' 대신 내일 판정부터(12-24)
-  const lt = p.lon == null ? null : new Date(Date.now() + Math.round(p.lon / 15) * 36e5), T0 = !!lt && lt.toISOString().slice(0, 10) === days[0] && lt.getUTCHours() >= 18 && !/stars|aurora|camp|night|firefly/.test([].concat(p.a || []).join()) && /[ghx]/.test(L[0]) && /[ghx]/.test(L[1]) ? 1 : 0;
-  const t = closed ? ['off', '갈 수 없음', p.ac.why ? `${String(p.ac.why).replace(/[.\s]+$/, '')}.` : '지금은 닫혀 있습니다.'] : V[L[T0]], nx = L.findIndex((x, i) => i > T0 && (x === 'g' || x === 'i')), nGo = L.filter(x => x === 'g' || x === 'i').length;
+  const lt = p.lon == null ? null : new Date(Date.now() + (offAt(tzAt(p.lat, p.lon)) ?? offsetFor(null, p.lon)) * 1e3), T0 = !!lt && lt.toISOString().slice(0, 10) === days[0] && lt.getUTCHours() >= 18 && !/stars|aurora|camp|night|firefly/.test([].concat(p.a || []).join()) && /[ghx]/.test(L[0]) && /[ghx]/.test(L[1]) ? 1 : 0;
+  const t = closed ? ['off', '갈 수 없음', p.ac.why ? `${String(p.ac.why).replace(/[.\s]+$/, '')}.` : '지금은 닫혀 있습니다.'] : V[L[T0]] && [V[L[T0]][0], vw(T0), V[L[T0]][2]], nx = L.findIndex((x, i) => i > T0 && (x === 'g' || x === 'i')), nGo = L.filter(x => x === 'g' || x === 'i').length;
   const say = []; if (t) { if (T0) say.push(t[2]); else if (L[0] === 's') say.push(`시즌은 ${ranges(p.m)}입니다.`); else if (L[0] === 'c') say.push(`${shutOn(p.cx, days[0]) || '오늘은 휴무입니다'}.`); else say.push(t[2]); }
-  if (t && !closed && L[0] !== 's') say.push(L[T0] === 'g' ? `이번 주는 7일 가운데 ${nGo}일이 GO입니다.` : L[0] === 'i' ? '' : nx > 0 ? `다음 GO는 ${dk(days[nx])} ${dow(days[nx])}요일입니다.` : '7일 안에는 GO인 날이 없습니다.');
-  const ko = /^([^A-Za-z(（]*[가-힣][^A-Za-z(（]*)\s*[(（]?(.+?)[)）]?$/.exec(p.n), nm = ko && ko[1].trim().length > 1 ? ko[1].trim() : p.n, sub = nm === p.n ? '' : ko[2].replace(/^[(（]|[)）]+$/g, '').replace(/\s*[(（]/, ' · ');
+  if (t && !closed && L[0] !== 's') say.push(L[T0] === 'g' ? `이번 주는 7일 가운데 ${nGo}일이 GO입니다.` : L[0] === 'i' ? '' : nx > 0 ? `다음 GO는 ${dk(days[nx])} ${dow(days[nx])}요일입니다.` : L.every(x => x === 'c') ? '' : '7일 안에는 GO인 날이 없습니다.');
+  const kn = koName(p.n), nm = /[가-힣]{2}/.test(kn) && p.n.includes(kn) ? kn : p.n, sub = nm === p.n ? '' : p.n.replace(nm, ' ').replace(/[（]/g, '(').replace(/[）]/g, ')').replace(/\(\s*\)/g, ' ').trim().replace(/^\(/, '').replace(/\)+$/, '').replace(/\s*\(/g, ' · ').replace(/\)/g, '').replace(/\s+/g, ' ').replace(/^[·,\-\s]+|[·,\-\s]+$/g, '');   // 12-26 한국어 이름만 있는 곳('정방폭포')을 '정방폭 (포)'로 쪼개던 것
   const app = `/#/w/${id}`, ph = p.ph || [], h0 = ph[0];
   const hero = `<div class="vhero${h0 ? '' : ' nop'}">${h0 ? `<img src="${esc(thumb(h0.u, 960))}" alt="${esc(p.n)}" fetchpriority="high" onerror="this.remove()">` : ''}<div class="vt"><h1>${esc(nm)}${sub ? ` <small>${esc(sub)}</small>` : ''}</h1>${t ? `<p class="vat">${closed ? '지금은' : T0 ? '내일은' : '오늘은'}</p><p class="vgo ${t[0]}${t[1] === 'NO-GO' ? ' s2' : ''}"><span>${t[1]}</span></p><div class="vsay">${say.filter(Boolean).map(x => `<p>${esc(x)}</p>`).join('')}</div>` : `<div class="vsay" style="margin-top:8px"><p>${esc(p.l || '')}</p></div>`}</div>${h0 ? `<span class="cr">${esc([h0.by, h0.lic].filter(Boolean).join(' · '))}</span>` : ''}</div>`;
-  const wk = L.some(x => x !== '-') ? `<section><h2>날짜별 판정</h2><p class="sub">${dk(days[0])} ${new Date(Date.now() + 9 * 36e5).getUTCHours()}시 기준입니다</p><div class="vds">${days.map((d, i) => `<div><small>${i ? (i === 1 ? '내일' : `${+d.slice(5, 7)}/${+d.slice(8)}`) : '오늘'} ${dow(d)}</small>${V[L[i]] ? `<span class="vw ${V[L[i]][0]}">${V[L[i]][1]}</span>` : '<span class="vw off">예보 전</span>'}</div>`).join('')}</div><div class="bts"><a class="btn" href="${app}">시간별 날씨와 판정 이유 보기</a></div></section>` : `<div class="bts"><a class="btn" href="${app}">날씨와 판정 보기</a></div>`;
+  const wk = L.some(x => x !== '-') ? `<section><h2>날짜별 판정</h2><p class="sub">${dk(days[0])} ${new Date(Date.now() + 9 * 36e5).getUTCHours()}시 기준입니다</p><div class="vds">${days.map((d, i) => `<div><small>${i ? (i === 1 ? '내일' : `${+d.slice(5, 7)}/${+d.slice(8)}`) : '오늘'} ${dow(d)}</small>${V[L[i]] ? `<span class="vw ${V[L[i]][0]}">${vw(i)}</span>` : '<span class="vw off">예보 전</span>'}</div>`).join('')}</div><div class="bts"><a class="btn" href="${app}">시간별 날씨와 판정 이유 보기</a></div></section>` : `<div class="bts"><a class="btn" href="${app}">날씨와 판정 보기</a></div>`;
   // 같은 말 되풀이 빼기(js/ui/map.js worldExtra 와 같은 방법: 두 글자 묶음이 절반 넘게 겹치면)
   const bg = x => { const k = String(x).replace(/[^가-힣a-z0-9]/gi, ''), o = new Set(); for (let i = 0; i < k.length - 1; i++) o.add(k.slice(i, i + 2)); return o; }, used = p.l ? [bg(p.l)] : [];
   const fresh = x => { const A = bg(x); if (used.some(B => { let n = 0; for (const y of A) if (B.has(y)) n++; return n / Math.min(A.size, B.size) > .5; })) return false; used.push(A); return true; };
@@ -206,7 +215,7 @@ ${wk}${intro}${wr.length ? `<section><h2>알아 둘 점</h2><div class="intro">$
 <p class="note" style="margin-top:36px">${[p.src && `<a href="${esc(p.src)}" rel="nofollow noopener">장소 자료 출처</a>`, ...ph.slice(0, 7).map((x, i) => `<a href="${esc(x.pg || x.u)}" rel="nofollow noopener">사진 ${i + 1} 원본</a>`), p.ck && `정보 확인 ${p.ck.replace(/-/g, '.')}`].filter(Boolean).join(' · ')}</p>`;
   const url = `${BASE}/w/${id}`, og = h0 ? `${BASE}/og/w/ko/${id}.jpg` : '';
   const extra = ld(crumbLd([['GONOGO', BASE + '/'], [c.n, `${BASE}/w/c/${cc}`], [zn, `${BASE}/w/z/${zid}`], [p.n, url]])) + ld({ '@context': 'https://schema.org', '@type': 'TouristAttraction', name: p.n, description: p.l || undefined, url, image: h0 ? thumb(h0.u, 960) : undefined, geo: p.lat != null ? { '@type': 'GeoCoordinates', latitude: p.lat, longitude: p.lon } : undefined, address: { '@type': 'PostalAddress', addressCountry: cc, addressRegion: zn } });
-  return page({ title: `${p.n} 날씨 판정과 시즌`, body, canon: url, index: !!(p.l && p.src && facts.length), desc: [p.l && dot(p.l).replace(/([^.!?])$/, '$1.'), ssn && ssn !== '연중' ? `시즌은 ${ssn}입니다.` : '', `${zn}, ${c.n}. 오늘부터 7일 동안 가도 좋은 날씨인지 GO, 주의, NO-GO로 보여 드립니다.`].filter(Boolean).join(' '), image: og, extra });
+  return page({ title: `${nm}${sub && sub.length < 40 ? ` (${sub})` : ''} 날씨 판정과 시즌`, body, canon: url, index: !!(p.l && p.src && facts.length), desc: [p.l && dot(p.l).replace(/([^.!?])$/, '$1.'), ssn && ssn !== '연중' ? `시즌은 ${ssn}입니다.` : '', `${zn}, ${c.n}. 오늘부터 7일 동안 가도 좋은 날씨인지 GO, 주의, NO-GO로 보여 드립니다.`].filter(Boolean).join(' '), image: og, extra });
 }
 
 // 공유 링크 /w/<id>?l=<언어> (12-23): 메신저에는 가로 티켓 미리보기, 사람이 누르면 바로 앱의 그 장소(판정 화면)로

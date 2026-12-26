@@ -44,7 +44,7 @@ body.pl-on :is(.a7,.a7h,.a7bar){letter-spacing:-.012em}
 .pl-on .a7 .wx5{background:none;border-radius:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding-left:0;padding-right:0}
 .pl-on .a7 .wx5>div{border-color:transparent}
 .pl-on .a7 .wx5 .v{font-size:16px;font-weight:700}
-.pl-on .a7 .wx5 .k{font-size:12px;color:var(--fg3)}
+.pl-on .a7 .wx5 .k{font-size:12px;color:var(--fg3);white-space:normal;line-height:1.25;text-align:center}/* 12-26 영어 'Snowfall, full day'가 옆 칸을 덮던 것 */
 .pl-on .a7 .best{font-size:14px}
 .pl-on .a7 .best [class^="gv-lv"]{color:var(--fg)}
 .pl-on .a7 .want-line{border:0;border-radius:0;border-bottom:1px solid var(--line);background:none;padding-left:0;padding-right:0;min-height:52px;font-size:15px}

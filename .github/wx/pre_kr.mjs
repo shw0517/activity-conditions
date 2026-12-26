@@ -1,0 +1,56 @@
+// 한국 장소만 다시 판정해 미리 해 둔 판정(pre/all, pre/win, pre/h/*)에 덮어쓰기(12-26).
+// 까닭: pre_all.mjs 는 유럽 예보 조각만 읽는데 장소 화면은 한국에 기상청 단기예보(3시간마다)를 덮어 쓴다 → 한국 목록 100곳 중 16곳이 장소 화면과 달랐음.
+// 그래서 사이트와 똑같은 /api/wx(기상청 포함)로, 기상청 발표가 바뀔 때마다 한 번 돈다. 목록이 새로 올라간 뒤(X.ch: 종류·위치·실내가 바뀐 곳)도 같이 다시 판정.
+// 순서: pre_kr_io.py get → 이 파일 → pre_kr_io.py put.  결과 WX_OUT/prekr/*.json (바뀐 파일만), 할 일이 없으면 아무것도 안 만듦
+import fs from 'node:fs';
+import path from 'node:path';
+import vm from 'node:vm';
+import { AsyncLocalStorage } from 'node:async_hooks';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+const SITE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..'), HOST = process.env.WX_HOST || 'https://getgonogo.com', CON = Number(process.env.PRE_CON || 6);
+const DIR = path.join(process.env.WX_OUT || path.join(SITE, '.github/wx/_out'), 'prekr'), IN = path.join(DIR, 'in'), PUT = path.join(DIR, 'out');
+globalThis.window = globalThis; globalThis.localStorage = { getItem: () => null, setItem() {} }; globalThis.dispatchEvent = () => true;
+globalThis.CustomEvent ||= class { constructor(t, o) { this.type = t; this.detail = o?.detail; } };
+vm.runInThisContext(fs.readFileSync(path.join(SITE, 'vendor/astronomy.browser.min.js'), 'utf8'));
+const AT = new AsyncLocalStorage(), now0 = Date.now.bind(Date); Date.now = () => AT.getStore() ?? now0();
+const real = globalThis.fetch; let api = 0, bad = 0;
+const rd = p => (fs.existsSync(p) ? fs.readFileSync(p) : null), J = p => { const b = rd(p); return b ? JSON.parse(b) : null; };
+globalThis.fetch = async (u, o) => {
+  u = String(u);
+  if (u.startsWith('/data/')) { const b = rd(path.join(SITE, decodeURIComponent(u.split('?')[0]))); return b ? new Response(b) : new Response('', { status: 404 }); }
+  if (u.startsWith('/api/wx')) for (let k = 0; ; k++) { api++; try { const r = await real(HOST + u, { headers: { 'user-agent': 'gonogo-pre/2' }, signal: AbortSignal.timeout(20000) }); if (r.ok || k >= 2) { if (!r.ok) bad++; return r; } } catch (e) { if (k >= 2) { bad++; throw e; } } await new Promise(z => setTimeout(z, 1500 * (k + 1))); }
+  if (u.startsWith('/')) return new Response('', { status: 404 });
+  return real(u, o);
+};
+const { judgePlace } = await import(pathToFileURL(path.join(SITE, 'js/ui/world_judge.js')).href);
+const { baseTime } = await import(pathToFileURL(path.join(SITE, 'functions/_kma.js')).href), B = baseTime(), BASE = B.date + B.time;
+const X = J(path.join(SITE, 'data/nh/idx.json')), H0 = Math.floor(now0() / 36e5), all = J(path.join(IN, 'all.json'));
+if (!all) { console.log('올라간 판정이 없음'); process.exit(0); }
+const same = all.h === X.h, old = !same && X.pv?.[1] === all.h && X.pv[0] === all.n;
+if (!same && !old) { console.log('목록과 판정의 번호가 서로 달라 다음 전체 판정까지 기다림'); process.exit(0); }
+const mark = `${BASE}/${X.h}/${X.ch?.length || 0}`; if (all.kr === mark && process.env.PRE_FORCE !== '1') { console.log('이미 한 것', mark); process.exit(0); }
+const chm = X.ch?.length ? `${X.h}/${X.ch.length}` : all.ch, no = new Set(X.dl || []), at = same ? null : Array.from({ length: all.n }, (_, i) => i).filter(i => !no.has(i)), pos = i => (same ? i : at[i]);   // 새 목록 자리 → 판정 글자 자리
+const kr = r => X.z[r[2]][1] === 'KR', L = X.r.map((r, i) => i).filter(i => X.r[i][4] != null && pos(i) != null && (kr(X.r[i]) || (all.ch !== chm && X.ch?.includes(i))));
+const HF = []; for (let k = 0; k < 14; k++) { const f = J(path.join(IN, `h/all-${(H0 + k) % 48}.json`)); if (f?.hour === H0 + k && f.h === all.h) HF.push([k, f]); }
+const CODE = v => (v.shut ? 'c' : v.season ? 's' : v.kind === 'indoor' ? 'i' : { 적기: 'g', 가능: 'g', 주의: 'h', 불가: 'x' }[v.level] || '-');
+const set = (o, i, c) => { if (c !== '-') o[pos(i)] = c; }, A = Object.fromEntries(all.days.map(d => [d, [...all.d[d]]])), F = HF.map(([k, f]) => [k, f, Object.fromEntries(f.days.map(d => [d, [...f.d[d]]]))]);
+const t0 = now0(), Q = [...L]; let diff = 0;
+await Promise.all(Array.from({ length: CON }, async () => { for (;;) {
+  const i = Q.pop(); if (i == null) return; const r = X.r[i], m = r[6] & 4095;
+  const p = { _one: 1, id: r[0], n: r[1], a: X.a[r[3]], lat: r[4], lon: r[5], zid: X.z[r[2]][0], m: m ? Array.from({ length: 12 }, (_, k) => k + 1).filter(k => m & (1 << (k - 1))) : [], wa: '', in1: 0, cx: X.cx?.[i] };
+  const st = d => Date.parse(d + 'T00:00Z') - p.lon / 15 * 36e5;
+  for (const [q, d] of all.days.entries()) {
+    let c; try { c = r[6] & 4096 ? 'i' : CODE(await judgePlace(p, d, p.zid)); } catch { bad++; continue; }
+    if (c !== '-' && A[d][pos(i)] !== c) diff++; set(A[d], i, c); let end = null;
+    for (const [k, , o] of F) { if (!o[d]) continue; let v = c; if (k && q < 2 && !'sci-'.includes(c)) { const t = (H0 + k) * 36e5 + 1000; if (t >= st(d) - 72e5) { v = end; if (v == null) { try { v = await AT.run(t, async () => CODE(await judgePlace(p, d, p.zid))); } catch { v = c; } if (t > st(d) + 27 * 36e5) end = v; } if (v === '-') v = c; } } set(o[d], i, v); }
+  }
+} }));
+if (bad > L.length * .1) { console.log('받지 못한 것이 많아 올리지 않음', bad); process.exit(1); }
+const w1 = (f, o) => { const p = path.join(PUT, f); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, JSON.stringify(o)); }, join = o => Object.fromEntries(Object.entries(o).map(([d, a]) => [d, a.join('')]));
+w1('all.json', { ...all, kr: mark, ch: chm, d: join(A) }); F.forEach(([k, f, o]) => w1(`h/all-${(H0 + k) % 48}.json`, { ...f, kr: mark, d: join(o) }));
+// 첫 화면 창문 가운데 한국 것
+const W = J(path.join(SITE, 'data/nh/win.json')), kw = Object.entries(W.win).filter(([, w]) => w.cc === 'KR');
+const one = async (id, w, d) => { const r = await judgePlace({ id, ...w, zn: w.c }, d, w.zid); return r && !r.shut && (r.season || !r.nodata) && (r.level || r.season || r.kind === 'indoor') ? { season: r.season, kind: r.kind === 'indoor' ? 'indoor' : undefined, level: r.level, text: r.text, say: r.say, why: r.why, facts: r.facts, clim: r.clim, split: r.split } : null; };
+const wf = [[0, 'win.json', J(path.join(IN, 'win.json'))]]; for (let k = 0; k < 14; k++) { const n = `h/win-${(H0 + k) % 48}.json`, f = J(path.join(IN, n)); if (f?.hour === H0 + k) wf.push([k, n, f]); }
+for (const [k, n, f] of wf) { if (!f) continue; await Promise.all(kw.map(async ([id, w]) => { for (const [q, d] of Object.keys(f.d).entries()) { if (k && q > 1) { const z = wf[0][2]?.d[d]?.[id]; if (z) f.d[d][id] = z; continue; } try { const o = await (k ? AT.run((H0 + k) * 36e5 + 1000, () => one(id, w, d)) : one(id, w, d)); if (o) f.d[d][id] = o; else delete f.d[d][id]; } catch { /* 그대로 둠 */ } } })); w1(n, f); }
+console.log('한국 다시 판정', L.length, '곳 · 시각', F.length, '개 · 달라진 글자', diff, '· 받음', api, '실패', bad, '· 창문', kw.length, '·', mark, Math.round((now0() - t0) / 1000) + '초');

@@ -7,6 +7,7 @@
 // 응답 모양은 site/js/sources/openmeteo.js 의 날씨 부분과 같다: { times:[UTC ms], offset, source, v:{temp,...}, models, grid, elevation }
 // 필요한 설정(Cloudflare Pages): R2 바인딩 GRID(버킷 gonogo-grid), (선택) DATA_GO_KR_KEY(기상청), (선택) DB(D1, 기상청 하루 호출 수 세기)
 import { readPoint, offsetFor, SOURCE_NAME, dewFrom, cloudCode, rainCode, snowCode, refeel } from '../_wxlib.js';
+import { tzAt, offAt } from '../_tz.js';
 import { inKorea, toGrid, baseTime, fetchVilage, parseVilage, packKma, unpackKma, overlayKma } from '../_kma.js';
 
 const KMA_DAILY_SOFT = 8000;      // 공공데이터포털 개발계정 하루 10,000회 중 자동 작업 몫을 남긴다
@@ -213,7 +214,7 @@ export async function onRequestGet({ request, env, waitUntil }) {
   if (!man) return out({ error: '자료 준비 중' }, 503);
   const kr = inKorea(la, lo), base = kr ? baseTime() : null;
   const em = await extMeta(env, man.run).catch(() => null);
-  const ckey = `${url.origin}/__wxcache/pt/${man.id}/${em?.run || '-'}/${base ? base.date + base.time : '-'}/${la}/${lo}/${elev != null && isFinite(elev) ? Math.round(elev / 10) * 10 : '-'}/${land ?? '-'}`;
+  const ckey = `${url.origin}/__wxcache/pt3/${man.id}/${em?.run || '-'}/${base ? base.date + base.time : '-'}/${la}/${lo}/${elev != null && isFinite(elev) ? Math.round(elev / 10) * 10 : '-'}/${land ?? '-'}`;
   const hit = await cGet(ckey);
   if (hit) return out(hit, 200, 1800);
 
@@ -230,9 +231,9 @@ export async function onRequestGet({ request, env, waitUntil }) {
   }
   // 바다 지점이면 가까운 등록 바다 장소, 어디든 가까운 등록 장소 대기질(없으면 빠진 채로)
   const { tz: tzNear, ...near } = await nearSeaAir(env, la, lo, s.grid?.land === false).catch(() => ({}));
-  const tz = kr ? 'Asia/Seoul' : tzNear || null;
+  const tz = kr ? 'Asia/Seoul' : tzAt(la, lo) || tzNear || null;   // 12-26: 장소 좌표로 만든 시간대 표 먼저(옛 등록 장소에서 먼 곳은 경도로 어림해 파리 1시간, 델리 30분이 틀렸음)
   const body = JSON.stringify({
-    times: s.times, offset: offsetFor(tz, lo), timezone: tz, source: SOURCE_NAME + (s.kma ? '·기상청' : ''),
+    times: s.times, offset: offAt(tz) ?? offsetFor(tz, lo), timezone: tz, source: SOURCE_NAME + (s.kma ? '·기상청' : ''),
     v: s.v, models: s.models, grid: s.grid, elevation: s.elevation, run: s.run, kma: s.kma || null, made: Date.now(), ...near,
     ...(ext ? { ext } : {}),
   });

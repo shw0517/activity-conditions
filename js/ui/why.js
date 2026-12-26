@@ -24,7 +24,7 @@ const WAVE = { _: '물가가 위험합니다', wave: '해안이 위험합니다'
 const R72 = { cave: '동굴이 잠기곤 합니다', glacier: '얼음이 미끄럽습니다', raft: '물살이 사납습니다', waterfall: '계곡이 위험합니다' };
 const WATER = new Set(['kite', 'paddle', 'raft', 'whale', 'boat', 'swim', 'diving', 'scuba', 'surf', 'fishing', 'wave']), HIGH = new Set(['view', 'mountain', 'ski', 'glacier', 'cloudsea', 'zip', 'climb', 'hike']), AIR = new Set(['balloon', 'paraglide', 'skydive', 'aviation', 'drone']);
 const pick = (T, s) => T[s] || T._ || '';
-const stormSay = s => (WATER.has(s) ? '물 위는 벼락이 위험합니다' : HIGH.has(s) ? '산 위는 벼락이 위험합니다' : AIR.has(s) ? '공중은 벼락이 위험합니다' : '야외에서는 벼락이 위험합니다');
+const stormSay = s => (WATER.has(s) ? '물 위는 벼락이 위험합니다' : HIGH.has(s) && s !== 'view' ? '산 위는 벼락이 위험합니다' : AIR.has(s) ? '공중은 벼락이 위험합니다' : '야외에서는 벼락이 위험합니다');
 
 /* 새 종류(SPEC): r = { k, label, v, u, a, b, lo, hi, c, lv } */
 function specWhy(r, s) {

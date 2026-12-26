@@ -1,13 +1,13 @@
 // 안전 묶음(12-09): 긴급번호 · 작은 지도(장소 + 챔버·응급실·대피소…) · 시설 목록(주소·전화·길찾기·출처).
 // 자료: data/safety/p/<id>.json (tools/safety/build.py). 시설은 OpenStreetMap(© 기여자, ODbL) + 사람이 조사한 감압챔버.
 // 거리는 직선. 이동 시간은 출처가 있을 때만(손으로 넣은 지역 자료).
-import { navMenu } from './pointmeta.js?v=20261226100411';
-import { passportLine, passport, isoOfPlace } from './advisory.js?v=20261226100411';
-import { mountMini } from './map.js?v=20261226100411';
+import { navMenu } from './pointmeta.js?v=20261226122205';
+import { passportLine, passport, isoOfPlace } from './advisory.js?v=20261226122205';
+import { mountMini } from './map.js?v=20261226122205';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const icon = n => `<i class="ph ph-${n}" aria-hidden="true"></i>`;
-const BUILD = '20261226100411';   // tools/stamp.py 가 바꾼다
+const BUILD = '20261226122205';   // tools/stamp.py 가 바꾼다
 const ver = () => BUILD;
 
 export const SF_T = {
@@ -76,7 +76,7 @@ const telHref = n => String(n).split(/[;,/]/)[0].replace(/[^0-9+]/g, '');
 const tel = n => `<a class="tel${String(n).split(';')[0].trim().length > 11 ? ' long' : ''}" href="tel:${esc(telHref(n))}">${icon('phone')}${esc(String(n).split(';')[0].trim())}</a>`;
 /* 외국어 화면에서 사전에 없는 한국어 지명은 안 보임(12-26) */
 const cityOf = c => { if (!c || !window.__lang || window.__lang === 'ko') return c || ''; const t = window.__tr?.(c, false) || c; return /[가-힣]/.test(t) ? '' : t; };
-const fname = f => (window.__lang === 'ko' || !window.__lang ? f.k || f.e || f.n : (f.e || f.n || '').replace(/\s*[(（][^()（）]*[가-힣][^()（）]*[)）]/g, '').trim() || f.e || f.n) || SF_T[f.t].n;
+const fname = f => (window.__lang === 'ko' || !window.__lang ? f.k || (/[가-힣]/.test(f.n || '') && f.n) || f.e || f.n : (f.e || f.n || '').replace(/\s*[(（][^()（）]*[가-힣][^()（）]*[)）]/g, '').trim() || f.e || f.n) || SF_T[f.t].n;
 const srcLink = (u, label = '출처') => (u ? `<a class="sf-src" href="${esc(u)}" target="_blank" rel="noopener">${label}</a>` : '');
 const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
 
@@ -291,7 +291,7 @@ async function aroundLayer(map, p, picked) {
   const ko = () => !window.__lang || window.__lang === 'ko';
   map.on('click', 'sfa-c', ev => {
     const f = ev.features?.[0]; if (!f) return; const pr = f.properties, [lon, lat] = f.geometry.coordinates, T = SF_T[pr.t] || SF_T.hos;
-    const nm = (ko() && pr.k) || pr.e || pr.n || T.n;
+    const nm = (ko() && (pr.k || (/[가-힣]/.test(pr.n || '') && pr.n))) || pr.e || pr.n || T.n;
     const el = document.createElement('div'); el.className = 'sf-pop';
     el.innerHTML = `<small style="--c:${T.c}"><i></i>${T.n}${pr.t === 'hos' ? ' · 응급실 확인 필요' : ''}${pr.b ? ` · 큰 병원(${esc(pr.b)})` : ''}</small><b>${esc(nm)}</b>${pr.n && pr.n !== nm ? `<span lang="" data-noi18n>${esc(pr.n)}</span>` : ''}<span class="sf-pn">이 장소에서 직선 ${kmTxt(kmBetween(p.lat, p.lon, lat, lon))}</span><div class="sf-b">${pr.tel ? tel(pr.tel) : ''}${navMenu({ name: nm, lat, lon })}</div>`;
     new ML.Popup({ closeButton: true, maxWidth: '260px', className: 'h2-popup', offset: 8 }).setLngLat([lon, lat]).setDOMContent(el).addTo(map);
@@ -381,7 +381,7 @@ function globeAll(map) {
   map.on('moveend', load);
   map.__sfOpenAll = f => {
     if (!f) return; const pr = f.properties, [lon, lat] = f.geometry.coordinates, T = SF_T[pr.t] || SF_T.hos;
-    const nm = ((!window.__lang || window.__lang === 'ko') && pr.k) || pr.e || pr.n || T.n;
+    const nm = ((!window.__lang || window.__lang === 'ko') && (pr.k || (/[가-힣]/.test(pr.n || '') && pr.n))) || pr.e || pr.n || T.n;
     const el = document.createElement('div'); el.className = 'sf-pop';
     el.innerHTML = `<small style="--c:${T.c}"><i></i>${T.n}${pr.t === 'hos' ? ' · 응급실 확인 필요' : ''}${pr.b ? ` · 큰 병원(${esc(pr.b)})` : ''}</small><b>${esc(nm)}</b>${pr.n && pr.n !== nm ? `<span lang="" data-noi18n>${esc(pr.n)}</span>` : ''}<div class="sf-b">${pr.tel ? tel(pr.tel) : ''}${navMenu({ name: nm, lat, lon })}</div>`;
     map.__sfPop?.remove();

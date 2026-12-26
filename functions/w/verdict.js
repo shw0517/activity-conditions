@@ -6,6 +6,10 @@
 import { spots, dictEn, ensureBlog, BASE } from '../_blog.js';
 import { verdictCard, esc, ACTS, BLOG_V } from '../_blog_view.js';
 import { preAll, getJSON, thumb, ranges } from './[[path]].js';
+import { shutOn, shutWord } from '../../js/engine/shut.js';
+import { koName } from '../../js/ui/pname.js';
+import { tzAt, offAt } from '../_tz.js';
+import { offsetFor } from '../_wxlib.js';
 
 /* 가게 홈페이지용 사진 카드(12-25 대표 확정): /w/verdict?w=<장소 id>[&lang=ko|en|ja|zh|es][&size=wide]. 세계 4만 곳 모두.
    판정은 앱 목록과 같은 값(R2 pre/h/all), 글자 쪽은 짙은 바탕이고 사진은 위쪽(넓은 것은 오른쪽)에서 드러남. 사진 출처는 늘 보이게 */
@@ -31,14 +35,14 @@ async function photoCard(request, env, id, q) {
   const l = Object.hasOwn(T, q.get('lang')) ? q.get('lang') : 'ko', L = T[l], wide = q.get('size') === 'wide', nd = wide ? 7 : 5;
   let loc = await getJSON(env, request, `/data/world/index/loc/${id.slice(1, 3)}.json`), at = loc?.[id];
   if (at?.[3]) { id = at[3]; loc = await getJSON(env, request, `/data/world/index/loc/${id.slice(1, 3)}.json`); at = loc?.[id]; } if (!at) return null;
-  const [list, nm, pre] = await Promise.all([getJSON(env, request, `/data/world/pt/${at[0]}/${at[1]}.json`), l === 'ko' ? null : getJSON(env, request, `/data/i18n/names/${l}/${at[0]}.json`), preAll(env).catch(() => null)]);
+  const [list, nm, pre] = await Promise.all([getJSON(env, request, `/data/world/pt/${at[0]}/${at[1]}.json`), l === 'ko' ? null : getJSON(env, request, `/data/i18n/names/${l}/${at[0]}.json`), preAll(env, request).catch(() => null)]);
   const p = (list || []).find(x => x.id === id); if (!p) return null;
-  const cut = s => { let o; s = String(s || ''); while (o !== s) { o = s; s = s.replace(/\s*[(\uFF08][^()\uFF08\uFF09]*[)\uFF09]/g, ''); } return s.trim(); }, name = cut(nm?.x?.[p.n] || nm?.x?.[cut(p.n)] || p.n) || p.n;
+  const cut = s => { let o; s = String(s || ''); while (o !== s) { o = s; s = s.replace(/\s*[(\uFF08][^()\uFF08\uFF09]*[)\uFF09]/g, ''); } return s.trim(); }, name = l === 'ko' && /[가-힣]{2}/.test(koName(p.n)) ? koName(p.n) : cut(nm?.x?.[p.n] || nm?.x?.[cut(p.n)] || p.n) || p.n;
   // 날짜는 그 장소의 오늘부터(가게 손님은 현지에서 봄)
-  const day = n => new Date(Date.now() + (p.lon == null ? 9 : Math.round(p.lon / 15)) * 36e5 + n * 864e5).toISOString().slice(0, 10), days = Array.from({ length: 7 }, (_, i) => day(i));
-  const closed = p.ac?.st === 'closed', ok = pre && at[2] != null && (pre.h === loc._h || (loc._p && pre.h === loc._p[1] && at[2] < loc._p[0])) && !closed, V = days.map(d => (ok && pre.d[d]?.[at[2]]) || '-');
+  const day = n => new Date(Date.now() + (p.lon == null ? 9 : (offAt(tzAt(p.lat, p.lon)) ?? offsetFor(null, p.lon)) / 3600) * 36e5 + n * 864e5).toISOString().slice(0, 10), days = Array.from({ length: 7 }, (_, i) => day(i));
+  const closed = p.ac?.st === 'closed', ok = pre && at[2] != null && (pre.h === loc._h || (loc._p && pre.h === loc._p[1] && at[2] < loc._p[0])) && !closed, V = days.map(d => (!closed && shutOn(p.cx, d) ? 'c' : (ok && pre.d[d]?.[at[2]]) || '-'));   // 12-26 휴무·행사 기간을 날짜마다 덮음
   const k = closed ? 'z' : V[0], n = V.filter(x => x === 'g' || x === 'i').length, wd = d => new Intl.DateTimeFormat(L.loc, { weekday: 'short', timeZone: 'UTC' }).format(new Date(d + 'T12:00:00Z')), h0 = (p.ph || [])[0];
-  const word = L.v[k], big = word ? `<p class="a">${L.t[closed ? 2 : 0]}</p><p class="g ${COL[k] || ''}${word.length > 5 ? ' l' : ''}"><span>${word}</span></p>` : '';
+  const word = k === 'c' && shutWord(shutOn(p.cx, days[0]) || '') === '기간 아님' ? { ko: '기간 아님', en: 'Not on now', ja: '期間外', zh: '不在期间', es: 'Fuera de fechas' }[l] : L.v[k], big = word ? `<p class="a">${L.t[closed ? 2 : 0]}</p><p class="g ${COL[k] || ''}${word.length > 5 ? ' l' : ''}"><span>${word}</span></p>` : '';
   const say = [word ? L.say[k] || (k === 's' && l === 'ko' ? `시즌은 ${ranges(p.m)}입니다` : '') : L.wait, ok && !'sci'.includes(k) && word ? (n ? L.wk(n) : L.none) : ''].filter(Boolean);
   const wk = V.some(x => x !== '-') ? `<ul style="--nd:${nd}${l === 'es' && !wide ? ';--vf:12px' : ''}">${days.slice(0, nd).map((d, i) => { const w = V[i] === 's' || V[i] === 'c' || !L.v[V[i]] ? '-' : l === 'es' && V[i] === 'h' && !wide ? 'Precauc.' : L.v[V[i]]; return `<li><small>${wd(d)}</small><b>${+d.slice(8)}</b><i class="${COL[V[i]] || ''}">${w}</i></li>`; }).join('')}</ul>` : '';
   return `<!doctype html><html lang="${l}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${esc(name)} · GONOGO</title><style>${CARD}</style></head><body style="--mw:${wide ? 600 : 320}px"><a class="c${wide ? ' w' : ''}${h0 ? '' : ' np'}" href="${L.host}/#/w/${id}" target="_blank" rel="noopener">${h0 ? `<span class="p"><img src="${esc(thumb(h0.u, wide ? 960 : 500))}" alt=""></span>` : ''}<div class="b"><div class="t"><p class="n">${esc(name)}</p>${big}${say.map(x => `<p class="s">${esc(x)}</p>`).join('')}</div>${wk}<p class="f"><span>${h0 ? esc([h0.by, h0.lic].filter(Boolean).join(' · ')) : ''}</span><b>${L.more}</b></p></div></a></body></html>`;

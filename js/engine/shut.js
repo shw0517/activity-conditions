@@ -1,11 +1,17 @@
 // 닫는 때와 시즌 규칙 한곳(12-23 대표: "폐쇄 달, 판정은 좋은데 폐쇄 — 이런 건 명확히 명기"). 자료 = pt·idx 의 cx (tools/shut_build.py)
-// cx: 'x' 지금 갈 수 없음 · 'w1'~'w7' 월~일(뒤에 ':1101-0228' 이면 그 기간의 그 요일만) · '1001-0514' 해마다 · '20270111-20270211' 그해만 · 'now-20270301' 그날 다시 엶
+// cx: 'x' 지금 갈 수 없음 · 'w1'~'w7' 월~일(뒤에 ':1101-0228' 이면 그 기간의 그 요일만) · '1001-0514' 해마다 · '20270111-20270211' 그해만 · 'now-20270301' 그날 다시 엶 · 'e1127-1224' 그 기간에만 열림
 const D = (a, b) => `${+a}월 ${+b}일`;
 const inR = (a, b, k) => (a <= b ? k >= a && k <= b : k >= a || k <= b);
+export const key10 = k => String(k || '').split('-').map(x => x.padStart(2, '0')).join('-'), moOf = k => +String(k || '').split('-')[1];
+export const EVN = ['행사 기간이 아닙니다', '행사 날짜가 해마다 달라 먼저 확인해야 합니다'], shutWord = t => (EVN.includes(t) ? '기간 아님' : '휴무');
 export function shutOn(cx, key) {   // 닫혀 있으면 한 문장, 아니면 ''
+  if (cx?.length) key = key10(key);   // 12-26: 장소 화면의 날짜 칸은 '2027-1-4'처럼 0 없이 옴 → 1~9월·1~9일에 휴무를 못 알아보던 것
   if (!cx?.length || !/^\d{4}-\d\d-\d\d$/.test(key || '')) return '';
   const y = key.replace(/-/g, ''), md = y.slice(4), wd = (new Date(`${key}T12:00:00Z`).getUTCDay() + 6) % 7 + 1; let one = '';
+  const ev = cx.filter(c => c[0] === 'e');   // 행사(12-26 끝난 크리스마스 마켓이 GO 로 나오던 것): e1127-1224 = 그 기간에만 열림. 자료 = tools/fest_fix.py
+  if (ev.length && !ev.some(c => { const [a, b] = c.slice(1).split('-'); return b && inR(a, b, a.length === 8 ? y : md); })) return ev[0] === 'e0' ? EVN[1] : EVN[0];
   for (const c of cx) {
+    if (c[0] === 'e') continue;
     if (c === 'x') return '지금 갈 수 없습니다';
     if (c[0] === 'n') { if (y < c.slice(4)) return `${c.slice(4, 8)}년 ${+c.slice(8, 10)}월에 다시 열 예정입니다`; continue; }
     if (c[0] === 'w') { if (+c[1] === wd && (c[2] !== ':' || inR(...c.slice(3).split('-'), md))) one ||= `${'월화수목금토일'[wd - 1]}요일은 휴무입니다`; continue; }

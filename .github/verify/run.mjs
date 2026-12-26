@@ -172,4 +172,5 @@ S.nPlaces = Object.keys(S.places).length;   /* [적중, 채점한 날, 단계까
 { const f = path.join(DIR, 'summary.json'), strip = o => JSON.stringify({ ...o, updated: null });   /* 예비 실행처럼 내용이 같으면 고치지 않는다(빈 커밋 막기) */
   let old = null; try { old = JSON.parse(fs.readFileSync(f, 'utf8')); } catch { /* 없음 */ }
   if (!old || strip(old) !== strip(S)) fs.writeFileSync(f, JSON.stringify(S) + '\n'); }
+if (log.miss.length > 3) { console.error('장소를 못 찾음', log.miss.length); process.exitCode = 1; }   // 12-26: 장소 목록이 안 읽혀 32곳 중 2곳만 적히고도 '성공'이던 것
 console.log('verify', JSON.stringify({ ...log, all: S.all, nPlaces: S.nPlaces, months: [...dirty] }));

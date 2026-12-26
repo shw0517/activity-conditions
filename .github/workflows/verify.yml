@@ -25,6 +25,7 @@ jobs:
       - name: 내일 판정 저장 · 지난 판정 채점
         run: node .github/verify/run.mjs
       - name: 바뀐 것만 올리기
+        if: always()   # 장소가 빠져 실패로 끝나도 적은 것은 남김(12-26)
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

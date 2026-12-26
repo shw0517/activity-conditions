@@ -142,7 +142,9 @@
   const fetch0 = window.fetch.bind(window);
   window.fetch = (u, o) => { const s = typeof u === 'string' ? u : (u && u.url) || ''; const m = s.match(/\/data\/world\/(?:pt|cities|story)\/([A-Z]{2})\//); if (!m) return fetch0(u, o); return Promise.all([fetch0(u, o), loadCC(m[1])]).then(([r]) => r); };
   // 12-22: 장소·지역·나라 이름 사전(names_<lang>.json, tools/i18n/build_names.py)을 먼저 깔고 화면 문구 사전이 덮음
-  Promise.all([fetch(`/data/i18n/${L}.json?v=${V}`).then(r => r.json()), fetch(`/data/i18n/names_${L}.json?v=${V}`).then(r => (r.ok ? r.json() : {})).catch(() => ({}))]).then(([d, nm]) => {
+  // 12-26: 사전을 한 번 못 받으면 화면이 통째로 한국어로 남던 것 → 세 번까지 다시(0.6초·2초 뒤)
+  const dict = (n = 0) => fetch(`/data/i18n/${L}.json?v=${V}`).then(r => { if (!r.ok) throw r.status; return r.json(); }).catch(e => { if (n >= 2) throw e; return new Promise(ok => setTimeout(ok, n ? 2000 : 600)).then(() => dict(n + 1)); });
+  Promise.all([dict(), fetch(`/data/i18n/names_${L}.json?v=${V}`).then(r => (r.ok ? r.json() : {})).catch(() => ({}))]).then(([d, nm]) => {
     Object.assign(X, nm.x || {}, d.x || {}); for (const p of d.p || []) P.push(compile(p));
     ready = true; walk(root);
     const meta = (sel, attr = 'content') => { const e = document.querySelector(sel); if (e) e.setAttribute(attr, tr(e.getAttribute(attr))); };
