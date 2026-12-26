@@ -1,11 +1,11 @@
-import { cap } from './placemedia.js?v=20261226122205';
+import { cap } from './placemedia.js?v=20261226134927';
 /* 7안(12-16 사용자 확정) 공유 부품: 지도 카드(home.js)와 자세히 보기(app.js)가 같은 마크업을 쓴다.
    정답 시안: reports/GONOGO 디자인 시안 3차/만져보기 묶음/a7 (a7.js · detail.js). 모양은 styles.css 맨 끝 '7안' 묶음(.a7 안쪽).
    판정 부품(DJI) · 날짜 7칸 · 15일 달력 · 판정 근거 두 줄 · 한눈에 칸 · 시간별 판 · 사진 넘기기 · 아래 바 · QR. */
-import { local, hhmm, agreement, farLabel } from '../engine/engine.js?v=20261226122205';
-import { dayWx, extDays } from '../engine/wx.js?v=20261226122205';
-import { skillInfo } from '../engine/skill.js?v=20261226122205';
-import { easyFeels, easyAction } from './easy.js?v=20261226122205';
+import { local, hhmm, agreement, farLabel } from '../engine/engine.js?v=20261226134927';
+import { dayWx, extDays } from '../engine/wx.js?v=20261226134927';
+import { skillInfo } from '../engine/skill.js?v=20261226134927';
+import { easyFeels, easyAction } from './easy.js?v=20261226134927';
 
 export const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 export const ic = (n, c) => `<i class="ph ph-${n}${c ? ` ${c}` : ''}" aria-hidden="true"></i>`;
@@ -222,7 +222,7 @@ const who = a => esc(String(a || '').replace(/^ⓒ?\s*/, ''));
 const whoH = a => { const w = who(a), m = w.match(/^(한국관광공사 포토코리아)-(.+)$/); return m ? `<span>${m[1]}</span>-<span>${m[2]}</span>` : `<span>${w}</span>`; };
 export const credit = ph => (!ph ? '' : `${ph.caption ? `<span>${esc(ph.caption)}</span> · ` : ''}${/unsplash/i.test(ph.license || '') ? `${whoH(ph.author)} / Unsplash` : /pixabay/i.test(ph.license || '') ? `${whoH(ph.author)} / Pixabay` : `${whoH(ph.author)}${ph.license ? ` · <span>${esc(ph.license)}</span>` : ''}`}`);
 /* 12-23 대표: 사진 출처는 사진 안 아래에 한 줄. 파일 이름뿐인 설명은 빼고(크게 보기에는 그대로), 길면 설명만 줄이고 찍은 사람·사용 조건은 늘 보임 */
-export const creditIn = ph => { if (!ph) return ''; const c = String(ph.caption || '').replace(/^장소 풍경:\s*/, '').replace(/\s*\(\d+x\d+\)$/, ''), ok = /[가-힣]/.test(c) && !/\.(jpe?g|png)$/i.test(c) && (window.__lang || 'ko') === 'ko'; return `${ok ? `<span class="cc">${esc(c)}</span>` : ''}<span class="cb">${credit({ ...ph, caption: '' })}</span>`; };
+export const creditIn = ph => { if (!ph) return ''; const c = cap(ph).replace(/\s*\(\d+x\d+\)$/, ''), ok = /[가-힣]/.test(c) && !/\.(jpe?g|png)$/i.test(c) && (window.__lang || 'ko') === 'ko'; return `${ok ? `<span class="cc">${esc(c)}</span>` : ''}<span class="cb">${credit({ ...ph, caption: '' }).replace(/^\s*·\s*/, '')}</span>`; };
 const fpos = x => (x?.focus ? ` style="object-position:${esc(x.focus)}"` : '');
 export function photosPhone(m, ask = '') {
   const ph = m?.photos || []; if (!ph.length) return ask ? `<div class="credit-row only-ask">${ask}</div>` : '';
@@ -275,10 +275,10 @@ export function wireQr(root, pid, aid) {
 }
 
 /* PC 날짜 상자 목록: 판정 날 + 여기부터 날씨만(흐리게, 못 고름) */
-export function pickList(a, data, days, di, night, lock = false) {
+export function pickList(a, data, days, di, night, lock = false, off = null) {
   const ext = extDays(data, new Set(days.map(d => d.label.key)));
-  return `<div class="picklist" id="picklist" role="listbox" aria-label="날짜 고르기" hidden>${days.map((d, k) => { const w = dayWx(data, d.label.key), lv = d.best.level;
-    return `<button type="button" class="pk${k === di ? ' sel' : ''}" role="option" data-day="${k}" aria-selected="${k === di}"><span class="pk-d num">${esc(dateLab(days, k, night))}</span>${w ? ic(w.icon) : '<span></span>'}<span class="pk-w ${lock ? '' : VC[lv]}">${esc(lock ? (w?.word || '') : goWord(lv))}</span><span class="pk-t num">${w ? `<b>${w.tmax}°</b> ${w.tmin}°` : ''}</span></button>`; }).join('')}
+  return `<div class="picklist" id="picklist" role="listbox" aria-label="날짜 고르기" hidden>${days.map((d, k) => { const w = dayWx(data, d.label.key), lv = d.best.level, no = lock ? '' : off?.(d.label.key) || '';
+    return `<button type="button" class="pk${k === di ? ' sel' : ''}" role="option" data-day="${k}" aria-selected="${k === di}"><span class="pk-d num">${esc(dateLab(days, k, night))}</span>${w ? ic(w.icon) : '<span></span>'}<span class="pk-w ${lock || no ? '' : VC[lv]}">${esc(lock ? (w?.word || '') : no || goWord(lv))}</span><span class="pk-t num">${w ? `<b>${w.tmax}°</b> ${w.tmin}°` : ''}</span></button>`; }).join('')}
     ${ext.length ? `<div class="pk-split">여기부터 날씨만</div>${ext.map(x => `<div class="pk wonly" aria-disabled="true"><span class="pk-d num">${MDT(x.label.m, x.label.d)}(${x.label.wd})</span>${ic(x.icon)}<span class="pk-w">${esc(x.trend || x.word)}</span><span class="pk-t num"><b>${x.tmax}°</b> ${x.tmin}°</span></div>`).join('')}` : ''}</div>`;
 }
 export const dateText = (days, di, night) => dateLab(days, di, night);

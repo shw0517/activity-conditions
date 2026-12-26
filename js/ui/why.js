@@ -10,7 +10,7 @@ const SNOWY = new Set(['icefest', 'snowview', 'snowact', 'ski', 'glacier']);
 
 /* 종류마다 다른 말. '' 자리는 _ 를 씀 */
 const WS = { _: '나무가 흔들립니다', icefest: '눈이 날립니다', snowview: '눈이 날립니다', snowact: '눈이 날립니다', glacier: '눈이 날립니다', kite: '연이 세게 끌립니다', wave: '물보라가 날립니다', waterfall: '물보라가 날립니다', cloudsea: '운해가 흩어집니다', aurora: '몸이 빨리 식습니다', spring: '몸이 빨리 식습니다',
-  night: '우산 쓰기 힘듭니다', city: '우산 쓰기 힘듭니다', oldtown: '우산 쓰기 힘듭니다', ruin: '우산 쓰기 힘듭니다', park: '우산 쓰기 힘듭니다', zoo: '우산 쓰기 힘듭니다', culture: '우산 쓰기 힘듭니다', religion: '우산 쓰기 힘듭니다', castle: '성벽 바람이 셉니다', landmark: '운휴가 있습니다', view: '운휴가 있습니다',
+  night: '우산 쓰기 힘듭니다', city: '우산 쓰기 힘듭니다', oldtown: '우산 쓰기 힘듭니다', ruin: '우산 쓰기 힘듭니다', park: '우산 쓰기 힘듭니다', zoo: '우산 쓰기 힘듭니다', culture: '우산 쓰기 힘듭니다', religion: '우산 쓰기 힘듭니다', castle: '성벽 바람이 셉니다', landmark: '우산 쓰기 힘듭니다', view: '우산 쓰기 힘듭니다',
   theme: '운휴가 있습니다', event: '천막이 흔들립니다', zip: '줄이 흔들립니다', bike: '자전거가 밀립니다', horse: '말이 잘 놀랍니다', climb: '몸이 흔들립니다', ski: '운휴가 있습니다', safari: '동물이 숨습니다', balloon: '착륙이 거칩니다', paddle: '배가 밀립니다', whale: '고래를 놓칩니다', boat: '배가 흔들립니다', swim: '물결이 거칩니다', coast: '모래가 날립니다', mountain: '산 위 바람이 셉니다', flower: '꽃잎이 떨어집니다' };
 const G = { _: '몸이 휘청합니다', kite: '연이 휘둘립니다', event: '천막이 날립니다', theme: '운휴가 있습니다', zip: '줄이 출렁입니다', bike: '핸들이 흔들립니다', ski: '운휴가 있습니다', balloon: '기구가 휘둘립니다', paddle: '뒤집히기 쉽습니다' };
 const COLD = { _: '손발이 시립니다', bike: '손이 굳습니다', climb: '손이 굳습니다', waterfall: '바닥이 얼곤 합니다', raft: '젖은 몸이 식습니다', view: '몸이 굳습니다', mountain: '몸이 굳습니다', cloudsea: '몸이 굳습니다' };
@@ -51,7 +51,7 @@ function specWhy(r, s) {
 
 /* 예전 종목(관문 항목): 이름과 종목으로. n = 기준선(고른 실력에 따라 다름) */
 const RAIN2 = { diving: '빗속에서는 수면에서 배와 사람을 찾기 어렵습니다', scuba: '빗속에서는 수면에서 배와 사람을 찾기 어렵습니다', surf: '굵은 비는 앞을 가립니다', fishing: '젖은 갯바위는 미끄럽습니다', hike: '젖은 산길은 미끄럽습니다', camping: '비가 세면 텐트가 젖습니다', paraglide: '젖은 날개는 뜨기 어렵습니다', skydive: '비구름 속에서는 땅이 안 보입니다', aviation: '비가 세면 앞이 흐립니다', drone: '기체에 물이 들어갑니다', astrophoto: '비구름이 별을 가립니다', sunset: '비구름이 해를 가립니다' };
-const waterSay = v => (v < 13 ? '드라이슈트가 맞는 찬물입니다' : v < 20 ? '두꺼운 슈트가 맞습니다' : v < 26 ? '얇은 슈트가 맞습니다' : '따뜻한 물입니다');
+const waterSay = (v, a) => (a === 'surf' ? (v < 13 ? '두꺼운 슈트가 맞습니다' : v < 20 ? '전신 슈트가 맞습니다' : v < 24 ? '얇은 슈트가 맞습니다' : '따뜻한 물입니다') : v < 13 ? '드라이슈트가 맞는 찬물입니다' : v < 20 ? '두꺼운 슈트가 맞습니다' : v < 26 ? '얇은 슈트가 맞습니다' : '따뜻한 물입니다');
 function oldWhy(r, s) {
   const L = r.label, n = r.lim?.[1], u = r.u || '', v = r.v ?? parseFloat(String(r.val).replace(/^[^\d-]*/, '')), dive = s === 'diving' || s === 'scuba', ov = x => (n == null ? '' : `${n}${u} 넘으면 ${x}`);
   if (/^(강수|비|눈이나 비)$|올 확률$/.test(L) || (L === '눈' && s === 'sunset')) return RAIN2[s] || RAIN._; if (/뇌우|천둥/.test(L)) return stormSay(s); if (L === '강풍') return '바다가 급격히 거칠어지는 바람입니다';
@@ -60,7 +60,7 @@ function oldWhy(r, s) {
   if (L === '주기') return '5초 아래면 파도에 힘이 없습니다'; if (L === '해류') return `${n}${u}부터 거스르기 힘듭니다`;
   if (L === '바람') return dive ? `${n}${u}부터 흰 파도가 일어납니다` : s === 'surf' ? ov('파도가 흐트러집니다') : s === 'fishing' ? ov('채비가 날립니다') : s === 'astrophoto' ? '바람이 세면 사진이 흔들립니다' : ov(WS._);
   if (L === '바다에서 부는 바람') return '해안 파도가 더 거칠어집니다'; if (L === '육지에서 부는 바람') return '바다 쪽으로 떠밀릴 수 있습니다';
-  if (L === '시야 요인') return '빗물이 흘러들면 물이 탁해집니다'; if (L === '수온') return s === 'fishing' ? '어종마다 맞는 수온이 다릅니다' : waterSay(v); if (L === '냉수대') return '깊은 곳은 훨씬 찹니다'; if (L === '해무') return '바다에 안개가 낄 수 있습니다';
+  if (L === '시야 요인') return '빗물이 흘러들면 물이 탁해집니다'; if (L === '수온') return s === 'fishing' ? '어종마다 맞는 수온이 다릅니다' : waterSay(v, s); if (L === '냉수대') return '깊은 곳은 훨씬 찹니다'; if (L === '해무') return '바다에 안개가 낄 수 있습니다';
   if (/^(바다|파도) 자료$/.test(L) || (L === '파고' && r.val === '자료 없음')) return '파도 없이 날씨만 본 판정입니다'; if (L === '물') return '파도와 해류는 보지 않습니다';
   if (L === '낮은 구름') return ov(s === 'skydive' ? '땅이 안 보입니다' : s === 'aviation' ? '낮게 날아야 합니다' : '해를 가립니다') || (s === 'aviation' ? '50% 넘으면 낮게 날아야 합니다' : null); if (L === '전체 구름') return '90% 넘으면 해가 안 보입니다'; if (L === '구름') return s === 'astrophoto' ? ov('별을 가립니다') : '낮은 구름은 해를 가립니다';
   if (L === '달') return /지평선 아래/.test(r.val) ? '달이 없어 하늘이 어둡습니다' : '달이 밝으면 희미한 별이 묻힙니다'; if (L === '하늘 밝기') return '하늘이 아직 밝습니다'; if (L === '이슬') return '차이가 작으면 렌즈에 이슬이 맺힙니다'; if (L === '미세먼지·연무') return ov('별빛이 흐려집니다');

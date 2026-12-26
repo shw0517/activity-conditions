@@ -1,10 +1,10 @@
 // 준비 중이던 8종목의 관문식 판정. 기준값은 처음 잡은 값(초기값)이고, 종목 경험자 기준으로 고친다.
 // 법·규정 판단은 하지 않는다. 규정이 걸리는 부분은 "확인 필요"로만 알린다.
-import { sunAlt } from '../engine/astro.js?v=20261226122205';
-import { dirName } from './diving.js?v=20261226122205';
-import { spec } from '../gear.js?v=20261226122205';
-import { th } from '../engine/skill.js?v=20261226122205';
-import { suitAdvice, waterFeel, shoreWind, tideTalk } from '../engine/sea.js?v=20261226122205';
+import { sunAlt } from '../engine/astro.js?v=20261226134927';
+import { dirName } from './diving.js?v=20261226134927';
+import { spec } from '../gear.js?v=20261226134927';
+import { th } from '../engine/skill.js?v=20261226134927';
+import { suitAdvice, waterFeel, shoreWind, tideTalk } from '../engine/sea.js?v=20261226134927';
 
 const f0 = x => (x == null ? '-' : Math.round(x));
 const f1 = x => (x == null ? '-' : x.toFixed(1));
@@ -166,12 +166,15 @@ export const paraglide = mk({
   charts: [{ key: 'wind', label: '이륙장 바람', unit: 'm/s', max: 12, lines: [6, 8] }, { key: 'gust', label: '돌풍', unit: 'm/s', max: 18, lines: [8, 12] }, { key: 'wind850', label: '상층 바람', unit: 'm/s', max: 20, lines: [8, 12, 16] }, { key: 'cape', label: '대기 불안정(CAPE)', unit: '', max: 2000, lines: [100, 800, 1500] }, { key: 'cloudLow', label: '낮은 구름', unit: '%', max: 100, lines: [40, 70] }, { key: 'rain', label: '강수', unit: 'mm/h', max: 3, lines: [0.1], bars: true }],
 });
 
+const hikeGust = ({ v, i }) => v.gust[i] >= th('hike', [10, 15, 20])[1], hikeCold = ({ v, i }) => (v.feels?.[i] ?? v.temp[i]) < -10;
 export const hike = mk({
   id: 'hike', name: '등산', icon: 'mountains', window: { from: 5, to: 18 },
   verdicts: ['산행 가능 · 적기', '산행 가능', '산행 주의', '산행 불가'],
   gates: [
-    { id: 'weather', name: '날씨', eval: c => weather(c, { rainBlock: 5, rainWarn: 1, snow: true }) },
-    { id: 'wind', name: '바람', eval: ({ v, i }) => [{ level: lvBy(v.gust[i], th('hike', [10, 15, 20])), num: v.gust[i], lim: th('hike', [10, 15, 20]), unit: 'm/s', label: '돌풍', value: `${f1(v.gust[i])}m/s(지상 기준)`, effect: '능선과 정상은 지상보다 바람이 훨씬 강합니다.' }] },
+    { id: 'weather', name: '날씨', /* 12-26 뮤즈·피클·Fable: 눈·돌풍·추위가 한꺼번에 주의인데도 '주의'로만 나오던 것(한라산 0/4 통과).
+         눈이 시간당 1cm를 넘거나, 눈·돌풍·추위 가운데 둘이 '주의' 선을 넘어 겹치면 산행 불가 */
+      eval: c => weather(c, { rainBlock: 5, rainWarn: 1, snow: true }).map(r => (r.label === '눈' && (c.v.snow[c.i] >= 1 || (c.v.snow[c.i] >= .5 && (hikeGust(c) || hikeCold(c)))) ? { ...r, level: 3 } : r)) },
+    { id: 'wind', name: '바람', eval: ({ v, i }) => [{ level: hikeGust({ v, i }) && hikeCold({ v, i }) ? 3 : lvBy(v.gust[i], th('hike', [10, 15, 20])), num: v.gust[i], lim: th('hike', [10, 15, 20]), unit: 'm/s', label: '돌풍', value: `${f1(v.gust[i])}m/s(지상 기준)`, effect: '능선과 정상은 지상보다 바람이 훨씬 강합니다.' }] },
     { id: 'temp', name: '기온', eval: ({ v, i }) => {
       const f = v.feels?.[i] ?? v.temp[i];
       const lv = f < -20 ? 3 : f < -10 ? 2 : f < 0 ? 1 : f > 33 ? 2 : 0;
@@ -180,7 +183,7 @@ export const hike = mk({
   criteria: [
     { label: '돌풍(지상)', unit: 'm/s', steps: [10, 15, 20], scaled: true, note: '능선·정상은 이보다 훨씬 셈' },
     { label: '체감온도', text: '0°C 미만 보통, -10°C 미만 주의, -20°C 미만 비권장, 33°C 넘으면 주의' },
-    { label: '강수', text: '시간당 5mm 이상 비권장, 1mm부터 주의, 눈은 주의' },
+    { label: '강수', text: '시간당 5mm 이상 비권장, 1mm부터 주의, 눈은 주의이고 시간당 1cm부터 비권장' },
   ],
   charts: [{ key: 'feels', label: '체감온도', unit: '°C', max: 35, lines: [0] }, { key: 'gust', label: '돌풍', unit: 'm/s', max: 25, lines: [10, 15, 20] }, { key: 'rain', label: '강수', unit: 'mm/h', max: 6, lines: [1, 5], bars: true }, { key: 'temp', label: '기온(산 아래 기준)', unit: '°C', max: 35, lines: [0] }, { key: 'vis', label: '시정(안개)', unit: 'm', max: 30000, lines: [1000, 5000] }, { key: 'pop', label: '강수 확률', unit: '%', max: 100, lines: [30, 60] }],
 });

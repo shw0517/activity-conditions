@@ -75,6 +75,7 @@ function bad(sub, r, x) {
   return no ? ['날씨가 기준을 넘어 다른 날로 미루시기 바랍니다.', '날씨가 기준을 넘습니다'] : ['걸리는 조건이 있으니 아래를 확인하시기 바랍니다.', '걸리는 조건이 있습니다'];
 }
 // 걸린 것이 없을 때: 그 활동에서 가장 궁금한 값부터
+const FLYS = new Set(['balloon', 'paraglide', 'skydive', 'aviation', 'flight', 'zip', 'kite']);   // 12-26 Fable: 열기구가 GO인데 '지금 비가 옵니다'만 나오던 것
 function good(sub, x, o) {
   const at = x.at ?? x.t, late = o.late, wetW = late?.wn;
   if (sub === 'wave' && x.wave != null) return x.wave >= 3 ? [`파도가 ${n1(x.wave)}m까지 높으니 물가에서 떨어져 관람하시기 바랍니다.`, '파도가 높습니다'] : [`파도가 ${n1(x.wave)}m로 예보됐으니 물가에서 떨어져 관람하시기 바랍니다.`, `파도가 ${n1(x.wave)}m입니다`];
@@ -85,6 +86,7 @@ function good(sub, x, o) {
   if ((sub === 'sunset' || sub === 'sunrise') && x.cl <= 40) return [`낮은 구름이 ${n0(x.cl)}%로 적어 해가 잘 보입니다.`, '해가 잘 보입니다'];
   if (COLD.has(sub) && at <= 5) return [`체감 온도가 ${deg(at)}이니 방한에 대비하시기 바랍니다.`, at <= -15 ? '춥지만 즐기기 좋은 날씨입니다' : '즐기기 좋은 날씨입니다'];
   if (late?.past) return [`${wetW === '눈' ? '눈이' : '비가'} 그쳤지만 길이 젖어 있을 수 있으니 조심하시기 바랍니다.`, `${wetW === '눈' ? '눈이' : '비가'} 그쳤습니다`];
+  if (late?.now && FLYS.has(sub)) return [`지금은 ${wetW === '눈' ? '눈' : '비'}이 내려 뜨기 어려우니 그친 뒤를 알아보시기 바랍니다.`.replace('비이', '비가'), wetW === '눈' ? '눈이 그친 뒤가 좋습니다' : '비가 그친 뒤가 좋습니다'];
   if (late?.now) return wetW === '눈' ? ['지금 눈이 내리고 있으니 미끄러운 길을 조심하시기 바랍니다.', '지금 눈이 옵니다'] : ['지금 비가 내리고 있으니 우산을 준비하시기 바랍니다.', '지금 비가 옵니다'];
   if (late) return wetW === '눈' ? [`${late.hr}시부터 눈이 올 수 있으니 그 전에 다녀오시기 바랍니다.`, `${late.hr}시부터 눈이 옵니다`] : [`${late.hr}시부터 비가 올 수 있으니 그 전에 다녀오시기 바랍니다.`, `${late.hr}시부터 비가 옵니다`];
   if (SEA.has(sub) && x.wave != null) return x.wave <= .5 ? [`파도가 ${n1(x.wave)}m로 잔잔합니다.`, '바다가 잔잔합니다'] : [`파도가 ${n1(x.wave)}m로 세지 않습니다.`, '파도가 세지 않습니다'];

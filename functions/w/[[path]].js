@@ -160,7 +160,7 @@ export async function preAll(env, req) {
   }
   if (o) _pre = { H, o }; return o;
 }
-const kname = n => { const m = /^[^A-Za-z(（]*[가-힣][^A-Za-z(（]*/.exec(n); return m && m[0].trim().length > 1 ? m[0].trim() : n; };   // 우리말 이름만
+const kname = n => { const m = /^[^A-Za-z(（]*[가-힣][^A-Za-z(（]*/.exec(n); if (m && m[0].trim().length > 1) return m[0].trim(); const k = koName(n); return /[가-힣]{2}/.test(k) ? k : n; };   // 우리말 이름만(괄호 안에만 있어도 찾음)
 const km = (a, b) => { const r = Math.PI / 180, x = (b.lon - a.lon) * r * Math.cos((a.lat + b.lat) / 2 * r), y = (b.lat - a.lat) * r; return Math.hypot(x, y) * 6371; };
 async function placePage(env, req, id) {
   const loc = await getJSON(env, req, `/data/world/index/loc/${id.slice(1, 3)}.json`);
@@ -180,7 +180,7 @@ async function placePage(env, req, id) {
   const p = (list || []).find(x => x.id === id);
   if (!p) return null;
   const z = (zones || []).find(x => x.id === zid) || { n: '' };
-  const zn = (KN || {})[zid] || z.n;
+  const zn = z.n || (KN || {})[zid] || '';   // 12-26 Fable: 히메지성이 '고베', 가타세가 '가마쿠라'로 나오던 것 — 장소 화면은 별칭 말고 그 지역의 진짜 이름
   const c = (countries || []).find(x => x.code === cc) || { n: cc };
   const facts = storyCC?.[zid]?.[id] || [], pr = prCC?.[id] || null;
   const closed = p.ac?.st === 'closed', ssn = MON(p.m);
