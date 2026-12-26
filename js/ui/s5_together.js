@@ -3,23 +3,23 @@
 //  폰 = 위 가로 밑줄 탭 6칸(공지·업데이트 · 자유 · 장소 후기 · 오류·피드백 · 이용 규칙 · 정보) → 쓰기 줄 → 글 수 · 종목 ▾ → 글(첫 글 뒤에 사진을 기다리는 곳 한 줄)
 //  목록엔 본문 미리보기 없음(글 = 제목 + 위치, 공지 = 제목만, 쓴 사람·시간 작은 줄은 둠). 공지·업데이트엔 쓰기 줄 없음(운영자는 관리자 화면에서 씀).
 //  글 보기·글쓰기·제보·사진 보내기·로그인 잠금은 together.js 그대로(서버 /api/* 그대로). 숫자는 /api/posts 가 주는 값과 사진 없는 장소 수만.
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261226163255';
-import { ACT_COLOR } from './map.js?v=20261226163255';
-import { renderRules, openWrite, showPost, HINT, EMPTY, INTRO, ago, ACT_BOARDS, tgAct, firstLine, shown } from './together.js?v=20261226163255';
-import { waitingPlaces, renderWaiting } from './waiting.js?v=20261226163255';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261226175502';
+import { ACT_COLOR } from './map.js?v=20261226175502';
+import { renderRules, openWrite, showPost, HINT, EMPTY, INTRO, ago, ACT_BOARDS, tgAct, firstLine, shown } from './together.js?v=20261226175502';
+import { waitingPlaces, renderWaiting } from './waiting.js?v=20261226175502';
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const BOARDS = [['notice', '공지·업데이트', 'megaphone-simple'], ['free', '자유게시판', 'chats-circle'], ['trip', '장소 후기', 'map-pin-line'], ['feedback', '오류·피드백', 'bug-beetle']];
 const TABS = ['notice', 'free', 'trip', 'feedback', 'rules', 'info'];
 const SHORT = { notice: '공지·업데이트', free: '자유', trip: '장소 후기', feedback: '오류·피드백', rules: '이용 규칙', info: '정보' };
-const LOADING = '불러오는 중…', NOT_READY = '게시판을 준비하고 있습니다. 제보는 조금만 기다려 주십시오.';
+const LOADING = '불러오는 중…', NOT_READY = '글을 지금 불러오지 못했습니다. 잠시 뒤 다시 열어 주십시오.';
 const lang = () => window.__lang || 'ko';
 const boardName = id => (BOARDS.find(b => b[0] === id) || BOARDS[1])[1];
 const actName = id => (id === 'etc' ? '잡담' : activityById(id)?.short || '');
 const dot = id => `<i class="s5tg-dot" style="--ac:${ACT_COLOR[id] || '#8a8f98'}" aria-hidden="true"></i>`;
 
 // 게시판 글 받기. 숫자 = 종목별 개수(acts)의 합(서버가 세어 준 값). 예전 DB(acts 없음)면 받은 글 수(최대 50 → '50+')
-const getBoard = (board, act = '') => fetch(`/api/posts?board=${board}${act ? `&act=${act}` : ''}&lang=${lang()}`).then(r => { if (!r.ok) throw new Error('x'); return r.json(); });
+const getBoard = (board, act = '') => fetch(`/api/posts?board=${board}${act ? `&act=${act}` : ''}&lang=${lang()}`).then(r => { if (!r.ok) throw new Error('x'); return r.json(); }).then(d => { if (d.off) throw new Error('off'); return d; });
 const countOf = d => (d.acts ? Object.values(d.acts).reduce((a, b) => a + b, 0) : (d.posts || []).length);
 const countTxt = d => (!d.acts && (d.posts || []).length >= 50 ? '50+' : String(countOf(d)));
 let CNT = null, cntAt = 0;

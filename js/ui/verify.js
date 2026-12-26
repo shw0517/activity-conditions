@@ -21,6 +21,8 @@ export async function fillFootHit(root) {
   const s = await load(), a = s?.all;
   if (!a || !(a[1] > 0) || !el.isConnected) return;
   const days = Math.max(...Object.values(s.places || {}).map(x => x[1]), 1);   // 12-26: 채점은 8일치뿐인데 '지난 30일'이라고 적던 것 → 실제로 견준 날 수
-  el.innerHTML = `<span>판정 적중 기록: 주요 장소 ${s.nPlaces}곳을 지난 ${days}일 동안 견준 ${a[1]}건 가운데 ${a[0]}건 적중(${Math.round((a[0] / a[1]) * 100)}%)</span> · <span>전날 예보로 낸 판정과 그날 실제 날씨로 낸 판정이 같은 쪽이면 적중으로 셉니다.</span> ${OM}`;
+  const G = s.go, N = s.no, pc = x => Math.round((x[0] / x[1]) * 100), two = G?.[1] > 0 && N?.[1] > 0;   // 12-26 대표 결정: GO 와 주의·NO-GO 를 나눠 적는다(GO 쪽이 덜 맞는 것을 섞어 가리지 않게)
+  el.innerHTML = (two ? `<span>판정 적중 기록: 주요 장소 ${s.nPlaces}곳을 지난 ${days}일 동안 견준 결과입니다.</span> <span>GO는 ${G[1]}건 가운데 ${G[0]}건이 맞아 ${pc(G)}%, 주의와 NO-GO는 ${N[1]}건 가운데 ${N[0]}건이 맞아 ${pc(N)}%입니다.</span> `
+    : `<span>판정 적중 기록: 주요 장소 ${s.nPlaces}곳을 지난 ${days}일 동안 견준 ${a[1]}건 가운데 ${a[0]}건 적중(${Math.round((a[0] / a[1]) * 100)}%)</span> · `) + `<span>전날 예보로 낸 판정과 그날 실제 날씨로 낸 판정이 같은 쪽이면 적중으로 셉니다.</span> ${OM}`;
   el.hidden = false;
 }

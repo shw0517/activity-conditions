@@ -158,7 +158,7 @@ for (const m of dirty) write(path.join(DIR, `${m}.json`), month(m));
 
 // ---------- 지난 30일 요약(화면이 읽는 파일) ----------
 const end = new Date(now + DAY).toISOString().slice(0, 10), from = new Date(now - KEEP * DAY).toISOString().slice(0, 10);   /* 채점된 날만 센다(동쪽 나라는 UTC 날짜보다 하루 앞) */
-const S = { updated: new Date(now).toISOString(), from, to: end, rule: 'hit = 적합·가능 / 주의·비권장 같은 쪽', places: {}, acts: {}, all: [0, 0, 0] };
+const S = { updated: new Date(now).toISOString(), from, to: end, rule: 'hit = 적합·가능 / 주의·비권장 같은 쪽', places: {}, acts: {}, all: [0, 0, 0], go: [0, 0], no: [0, 0] };   /* go = 전날 GO(적합·가능)라고 한 것, no = 주의·비권장이라고 한 것의 [맞음, 전체] (12-26 대표 결정: 나눠 적기) */
 const ms = new Set([from.slice(0, 7), end.slice(0, 7)]);
 for (const m of ms) for (const [d, row] of Object.entries(month(m).rows)) {
   if (d < from || d > end) continue;
@@ -166,6 +166,7 @@ for (const m of ms) for (const [d, row] of Object.entries(month(m).rows)) {
     if (r.length < 2 || r[1] == null) continue;
     const hit = (r[0] <= 1) === (r[1] <= 1) ? 1 : 0, same = r[0] === r[1] ? 1 : 0, act = k.split('|')[1];
     for (const x of [(S.places[k] ||= [0, 0, 0]), (S.acts[act] ||= [0, 0, 0]), S.all]) { x[0] += hit; x[1]++; x[2] += same; }
+    { const x = r[0] <= 1 ? S.go : S.no; x[0] += hit; x[1]++; }
   }
 }
 S.nPlaces = Object.keys(S.places).length;   /* [적중, 채점한 날, 단계까지 같음] */

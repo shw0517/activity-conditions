@@ -1,14 +1,14 @@
 // 프리다이빙(스쿠버는 scuba.js가 같은 관문을 기준만 바꿔 쓴다). 관문 순서: 1 날씨 → 2 바다 → 3 물속.
 // 앞 관문에서 막히면 결론은 그 관문에서 나온다. 근거마다 값, 영향, 다른 요인과의 연관을 적는다.
-// 기준값은 사용자(프리다이버) 기준이 기본이다: 비가 오면 입수하지 않는다.
-import { sunAlt } from '../engine/astro.js?v=20261226163255';
-import { spec } from '../gear.js?v=20261226163255';
-import { th } from '../engine/skill.js?v=20261226163255';
-import { suitAdvice, waterFeel, coldUpwelling, shoreWind, tideTalk } from '../engine/sea.js?v=20261226163255';
+// 비는 주의까지만 올리고, 폭우(시간당 10mm 이상)만 막는다(12-26 대표 결정. 그 전에는 0.3mm부터 막아 가랑비에도 NO-GO 였음). 파도·바람 기준은 그대로.
+import { sunAlt } from '../engine/astro.js?v=20261226175502';
+import { spec } from '../gear.js?v=20261226175502';
+import { th } from '../engine/skill.js?v=20261226175502';
+import { suitAdvice, waterFeel, coldUpwelling, shoreWind, tideTalk } from '../engine/sea.js?v=20261226175502';
 
 export const LIMITS = {
-  rain: { block: 0.3, warn: 0.1 },   // mm/h
-  pop: { warn: 60, note: 30 },       // % — 확률만으로는 '주의'까지(다른 종목과 같은 기준, 12-13). 실제 비(mm)는 위 기준대로 엄하게
+  rain: { block: 10, warn: 0.1 },   // mm/h
+  pop: { warn: 60, note: 30 },       // % — 확률만으로는 '주의'까지(다른 종목과 같은 기준, 12-13). 비의 양은 위 기준대로
   windStorm: 11, gustStorm: 15,      // m/s, 이 이상이면 날씨 관문에서 막힘
   wave: [0.5, 1.0, 1.5],             // m
   wind: [5, 8],                      // m/s: 보통 / 주의
@@ -41,8 +41,8 @@ export default {
         const rl = r >= LIMITS.rain.block ? 3 : r >= LIMITS.rain.warn || p >= LIMITS.pop.warn ? 2 : p >= LIMITS.pop.note ? 1 : 0;   // 12-13 평가: 0.0mm·확률 30%에 '입수 주의'가 뜨던 것
         out.push({
           level: rl, label: '강수', value: `시간당 ${f1(r)}mm, 확률 ${f0(p)}%`,
-          effect: rl >= 3 ? '비가 예보된 시간입니다. 입수 기준 미충족.'
-            : rl === 2 ? (r >= LIMITS.rain.warn ? '약한 비가 예보된 시간입니다. 출발 전 다시 확인이 필요합니다.' : '비 확률이 높습니다. 출발 전 다시 확인이 필요합니다.')
+          effect: rl >= 3 ? '폭우가 예보된 시간입니다. 입수 기준 미충족.'
+            : rl === 2 ? (r >= 1 ? '비가 예보된 시간입니다. 입수 전에 수면이 잘 보이는지 확인이 필요합니다.' : r >= LIMITS.rain.warn ? '약한 비가 예보된 시간입니다. 출발 전 다시 확인이 필요합니다.' : '비 확률이 높습니다. 출발 전 다시 확인이 필요합니다.')
             : rl === 1 ? '예보 강수량은 거의 없지만 비 확률이 있습니다. 출발 전 한 번 더 확인하십시오.'
             : '강수 영향 없음.',
         });
@@ -131,7 +131,7 @@ export default {
     },
   ],
   criteria: [
-    { label: '강수', text: '시간당 0.3mm 이상이면 비권장, 0.1mm 또는 확률 60%부터 주의, 확률 30%부터 메모(가능)', note: '실력과 상관없이 같음' },
+    { label: '강수', text: '시간당 10mm 이상이면 비권장, 0.1mm 또는 확률 60%부터 주의, 확률 30%부터 메모(가능)', note: '실력과 상관없이 같음' },
     { label: '뇌우·강풍', text: '뇌우 예보, 평균 11m/s 또는 돌풍 15m/s 이상이면 비권장', note: '실력과 상관없이 같음' },
     { label: '파도', unit: 'm', steps: LIMITS.wave, scaled: true },
     { label: '바람', unit: 'm/s', steps: [...LIMITS.wind, LIMITS.wind[1]], scaled: true, note: '주의까지만 올립니다(강풍은 위 기준)' },
@@ -142,7 +142,7 @@ export default {
   charts: [
     { key: 'wave', label: '파도', unit: 'm', max: 2, lines: [0.5, 1.0, 1.5] },
     { key: 'wind', label: '바람', unit: 'm/s', max: 14, lines: [5, 8, 11] },
-    { key: 'rain', label: '강수', unit: 'mm/h', max: 3, lines: [0.3], bars: true },
+    { key: 'rain', label: '강수', unit: 'mm/h', max: 12, lines: [10], bars: true },
     { key: 'current', label: '해류', unit: 'm/s', max: 1, lines: [0.25, 0.5] },
     { key: 'swell', label: '너울', unit: 'm', max: 2, lines: [0.5, 1] },
     { key: 'sst', label: '수온', unit: '°C', max: 30, lines: [] },

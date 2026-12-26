@@ -12,11 +12,11 @@ const get = u => {
 };
 const ccOf = zid => String(zid || '').slice(0, 2);
 // 이야기 재료 {장소id: [사실…]}
-export const zoneStory = async zid => ((await get(`/data/world/story/${ccOf(zid)}.json?v=20261226163255`)) || {})[zid] || {};
+export const zoneStory = async zid => ((await get(`/data/world/story/${ccOf(zid)}.json?v=20261226175502`)) || {})[zid] || {};
 // 실용 정보(운영시간·요금·예약·주소·가는 법, tools/practical_merge.py) {장소id: {h,off,fee,rsv,ru,ad,go,ou,src,ck,memo}}
-export const placePrac = async (zid, id) => ((await get(`/data/world/prac/${ccOf(zid)}.json?v=20261226163255`)) || {})[id] || null;
+export const placePrac = async (zid, id) => ((await get(`/data/world/prac/${ccOf(zid)}.json?v=20261226175502`)) || {})[id] || null;
 // 지난 5년 지역 기록(tools/clim_zone.py)
-export const zoneClimRec = async zid => ((await get(`/data/clim/z/${ccOf(zid)}.json?v=20261226163255`)) || {})[zid] || null;
+export const zoneClimRec = async zid => ((await get(`/data/clim/z/${ccOf(zid)}.json?v=20261226175502`)) || {})[zid] || null;
 // 도시 경계(tools/city_bounds.py): 큰 나라는 여러 묶음 — k.json 이 나라마다 묶음 수
 export const zoneCities = async zid => {
   // 12-22: 묶음은 크기 순으로 채워 담음(tools/pack_world.py) — k2.json {나라: {지역: 묶음 번호}}
