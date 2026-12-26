@@ -3,7 +3,7 @@
 // 기준 = 보는 사람의 '여권 국가'(설정·기기에 저장). 공식 경보를 내는 정부는 그 경보를, 안 내는 나라는 '공개 경보 없음' + 다른 나라 참고.
 // 여러 정부(3곳 이상)가 나라 전체를 최고 단계로 두면 판정 대신 정보만(noJudge 의 advStop).
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const BUILD = '20261226175502';   // tools/stamp.py 가 바꾼다
+const BUILD = '20261226184617';   // tools/stamp.py 가 바꾼다
 const icon = n => `<i class="ph ph-${n}" aria-hidden="true"></i>`;
 
 export const GOV = {
@@ -78,7 +78,9 @@ export async function advisoryHtml(p) {
   let mine = gov && gov !== iso ? row[gov] : null, some = 0, low = 0;
   if (gov === 'KR' && mine && mine[1] && mine[0] >= 2.5) { const a = krAt(d, iso, p); if (a?.lv) { low = a.lv < 2.5; mine = a.lv === mine[0] ? [mine[0], 0, mine[2], mine[3]] : [a.lv, 0, a.lv === 2.5 ? SP_SRC : GOV.KR.src, a.lv === 2.5 ? 'sp' : '']; } else if (a?.some) { some = mine; mine = null; } }
   // 참고 경보는 2개 정부 이상이 3단계 넘게 둔 곳만(독일 한 곳만 일본 일부 지역을 경고하는 것 같은 건 띠를 안 붙인다)
-  const hi0 = others(row, null).filter(x => !(low || some) || !x[1][1]), hi = hi0.length >= 2 ? hi0 : [], stop = stopCount(d, iso) >= 3;
+  // 12-26 Fable: 후쿠시마 때문에 일부 지역만 경고한 것이 영어 화면 히메지성에 '여러 나라 정부의 여행경보'로 뜨던 것 → 여권을 안 골랐고 우리 자료로 그 지역 밖이면 나라 전체 경보만 셈
+  const kz = !pp && krAt(d, iso, p), far = kz && !kz.some && kz.lv < 2.5;
+  const hi0 = others(row, null).filter(x => !(low || some || far) || !x[1][1]), hi = hi0.length >= 2 ? hi0 : [], stop = stopCount(d, iso) >= 3;
   if (!law && !stop && !some && !hi.length && !(mine && mine[0] >= 2.5)) return '';   // 높은 경보가 없으면 아무것도 붙이지 않는다(2.5 = 한국 특별여행주의보)
   const whose = `<p class="adv-who"><span>경보 기준: ${pp ? esc(cname(pp)) + ' 여권' : '여권 국가 고르지 않음'}</span> · <button type="button" class="linkish" data-pass>바꾸기</button></p>`;
   const where = gov === 'KR' && d.kt?.[iso] ? `<div class="adv-w"><p>외교부가 적은 지역</p>${d.kt[iso].map(([a, b]) => `<p class="adv-r"><span>${esc(XTXT[a === 2.5 ? 'sp' : ''] || GOV.KR.lv[a])}</span><span data-noi18n>${esc(b)}</span></p>`).join('')}</div>` : '';

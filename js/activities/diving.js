@@ -1,10 +1,10 @@
 // 프리다이빙(스쿠버는 scuba.js가 같은 관문을 기준만 바꿔 쓴다). 관문 순서: 1 날씨 → 2 바다 → 3 물속.
 // 앞 관문에서 막히면 결론은 그 관문에서 나온다. 근거마다 값, 영향, 다른 요인과의 연관을 적는다.
 // 비는 주의까지만 올리고, 폭우(시간당 10mm 이상)만 막는다(12-26 대표 결정. 그 전에는 0.3mm부터 막아 가랑비에도 NO-GO 였음). 파도·바람 기준은 그대로.
-import { sunAlt } from '../engine/astro.js?v=20261226175502';
-import { spec } from '../gear.js?v=20261226175502';
-import { th } from '../engine/skill.js?v=20261226175502';
-import { suitAdvice, waterFeel, coldUpwelling, shoreWind, tideTalk } from '../engine/sea.js?v=20261226175502';
+import { sunAlt } from '../engine/astro.js?v=20261226184617';
+import { spec } from '../gear.js?v=20261226184617';
+import { th } from '../engine/skill.js?v=20261226184617';
+import { suitAdvice, waterFeel, coldUpwelling, shoreWind, tideTalk } from '../engine/sea.js?v=20261226184617';
 
 export const LIMITS = {
   rain: { block: 10, warn: 0.1 },   // mm/h

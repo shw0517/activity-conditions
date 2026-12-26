@@ -17,3 +17,16 @@ def one(i):
     except Exception as e: print("sea", i, str(e)[:80])
     return 0
 with ThreadPoolExecutor(24) as P: print("sea: 받음", sum(P.map(one, ids)), "/", len(ids))
+# 전 세계 바다 칸(sea_world.py 가 묶어 올린 것) → WX_OUT/sea/g/<칸>.json
+import gzip
+G = os.path.join(D, "g"); os.makedirs(G, exist_ok=True); n = 0
+for k in range(int(os.environ.get("SEA_SHARDS", "6"))):
+    try:
+        b = S.get(f"sea/gz/{k}.json.gz")
+        if not b: print("sea/gz", k, "없음"); continue
+        j = json.loads(gzip.decompress(b))
+        for c, v in j["places"].items():
+            with open(os.path.join(G, c + ".json"), "w") as f: json.dump({"made": j["made"], "marine": {"source": j["source"], "times": j["times"], "cellKm": j["cellKm"].get(c), "v": v}}, f, separators=(",", ":"))
+            n += 1
+    except Exception as e: print("sea/gz", k, str(e)[:120])
+print("sea: 칸", n)

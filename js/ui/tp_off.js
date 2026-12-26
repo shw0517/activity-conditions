@@ -24,6 +24,8 @@ export function store(t, hs, pts, step = () => {}) {
       const st = await fetch('https://tiles.openfreemap.org/planet').then(r => r.json()).catch(() => null), T = st?.tiles?.[0];
       if (T) { const S = new Set(); for (const z of [11, 12, 13, 14]) for (const [la, lo] of pts) { const n = 2 ** z, x = Math.floor((lo + 180) / 360 * n), r = la * Math.PI / 180, y = Math.floor((1 - Math.asinh(Math.tan(r)) / Math.PI) / 2 * n), w = z === 14 ? 1 : 0; for (let a = -w; a <= w; a++) for (let b = -w; b <= w; b++) S.add(`${z}/${x + a}/${y + b}`); }
         const L = [...S].slice(0, 160); let i = 0; await Promise.all(Array.from({ length: 5 }, async () => { while (i < L.length) { const [z, x, y] = L[i++].split('/'); await fetch(T.replace('{z}', z).replace('{x}', x).replace('{y}', y)).then(r => r.arrayBuffer()).catch(() => {}); step(.9 + .1 * i / L.length); } })); }
+      /* 글꼴은 쓰는 글자만 나눠 받으므로(12-26, css/nh.css) 저장할 때는 묶음을 다 받아 둠. 드문 글자(r)는 뺌 */
+      { const c = document.querySelector('link[href*="css/nh.css"]')?.href, x = c ? await fetch(c).then(r => r.text()).catch(() => '') : ''; await Promise.all([...new Set(x.match(/\/fonts\/suit1\/[lsk]\d*\.woff2/g) || [])].map(u => fetch(u).then(r => r.arrayBuffer()).catch(() => {}))); }
       await calm(6000, 100); clearInterval(beat); const s = await ask({ t: 'done', name }); if (!s?.ok || s.got < 20) throw new Error(s?.err || 'few');
       navigator.storage?.persist?.().catch(() => {}); const o = rd(); o[t.id] = { at: Date.now(), mb: Math.max(1, Math.round(s.bytes / 1048576)) }; wr(o); return o[t.id];
     } catch (e) { clearInterval(beat); await ask({ t: 'stop', name }).catch(() => {}); throw e; } finally { f?.remove(); run = null; }

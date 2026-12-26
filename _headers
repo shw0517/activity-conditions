@@ -6,6 +6,9 @@
   Cache-Control: public, max-age=600
 /styles.css
   Cache-Control: public, max-age=2592000, immutable
+# 12-26 글꼴 조각: 이름이 안 바뀌므로 오래
+/fonts/suit1/*
+  Cache-Control: public, max-age=31536000, immutable
 /vendor/*
   Cache-Control: public, max-age=2592000
 # 장소 페이지(/p/<id>/, 12-15)·언어 주소 아래의 같은 파일(_redirects 로 뿌리 파일을 줌)도 같은 캐시로

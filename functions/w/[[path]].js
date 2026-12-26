@@ -14,14 +14,15 @@ import { shutOn, shutWord, seasonHard, inSeason } from '../../js/engine/shut.js'
 import { tzAt, offAt } from '../_tz.js';
 import { offsetFor } from '../_wxlib.js';
 import { koName } from '../../js/ui/pname.js';
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+import { langIdx, altLinks } from '../_wl.js';
+export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const KIND = { exp: '체험', scene: '장면', sight: '명소' };
 const KORDER = ['exp', 'scene', 'sight'];
 const BASE = 'https://gonogo.kr';
 const num = n => Number(n || 0).toLocaleString('ko-KR');
 const nowMonth = () => new Date(Date.now() + 9 * 3600e3).getUTCMonth() + 1;   // 한국 시간 기준 이번 달
 // 로고 L3 — js/app.js 의 LOGO_WM 그대로(12-22). 바꾸면 여기도 같이.
-const LOGO = `<svg viewBox="-16 -16 315 72" class="logo-wm" aria-hidden="true" focusable="false"><path d="M33.4 8.8 A17.5 17.5 0 1 0 37.5 20 L21.0 20" fill="none" stroke="var(--fg)" stroke-width="5" stroke-linecap="butt" stroke-linejoin="miter"/><circle cx="67" cy="20" r="17.5" fill="none" stroke="var(--fg)" stroke-width="5"/><path d="M96.5 40 L96.5 2.5 L121.5 37.5 L121.5 0" fill="none" stroke="var(--fg)" stroke-width="5" stroke-linejoin="miter"/><circle cx="151" cy="20" r="17.5" fill="none" stroke="var(--fg)" stroke-width="5"/><path d="M211.4 8.8 A17.5 17.5 0 1 0 215.5 20 L199.0 20" fill="none" stroke="var(--fg)" stroke-width="5" stroke-linecap="butt" stroke-linejoin="miter"/><circle cx="254" cy="20" r="20" fill="var(--sig)" stroke="var(--sig)" stroke-width="0"/><line class="ray" x1="254.0" y1="-4.0" x2="254.0" y2="-12.0" stroke="var(--sig)" stroke-width="3.2" stroke-linecap="round"/><line class="ray" x1="266.0" y1="-0.8" x2="270.0" y2="-7.7" stroke="var(--sig)" stroke-width="3.2" stroke-linecap="round"/><line class="ray" x1="274.8" y1="8.0" x2="281.7" y2="4.0" stroke="var(--sig)" stroke-width="3.2" stroke-linecap="round"/><line class="ray" x1="278.0" y1="20.0" x2="286.0" y2="20.0" stroke="var(--sig)" stroke-width="3.2" stroke-linecap="round"/><line class="ray" x1="274.8" y1="32.0" x2="281.7" y2="36.0" stroke="var(--sig)" stroke-width="3.2" stroke-linecap="round"/><line class="ray" x1="266.0" y1="40.8" x2="270.0" y2="47.7" stroke="var(--sig)" stroke-width="3.2" stroke-linecap="round"/><line class="ray" x1="254.0" y1="44.0" x2="254.0" y2="52.0" stroke="var(--sig)" stroke-width="3.2" stroke-linecap="round"/><line class="ray" x1="242.0" y1="40.8" x2="238.0" y2="47.7" stroke="var(--sig)" stroke-width="3.2" stroke-linecap="round"/><line class="ray" x1="233.2" y1="32.0" x2="226.3" y2="36.0" stroke="var(--sig)" stroke-width="3.2" stroke-linecap="round"/><line class="ray" x1="230.0" y1="20.0" x2="222.0" y2="20.0" stroke="var(--sig)" stroke-width="3.2" stroke-linecap="round"/><line class="ray" x1="233.2" y1="8.0" x2="226.3" y2="4.0" stroke="var(--sig)" stroke-width="3.2" stroke-linecap="round"/><line class="ray" x1="242.0" y1="-0.8" x2="238.0" y2="-7.7" stroke="var(--sig)" stroke-width="3.2" stroke-linecap="round"/></svg>`;
+export const LOGO = `<svg viewBox="-16 -16 315 72" class="logo-wm" aria-hidden="true" focusable="false"><path d="M33.4 8.8 A17.5 17.5 0 1 0 37.5 20 L21.0 20" fill="none" stroke="var(--fg)" stroke-width="5" stroke-linecap="butt" stroke-linejoin="miter"/><circle cx="67" cy="20" r="17.5" fill="none" stroke="var(--fg)" stroke-width="5"/><path d="M96.5 40 L96.5 2.5 L121.5 37.5 L121.5 0" fill="none" stroke="var(--fg)" stroke-width="5" stroke-linejoin="miter"/><circle cx="151" cy="20" r="17.5" fill="none" stroke="var(--fg)" stroke-width="5"/><path d="M211.4 8.8 A17.5 17.5 0 1 0 215.5 20 L199.0 20" fill="none" stroke="var(--fg)" stroke-width="5" stroke-linecap="butt" stroke-linejoin="miter"/><circle cx="254" cy="20" r="20" fill="var(--sig)" stroke="var(--sig)" stroke-width="0"/><line class="ray" x1="254.0" y1="-4.0" x2="254.0" y2="-12.0" stroke="var(--sig)" stroke-width="3.2" stroke-linecap="round"/><line class="ray" x1="266.0" y1="-0.8" x2="270.0" y2="-7.7" stroke="var(--sig)" stroke-width="3.2" stroke-linecap="round"/><line class="ray" x1="274.8" y1="8.0" x2="281.7" y2="4.0" stroke="var(--sig)" stroke-width="3.2" stroke-linecap="round"/><line class="ray" x1="278.0" y1="20.0" x2="286.0" y2="20.0" stroke="var(--sig)" stroke-width="3.2" stroke-linecap="round"/><line class="ray" x1="274.8" y1="32.0" x2="281.7" y2="36.0" stroke="var(--sig)" stroke-width="3.2" stroke-linecap="round"/><line class="ray" x1="266.0" y1="40.8" x2="270.0" y2="47.7" stroke="var(--sig)" stroke-width="3.2" stroke-linecap="round"/><line class="ray" x1="254.0" y1="44.0" x2="254.0" y2="52.0" stroke="var(--sig)" stroke-width="3.2" stroke-linecap="round"/><line class="ray" x1="242.0" y1="40.8" x2="238.0" y2="47.7" stroke="var(--sig)" stroke-width="3.2" stroke-linecap="round"/><line class="ray" x1="233.2" y1="32.0" x2="226.3" y2="36.0" stroke="var(--sig)" stroke-width="3.2" stroke-linecap="round"/><line class="ray" x1="230.0" y1="20.0" x2="222.0" y2="20.0" stroke="var(--sig)" stroke-width="3.2" stroke-linecap="round"/><line class="ray" x1="233.2" y1="8.0" x2="226.3" y2="4.0" stroke="var(--sig)" stroke-width="3.2" stroke-linecap="round"/><line class="ray" x1="242.0" y1="-0.8" x2="238.0" y2="-7.7" stroke="var(--sig)" stroke-width="3.2" stroke-linecap="round"/></svg>`;
 
 // 좋은 달 배열 → '6~8월', '11~2월', '4~5월, 9~10월'
 export function ranges(ms) {
@@ -39,7 +40,7 @@ const MON = m => (m || []).length === 12 ? '연중' : ranges(m);
 const WS = [120, 250, 330, 500, 960, 1280];
 export function thumb(u, w = 330) {
   try {
-    u = String(u || ''); const tw = WS.find(x => x >= w) || 1280;
+    u = String(u || ''); if (/^img\//.test(u)) return '/' + u; const tw = WS.find(x => x >= w) || 1280;
     if (/^https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\/[0-9a-f]\//.test(u)) u = u.split('?')[0];
     const t = /^https:\/\/(?:upload|thumb)\.wikimedia\.org\/wikipedia\/commons\/thumb\/([0-9a-f])\/([0-9a-f]{2})\/([^/?#]+)\/\d+px-([^/?#]+)/.exec(u);
     if (t) return `https://upload.wikimedia.org/wikipedia/commons/thumb/${t[1]}/${t[2]}/${t[3]}/${tw}px-${t[4]}`;
@@ -62,13 +63,13 @@ export async function getJSON(env, req, path) {
   if (!r.ok) return null;
   try { return await r.json(); } catch { return null; }
 }
-const ld = o => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
+export const ld = o => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
 const crumbLd = items => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map(([name, url], i) => ({ '@type': 'ListItem', position: i + 1, name, item: url })) });
 const listLd = (name, items) => ({ '@context': 'https://schema.org', '@type': 'ItemList', name, numberOfItems: items.length, itemListElement: items.map(([n, url], i) => ({ '@type': 'ListItem', position: i + 1, name: n, url })) });
 const credits = list => { const seen = new Set(); const li = list.filter(x => x && x.pg && !seen.has(x.pg) && seen.add(x.pg)); return li.length ? `<details class="cred"><summary>사진 출처 ${li.length}장</summary><ul>${li.map(x => `<li>${esc(x.n)}${x.by ? ` · ${esc(x.by)}` : ''}${x.lic ? ` · ${esc(x.lic)}` : ''} · <a href="${esc(x.pg)}" rel="nofollow noopener">원본</a></li>`).join('')}</ul></details>` : ''; };
 const monthLinks = cur => `<nav class="mn" aria-label="월별 가기 좋은 여행지">${Array.from({ length: 12 }, (_, i) => `<a href="/w/m/${i + 1}"${cur === i + 1 ? ' class="on" aria-current="page"' : ''}>${i + 1}월</a>`).join('')}</nav>`;
 
-const CSS = `@font-face{font-family:SUITv;src:url(/fonts/suit.woff2) format("woff2");font-weight:100 900;font-display:swap}
+export const CSS = `@font-face{font-family:SUITv;src:url(/fonts/suit.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{color-scheme:light dark;--bg:#fff;--card:#f6f7f8;--cell:#eceef0;--line:#e3e5e7;--line2:#c4c8cc;--fg:#17181a;--fg2:#4a4d52;--fg3:#63676c;--sig:#E9B949;--go:#2B9A57;--cau:#F2A51A;--nog:#D8453C}
 @media (prefers-color-scheme:dark){:root{--bg:#131314;--card:#1e1f21;--cell:#2a2b2e;--line:#2d2e30;--line2:#4b4e52;--fg:#f2f2f2;--fg2:#c2c5c9;--fg3:#a3a6aa;--go:#45B872;--cau:#F2B038;--nog:#E5645B}}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 SUITv,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;letter-spacing:-.015em;font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:anywhere;padding-bottom:calc(64px + env(safe-area-inset-bottom))}
@@ -131,10 +132,10 @@ dl{display:grid;grid-template-columns:84px minmax(0,1fr);margin:12px 0 0;max-wid
 @media (min-width:960px){.rc{grid-template-columns:repeat(4,minmax(0,1fr))}.two{grid-template-columns:repeat(2,minmax(0,1fr))}}`;
 const MENU = [['/#/', 'magnifying-glass', '찾기'], ['/#/acts', 'squares-four', '둘러보기'], ['/#/m', 'map-trifold', '지도'], ['/#/trips', 'suitcase-rolling', '내 여행'], ['/#/settings', 'user-circle', '내 정보']];
 
-function page({ title, body, canon, index = false, desc = '', image = '', extra = '' }) {
+function page({ title, body, canon, index = false, desc = '', image = '', extra = '', alt = '' }) {
   const d = desc.replace(/\s+/g, ' ').trim().slice(0, 160);
   return `<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#131314" media="(prefers-color-scheme:dark)">
-<meta name="robots" content="${index ? 'index,follow,max-image-preview:large' : 'noindex'}"><title>${esc(title)} · GONOGO</title><link rel="canonical" href="${esc(canon)}">${d ? `<meta name="description" content="${esc(d)}">` : ''}
+<meta name="robots" content="${index ? 'index,follow,max-image-preview:large' : 'noindex'}"><title>${esc(title)} · GONOGO</title><link rel="canonical" href="${esc(canon)}">${alt}${d ? `<meta name="description" content="${esc(d)}">` : ''}
 <meta property="og:type" content="website"><meta property="og:site_name" content="GONOGO"><meta property="og:title" content="${esc(title)}"><meta property="og:url" content="${esc(canon)}">${d ? `<meta property="og:description" content="${esc(d)}">` : ''}${image ? `<meta property="og:image" content="${esc(image)}"><meta name="twitter:card" content="summary_large_image">` : ''}
 <link rel="icon" href="/img/brand/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/vendor/phosphor/style.css">
 <style>${CSS}</style>${extra}</head><body>
@@ -155,20 +156,20 @@ export async function preAll(env, req) {
   /* 12-26 Fable: 곳을 합치거나 빼고 올린 뒤 다음 전체 계산까지(최대 6시간) 가게 카드가 '예보를 준비하고 있습니다'로 비어 있었음. 화면(nh.js PRE)처럼 옛 번호를 새 번호로 맞춰 씀 */
   const M = o && req ? await getJSON(env, req, '/data/nh/prev.json').catch(() => null) : null;
   if (M && o.h !== M.h && M.pv && o.h === M.pv[1] && o.n === M.pv[0]) {
-    const no = new Set(M.dl || []), d = {}; for (const k in o.d) { let s = no.size ? [...o.d[k]].filter((_, i) => !no.has(i)).join('') : o.d[k]; s = s.padEnd(M.n, '-'); if (M.ch) { const a = [...s]; for (const i of M.ch) a[i] = '-'; s = a.join(''); } d[k] = s; }
+    const no = new Set(M.dl || []), d = {}; for (const k in o.d) { let s = no.size ? [...o.d[k]].filter((_, i) => !no.has(i)).join('') : o.d[k]; if (o.nw?.h === M.h && o.nw.d?.[k]) s += o.nw.d[k]; s = s.padEnd(M.n, '-').slice(0, M.n); if (M.ch && o.ch !== `${M.h}/${M.ch.length}` && !o.kr?.endsWith(`/${M.h}/${M.ch.length}`)) {   /* 고친 곳·새 곳을 이미 다시 판정했으면(pre_kr.mjs) 그 값을 씀 */ const a = [...s]; for (const i of M.ch) a[i] = '-'; s = a.join(''); } d[k] = s; }
     o = { ...o, h: M.h, n: M.n, d };
   }
   if (o) _pre = { H, o }; return o;
 }
 const kname = n => { const m = /^[^A-Za-z(（]*[가-힣][^A-Za-z(（]*/.exec(n); if (m && m[0].trim().length > 1) return m[0].trim(); const k = koName(n); return /[가-힣]{2}/.test(k) ? k : n; };   // 우리말 이름만(괄호 안에만 있어도 찾음)
-const km = (a, b) => { const r = Math.PI / 180, x = (b.lon - a.lon) * r * Math.cos((a.lat + b.lat) / 2 * r), y = (b.lat - a.lat) * r; return Math.hypot(x, y) * 6371; };
+export const km = (a, b) => { const r = Math.PI / 180, x = (b.lon - a.lon) * r * Math.cos((a.lat + b.lat) / 2 * r), y = (b.lat - a.lat) * r; return Math.hypot(x, y) * 6371; };
 async function placePage(env, req, id) {
   const loc = await getJSON(env, req, `/data/world/index/loc/${id.slice(1, 3)}.json`);
   const at = loc?.[id];
   if (!at) return null;
   if (at[3]) return placePage(env, req, at[3]);   // 합쳐서 없어진 옛 주소(12-25) → 남은 곳. canonical 도 남은 곳
   const [cc, zid, no] = at;
-  const [list, zones, storyCC, countries, KN, prCC, pre] = await Promise.all([
+  const [list, zones, storyCC, countries, KN, prCC, pre, ix] = await Promise.all([
     getJSON(env, req, `/data/world/pt/${cc}/${zid}.json`),
     getJSON(env, req, `/data/world/zones/${cc}.json`),
     getJSON(env, req, `/data/world/story/${cc}.json`),   // 나라 묶음(tools/pack_world.py, 12-21 파일 수 한도)
@@ -176,6 +177,7 @@ async function placePage(env, req, id) {
     getJSON(env, req, `/data/known_names.json`),
     getJSON(env, req, `/data/world/prac/${cc}.json`),
     preAll(env, req).catch(() => null),
+    langIdx(u => getJSON(env, req, u)),   // 언어 짝(hreflang, 12-26)
   ]);
   const p = (list || []).find(x => x.id === id);
   if (!p) return null;
@@ -215,7 +217,7 @@ ${wk}${intro}${wr.length ? `<section><h2>알아 둘 점</h2><div class="intro">$
 <p class="note" style="margin-top:36px">${[p.src && `<a href="${esc(p.src)}" rel="nofollow noopener">장소 자료 출처</a>`, ...ph.slice(0, 7).map((x, i) => `<a href="${esc(x.pg || x.u)}" rel="nofollow noopener">사진 ${i + 1} 원본</a>`), p.ck && `정보 확인 ${p.ck.replace(/-/g, '.')}`].filter(Boolean).join(' · ')}</p>`;
   const url = `${BASE}/w/${id}`, og = h0 ? `${BASE}/og/w/ko/${id}.jpg` : '';
   const extra = ld(crumbLd([['GONOGO', BASE + '/'], [c.n, `${BASE}/w/c/${cc}`], [zn, `${BASE}/w/z/${zid}`], [p.n, url]])) + ld({ '@context': 'https://schema.org', '@type': 'TouristAttraction', name: p.n, description: p.l || undefined, url, image: h0 ? thumb(h0.u, 960) : undefined, geo: p.lat != null ? { '@type': 'GeoCoordinates', latitude: p.lat, longitude: p.lon } : undefined, address: { '@type': 'PostalAddress', addressCountry: cc, addressRegion: zn } });
-  return page({ title: `${nm}${sub && sub.length < 40 ? ` (${sub})` : ''} 날씨 판정과 시즌`, body, canon: url, index: !!(p.l && p.src && facts.length), desc: [p.l && dot(p.l).replace(/([^.!?])$/, '$1.'), ssn && ssn !== '연중' ? `시즌은 ${ssn}입니다.` : '', `${zn}, ${c.n}. 오늘부터 7일 동안 가도 좋은 날씨인지 GO, 주의, NO-GO로 보여 드립니다.`].filter(Boolean).join(' '), image: og, extra });
+  return page({ title: `${nm}${sub && sub.length < 40 ? ` (${sub})` : ''} 날씨 판정과 시즌`, body, canon: url, index: !!(p.l && p.src && facts.length), alt: p.l && p.src && facts.length ? altLinks(ix, id) : '', desc: [p.l && dot(p.l).replace(/([^.!?])$/, '$1.'), ssn && ssn !== '연중' ? `시즌은 ${ssn}입니다.` : '', `${zn}, ${c.n}. 오늘부터 7일 동안 가도 좋은 날씨인지 GO, 주의, NO-GO로 보여 드립니다.`].filter(Boolean).join(' '), image: og, extra });
 }
 
 // 공유 링크 /w/<id>?l=<언어> (12-23): 메신저에는 가로 티켓 미리보기, 사람이 누르면 바로 앱의 그 장소(판정 화면)로

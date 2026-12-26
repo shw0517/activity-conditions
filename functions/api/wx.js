@@ -87,21 +87,27 @@ function nearestPlace(rows, lat, lon, col, maxKm) {
   }
   return best;
 }
+// 전 세계 바다 장소가 든 0.1도 칸 값(.github/wx/sea_world.py 가 하루 한 번). 이틀 넘게 묵은 값은 쓰지 않음(12-26: 옛 등록 장소 30km 밖 바다 5천 곳에 파도 자료가 없던 것)
+async function seaCell(env, lat, lon) {
+  const o = await env.GRID.get(`sea/g/${Math.round(lat * 10) || 0}_${Math.round(lon * 10) || 0}.json`).catch(() => null), j = o ? await o.json().catch(() => null) : null;
+  return j?.marine && Date.now() - j.made < 48 * 3600e3 ? j : null;
+}
 // 지점에 가까운 등록 장소의 바다·대기질·시간대. isSea 가 아니면 바다 값은 붙이지 않는다(육지에 파도가 붙지 않게).
 // 시간대: 지점은 시간대 이름을 모르니 200km 안 등록 장소의 시간대를 빌린다(국경 근처는 틀릴 수 있음, 없으면 경도로 어림).
 async function nearSeaAir(env, lat, lon, isSea) {
   const idx = await seaIndex(env).catch(() => null);
   if (!idx?.places?.length) return {};
   const t = nearestPlace(idx.places, lat, lon, 5, TZ_KM), tz = t ? idx.places.find(p => p[0] === t.id)?.[5] || null : null;
-  const m = isSea ? nearestPlace(idx.places, lat, lon, 3, SEA_KM) : null, a = nearestPlace(idx.places, lat, lon, 4, AIR_KM);
+  const cell = isSea ? await seaCell(env, lat, lon) : null, m = isSea && !cell ? nearestPlace(idx.places, lat, lon, 3, SEA_KM) : null, a = nearestPlace(idx.places, lat, lon, 4, AIR_KM);
   const ids = [...new Set([m?.id, a?.id].filter(Boolean))];
   const files = Object.fromEntries(await Promise.all(ids.map(async id => {
     const o = await env.GRID.get(`sea/${id}.json`); return [id, o ? await o.json().catch(() => null) : null];
   })));
   const r = tz ? { tz } : {};
-  if (m && files[m.id]?.marine) { r.marine = files[m.id].marine; r.seaFrom = m; }
+  if (cell) { r.marine = cell.marine; r.seaFrom = { id: '', km: cell.marine.cellKm ?? 0 }; }   // km: 장소에서 값을 읽은 바다 칸까지
+  else if (m && files[m.id]?.marine) { r.marine = files[m.id].marine; r.seaFrom = m; }
   if (a && files[a.id]?.air) { r.air = files[a.id].air; r.airFrom = a; }
-  if (r.marine || r.air) r.seaMade = files[(m || a).id]?.made ?? idx.made;
+  if (r.marine || r.air) r.seaMade = cell?.made ?? files[(m || a).id]?.made ?? idx.made;
   return r;
 }
 

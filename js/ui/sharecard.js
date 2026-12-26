@@ -1,11 +1,11 @@
 // 공유 카드(12-23): 길쭉한 비행기 탑승권 모양 1080×1920(12-23 대표 "짜리몽땅하다"). 장소 사진 + 이름 + 7일 판정 + QR(찍으면 그 장소가 열림). 저장하거나 카톡·인스타·스레드로 바로 공유.
 // 캔버스 글은 번역 층이 못 바꾸므로 window.__tr 로 직접 번역한다.
-import { fetchConditions } from '../sources/index.js?v=20261226175502';
-import { derive, buildDays } from '../engine/engine.js?v=20261226175502';
-import { activityById } from '../activities/index.js?v=20261226175502';
-import { dayWx } from '../engine/wx.js?v=20261226175502';
-import { mediaOf } from './placemedia.js?v=20261226175502';
-import { loadQr } from './a7.js?v=20261226175502';
+import { fetchConditions } from '../sources/index.js?v=20261226184617';
+import { derive, buildDays } from '../engine/engine.js?v=20261226184617';
+import { activityById } from '../activities/index.js?v=20261226184617';
+import { dayWx } from '../engine/wx.js?v=20261226184617';
+import { mediaOf } from './placemedia.js?v=20261226184617';
+import { loadQr } from './a7.js?v=20261226184617';
 
 const ICON = { sun: 'sun', part: 'cloud-sun', cloud: 'cloud', fog: 'cloud-fog', rain: 'cloud-rain', snow: 'cloud-snow', storm: 'cloud-lightning' };
 const COL = { go: '#2B9A57', cau: '#F2A51A', no: '#D8453C', off: '#9aa0a6' };
@@ -27,7 +27,9 @@ export async function drawCard(p, actId, o = {}) {
   const [css, M, data, lg] = await Promise.all([glyphs(), mediaOf(p.id).catch(() => null), fetchConditions(p).then(derive), img(`data:image/svg+xml,${encodeURIComponent(LOGO)}`, false).catch(() => null)]);
   const glyph = n => { const m = css.match(new RegExp(`\\.ph-${n}:before\\s*\\{\\s*content:\\s*"\\\\([0-9a-f]+)"`)); return m ? String.fromCodePoint(parseInt(m[1], 16)) : ''; };
   const name0 = tr(String(p.name || '').replace(/\s*\(.*?\)/g, ''));
-  await Promise.all([document.fonts.load('54px Phosphor'), ...[500, 700, 800].map(w => document.fonts.load(`${w} 40px SUITv`, `GO주의${name0}`))]).catch(() => {});
+  /* 글꼴이 글자 묶음으로 나뉘어 있어(12-26) 카드에 찍는 글을 모두 적어 줘야 그 묶음을 받음 */
+  const say = [name0, tr(p.region || ''), tr(p.area || ''), tr(act.short || act.name), CAU[li], OFF[li], TODAY[li], SCAN[li], BASE[li], ...(M?.photos || []).slice(0, 3).map(q => `${q.author || ''}${q.license || ''}`), 'GO NO-GO BOARDING PASS 0123456789 ·…°/ 년월일화수목금토요오전후()'].join(' ');
+  await Promise.all([document.fonts.load('54px Phosphor'), ...[500, 700, 800].map(w => document.fonts.load(`${w} 40px SUITv`, say))]).catch(() => {});
   const days = buildDays(act, data, { ...p, sea: data.sea, fresh: p.sea === false && !p.custom }).slice(0, 7);
   const verd = d => (o.shut?.(d.label.key) ? ['off', OFF[li]] : d.best.level <= 1 ? ['go', 'GO'] : d.best.level === 2 ? ['cau', CAU[li]] : ['no', 'NO-GO']);
   const c = document.createElement('canvas'); c.width = 1080; c.height = 1920; const x = c.getContext('2d');

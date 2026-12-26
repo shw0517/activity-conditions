@@ -2,7 +2,7 @@
    - 묶음과 대표 사진은 data/nh/ex.json(tools/ex_build.py, 눈으로 보고 고른 곳만).
    - 판정은 미리 해 둔 7일 판정(pre)으로 세고, 화면에 보이는 줄은 그 자리에서 다시 판정해 장소 화면과 맞춤.
    - 주소: #/acts/<묶음>[/all] · #/acts/nation[/<대륙>] · #/acts/c-JP[/<취향>|/all] · #/acts/pick[/2~8] · #/acts/me[/all] · #/acts/edit · #/acts/t-<공유> */
-import * as T from './taste.js?v=20261226175502';
+import * as T from './taste.js?v=20261226184617';
 const OV = new Map(), FIX = new Set();   // OV: 그 자리에서 다시 본 판정, FIX: 다 다시 본 묶음+날
 let C, B = null, run0 = 0;   // C: nh.js 부품, B: 자료
 const F = { s: 'best', ct: '', cc: '', zid: '', a: '', go: 0 }, FQ0 = { ...F }; let fk = '', here = null;
@@ -46,6 +46,7 @@ async function recheck(L, k) {
 const fitB = e => { e.style.fontSize = ''; const w = e.clientWidth; if (!w || e.scrollWidth <= w) return; const z = parseFloat(getComputedStyle(e).fontSize); let n = Math.max(14, Math.floor(z * w / e.scrollWidth * 2) / 2); e.style.fontSize = `${n}px`; while (e.scrollWidth > w && n > 14) e.style.fontSize = `${n -= .5}px`; };
 const fitAll = box => { const L = [...box.querySelectorAll('.ecd b')]; if (!L.length) return; L.forEach(fitB); const o = new MutationObserver(m => new Set(m.map(x => (x.target.closest ? x.target : x.target.parentElement)?.closest('.ecd b'))).forEach(e => e && fitB(e))); L.forEach(e => o.observe(e, { childList: true, subtree: true, characterData: true })); document.fonts?.ready.then(() => L.forEach(e => e.isConnected && fitB(e))); };
 addEventListener('resize', () => document.querySelectorAll('.bq .ecd b').forEach(fitB));
+document.fonts?.addEventListener?.('loadingdone', e => { if ([...e.fontfaces || []].some(f => /SUITv/.test(f.family))) document.querySelectorAll('.bq .ecd b').forEach(fitB); });   // 글꼴 묶음이 나중에 와도 다시 맞춤(12-26)
 
 /* ---------- 부품 ---------- */
 const strip = go => (B.days.length ? `<div class="wday">${B.days.map((d, j) => { const w = new Date(d + 'T12:00').getDay(); return `<button class="${j === B.k ? 'sel' : ''}" data-xd="${j}" aria-pressed="${j === B.k}"><span>${WD[w]}</span><b data-noi18n>${+d.slice(8)}</b><small><i data-noi18n>GO</i> <span data-noi18n>${C.NN(go[j])}</span></small></button>`; }).join('')}</div>` : '');
@@ -216,8 +217,8 @@ function editPage() {
 
 /* 첫 화면 한 칸(12-24 대표 '로그인하면 취향을 자동으로, 지금은 내가 선택할 때만 나오잖아'): 취향이 있으면 맞는 GO, 없으면 성향 테스트로 가는 줄 */
 export async function homeRow(ctx, el, day) {
-  C = ctx; await Promise.all([exCss(C.VQ), base()]); if (!C.alive() || !el.isConnected) return; const t = T.loadT();
-  if (!t) { el.innerHTML = `<a class="tmi" href="#/acts/pick"><span class="t3">${['canal', 'spa', 'cliff'].map(k => `<img src="${C.E(C.thumb(B.E.u[T.PICS.find(p => p[0] === k)[4]], 250))}" alt="">`).join('')}</span><span><b>여행 성향 테스트</b><small>여덟 장면에 답하면 어울리는 곳을 찾아 드립니다</small></span>${C.I('caret-right')}</a>`; return; }
+  C = ctx; const t0 = T.loadT(), [, E0] = await Promise.all([exCss(C.VQ), t0 ? base() : C.J(`/data/nh/ex.json?v=${C.VQ}`)]); if (!C.alive() || !el.isConnected) return; const t = t0 && T.loadT();   // 취향이 없으면 사진 세 장만 필요: 4만 곳 목록을 받지 않음(12-26)
+  if (!t) { el.innerHTML = `<a class="tmi" href="#/acts/pick"><span class="t3">${['canal', 'spa', 'cliff'].map(k => `<img src="${C.E(C.thumb((E0?.u || B.E.u)[T.PICS.find(p => p[0] === k)[4]], 250))}" alt="">`).join('')}</span><span><b>여행 성향 테스트</b><small>여덟 장면에 답하면 어울리는 곳을 찾아 드립니다</small></span>${C.I('caret-right')}</a>`; return; }
   const m = await match(t); let L = [...new Set([...(await m.top || []), ...m.ok])].slice(0, 12); await recheck(L, B.k); L = L.filter(i => isGi(i) || (t.q.rain === 1 && code(i) === 'h')).slice(0, 8); if (L.length > 1) L.length -= L.length % 2; if (!C.alive() || !el.isConnected) return;
   el.innerHTML = `<div class="hd"><h2 data-noi18n>${C.E(T.nickOf(t, lang()))}</h2><a class="lk" href="#/acts/me">취향 결과 보기</a><p class="sub"><span>${day} 떠나도 좋은 곳을 취향대로 골랐습니다</span></p></div>${L.length ? `<div class="cg">${L.map(i => C.card(C.fromIdx(B.X, i), code(i))).join('')}</div>` : '<p class="sub">이날은 취향에 맞는 GO가 없습니다. 날짜를 바꿔 보십시오</p>'}`; C.wireN(el);
 }
