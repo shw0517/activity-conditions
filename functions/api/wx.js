@@ -10,7 +10,7 @@ import { readPoint, offsetFor, SOURCE_NAME, dewFrom, cloudCode, rainCode, snowCo
 import { tzAt, offAt } from '../_tz.js';
 import { inKorea, toGrid, baseTime, fetchVilage, parseVilage, packKma, unpackKma, overlayKma } from '../_kma.js';
 
-const KMA_DAILY_SOFT = 8000;      // 공공데이터포털 개발계정 하루 10,000회 중 자동 작업 몫을 남긴다
+const KMA_DAILY_SOFT = 5000;      // 공공데이터포털 개발계정 하루 10,000회 중 자동 작업 몫을 남긴다
 const LIB = { dewFrom, cloudCode, rainCode, snowCode, refeel };
 
 const out = (data, status = 200, maxAge = 0) => new Response(typeof data === 'string' ? data : JSON.stringify(data), {
@@ -51,6 +51,11 @@ async function kmaBudgetOk(env) {
   return true;
 }
 
+// 12-27: 자동 작업(.github/wx/pre_kr.mjs)이 발표마다 한국 장소 칸을 미리 받아 묶어 둔 것(kma/<발표>.json 차례표 + .bin). 첫 손님이 기상청 답을 3초씩 기다리던 것
+async function kmaPre(env, base, nx, ny) {
+  const b = base.date + base.time; if (mem.kmaI?.b !== b || (!mem.kmaI.x && Date.now() - mem.kmaI.at > 300e3)) { const o = await env.GRID.get(`kma/${b}.json`); mem.kmaI = { b, x: o ? await o.json().catch(() => null) : null, at: Date.now() }; }
+  const c = mem.kmaI.x?.[`${nx}_${ny}`]; if (!c) return null; const o = await env.GRID.get(`kma/${b}.bin`, { range: { offset: c[0], length: c[1] } }); return o ? new TextDecoder().decode(await o.arrayBuffer()) : null;
+}
 // 같은 격자·같은 발표시각은 캐시 하나로(4시간)
 async function kmaFor(env, ctx, origin, lat, lon) {
   if (!env.DATA_GO_KR_KEY || !inKorea(lat, lon)) return null;
@@ -58,6 +63,8 @@ async function kmaFor(env, ctx, origin, lat, lon) {
   const key = `${origin}/__wxcache/kma/${base.date}${base.time}/${nx}/${ny}`;
   const hit = await cGet(key);
   if (hit) return unpackKma(JSON.parse(hit));
+  const pre = await kmaPre(env, base, nx, ny).catch(() => null);
+  if (pre) { cPut(ctx, key, pre, 4 * 3600); return unpackKma(JSON.parse(pre)); }
   if (!(await kmaBudgetOk(env))) return null;
   const r = await fetchVilage(env.DATA_GO_KR_KEY, base, nx, ny).catch(e => ({ error: String(e) }));
   if (r.error || !r.items?.length) return null;
@@ -171,6 +178,13 @@ export async function onRequestGet({ request, env, waitUntil }) {
   const ctx = { waitUntil };
   if (!env.GRID) return out({ error: 'GRID(R2) 바인딩이 없습니다' }, 503);
   const url = new URL(request.url), q = url.searchParams, store = r2store(env);
+
+  // 12-27 여러 곳을 한 번에: m=위도,경도,높이,바다;…(8곳까지) → [답, 답, …]. 목록 화면이 장소마다 따로 불러 요청 수가 많던 것. 못 준 곳은 {error, status}
+  if (q.get('m')) {
+    const L = q.get('m').split(';').slice(0, 8).map(t => t.split(','));
+    const B = await Promise.all(L.map(async ([a, o, e, s]) => { try { const r = await onRequestGet({ request: new Request(`${url.origin}/api/wx?lat=${encodeURIComponent(a)}&lon=${encodeURIComponent(o)}${e ? `&elev=${encodeURIComponent(e)}` : ''}${s ? `&sea=${encodeURIComponent(s)}` : ''}`), env, waitUntil }), t = await r.text(); return r.ok ? [1, t] : [0, `{"error":${JSON.stringify(JSON.parse(t).error || '')},"status":${r.status}}`]; } catch { return [0, '{"error":"server","status":500}']; } }));
+    return out(`[${B.map(b => b[1]).join(',')}]`, 200, B.every(b => b[0]) ? 1800 : 0);
+  }
 
   // 한눈 지도 '파도': 등록 바다 장소 묶음(하루 한 번 바뀐다)
   if (q.get('seamap')) {
