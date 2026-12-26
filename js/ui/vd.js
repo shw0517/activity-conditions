@@ -1,10 +1,10 @@
-import { cap } from './placemedia.js?v=20261227042022';
+import { cap } from './placemedia.js?v=20261227045028';
 // 장소 화면의 판정 자리(12-24 대표 확정: 시안 1 '판정이 주인공' + 판정 항목 쫘르륵 + 공휴일 + 문 닫기까지 남은 시간 + 옷차림)
 // 큰 사진 위 판정 → 왜 GO인가요(항목마다 값·기준·통과) → 몇 시에 갈까요 → 다른 날은 어떤가요. 판정 계산은 여기서 하지 않음(world_judge.js·engine 결과를 보여 주기만)
-import { esc, ic, goWord, showLv, fmtIt, limText, creditIn } from './a7.js?v=20261227042022';
-import { local } from '../engine/engine.js?v=20261227042022';
-import { loadT, noteFor } from './taste.js?v=20261227042022';
-import { whySay, unusedOf } from './why.js?v=20261227042022';
+import { esc, ic, goWord, showLv, fmtIt, limText, creditIn } from './a7.js?v=20261227045028';
+import { local } from '../engine/engine.js?v=20261227045028';
+import { loadT, noteFor } from './taste.js?v=20261227045028';
+import { whySay, unusedOf } from './why.js?v=20261227045028';
 const p2 = n => String(n).padStart(2, '0'), WD = '일월화수목금토';
 export const key10 = k => String(k).split('-').map(p2).join('-');
 const COL = ['go', 'go', 'cau', 'nog'], STI = ['check', 'check', 'warning', 'x'];
@@ -12,7 +12,7 @@ const num = v => (Math.abs(v) >= 10 ? Math.round(v) : Math.round(v * 10) / 10);
 
 /* ---------- 공휴일 ---------- */
 const _hol = new Map();
-export const loadHol = cc => { if (!/^[A-Z]{2}$/.test(cc || '')) return Promise.resolve({}); if (!_hol.has(cc)) _hol.set(cc, fetch(`/data/world/hol/${cc}.json?v=20261227042022`).then(r => (r.ok ? r.json() : {})).catch(() => ({}))); return _hol.get(cc); };
+export const loadHol = cc => { if (!/^[A-Z]{2}$/.test(cc || '')) return Promise.resolve({}); if (!_hol.has(cc)) _hol.set(cc, fetch(`/data/world/hol/${cc}.json?v=20261227045028`).then(r => (r.ok ? r.json() : {})).catch(() => ({}))); return _hol.get(cc); };
 const LI = { ko: 0, en: 1, ja: 2, zh: 3, es: 4 };
 export function holOf(H, key) { const r = H?.[key10(key)]; return r ? { name: r[LI[window.__lang || 'ko'] ?? 0] || '' } : null; }
 const cname = cc => { try { if (cc === 'KR' && (window.__lang || 'ko') === 'ko') return '한국'; return new Intl.DisplayNames([window.__lang || 'ko'], { type: 'region' }).of(cc).replace(/\s*[(（].*$/, ''); } catch { return ''; } };
@@ -56,7 +56,8 @@ export function restHtml({ W, a, p, data, h, rows }) {
   if (a.id === 'indoor' || !rows.length) return ''; const U = unusedOf(rows, W?.whyKind?.(p, a) || a.id, data.v || {}, h.i), one = ([k, v, t]) => `<div><dt>${k}</dt><dd class="num">${v}</dd><p>${t}</p></div>`;
   return `<dl class="vrest">${U.list.map(one).join('')}${U.sea ? '<div class="w"><dt><span>파도</span>, <span>해류</span>, <span>수온</span></dt><p>바다에서 하는 활동이 아닙니다</p></div>' : ''}</dl>`;
 }
-const noteLi = (icon, k, v, warn = '') => `<li class="nt${warn ? ' w' : ''}"><i class="ph ph-${icon} st" aria-hidden="true"></i><div class="l"><span class="k">${k}</span><b class="num">${v}</b></div></li>`;
+/* 12-27 대표 '나안': 색 칸 안에 그림. st: ok 초록(걸리는 것 없음) · w 노랑(확인할 것) · 없으면 회색(그냥 정보). sub 는 값 밑 작은 글 */
+const noteLi = (icon, k, v, st = '', sub = '') => `<li class="nt${st === 1 ? ' w' : st ? ' ' + st : ''}${[v, sub].some((x, i) => x.replace(/<[^>]*>/g, '').length > [10, 14][i]) ? ' wide' : ''}"><div class="hd"><span class="tl"><i class="ph ph-${icon}" aria-hidden="true"></i></span><span class="k">${k}</span></div><b class="num">${v}</b>${sub ? `<small>${sub}</small>` : ''}</li>`;
 
 /* 오늘 문 닫는 시각이 지났는지(12-26 뮤즈 6차: '오늘은 GO'와 '오늘 운영 종료'가 같이 나오던 것 → 내일 판정부터) */
 /* 12-26: 밤에 여는 실내(카니발 매직 17:00~23:30)는 낮 예보 칸이 다 지나도 아직 갈 수 있음 */
@@ -69,17 +70,17 @@ export const doneToday = (prac, key, offset, pracDay, now = Date.now()) => { try
 /* 확인할 것(판정은 안 바뀜): 운영 시간 · 남은 시간 · 공휴일 · 시즌 · 옷차림 */
 export function notesOf({ a, p, data, day, h, di, H, cc, pracDay, ssn, now = Date.now() }) {
   const out = [], key = day.label.key, L = local(now, data.offset), isToday = key10(key) === `${L.y}-${p2(L.m)}-${p2(L.d)}`, o = hoursToday(p.prac, key, pracDay), hol = holOf(H, key), facts = {};
-  if (o?.all) out.push(noteLi('clock', '운영 시간', '항상 열림'));
+  if (o?.all) out.push(noteLi('clock', '운영 시간', '항상 열림', 'ok'));
   else if (o) {
     out.push(noteLi('clock', '운영 시간', o.t)); const nowM = L.h * 60 + new Date(now + data.offset * 1000).getUTCMinutes();
-    if (isToday) { const left = o.b - nowM; if (nowM < o.a) out.push(noteLi('hourglass', '문 여는 시각까지', span(o.a - nowM))); else if (left <= 0) { facts.closed = 1; out.push(noteLi('hourglass', '오늘 운영', '종료', 1)); } else { if (left <= 150) facts.left = left; out.push(noteLi('hourglass', '문 닫기까지', `<span>${span(left)}</span> <span>남음</span>`, left <= 150 ? 1 : '')); } }
+    if (isToday) { const left = o.b - nowM; if (nowM < o.a) out.push(noteLi('hourglass', '문 여는 시각까지', span(o.a - nowM))); else if (left <= 0) { facts.closed = 1; out.push(noteLi('hourglass', '오늘 운영', '종료', 1)); } else { if (left <= 150) facts.left = left; out.push(noteLi('hourglass', '문 닫기까지', `<span>${span(left)}</span> <span>남음</span>`, left <= 150 ? 1 : 'ok')); } }
   }
-  if (hol) { facts.hol = `${cname(cc)}`; out.push(noteLi('calendar-star', isToday ? '오늘은 공휴일' : '공휴일', `<span>${esc(cname(cc))}</span>${hol.name ? ` <span>${esc(hol.name)}</span>` : ''}`, 1)); }
+  if (hol) { facts.hol = `${cname(cc)}`; out.push(noteLi('calendar-star', isToday ? '오늘은 공휴일' : '공휴일', `<span>${esc(hol.name || cname(cc))}</span>`, 1, hol.name ? `<span>${esc(cname(cc))}</span>` : '')); }
   else if (cc && H && Object.keys(H).length) {
     const k0 = key10(key), nx = Object.keys(H).filter(k => k > k0).sort()[0], near = nx && Date.parse(nx) - Date.parse(k0) < 45 * 864e5 ? holOf(H, nx) : null;   // 45일 안의 다음 공휴일(12-24 대표: '아닙니다' 말고 '공휴일 아님')
-    out.push(noteLi('calendar-blank', '공휴일 아님', near?.name ? `<span>다음은</span> ${new Intl.DateTimeFormat(window.__lang || 'ko', { month: 'short', day: 'numeric', timeZone: 'UTC' }).format(new Date(nx))} <span>${esc(near.name)}</span>` : ''));
+    out.push(noteLi('calendar-blank', '공휴일', isToday ? '오늘은 아님' : '이날은 아님', 'ok', near?.name ? `<span>다음은</span> ${new Intl.DateTimeFormat(window.__lang || 'ko', { month: 'short', day: 'numeric', timeZone: 'UTC' }).format(new Date(nx))} <span>${esc(near.name)}</span>` : ''));
   }
-  if (ssn) out.push(noteLi('leaf', '시즌', ssn, 1));
+  if (ssn) out.push(noteLi('leaf', '시즌', '시즌 밖', 1, ssn));
   const w = wearOf(a, data, h.i); if (w) out.push(noteLi('t-shirt', '옷차림', w));
   /* 내 취향(12-24): 판정은 그대로 두고, 싫음으로 고른 것에 걸리면 알려 드림 */
   const inn = a.id === 'indoor', tn = noteFor(loadT(), { feel: inn ? null : data.v?.feels?.[h.i] ?? data.v?.temp?.[h.i], rain: inn ? 0 : data.v?.rain?.[h.i] || 0, act: a.id, free: String(p.prac?.fee || '').startsWith('무료') });

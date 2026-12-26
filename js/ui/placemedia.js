@@ -1,5 +1,6 @@
-import { polite } from '../engine/polite.js?v=20261227042022';
-import { swipePhotos } from './drag.js?v=20261227042022';
+import { polite } from '../engine/polite.js?v=20261227045028';
+import { swipePhotos } from './drag.js?v=20261227045028';
+import { oldOf } from '../oldmap.js?v=20261227045028';
 // 장소 사진·볼거리(data/placemedia.json). 그 장소에서 실제로 찍힌 사진만(위치·제목으로 확인), 출처·저작권 표기를 붙인다.
 // 아무 데나 찍은 지점에는 사진을 띄우지 않는다(그곳 사진이 아니므로).
 const V = new URL(import.meta.url).searchParams.get('v') || '';
@@ -99,7 +100,7 @@ export function highlights(m, lock = false) {
 // 사진 밑에 '무엇으로 유명한가 → 왜 여기인가'까지 펼치고, 나머지는 '더 읽기'. 글 사이에는 갤러리 사진을 작게(누르면 크게).
 const ST = {};
 export const storyOf = id => {
-  if (/^w[0-9a-f]{8}/.test(id || '')) { try { return Promise.resolve(JSON.parse(sessionStorage.getItem(`ac:wst:${id}`) || 'null')); } catch { return Promise.resolve(null); } }   // 새 지도 장소 이야기(map.js worldToOld 가 넣어 둠)
+  if (/^w[0-9a-f]{8}/.test(id || '')) { let w = null; try { w = JSON.parse(sessionStorage.getItem(`ac:wst:${id}`) || 'null'); } catch { /* 없음 */ } let o = oldOf(id); if (o === 'jeju-munseom') o = 'munseom'; return o ? storyOf(o).then(s => s || w) : Promise.resolve(w); }   /* 12-27 대표 '소개가 왜 짧아졌어': 합친 161곳은 옛 장소의 긴 소개를 씀 */   // 새 지도 장소 이야기(map.js worldToOld 가 넣어 둠)
   return id && !String(id).startsWith('pt:') ? (ST[id] ||= fetch(`data/story/${encodeURIComponent(id)}.json?v=${V}`).then(r => (r.ok ? r.json() : null)).catch(() => null)) : Promise.resolve(null);
 };
 const para = t => String(t || '').split(/\n+/).filter(Boolean).map(x => `<p>${esc(x)}</p>`).join('');
