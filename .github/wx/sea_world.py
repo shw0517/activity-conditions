@@ -21,7 +21,7 @@ if FRESH_H:
     if b and time.time() * 1000 - json.loads(gzip.decompress(b))["made"] < FRESH_H * 3600e3: log("이미 새 값이 있음"); sys.exit(0)
 C = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sea_cells.json")))
 box = {}
-for k, la, lo in C: box.setdefault((math.floor(la / 20), math.floor(lo / 20)), []).append(dict(id=k, lat=la, lon=lo, sea=True))
+for k, la, lo, *far in C: box.setdefault((math.floor(la / 20), math.floor(lo / 20)), []).append(dict(id=k, lat=la, lon=lo, sea=True, **({"reach": far[0]} if far else {})))
 load = [[0, []] for _ in range(N)]                     # 상자를 여는 데 드는 시간이 커서 상자 하나를 60칸쯤으로 치고 고르게 나눔
 for b in sorted(box.values(), key=lambda b: -len(b)): t = min(load, key=lambda x: x[0]); t[0] += 60 + len(b); t[1] += b
 P = load[K][1]; os.makedirs(OUT, exist_ok=True)

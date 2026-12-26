@@ -112,7 +112,7 @@ def main():
                 st = (ds["time"].values.astype("datetime64[ms]").astype("int64"))
                 first = list(vmap)[0]
                 f0 = ds[first].isel(time=0).values
-                cells = {p["id"]: sea_cell(f0, lats, lons, p["lat"], p["lon"]) for p in group}
+                cells = {p["id"]: sea_cell(f0, lats, lons, p["lat"], p["lon"], p.get("reach", REACH)) for p in group}
                 ok = {k: c for k, c in cells.items() if c}
                 if ok:
                     import xarray as xr
