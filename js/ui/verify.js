@@ -13,13 +13,14 @@ export async function fillPlaceHit(root, pid, aid) {
   const el = root?.querySelector('[data-vf]'); if (!el) return;
   const x = pick(await load(), pid, aid);
   if (!x || !el.isConnected) return;
-  el.innerHTML = `${ic('target')}<span class="t"><b class="num">지난 30일 이 장소 판정 적중 ${x[0]}/${x[1]}일</b><small><span>전날 예보로 낸 판정과 그날 실제 값으로 낸 판정을 비교합니다.</span> ${OM}</small></span>`;
+  el.innerHTML = `${ic('target')}<span class="t"><b class="num">이 장소는 지난 ${x[1]}일 가운데 ${x[0]}일 적중</b><small><span>전날 예보로 낸 판정과 그날 실제 값으로 낸 판정을 비교합니다.</span> ${OM}</small></span>`;
   el.hidden = false;
 }
 export async function fillFootHit(root) {
   const el = root?.querySelector('[data-vfall]'); if (!el) return;
   const s = await load(), a = s?.all;
   if (!a || !(a[1] > 0) || !el.isConnected) return;
-  el.innerHTML = `<span>판정 적중 기록: 지난 30일 주요 장소 ${s.nPlaces}곳 ${a[0]}/${a[1]}건(${Math.round((a[0] / a[1]) * 100)}%)</span> · ${OM}`;
+  const days = Math.max(...Object.values(s.places || {}).map(x => x[1]), 1);   // 12-26: 채점은 8일치뿐인데 '지난 30일'이라고 적던 것 → 실제로 견준 날 수
+  el.innerHTML = `<span>판정 적중 기록: 주요 장소 ${s.nPlaces}곳을 지난 ${days}일 동안 견준 ${a[1]}건 가운데 ${a[0]}건 적중(${Math.round((a[0] / a[1]) * 100)}%)</span> · <span>전날 예보로 낸 판정과 그날 실제 날씨로 낸 판정이 같은 쪽이면 적중으로 셉니다.</span> ${OM}`;
   el.hidden = false;
 }

@@ -2,21 +2,21 @@
    - 자료·판정은 그대로 씀(world_judge.js 의 judgePlace). 여기는 그리기만.
    - 장소 화면·지도·내 여행은 예전 화면으로 이어짐.
    - 자료: data/nh/win.json(첫 화면 창문·여행지 30곳), data/nh/idx.json(4만 곳 찾기 목록, tools/nh_index.py), data/nh/ph/(대표 사진) */
-import { shutOn, inSeason, loadBig, mayShut } from '../engine/shut.js?v=20261226010510';
-import { seasonText, goneOf } from '../engine/climate.js?v=20261226010510';
-import { judgePlace, forecast, trip, setTrip, binsOf, warmRules } from './world_judge.js?v=20261226010510';
-import { dayWx, extDays } from '../engine/wx.js?v=20261226010510';
-import { zoneClimRec, placePrac } from '../engine/wpack.js?v=20261226010510';
-import { trips, tpCss } from './trips.js?v=20261226010510';
-import { thumb as thumb0, placeName } from './map.js?v=20261226010510';
-import { loadT, nickOf } from './taste.js?v=20261226010510';
-import { koName } from './pname.js?v=20261226010510';
-import { focusOf } from './focus.js?v=20261226010510';
-import { stack, near as nearPts } from './tapstack.js?v=20261226010510';
+import { shutOn, inSeason, loadBig, mayShut } from '../engine/shut.js?v=20261226100411';
+import { seasonText, goneOf } from '../engine/climate.js?v=20261226100411';
+import { judgePlace, forecast, trip, setTrip, binsOf, warmRules } from './world_judge.js?v=20261226100411';
+import { dayWx, extDays } from '../engine/wx.js?v=20261226100411';
+import { zoneClimRec, placePrac } from '../engine/wpack.js?v=20261226100411';
+import { trips, tpCss } from './trips.js?v=20261226100411';
+import { thumb as thumb0, placeName } from './map.js?v=20261226100411';
+import { loadT, nickOf } from './taste.js?v=20261226100411';
+import { koName } from './pname.js?v=20261226100411';
+import { focusOf } from './focus.js?v=20261226100411';
+import { stack, near as nearPts } from './tapstack.js?v=20261226100411';
 
 const E = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const I = n => `<i class="ph ph-${n}" aria-hidden="true"></i>`;
-const J = (u => { const m = new Map(); return p => { if (!m.has(p)) m.set(p, fetch(p).then(r => { if (!r.ok) throw 0; return r.json(); }).catch(e => { m.delete(p); throw e; })); return m.get(p); }; })();
+const J = (u => { const m = new Map(); return (p, nw) => { if (nw) m.delete(p); if (!m.has(p)) m.set(p, fetch(p, nw ? { cache: 'reload' } : undefined).then(r => { if (!r.ok) throw 0; return r.json(); }).catch(e => { m.delete(p); throw e; })); return m.get(p); }; })();
 const VQ = (import.meta.url.match(/v=(\d+)/) || [])[1] || '';
 /* 밖에서 해야 뜻이 있는 활동(12-24 점검): 실내 시설(천문관·전시관)을 GO 수에 넣지 않음. 실내로도 하는 스키장·수영장·다이빙 풀은 그대로 */
 const OUTA = new Set('stars aurora sunset hike whale safari coast mountain zip bike boat surf snorkel paddle'.split(' '));
@@ -26,7 +26,7 @@ let IXV = null;   // 다 받은 색인(누르는 순간 바로 쓰려고)
 /* 첫 화면 창문이 뜰 때까지 4만 곳 목록 같은 큰 파일은 기다림(12-25 느린 통신). 화면에 손을 대거나 다른 화면으로 가거나 8초가 지나면 바로 받음 */
 let gate = null, gateGo = () => {}; const gateOn = () => { if (gate) return; gate = new Promise(ok => { gateGo = () => { gate = null; gateGo = () => {}; ok(); }; }); setTimeout(() => gateGo(), 8000); };
 for (const e of ['pointerdown', 'keydown', 'hashchange', 'wheel', 'touchstart']) addEventListener(e, () => gateGo(), { passive: true, capture: true });
-const WIN = () => J(`/data/nh/win.json?v=${VQ}`), IDX = async () => { if (gate) await gate; const [X, C] = await Promise.all([J(`/data/nh/idx.json?v=${VQ}`), CTRY(), loadBig()]); X.cn ||= Object.fromEntries(C.map(c => [c.code, c.n])); if (!X.pos) { X.pos = new Map(X.r.map((q, i) => [q[0], i])); for (const k in X.mv || {}) X.pos.set(k, X.mv[k]); for (const i in X.al || {}) X.r[i]._a = X.al[i].split('|').map(altN).join('|'); moveOld(X); } return IXV = X; }, ACTS = async () => { const L = await J('/data/world/index/acts.json'); if (!L.some(a => a.id === 'dive')) { const c = L.filter(a => DIVE.includes(a.id)); c.forEach(a => { a.par = 'dive'; }); L.unshift({ id: 'dive', n: '다이빙', g: 'water', c: c.reduce((n, a) => n + a.c, 0) }); } return L; }, ZONES = () => J('/data/world/index/zones.json'), CTRY = () => J('/data/world/countries.json');
+const WIN = () => J(`/data/nh/win.json?v=${VQ}`), IDX = async () => { if (gate) await gate; const [X, C] = await Promise.all([J(`/data/nh/idx.json?v=${VQ}`), CTRY(), loadBig()]); X.cn ||= Object.fromEntries(C.map(c => [c.code, c.n])); if (!X.pos) { X.pos = new Map(X.r.map((q, i) => [q[0], i])); for (const k in X.mv || {}) X.pos.set(k, X.mv[k]); for (const i in X.al || {}) X.r[i]._a = X.al[i].split('|').map(altN).join('|'); moveOld(X); } return IXV = X; }, ACTS = async () => { const L = await J('/data/world/index/acts.json'); if (!L.some(a => a.id === 'dive')) { const c = L.filter(a => DIVE.includes(a.id)); c.forEach(a => { a.par = 'dive'; }); L.unshift({ id: 'dive', n: '다이빙', g: 'water', c: c.reduce((n, a) => n + a.c, 0) }); } return L; }, ZONES = () => J('/data/world/index/zones.json?v=20261226100411'), CTRY = () => J('/data/world/countries.json?v=20261226100411');
 const thumb = (u, w) => { try { return thumb0(u, w) || u; } catch { return u; } };
 const wide = () => innerWidth >= 900, calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const wait = t => new Promise(r => setTimeout(r, t));
@@ -173,21 +173,21 @@ const isDark = () => { const t = document.documentElement.dataset.theme; return 
 export function stop() { RUN++; document.querySelector('.nhfly')?.remove(); document.querySelector('.nhov')?.remove(); document.body.classList.remove('nh-on', 'nh-home', 'nm-on', 'nh-cov', 'nh-unc'); try { MAP?.remove(); } catch { /* */ } MAP = null; }
 /* 새 지도(js/ui/nm.js): 여기 있는 자료·판정·줄 그리기를 넘겨줌 */
 async function MAPP(run, x) {
-  const { mapPage } = await import('./nm.js?v=20261226010510'); if (run !== RUN) return;
+  const { mapPage } = await import('./nm.js?v=20261226100411'); if (run !== RUN) return;
   await mapPage(run, { ROOT, E, I, J, VQ, alive: r => r === RUN, isDark, lib, IDX, PRE, CTRY, ZONES, D, DL, NN, ahead, wd, wide, calm, say, row, wire, fromIdx, nameOf, thumb, keep: m => { MAP = m; }, setDay: d => { MO = 0; setTrip({ from: d, to: d }); }, search: () => searchSheet() }, x);
 }
 /* 둘러보기(js/ui/ex.js): 취향·나라 탭과 묶음, 내 취향. 종목 탭은 아래 ACTSP */
 async function EXP(run, x, y) {
-  const m = await import('./ex.js?v=20261226010510'); if (run !== RUN) return; if (x === 'sport') return ACTSP(run, m);
+  const m = await import('./ex.js?v=20261226100411'); if (run !== RUN) return; if (x === 'sport') return ACTSP(run, m);
   await m.explore(exCtx(run), x, y);
 }
 const exCtx = run => ({ card, wireN: wire, ROOT: () => ROOT, E, I, J, VQ, alive: () => run === RUN, IDX, PRE, CTRY, CITY, CONT, CXS, D, D0, MO: () => MO, NN, wide, calm, say, sheet, fromIdx, nameOf, thumb, PV, OUTA, RS: EZ, km, setDay: d => { MO = 0; setTrip({ from: d, to: d }); } });
 /* 첫 화면의 취향 칸. 로그인해서 계정 취향이 들어오면(gonogo:taste) 다시 그림 */
-const TASTE = async run => { const el = ROOT?.querySelector('#nh-me'); if (!el) return; try { const m = await import('./ex.js?v=20261226010510'); if (run === RUN) await m.homeRow(exCtx(run), el, DL()); } catch (e) { console.warn('taste', e); } };
+const TASTE = async run => { const el = ROOT?.querySelector('#nh-me'); if (!el) return; try { const m = await import('./ex.js?v=20261226100411'); if (run === RUN) await m.homeRow(exCtx(run), el, DL()); } catch (e) { console.warn('taste', e); } };
 addEventListener('gonogo:taste', () => { if (ROOT?.querySelector('#nh-me')) TASTE(RUN); });
 /* 내 여행(js/ui/tp.js): 앨범 둘(좋아요·배낭)과 여행 계획 */
 async function TRIPSP(run, x, y) {
-  const [{ tripPage }] = await Promise.all([import('./tp.js?v=20261226010510'), ...tpCss()]); if (run !== RUN) return;
+  const [{ tripPage }] = await Promise.all([import('./tp.js?v=20261226100411'), ...tpCss()]); if (run !== RUN) return;
   await tripPage({ ROOT, E, I, J, VQ, alive: () => run === RUN, isDark, lib, IDX, D0, addD, ahead, wd, dTxt, calm, say, wire, card, fromIdx, nameOf, thumb, PV, GT, RS, sheet, dayRange, searchSheet, tzOf: async p => (await forecast(p.lat, p.lon, false, '', p.zid || ''))?.raw?.offset, keep: m => { MAP = m; } }, x, y);
 }
 /* 12-25 대표 '어디든 말고 검색으로, 나도 1~2초 얼탐': 돋보기 붙은 검색창 하나 + 날짜 단추. 찾기 화면에서만 친 말을 보여 줌(첫 화면에 옛 검색어가 남던 것) */
@@ -203,7 +203,10 @@ const again = () => { KEEP = true; dispatchEvent(new Event('nh:again')); };
 
 /* ---------- 장소 열기: 예전 자세히 보기 화면으로 ---------- */
 let opening = '';
-const LOC = id => J(`/data/world/index/loc/${id.slice(1, 3)}.json`).then(m => m[id]);
+const LOC = (id, nw) => J(`/data/world/index/loc/${id.slice(1, 3)}.json?v=20261226010510`, nw).then(m => m[id]);
+/* 12-26 피클 G1: 지역을 옮긴 곳이 다시 온 손님에게 안 열리던 것(폰에 남은 옛 위치 색인으로 옛 지역 파일을 엶) → 못 찾으면 색인과 지역 파일을 새로 받아 한 번 더 */
+const findP = async id0 => { for (const nw of [0, 1]) { const L = await LOC(id0, nw); if (!L) { if (nw) throw 'none'; continue; } const id = L[3] || id0, list = await J(`/data/world/pt/${L[0]}/${L[1]}.json?v=20261226100411`, nw).catch(e => { if (nw) throw e; return []; }), p = list.find(q => q.id === id); if (p) return { L, id, p }; } throw 0; };
+export const notFound = () => setTimeout(async () => { await searchSheet(); document.querySelector('.nhov .fi')?.insertAdjacentHTML('beforebegin', '<p class="sub nf0">장소를 찾을 수 없습니다. 이름으로 찾아보세요</p>'); }, 500);
 /* 같은 곳을 합쳐 없어진 옛 번호(12-25)가 내 여행·좋아요·배낭에 남아 있으면 남은 곳 번호로 바꿔 둠 */
 const moveOld = X => { if (!X.mv) return; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i), v = localStorage.getItem(k); if (!v || v.length > 4e5 || !/w[0-9a-f]{8}/.test(v)) continue; const n = v.replace(/w[0-9a-f]{8}/g, w => (X.mv[w] != null ? X.r[X.mv[w]][0] : w)); if (n !== v) localStorage.setItem(k, n); } } catch { /* 저장소를 못 쓰는 브라우저 */ } };
 const warmed = new Set();
@@ -211,9 +214,9 @@ const warmed = new Set();
 export async function warm(id, wx) {   // wx: 누를 것 같은 곳(마우스를 올림·손가락이 닿음)은 날씨까지 먼저 받음
   if (wx && !warmed.has(id + 'w')) { warmed.add(id + 'w'); wxOf(id).catch(() => warmed.delete(id + 'w')); }
   if (warmed.has(id)) return; warmed.add(id);
-  try { ZONES(); CTRY(); J(`/data/world/index/srckind.json`).catch(() => {}); const L = await LOC(id); if (!L) return; const [cc, zid] = L; J(`/data/world/pt/${cc}/${zid}.json?v=20261226010510`).catch(() => {}); const k = await import('../engine/wpack.js?v=20261226010510'); k.zoneStory(zid); k.placePrac(zid, id); } catch { warmed.delete(id); }
+  try { ZONES(); CTRY(); J(`/data/world/index/srckind.json`).catch(() => {}); const L = await LOC(id); if (!L) return; const [cc, zid] = L; J(`/data/world/pt/${cc}/${zid}.json?v=20261226100411`).catch(() => {}); const k = await import('../engine/wpack.js?v=20261226100411'); k.zoneStory(zid); k.placePrac(zid, id); } catch { warmed.delete(id); }
 }
-const wxOf = async id => { const L = await LOC(id); if (!L || !window.__loadPlace) return; if (L[3]) id = L[3]; const [l, m] = await Promise.all([J(`/data/world/pt/${L[0]}/${L[1]}.json?v=20261226010510`), import('./map.js?v=20261226010510')]), p = l.find(q => q.id === id); if (p?.lat == null) return; bigOf(p); await window.__loadPlace(m.worldToOld(p, '', '').place); READY.add(id); };
+const wxOf = async id => { const L = await LOC(id); if (!L || !window.__loadPlace) return; if (L[3]) id = L[3]; const [l, m] = await Promise.all([J(`/data/world/pt/${L[0]}/${L[1]}.json?v=20261226100411`), import('./map.js?v=20261226100411')]), p = l.find(q => q.id === id); if (p?.lat == null) return; bigOf(p); await window.__loadPlace(m.worldToOld(p, '', '').place); READY.add(id); };
 const READY = new Set();   // 날씨까지 받아 둔 곳
 /* 화면에 0.7초 넘게 보인 창문·카드는 누르기 전에 날씨까지 받아 둠(12-23 대표 '아직 버퍼링 걸리는데?'). 폰 통신이 막히지 않게 두 곳씩, 한 화면에 12곳까지. 이야기 파일은 크니 누를 때 받음 */
 let preN = 0, preB = 0, preS = 0; const preQ = [], preT = new Map();
@@ -263,14 +266,14 @@ export function backTo(h) {
 /* 장소 사진 한 장(알림함 카드, 12-25). 없으면 빈 글 */
 export async function photoOf(id) { const X = await IDX(), i = X.pos.get(id); if (i == null) return null; const p = await phFill(fromIdx(X, i)); return p.ph ? { u: p.ph, at: focusOf(id) || '' } : null; }
 /* 장소 하나의 자료만(알림 창·알림 보내는 작업이 새 장소를 알아보게, 12-23) */
-export async function placeOf(id) { const L = await LOC(id); if (!L) return null; if (L[3]) id = L[3]; const p = (await J(`/data/world/pt/${L[0]}/${L[1]}.json?v=20261226010510`)).find(q => q.id === id); return p ? { ...p, zid: L[1], cc: L[0] } : null; }
+export async function placeOf(id) { const r = await findP(id).catch(e => { if (e === 'none' || e === 0) return null; throw e; }); return r ? { ...r.p, zid: r.L[1], cc: r.L[0] } : null; }
 export async function openPlace(id, sh, rep) {   // sh: 눌렀던 찾기 창
   if (opening === id) return; opening = id; mark(); const cv = cover(id), y0 = scrollY; if (cv) sh?.remove();
   const off = () => { if (!cv) return; cv.classList.add('out'); setTimeout(() => cv.remove(), 140); };
   try {
-    let L; try { L = await LOC(id); } catch (e) { if (navigator.onLine && !/^w[0-9a-f]{8}$/.test(id)) throw 'none'; throw e; } if (!L) throw 'none'; if (L[3]) id = L[3];
-    const [cc, zid] = L, [list, zs, cs, m] = await Promise.all([J(`/data/world/pt/${cc}/${zid}.json?v=20261226010510`), ZONES(), CTRY(), import('./map.js?v=20261226010510')]);
-    const p0 = list.find(q => q.id === id); if (!p0) throw 0; const p = winPh(await WIN().catch(() => null), p0);
+    let r; try { r = await findP(id); } catch (e) { if (navigator.onLine && !/^w[0-9a-f]{8}$/.test(id)) throw 'none'; throw e; } id = r.id;
+    const [cc, zid] = r.L, p0 = r.p, [zs, cs, m] = await Promise.all([ ZONES(), CTRY(), import('./map.js?v=20261226100411')]);
+    const p = winPh(await WIN().catch(() => null), p0);
     if (cv && p.ph?.[0]?.u) sharp(cv, big(p.ph[0]));
     if (!await m.openWorldDetail(p, cs.find(c => c.code === cc)?.n || '', zs.find(z => z[0] === zid)?.[2] || '', cc, zid, rep)) location.hash = `#/go/${zid}`;
     if (!cv) { if (sh) { await shown(''); sh.remove(); } return; }
@@ -278,7 +281,7 @@ export async function openPlace(id, sh, rep) {   // sh: 눌렀던 찾기 창
     /* Fable 피드백: 처음 보여 준 판정(미리 계산)과 방금 예보로 낸 판정이 다르면 조용히 바꾸지 않고 알림 */
     { const n = document.querySelector('#app #d .vhero .vgo')?.textContent, q = cv.querySelector('.vgo:not(.ht)')?.textContent; if (n && q && n !== q && /GO|주의/.test(q)) say('방금 나온 예보로 다시 판정했습니다'); }
     { const n = document.querySelector('#app #d .vhero .vt'), q = cv.querySelector('.vt'), dy = n && q ? n.getBoundingClientRect().top - q.getBoundingClientRect().top : 0; if (Math.abs(dy) > 1 || (n && q && n.querySelector('.vgo')?.textContent !== q.querySelector('.vgo:not(.ht)')?.textContent && q.querySelector('.vgo:not(.ht)'))) q.style.visibility = 'hidden'; }   // 글 높이가 다르면 두 겹으로 보이지 않게 임시 글만 먼저 걷음   // 경고 띠 때문에 사진 자리가 다르면 겹쳐 보이지 않게 바로 걷음
-  } catch (e) { if (e === 'none') { sh?.remove(); location.replace('#/'); setTimeout(async () => { await searchSheet(); document.querySelector('.nhov .fi')?.insertAdjacentHTML('beforebegin', '<p class="sub nf0">장소를 찾을 수 없습니다. 이름으로 찾아보세요</p>'); }, 500); return; } scrollTo(0, y0); if (rep) history.back(); if (sh && !sh.isConnected) searchBack(true); say('장소를 열지 못했습니다. 다시 눌러 주세요'); } finally { opening = ''; off(); setTimeout(() => { jGo(); preGo(); }, 300); }
+  } catch (e) { if (e === 'none') { sh?.remove(); location.replace('#/'); notFound(); return; } scrollTo(0, y0); if (rep) history.back(); if (sh && !sh.isConnected) searchBack(true); say('장소를 열지 못했습니다. 다시 눌러 주세요'); } finally { opening = ''; off(); setTimeout(() => { jGo(); preGo(); }, 300); }
 }
 const say = t => { document.querySelector('.nhts')?.remove(); const o = document.createElement('div'); o.className = 'nhts'; o.setAttribute('role', 'status'); o.textContent = t; document.body.append(o); setTimeout(() => o.remove(), 3000); };
 
@@ -608,6 +611,8 @@ const tagOf = (G, v) => { const q = altN(v || ''), tr = window.__tr || (s => s);
 const altHit = (L, q) => { let b = 0, n = ''; if (L && q) for (const [x, y] of L) { const s = y === q ? 3 : y.startsWith(q) ? 2 : q.length > 2 && y.includes(q) ? 1 : 0; if (s > b) { b = s; n = x; } } return b ? { s: b, n } : null; };
 const zoneHits = (X, v, ko) => { const q = altN(v); if (!X.zc) { X.zc = []; X.r.forEach(r => { X.zc[r[2]] = (X.zc[r[2]] || 0) + 1; }); } return X.z.map((z, i) => { const a = altHit(X.az?.[i], q), k = altN(z[2]), s = Math.max(a?.s || 0, k === q ? 3 : k.startsWith(q) ? 2 : ko(z) ? 1 : 0); return s && [s, X.zc[i] || 0, z]; }).filter(Boolean).sort((a, b) => b[0] - a[0] || b[1] - a[1]).map(x => x[2]); };   // 꼭 같은 이름 → 앞이 같은 이름 → 장소 많은 곳
 const altP = (r, q) => q.length > 1 && !!r._a && r._a.includes(q);
+/* 외국어 이름이 얼마나 맞나: 2 꼭 같음 · 1 앞이 같음 · 0 가운데만 듦(12-26 뮤즈: 영어로 Paris 를 치면 필리핀 parish 성당만 나오던 것) */
+const altW = (r, q) => (!r._a ? 0 : `|${r._a}|`.includes(`|${q}|`) ? 2 : `|${r._a}`.includes(`|${q}`) ? 1 : 0);
 /* 여러 낱말로 찾기(12-24 대표 '칭다오 잔교 치면 왜 안 나옴'): 이름은 '잔교'뿐이고 칭다오는 지역 칸이라 한 덩어리로는 안 걸렸음.
    낱말마다 이름·체험·지역·나라·도시 둘레 어디에든 맞으면 됨. 붙여 쓴 '칭다오잔교'는 앞의 지역 이름을 떼어 봄. 맞춤 값: 2 = 이름이나 체험에도 맞음, 1 = 지역끼리만 맞음 */
 const wordsHit = (X, CT, A, v) => {
@@ -628,7 +633,7 @@ async function LISTING(run, fixed) {
   const calc = () => {   // 한 번 훑어 결과와 칸마다의 곳 수를 같이 셈(그 칸 자기 조건만 빼고)
     const q = nqs(F.q), zq = q ? new Set(X.z.map((z, i) => (nqs(z[2]).includes(q) || nqs(X.cn[z[1]] || '') === q || altHit(X.az?.[i], qa) || altHit(X.ac?.[z[1]], qa)?.s === 3 || CONT.some(k => nqs(k[1]) === q && S.zk[i] === k[0]) ? i : -1)).filter(i => i >= 0)) : null, aq = q ? new Set(A.filter(a => nqs(a.n).includes(q) || altHit(X.aa?.[a.id], qa)).map(a => X.a.indexOf(a.id))) : null, wq = q ? wordsHit(X, CT, A, F.q) : null;
     /* 이름이 꼭 같은 도시의 장소도 넣고, 그 말이 낱말 중간에만 든 곳은 맨 뒤로(12-25 점검 20번: '파리'에 사파리가 먼저 나오던 것) */
-    const ci = q ? CT.filter(c => [1, 2, 3, 4, 5].map(i => c[i]).concat(c[13] ? c[13].split('|') : []).some(x => x && nqs(x).normalize('NFC') === q)).sort((a, b) => b[11] - a[11]).slice(0, 4) : [], inC = r => r[4] != null && ci.some(c => km(c[8], c[9], r[4], r[5]) <= c[10] + .5), lo = String(F.q || '').trim().toLowerCase(), back = i => { const r = X.r[i], k = nx[i].indexOf(q); return q.length > 1 && k > 0 && ![' ', '·', '('].some(s => r[1].toLowerCase().includes(s + lo)) && !nqs(X.z[r[2]][2]).startsWith(q) && !inC(r); };
+    const ci = q ? CT.filter(c => [1, 2, 3, 4, 5].map(i => c[i]).concat(c[13] ? c[13].split('|') : []).some(x => x && nqs(x).normalize('NFC') === q)).sort((a, b) => b[11] - a[11]).slice(0, 4) : [], inC = r => r[4] != null && ci.some(c => km(c[8], c[9], r[4], r[5]) <= c[10] + .5), lo = String(F.q || '').trim().toLowerCase(), back = i => { const r = X.r[i], k = nx[i].indexOf(q); if (k < 0 && qa.length > 1 && altP(r, qa) && !altW(r, qa) && !zq.has(r[2]) && !inC(r)) return true; return q.length > 1 && k > 0 && ![' ', '·', '('].some(s => r[1].toLowerCase().includes(s + lo)) && !nqs(X.z[r[2]][2]).startsWith(q) && !inC(r); };
     const L = [], n = { v: {}, k: {}, cc: {}, a: {}, zid: {} }, add = (o, k) => { o[k] = (o[k] || 0) + 1; };
     X.r.forEach((r, i) => {
       if (q && !tgs?.has(r[0]) && !zq.has(r[2]) && !nx[i].includes(q) && !altP(r, qa) && !aq.has(r[3]) && !wq?.(r) && !inC(r)) return; const z = X.z[r[2]], c = S.s ? S.s[i] : '', k = S.zk[r[2]], a = X.a[r[3]];
@@ -687,7 +692,7 @@ let MAP = null;
 const km = (a, b, c, d) => { const r = Math.PI / 180, h = Math.sin((c - a) * r / 2) ** 2 + Math.cos(a * r) * Math.cos(c * r) * Math.sin((d - b) * r / 2) ** 2; return 12742 * Math.asin(Math.sqrt(h)); };
 async function zoneOf(k) {   // 도시 열쇠(bali) 또는 지역 id → 한 모양
   const [W, zs, cs, CL] = await Promise.all([WIN(), ZONES(), CTRY(), k.includes('.') ? J(`/data/nh/city/${k.slice(0, 2)}.json?v=${VQ}`).catch(() => []) : 0]), q0 = CL && CL.find(r => r[0] === k), q = q0 && { zid: q0[7], n: cityNm(q0), lat: q0[8], lon: q0[9], r: q0[10] }, c = W.city[k], z = zs.find(x => x[0] === (c?.zid || q?.zid || k.split('.')[0])); if (!z) return null;
-  const [list, meta] = await Promise.all([J(`/data/world/pt/${z[1]}/${z[0]}.json?v=20261226010510`).catch(() => []), J(`/data/world/zones/${z[1]}.json`).catch(() => [])]); const mz = meta.find(x => x.id === z[0]) || {}, rank = new Map((mz.top || []).map((id, i) => [id, i]));
+  const [list, meta] = await Promise.all([J(`/data/world/pt/${z[1]}/${z[0]}.json?v=20261226100411`).catch(() => []), J(`/data/world/zones/${z[1]}.json?v=20261226100411`).catch(() => [])]); const mz = meta.find(x => x.id === z[0]) || {}, rank = new Map((mz.top || []).map((id, i) => [id, i]));
   let P = list.map(p => fromPt(p, z[0], z[1])).sort((a, b) => (rank.get(a.id) ?? 99) - (rank.get(b.id) ?? 99) || !!b.ph - !!a.ph), far = 0;
   if (c) { const n = P.filter(p => p.lat != null && km(c.lat, c.lon, p.lat, p.lon) <= 70); if (n.length >= 8) { far = P.length - n.length; P = n; } }
   if (q) { const D2 = p => (p.lat == null ? 1e6 : km(q.lat, q.lon, p.lat, p.lon)), n = P.filter(p => D2(p) <= q.r + .5); far = P.length - n.length; P = n; }
@@ -727,7 +732,7 @@ async function GO(run, k) {
   ${z.cl ? `<section class="sec nar"><h2>언제 가면 좋은가요</h2><div class="yr">${z.cl.map((x, i) => `<button data-mo="${i + 1}" class="${x >= 70 ? 'g' : ''} ${MO === i + 1 ? 'on' : ''}" aria-label="${i + 1}월 ${x}%"><em data-noi18n>${x}</em><i style="height:${Math.round(x * 1.1)}px"></i><span data-noi18n>${i + 1}</span></button>`).join('')}</div><p class="sub sm">지난 5년 가운데 야외에서 다니기 좋았던 날의 비율입니다. 초록은 70% 이상입니다</p><p class="sub sm" id="nh-why"></p></section>` : ''}
   <section class="sec nar"><h2 id="nh-advh" hidden>떠나기 전에</h2><div id="nh-adv"></div><a class="lk" href="#/m/${z.zid}">큰 지도에서 보기</a></section>`;
   ONLY(run, z); WHY(run, z); DAYS(run, z); map(run, z); dayOf(z).then(x => { if (run === RUN && x) ROOT.querySelector('.gd').innerHTML = `${x.icon ? I(x.icon) : ''}<span>${dayTxt(x)}</span>`; });
-  if (z.cc !== 'KR') import('./advisory.js?v=20261226010510').then(m => { const el = ROOT.querySelector('#nh-adv'); if (run === RUN && el) return Promise.resolve(m.fillAdvisory(el, { lat: z.lat, lon: z.lon, cc: z.cc, region: z.c, name: z.n, id: z.zid, world: 1 })).then(() => { const h = ROOT.querySelector('#nh-advh'); if (h) h.hidden = !el.textContent.trim(); }); }).catch(() => {});
+  if (z.cc !== 'KR') import('./advisory.js?v=20261226100411').then(m => { const el = ROOT.querySelector('#nh-adv'); if (run === RUN && el) return Promise.resolve(m.fillAdvisory(el, { lat: z.lat, lon: z.lon, cc: z.cc, region: z.c, name: z.n, id: z.zid, world: 1 })).then(() => { const h = ROOT.querySelector('#nh-advh'); if (h) h.hidden = !el.textContent.trim(); }); }).catch(() => {});
   let shown = Math.min(24, z.P.length); const PS = Promise.all([IDX(), STAT()]).catch(() => [null, null]); const list = async () => {
     const L = z.P.slice(0, shown); await Promise.all(L.map(async p => { p.v = await PR(p); })); const [X9, S9] = await PS; if (run !== RUN) return;
     const S = { g: [], h: [], x: [], in: [], o: [] }; L.forEach(p => S[p.v.in ? 'in' : gc(p.v)].push(p)); const T9 = { g: S.g.length, i: S.in.length, h: S.h.length, x: S.x.length }; if (S9?.s) for (const p of z.P.slice(shown)) { const c = codeOf(X9, S9, p); if (c in T9) T9[c]++; }   // 아직 펼치지 않은 곳도 처음부터 셈
@@ -748,11 +753,11 @@ const tapDot = (id, ev) => { if (ev.target.closest('span')) { location.hash = `#
 async function map(run, z) {
   const el = ROOT.querySelector('#nh-map'); try { await lib(); } catch { el.innerHTML = '<p class="sub">지도를 불러오지 못했습니다</p>'; return; } if (run !== RUN || !el.isConnected) return; const P = z.P.filter(p => p.lat != null); DOTS = new Map(); sel = ''; ST.clear();
   /* 지역 화면은 지도 탭과 같은 '땅만 잘라 낸' 모양(12-25 대표 '지도도 하자'). 도시는 가까이 봐야 해서 길이 나오는 지도 그대로 */
-  const [LM, R] = z.k === z.zid ? await Promise.all([import('./land.js?v=20261226010510'), J(`/data/world/regions/${z.cc}.json`)]).catch(() => []) : [], lf = R?.features.find(f => f.properties.zid === z.zid), lb = lf && LM.boxOf(lf), cut = lb && lb[2] - lb[0] < 150 && lb[1] > -72; if (run !== RUN || !el.isConnected) return; el.classList.toggle('ln', !!cut);
+  const [LM, R] = z.k === z.zid ? await Promise.all([import('./land.js?v=20261226100411'), J(`/data/world/regions/${z.cc}.json?v=20261226100411`)]).catch(() => []) : [], lf = R?.features.find(f => f.properties.zid === z.zid), lb = lf && LM.boxOf(lf), cut = lb && lb[2] - lb[0] < 150 && lb[1] > -72; if (run !== RUN || !el.isConnected) return; el.classList.toggle('ln', !!cut);
   const M = new maplibregl.Map({ container: el, style: cut ? LM.landStyle(lf, isDark()) : `https://tiles.openfreemap.org/styles/${isDark() ? 'dark' : 'positron'}`, center: [z.lon, z.lat], zoom: 8, maxZoom: cut ? 13 : 20, attributionControl: { compact: true }, dragRotate: false, pitchWithRotate: false, cooperativeGestures: !wide(), locale: Object.fromEntries([['Mobile', '지도는 두 손가락으로 움직입니다'], ['Windows', 'Ctrl을 누른 채 굴리면 커집니다'], ['Mac', '⌘를 누른 채 굴리면 커집니다']].map(([k, v]) => [`CooperativeGesturesHandler.${k}HelpText`, window.__tr?.(v) || v])) }); MAP = M; el.__map = M; M.touchZoomRotate.disableRotation(); M.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
   if (cut) M.fitBounds([[lb[0], lb[1]], [lb[2], lb[3]]], { padding: 24, maxZoom: 12, animate: false });
   else if (P.length) { const top = P.slice(0, 40), la = top.map(p => p.lat).sort((a, b) => a - b), lo = top.map(p => p.lon).sort((a, b) => a - b), c = (a, f) => a[Math.min(a.length - 1, Math.floor(a.length * f))]; M.fitBounds([[c(lo, .04), c(la, .04)], [c(lo, .96), c(la, .96)]], { padding: 34, maxZoom: 12, animate: false }); }
-  M.on('style.load', () => { if ((window.__lang || 'ko') === 'ko') import('./map_i18n.js?v=20261226010510').then(m => m.wireMapI18n?.()).catch(() => {}); });
+  M.on('style.load', () => { if ((window.__lang || 'ko') === 'ko') import('./map_i18n.js?v=20261226100411').then(m => m.wireMapI18n?.()).catch(() => {}); });
   dots(z);
 }
 function dots(z) {
@@ -816,7 +821,7 @@ let VSK = [];
 /* ================= 장소 비교(#/compare) — 12-23 옛 지도 화면을 버리고 새로: 여기서 바로 찾아 더함, 최대 3곳, 종목이 달라도 됨 ================= */
 const CK = 'ac:cmp', cmpL = () => { try { return JSON.parse(sessionStorage.getItem(CK)) || []; } catch { return []; } }, cmpS = l => { try { sessionStorage.setItem(CK, JSON.stringify(l.slice(-3))); } catch { /* */ } };
 const CA = { diving: 'freedive', scuba: 'scuba', surf: 'surf', astrophoto: 'stars', paraglide: 'paraglide', skydive: 'skydive', aviation: 'flight', fishing: 'fish', hike: 'hike', camping: 'camp', scenic: 'view', sunset: 'sunset', waterfall: 'waterfall', indoor: 'museum' };
-const cmpP = async x => { const L = /^w[0-9a-f]{8}$/.test(x.id) ? await LOC(x.id).catch(() => null) : null, P = L && await J(`/data/world/pt/${L[0]}/${L[1]}.json?v=20261226010510`).catch(() => null), q = P?.find(p => p.id === x.id), z = q && (await ZONES()).find(r => r[0] === L[1]); return q ? { ...fromPt(q, L[1], L[0], z?.[2]), ph: q.ph?.[0]?.u ? thumb(q.ph[0].u, 960) : '' } : { id: x.id, n: x.name, a: CA[x.act] || 'sightsee', lat: x.lat, lon: x.lon, m: [], zn: '', ph: '', act: x.act }; };
+const cmpP = async x => { const L = /^w[0-9a-f]{8}$/.test(x.id) ? await LOC(x.id).catch(() => null) : null, P = L && await J(`/data/world/pt/${L[0]}/${L[1]}.json?v=20261226100411`).catch(() => null), q = P?.find(p => p.id === x.id), z = q && (await ZONES()).find(r => r[0] === L[1]); return q ? { ...fromPt(q, L[1], L[0], z?.[2]), ph: q.ph?.[0]?.u ? thumb(q.ph[0].u, 960) : '' } : { id: x.id, n: x.name, a: CA[x.act] || 'sightsee', lat: x.lat, lon: x.lon, m: [], zn: '', ph: '', act: x.act }; };
 async function CMPP(run) {
   const l = cmpL(); if (!l.length) { ROOT.innerHTML = '<section class="sec nar"><h1>비교할 곳을 골라 주세요</h1><p class="sub">장소를 세 곳까지 나란히 놓고 판정을 봅니다</p><button class="bt" data-cadd>장소 찾기</button></section>'; return; }
   ROOT.innerHTML = '<section class="sec"><p class="sub">날씨를 보고 있습니다</p></section>'; const P = await Promise.all(l.map(cmpP)); if (run !== RUN) return;
@@ -879,8 +884,8 @@ async function searchSheet(pickTo, seed) {   // pickTo: 비교에서 여행지�
   const draw = async (v0 = TYP(inp.value)[0], again = 1) => {
     const q = nq(v0), me = ++tk; if (!q) { sl.innerHTML = `${pickTo ? '' : '<button data-any><span>어디든 좋습니다</span><i>4만 곳에서 찾기</i></button>'}<p class="sub sm">많이 찾는 곳</p>${'jeju tokyo osaka fukuoka danang bangkok taipei bali chiang guam'.split(' ').map(k => cityRow([k, W.city[k]])).join('')}`; return; }
     if (!CT) { [X, CT, SV] = await Promise.all([IDX(), CITY(), STAT().catch(() => ({}))]); X.pos ||= new Map(X.r.map((r, i) => [r[0], i])); } await ALTS(X, v0); const G = pickTo ? null : await TAGS(); if (me !== tk) return; const qa = altN(v0), t0 = G ? tagOf(G, v0) : '', tgl = G ? [...new Set([t0, ...Object.keys(G.t).filter(t => qa.length > 1 && (altN(t).includes(qa) || altN(tr(t)).includes(qa)))])].filter(Boolean).slice(0, 3) : [], tgr = L => L.map(t => `<button data-t="${E(t)}"><span>${E(t)}</span><i>${NN(G.t[t].length)}곳</i></button>`).join(''), also = (L, n) => { const a = altHit(L, qa); return a && !altN(tr(n)).includes(qa) && !altN(n).includes(qa) ? `<span data-noi18n>${E(a.n)}</span> · ` : ''; }, hs = cityHits(CT, v0, pickTo ? 10 : 6), hk = new Set(hs.map(r => r[0])), hn = new Set(hs.map(r => r[1])), fq = fold(v0), hit = s => nq(s).includes(q) || nq(tr(s)).includes(q);
-    const c1 = Object.entries(W.city).filter(([k, c]) => !hk.has(k) && (hit(c.n) || hit(c.c) || k === qa)), zs = zoneHits(X, v0, z => hit(z[2])).filter(z => !hk.has(z[0]) && X.zc[X.z.indexOf(z)] > 0 && !c1.some(c => c[1].n === z[2])).slice(0, 8), cc = pickTo ? [] : C.filter(c => hit(c.n) || altHit(X.ac?.[c.code], qa)?.s > 1).slice(0, 3), as = pickTo ? [] : A.filter(a => hit(a.n) || altHit(X.aa?.[a.id], qa)).slice(0, 4), ps = []; if (!pickTo) { /* 이름이 꼭 같은 곳 → 그 말로 시작하는 곳 → 낱말이 그 말로 시작하는 곳 → 낱말 중간(12-25 점검 20번: '파리'에 사파리가 먼저 나오던 것) */
-      const b4 = [[], [], [], []], lo = v0.trim().toLowerCase(), sp = q.length > 1 ? [` ${lo}`, `·${lo}`, `(${lo}`] : null; for (const r of X.r) { const n = r._q1 ||= nq(r[1]), at = n.indexOf(q); if (at < 0) { if (altP(r, qa)) b4[2].push(r); continue; } b4[at === 0 ? (n === q || nq(r[1].split('(')[0]) === q ? 0 : 1) : sp && sp.some(s => r[1].toLowerCase().includes(s)) ? 2 : 3].push(r); if (b4[0].length + b4[1].length > 40) break; } ps.push(...b4.flat().slice(0, 12)); if (!ps.length && fq.length > 1) for (const r of X.r) { if (ps.length > 11) break; if ((r._f ||= fold(r[1])).includes(fq)) ps.push(r); } if (!ps.length) { const wh = wordsHit(X, CT, A, v0); if (wh) for (const r of X.r) { if (ps.length > 11) break; if (wh(r) === 2) ps.push(r); } } if (t0 && ps.length < 12) { const have = new Set(ps); ps.push(...G.t[t0].map(k => X.r[X.pos.get(k)]).filter(r => r && !have.has(r)).slice(0, 12 - ps.length)); } }
+    const c1 = Object.entries(W.city).filter(([k, c]) => !hk.has(k) && (hit(c.n) || hit(c.c) || k === qa)), zs = zoneHits(X, v0, z => hit(z[2])).filter(z => !hk.has(z[0]) && X.zc[X.z.indexOf(z)] > 0 && !c1.some(c => c[1].n === z[2]) && !hs.some(r => r[7] === z[0] && r[11] >= X.zc[X.z.indexOf(z)] * .95)).slice(0, 8), cc = pickTo ? [] : C.filter(c => hit(c.n) || altHit(X.ac?.[c.code], qa)?.s > 1).slice(0, 3), as = pickTo ? [] : A.filter(a => hit(a.n) || altHit(X.aa?.[a.id], qa)).slice(0, 4), ps = []; if (!pickTo) { /* 이름이 꼭 같은 곳 → 그 말로 시작하는 곳 → 낱말이 그 말로 시작하는 곳 → 낱말 중간(12-25 점검 20번: '파리'에 사파리가 먼저 나오던 것) */
+      const b4 = [[], [], [], []], lo = v0.trim().toLowerCase(), sp = q.length > 1 ? [` ${lo}`, `·${lo}`, `(${lo}`] : null; for (const r of X.r) { const n = r._q1 ||= nq(r[1]), at = n.indexOf(q); if (at < 0) { if (altP(r, qa)) { const w = altW(r, qa); b4[w === 2 ? 0 : w ? 2 : 3].push(r); } continue; } b4[at === 0 ? (n === q || nq(r[1].split('(')[0]) === q ? 0 : 1) : sp && sp.some(s => r[1].toLowerCase().includes(s)) ? 2 : 3].push(r); if (b4[0].length + b4[1].length > 40) break; } { /* 도시 이름을 쳤으면 그 도시의 대표 장소를 바로 뒤에(고른 창문 → 사진 많은 곳 순) */ const ct = hs.find(c => (c._n || []).includes(q)), cs = !ct ? [] : X.r.filter(r => X.z[r[2]][1] === ct[6] && r[4] != null && km(ct[8], ct[9], r[4], r[5]) <= Math.min(ct[10], 30)).map(r => [(W.win[r[0]] ? 0 : 10) - (r[6] >> 14 & 7), r]).sort((a, b) => a[0] - b[0]).slice(0, 8).map(x => x[1]); ps.push(...new Set([...b4[0], ...b4[1].slice(0, ct ? 4 : 12), ...cs, ...b4[2], ...b4[3]])); ps.length = Math.min(ps.length, 12); } if (!ps.length && fq.length > 1) for (const r of X.r) { if (ps.length > 11) break; if ((r._f ||= fold(r[1])).includes(fq)) ps.push(r); } if (!ps.length) { const wh = wordsHit(X, CT, A, v0); if (wh) for (const r of X.r) { if (ps.length > 11) break; if (wh(r) === 2) ps.push(r); } } if (t0 && ps.length < 12) { const have = new Set(ps); ps.push(...G.t[t0].map(k => X.r[X.pos.get(k)]).filter(r => r && !have.has(r)).slice(0, 12 - ps.length)); } }
     const c0 = c1.filter(([k, c]) => altN(c.n) === qa || altN(tr(c.n)) === qa || k === qa);   // 꾸민 30곳(발리 등)과 이름이 꼭 같으면 맨 위
     const zr = z => `<button data-z="${z[0]}"><span>${E(z[2])}</span><i>${also(X.az?.[X.z.indexOf(z)], z[2])}<span>${E((n => (n === z[2] ? '나라 전체' : n))(C.find(c => c.code === z[1])?.n || ''))}</span> · <span>지역 전체</span> · <span>${NN(X.zc[X.z.indexOf(z)] || 0)}곳</span></i></button>`, z1 = zs.filter(z => (altN(z[2]) === qa || altHit(X.az?.[X.z.indexOf(z)], qa)?.s === 3 || altN(tr(z[2])) === qa) && X.zc[X.z.indexOf(z)] > 9 && !hs.some(r => r[7] === z[0]));   // 이름이 꼭 같은 큰 지역은 도시보다 위에(12-24 '발레')
     const v1 = TYP(inp.value)[1]; if (again && v1 && !hs.length && !c1.length && !zs.length && !cc.length && !as.length && !ps.length && !tgl.length) return draw(v1, 0);

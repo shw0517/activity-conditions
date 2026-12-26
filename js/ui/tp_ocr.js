@@ -1,7 +1,7 @@
 /* 예약 캡처 읽기(2026-12-23): 캡처·카메라 → 글자(tesseract)·탑승권 바코드(zxing) → 칸(ocr_parse) → 사용자가 확인 → 내 여행
    - 사진은 이 기기 안에서만 읽고 저장하지 않음. 읽는 부품은 처음 누를 때 받음(/vendor/ocr)
    - 예약번호·이름·좌석·금액은 여행 계획과 따로 이 기기에만(ac:bk). 보내기·계정 저장에 섞이지 않게 처음부터 나눔 */
-import { parse, bcbp, AIRPORTS, AIRLINES } from './ocr_parse.js?v=20261226010510';
+import { parse, bcbp, AIRPORTS, AIRLINES } from './ocr_parse.js?v=20261226100411';
 const V = '/vendor/ocr/', PK = ['no', 'who', 'seat', 'amt', 'cur'], S1 = v => String(v ?? '').slice(0, 60), KO = () => (window.__lang || 'ko') === 'ko';
 export const KINDS = ['비행기', '숙소', '기차', '버스', '배', '식당', '예약'], ICON = { 비행기: 'airplane-tilt', 숙소: 'bed', 기차: 'train', 버스: 'bus', 배: 'boat', 식당: 'fork-knife', 예약: 'ticket' };
 

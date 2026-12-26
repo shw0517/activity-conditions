@@ -5,15 +5,15 @@
    날짜별 = 주간 계획(폰 날짜 기둥 / PC 옆판 + 주 격자). 지도 = 지도 + 낮은 카드(PC 왼쪽 목록). 나라별 = 나라 → 지역 → 장소 + 별.
    판정은 저장한 장소만, 지도 카드와 같은 엔진(home.js judgeFrom)으로. 7일 = 카드 날짜 7칸과 같은 계산(판정 날 뒤는 날씨만).
    저장·알림 자료는 app.js(favs·toggleFav)·notify.js 것을 그대로 쓴다(모양을 바꾸지 않음). */
-import * as TR from './trips.js?v=20261226010510';
-import { judgeFrom } from './home.js?v=20261226010510';
-import { vword, verdictText, ic, esc } from './a7.js?v=20261226010510';
-import { local, hhmm } from '../engine/engine.js?v=20261226010510';
-import { dayWx, extDays } from '../engine/wx.js?v=20261226010510';
-import { bellBtn, wireNotify, alertCountLine } from './notify.js?v=20261226010510';
-import { mountMini, ACT_COLOR } from './map.js?v=20261226010510';
-import { noJudge, lockOf } from './pointmeta.js?v=20261226010510';
-import { placeMatch, skey } from '../searchkey.js?v=20261226010510';
+import * as TR from './trips.js?v=20261226100411';
+import { judgeFrom } from './home.js?v=20261226100411';
+import { vword, verdictText, ic, esc } from './a7.js?v=20261226100411';
+import { local, hhmm } from '../engine/engine.js?v=20261226100411';
+import { dayWx, extDays } from '../engine/wx.js?v=20261226100411';
+import { bellBtn, wireNotify, alertCountLine } from './notify.js?v=20261226100411';
+import { mountMini, ACT_COLOR } from './map.js?v=20261226100411';
+import { noJudge, lockOf } from './pointmeta.js?v=20261226100411';
+import { placeMatch, skey } from '../searchkey.js?v=20261226100411';
 
 const DAY = 86400e3;
 const isPC = () => matchMedia('(min-width: 900px)').matches;

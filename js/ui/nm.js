@@ -3,10 +3,10 @@
    - 땅 색 = 그 지역에서 바깥 장소가 오늘 얼마나 GO 인지(4만 곳 미리 판정, STAT 와 같은 자료). 동그라미 숫자는 쓰지 않음(대표가 싫어함).
    - 별 보기·오로라를 고르면 광해(도시 불빛, NASA)로 바꿔 볼 수 있고, 지역에서는 응급실을 켤 수 있다.
    - 경계: data/world/t(gtiles.js) · 지역 모양: data/world/regions/<나라>.json · 응급실: data/world/safety/<나라>.json */
-import { useTiles } from '../engine/gtiles.js?v=20261226010510';
-import { stack, near as nearPts } from './tapstack.js?v=20261226010510';
-import { advisoryData, GOV } from './advisory.js?v=20261226010510';
-import { rings, boxOf } from './land.js?v=20261226010510';
+import { useTiles } from '../engine/gtiles.js?v=20261226100411';
+import { stack, near as nearPts } from './tapstack.js?v=20261226100411';
+import { advisoryData, GOV } from './advisory.js?v=20261226100411';
+import { rings, boxOf } from './land.js?v=20261226100411';
 
 const GRP = [['', '모두'], ['dive', '다이빙', ['scuba', 'freedive']], ['snorkel', '스노클링', ['snorkel']], ['surf', '서핑', ['surf']], ['hike', '하이킹', ['hike', 'mountain']], ['stars', '별 보기', ['stars']], ['aurora', '오로라', ['aurora']], ['balloon', '열기구', ['balloon']], ['view', '전망', ['view']], ['sight', '명소', ['landmark', 'castle', 'ruin', 'oldtown', 'religion']]];
 const PAL = { l: { g1: '#74bd8f', g2: '#c3e3cd', y: '#f5d999', r: '#e9a79c', n: '#dfe3e6', bg: '#ffffff', sea: '#e6eef2', line: '#ffffff', reg: '#e9edef', edge: '#c9d0d5', tx: '#17181a', halo: 'rgba(255,255,255,.85)' }, d: { g1: '#3b8a5c', g2: '#2b5a42', y: '#8a6c2c', r: '#8c4a42', n: '#303338', bg: '#131314', sea: '#1b2229', line: '#131314', reg: '#26292d', edge: '#4a4f55', tx: '#f2f2f2', halo: 'rgba(15,16,18,.85)' } };
@@ -81,7 +81,7 @@ export async function mapPage(run, C, x) {
     else if (lv === 1 && !EM.has(cc)) { const R = await region(); if (!alive(run) || lv !== 1) return; f = (R?.features || []).filter(q => q.properties.lx != null && byZ.has(q.properties.zid)).map(q => pt([q.properties.lx, q.properties.ly], { n: zShort(Z.get(q.properties.zid)?.[2] || ''), z: 15, q: ((k, L) => (k ? `${k.toLocaleString('en-US')}${L === 'ko' ? '곳' : ''}` : ''))(cnt(byZ.get(q.properties.zid) || []).n, window.__lang || 'ko'), k: -(byZ.get(q.properties.zid)?.length || 0) })); }
     if (lv) nmk = ''; M.getSource('names').setData(fc(f)); const w = lights || C.isDark(); M.setPaintProperty('nm', 'text-color', w ? '#fff' : D.tx); M.setPaintProperty('nm', 'text-halo-color', w ? 'rgba(8,10,14,.8)' : D.halo);
   };
-  const region = async () => { const k = cc; if (REG?.k !== k) REG = { k, p: J(`/data/world/regions/${k}.json`).catch(() => null) }; return REG.p; };
+  const region = async () => { const k = cc; if (REG?.k !== k) REG = { k, p: J(`/data/world/regions/${k}.json?v=20261226100411`).catch(() => null) }; return REG.p; };
   const land = async () => { let f = null; const k = zid; if (lv === 2) { const R = await region(); if (!alive(run) || k !== zid) return; f = R?.features.find(q => q.properties.zid === k); } 
     if (!f) return; const got = new Promise(ok => { const h = e => { if (e.sourceId === 'one' && e.isSourceLoaded && e.sourceDataType !== 'metadata') { M.off('sourcedata', h); ok(); } }; M.on('sourcedata', h); setTimeout(() => { M.off('sourcedata', h); ok(); }, 350); }); M.getSource('one').setData(fc([f])); await got; };
   const T = (l, k, v, duration = 0, delay = 0) => { M.setPaintProperty(l, `${k}-transition`, { duration, delay }); M.setPaintProperty(l, k, v); };
@@ -135,7 +135,7 @@ export async function mapPage(run, C, x) {
     if (!navigator.geolocation) return C.say('이 기기에서는 위치를 쓸 수 없습니다'); const bt = $('[data-me]'); bt.classList.add('ld');
     navigator.geolocation.getCurrentPosition(async p => {
       const la = p.coords.latitude, lo = p.coords.longitude; let m = 1e9, z = ''; X.r.forEach(r => { if (r[4] == null) return; const k = Math.hypot(r[4] - la, (r[5] - lo) * Math.cos(la * Math.PI / 180)); if (k < m) { m = k; z = X.z[r[2]][0]; } });
-      const c2 = Z.get(z)?.[1], R = await J(`/data/world/regions/${c2}.json`).catch(() => null), f = R?.features.find(q => byZ.has(q.properties.zid) && inside(q, lo, la)); if (f) z = f.properties.zid; bt.classList.remove('ld'); if (!alive(run)) return; ME = { lat: la, lon: lo, z, cc: c2 };
+      const c2 = Z.get(z)?.[1], R = await J(`/data/world/regions/${c2}.json?v=20261226100411`).catch(() => null), f = R?.features.find(q => byZ.has(q.properties.zid) && inside(q, lo, la)); if (f) z = f.properties.zid; bt.classList.remove('ld'); if (!alive(run)) return; ME = { lat: la, lon: lo, z, cc: c2 };
       if (lv && !((lv === 1 && cc === c2) || (lv === 2 && zid === z))) { location.hash = `#/m/${z}`; return; }
       pin(); meCard(); if (lv === 2) { if (!M.getBounds().contains([lo, la])) M.easeTo({ center: [lo, la], offset: [0, -ph / 2], duration: C.calm() ? 0 : 900 }); return; }
       if (!lv) M.easeTo({ center: [lo, Math.max(-50, Math.min(50, la * .8))], zoom: M.getZoom() + .35, offset: [0, -ph / 2], duration: C.calm() ? 0 : 1500, easing: EASE });
@@ -256,7 +256,7 @@ export async function mapPage(run, C, x) {
     hosp(); if (lv && lights) light(); place(first);
     const done = calm ? 0 : 950; setTimeout(async () => { if (!still()) return; dots(); pin(); await names(); if (!still()) return; ptsO(1, calm ? 0 : 320, calm ? 0 : lv === 2 ? 480 : 380); T('nm', 'text-opacity', 1, calm ? 0 : 320, calm ? 0 : 820); }, calm ? 0 : 160);
     if (lv !== 2) setTimeout(() => { if (!still()) return; M.getSource('one').setData(fc([])); if (!lv) { M.setFilter('r1', NO); M.setFilter('rl', NO); T('r1', 'fill-opacity', 1); T('rl', 'line-opacity', 1); } }, done + 60);
-    if (lv === 2) { const me = zid; rank = (await J(`/data/world/zones/${cc}.json`).catch(() => [])).find(k => k.id === me)?.top || []; if (!alive(run) || !still()) return; list(); if (M.isMoving()) M.once('moveend', photos); else photos(); }
+    if (lv === 2) { const me = zid; rank = (await J(`/data/world/zones/${cc}.json?v=20261226100411`).catch(() => [])).find(k => k.id === me)?.top || []; if (!alive(run) || !still()) return; list(); if (M.isMoving()) M.once('moveend', photos); else photos(); }
   };
   const tabs = () => { ROOT.querySelectorAll('.nma button').forEach(b => b.classList.toggle('on', b.dataset.a === act)); };
   const redo = () => { paint(); dots(); legend(); dayBar(); list(); photos(); };

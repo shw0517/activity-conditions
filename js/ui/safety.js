@@ -1,13 +1,13 @@
 // 안전 묶음(12-09): 긴급번호 · 작은 지도(장소 + 챔버·응급실·대피소…) · 시설 목록(주소·전화·길찾기·출처).
 // 자료: data/safety/p/<id>.json (tools/safety/build.py). 시설은 OpenStreetMap(© 기여자, ODbL) + 사람이 조사한 감압챔버.
 // 거리는 직선. 이동 시간은 출처가 있을 때만(손으로 넣은 지역 자료).
-import { navMenu } from './pointmeta.js?v=20261226010510';
-import { passportLine, passport, advisoryData } from './advisory.js?v=20261226010510';
-import { mountMini } from './map.js?v=20261226010510';
+import { navMenu } from './pointmeta.js?v=20261226100411';
+import { passportLine, passport, isoOfPlace } from './advisory.js?v=20261226100411';
+import { mountMini } from './map.js?v=20261226100411';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const icon = n => `<i class="ph ph-${n}" aria-hidden="true"></i>`;
-const BUILD = '20261226010510';   // tools/stamp.py 가 바꾼다
+const BUILD = '20261226100411';   // tools/stamp.py 가 바꾼다
 const ver = () => BUILD;
 
 export const SF_T = {
@@ -46,7 +46,7 @@ const cache = new Map();
 // 12-23 세계 장소(w…): 나라 파일 하나(data/world/safety/<나라>.json, tools/safety/build_world.py)에서 이 장소가 가리키는 시설만 꺼낸다
 const wjs = u => { if (!cache.has(u)) cache.set(u, fetch(u).then(r => (r.ok ? r.json() : null)).catch(() => null)); return cache.get(u); };
 async function worldSafety(id) {
-  const z = (await wjs(`/data/world/index/loc/${id.slice(1, 3)}.json`))?.[id]; if (!z) return null;
+  const z = (await wjs(`/data/world/index/loc/${id.slice(1, 3)}.json?v=${ver()}`))?.[id]; if (!z) return null;
   const d = await wjs(`/data/world/safety/${z[0]}.json?v=${ver()}`); if (!d) return null;
   const q = d.p[id] || {};
   const f = (q.f || []).map(([i, km, r = '']) => {
@@ -74,7 +74,9 @@ const kmTxt = k => (k < 1 ? `${Math.round(k * 1000)}m` : k < 10 ? `${k.toFixed(1
 export const kmText = kmTxt;
 const telHref = n => String(n).split(/[;,/]/)[0].replace(/[^0-9+]/g, '');
 const tel = n => `<a class="tel${String(n).split(';')[0].trim().length > 11 ? ' long' : ''}" href="tel:${esc(telHref(n))}">${icon('phone')}${esc(String(n).split(';')[0].trim())}</a>`;
-const fname = f => (window.__lang === 'ko' || !window.__lang ? f.k : null) || f.e || f.n || SF_T[f.t].n;
+/* 외국어 화면에서 사전에 없는 한국어 지명은 안 보임(12-26) */
+const cityOf = c => { if (!c || !window.__lang || window.__lang === 'ko') return c || ''; const t = window.__tr?.(c, false) || c; return /[가-힣]/.test(t) ? '' : t; };
+const fname = f => (window.__lang === 'ko' || !window.__lang ? f.k || f.e || f.n : (f.e || f.n || '').replace(/\s*[(（][^()（）]*[가-힣][^()（）]*[)）]/g, '').trim() || f.e || f.n) || SF_T[f.t].n;
 const srcLink = (u, label = '출처') => (u ? `<a class="sf-src" href="${esc(u)}" target="_blank" rel="noopener">${label}</a>` : '');
 const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
 
@@ -127,7 +129,7 @@ function facRow(f, no, a) {
     <span class="sf-no" style="--c:${T.c}">${no}</span>
     <div class="sf-m">
       <p class="sf-n"><b>${esc(nm)}</b></p>
-      <p class="sf-d">${f.km >= 50 ? `<span class="sf-kmbig"><span>직선 ${kmTxt(f.km)}</span> · <span>먼 거리</span></span>` : `<span>직선 ${kmTxt(f.km)}</span>`}${f.city ? ` · <span>${esc(f.city)}</span>` : ''}${f.country && f.country !== a?.country ? ` · ${esc(f.country)}` : ''}</p>
+      <p class="sf-d">${f.km >= 50 ? `<span class="sf-kmbig"><span>직선 ${kmTxt(f.km)}</span> · <span>먼 거리</span></span>` : `<span>직선 ${kmTxt(f.km)}</span>`}${cityOf(f.city) ? ` · <span>${esc(cityOf(f.city))}</span>` : ''}${f.country && f.country !== a?.country ? ` · ${esc(f.country)}` : ''}</p>
       ${f.addr && !addrLocal ? `<p class="sf-a" data-noi18n>${esc(f.addr)}</p>` : ''}
       ${loc || addrLocal ? `<div class="sf-loc"><small>현지어 · 현지인에게 보여 주십시오</small>${loc ? `<span lang="" data-noi18n>${esc(loc)}</span>` : ''}${addrLocal ? `<span lang="" data-noi18n>${esc(f.addr)}</span>` : ''}</div>` : ''}
       ${f.tel ? `<div class="sf-b">${tel(f.tel)}</div>` : ''}
@@ -167,8 +169,8 @@ const regionName = cc => { try { return new Intl.DisplayNames([window.__lang || 
 const telBtn = (label, n) => `<a class="tel2" href="tel:${esc(telHref(n))}">${icon('phone')}<span>${label}</span><b data-noi18n>${esc(String(n).split(/[;,]/)[0].trim())}</b></a>`;
 async function embassyHtml(p, d) {
   if (passport() !== 'KR' || p.lat == null) return '';
-  const [E, adv] = await Promise.all([embData(), advisoryData()]);
-  const iso0 = adv?.r?.[p.region] || null, iso = ['GU', 'MP', 'PR', 'VI', 'AS'].includes(iso0) ? 'US' : iso0;   // 미국령은 미국에 있는 공관이 관할(12-23: 괌에 출장소가 있는데 '이 나라에는 없어'라고 나오던 것)
+  const [E, iso0] = await Promise.all([embData(), isoOfPlace(p)]);   // 12-26: 옛 나라 이름표에 없는 58개 나라(러시아·오스트리아·카자흐스탄 등)에 공관이 있는데 '없어'라고 나오던 것
+  const iso = ['GU', 'MP', 'PR', 'VI', 'AS'].includes(iso0) ? 'US' : iso0;   // 미국령은 미국에 있는 공관이 관할(12-23: 괌에 출장소가 있는데 '이 나라에는 없어'라고 나오던 것)
   if (!E?.e?.length || iso === 'KR' || iso === 'KP' || p.region === '한국' || d?.country === '한국') return '';
   const rows = E.e.map(r => ({ r, km: kmBetween(p.lat, p.lon, r[0], r[1]) }));
   const same = iso ? rows.filter(x => x.r[6] === iso) : [];
@@ -182,7 +184,7 @@ async function embassyHtml(p, d) {
       <p class="sf-d"><span>직선 ${kmTxt(best.km)}</span>${cc ? ` · <span data-noi18n>${esc(regionName(cc))}</span>` : ''}</p>
       ${addr ? `<p class="sf-a" data-noi18n>${esc(addr)}</p>` : ''}
       <div class="sf-b2">${tl ? telBtn('대표 전화', tl) : ''}${urg ? telBtn('긴급 전화', urg) : ''}${telBtn('영사콜센터(24시간)', CONSUL)}</div>
-      ${same.length ? '' : '<p class="sf-c">이 나라에는 한국 공관이 없어 가장 가까운 공관을 보여 드립니다. 관할 공관은 영사콜센터에 확인하십시오.</p>'}
+      ${same.length || !iso ? '' : '<p class="sf-c">이 나라에는 한국 공관이 없어 가장 가까운 공관을 보여 드립니다. 관할 공관은 영사콜센터에 확인하십시오.</p>'}
       <p class="sf-s">${srcLink(E.src, '외교부 재외공관 정보')}${E.updated ? ` <span>확인 ${esc(E.updated.replace(/-/g, '.'))}</span>` : ''}</p>
     </div>
     <div class="sf-act">${navMenu({ name: nm, lat, lon, region: d?.country })}</div></li></ol>`;

@@ -18,7 +18,9 @@ if (!CRON_SECRET || !VAPID_PUBLIC || !VAPID_PRIVATE) { console.log('비밀값이
 webpush.setVapidDetails(`${SITE}/`, VAPID_PUBLIC, VAPID_PRIVATE);
 
 const H = { 'x-cron': CRON_SECRET, 'content-type': 'application/json', 'user-agent': 'gonogo-alerts' };
-const jobs = await fetch(`${SITE}/api/push/jobs`, { headers: H }).then(r => r.ok ? r.json() : Promise.reject(new Error(`jobs ${r.status}`)));
+// 12-26 07:41 서버가 잠깐 503 을 내 그 회차 알림이 통째로 안 나감 → 20초·60초·120초 쉬고 다시(읽기만 하는 요청이라 여러 번 불러도 안전)
+const getJobs = async () => { for (let k = 0; ; k++) { let st = 0; try { const r = await fetch(`${SITE}/api/push/jobs`, { headers: H }); if (r.ok) return await r.json(); st = r.status; } catch (e) { st = e.message; } if (k > 2 || st === 401 || st === 403) throw new Error(`jobs ${st}`); console.log(`알림 목록 받기 실패 ${st}, 다시 시도 ${k + 1}`); await new Promise(r => setTimeout(r, [20, 60, 120][k] * 1000)); } };
+const jobs = await getJobs();
 const { alerts = [], prefs = [], subs = [] } = jobs;
 console.log(`알림 ${alerts.length}개, 기기 ${subs.length}개`);
 if (!alerts.length) process.exit(0);

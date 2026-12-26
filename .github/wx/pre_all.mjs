@@ -64,7 +64,7 @@ const t0 = Date.now(), Q = process.env.PRE_LIMIT ? [...cells].slice(0, +process.
 await Promise.all(Array.from({ length: CON }, async () => {
   for (;;) {
     const c = Q.pop(); if (!c) return; const [la, lo] = c[0].split(',').map(Number);
-    for (const i of c[1]) { const r = X.r[i], m = r[6] & 4095, a = X.a[r[3]]; if (a === 'museum' || r[6] & 4096) { for (const d of days) res[d][i] = 'i'; continue; } const p = { _one: 1, id: r[0], n: r[1], a, lat: LOCAL || FE.has(r[0]) ? r[4] : la, lon: LOCAL || FE.has(r[0]) ? r[5] : lo, zid: X.z[r[2]][0], m: m ? Array.from({ length: 12 }, (_, k) => k + 1).filter(k => m & (1 << (k - 1))) : [], wa: r[6] & 4096 ? '실내' : '', cx: X.cx?.[i] };
+    for (const i of c[1]) { const r = X.r[i], m = r[6] & 4095, a = X.a[r[3]]; if (r[6] & 4096) { for (const d of days) res[d][i] = 'i'; continue; } const p = { _one: 1, id: r[0], n: r[1], a, lat: LOCAL || FE.has(r[0]) ? r[4] : la, lon: LOCAL || FE.has(r[0]) ? r[5] : lo, zid: X.z[r[2]][0], m: m ? Array.from({ length: 12 }, (_, k) => k + 1).filter(k => m & (1 << (k - 1))) : [], wa: '', in1: 0,   /* 실내는 위에서 끝남: 표에 적힌 값 하나로만 가름(12-26) */ cx: X.cx?.[i] };
       for (const d of days) { try { res[d][i] = CODE(await judgePlace(p, d, p.zid)); } catch { bad++; } } if (NH > 1) await hourly(p, i); }
     if (++done % 200 === 0) dropFc();
     if (done % 1000 === 0) console.log(done, '/', cells.size, '묶음', api, '번 받음 실패', bad, Math.round((Date.now() - t0) / 1000) + '초');

@@ -1,8 +1,8 @@
-import { shutOn, seasonHard } from '../engine/shut.js?v=20261226010510';
-import { derive, evaluateHour, local, setWorldDays } from '../engine/engine.js?v=20261226010510';
-import { activityById } from '../activities/index.js?v=20261226010510';
-import { SUB_ACT } from '../activities/scenic.js?v=20261226010510';
-import { tell, INDOOR, COLD } from './say.js?v=20261226010510';
+import { shutOn, seasonHard } from '../engine/shut.js?v=20261226100411';
+import { derive, evaluateHour, local, setWorldDays } from '../engine/engine.js?v=20261226100411';
+import { activityById } from '../activities/index.js?v=20261226100411';
+import { SUB_ACT } from '../activities/scenic.js?v=20261226100411';
+import { tell, INDOOR, COLD } from './say.js?v=20261226100411';
 // 새 지도 장소 판정(12-20 대표 '되는 대로 적용해서 보여 줘'): GONOGO 서버 예보(16일, 12-21부터) + 판정 기준표(reports/GONOGO 구경·활동 판정 기준표 (2026-12-20))
 // 2차(12-21): 세부 종류마다 자기 기준. 숫자 기준은 아래 SPEC, 출처는 기준표 md 의 '2차 판정 코드 기준' 절.
 //  - 예전 11종목(프리다이빙·스쿠버·서핑·별 사진·등산·캠핑·낚시·패러·스카이다이빙·경비행기)은 site/js/activities/ 의 관문 판정을 그대로 돌린다(engine.js evaluateHour).
@@ -91,7 +91,7 @@ const _fk = new Map();
 function forecast(lat, lon, sea = false, id = '', zk = '') {   // id·zk(나라~지역이나 도시 열쇠): 미리 계산해 둔 땅 높이를 찾는 데 씀(12-23)
   const k0 = `${id || zk || `${lat.toFixed(4)},${lon.toFixed(4)}`}${sea ? 's' : 'l'}`;
   if (!_fk.has(k0)) _fk.set(k0, (async () => {
-    const { fetchConditions, elevOf } = await import('../sources/gonogo.js?v=20261226010510');
+    const { fetchConditions, elevOf } = await import('../sources/gonogo.js?v=20261226100411');
     const elev = await elevOf({ id, zk, lat, lon }), k = `${lat.toFixed(2)},${lon.toFixed(2)},${sea ? 's' : 'l'},${elev == null ? '' : Math.round(elev / 100)}`;
     if (!_fc.has(k)) _fc.set(k, (async () => {
       const w = await fetchConditions({ id, lat, lon, sea, elev, custom: true, world: true });   // custom: 등록 장소 id 로 먼저 묻지 않고 바로 지점으로
@@ -485,12 +485,12 @@ async function judgeIndoor(p, dateStr) {
 // 지난 5년 기록 판정(평년): data/clim/z-<zid>.json(tools/clim_zone.py) 의 종목별 반달 24칸 '갈 만했던 날 %'.
 // 기록만으로는 위험을 못 알아서 '불가'는 내지 않는다(대표 결정 ②: 불가는 진짜 위험할 때만).
 const _zc = new Map();
-const zoneClim = zid => { if (!_zc.has(zid)) _zc.set(zid, import('../engine/wpack.js?v=20261226010510').then(m => m.zoneClimRec(zid))); return _zc.get(zid); };   // 나라 묶음(tools/pack_world.py)
+const zoneClim = zid => { if (!_zc.has(zid)) _zc.set(zid, import('../engine/wpack.js?v=20261226100411').then(m => m.zoneClimRec(zid))); return _zc.get(zid); };   // 나라 묶음(tools/pack_world.py)
 const climMode = k => (['ski', 'icefest', 'snowview', 'snowact'].includes(k) ? 'snow' : k === 'kite' ? 'kite' : '');
 const climAct = async (p, z) => { await rules(); const k = climMode(subOf(p)); return k && z?.a?.[k] ? k : ''; };   // 12-25: 추워야·바람이 있어야 하는 곳
 // 12-25: 지역 기록은 평지 한 점의 것이라, 한 해 내내 눈이 거의 없던 지역의 산 위 스키장·눈꽃은 그 숫자로 말할 수 없음(레자르크·코르티나·1100고지가 '갈 만했던 날 0%'이던 것)
 const lowland = (z, k) => k === 'snow' && Math.max(...z.a[k].b.map(x => x ?? 0)) <= 10;
-const ownClim = async id => (/^w/.test(id || '') ? (await import('../engine/climate.js?v=20261226010510')).ownClim(id) : null);   // 옛 장소와 합친 곳: 그 자리로 계산한 5년 기록(장소 화면과 같은 숫자)
+const ownClim = async id => (/^w/.test(id || '') ? (await import('../engine/climate.js?v=20261226100411')).ownClim(id) : null);   // 옛 장소와 합친 곳: 그 자리로 계산한 5년 기록(장소 화면과 같은 숫자)
 export async function binsOf(p, zid) { const own = await ownClim(p.id); if (own) return own[3]; const z = zid && await zoneClim(zid), mk = await climAct(p, z); if (mk) return lowland(z, mk) ? null : z.a[mk].b; const a0 = SUB_ACT[p.a] || 'sightsee', act = a0 === 'indoor' && !isIndoor(p) ? 'sightsee' : a0; return (z?.a?.[act] || z?.a?.sightsee)?.b || null; }   // 비교 화면(12-24)
 async function climPct(p, dateStr, zid) {
   { const o = await ownClim(p.id); if (o) { const d = new Date(dateStr + 'T12:00'); return o[3][d.getMonth() * 2 + (d.getDate() <= 15 ? 0 : 1)] ?? null; } }
@@ -541,8 +541,11 @@ const IN_ANY = /실내|수족관|아쿠아리움|aquarium|아쿠아플라넷|박
 const A_WATER = new Set(['freedive', 'scuba', 'snorkel', 'surf', 'paddle', 'raft', 'fish']), A_OUT = new Set(['swim', 'boat', 'whale', 'hike', 'mountain', 'coast', 'waterfall', 'bike', 'paraglide', 'skydive', 'balloon', 'flower', 'glacier', 'ski', 'sunset', 'camp', 'stars', 'aurora', 'horse', 'climb', 'zip', 'safari', 'flight', 'park', 'view', 'city', 'ruin', 'oldtown', 'scene_etc', 'sky_etc', 'water_etc', 'spring']);
 // 민물(샘·세노테·호수·맑은 강): 파도 자료가 원래 없으니 '파도 자료 없음 → 주의' 규칙에서 뺌(12-23 지니 스프링스)
 export const isFresh = p => (p.a === 'fish' && /호수|강(?!릉|진|화|정|원)|하천|계곡|저수지|댐|\blake\b|\briver\b|\bloch\b|\blago\b/i.test(`${p.n || ''} ${p.d || ''} ${p.l || ''}`)) || A_WATER.has(p.a) && /용천|스프링스|\bsprings?\b|세노테|cenote|맑은 강|강 스노클|동굴 ?호수|해파리 ?호수|호수 다이빙|\blagoa? |tanganyika|말라위호|그레벨링언|\briver\b.*스노클/i.test(`${p.n || ''} ${p.d || ''}`);
+/* 판정에 쓰는 종류: 목록·장소 화면·미리 판정·알림이 모두 이것 하나 */
+export const kindSub = p => { if (isIndoor(p)) return 'indoor_etc'; const s = subOf(p); return s === 'museum' || s === 'indoor_etc' ? 'outdoor_etc' : s; };
 export function isIndoor(p) {
   if (p.in1 != null) return !!p.in1;
+  if (p.a === 'museum') return true;   // 12-26 박물관은 실내가 기본, 바깥 박물관(야외 박물관·성·유적)은 in1=0 으로 하나씩 정해 둠(목록은 실내·장소 화면은 야외로 갈리던 것)
   const n = String(p.n || ''), t = `${n} ${p.d || ''}`, wa = String(p.wa || '').trim() === '실내';
   if (A_WATER.has(p.a)) return wa && IN_WATER.test(t);
   if (/수족관|아쿠아리움|aquarium|아쿠아플라넷|박물관|미술관|museum/i.test(n) || (/전망대|observ|at the top|sky ?deck/i.test(n) && /타워|tower|빌딩|building|할리파|khalifa|스카이|sky/i.test(n))) return true;
@@ -571,8 +574,7 @@ export async function judgePlace(p0, dateStr = tripDate(), zid = p0.zid) {
 async function judge1(p, dateStr, zid) {
   const sh = shutGate(p, dateStr); if (sh) return sh;
   const J = await rules();
-  let sub = subOf(p);
-  if (isIndoor(p)) sub = 'indoor_etc';
+  const sub = kindSub(p);
   const rule = J[sub] || J.outdoor_etc, inh = rule?.inh || (sub === 'museum' || sub === 'indoor_etc' ? 'indoor' : 'outdoor');
   const ahead = daysAhead(dateStr);
   if (inh === 'indoor') return judgeIndoor(p, dateStr);
@@ -620,7 +622,7 @@ function evSpec(p, dateStr, sub, inh, fc0) {
    engine.js buildDays 가 새 장소(place.world)면 이걸 부른다 → 장소 화면·카드·비교·공유 그림이 모두 같은 판정. 기준을 고칠 땐 SPEC 한 곳만 */
 export const ready = () => rules();
 const qOf = x => ({ id: x.id, lat: x.lat, lon: x.lon, a: x.a0, n: x.n0, d: x.desc, l: x.note, wa: x.rainy, m: x.m, cx: x.cx, in1: x.in1 });
-const kindOf = q => { const sub = isIndoor(q) ? 'indoor_etc' : subOf(q), rule = _J?.[sub] || _J?.outdoor_etc, inh = rule?.inh || (sub === 'museum' || sub === 'indoor_etc' ? 'indoor' : 'outdoor'); return { sub, inh, act: inh === 'indoor' ? 'indoor' : OLD[sub] || SUB_ACT[q.a] || 'sightsee' }; };
+const kindOf = q => { const sub = kindSub(q), rule = _J?.[sub] || _J?.outdoor_etc, inh = rule?.inh || (sub === 'museum' || sub === 'indoor_etc' ? 'indoor' : 'outdoor'); return { sub, inh, act: inh === 'indoor' ? 'indoor' : OLD[sub] || SUB_ACT[q.a] || 'sightsee' }; };
 export const wantsSea = q => !isFresh(q) && !!(OLD[subOf(q)] ? OLD_SEA[OLD[subOf(q)]] : SPEC[subOf(q)]?.sea) && !isIndoor(q);
 const GATE = [['weather', '날씨', ['rain', 'storm', 'snow']], ['past', '지난 비와 물', ['flood', 'dry']], ['sea', '바다', ['wave', 'water']], ['wind', '바람', ['wind']], ['view', '하늘과 시야', ['view', 'cloud', 'moon', 'dark']], ['temp', '기온', ['heat', 'cold', 'melt', 'ice']], ['time', '시기와 시간', ['season', 'time']]];
 const EFF = ['좋습니다.', '무난합니다.', '주의할 수준입니다.', '기준을 넘어 피하는 편이 좋습니다.'];
@@ -728,7 +730,7 @@ export function actFor(place, a) {
 // 여러 곳 한 번에(사진 줄 작은 표시용): 종류별 기준 그대로(judgePlace), 최대 30곳. 실내는 표시 없음
 export async function judgeMany(list, dateStr = tripDate(), zid) {
   const J = await rules(), out = {};
-  const inhOf = p => J[subOf(p)]?.inh || 'outdoor';
+  const inhOf = p => J[kindSub(p)]?.inh || 'outdoor';
   for (const p of list) { const sh = shutGate(p, dateStr); if (sh) { out[p.id] = sh.short; continue; } if (inhOf(p) === 'indoor') continue; const sg = seasonGate(p, dateStr, subOf(p)); if (sg) out[p.id] = sg.short; }   // 12-22 시즌 밖 = 회색 '시즌 6~8월'
   if (daysAhead(dateStr) > 15) {   // 평년: 같은 지역이면 종목별로 한 값
     for (const p of list) { if (out[p.id]) continue; if (inhOf(p) === 'indoor') { out[p.id] = '실내'; continue; } const c = await climLevel(p, dateStr, zid || p.zid); if (c) out[p.id] = c.level; }

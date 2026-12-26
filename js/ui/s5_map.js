@@ -4,13 +4,13 @@
 //  PC: 왼쪽 떠 있는 판(검색 → 제목·여행 날짜 → 종목 → 오늘 좋은 곳 → 최근 본 곳 → 범례) + 판 접기. 점을 누르면 판 자리에 7안 카드
 // 지구본 화면(home.js)의 검색칸·여행 날짜·제목·종목 칩은 새로 만들지 않고 그 요소를 판 안으로 옮긴다(동작·저장·번역은 그대로).
 // '오늘 좋은 곳'은 지금 고른 종목(앞에서 3개까지)마다 4곳만 판정한다(찜 목록 → 마지막으로 본 곳 → 최근 본 곳 → 등록 장소 순).
-import { activityById } from '../activities/index.js?v=20261226010510';
-import { mediaOf } from './placemedia.js?v=20261226010510';
-import { verdictText, VC, quickV } from './a7.js?v=20261226010510';
-import { actsButton, wireActs, picked, easyOn, noneOn } from './world_acts.js?v=20261226010510';
-import { judgePlace, tripDate, dateLabel } from './world_judge.js?v=20261226010510';
-import { pickCands, judgeArg } from './world_cands.js?v=20261226010510';
-import { thumb } from './map.js?v=20261226010510';
+import { activityById } from '../activities/index.js?v=20261226100411';
+import { mediaOf } from './placemedia.js?v=20261226100411';
+import { verdictText, VC, quickV } from './a7.js?v=20261226100411';
+import { actsButton, wireActs, picked, easyOn, noneOn } from './world_acts.js?v=20261226100411';
+import { judgePlace, tripDate, dateLabel } from './world_judge.js?v=20261226100411';
+import { pickCands, judgeArg } from './world_cands.js?v=20261226100411';
+import { thumb } from './map.js?v=20261226100411';
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ico = n => `<i class="ph ph-${n}" aria-hidden="true"></i>`;
@@ -184,7 +184,7 @@ export function mountS5Map(c) {
   const recent = () => (store.get(RECENT) || []).filter(r => byId(r.id));
   let CAND = { mm: 0, d: null }, ZN = null, JR = null;
   const candOf = mm => { if (CAND.mm !== mm) CAND = { mm, d: fetch(`/data/world/index/cand/${String(mm).padStart(2, '0')}.json`).then(r => r.json()).catch(() => ({})) }; return CAND.d; };
-  const zoneNames = () => (ZN ||= (window.__zonesJ ||= fetch('/data/world/index/zones.json').then(r => r.json())).then(l => new Map(l.map(z => [z[0], z[2]]))).catch(() => new Map()));
+  const zoneNames = () => (ZN ||= (window.__zonesJ ||= fetch('/data/world/index/zones.json?v=20261226100411').then(r => r.json())).then(l => new Map(l.map(z => [z[0], z[2]]))).catch(() => new Map()));
   let AN = null;
   const actNames = () => (AN ||= fetch('/data/world/index/acts.json').then(r => r.json()).then(l => new Map(l.map(a => [a.id, a]))).catch(() => new Map()));
   const rulesJ = () => (JR ||= fetch('/data/world/index/judge.json').then(r => r.json()).catch(() => ({})));

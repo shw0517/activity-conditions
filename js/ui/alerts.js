@@ -2,11 +2,11 @@
 // - 오른쪽 위 종(모든 화면에 고정) → 오른쪽에서 덮는 알림 창: 받은 알림 · 걸어 둔 곳(지금 7일 판정 줄) · 주말 브리핑
 // - 장소의 종 단추 → 알림 설정 창: 받을 판정(여러 개) · 기간(예보 7일 / 달력) · 요일 · 받는 방식
 // - 받는 시간·주말 브리핑은 사람마다 하나(알림 창에서)
-import { me, myAlerts, enablePush, pushState, isIOS, standalone } from './account.js?v=20261226010510';
-import { skillOf } from '../engine/skill.js?v=20261226010510';
-import { getTrip } from '../engine/climate.js?v=20261226010510';
-import { placeById } from '../places.js?v=20261226010510';
-import { activityById } from '../activities/index.js?v=20261226010510';
+import { me, myAlerts, enablePush, pushState, isIOS, standalone } from './account.js?v=20261226100411';
+import { skillOf } from '../engine/skill.js?v=20261226100411';
+import { getTrip } from '../engine/climate.js?v=20261226100411';
+import { placeById } from '../places.js?v=20261226100411';
+import { activityById } from '../activities/index.js?v=20261226100411';
 
 const T = s => (window.__tr || (x => x))(s);
 const ico = n => `<i class="ph ph-${n}" aria-hidden="true"></i>`;
@@ -42,7 +42,7 @@ const lvOf = a => (a.lv ? String(a.lv).split(',').map(Number) : (+a.lvl === 0 ? 
 const isW = id => /^w[0-9a-f]{8}$/.test(id), WN = new Map();
 const nameOf = id => (n => n && (window.__tr?.(n, false) || n))(placeById(id)?.name) || WN.get(id) || (isW(id) ? '…' : id);
 // 다른 기기에서 건 새 장소는 이름을 받아 와서 채움
-const fillNames = box => box.querySelectorAll('[data-nm]').forEach(async e => { const id = e.dataset.nm; if (e.textContent !== '…') return; try { const [N, M] = await Promise.all([import('./nh.js?v=20261226010510'), import('./map.js?v=20261226010510')]), p = await N.placeOf(id); if (p) { const n = M.worldToOld(p, '', '').place.name; WN.set(id, n); e.textContent = n; } } catch { /* 그대로 */ } });
+const fillNames = box => box.querySelectorAll('[data-nm]').forEach(async e => { const id = e.dataset.nm; if (e.textContent !== '…') return; try { const [N, M] = await Promise.all([import('./nh.js?v=20261226100411'), import('./map.js?v=20261226100411')]), p = await N.placeOf(id); if (p) { const n = M.worldToOld(p, '', '').place.name; WN.set(id, n); e.textContent = n; } } catch { /* 그대로 */ } });
 const hrefOf = a => (isW(a.place) ? `#/w/${a.place}` : `#/detail/${encodeURIComponent(a.place)}/${a.act}`);
 const actShort = id => activityById(id)?.short || id;
 const hh = h => `${String(h).padStart(2, '0')}시`;
@@ -146,7 +146,7 @@ async function paintInbox(body) {
   const go = u => (String(u || '').replace(/^https?:\/\/[^/]+\/?/, '') || '#/').replace(/^#\/detail\/(w[0-9a-f]{8})\/.*$/, '#/w/$1'); let last = '';
   body.innerHTML = L.length ? `<ul class="al-notes">${L.map(n => { const d = day(n.created), h = d !== last ? `<li class="d">${d}</li>` : ''; last = d; const wid = String(n.url || '').match(/w[0-9a-f]{8}/)?.[0] || '', cd = n.kind === 'alert' ? cardOf(n) : ''; if (cd) return `${h}<li class="cd${n.seen ? '' : ' new'}"><a href="${esc(go(n.url))}" data-ph="${wid}"><span class="t"><b data-noi18n>${esc(n.title)}</b><small>${ago(n.created)}</small></span>${cd}</a></li>`; return `${h}<li class="${n.seen ? '' : 'new'}"><a href="${esc(go(n.url))}"><span class="t"><b data-noi18n>${esc(n.title)}</b><small>${ago(n.created)}</small></span><span class="bd" data-noi18n>${n.kind === 'blog' ? esc(n.body) : noteHtml(n.body)}</span></a></li>`; }).join('')}</ul><p class="al-foot">${T('받은 알림은 30일 동안 모아 둡니다.')}</p>`
     : `<div class="al-empty"><p>${T('아직 받은 알림이 없습니다.')}</p><small>${T('장소의 종 단추로 알림을 걸면, 보낸 알림이 폰을 놓쳐도 여기에 쌓입니다.')}</small></div>`;
-  { const A = [...body.querySelectorAll('[data-ph]')].filter(a => a.dataset.ph); if (A.length) import('./nh.js?v=20261226010510').then(async N => { for (const a of A) { const p = await N.photoOf(a.dataset.ph).catch(() => null); if (!p || !a.isConnected) continue; const im = new Image(); im.alt = ''; if (p.at) im.style.objectPosition = p.at; im.onload = () => a.prepend(im); im.src = p.u; } }).catch(() => {}); }
+  { const A = [...body.querySelectorAll('[data-ph]')].filter(a => a.dataset.ph); if (A.length) import('./nh.js?v=20261226100411').then(async N => { for (const a of A) { const p = await N.photoOf(a.dataset.ph).catch(() => null); if (!p || !a.isConnected) continue; const im = new Image(); im.alt = ''; if (p.at) im.style.objectPosition = p.at; im.onload = () => a.prepend(im); im.src = p.u; } }).catch(() => {}); }
   if (L.some(n => !n.seen)) { fetch('/api/notes', { method: 'POST', credentials: 'same-origin' }).catch(() => {}); unread = 0; paintBell(); }
 }
 

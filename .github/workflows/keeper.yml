@@ -22,12 +22,15 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       R: ${{ github.repository }}
     steps:
-      - name: 1시간마다 날씨 작업 깨우기, 끝나면 다음 지킴이 띄우기
+      - name: 1시간마다 날씨·알림 작업 깨우기, 끝나면 다음 지킴이 띄우기
         run: |
           end=$(( $(date +%s) + 345 * 60 ))
           while [ "$(date +%s)" -lt "$end" ]; do
             busy=$(gh run list -R "$R" --workflow=wx.yml --limit 5 --json status -q '[.[] | select(.status != "completed")] | length' || echo 1)
             if [ "$busy" = "0" ]; then gh workflow run wx.yml -R "$R" && echo "$(date -u +%H:%M) 날씨 작업 깨움"; else echo "$(date -u +%H:%M) 이미 도는 중"; fi
+            # 12-26: 알림 작업도 매시간 깨움(예약만으로는 하루 3~5번만 돌아 '받는 시간'보다 몇 시간 늦었음). 받을 시간이 안 된 사람은 run.mjs 가 건너뛰고, 같은 날 두 번 보내지 않음(last_run)
+            ab=$(gh run list -R "$R" --workflow=alerts.yml --limit 3 --json status -q '[.[] | select(.status != "completed")] | length' || echo 1)
+            if [ "$ab" = "0" ]; then gh workflow run alerts.yml -R "$R" && echo "$(date -u +%H:%M) 알림 작업 깨움"; fi
             left=$(( end - $(date +%s) ))
             [ "$left" -le 0 ] && break
             sleep $(( left < 3600 ? left : 3600 ))
