@@ -83,3 +83,7 @@
 .ngo:where(.tp,.tp *,.nhov,.nhov *,.nhts,.nhts *){margin:8px 0 0;font-size:15px;line-height:1.5;color:var(--sub)}.ngo b:where(.tp,.tp *,.nhov,.nhov *,.nhts,.nhts *){color:var(--nf);font-weight:650}.ngo a:where(.tp,.tp *,.nhov,.nhov *,.nhts,.nhts *){font-weight:650;color:var(--nf);white-space:nowrap}
 .nh .fst:where(.tp,.tp *,.nhov,.nhov *,.nhts,.nhts *){margin-top:12px}.nh .pls .ro.on .pk:where(.tp,.tp *,.nhov,.nhov *,.nhts,.nhts *){color:var(--go,#2B9A57)}.nh .plb:where(.tp,.tp *,.nhov,.nhov *,.nhts,.nhts *){position:sticky;bottom:0;padding:12px 0 4px;background:var(--nb)}.nh .plb[hidden]:where(.tp,.tp *,.nhov,.nhov *,.nhts,.nhts *){display:none}.nh .plb .bt:where(.tp,.tp *,.nhov,.nhov *,.nhts,.nhts *){width:100%}
 .nh .pls .ro .pk:where(.tp,.tp *,.nhov,.nhov *,.nhts,.nhts *){margin-left:auto}
+
+/* 12-27 장소에 적은 메모 */
+.me:where(.tp,.tp *){display:block;margin-top:3px;font-size:14px;line-height:1.45;color:var(--nf);word-break:keep-all;overflow-wrap:anywhere}
+.cpy:where(.nhov,.nhov *){width:100%;margin-top:12px;padding:12px;border:1px solid var(--ln);border-radius:8px;background:var(--nb);color:var(--nf);font-size:16px}

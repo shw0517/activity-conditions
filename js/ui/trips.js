@@ -5,8 +5,10 @@
    - 여행에 든 장소: 지도 점에 금색 테두리(map.js wp-trip 층), 카드에 '○○에 들어 있음'
    - 찜 목록(s5_mine.js) 위에 여행 칩: 전체 · 여행별 */
 const K = 'ac:trips';
-const read = () => { try { return JSON.parse(localStorage.getItem(K)) || []; } catch { return []; } };
-const write = l => { try { localStorage.setItem(K, JSON.stringify(l)); } catch { /* 저장 못 해도 괜찮다 */ } dispatchEvent(new Event('gonogo:prefs')); dispatchEvent(new Event('gonogo:trips')); };
+/* 12-27 뮤즈: 저장을 막는 브라우저에서 만든 여행이 말없이 사라지던 것 → 이 창이 열려 있는 동안은 기억하고, 화면에 저장이 안 된다고 알림 */
+let MEM = null; const MEMB = { v: null }; export const noSave = () => !!MEM;
+const read = () => { if (MEM) return JSON.parse(MEM); try { return JSON.parse(localStorage.getItem(K)) || []; } catch { return []; } };
+const write = l => { const j = JSON.stringify(l); try { localStorage.setItem(K, j); MEM = null; } catch { MEM = j; } dispatchEvent(new Event('gonogo:prefs')); dispatchEvent(new Event('gonogo:trips')); };
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 export const trips = read;
@@ -39,8 +41,8 @@ export const lineHtml = pid => { const t = inLine(pid); return `<p class="trip-l
 
 /* 배낭(12-23 대표): 아직 어느 여행인지 안 정한 곳. ac:bag = [{ id, name, lat, lon, area }]. 좋아요는 ac:favs 그대로 */
 const BK = 'ac:bag';
-export const bag = () => { try { return JSON.parse(localStorage.getItem(BK)) || []; } catch { return []; } };
-export const setBag = l => { try { localStorage.setItem(BK, JSON.stringify(l)); } catch { /* */ } dispatchEvent(new Event('gonogo:prefs')); };
+export const bag = () => { if (MEMB.v) return JSON.parse(MEMB.v); try { return JSON.parse(localStorage.getItem(BK)) || []; } catch { return []; } };
+export const setBag = l => { const j = JSON.stringify(l); try { localStorage.setItem(BK, j); MEMB.v = null; } catch { MEMB.v = j; } dispatchEvent(new Event('gonogo:prefs')); };
 export const inBag = pid => bag().some(x => x.id === pid);
 export const packed = pid => inBag(pid) || tripsOf(pid).length > 0;
 const NM = 'ac:tripnames';   // 색인에 없는 옛 장소·찍은 지점의 이름과 좌표
@@ -60,7 +62,7 @@ export async function openPicker(p) {
   const el = document.createElement('div'); el.className = `nhov nh tpk${dark() ? ' dk' : ''}`; let mk = false;
   const it = (k, i, n, d, on) => `<button type="button" class="ro" data-go="${esc(k)}" aria-pressed="${on}"><span class="t">${i}</span><span><b${k[0] === 't' ? ' data-noi18n' : ''}>${esc(n)}</b><small>${esc(d)}</small></span><span class="ck${on ? ' on' : ''}">${on ? ic('check') : ''}</span></button>`;
   /* 12-27 대표: 가방을 누르면 추천만 뜨고, 싫으면 건너뜀. 처음 담을 때만 */
-  const recs = () => { el.innerHTML = `<div class="sheet" role="dialog" aria-modal="true" aria-label="같이 가기 좋은 곳"><h3>배낭에 담았습니다</h3><p class="sub">같이 가기 좋은 곳도 골라 보십시오. 날씨 좋은 날에 맞춰 일정을 짜 드립니다</p>${cm.rowsHtml(CO)}<button type="button" class="bt wd skp" data-close>건너뛰기</button><button type="button" class="lk rm" data-all>담을 여행 고르기</button></div>`; cm.wireRows(el, p, CO, { photo: p.photo9 }); };
+  const recs = () => { el.innerHTML = `<div class="sheet" role="dialog" aria-modal="true" aria-label="같이 가기 좋은 곳"><h3>배낭에 담았습니다</h3><p class="sub">같이 가기 좋은 곳도 골라 보십시오. 날씨 좋은 날에 맞춰 일정을 짜 드립니다</p>${cm.rowsHtml(CO)}<button type="button" class="bt wd skp" data-close>건너뛰기</button><button type="button" class="lk rm" data-all>담을 여행 고르기</button></div>`; cm.wireRows(el, p, CO, { photo: p.photo9, date: p.__day }); };
   const draw = () => {
     if (CO) return recs();
     const l = read(), b = inBag(pid), T = l.filter(t => t.ids.includes(pid));
@@ -81,7 +83,7 @@ export async function openPicker(p) {
   };
   el.onsubmit = e => { e.preventDefault(); const n = e.target.n.value.trim(); if (!n) return; create(n, '', '', pid); outBag(pid); mk = false; draw(); end(); };
   const close = () => { el.remove(); removeEventListener('keydown', onKey, true); removeEventListener('hashchange', close); }, onKey = e => { if (e.key === 'Escape') { e.stopPropagation(); close(); } };
-  if (new9 && p.zid) try { cm = await import('./course.js?v=20261227071256'); const L = await Promise.race([cm.courses(p), new Promise(r => setTimeout(r, 1500, []))]); if (L.length) CO = L; } catch { /* 추천 없이 */ }
+  if (new9 && p.zid) try { cm = await import('./course.js?v=20261227083206'); const L = await Promise.race([cm.courses(p, p.__day), new Promise(r => setTimeout(r, 1500, []))]); if (L.length) CO = L; } catch { /* 추천 없이 */ }
   addEventListener('hashchange', close); addEventListener('keydown', onKey, true); draw(); document.body.append(el); end();
 }
 export const paintBag = pid => document.querySelectorAll(`[data-bag="${CSS.escape(pid)}"]`).forEach(b => { const on = packed(pid); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', bagT(on)); b.title = bagT(on); });

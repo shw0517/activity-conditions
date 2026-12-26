@@ -2,7 +2,7 @@
    - 묶음과 대표 사진은 data/nh/ex.json(tools/ex_build.py, 눈으로 보고 고른 곳만).
    - 판정은 미리 해 둔 7일 판정(pre)으로 세고, 화면에 보이는 줄은 그 자리에서 다시 판정해 장소 화면과 맞춤.
    - 주소: #/acts/<묶음>[/all] · #/acts/nation[/<대륙>] · #/acts/c-JP[/<취향>|/all] · #/acts/pick[/2~8] · #/acts/me[/all] · #/acts/edit · #/acts/t-<공유> */
-import * as T from './taste.js?v=20261227071256';
+import * as T from './taste.js?v=20261227083206';
 const OV = new Map(), FIX = new Set();   // OV: 그 자리에서 다시 본 판정, FIX: 다 다시 본 묶음+날
 let C, B = null, run0 = 0;   // C: nh.js 부품, B: 자료
 const F = { s: 'best', ct: '', cc: '', zid: '', a: '', go: 0 }, FQ0 = { ...F }; let fk = '', here = null;
@@ -43,7 +43,7 @@ async function recheck(L, k) {
   await Promise.all(Array.from({ length: 6 }, one)); return ch;
 }
 /* 카드 이름은 한 줄(12-24 대표 '두 줄로 밀리는 거 마음에 안 듦'): 칸에 들어갈 때까지 글씨를 줄임. 번역이 뒤에 들어와도 다시 잼 */
-const fitB = e => { e.style.fontSize = ''; const w = e.clientWidth; if (!w || e.scrollWidth <= w) return; const z = parseFloat(getComputedStyle(e).fontSize); let n = Math.max(14, Math.floor(z * w / e.scrollWidth * 2) / 2); e.style.fontSize = `${n}px`; while (e.scrollWidth > w && n > 14) e.style.fontSize = `${n -= .5}px`; };
+const fitB = e => { e.style.fontSize = e.style.whiteSpace = ''; const w = e.clientWidth; if (!w || e.scrollWidth <= w) return; const z = parseFloat(getComputedStyle(e).fontSize); let n = Math.max(14, Math.floor(z * w / e.scrollWidth * 2) / 2); e.style.fontSize = `${n}px`; while (e.scrollWidth > w && n > 14) e.style.fontSize = `${n -= .5}px`; if (e.scrollWidth > w) { e.style.whiteSpace = 'normal'; e.style.fontSize = `${Math.min(z, 17)}px`; } };   // 12-27 그래도 넘치면 자르지 않고 두 줄로
 const fitAll = box => { const L = [...box.querySelectorAll('.ecd b')]; if (!L.length) return; L.forEach(fitB); const o = new MutationObserver(m => new Set(m.map(x => (x.target.closest ? x.target : x.target.parentElement)?.closest('.ecd b'))).forEach(e => e && fitB(e))); L.forEach(e => o.observe(e, { childList: true, subtree: true, characterData: true })); document.fonts?.ready.then(() => L.forEach(e => e.isConnected && fitB(e))); };
 addEventListener('resize', () => document.querySelectorAll('.bq .ecd b').forEach(fitB));
 document.fonts?.addEventListener?.('loadingdone', e => { if ([...e.fontfaces || []].some(f => /SUITv/.test(f.family))) document.querySelectorAll('.bq .ecd b').forEach(fitB); });   // 글꼴 묶음이 나중에 와도 다시 맞춤(12-26)

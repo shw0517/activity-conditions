@@ -1,10 +1,10 @@
 // 계정·설정(12-11): 구글 로그인 · 닉네임 · 여권 국가 · 기본 실력 · 내 알림 · 이 기기 알림 · 로그아웃 · 계정 삭제.
 // 로그인은 선택이다. 안 해도 모든 판정·안전 정보는 그대로 쓴다(설정은 이 기기에만 저장).
 // 로그인하면 찜 목록·여권 국가·실력 기준을 계정에 저장해 다른 기기에서도 같게 보이고, '갈 만해지면 알림'을 걸 수 있다.
-import { passport, openPassport } from './advisory.js?v=20261227071256';
-import { SKILLS, skillOf, setSkill } from '../engine/skill.js?v=20261227071256';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261227071256';
-import { loadT as hasTaste, putT as putTaste } from './taste.js?v=20261227071256';
+import { passport, openPassport } from './advisory.js?v=20261227083206';
+import { SKILLS, skillOf, setSkill } from '../engine/skill.js?v=20261227083206';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261227083206';
+import { loadT as hasTaste, putT as putTaste } from './taste.js?v=20261227083206';
 
 const T = s => (window.__tr || (x => x))(s);   // 확인 창·알림 창 글도 고른 언어로
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -39,12 +39,26 @@ const applyPrefs = p => {
 };
 const putPrefs = async p => { await fetch('/api/me', { method: 'PUT', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ prefs: p }) }).catch(() => {}); };
 let syncing = false, putT = 0;
+/* 계정마다 따로(12-27 대표: '계정을 바꿔도 좋아요, 배낭이 그대로네'): ac:who = 이 기기에 있는 자료의 주인. 로그아웃하면 비우고, 주인이 다른 계정이면 섞지 않고 바꿔 넣음.
+   계정에 안 올라가는 것(예약번호, 찍은 곳 이름, 너무 커서 못 올린 여행)은 ac:kept@계정 에 두었다가 그 계정이 다시 오면 돌려놓음 */
+const WHO = 'ac:who', OWN = ['ac:favs', 'ac:bag', 'ac:trips'], KEEP = ['ac:bk', 'ac:tripnames', 'ac:tripv'], rm = k => { try { localStorage.removeItem(k); } catch { /* */ } };
+function emptyOut(who) {
+  clearTimeout(putT); const big = ((ls.get('ac:trips') || '') + (ls.get('ac:bag') || '')).length > 60000, o = {}; for (const k of big ? [...KEEP, 'ac:trips', 'ac:bag'] : KEEP) { const v = ls.get(k); if (v) o[k] = v; }
+  if (who && Object.keys(o).length) ls.set('ac:kept@' + who, JSON.stringify(o)); [...OWN, ...KEEP, 'ac:prefsT', WHO].forEach(rm); putTaste(null); dispatchEvent(new Event('gonogo:trips'));
+}
+const bringBack = who => { try { const o = JSON.parse(ls.get('ac:kept@' + who) || 'null'); if (o) for (const k in o) if (!ls.get(k)) ls.set(k, o[k]); } catch { /* */ } rm('ac:kept@' + who); };
+export async function logOut() {
+  const m = await me(); if (m.user && !syncing) await putPrefs(localPrefs());   // 방금 바꾼 것까지 계정에 넣고 비움
+  await fetch('/api/auth/logout', { method: 'POST', credentials: 'same-origin' }); if ((await me(true)).user) return false; emptyOut(ls.get(WHO) || m.user?.k); return true;
+}
 // 로그인 직후(merge=true): 이 기기와 계정의 찜 목록을 합친다. 평소에는 더 나중에 바뀐 쪽을 따른다
 export async function syncPrefs(merge = false) {
   const m = await me(); if (!m.user || syncing) return;
   syncing = true;
   try {
+    const k9 = m.user.k, was = ls.get(WHO), other = !!(k9 && was && was !== k9); if (other) emptyOut(was); if (k9 && was !== k9) { bringBack(k9); ls.set(WHO, k9); }
     const L = localPrefs(), S = m.user.prefs || {};
+    if (other) { applyPrefs({ ...S, t: S.t || Date.now() }); if (S.taste === undefined) putTaste(null); dispatchEvent(new Event('gonogo:trips')); return; }
     let next;
     if (merge || !S.t) {
       const seen = new Set(), favs = [...(S.favs || []), ...L.favs].filter(f => f?.id && !seen.has(f.id) && seen.add(f.id));
@@ -169,11 +183,11 @@ export async function renderAccount(main, { icon, placeName = id => id, langs = 
     const r = await fetch('/api/me', { method: 'PUT', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ nick: n }) });
     const j = await r.json().catch(() => ({})); if (!r.ok) alert(T(j.error || '바꾸지 못했습니다')); again();
   });
-  main.querySelector('[data-logout]')?.addEventListener('click', async () => { await fetch('/api/auth/logout', { method: 'POST', credentials: 'same-origin' }); await me(true); alertsP = null; again(); });
+  main.querySelector('[data-logout]')?.addEventListener('click', async e => { e.currentTarget.disabled = true; await logOut(); alertsP = null; again(); });
   main.querySelector('[data-delete]')?.addEventListener('click', async () => {
     if (!confirm(T('계정을 삭제하면 계정에 저장한 설정과 알림이 모두 지워지고 되돌릴 수 없습니다. 쓴 글은 작성자 표시 없이 남습니다(글마다 지울 수 있습니다). 삭제할까요?'))) return;
     await disablePush().catch(() => {});
-    const r = await fetch('/api/me', { method: 'DELETE', credentials: 'same-origin' });
+    const r = await fetch('/api/me', { method: 'DELETE', credentials: 'same-origin' }); if (r.ok) emptyOut('');
     if (!r.ok) alert(T('삭제하지 못했습니다. 잠시 뒤 다시 시도해 주십시오.')); await me(true); alertsP = null; again();
   });
   if (c.google && u) { paintPush(main.querySelector('.ac-push'), icon); paintAlerts(main.querySelector('.ac-alerts'), icon, placeName); }
@@ -191,7 +205,7 @@ async function paintAlerts(box, icon) {   // 알림 목록·기준은 알림 창
   const { alerts = [], max = 20 } = await myAlerts(true);
   box.innerHTML = `<p class="ac-sub">${alerts.length ? `걸어 둔 곳 ${alerts.length}/${max} · 베타 기간에는 ${max}곳까지 무료입니다.` : '아직 걸어 둔 알림이 없습니다. 장소 카드의 종 단추를 누르면 받을 판정·기간을 정해 걸 수 있습니다.'}</p>
     <button type="button" class="ac-open-al" data-openal>${icon('bell')}<span>알림 창 열기</span><small>받은 알림 · 걸어 둔 곳 · 받는 시간 · 주말 브리핑</small></button>`;
-  box.querySelector('[data-openal]').onclick = () => import('./alerts.js?v=20261227071256').then(m => m.openPanel(alerts.length ? 'places' : 'inbox'));
+  box.querySelector('[data-openal]').onclick = () => import('./alerts.js?v=20261227083206').then(m => m.openPanel(alerts.length ? 'places' : 'inbox'));
 }
 
 // ---------- 내 활동(12-11): 내 후기·글 / 좋아요 누른 장소 ----------

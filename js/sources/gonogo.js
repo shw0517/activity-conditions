@@ -46,7 +46,7 @@ async function elevAt(lat, lon) {
 // 새 지도 장소는 높이를 미리 계산해 둠(tools/elev_fill.py, 12-23). 누를 때마다 외국 서버를 0.5~1.2초 기다리던 것을 없앰. 없으면 예전처럼 직접
 const ELP = new Map();
 export const elevOf = async place => {
-  if (place.zk) { const [cc, k] = place.zk.split('~'), f = `z-${cc}`; if (!ELP.has(f)) ELP.set(f, fetch(`/data/world/index/el/${f}.json`).then(r => (r.ok ? r.json() : {})).catch(() => ({}))); const v = (await ELP.get(f))[k]; if (v != null) return v; }   // 지역·도시(tools/elev_zone.py, 12-24)
+  if (place.zk) { const [cc, k] = place.zk.includes('~') ? place.zk.split('~') : [place.zk.slice(0, 2), place.zk], f = `z-${cc}`; if (!ELP.has(f)) ELP.set(f, fetch(`/data/world/index/el/${f}.json`).then(r => (r.ok ? r.json() : {})).catch(() => ({}))); const v = (await ELP.get(f))[k]; if (v != null) return v; }   // 지역·도시(tools/elev_zone.py, 12-24)
   if (/^w[0-9a-f]{8}$/.test(place.id || '')) { const k = place.id.slice(1, 3); if (!ELP.has(k)) ELP.set(k, fetch(`/data/world/index/el/${k}.json`).then(r => (r.ok ? r.json() : {})).catch(() => ({}))); const v = (await ELP.get(k))[place.id]; if (v != null) return v; }
   return elevAt(place.lat, place.lon);
 };
