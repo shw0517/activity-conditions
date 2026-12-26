@@ -1,6 +1,6 @@
 // 미리 넣은 장소. 좌표는 대략이다(지도에서 어림한 값). 나중에 사용자가 직접 고친다.
 // kinds: 이 장소에서 의미 있는 활동. 바다 자료가 필요한 활동은 sea:true 인 곳에서만 계산한다.
-import { OLD, oldOf } from './oldmap.js?v=20261227001111';
+import { OLD, oldOf } from './oldmap.js?v=20261227014412';
 // 새 장소(w…)와 합친 옛 장소(12-26, tools/old_merge.py): 목록에서는 빼고, 이름·규정·제한 안내만 새 장소 화면이 가져다 씀
 const OLDP = Object.create(null); let gotSpots; const spotsP = new Promise(r => { gotSpots = r; });
 export const newOf = id => OLD[id] || OLD[ALIAS[id]] || '';
@@ -56,7 +56,7 @@ export function placeById(id) {
   if (hit || OLDP[id] || OLDP[ALIAS[id]]) return hit || OLDP[id] || OLDP[ALIAS[id]];
   // 새 지도 장소(w…): 지도에서 연 적이 있으면 그 자료로(새로고침·뒤로 가기에도 자세히 보기가 열리게, 12-20)
   // 새 지도 장소는 사진도 다시 넣기(새로고침해도 자세히 보기에 사진, 12-20)
-  if (/^w[0-9a-f]{8}/.test(id || '')) { try { const w = JSON.parse(sessionStorage.getItem(`ac:wp:${id}`) || 'null'); if (w) { PLACES.push(w); try { const ph = JSON.parse(sessionStorage.getItem(`ac:wpm:${id}`) || 'null'); if (ph?.length) import('./ui/placemedia.js?v=20261227001111').then(m => m.addMedia(id, ph)).catch(() => {}); } catch { /* */ } return w; } } catch { /* */ } }
+  if (/^w[0-9a-f]{8}/.test(id || '')) { try { const w = JSON.parse(sessionStorage.getItem(`ac:wp:${id}`) || 'null'); if (w) { PLACES.push(w); try { const ph = JSON.parse(sessionStorage.getItem(`ac:wpm:${id}`) || 'null'); if (ph?.length) import('./ui/placemedia.js?v=20261227014412').then(m => m.addMedia(id, ph)).catch(() => {}); } catch { /* */ } return w; } } catch { /* */ } }
   return null;
 }
 // 새 지도 장소를 예전 장소 목록에 넣기(예전 카드·자세히 보기 화면을 그대로 쓰려고)

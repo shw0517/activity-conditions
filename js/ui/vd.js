@@ -1,10 +1,10 @@
-import { cap } from './placemedia.js?v=20261227001111';
+import { cap } from './placemedia.js?v=20261227014412';
 // 장소 화면의 판정 자리(12-24 대표 확정: 시안 1 '판정이 주인공' + 판정 항목 쫘르륵 + 공휴일 + 문 닫기까지 남은 시간 + 옷차림)
 // 큰 사진 위 판정 → 왜 GO인가요(항목마다 값·기준·통과) → 몇 시에 갈까요 → 다른 날은 어떤가요. 판정 계산은 여기서 하지 않음(world_judge.js·engine 결과를 보여 주기만)
-import { esc, ic, goWord, showLv, fmtIt, limText, creditIn } from './a7.js?v=20261227001111';
-import { local } from '../engine/engine.js?v=20261227001111';
-import { loadT, noteFor } from './taste.js?v=20261227001111';
-import { whySay, unusedOf } from './why.js?v=20261227001111';
+import { esc, ic, goWord, showLv, fmtIt, limText, creditIn } from './a7.js?v=20261227014412';
+import { local } from '../engine/engine.js?v=20261227014412';
+import { loadT, noteFor } from './taste.js?v=20261227014412';
+import { whySay, unusedOf } from './why.js?v=20261227014412';
 const p2 = n => String(n).padStart(2, '0'), WD = '일월화수목금토';
 export const key10 = k => String(k).split('-').map(p2).join('-');
 const COL = ['go', 'go', 'cau', 'nog'], STI = ['check', 'check', 'warning', 'x'];
@@ -12,7 +12,7 @@ const num = v => (Math.abs(v) >= 10 ? Math.round(v) : Math.round(v * 10) / 10);
 
 /* ---------- 공휴일 ---------- */
 const _hol = new Map();
-export const loadHol = cc => { if (!/^[A-Z]{2}$/.test(cc || '')) return Promise.resolve({}); if (!_hol.has(cc)) _hol.set(cc, fetch(`/data/world/hol/${cc}.json?v=20261227001111`).then(r => (r.ok ? r.json() : {})).catch(() => ({}))); return _hol.get(cc); };
+export const loadHol = cc => { if (!/^[A-Z]{2}$/.test(cc || '')) return Promise.resolve({}); if (!_hol.has(cc)) _hol.set(cc, fetch(`/data/world/hol/${cc}.json?v=20261227014412`).then(r => (r.ok ? r.json() : {})).catch(() => ({}))); return _hol.get(cc); };
 const LI = { ko: 0, en: 1, ja: 2, zh: 3, es: 4 };
 export function holOf(H, key) { const r = H?.[key10(key)]; return r ? { name: r[LI[window.__lang || 'ko'] ?? 0] || '' } : null; }
 const cname = cc => { try { if (cc === 'KR' && (window.__lang || 'ko') === 'ko') return '한국'; return new Intl.DisplayNames([window.__lang || 'ko'], { type: 'region' }).of(cc).replace(/\s*[(（].*$/, ''); } catch { return ''; } };
@@ -60,6 +60,7 @@ const noteLi = (icon, k, v, warn = '') => `<li class="nt${warn ? ' w' : ''}"><i 
 /* 오늘 문 닫는 시각이 지났는지(12-26 뮤즈 6차: '오늘은 GO'와 '오늘 운영 종료'가 같이 나오던 것 → 내일 판정부터) */
 /* 12-26: 밤에 여는 실내(카니발 매직 17:00~23:30)는 낮 예보 칸이 다 지나도 아직 갈 수 있음 */
 export const openYet = (prac, key, offset, pracDay, now = Date.now()) => { try { const L = local(now, offset); if (key10(key) !== `${L.y}-${p2(L.m)}-${p2(L.d)}`) return false; let o = hoursToday(prac, key, pracDay); if (!o) { const m = /^(?:매일\s*)?(\d{1,2}:\d\d)\s*[–~\-]\s*(\d{1,2}:\d\d)/.exec(String(prac?.h || '').trim()); if (!m) return false; o = { a: mins(m[1]), b: mins(m[2]) }; if (o.b <= o.a) o.b += 1440; } return !o.all && o.b - 60 > L.h * 60 + new Date(now + offset * 1000).getUTCMinutes(); } catch { return false; } };
+export const nightPlace = (prac, key, pracDay) => { try { const o = hoursToday(prac, key, pracDay); return !!o && !o.all && o.a >= 900; } catch { return false; } };   // 12-27: 야시장·밤 공연처럼 오후 3시 뒤에 여는 바깥 장소도 문 닫기 전까지는 오늘 판정
 export const doneToday = (prac, key, offset, pracDay, now = Date.now()) => { try { const L = local(now, offset); if (key10(key) !== `${L.y}-${p2(L.m)}-${p2(L.d)}`) return false; const o = hoursToday(prac, key, pracDay); return !!(o && !o.all && o.b > o.a && L.h * 60 + new Date(now + offset * 1000).getUTCMinutes() >= o.b); } catch { return false; } };
 
 /* 확인할 것(판정은 안 바뀜): 운영 시간 · 남은 시간 · 공휴일 · 시즌 · 옷차림 */

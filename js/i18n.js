@@ -33,7 +33,7 @@
   const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const compile = ([ko, t]) => {
     const parts = ko.split(/\{(\d+)\}/), order = []; let re = '^';
-    parts.forEach((s, k) => { if (k % 2) { re += '([\\s\\S]*?)'; order.push(+s); } else re += esc(s); });   // 빈 값도 허용({0}{1} 처럼 붙은 자리)
+    parts.forEach((s, k) => { if (k % 2) { re += /^시(?![가-힣]*[장내청])/.test(parts[k + 1] || '') ? '([\\s\\S]*?\\d|)' : '([\\s\\S]*?)'; order.push(+s); }   /* 12-27 '{0}시'가 '호찌민시'에 맞아 'Ho Chi Minh City:00'이 되던 것 */ else re += esc(s); });   // 빈 값도 허용({0}{1} 처럼 붙은 자리)
     return { re: new RegExp(re + '$'), order, t, mon: new Set([...ko.matchAll(/\{(\d+)\}월/g)].map(m => +m[1])) };
   };
   // 12-22 뮤즈 검수 '22 de 12': 영어·스페인어는 'n월' 자리의 숫자를 달 이름으로
