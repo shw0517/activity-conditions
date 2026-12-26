@@ -51,13 +51,24 @@ export const elevOf = async place => {
   return elevAt(place.lat, place.lon);
 };
 
+// 12-27: 목록이 한꺼번에 부르는 여러 곳을 6곳씩 묶어 한 번에(요청 24번 → 4번). 한 곳뿐이거나 묶음 답이 이상하면 예전처럼 한 곳씩. 한국은 기상청을 기다릴 수 있어 따로 묶음
+let MQ = null; const KRQ = q => q.lat > 32.8 && q.lat < 38.8 && q.lon > 124 && q.lon < 132;
+const many = s => { if (typeof document === 'undefined') return getJSON(`${API}?${s}`); return new Promise((ok, no) => { if (!MQ) { MQ = []; setTimeout(flush, 16); } const p = new URLSearchParams(s); MQ.push({ s, lat: +p.get('lat'), lon: +p.get('lon'), m: ['lat', 'lon', 'elev', 'sea'].map(k => p.get(k) || '').join(','), ok, no }); }); };
+function flush() {
+  const L = MQ, one = q => getJSON(`${API}?${q.s}`).then(q.ok, q.no); MQ = null;
+  for (const G of [L.filter(KRQ), L.filter(q => !KRQ(q))]) for (let i = 0; i < G.length; i += 6) {
+    const g = G.slice(i, i + 6); if (g.length === 1) { one(g[0]); continue; }
+    getJSON(`${API}?m=${g.map(q => q.m).join(';')}`).then(r => { if (!Array.isArray(r) || r.length !== g.length) return g.forEach(one);
+      g.forEach((q, k) => { const w = r[k]; if (w?.times) q.ok(w); else if (w?.error === 'outside') { const e = new Error('자료를 못 받음 (404)'); e.status = 404; e.code = 'outside'; q.no(e); } else one(q); }); }, e => (e.code === 'offline' ? g.forEach(q => q.no(e)) : g.forEach(one)));
+  }
+}
 async function weather(place) {
   if (!place.custom && !place.world) {   // 새 지도 장소(world)는 등록 번호가 없어서 바로 좌표로(전엔 번호로 한 번 묻고 404 뒤 다시 물어 0.5초 더 걸림, 12-21)
     try { return await getJSON(`${API}?id=${encodeURIComponent(place.id)}`); } catch (e) { if (e.status !== 404) throw e; }
   }
   const elev = place.elev !== undefined ? place.elev : await elevOf(place);   // 고도는 산 기온 보정에 필요(빼지 않음). 12-21 저녁: 기다리는 한도만 2.5→1.2초
   const q = `lat=${place.lat.toFixed(4)}&lon=${place.lon.toFixed(4)}${elev != null ? `&elev=${Math.round(elev)}` : ''}${place.sea === true || (place.world && place.sea !== false) ? '&sea=1' : ''}`;
-  return getJSON(`${API}?${q}`);
+  return many(q);
 }
 
 // 시간대 이름을 모르는 지점(가까운 등록 장소가 없음): 서버가 경도로 어림한 차이를 'UTC+9' 처럼 적는다

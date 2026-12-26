@@ -12,4 +12,10 @@ if sys.argv[1] == "get":
 else:
     L = sorted(glob.glob(os.path.join(D, "out", "**", "*.json"), recursive=True), key=lambda p: (p.endswith("out/all.json"), p))   # all.json 의 표시(kr)는 맨 끝에
     for p in L: store().put("pre/" + os.path.relpath(p, os.path.join(D, "out")), path=p, ctype="application/json", cache="public, max-age=600")
-    print("한국 판정 올림", len(L), "개")
+    K = sorted(glob.glob(os.path.join(D, "kma", "*")))   # 기상청 칸 묶음: .bin 먼저, 차례표(.json)는 나중. 사흘 지난 발표는 지움
+    for p in K: store().put("kma/" + os.path.basename(p), path=p, ctype="application/octet-stream" if p.endswith(".bin") else "application/json", cache="public, max-age=600")
+    if K:
+        old = time.gmtime(time.time() + 9 * 3600 - 3 * 86400)
+        for h in ("02", "05", "08", "11", "14", "17", "20", "23"):
+            for x in ("bin", "json"): store().delete(f"kma/{time.strftime('%Y%m%d', old)}{h}00.{x}")
+    print("한국 판정 올림", len(L), "개 · 기상청 묶음", len(K))

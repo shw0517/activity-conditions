@@ -3641,7 +3641,7 @@ html:not(.js) .pre-js, html:not(.js) .pre-skel, html.js .pre-nojs { display: non
 @media (max-width: 759px) { .h2-pin .h2-lab { left: 22px; top: 50%; transform: translateY(-50%); } }
 /* --- 7안 자세히 보기 --- */
 #d.a7root, .a7root { display: contents; }
-.a7d { --barh: 57px; }
+.a7d { --barh: calc(var(--bar-h, 56px) + env(safe-area-inset-top)); }
 .a7d .page { padding: 0 16px; }
 .a7d .a7s { padding: 28px 0; border-top: 1px solid var(--line-strong); scroll-margin-top: 112px; }
 .a7d [data-jump], .a7d #arcam, .a7d #travel, .a7d #gear { scroll-margin-top: 112px; }
@@ -3653,7 +3653,7 @@ html:not(.js) .pre-js, html:not(.js) .pre-skel, html.js .pre-nojs { display: non
 .a7d .d-intro a, .a7d .to-ar { color: var(--fg); font-weight: 700; text-decoration:none;text-underline-offset: 3px; cursor: pointer; white-space: nowrap; }
 .a7d .ph-under + .credit-row { margin-bottom: 4px; }
 /* 바로가기 띠 */
-.a7d .jump { position: sticky; top: var(--barh); z-index: 9; background: var(--bg); border-bottom: 1px solid var(--line-strong); margin: 12px -16px 0; }
+.a7d .jump { position: sticky; top: var(--barh); z-index: 9; background: var(--bg); box-shadow: 0 -8px 0 var(--bg); /* 12-27: 위 막대와의 틈으로 지나간 글자가 비치던 것 */ border-bottom: 1px solid var(--line-strong); margin: 12px -16px 0; }
 .a7d .jump .in { display: flex; align-items: center; gap: 2px; height: 48px; padding: 0 12px; overflow-x: auto; scrollbar-width: none; }
 .a7d .jump .in::-webkit-scrollbar { display: none; }
 .a7d .jump a { flex: none; display: inline-flex; align-items: center; height: 30px; padding: 0 10px; border-radius: 999px; font-size: 13px; font-weight: 600; color: var(--fg-3); text-decoration: none; white-space: nowrap; cursor: pointer; }

@@ -13,15 +13,23 @@ globalThis.window = globalThis; globalThis.localStorage = { getItem: () => null,
 globalThis.CustomEvent ||= class { constructor(t, o) { this.type = t; this.detail = o?.detail; } };
 vm.runInThisContext(fs.readFileSync(path.join(SITE, 'vendor/astronomy.browser.min.js'), 'utf8'));
 const AT = new AsyncLocalStorage(), now0 = Date.now.bind(Date); Date.now = () => AT.getStore() ?? now0();
-const real = globalThis.fetch; let api = 0, bad = 0;
+const real = globalThis.fetch; let api = 0, bad = 0, wxFn = null, grid = null; const KM = new Map();
+// 12-27: 사이트 함수(하루 10만 번 한도)를 부르지 않고 같은 코드(functions/api/wx.js)를 여기서 직접 돌림. 저장소(R2)는 읽기만. 기상청 값은 KM 에 모아 kma/<발표>.json·.bin 으로 올려 손님 화면이 씀. 열쇠가 없거나 저장소가 안 되면 예전처럼 사이트에 물음
 const rd = p => (fs.existsSync(p) ? fs.readFileSync(p) : null), J = p => { const b = rd(p); return b ? JSON.parse(b) : null; };
 globalThis.fetch = async (u, o) => {
   u = String(u);
   if (u.startsWith('/data/')) { const b = rd(path.join(SITE, decodeURIComponent(u.split('?')[0]))); return b ? new Response(b) : new Response('', { status: 404 }); }
+  if (wxFn && u.startsWith('/api/wx')) { api++; const w = []; const r = await wxFn({ request: new Request('https://local' + u), env: { GRID: grid, DATA_GO_KR_KEY: EV.DATA_GO_KR_KEY }, waitUntil: p => w.push(p) }); await Promise.all(w); if (!r.ok && r.status !== 404) bad++; return r; }
   if (u.startsWith('/api/wx')) for (let k = 0; ; k++) { api++; try { const r = await real(HOST + u, { headers: { 'user-agent': 'gonogo-pre/2' }, signal: AbortSignal.timeout(20000) }); if (r.ok || k >= 2) { if (!r.ok) bad++; return r; } } catch (e) { if (k >= 2) { bad++; throw e; } } await new Promise(z => setTimeout(z, 1500 * (k + 1))); }
   if (u.startsWith('/')) return new Response('', { status: 404 });
   return real(u, o);
 };
+const EV = process.env; if (EV.R2_ACCESS_KEY_ID && EV.DATA_GO_KR_KEY && EV.PRE_HTTP !== '1') try {
+  const { r2grid } = await import('./r2get.mjs'), g = r2grid({ account: EV.R2_ACCOUNT_ID, id: EV.R2_ACCESS_KEY_ID, key: EV.R2_SECRET_ACCESS_KEY, bucket: EV.R2_BUCKET || 'gonogo-grid', fetchFn: real });
+  if (!(await (await g.get('grid/latest.json'))?.json())?.run) throw new Error('격자 가리킴이 없음');
+  globalThis.caches = { default: { match: async k => (KM.has(String(k)) ? new Response(KM.get(String(k))) : undefined), put: async (k, r) => { if (String(k).includes('/kma/')) KM.set(String(k), await r.text()); } } };
+  wxFn = (await import(pathToFileURL(path.join(SITE, 'functions/api/wx.js')).href)).onRequestGet; grid = g; console.log('직접 계산(사이트를 부르지 않음)');
+} catch (e) { wxFn = null; console.log('직접 계산 안 됨 → 사이트에 물음:', e.message); }
 const { judgePlace } = await import(pathToFileURL(path.join(SITE, 'js/ui/world_judge.js')).href);
 const { baseTime } = await import(pathToFileURL(path.join(SITE, 'functions/_kma.js')).href), B = baseTime(), BASE = B.date + B.time;
 const X = J(path.join(SITE, 'data/nh/idx.json')), H0 = Math.floor(now0() / 36e5), all = J(path.join(IN, 'all.json'));
@@ -54,4 +62,6 @@ const W = J(path.join(SITE, 'data/nh/win.json')), kw = Object.entries(W.win).fil
 const one = async (id, w, d) => { const r = await judgePlace({ id, ...w, zn: w.c }, d, w.zid); return r && !r.shut && (r.season || !r.nodata) && (r.level || r.season || r.kind === 'indoor') ? { season: r.season, kind: r.kind === 'indoor' ? 'indoor' : undefined, level: r.level, text: r.text, say: r.say, why: r.why, facts: r.facts, clim: r.clim, split: r.split } : null; };
 const wf = [[0, 'win.json', J(path.join(IN, 'win.json'))]]; for (let k = 0; k < 14; k++) { const n = `h/win-${(H0 + k) % 48}.json`, f = J(path.join(IN, n)); if (f?.hour === H0 + k) wf.push([k, n, f]); }
 for (const [k, n, f] of wf) { if (!f) continue; await Promise.all(kw.map(async ([id, w]) => { for (const [q, d] of Object.keys(f.d).entries()) { if (k && q > 1) { const z = wf[0][2]?.d[d]?.[id]; if (z) f.d[d][id] = z; continue; } try { const o = await (k ? AT.run((H0 + k) * 36e5 + 1000, () => one(id, w, d)) : one(id, w, d)); if (o) f.d[d][id] = o; else delete f.d[d][id]; } catch { /* 그대로 둠 */ } } })); w1(n, f); }
+if (wxFn) { const x = {}, B = []; let at = 0; for (const [k, t] of KM) { const m = k.match(/\/kma\/(\d+)\/(\d+)\/(\d+)$/); if (!m || m[1] !== BASE) continue; const b = Buffer.from(t); x[`${m[2]}_${m[3]}`] = [at, b.length]; B.push(b); at += b.length; }
+  if (B.length > 50) { const d = path.join(DIR, 'kma'); fs.mkdirSync(d, { recursive: true }); fs.writeFileSync(path.join(d, `${BASE}.bin`), Buffer.concat(B)); fs.writeFileSync(path.join(d, `${BASE}.json`), JSON.stringify(x)); } console.log('기상청 칸', B.length, Math.round(at / 1024) + 'KB', '· 저장소 읽기', grid.n); }
 console.log('한국 다시 판정', L.length, '곳 · 시각', F.length, '개 · 달라진 글자', diff, '· 받음', api, '실패', bad, '· 창문', kw.length, '·', mark, Math.round((now0() - t0) / 1000) + '초');
