@@ -3,16 +3,16 @@
    - 조각 k: p 장소{id,h,d,fx} · dm 지도 · h 제목 · t 글 · tb 표{c} · ck 챙길 것{it} · mo 돈 계산{n,rows} · fl 비행기와 숙소{rows} · im 사진{key} · hr 줄
    - 두 가지로 봄: 틀에 맞춰(위에서 아래로) / 자유 배치(PC 에서 끌어다 놓기, 조각마다 x·y·w). 내용은 같은 것이라 바꿔도 안 사라짐
    - 판정은 nh.js 의 PV(그날, 그 장소). 자동 배치: 판정이 좋은 날에, 가까운 곳끼리 */
-import * as TR from './trips.js?v=20261226152432';
-import { evalCell, show, num, colName } from './tp_calc.js?v=20261226152432';
-import { placePrac } from '../engine/wpack.js?v=20261226152432';
-import { shutOn } from '../engine/shut.js?v=20261226152432';
-import { drawQr } from './a7.js?v=20261226152432';
-import * as OC from './tp_ocr.js?v=20261226152432';
-import { PK, isU, pinSheet, cleanU } from './tp_pin.js?v=20261226152432';
-import * as OF from './tp_off.js?v=20261226152432';
-import { stack, near as nearPts } from './tapstack.js?v=20261226152432';
-import { sunTimes } from '../engine/astro.js?v=20261226152432';
+import * as TR from './trips.js?v=20261226163255';
+import { evalCell, show, num, colName } from './tp_calc.js?v=20261226163255';
+import { placePrac } from '../engine/wpack.js?v=20261226163255';
+import { shutOn } from '../engine/shut.js?v=20261226163255';
+import { drawQr } from './a7.js?v=20261226163255';
+import * as OC from './tp_ocr.js?v=20261226163255';
+import { PK, isU, pinSheet, cleanU } from './tp_pin.js?v=20261226163255';
+import * as OF from './tp_off.js?v=20261226163255';
+import { stack, near as nearPts } from './tapstack.js?v=20261226163255';
+import { sunTimes } from '../engine/astro.js?v=20261226163255';
 
 let A, E, I, t = null, dy = 0, MAPS = [], V = new Map(), snap = '';
 const $ = (s, r = A.ROOT) => r.querySelector(s), $$ = (s, r = A.ROOT) => [...r.querySelectorAll(s)];
