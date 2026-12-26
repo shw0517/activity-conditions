@@ -2,7 +2,7 @@
    - 묶음과 대표 사진은 data/nh/ex.json(tools/ex_build.py, 눈으로 보고 고른 곳만).
    - 판정은 미리 해 둔 7일 판정(pre)으로 세고, 화면에 보이는 줄은 그 자리에서 다시 판정해 장소 화면과 맞춤.
    - 주소: #/acts/<묶음>[/all] · #/acts/nation[/<대륙>] · #/acts/c-JP[/<취향>|/all] · #/acts/pick[/2~8] · #/acts/me[/all] · #/acts/edit · #/acts/t-<공유> */
-import * as T from './taste.js?v=20261227045028';
+import * as T from './taste.js?v=20261227051447';
 const OV = new Map(), FIX = new Set();   // OV: 그 자리에서 다시 본 판정, FIX: 다 다시 본 묶음+날
 let C, B = null, run0 = 0;   // C: nh.js 부품, B: 자료
 const F = { s: 'best', ct: '', cc: '', zid: '', a: '', go: 0 }, FQ0 = { ...F }; let fk = '', here = null;
@@ -123,8 +123,7 @@ function tasteTab() {
   C.ROOT().innerHTML = `<div class="bq"><div class="in">${tabs(0)}<a class="nr" href="#/acts/${t ? 'me' : 'pick'}"><span class="t3">${pics.map(i => `<img src="${C.E(C.thumb(B.E.u[i], 250))}" alt="">`).join('')}</span><span class="nt3">${t ? `<b data-noi18n>${C.E(T.nickOf(t, lang()))}</b><small>내 취향에 맞는 곳 보기</small>` : '<b>여행 성향 테스트</b><small>여덟 장면에 답하면 어울리는 곳을 찾아 드립니다</small>'}</span>${C.I('caret-right')}</a>
     <section class="es"><h2>${my.length ? '내 취향' : rate(one[0]) ? `${dn(B.days[B.k] || C.D())} 떠나기 좋은 곳` : '오늘의 여행지'}</h2>${first.length > 1 ? `<div class="stk">${gcd(first[0], 'w')}<div class="gr${first.length === 2 ? ' n1' : ' n2'}">${first.slice(1).map(k => gcd(k)).join('')}</div></div>` : gcd(first[0], 'w')}</section>
     <section class="es"><h2>${my.length ? '다른 풍경' : '오래 남을 풍경'}</h2><div class="gr${rest.length === 4 ? ' n4' : ''}">${rest.map(k => gcd(k)).join('')}</div></section>
-    <section class="es"><h2>소중한 사람과 함께</h2><div class="gr n2">${gcd('parents')}${gcd('kids')}</div></section>
-    <section class="es"><h2>비가 와도, 가볍게 떠나도</h2><div class="gr n2">${gcd('indoor')}${gcd('free')}</div>${inMo(G.winter) ? `<div class="gap"></div>${gcd('winter', 'w')}` : ''}</section><div class="sp"></div></div></div>`;
+    ${[['눌러 보고 싶어지는 곳', ['thrill', 'alien', 'photo', 'nightgo']], ['몸이 편한 여행', ['lazy', 'stay', 'wheels', 'indoor']], ['누구와 가도 좋은 여행', ['parents', 'kids', 'combo', 'free']], ['이 계절에만 되는 이야기', ['winter', 'warm']]].map(([h, K]) => { const L = K.filter(k => G[k] && inMo(G[k])); return !L.length ? '' : `<section class="es"><h2>${h}</h2><div class="gr${L.length === 4 ? ' n4' : L.length < 3 ? ' n2' : ''}">${L.map(k => gcd(k)).join('')}</div></section>`; }).join('')}<div class="sp"></div></div></div>`;
   wire(C.ROOT());
 }
 

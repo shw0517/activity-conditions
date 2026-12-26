@@ -56,10 +56,13 @@ const dark = () => { const t = document.documentElement.dataset.theme; return t 
 
 /* 배낭 단추를 누르면: 우선 배낭에 담고, 갈 여행을 고르는 판 */
 export async function openPicker(p) {
-  await Promise.all(tpCss()); const pid = p.id; document.querySelector('.nhov')?.remove(); if (!packed(pid)) toBag(p); else keepName(p);
+  await Promise.all(tpCss()); const pid = p.id; document.querySelector('.nhov')?.remove(); const new9 = !packed(pid); if (new9) toBag(p); else keepName(p); let CO = null, cm = null;
   const el = document.createElement('div'); el.className = `nhov nh tpk${dark() ? ' dk' : ''}`; let mk = false;
   const it = (k, i, n, d, on) => `<button type="button" class="ro" data-go="${esc(k)}" aria-pressed="${on}"><span class="t">${i}</span><span><b${k[0] === 't' ? ' data-noi18n' : ''}>${esc(n)}</b><small>${esc(d)}</small></span><span class="ck${on ? ' on' : ''}">${on ? ic('check') : ''}</span></button>`;
+  /* 12-27 대표: 가방을 누르면 추천만 뜨고, 싫으면 건너뜀. 처음 담을 때만 */
+  const recs = () => { el.innerHTML = `<div class="sheet" role="dialog" aria-modal="true" aria-label="같이 가기 좋은 곳"><h3>배낭에 담았습니다</h3><p class="sub">같이 가기 좋은 곳도 골라 보십시오. 날씨 좋은 날에 맞춰 일정을 짜 드립니다</p>${cm.rowsHtml(CO)}<button type="button" class="bt wd skp" data-close>건너뛰기</button><button type="button" class="lk rm" data-all>담을 여행 고르기</button></div>`; cm.wireRows(el, p, CO, { photo: p.photo9 }); };
   const draw = () => {
+    if (CO) return recs();
     const l = read(), b = inBag(pid), T = l.filter(t => t.ids.includes(pid));
     el.innerHTML = `<div class="sheet" role="dialog" aria-modal="true" aria-label="배낭에 담기"><h3>${b ? '배낭에 담았습니다' : T.length ? '여행에 담았습니다' : '배낭에서 뺐습니다'}</h3><p class="sub">${b || T.length ? '갈 여행을 고르면 그 여행으로 들어갑니다. 고르지 않으면 배낭에 남습니다.' : '다시 담으려면 아래에서 고르십시오.'}</p>
       <div class="rol">${it('bag', ic('suitcase-rolling'), '배낭에 두기', '나중에 나누기', b)}${l.map(t => it(t.id, ic('map-trifold'), t.name, `${dates(t)} · ${t.ids.length}곳`, t.ids.includes(pid))).join('')}
@@ -70,7 +73,7 @@ export async function openPicker(p) {
   const end = () => { paintLine(pid); paintBag(pid); };
   el.onclick = e => {
     if (e.target === el || e.target.closest('[data-close]')) return close(); const b = e.target.closest('button'); if (!b) return;
-    if ('mk' in b.dataset) { mk = true; return draw(); }
+    if ('all' in b.dataset) { CO = null; return draw(); } if ('mk' in b.dataset) { mk = true; return draw(); }
     if ('rm' in b.dataset) { outBag(pid); removeEverywhere(pid); draw(); return end(); }
     const k = b.dataset.go; if (!k) return;
     if (k === 'bag') { inBag(pid) ? outBag(pid) : toBag(p); } else if (tripsOf(pid).some(t => t.id === k)) { removeFrom(k, pid); if (!packed(pid)) toBag(p); } else { addTo(k, pid); outBag(pid); }
@@ -78,6 +81,7 @@ export async function openPicker(p) {
   };
   el.onsubmit = e => { e.preventDefault(); const n = e.target.n.value.trim(); if (!n) return; create(n, '', '', pid); outBag(pid); mk = false; draw(); end(); };
   const close = () => { el.remove(); removeEventListener('keydown', onKey, true); removeEventListener('hashchange', close); }, onKey = e => { if (e.key === 'Escape') { e.stopPropagation(); close(); } };
+  if (new9 && p.zid) try { cm = await import('./course.js?v=20261227051447'); const L = await Promise.race([cm.courses(p), new Promise(r => setTimeout(r, 1500, []))]); if (L.length) CO = L; } catch { /* 추천 없이 */ }
   addEventListener('hashchange', close); addEventListener('keydown', onKey, true); draw(); document.body.append(el); end();
 }
 export const paintBag = pid => document.querySelectorAll(`[data-bag="${CSS.escape(pid)}"]`).forEach(b => { const on = packed(pid); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', bagT(on)); b.title = bagT(on); });
