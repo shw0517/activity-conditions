@@ -125,7 +125,7 @@ jobs:
       - name: 한국 다시 판정(기상청 발표마다)
         if: always() && steps.build.outcome == 'success'
         continue-on-error: true
-        timeout-minutes: 12
+        timeout-minutes: 30
         env:
           TZ: Asia/Seoul
           PRE_CON: '8'

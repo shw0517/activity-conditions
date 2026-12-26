@@ -16,7 +16,7 @@ export async function onRequestGet({ request, env }) {
   const mineOnly = q.get('mine') === '1';
   if (!places.length && !ids.length && !mineOnly && !BOARDS.includes(board)) return bad('board');
   const lang = (q.get('lang') || '').slice(0, 5);
-  const me = await userOf(request, env);
+  let me = null; try { me = await userOf(request, env); } catch { /* 데이터베이스가 막힘: 아래에서 알림 */ }
   if (mineOnly && !me && !ids.length) return json({ posts: [], acts: null });
   const run = async v2 => {
     const cols = v2 ? `${COLS}, p.act, p.uid, p.board` : `${COLS}, p.board`;
@@ -38,7 +38,7 @@ export async function onRequestGet({ request, env }) {
     return { posts: results.map(({ uid, ...p }) => ({ ...p, verified: !!p.verified, hasPw: !!p.hasPw, mine: !!(me && uid && uid === me.id) })), acts };
   };
   try { return json(await run(true)); }
-  catch { return json(await run(false)); }
+  catch { try { return json(await run(false)); } catch { return json({ posts: [], acts: null, off: true }); } }   // off: 데이터베이스가 잠시 막힘(12-26 하루 읽기 한도) → 화면이 '지금 불러오지 못했습니다'로
 }
 
 // 글쓰기: 본문만 필수. 공지는 운영자만. 로그인했으면 계정 닉네임으로(비밀번호 없이 지우기 가능).

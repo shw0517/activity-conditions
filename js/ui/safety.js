@@ -1,13 +1,13 @@
 // 안전 묶음(12-09): 긴급번호 · 작은 지도(장소 + 챔버·응급실·대피소…) · 시설 목록(주소·전화·길찾기·출처).
 // 자료: data/safety/p/<id>.json (tools/safety/build.py). 시설은 OpenStreetMap(© 기여자, ODbL) + 사람이 조사한 감압챔버.
 // 거리는 직선. 이동 시간은 출처가 있을 때만(손으로 넣은 지역 자료).
-import { navMenu } from './pointmeta.js?v=20261226134927';
-import { passportLine, passport, isoOfPlace } from './advisory.js?v=20261226134927';
-import { mountMini } from './map.js?v=20261226134927';
+import { navMenu } from './pointmeta.js?v=20261226152432';
+import { passportLine, passport, isoOfPlace } from './advisory.js?v=20261226152432';
+import { mountMini } from './map.js?v=20261226152432';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const icon = n => `<i class="ph ph-${n}" aria-hidden="true"></i>`;
-const BUILD = '20261226134927';   // tools/stamp.py 가 바꾼다
+const BUILD = '20261226152432';   // tools/stamp.py 가 바꾼다
 const ver = () => BUILD;
 
 export const SF_T = {
@@ -76,6 +76,7 @@ const telHref = n => String(n).split(/[;,/]/)[0].replace(/[^0-9+]/g, '');
 const tel = n => `<a class="tel${String(n).split(';')[0].trim().length > 11 ? ' long' : ''}" href="tel:${esc(telHref(n))}">${icon('phone')}${esc(String(n).split(';')[0].trim())}</a>`;
 /* 외국어 화면에서 사전에 없는 한국어 지명은 안 보임(12-26) */
 const cityOf = c => { if (!c || !window.__lang || window.__lang === 'ko') return c || ''; const t = window.__tr?.(c, false) || c; return /[가-힣]/.test(t) ? '' : t; };
+const noKo = s => (!window.__lang || window.__lang === 'ko' ? s || '' : (s || '').replace(/\s*[(（][^()（）]*[가-힣][^()（）]*[)）]/g, '').trim());   // 다른 언어 화면에서 이름 속 한글 괄호 빼기
 const fname = f => (window.__lang === 'ko' || !window.__lang ? f.k || (/[가-힣]/.test(f.n || '') && f.n) || f.e || f.n : (f.e || f.n || '').replace(/\s*[(（][^()（）]*[가-힣][^()（）]*[)）]/g, '').trim() || f.e || f.n) || SF_T[f.t].n;
 const srcLink = (u, label = '출처') => (u ? `<a class="sf-src" href="${esc(u)}" target="_blank" rel="noopener">${label}</a>` : '');
 const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
@@ -93,7 +94,7 @@ const PHONE = /\+?\d[\d\s\-().]{5,}\d/;
 const noteParts = t => String(t || '').split(' · ').map(x => x.trim()).filter(x => x && !(/확인 (필요|필수)$/.test(x) && x.length < 18));
 const isLatin = x => !/[^\u0000-ɏḀ-ỿ\s\d.,'’()\-/#&+:;]/.test(x || '');
 function facRow(f, no, a) {
-  const T = SF_T[f.t], nm = fname(f), loc = f.n && f.n !== nm && !((!window.__lang || window.__lang === 'ko') && /[가-힣]/.test(f.n)) ? f.n : '';
+  const T = SF_T[f.t], nm = fname(f), fn = noKo(f.n), loc = fn && fn !== nm && !/[가-힣]/.test(fn) ? fn : '';
   const tags = [], extraTel = [], notes = [];
   if (f.t === 'ch') {
     const st = ST[f.status]; if (st) tags.push(`<b class="st ${st[1]}">${st[0]}</b>`);
@@ -121,7 +122,7 @@ function facRow(f, no, a) {
   } else if (f.big && (f.t === 'er' || f.t === 'hos')) tags.unshift(`<b class="st ok">큰 병원 · ${esc(f.big)}</b>`);
   else if (f.t !== 'ch') { if (f.kind) tags.push(`<b class="st ok">${esc(f.kind)}</b>`); if (f.telNote) tags.push(esc(f.telNote)); if (f.hours) tags.push(esc(f.hours)); }
   if (f.t !== 'ch' && f.conf) notes.push(...noteParts(f.conf).map(esc));   // 사람이 넣은 병원의 위치 기준 메모
-  const note = notes.join(' · ');
+  const nlen = notes.join(' · ').length, note = notes.map(x => `<span>${x}</span>`).join(' · ');   // 조각마다 나눠야 다른 언어에서 번역이 붙음
   const src = f.src?.length ? (f.src || []).filter(u => !/exa\.ai|\/\/(www\.)?google\./.test(u)).map((u, i) => srcLink(u, host(u) || `출처 ${i + 1}`)).join('') : srcLink(f.osm, 'OpenStreetMap');
   const koUI = !window.__lang || window.__lang === 'ko', hangul = x => /[가-힣]/.test(x || '');
   const addrLocal = f.addr && !isLatin(f.addr) && !(koUI && hangul(f.addr));   // 한국어 화면에서 한글 주소는 그냥 주소 줄로
@@ -135,7 +136,7 @@ function facRow(f, no, a) {
       ${f.tel ? `<div class="sf-b">${tel(f.tel)}</div>` : ''}
       ${extraTel.length ? `<div class="sf-b2">${extraTel.join('')}</div>` : ''}
       ${tags.length ? `<p class="sf-tags">${tags.join('<i>·</i>')}</p>` : ''}
-      ${note ? (note.length > 70 ? `<details class="sf-c"><summary><span>${esc(noteParts(f.conf)[0] || notes[0] || '')}</span> <u>더 보기</u></summary>${note}</details>` : `<p class="sf-c">${note}</p>`) : ''}
+      ${note ? (nlen > 70 ? `<details class="sf-c"><summary><span>${esc(noteParts(f.conf)[0] || notes[0] || '')}</span> <u>더 보기</u></summary>${note}</details>` : `<p class="sf-c">${note}</p>`) : ''}
       <p class="sf-s">${src}${f.checked ? ` <span>확인 ${esc(String(f.checked).replace(/-/g, '.'))}</span>` : ''}</p>
     </div>
     <div class="sf-act">${navMenu({ name: nm, lat: f.lat, lon: f.lon, region: a?.country })}<button type="button" class="sf-go" data-fgo="${no}" aria-label="작은 지도에서 보기" title="작은 지도에서 보기">${icon('map-trifold')}</button></div></li>`;   // 길찾기·지도는 줄 오른쪽 끝(이름이 길어 두 줄이 돼도 아래로 안 끼어들게, 12-10)
@@ -291,9 +292,9 @@ async function aroundLayer(map, p, picked) {
   const ko = () => !window.__lang || window.__lang === 'ko';
   map.on('click', 'sfa-c', ev => {
     const f = ev.features?.[0]; if (!f) return; const pr = f.properties, [lon, lat] = f.geometry.coordinates, T = SF_T[pr.t] || SF_T.hos;
-    const nm = (ko() && (pr.k || (/[가-힣]/.test(pr.n || '') && pr.n))) || pr.e || pr.n || T.n;
+    const nm = (ko() && (pr.k || (/[가-힣]/.test(pr.n || '') && pr.n))) || pr.e || noKo(pr.n) || T.n;
     const el = document.createElement('div'); el.className = 'sf-pop';
-    el.innerHTML = `<small style="--c:${T.c}"><i></i>${T.n}${pr.t === 'hos' ? ' · 응급실 확인 필요' : ''}${pr.b ? ` · 큰 병원(${esc(pr.b)})` : ''}</small><b>${esc(nm)}</b>${pr.n && pr.n !== nm ? `<span lang="" data-noi18n>${esc(pr.n)}</span>` : ''}<span class="sf-pn">이 장소에서 직선 ${kmTxt(kmBetween(p.lat, p.lon, lat, lon))}</span><div class="sf-b">${pr.tel ? tel(pr.tel) : ''}${navMenu({ name: nm, lat, lon })}</div>`;
+    el.innerHTML = `<small style="--c:${T.c}"><i></i>${T.n}${pr.t === 'hos' ? ' · 응급실 확인 필요' : ''}${pr.b ? ` · 큰 병원(${esc(pr.b)})` : ''}</small><b>${esc(nm)}</b>${noKo(pr.n) && noKo(pr.n) !== nm ? `<span lang="" data-noi18n>${esc(noKo(pr.n))}</span>` : ''}<span class="sf-pn">이 장소에서 직선 ${kmTxt(kmBetween(p.lat, p.lon, lat, lon))}</span><div class="sf-b">${pr.tel ? tel(pr.tel) : ''}${navMenu({ name: nm, lat, lon })}</div>`;
     new ML.Popup({ closeButton: true, maxWidth: '260px', className: 'h2-popup', offset: 8 }).setLngLat([lon, lat]).setDOMContent(el).addTo(map);
   });
   map.on('mouseenter', 'sfa-c', () => (map.getCanvas().style.cursor = 'pointer')); map.on('mouseleave', 'sfa-c', () => (map.getCanvas().style.cursor = ''));
@@ -333,7 +334,7 @@ export async function safetyGlobe(map, on, actIds) {
     const pop = e => {
       const f = e.features?.[0]; if (!f) return; const pr = f.properties, [lon, lat] = f.geometry.coordinates, T = SF_T[pr.k];
       const el = document.createElement('div'); el.className = 'sf-pop';
-      el.innerHTML = `<small style="--c:${T.c}"><i></i>${T.n}${pr.s ? ` · ${esc(ST[pr.s]?.[0] || pr.s)}` : ''}${pr.k === 'hos' ? ' · 응급실 확인 필요' : ''}${pr.k === 'ap' ? ' · 정기편' : ''}</small><b>${esc(pr.n)}</b>${pr.c ? `<span>${esc(pr.c)}</span>` : ''}${pr.pn ? `<span class="sf-pn">가까운 장소: ${esc(pr.pn)} · 직선 ${kmTxt(+pr.km)}</span>` : ''}<div class="sf-b">${pr.t ? tel(pr.t) : ''}${navMenu({ name: pr.n, lat, lon })}</div>`;
+      el.innerHTML = `<small style="--c:${T.c}"><i></i>${T.n}${pr.s ? ` · ${esc(ST[pr.s]?.[0] || pr.s)}` : ''}${pr.k === 'hos' ? ' · 응급실 확인 필요' : ''}${pr.k === 'ap' ? ' · 정기편' : ''}</small><b>${esc(noKo(pr.n) || pr.n)}</b>${pr.c ? `<span>${esc(pr.c)}</span>` : ''}${pr.pn ? `<span class="sf-pn">가까운 장소: ${esc(pr.pn)} · 직선 ${kmTxt(+pr.km)}</span>` : ''}<div class="sf-b">${pr.t ? tel(pr.t) : ''}${navMenu({ name: pr.n, lat, lon })}</div>`;
       // 말풍선은 늘 핀 위(확대·이동할 때 위아래좌우로 옮겨 다니지 않게). 떠 있는 동안 지도를 누르면 닫기만 한다(home.js)
       map.__sfPop?.remove();
       const pp = new window.maplibregl.Popup({ closeButton: true, maxWidth: '270px', className: 'h2-popup', offset: 14, anchor: 'bottom' }).setLngLat([lon, lat]).setDOMContent(el).addTo(map);
@@ -381,9 +382,9 @@ function globeAll(map) {
   map.on('moveend', load);
   map.__sfOpenAll = f => {
     if (!f) return; const pr = f.properties, [lon, lat] = f.geometry.coordinates, T = SF_T[pr.t] || SF_T.hos;
-    const nm = ((!window.__lang || window.__lang === 'ko') && (pr.k || (/[가-힣]/.test(pr.n || '') && pr.n))) || pr.e || pr.n || T.n;
+    const nm = ((!window.__lang || window.__lang === 'ko') && (pr.k || (/[가-힣]/.test(pr.n || '') && pr.n))) || pr.e || noKo(pr.n) || T.n;
     const el = document.createElement('div'); el.className = 'sf-pop';
-    el.innerHTML = `<small style="--c:${T.c}"><i></i>${T.n}${pr.t === 'hos' ? ' · 응급실 확인 필요' : ''}${pr.b ? ` · 큰 병원(${esc(pr.b)})` : ''}</small><b>${esc(nm)}</b>${pr.n && pr.n !== nm ? `<span lang="" data-noi18n>${esc(pr.n)}</span>` : ''}<div class="sf-b">${pr.tel ? tel(pr.tel) : ''}${navMenu({ name: nm, lat, lon })}</div>`;
+    el.innerHTML = `<small style="--c:${T.c}"><i></i>${T.n}${pr.t === 'hos' ? ' · 응급실 확인 필요' : ''}${pr.b ? ` · 큰 병원(${esc(pr.b)})` : ''}</small><b>${esc(nm)}</b>${noKo(pr.n) && noKo(pr.n) !== nm ? `<span lang="" data-noi18n>${esc(noKo(pr.n))}</span>` : ''}<div class="sf-b">${pr.tel ? tel(pr.tel) : ''}${navMenu({ name: nm, lat, lon })}</div>`;
     map.__sfPop?.remove();
     const pp = new window.maplibregl.Popup({ closeButton: true, maxWidth: '260px', className: 'h2-popup', offset: 8, anchor: 'bottom' }).setLngLat([lon, lat]).setDOMContent(el).addTo(map);
     map.__sfPop = pp; pp.on('close', () => setTimeout(() => { if (map.__sfPop === pp) map.__sfPop = null; }, 0));

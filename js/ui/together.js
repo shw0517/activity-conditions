@@ -1,9 +1,9 @@
 // '같이 만들기' 화면: 공지·업데이트(운영자) · 오류·피드백 게시판 · 제보하기(운영자에게만 감).
 // 글쓰기는 본문 하나만 필수. 닉네임·비밀번호·사진은 원하는 사람만. 서버는 Cloudflare Pages Functions(/api/*) + D1 + R2.
 // 서버가 아직 준비 안 됐으면(설정 전) '준비 중'으로 보인다.
-import { waitingTeaser } from './waiting.js?v=20261226134927';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261226134927';
-import { me, loginReady, googleButton } from './account.js?v=20261226134927';
+import { waitingTeaser } from './waiting.js?v=20261226152432';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261226152432';
+import { me, loginReady, googleButton } from './account.js?v=20261226152432';
 const T = s => (window.__tr || (x => x))(s);   // 확인 창·알림 창 글도 고른 언어로
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const BOARDS = [['notice', '공지·업데이트', 'megaphone-simple'], ['free', '자유게시판', 'chats-circle'], ['trip', '장소 후기', 'map-pin-line'], ['feedback', '오류·피드백', 'bug-beetle']];
@@ -72,8 +72,8 @@ async function load(main, board, icon) {
   const box = main.querySelector('.tg-list');
   let data;
   const act = ACT_BOARDS.includes(board) ? tgAct.get() : '';
-  try { const r = await fetch(`/api/posts?board=${board}${act ? `&act=${act}` : ''}&lang=${window.__lang || 'ko'}`); if (!r.ok) throw 0; data = await r.json(); }
-  catch { box.innerHTML = '<p class="tg-empty">게시판을 준비하고 있습니다. 제보는 조금만 기다려 주십시오.</p>'; return; }
+  try { const r = await fetch(`/api/posts?board=${board}${act ? `&act=${act}` : ''}&lang=${window.__lang || 'ko'}`); if (!r.ok) throw 0; data = await r.json(); if (data.off) throw 0; }
+  catch { box.innerHTML = '<p class="tg-empty">글을 지금 불러오지 못했습니다. 잠시 뒤 다시 열어 주십시오.</p>'; return; }
   const posts = data.posts || [];
   if (data.acts) { const bar = main.querySelector('.tg-actbar'); if (bar) { bar.innerHTML = actChips(act, data.acts, icon); bar.querySelectorAll('[data-tact]').forEach(b => b.onclick = () => { tgAct.set(b.dataset.tact); load(main, board, icon); }); } }
   if (!posts.length) { box.innerHTML = `<p class="tg-empty">${act ? `${esc(actName(act))} 글은 아직 없습니다. 첫 글을 남겨 주십시오.` : EMPTY[board] || EMPTY.free}</p>`; return; }
@@ -242,7 +242,7 @@ export function mountReviews(host, p, { icon, nearIds = [], regionIds = [], afte
   after ? after.after(sec) : host.append(sec);
   sec.innerHTML = `<div class="rv-h"><h3>${icon('chats-circle')}다녀온 사람들</h3><button type="button" class="tg-btn" data-rvw>${icon('pencil-simple-line')}후기 쓰기</button></div><div class="tg-list"><p class="tg-empty">불러오는 중…</p></div>`;
   const list = sec.querySelector('.tg-list'), lang = window.__lang || 'ko';
-  const get = async ids => { const r = await fetch(`/api/posts?places=${ids.map(encodeURIComponent).join(',')}&lang=${lang}`); if (!r.ok) throw new Error('x'); return (await r.json()).posts || []; };
+  const get = async ids => { const r = await fetch(`/api/posts?places=${ids.map(encodeURIComponent).join(',')}&lang=${lang}`); const j = r.ok ? await r.json() : { off: 1 }; if (j.off) throw new Error('x'); return j.posts || []; };
   let all = 5;
   const draw = async () => {
     let posts = [], scope = '';
@@ -250,7 +250,7 @@ export function mountReviews(host, p, { icon, nearIds = [], regionIds = [], afte
       posts = await get([p.id]);
       if (!posts.length && nearIds.length) { posts = await get(nearIds.slice(0, 60)); scope = 'near'; }
       if (!posts.length && regionIds.length) { posts = await get(regionIds.slice(0, 60)); scope = 'region'; }
-    } catch { list.innerHTML = '<p class="tg-empty">후기를 준비하고 있습니다.</p>'; return; }
+    } catch { list.innerHTML = '<p class="tg-empty">후기를 지금 불러오지 못했습니다. 잠시 뒤 다시 열어 주십시오.</p>'; return; }
     if (!sec.isConnected) return;
     if (!posts.length) { list.innerHTML = '<p class="tg-empty">아직 후기가 없습니다. 다녀오셨다면 첫 후기를 남겨 주십시오.</p>'; return; }
     const note = scope === 'near' ? '<p class="rv-scope">이 장소 후기는 아직 없어 가까운 곳(30km 안) 후기를 보여 드립니다.</p>' : scope === 'region' ? '<p class="rv-scope">이 장소 후기는 아직 없어 같은 지역 후기를 보여 드립니다.</p>' : '';

@@ -43,9 +43,10 @@ function cPut(ctx, key, body, ttl) {
 async function kmaBudgetOk(env) {
   if (!env.DB) return true;
   try {
-    const { c } = await env.DB.prepare("SELECT COUNT(*) c FROM hits WHERE kind='kma' AND ts>?").bind(Date.now() - 864e5).first();
-    if (c >= KMA_DAILY_SOFT) return false;
-    await env.DB.prepare("INSERT INTO hits (iph, kind, ts) VALUES ('kma','kma',?)").bind(Date.now()).run();
+    // 12-26: 예전엔 부를 때마다 hits 표를 처음부터 끝까지 세어 D1 하루 읽기 한도(500만 줄)를 넘김 → 한국 날짜마다 한 줄에 더하기만
+    if (!mem.kmaT) { await env.DB.prepare('CREATE TABLE IF NOT EXISTS kma_use (day TEXT PRIMARY KEY, n INTEGER NOT NULL DEFAULT 0)').run(); mem.kmaT = 1; }
+    const r = await env.DB.prepare('INSERT INTO kma_use (day, n) VALUES (?, 1) ON CONFLICT(day) DO UPDATE SET n = n + 1 RETURNING n').bind(new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10)).first();
+    if (r?.n > KMA_DAILY_SOFT) return false;
   } catch { /* 표가 없으면 세지 않고 진행 */ }
   return true;
 }

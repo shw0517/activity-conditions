@@ -109,8 +109,11 @@ const WHYM = { rain: '비가 많이 오는 날이 잦습니다', wind: '바람�
 /* 그 달에 아예 없는 곳(12-25 대표 결정 3번): 축제는 기간 밖 모든 달, 스키장·개썰매는 시즌에서 한 달 넘게 벗어난 달. 숫자도 숨기고 회색 막대만.
    1년 내내 서 있는 곳(시청·사원·광장), 여름에도 여는 산, 시즌 달이 이상한 곳은 넣지 않음 */
 export function goneOf({ a, n = '', m, lat = 0 }) {
-  const M = [...new Set((m || []).map(Number))].filter(x => x >= 1 && x <= 12); if (!M.length || M.length > 9) return null;
+  const M = [...new Set((m || []).map(Number))].filter(x => x >= 1 && x <= 12); if (!M.length || M.length > 9 && a !== 'aurora') return null;
   if (a === 'event') { if (/시청|모스크|사원|왓 |광장|공원/.test(n) && !/축제|페스티벌/.test(n)) return null; return { w: '축제 기간 아님', off: new Set(Array.from({ length: 12 }, (_, i) => i + 1).filter(x => !M.includes(x))) }; }
+  if (a === 'aurora') {   // 12-26 뮤즈 4차: 해가 한밤에도 깊이 지지 않는 달(북극권 여름)은 비율 0% 대신 '백야 기간'
+    const off = new Set(Array.from({ length: 12 }, (_, i) => i + 1).filter(x => !M.includes(x) && Math.abs(lat + 23.44 * Math.sin(2 * Math.PI * (30.4 * (x - 1) + 15 - 81) / 365)) - 90 > -12)); return off.size ? { w: '백야 기간', off } : null;
+  }
   if (a !== 'ski' || M.length < 2 || M.length > 7 || Math.abs(lat) < 25 || M.includes(lat > 0 ? 7 : 1)) return null;
   const off = new Set(Array.from({ length: 12 }, (_, i) => i + 1).filter(x => M.every(y => Math.min((x - y + 12) % 12, (y - x + 12) % 12) > 1))); return off.size ? { w: '운영 안 함', off } : null;
 }

@@ -29,11 +29,12 @@ if (!all) { console.log('올라간 판정이 없음'); process.exit(0); }
 const same = all.h === X.h, old = !same && X.pv?.[1] === all.h && X.pv[0] === all.n;
 if (!same && !old) { console.log('목록과 판정의 번호가 서로 달라 다음 전체 판정까지 기다림'); process.exit(0); }
 const mark = `${BASE}/${X.h}/${X.ch?.length || 0}`; if (all.kr === mark && process.env.PRE_FORCE !== '1') { console.log('이미 한 것', mark); process.exit(0); }
-const chm = X.ch?.length ? `${X.h}/${X.ch.length}` : all.ch, no = new Set(X.dl || []), at = same ? null : Array.from({ length: all.n }, (_, i) => i).filter(i => !no.has(i)), pos = i => (same ? i : at[i]);   // 새 목록 자리 → 판정 글자 자리
-const kr = r => X.z[r[2]][1] === 'KR', L = X.r.map((r, i) => i).filter(i => X.r[i][4] != null && pos(i) != null && (kr(X.r[i]) || (all.ch !== chm && X.ch?.includes(i))));
+const chm = X.ch?.length ? `${X.h}/${X.ch.length}` : all.ch, no = new Set(X.dl || []), at = same ? null : Array.from({ length: all.n }, (_, i) => i).filter(i => !no.has(i)), pos = i => (same ? i : i < at.length ? at[i] : all.n + i - at.length);   // 목록 끝에 새로 붙은 곳(12-26: 오사카·교토)은 판정 글자 뒤에 이어 두었다가 nw 로 따로 올림
+const NEW = same ? 0 : Math.max(0, X.r.length - at.length), nwOk = all.nw?.h === X.h, ext = (o, d, f) => [...o].concat(f.nw?.h === X.h && f.nw.d[d]?.length === NEW ? [...f.nw.d[d]] : Array(NEW).fill('-'));   // 새 목록 자리 → 판정 글자 자리
+const kr = r => X.z[r[2]][1] === 'KR', L = X.r.map((r, i) => i).filter(i => X.r[i][4] != null && pos(i) != null && (kr(X.r[i]) || (!nwOk && pos(i) >= all.n) || (all.ch !== chm && X.ch?.includes(i))));
 const HF = []; for (let k = 0; k < 14; k++) { const f = J(path.join(IN, `h/all-${(H0 + k) % 48}.json`)); if (f?.hour === H0 + k && f.h === all.h) HF.push([k, f]); }
 const CODE = v => (v.shut ? 'c' : v.season ? 's' : v.kind === 'indoor' ? 'i' : { 적기: 'g', 가능: 'g', 주의: 'h', 불가: 'x' }[v.level] || '-');
-const set = (o, i, c) => { if (c !== '-') o[pos(i)] = c; }, A = Object.fromEntries(all.days.map(d => [d, [...all.d[d]]])), F = HF.map(([k, f]) => [k, f, Object.fromEntries(f.days.map(d => [d, [...f.d[d]]]))]);
+const set = (o, i, c) => { if (c !== '-') o[pos(i)] = c; }, A = Object.fromEntries(all.days.map(d => [d, ext(all.d[d], d, all)])), F = HF.map(([k, f]) => [k, f, Object.fromEntries(f.days.map(d => [d, ext(f.d[d], d, f)]))]);
 const t0 = now0(), Q = [...L]; let diff = 0;
 await Promise.all(Array.from({ length: CON }, async () => { for (;;) {
   const i = Q.pop(); if (i == null) return; const r = X.r[i], m = r[6] & 4095;
@@ -46,8 +47,8 @@ await Promise.all(Array.from({ length: CON }, async () => { for (;;) {
   }
 } }));
 if (bad > L.length * .1) { console.log('받지 못한 것이 많아 올리지 않음', bad); process.exit(1); }
-const w1 = (f, o) => { const p = path.join(PUT, f); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, JSON.stringify(o)); }, join = o => Object.fromEntries(Object.entries(o).map(([d, a]) => [d, a.join('')]));
-w1('all.json', { ...all, kr: mark, ch: chm, d: join(A) }); F.forEach(([k, f, o]) => w1(`h/all-${(H0 + k) % 48}.json`, { ...f, kr: mark, d: join(o) }));
+const w1 = (f, o) => { const p = path.join(PUT, f); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, JSON.stringify(o)); }, join = o => Object.fromEntries(Object.entries(o).map(([d, a]) => [d, a.slice(0, all.n).join('')])), nw = o => (NEW ? { nw: { h: X.h, d: Object.fromEntries(Object.entries(o).map(([d, a]) => [d, a.slice(all.n).join('')])) } } : {});
+w1('all.json', { ...all, kr: mark, ch: chm, d: join(A), ...nw(A) }); F.forEach(([k, f, o]) => w1(`h/all-${(H0 + k) % 48}.json`, { ...f, kr: mark, ch: chm, d: join(o), ...nw(o) }));
 // 첫 화면 창문 가운데 한국 것
 const W = J(path.join(SITE, 'data/nh/win.json')), kw = Object.entries(W.win).filter(([, w]) => w.cc === 'KR');
 const one = async (id, w, d) => { const r = await judgePlace({ id, ...w, zn: w.c }, d, w.zid); return r && !r.shut && (r.season || !r.nodata) && (r.level || r.season || r.kind === 'indoor') ? { season: r.season, kind: r.kind === 'indoor' ? 'indoor' : undefined, level: r.level, text: r.text, say: r.say, why: r.why, facts: r.facts, clim: r.clim, split: r.split } : null; };

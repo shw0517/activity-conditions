@@ -1,10 +1,10 @@
 // 계정·설정(12-11): 구글 로그인 · 닉네임 · 여권 국가 · 기본 실력 · 내 알림 · 이 기기 알림 · 로그아웃 · 계정 삭제.
 // 로그인은 선택이다. 안 해도 모든 판정·안전 정보는 그대로 쓴다(설정은 이 기기에만 저장).
 // 로그인하면 찜 목록·여권 국가·실력 기준을 계정에 저장해 다른 기기에서도 같게 보이고, '갈 만해지면 알림'을 걸 수 있다.
-import { passport, openPassport } from './advisory.js?v=20261226134927';
-import { SKILLS, skillOf, setSkill } from '../engine/skill.js?v=20261226134927';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261226134927';
-import { loadT as hasTaste, putT as putTaste } from './taste.js?v=20261226134927';
+import { passport, openPassport } from './advisory.js?v=20261226152432';
+import { SKILLS, skillOf, setSkill } from '../engine/skill.js?v=20261226152432';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261226152432';
+import { loadT as hasTaste, putT as putTaste } from './taste.js?v=20261226152432';
 
 const T = s => (window.__tr || (x => x))(s);   // 확인 창·알림 창 글도 고른 언어로
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -191,7 +191,7 @@ async function paintAlerts(box, icon) {   // 알림 목록·기준은 알림 창
   const { alerts = [], max = 20 } = await myAlerts(true);
   box.innerHTML = `<p class="ac-sub">${alerts.length ? `걸어 둔 곳 ${alerts.length}/${max} · 베타 기간에는 ${max}곳까지 무료입니다.` : '아직 걸어 둔 알림이 없습니다. 장소 카드의 종 단추를 누르면 받을 판정·기간을 정해 걸 수 있습니다.'}</p>
     <button type="button" class="ac-open-al" data-openal>${icon('bell')}<span>알림 창 열기</span><small>받은 알림 · 걸어 둔 곳 · 받는 시간 · 주말 브리핑</small></button>`;
-  box.querySelector('[data-openal]').onclick = () => import('./alerts.js?v=20261226134927').then(m => m.openPanel(alerts.length ? 'places' : 'inbox'));
+  box.querySelector('[data-openal]').onclick = () => import('./alerts.js?v=20261226152432').then(m => m.openPanel(alerts.length ? 'places' : 'inbox'));
 }
 
 // ---------- 내 활동(12-11): 내 후기·글 / 좋아요 누른 장소 ----------
