@@ -1,7 +1,7 @@
 /* 판정 적중 기록(12-16 6차): 깃허브 작업(.github/workflows/verify.yml → .github/verify/run.mjs)이 하루 한 번 만드는 data/verify/summary.json 을 읽는다.
    장소 자세히 '판정 근거' 아래 한 줄(그 장소·종목 기록이 있을 때만)과 바닥 출처 줄 옆 전체 요약 한 줄. 기록이 없으면(첫 실행 전) 아무것도 안 보인다.
    적중 = 전날 예보로 낸 판정과 그날 실제 값(Open-Meteo 과거 값, 바다·대기질은 Copernicus 분석)으로 낸 판정이 같은 쪽(적합·가능 / 주의·비권장). */
-import { OLD } from '../oldmap.js?v=20261226230208';
+import { OLD } from '../oldmap.js?v=20261227001111';
 let P = null;
 const load = () => (P ||= fetch('/data/verify/summary.json', { cache: 'no-cache' }).then(r => (r.ok ? r.json() : null)).catch(() => null));
 const OM = '<span>비교에 쓴 지난 날씨</span> <a href="https://open-meteo.com/" target="_blank" rel="noopener" data-noi18n>Open-Meteo (CC BY 4.0)</a>';
