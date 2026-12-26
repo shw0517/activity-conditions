@@ -1,9 +1,11 @@
 // 닫는 때와 시즌 규칙 한곳(12-23 대표: "폐쇄 달, 판정은 좋은데 폐쇄 — 이런 건 명확히 명기"). 자료 = pt·idx 의 cx (tools/shut_build.py)
-// cx: 'x' 지금 갈 수 없음('x-20270401' 이면 그날 전까지) · 'w1'~'w7' 월~일(뒤에 ':1101-0228' 이면 그 기간의 그 요일만) · '1001-0514' 해마다 · '20270111-20270211' 그해만 · 'now-20270301' 그날 다시 엶 · 'e1127-1224' 그 기간에만 열림
+// cx: 'x' 지금 갈 수 없음('x-20270401' 이면 그날 전까지) · 'w1'~'w7' 월~일(뒤에 ':1101-0228' 이면 그 기간의 그 요일만, 'w1@2,4' 매월 둘째·넷째만, 'w7!L' 마지막을 뺀 나머지) · '1001-0514' 해마다 · '20270111-20270211' 그해만 · 'now-20270301' 그날 다시 엶 · 'e1127-1224' 그 기간에만 열림
 const D = (a, b) => `${+a}월 ${+b}일`;
 const inR = (a, b, k) => (a <= b ? k >= a && k <= b : k >= a || k <= b);
 export const key10 = k => String(k || '').split('-').map(x => x.padStart(2, '0')).join('-'), moOf = k => +String(k || '').split('-')[1];
 export const EVN = ['행사 기간이 아닙니다', '행사 날짜가 해마다 달라 먼저 확인해야 합니다'], shutWord = t => (EVN.includes(t) ? '기간 아님' : '휴무');
+/* 매월 몇째 요일(12-27 피클 N10-1): '2,4' 둘째·넷째, 'L' 마지막 */
+export const nthOn = (key, t) => { const [y, m, d] = String(key).split('-').map(Number), n = Math.ceil(d / 7); return t.split(',').some(x => (x === 'L' ? d + 7 > new Date(Date.UTC(y, m, 0)).getUTCDate() : +x === n)); };
 export function shutOn(cx, key) {   // 닫혀 있으면 한 문장, 아니면 ''
   if (cx?.length) key = key10(key);   // 12-26: 장소 화면의 날짜 칸은 '2027-1-4'처럼 0 없이 옴 → 1~9월·1~9일에 휴무를 못 알아보던 것
   if (!cx?.length || !/^\d{4}-\d\d-\d\d$/.test(key || '')) return '';
@@ -14,7 +16,7 @@ export function shutOn(cx, key) {   // 닫혀 있으면 한 문장, 아니면 ''
     if (c[0] === 'e') continue;
     if (c[0] === 'x') { if (c.length === 1 || y < c.slice(2)) return '지금 갈 수 없습니다'; continue; }   // 'x-20270401': 다시 여는 때를 몰라 그날까지만 닫힘으로 봄
     if (c[0] === 'n') { if (y < c.slice(4)) return `${c.slice(4, 8)}년 ${+c.slice(8, 10)}월에 다시 열 예정입니다`; continue; }
-    if (c[0] === 'w') { if (+c[1] === wd && (c[2] !== ':' || inR(...c.slice(3).split('-'), md))) one ||= `${'월화수목금토일'[wd - 1]}요일은 휴무입니다`; continue; }
+    if (c[0] === 'w') { if (+c[1] === wd && (c[2] !== '@' || nthOn(key, c.slice(3))) && (c[2] !== '!' || !nthOn(key, c.slice(3))) && (c[2] !== ':' || inR(...c.slice(3).split('-'), md))) one ||= `${'월화수목금토일'[wd - 1]}요일은 휴무입니다`; continue; }
     const [a, b] = c.split('-'), k = a.length === 8 ? y : md; if (!inR(a, b, k)) continue;
     const A = a.slice(-4), B = b.slice(-4); if (A === B) one ||= `${D(A.slice(0, 2), A.slice(2))}은 휴무입니다`; else return `${D(A.slice(0, 2), A.slice(2))}부터 ${D(B.slice(0, 2), B.slice(2))}까지 휴무입니다`;
   }
