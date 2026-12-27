@@ -1,8 +1,8 @@
-import { shutOn, shutWord, seasonHard } from '../engine/shut.js?v=20261227092044';
-import { derive, evaluateHour, local, setWorldDays } from '../engine/engine.js?v=20261227092044';
-import { activityById } from '../activities/index.js?v=20261227092044';
-import { SUB_ACT } from '../activities/scenic.js?v=20261227092044';
-import { tell, INDOOR, COLD } from './say.js?v=20261227092044';
+import { shutOn, shutWord, seasonHard } from '../engine/shut.js?v=20261227095953';
+import { derive, evaluateHour, local, setWorldDays } from '../engine/engine.js?v=20261227095953';
+import { activityById } from '../activities/index.js?v=20261227095953';
+import { SUB_ACT } from '../activities/scenic.js?v=20261227095953';
+import { tell, INDOOR, COLD } from './say.js?v=20261227095953';
 // 새 지도 장소 판정(12-20 대표 '되는 대로 적용해서 보여 줘'): GONOGO 서버 예보(16일, 12-21부터) + 판정 기준표(reports/GONOGO 구경·활동 판정 기준표 (2026-12-20))
 // 2차(12-21): 세부 종류마다 자기 기준. 숫자 기준은 아래 SPEC, 출처는 기준표 md 의 '2차 판정 코드 기준' 절.
 //  - 예전 11종목(프리다이빙·스쿠버·서핑·별 사진·등산·캠핑·낚시·패러·스카이다이빙·경비행기)은 site/js/activities/ 의 관문 판정을 그대로 돌린다(engine.js evaluateHour).
@@ -91,7 +91,7 @@ const _fk = new Map();
 function forecast(lat, lon, sea = false, id = '', zk = '') {   // id·zk(나라~지역이나 도시 열쇠): 미리 계산해 둔 땅 높이를 찾는 데 씀(12-23)
   const k0 = `${id || zk || `${lat.toFixed(4)},${lon.toFixed(4)}`}${sea ? 's' : 'l'}`;
   if (!_fk.has(k0)) _fk.set(k0, (async () => {
-    const { fetchConditions, elevOf } = await import('../sources/gonogo.js?v=20261227092044');
+    const { fetchConditions, elevOf } = await import('../sources/gonogo.js?v=20261227095953');
     const elev = await elevOf({ id, zk, lat, lon }), k = `${lat.toFixed(2)},${lon.toFixed(2)},${sea ? 's' : 'l'},${elev == null ? '' : Math.round(elev / 100)}`;
     if (!_fc.has(k)) _fc.set(k, (async () => {
       const w = await fetchConditions({ id, lat, lon, sea, elev, custom: true, world: true });   // custom: 등록 장소 id 로 먼저 묻지 않고 바로 지점으로
@@ -449,9 +449,11 @@ async function judgeOld(p, dateStr, sub, rule, zid) {
 }
 
 // ── 일출·일몰: 해 뜨고 지는 그 시각의 구름 층(이름에 일출/일몰이 있으면 그것만, 없으면 둘 중 나은 쪽)
+/* 이름에는 없지만 해돋이로 이름난 곳(정동진, 간절곶, 향일암 등, 12-27): 해넘이 날씨로 GO 라고 하지 않게 해 뜰 때만 봄. tools/_rise.json */
+const RISE = new Set('w24bf5d68 w9fad3f12 we9549100 w3ab8b65a wbd91937e w385e7684 wacf2f37a w6cdfea4e w082c122d w32008eab w40dc79e9 wb979df9d we29255ec webb4dc5b wf6974239 w3eb0d78a w60836e24 w9058c694 wee078823 wbeef5143 wed2e0881 w21323c22 wbefd749c w18613abc wed0cf726 w08b16780 w6bf87f51 waefba01f wdf911638 wbe0fb2ea wd63347a8 w9817b5fb we6cc201b we56e5e55 wf360b8af w555fd568 w4c678b3a wfa27918b w89af37c4 wb577e13e w36bdcb12 wb3a634c6 w590ee3ba wf343468e w2c209261 w5917ba58 w42254fd6 w28d65bf8 w342a4373 wb726d4ab w442cc050 w8806a7e6 w176d4b40 w35f6813b w19c2aecc w4315a0b0 w6b81adcf we7d78908 w7863b439 wcc24f0cb w3344b1ac wf900b079 w1155e06b wd1653ea2 wde307814 wea192840 w3a51ddba waa0e2298'.split(' '));
 function evSunset(fc, p, dateStr) {
   const di = fc.daily.time.indexOf(dateStr); if (di < 0) return null;
-  const nm = String(p.n || ''), want = /일출|해돋이|sunrise/i.test(nm) ? ['rise'] : /일몰|노을|낙조|sunset/i.test(nm) ? ['set'] : ['set', 'rise'];
+  const nm = String(p.n || ''), want = /(일출|해돋이).{0,3}(일몰|노을|해넘이)|(일몰|노을|해넘이).{0,3}(일출|해돋이)/.test(nm) ? ['set', 'rise'] : /일출|해돋이|sunrise/i.test(nm) || RISE.has(p.id) ? ['rise'] : /일몰|노을|낙조|sunset/i.test(nm) ? ['set'] : ['set', 'rise'];
   const score = (x, vis = x.vis ?? 1e9, mh = Math.min(100, x.cm + x.ch), tot = Math.max(x.cl, x.cm, x.ch, x.c)) => Math.max((x.cl > 70 || tot > 90 || x.mm >= 0.5 || (x.mm >= 0.1 && x.cl > 40) || vis < 1000) ? 3 : (x.cl > 40 || vis < 5000 || x.pp >= 40 || x.mm >= 0.1) ? 2 : (x.cl <= 20 && mh >= 30 && mh <= 70 && vis >= 10000) ? 0 : 1, STORM.includes(x.wc) ? 3 : 0);
   let opts = want.map(w => {
     const hm = (w === 'rise' ? fc.daily.sunrise : fc.daily.sunset)[di].slice(11, 16), sh = +hm.slice(0, 2);
@@ -488,12 +490,12 @@ async function judgeIndoor(p, dateStr) {
 // 지난 5년 기록 판정(평년): data/clim/z-<zid>.json(tools/clim_zone.py) 의 종목별 반달 24칸 '갈 만했던 날 %'.
 // 기록만으로는 위험을 못 알아서 '불가'는 내지 않는다(대표 결정 ②: 불가는 진짜 위험할 때만).
 const _zc = new Map();
-const zoneClim = zid => { if (!_zc.has(zid)) _zc.set(zid, import('../engine/wpack.js?v=20261227092044').then(m => m.zoneClimRec(zid))); return _zc.get(zid); };   // 나라 묶음(tools/pack_world.py)
+const zoneClim = zid => { if (!_zc.has(zid)) _zc.set(zid, import('../engine/wpack.js?v=20261227095953').then(m => m.zoneClimRec(zid))); return _zc.get(zid); };   // 나라 묶음(tools/pack_world.py)
 const climMode = k => (['ski', 'icefest', 'snowview', 'snowact'].includes(k) ? 'snow' : k === 'kite' ? 'kite' : '');
 const climAct = async (p, z) => { await rules(); const k = climMode(subOf(p)); return k && z?.a?.[k] ? k : ''; };   // 12-25: 추워야·바람이 있어야 하는 곳
 // 12-25: 지역 기록은 평지 한 점의 것이라, 한 해 내내 눈이 거의 없던 지역의 산 위 스키장·눈꽃은 그 숫자로 말할 수 없음(레자르크·코르티나·1100고지가 '갈 만했던 날 0%'이던 것)
 const lowland = (z, k) => k === 'snow' && Math.max(...z.a[k].b.map(x => x ?? 0)) <= 10;
-const ownClim = async id => (/^w/.test(id || '') ? (await import('../engine/climate.js?v=20261227092044')).ownClim(id) : null);   // 옛 장소와 합친 곳: 그 자리로 계산한 5년 기록(장소 화면과 같은 숫자)
+const ownClim = async id => (/^w/.test(id || '') ? (await import('../engine/climate.js?v=20261227095953')).ownClim(id) : null);   // 옛 장소와 합친 곳: 그 자리로 계산한 5년 기록(장소 화면과 같은 숫자)
 export async function binsOf(p, zid) { const own = await ownClim(p.id); if (own) return own[3]; const z = zid && await zoneClim(zid), mk = await climAct(p, z); if (mk) return lowland(z, mk) ? null : z.a[mk].b; const a0 = SUB_ACT[p.a] || 'sightsee', act = a0 === 'indoor' && !isIndoor(p) ? 'sightsee' : a0; return (z?.a?.[act] || z?.a?.sightsee)?.b || null; }   // 비교 화면(12-24)
 async function climPct(p, dateStr, zid) {
   { const o = await ownClim(p.id); if (o) { const d = new Date(dateStr + 'T12:00'); return o[3][d.getMonth() * 2 + (d.getDate() <= 15 ? 0 : 1)] ?? null; } }

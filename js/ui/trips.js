@@ -1,4 +1,4 @@
-import { put } from './room.js?v=20261227092044';
+import { put } from './room.js?v=20261227095953';
 /* 여행 폴더(12-21, 대표 12-20 순서 3번 '찜 → 여행 폴더 + 지도·카드 표시').
    찜(favs)은 그대로 두고, 그 위에 '여행'을 얹는다: 여행 = { id, name, from, to, ids:[장소 id] }. 브라우저에만 저장(ac:trips).
    - 별(찜)을 켜면 '어느 여행에 넣을까요?' 판: 기존 여행 · 새 여행 만들기(이름·날짜) · 찜만 하기
@@ -63,7 +63,7 @@ export async function openPicker(p) {
   const el = document.createElement('div'); el.className = `nhov nh tpk${dark() ? ' dk' : ''}`; let mk = false;
   const it = (k, i, n, d, on) => `<button type="button" class="ro" data-go="${esc(k)}" aria-pressed="${on}"><span class="t">${i}</span><span><b${k[0] === 't' ? ' data-noi18n' : ''}>${esc(n)}</b><small>${esc(d)}</small></span><span class="ck${on ? ' on' : ''}">${on ? ic('check') : ''}</span></button>`;
   /* 12-27 대표: 가방을 누르면 추천만 뜨고, 싫으면 건너뜀. 처음 담을 때만 */
-  const recs = () => { el.innerHTML = `<div class="sheet" role="dialog" aria-modal="true" aria-label="같이 가기 좋은 곳"><h3>배낭에 담았습니다</h3><p class="sub">같이 가기 좋은 곳도 골라 보십시오. 날씨 좋은 날에 맞춰 일정을 짜 드립니다</p>${cm.rowsHtml(CO)}<button type="button" class="bt wd skp" data-close>건너뛰기</button><button type="button" class="lk rm" data-all>담을 여행 고르기</button></div>`; cm.wireRows(el, p, CO, { photo: p.photo9, date: p.__day }); };
+  const recs = () => { el.innerHTML = `<div class="sheet" role="dialog" aria-modal="true" aria-label="같이 가기 좋은 곳"><h3>배낭에 담았습니다</h3><p class="sub">같이 가기 좋은 곳도 골라 보십시오. 날씨 좋은 날에 맞춰 일정을 짜 드립니다</p>${cm.rowsHtml(CO)}<button type="button" class="bt wd" data-all>담을 여행 고르기</button><button type="button" class="lk rm" data-close>건너뛰기</button></div>`; cm.wireRows(el, p, CO, { photo: p.photo9, date: p.__day }); };
   const draw = () => {
     if (CO) return recs();
     const l = read(), b = inBag(pid), T = l.filter(t => t.ids.includes(pid));
@@ -84,7 +84,7 @@ export async function openPicker(p) {
   };
   el.onsubmit = e => { e.preventDefault(); const n = e.target.n.value.trim(); if (!n) return; create(n, '', '', pid); outBag(pid); mk = false; draw(); end(); };
   const close = () => { el.remove(); removeEventListener('keydown', onKey, true); removeEventListener('hashchange', close); }, onKey = e => { if (e.key === 'Escape') { e.stopPropagation(); close(); } };
-  if (new9 && p.zid) try { cm = await import('./course.js?v=20261227092044'); const L = await Promise.race([cm.courses(p, p.__day), new Promise(r => setTimeout(r, 1500, []))]); if (L.length) CO = L; } catch { /* 추천 없이 */ }
+  if (new9 && p.zid) try { cm = await import('./course.js?v=20261227095953'); const L = await Promise.race([cm.courses(p, p.__day), new Promise(r => setTimeout(r, 1500, []))]); if (L.length) CO = L; } catch { /* 추천 없이 */ }
   addEventListener('hashchange', close); addEventListener('keydown', onKey, true); draw(); document.body.append(el); end();
 }
 export const paintBag = pid => document.querySelectorAll(`[data-bag="${CSS.escape(pid)}"]`).forEach(b => { const on = packed(pid); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', bagT(on)); b.title = bagT(on); });

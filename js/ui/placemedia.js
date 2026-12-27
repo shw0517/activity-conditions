@@ -1,6 +1,6 @@
-import { polite } from '../engine/polite.js?v=20261227092044';
-import { swipePhotos } from './drag.js?v=20261227092044';
-import { oldOf } from '../oldmap.js?v=20261227092044';
+import { polite } from '../engine/polite.js?v=20261227095953';
+import { swipePhotos } from './drag.js?v=20261227095953';
+import { oldOf } from '../oldmap.js?v=20261227095953';
 // 장소 사진·볼거리(data/placemedia.json). 그 장소에서 실제로 찍힌 사진만(위치·제목으로 확인), 출처·저작권 표기를 붙인다.
 // 아무 데나 찍은 지점에는 사진을 띄우지 않는다(그곳 사진이 아니므로).
 const V = new URL(import.meta.url).searchParams.get('v') || '';
@@ -98,9 +98,11 @@ export function highlights(m, lock = false) {
 
 // 장소 이야기(12-11): data/story/<id>.json = {card, why, see, story, zone:{t,text,src}, region:{t,text,src}, src:[…]}.
 // 사진 밑에 '무엇으로 유명한가 → 왜 여기인가'까지 펼치고, 나머지는 '더 읽기'. 글 사이에는 갤러리 사진을 작게(누르면 크게).
-const ST = {};
+const ST = {}, LS9 = {};
+const longOf = s => { const d = new Date(), t = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`, o = { ...s, long: 1 }; for (const [a, by] of s.x || []) if (t >= by) for (const k of ['why', 'see', 'story', 'tip']) if (o[k]) o[k] = o[k].replace(a, '').replace(/ {2,}/g, ' ').trim(); return o; };   // 기한이 지난 문장은 뺌
 export const storyOf = id => {
-  if (/^w[0-9a-f]{8}/.test(id || '')) { let w = null; try { w = JSON.parse(sessionStorage.getItem(`ac:wst:${id}`) || 'null'); } catch { /* 없음 */ } let o = oldOf(id); if (o === 'jeju-munseom') o = 'munseom'; return o ? storyOf(o).then(s => s || w) : Promise.resolve(w); }   /* 12-27 대표 '소개가 왜 짧아졌어': 합친 161곳은 옛 장소의 긴 소개를 씀 */   // 새 지도 장소 이야기(map.js worldToOld 가 넣어 둠)
+  if (/^w[0-9a-f]{8}/.test(id || '')) { let w = null; try { w = JSON.parse(sessionStorage.getItem(`ac:wst:${id}`) || 'null'); } catch { /* 없음 */ } let o = oldOf(id); if (o === 'jeju-munseom') o = 'munseom'; const k = (parseInt(id.slice(1, 3), 16) >> 2).toString(16).padStart(2, '0'); return (LS9[k] ||= fetch(`/data/nh/ls/${k}.json?v=${V}`).then(r => (r.ok ? r.json() : {})).catch(() => ({}))).then(L => (L[id] && ((window.__lang || 'ko') === 'ko' || L[id].tr?.[window.__lang]) ? longOf(L[id]) : o ? storyOf(o).then(s => s || w) : w)); }   /* 12-27 긴 소개(tools/story_long.py)가 있으면 그것 먼저 */
+    /* 12-27 대표 '소개가 왜 짧아졌어': 합친 161곳은 옛 장소의 긴 소개를 씀 */   // 새 지도 장소 이야기(map.js worldToOld 가 넣어 둠)
   return id && !String(id).startsWith('pt:') ? (ST[id] ||= fetch(`data/story/${encodeURIComponent(id)}.json?v=${V}`).then(r => (r.ok ? r.json() : null)).catch(() => null)) : Promise.resolve(null);
 };
 const para = t => String(t || '').split(/\n+/).filter(Boolean).map(x => `<p>${esc(x)}</p>`).join('');
@@ -120,7 +122,7 @@ export function storyHtml(st, m) {
   // 다른 언어 화면: 장소 파일 안의 번역(tr.<lang>)을 쓴다(전체 번역 파일이 4MB로 커지지 않게 이야기는 장소별로). 번역이 없으면 칸을 숨긴다
   const L = window.__lang && window.__lang !== 'ko' ? window.__lang : null;
   if (L) { const t = st.tr?.[L]; if (!t || !(t.why || t.see)) return '';
-    st = { ...st, card: t.card || null, why: t.why || null, see: t.see || null, story: t.story || null,
+    st = { ...st, card: t.card || null, why: t.why || null, see: t.see || null, story: t.story || null, tip: t.tip || null,
       zone: st.zone && t.zone ? { ...st.zone, t: t.zone_t || st.zone.t, text: t.zone } : null, region: st.region && t.region ? { ...st.region, t: t.region_t || st.region.t, text: t.region } : null }; }
   const seen = m?.card ? [NM(m.card), L ? NM(window.__tr?.(m.card) || '') : ''].filter(Boolean) : [];   // 바로 위 소개 문단에 이미 있는 말은 뺌(12-25 피클: PC에서 같은 문장이 두 번 나오던 것)
   st = { ...st, card: fresh(st.card, seen), why: fresh(st.why, seen), see: fresh(st.see, seen), story: fresh(st.story, seen) };
@@ -132,6 +134,7 @@ export function storyHtml(st, m) {
     st.see ? `${fig(ph, 1)}<h3>무엇을 보나</h3>${para(st.see)}` : '',
     st.story ? `<h3>이야기</h3>${para(st.story)}${fig(ph, 2)}` : '',
     bigI != null ? fig(ph, bigI, true) : '',
+    st.tip ? `<h3>가기 전에</h3>${para(st.tip)}` : '',
     st.zone?.text ? `<h3>이 구역 · <span>${esc(st.zone.t || '')}</span></h3>${para(st.zone.text)}` : '',
     st.region?.text ? `<h3>이 지역 · <span>${esc(st.region.t || '')}</span></h3>${para(st.region.text)}` : '',
     srcs.length ? `<p class="ps-src">출처 ${srcs.map(u => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(host(u))}</a>`).join('')}</p>` : '',
@@ -149,7 +152,8 @@ export function storyHtml(st, m) {
 export async function wireStory(root, id, m) {
   const slot = root.querySelector('[data-story]'); if (!slot) return null;
   const st = await storyOf(id); if (!st || !slot.isConnected) return null;
-  slot.innerHTML = storyHtml(st, m);
+  slot.innerHTML = storyHtml(st, st.long ? { ...m, card: '' } : m);
+  if (st.long && slot.firstElementChild) slot.parentElement?.querySelector(':scope > .d-intro')?.remove();   /* 긴 소개가 있으면 위의 한 줄 소개는 겹치므로 뺌 */
   const ph = m?.photos || [];
   slot.querySelectorAll('[data-pi]').forEach(b => b.onclick = e => { e.stopPropagation(); openPhotos(ph, +b.dataset.pi); });
   return slot;

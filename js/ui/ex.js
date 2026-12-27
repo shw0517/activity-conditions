@@ -2,7 +2,7 @@
    - 묶음과 대표 사진은 data/nh/ex.json(tools/ex_build.py, 눈으로 보고 고른 곳만).
    - 판정은 미리 해 둔 7일 판정(pre)으로 세고, 화면에 보이는 줄은 그 자리에서 다시 판정해 장소 화면과 맞춤.
    - 주소: #/acts/<묶음>[/all] · #/acts/nation[/<대륙>] · #/acts/c-JP[/<취향>|/all] · #/acts/pick[/2~8] · #/acts/me[/all] · #/acts/edit · #/acts/t-<공유> */
-import * as T from './taste.js?v=20261227092044';
+import * as T from './taste.js?v=20261227095953';
 const OV = new Map(), FIX = new Set();   // OV: 그 자리에서 다시 본 판정, FIX: 다 다시 본 묶음+날
 let C, B = null, run0 = 0;   // C: nh.js 부품, B: 자료
 const F = { s: 'best', ct: '', cc: '', zid: '', a: '', go: 0 }, FQ0 = { ...F }; let fk = '', here = null;
@@ -88,7 +88,7 @@ let LIST = null, io = null;
 function listPage(H) {
   const key = location.hash; if (fk !== key) { Object.assign(F, FQ0); fk = key; } LIST = H; const go = goN(H.L), mx = Math.max(0, ...go), all = B.days.length && go.every(v => v === H.L.length);
   const top = `<div class="top">${H.img ? `<img src="${C.E(H.img)}" alt="" style="object-position:50% ${H.op || 55}%">` : ''}<div><h1>${H.n}</h1><p>${H.sub}</p></div></div>`, pc = C.wide();
-  const line = !B.days.length ? '' : all ? '날씨와 상관없이 언제든 갈 수 있습니다' : mx ? `<span>GO가 가장 많은 날</span> <b>${dn(B.days[go.indexOf(mx)])}</b>` : '이번 주에는 GO인 곳이 없습니다';
+  const line = !B.days.length ? '' : all ? '날씨와 상관없이 언제든 갈 수 있습니다' : mx ? `<span>GO가 가장 많은 날</span> <b>${dn(B.days[go.indexOf(mx)])}</b>${go.filter(v => v === mx).length > 1 ? ` <span>외 ${go.filter(v => v === mx).length - 1}일</span>` : ''}` : '이번 주에는 GO인 곳이 없습니다';
   C.ROOT().innerHTML = `<div class="bq">${pc ? '' : top}<div class="in">${pc ? `<a class="bk" href="${H.back || '#/acts'}">${C.I('caret-left')}<span>둘러보기</span></a>${top}` : ''}<p class="best">${line}</p>${B.out && B.days.length ? '<p class="best sm">고르신 날짜는 아직 미리 해 둔 판정이 없어 이번 주를 보여 드립니다</p>' : ''}
     ${H.mid || ''}${H.L.length ? `<div class="wrow${pc ? ' hd7' : ''}">${strip(go)}</div><div id="ex-f"></div><div class="els" id="ex-l"></div>` : ''}${H.foot ? `<div class="ebts"><a class="bt l" href="${H.foot[0]}">${H.foot[1]}</a></div>` : '<div class="sp"></div>'}</div></div>`;
   wire(C.ROOT()); if (H.L.length) rows();

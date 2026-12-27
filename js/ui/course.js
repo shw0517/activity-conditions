@@ -1,12 +1,12 @@
 /* 같이 가기 좋은 곳(12-27 대표: '페이지에 보이게, 해치지 않게. 가방을 눌렀을 때도 뜨고 건너뛸 수 있게').
    재료는 tools/course_build.py 가 미리 뽑아 둔 것. 여기서는 고른 달에 시즌인 곳만 남기고, 코스를 누르면 앞으로 7일의 판정을 보고 가장 좋은 날을 고름.
    여행 만들기 = 내 여행에 날짜·순서까지 넣어 엶(js/ui/tp.js 의 pre) */
-import { PV, placeOf, nameOf, GT, lib, isDark } from './nh.js?v=20261227092044';
-import { create, update, tpCss, outBag, dates } from './trips.js?v=20261227092044';
-import { thumb } from './map.js?v=20261227092044';
-import { inSeason, shutOn, seasonHard } from '../engine/shut.js?v=20261227092044';
-import { seasonText } from '../engine/climate.js?v=20261227092044';
-import { placePrac } from '../engine/wpack.js?v=20261227092044';
+import { PV, placeOf, nameOf, GT, lib, isDark } from './nh.js?v=20261227095953';
+import { create, update, tpCss, outBag, dates } from './trips.js?v=20261227095953';
+import { thumb } from './map.js?v=20261227095953';
+import { inSeason, shutOn, seasonHard } from '../engine/shut.js?v=20261227095953';
+import { seasonText } from '../engine/climate.js?v=20261227095953';
+import { placePrac } from '../engine/wpack.js?v=20261227095953';
 const VQ = (import.meta.url.match(/v=(\d+)/) || [])[1] || '', E = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])), ic = n => `<i class="ph ph-${n}" aria-hidden="true"></i>`;
 const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`, addD = (s, n) => { const d = new Date(s + 'T12:00'); d.setDate(d.getDate() + n); return ymd(d); };
 const WD = '일월화수목금토', dTxt = s => `<span>${+s.slice(5, 7)}월 ${+s.slice(8)}일 ${WD[new Date(s + 'T12:00').getDay()]}요일</span>`;
@@ -42,9 +42,9 @@ export async function courses(p, d = ymd(new Date())) {
 const DULL = new Set(['w6a49d219', 'w853f42c9', 'wd6141667']);   // 첫 사진이 그곳답지 않은 곳(루브르: 조각상)은 표지로 안 씀
 const rowHtml = (x, i, used) => { const L = x.days.flat().filter(q => !q.me), S0 = [...new Set(x.days.length > 1 ? [...x.days[1], ...L] : L)], C0 = S0.filter(q => q.ph && !used.has(q.id)), cv = C0.find(q => !DULL.has(q.id)) || S0.find(q => q.ph && !DULL.has(q.id)) || C0[0] || S0.find(q => q.ph); if (cv) used.add(cv.id);
   const B = [...new Map(S0.filter(q => q.ph && q.id !== cv?.id && !DULL.has(q.id)).map(q => [q.ph, q])).values()].sort((a, b) => used.has(a.id) - used.has(b.id)).slice(0, 2); B.forEach(q => used.add(q.id));   // 12-27 대표 '한 장 말고 여러 장이 겹쳐 보이게': 앞 한 장 + 뒤로 두 장, 칸 크기는 그대로
-  return `<button type="button" class="cor${i > 2 ? ' mo' : ''}" data-co="${i}"><span class="cp">${[cv, ...B].filter(Boolean).map(q => `<img src="${E(pic(q.ph, 330))}" alt="" loading="lazy">`).join('')}<em data-noi18n>${x.k}</em></span><span class="ct"><b>${x.t}</b><small>${(x.days.length > 1 ? S0 : L).slice(0, 3).map(q => `<span data-noi18n>${E(nameOf(q))}</span>`).join(', ')}${L.length > 3 ? ` <span>외 ${L.length - 3}곳</span>` : ''}</small></span></button>`; };
+  return `<button type="button" class="cor${i > 2 ? ' mo' : ''}" data-co="${i}"><span class="cp">${[cv, ...B].filter(Boolean).map(q => `<img src="${E(pic(q.ph, 330))}" alt="" loading="lazy">`).join('')}<em data-noi18n>${x.k}</em></span><span class="ct"><b>${x.t}</b><small>${L.slice(0, 3).map(q => `<span data-noi18n>${E(nameOf(q))}</span>`).join(', ')}${L.length > 3 ? ` <span>외 ${L.length - 3}곳</span>` : ''}</small></span></button>`; };
 export const rowsHtml = L => { const used = new Set(); return `<div class="cos">${L.map((x, i) => rowHtml(x, i, used)).join('')}${L.length > 3 ? `<button type="button" class="com" data-com><b>${L.length - 3}가지 더보기</b>${ic('caret-down')}</button>` : ''}</div>`; };
-export const wireRows = (root, p, L, o) => { root.querySelectorAll('[data-co]').forEach(b => { b.onclick = e => { e.stopPropagation(); open(p, L[+b.dataset.co], o); }; }); root.querySelectorAll('[data-com]').forEach(b => { b.onclick = e => { e.stopPropagation(); const c = b.closest('.cos'), f = c.querySelector('.mo'); c.classList.add('all'); b.remove(); f?.focus({ preventScroll: true }); }; }); root.querySelectorAll('.cp img').forEach(m => { m.onerror = () => m.remove(); }); };
+export const wireRows = (root, p, L, o) => { root.querySelectorAll('[data-co]').forEach(b => { b.onclick = e => { e.stopPropagation(); open(p, L[+b.dataset.co], o); }; }); root.querySelectorAll('[data-com]').forEach(b => { b.onclick = e => { e.stopPropagation(); const c = b.closest('.cos'), f = c.querySelector('.mo'); const on = c.classList.toggle('all'); b.dataset.n ||= b.innerHTML; b.innerHTML = on ? `<b>접기</b>${ic('caret-up')}` : b.dataset.n; if (on) f?.focus({ preventScroll: true }); else b.scrollIntoView({ block: 'nearest' }); }; });   /* 12-27 뮤즈: 펼친 뒤 접기 */ root.querySelectorAll('.cp img').forEach(m => { m.onerror = () => m.remove(); }); };
 /* 장소 화면 안 칸: 판정 이유 바로 다음. 추천할 것이 없으면 칸째 사라짐 */
 export async function slot(el, p, o = {}) {
   const L = await courses(p, o.date); if (!el.isConnected) return; if (!L.length) { el.remove(); return; }
