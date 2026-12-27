@@ -2,7 +2,7 @@
    - 묶음과 대표 사진은 data/nh/ex.json(tools/ex_build.py, 눈으로 보고 고른 곳만).
    - 판정은 미리 해 둔 7일 판정(pre)으로 세고, 화면에 보이는 줄은 그 자리에서 다시 판정해 장소 화면과 맞춤.
    - 주소: #/acts/<묶음>[/all] · #/acts/nation[/<대륙>] · #/acts/c-JP[/<취향>|/all] · #/acts/pick[/2~8] · #/acts/me[/all] · #/acts/edit · #/acts/t-<공유> */
-import * as T from './taste.js?v=20261227231548';
+import * as T from './taste.js?v=20261228012036';
 const OV = new Map(), FIX = new Set();   // OV: 그 자리에서 다시 본 판정, FIX: 다 다시 본 묶음+날
 let C, B = null, run0 = 0;   // C: nh.js 부품, B: 자료
 const F = { s: 'best', ct: '', cc: '', zid: '', a: '', go: 0 }, FQ0 = { ...F }; let fk = '', here = null;
@@ -58,7 +58,7 @@ const cd = (href, n, img, cnt, go, cl = '', op) => `<a class="ecd ${cl}" href="$
 const gcd = (k, cl) => { const g = B.E.g[k], L = ids(g); return cd(`#/acts/${k}`, TT(g.n), C.thumb(B.E.u[g.cv] || g.cv, cl === 'w' ? 1280 : 960), L.length, goN(L)[B.k] || 0, cl, g.op); };
 const mini = (href, n, i, L) => `<a href="${href}"><span class="mi" data-xi="${i ?? ''}">${i != null && photo(i, 250) ? `<img src="${C.E(photo(i, 250))}" alt="" loading="lazy">` : ''}</span><span><b>${n}</b><small>${B.days.length ? (goN(L)[B.k] ? `<i data-noi18n>GO</i> <span>${C.NN(goN(L)[B.k])}곳</span>` : '<span>GO 없음</span>') : `<span>${C.NN(L.length)}곳</span>`}</small></span></a>`;
 const bestPic = L => L.find(i => B.E.u[B.X.r[i][0]]) ?? L.find(i => B.X.r[i][6] & 8192 && !(B.X.r[i][6] & 1 << 19)) ?? L.find(i => B.X.r[i][6] & 8192);
-const row = (i, why) => { const r = B.X.r[i], c = code(i), d = B.ds.get(i), u = photo(i, 500), pc = C.wide(), wk = B.days.length ? `<span class="wk">${B.days.map((x, j) => { const k = code(i, j); return `<i class="zz${isG(k) ? 'g' : k === '-' ? 'n' : k}${j === B.k ? ' on' : ''}" data-j="${j}">${pc ? VW(k) : k === '-' ? '<span data-noi18n>–</span>' : `<span>${new Date(x + 'T12:00').toDateString() === new Date().toDateString() ? '오늘' : WD[new Date(x + 'T12:00').getDay()]}</span>`}</i>`; }).join('')}</span>` : '';
+const row = (i, why) => { const r = B.X.r[i], c = code(i), d = B.ds.get(i), u = photo(i, 500), pc = C.wide(), wk = B.days.length ? `<span class="wk">${B.days.map((x, j) => { const k = code(i, j); return `<i class="zz${isG(k) ? 'g' : k === '-' ? 'n' : k}${j === B.k ? ' on' : ''}" data-j="${j}">${pc ? VW(k) : k === '-' ? '<span data-noi18n>–</span>' : `<span>${new Date(x + 'T12:00').toDateString() === new Date().toDateString() ? (window.__lang === 'en' ? WD[new Date(x + 'T12:00').getDay()] : '오늘') : WD[new Date(x + 'T12:00').getDay()]}</span>`}</i>`; }).join('')}</span>` : '';
   return `<a class="erw" href="#/w/${r[0]}" data-xr="${i}"><span class="pim">${u ? `<img src="${C.E(u)}" alt="" loading="lazy" decoding="async">` : ''}<em>${VW(c)}</em></span><span class="tx"><b>${nameI(i)}</b><small>${whereI(i)}${F.s === 'near' && POS && r[4] != null ? ` · <span data-noi18n>${C.NN(Math.round(C.km(POS[0], POS[1], r[4], r[5])))}km</span>` : ''}</small><span class="ds">${d ? TT(d[3]) : ''}</span>${typeof why === 'string' && why ? `<span class="why">${why}</span>` : ''}${pc ? '' : wk}</span>${pc ? wk : ''}</a>`; };
 /* 화면에 가까워진 줄: 사진을 받고, 고른 날 판정을 장소 화면과 같은 식으로 다시 봄 */
 const q = []; let qn = 0; const pump = () => { while (qn < 4 && q.length) { const f = q.shift(); qn++; f().catch(() => {}).finally(() => { qn--; pump(); }); } };

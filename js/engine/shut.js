@@ -26,7 +26,10 @@ export function shutOn(cx, key) {   // 닫혀 있으면 한 문장, 아니면 ''
 // 시즌이 아니면 볼 것이 없거나(꽃·눈·축제·고래) 업체가 안 하거나 위험한 것(높은 산길·얼음·물놀이). 나머지는 GO 는 날씨대로, 시즌은 옆에 따로 적음
 const HARD = new Set(['mountain', 'hike', 'climb', 'glacier', 'ski', 'flower', 'event', 'whale', 'safari', 'boat', 'paddle', 'raft', 'swim', 'balloon', 'skydive', 'paraglide', 'zip', 'flight', 'camp', 'land_etc']);
 const PASS = /고개|고갯길|패스\b|\bpass\b|빙하|스키|단풍|벚꽃|설경|눈꽃|상고대|개화|축제|festival|glacier/i;
-export const seasonHard = (a, n = '') => HARD.has(a) || PASS.test(n);
+/* 12-28: 꽃·단풍·반딧불은 그때가 아니면 볼 것이 없음(12월에 억새·반딧불·청보리밭이 GO 로 나오던 것). 동굴·천문대·도시처럼 이름에만 든 곳은 뺌 */
+export const BLOOM = { test: n => /벚꽃|단풍|은행나무|수국|유채|매화|억새|핑크뮬리|양귀비|등나무|연꽃|튤립|라벤더|해바라기|청보리|반딧불|코스모스|철쭉|진달래|자카란다/.test(n || '') && !/동굴|천문대|협곡|도시|해돋이|일출|일몰|노을|별/.test(n || '') };
+export const bloomM = (n, cc) => (cc !== 'KR' && cc !== 'JP' ? [] : /벚꽃/.test(n) && !/단풍/.test(n) ? [3, 4] : /단풍/.test(n) && !/벚꽃/.test(n) ? [10, 11] : []);   // 좋은 달을 아직 안 적은 한국·일본 벚꽃·단풍만
+export const seasonHard = (a, n = '') => HARD.has(a) || PASS.test(n) || BLOOM.test(n);
 export const inSeason = (m, mo) => { const s = (m || []).map(Number).filter(x => x >= 1 && x <= 12); return !s.length || s.length > 9 ? 0 : s.includes(mo) ? 0 : s.some(x => (x - mo + 12) % 12 === 1 || (mo - x + 12) % 12 === 1) ? 1 : 2; };   // 0 안(또는 모름) · 1 앞뒤 한 달 · 2 밖
 
 /* 대부분 문을 닫는 큰 명절(12-25 점검 27번): 표를 사고 들어가는 곳은 GO 옆에 '휴무일 수 있음'. 판정은 그대로. 자료 = data/nh/bigday.json (tools/bigday.py) */
