@@ -179,6 +179,7 @@ async function placePage(env, req, id) {
     preAll(env, req).catch(() => null),
     langIdx(u => getJSON(env, req, u)),   // 언어 짝(hreflang, 12-26)
   ]);
+  const lg = (await getJSON(env, req, `/data/nh/ls/${(parseInt(id.slice(1, 3), 16) >> 2).toString(16).padStart(2, '0')}.json`))?.[id];   // 긴 소개(12-27)
   const p = (list || []).find(x => x.id === id);
   if (!p) return null;
   const z = (zones || []).find(x => x.id === zid) || { n: '' };
@@ -203,7 +204,8 @@ async function placePage(env, req, id) {
   const warn = x => /주의|시기/.test(x.t || ''), F = facts.filter(x => x.f && fresh(x.f));
   const dot = x0 => { const x = polite(x0); return /[.!?]$/.test(x) ? x : x + (/[다요]$/.test(x) ? '.' : ''); }, fact = f => `<p>${esc(dot(f.f))}${f.u ? `<a href="${esc(f.u)}" rel="nofollow noopener">출처</a>` : ''}</p>`;
   const main = F.filter(x => !warn(x)), wr = F.filter(warn);
-  const intro = p.l || main.length ? `<section><h2>${/[가-힣]/.test(p.n) ? '어떤 곳인가요' : '소개'}</h2><div class="intro">${p.l ? `<p>${esc(dot(p.l))}</p>` : ''}${main.slice(0, 6).map(fact).join('')}</div></section>` : '';
+  const cutX = t => (lg.x || []).reduce((a, [q, d]) => (days[0] >= d ? a.replace(q, '') : a), String(t || '')).trim(), longS = lg ? [['why', '왜 여기인가요'], ['see', '무엇을 보나요'], ['story', '이곳의 이야기'], ['tip', '가기 전에']].filter(([k]) => lg[k]).map(([k, h]) => `<section><h2>${h}</h2><div class="intro">${cutX(lg[k]).split(/\n+/).filter(Boolean).map(x => `<p>${esc(x)}</p>`).join('')}</div></section>`).join('') : '';   // 앱의 긴 소개와 같은 글
+  const intro = lg ? `${lg.card ? `<section><h2>어떤 곳인가요</h2><div class="intro"><p>${esc(cutX(lg.card))}</p></div></section>` : ''}${longS}` : p.l || main.length ? `<section><h2>${/[가-힣]/.test(p.n) ? '어떤 곳인가요' : '소개'}</h2><div class="intro">${p.l ? `<p>${esc(dot(p.l))}</p>` : ''}${main.slice(0, 6).map(fact).join('')}</div></section>` : '';
   const seasonS = (p.m || []).length && p.m.length < 12 ? `<section><h2>시즌은 ${ranges(p.m)}입니다</h2><div class="sm">${Array.from({ length: 12 }, (_, i) => `<span${p.m.includes(i + 1) ? ' class="in"' : ''}><i></i>${i + 1}</span>`).join('')}</div>${seasonHard(p.a, p.n) && inSeason(p.m, nowMonth()) === 2 ? `<p class="note">${nowMonth()}월은 시즌 밖이라 날씨가 좋아도 GO로 보지 않습니다.</p>` : ''}</section>` : '';
   const RS = { 필요: '예약해야 합니다', 권장: '예약하는 편이 좋습니다', 불필요: '예약 없이 갑니다', '필요 없음': '예약 없이 갑니다' };
   const rows = pr ? [['운영 시간', pr.h], ['휴무', pr.off], ['요금', pr.fee], ['예약', pr.rsv && (RS[pr.rsv] || pr.rsv)], ['가는 법', pr.go], ['주소', pr.ad]].filter(r => r[1]) : [];
@@ -322,6 +324,28 @@ ${credits([...reps.map(({ p }) => ({ n: p.n, ...p.ph[0] })), ...live.filter(zph)
   return page({ title: `${c.n} 여행 · 언제 가면 좋은지와 도시·지역 ${live.length}곳`, body, canon: `${BASE}/w/c/${cc}`, index: c.c > 0, desc: `${c.n} 여행 장소 ${num(c.c)}곳을 도시·지역 ${live.length}곳으로 나눠 보여 드립니다.${best ? ` 시즌인 장소가 가장 많은 달은 ${best}입니다.` : ''}${tops ? ` ${tops}.` : ''}`, image: hero ? thumb(hero, 960) : '', extra });
 }
 
+/* 둘러보기 묶음(12-27): /w/t 는 모든 묶음, /w/t/<묶음> 은 그 묶음의 장소 전부. 앱의 #/acts/<묶음> 은 구글이 못 읽음 */
+async function groupsOf(env, req) {
+  const [A, B] = await Promise.all([getJSON(env, req, '/data/nh/ex.json'), getJSON(env, req, '/data/nh/ex2.json')]);
+  const o = new Map(); for (const [k, g] of Object.entries(A?.g || {})) if (g.L?.length >= 5) o.set(k, { ...g, c: g.c || '하고 싶은 것' }); for (const [k, g] of Object.entries(B?.g || {})) if (g.I?.length >= 5) o.set(k, g); return { G: o, u: A?.u || {} };
+}
+const gN = g => (g.L || g.I).length, gCv = (g, u) => (/^w[0-9a-f]{8}$/.test(g.cv || '') ? u[g.cv] : g.cv) || '';
+const gCard = (k, g, u) => `<li><a href="/w/t/${esc(k)}">${img(gCv(g, u), g.n, 330, 'ph')}<span class="nm">${esc(g.n)}</span><span class="mt" style="display:block">${num(gN(g))}곳</span></a></li>`;
+async function groupPage(env, req, key) {
+  const { G, u } = await groupsOf(env, req); if (!G.size) return null;
+  if (!key) {
+    const by = new Map(); for (const [k, g] of G) by.has(g.c) ? by.get(g.c).push([k, g]) : by.set(g.c, [[k, g]]);
+    const body = `<div class="crumb"></div><h1>재미로 고르는 여행지 묶음 ${G.size}가지</h1><p class="lead">장소를 이름이 아니라 끌리는 이유로 모았습니다. 묶음을 누르면 장소마다 어떤 곳인지 한 줄로 볼 수 있습니다.</p>${[...by].map(([c, L]) => `<div class="hd"><h2>${esc(c)}</h2></div><ul class="rc">${L.map(([k, g]) => gCard(k, g, u)).join('')}</ul>`).join('')}`;
+    return page({ title: `재미로 고르는 여행지 묶음 ${G.size}가지`, body, canon: `${BASE}/w/t`, index: true, desc: `${[...G.values()].slice(0, 6).map(g => g.n).join(', ')} 등 끌리는 이유로 모은 여행지 묶음 ${G.size}가지입니다.`, image: '', extra: ld(crumbLd([['GONOGO', BASE + '/'], ['여행지 묶음', `${BASE}/w/t`]])) });
+  }
+  const g = G.get(key); if (!g) return null; const L = g.L || (await getJSON(env, req, `/data/nh/ex2/${g.k}.json`))?.[key]; if (!L?.length) return null;
+  const pu = r => r[4] || u[r[0]] || '', lead = g.p || `${g.n}으로 고른 곳`, same = [...G].filter(([k, x]) => k !== key && x.c === g.c).slice(0, 8), url = `${BASE}/w/t/${key}`;
+  const body = `<div class="crumb"><a href="/w/t">여행지 묶음</a></div><h1>${esc(g.n)}</h1><p class="lead">${esc(g.p || '')}${g.p ? '. ' : ''}모두 ${num(L.length)}곳입니다.</p><div class="bts"><a class="btn" href="/#/acts/${esc(key)}">오늘 GO인 곳부터 보기</a></div>
+<ul class="zl gl2">${L.map(r => `<li><a href="/w/${esc(r[0])}">${img(pu(r), r[1], 250)}<span><span class="nm" style="display:block">${esc(r[1])}</span><span class="mt">${esc(r[2] || '')}</span>${r[3] ? `<span class="mt" style="display:block;color:var(--fg)">${esc(r[3])}</span>` : ''}</span><span class="chev" aria-hidden="true">›</span></a></li>`).join('')}</ul>
+${same.length ? `<div class="hd"><h2>비슷한 묶음</h2></div><ul class="rc">${same.map(([k, x]) => gCard(k, x, u)).join('')}</ul>` : ''}`;
+  return page({ title: `${g.n}${g.p ? `, ${g.p}` : ''} ${L.length}곳`, body, canon: url, index: true, desc: `${g.p ? `${g.p} ${L.length}곳입니다. ` : ''}${L.slice(0, 6).map(r => r[1]).join(', ')} 등이 있습니다. 오늘 날씨로 가도 되는지도 GO, 주의, NO-GO로 볼 수 있습니다.`, image: gCv(g, u) ? thumb(gCv(g, u), 960) : '', extra: ld(crumbLd([['GONOGO', BASE + '/'], ['여행지 묶음', `${BASE}/w/t`], [g.n, url]])) + ld(listLd(g.n, L.map(r => [r[1], `${BASE}/w/${r[0]}`]))) });
+}
+
 async function monthPage(env, req, mo) {
   const [MJ, countries, KN] = await Promise.all([getJSON(env, req, `/data/world/index/months.json`), getJSON(env, req, `/data/world/countries.json`), getJSON(env, req, `/data/known_names.json`)]);
   const T = MJ?.top?.[String(mo)];
@@ -341,7 +365,7 @@ ${monthLinks(mo)}
 <ul class="rc mc">${N.slice(0, 12).map(card).join('')}</ul>
 <div class="two"><section><h2>장소 수 순 13~${N.length}위</h2><ol class="rk">${N.slice(12).map((x, i) => line(x, i + 13, frac(x))).join('')}</ol></section>
 <section><h2>비율 순 · 장소 15곳 이상인 지역</h2><ol class="rk">${R.map((x, i) => line(x, i + 1, `${Math.round(100 * x.good / x.all)}%<small>${frac(x)}</small>`)).join('')}</ol></section></div>
-<p class="wait"><a href="/w/m/${prev}">${prev}월에 가기 좋은 여행지</a> · <a href="/w/m/${next}">${next}월에 가기 좋은 여행지</a></p>
+<p class="wait"><a href="/w/m/${prev}">${prev}월에 가기 좋은 여행지</a> · <a href="/w/m/${next}">${next}월에 가기 좋은 여행지</a> · <a href="/w/t">재미로 고르는 여행지 묶음</a></p>
 ${credits([...N, ...R].map(x => ({ n: x.name, pg: x.pg })))}`;
   const tops = N.slice(0, 6).map(x => x.name).join(', ');
   const extra = ld(crumbLd([['GONOGO', BASE + '/'], [`${mo}월에 가기 좋은 여행지`, `${BASE}/w/m/${mo}`]])) + ld(listLd(`${mo}월에 가기 좋은 여행지`, N.map(x => [`${x.name} · ${x.c}`, `${BASE}/w/z/${x.id}`])));
@@ -360,6 +384,7 @@ export async function onRequestGet({ request, env, params }) {
   let html = null;
   if (parts[0] === 'z' && /^[A-Z]{2}-[0-9a-f]{6}$/.test(parts[1] || '')) html = await zonePage(env, request, parts[1]);
   else if (parts[0] === 'c' && /^[A-Z]{2}$/.test(parts[1] || '')) html = await countryPage(env, request, parts[1]);
+  else if (parts[0] === 't' && parts.length < 3 && /^[\w-]{0,40}$/.test(parts[1] || '')) html = await groupPage(env, request, parts[1] || '');
   else if (parts[0] === 'm' && /^([1-9]|1[0-2])$/.test(parts[1] || '') && parts.length === 2) html = await monthPage(env, request, +parts[1]);
   else if (/^w[0-9a-f]{8}\d*$/.test(parts[0] || '')) { const l = new URL(request.url).searchParams.get('l'); html = l && Object.hasOwn(SL, l) ? await sharePage(env, request, parts[0], l) : await placePage(env, request, parts[0]); }
   if (!html) return new Response('찾는 장소가 없습니다.', { status: 404, headers: { 'content-type': 'text/plain; charset=utf-8' } });

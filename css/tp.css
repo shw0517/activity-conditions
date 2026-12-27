@@ -88,3 +88,7 @@
 .me:where(.tp,.tp *){display:block;margin-top:3px;font-size:14px;line-height:1.45;color:var(--nf);word-break:keep-all;overflow-wrap:anywhere}
 .cpy:where(.nhov,.nhov *){width:100%;margin-top:12px;padding:12px;border:1px solid var(--ln);border-radius:8px;background:var(--nb);color:var(--nf);font-size:16px}
 .got:where(.tp,.tp *){display:inline-flex;align-items:center;gap:7px;margin-top:22px;min-height:44px}
+
+/* 12-27 내 여행 맨 위: 좋은 날에 가는 곳 수와 출발일 비교 */
+.nh .tsm{padding:20px 0 16px;border-bottom:1px solid var(--ln)}.nh .tsm[hidden]{display:none}.nh .tsm h2{margin:0;font-size:22px;font-weight:700;line-height:1.35;letter-spacing:-.035em}.nh .tsm h3{margin:20px 0 0;font-size:17px;font-weight:680}.nh .tsm h3:first-child{margin-top:0}.nh .tsm p{margin:3px 0 0;font-size:15px;line-height:1.5;color:var(--sub)}.nh .tsm .bt{margin-top:12px}
+.nh .tsm .dep{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;margin-top:10px}.nh .tsm .dep button{display:grid;justify-items:center;gap:2px;padding:9px 0 8px;border-bottom:3px solid transparent;font-size:14px;color:var(--mut);white-space:nowrap}.nh .tsm .dep b{font-size:18px;font-weight:560;color:var(--sub)}.nh .tsm .dep .mx b{font-weight:760;color:var(--nf)}.nh .tsm .dep .on{border-color:#E9B949;color:var(--nf)}
