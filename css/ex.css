@@ -36,3 +36,5 @@
 :lang(ja) .bq,:lang(zh) .bq{word-break:normal;line-break:strict}
 #ex-top .none{min-height:150px}
 .bq .why{display:block;margin-top:5px;font-size:14px;color:var(--sub);word-break:keep-all}
+.bq .gr .mo{display:none}.bq .es.all .gr .mo{display:block}.bq .xm{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;height:48px;margin-top:12px;border:1px solid var(--line);border-radius:8px;background:none;color:var(--fg);font:inherit;font-size:16px;font-weight:600;cursor:pointer}
+@media(max-width:1099px){.bq .es .gr:not(.n1)>.ecd:nth-child(odd):last-child{grid-column:1/-1}}
