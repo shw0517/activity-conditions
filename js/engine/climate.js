@@ -15,14 +15,14 @@ const zoneClim = k => (ZC[k] ||= import(`./wpack.js?v=${V}`).then(m => m.zoneCli
 export const climRec = async key => (String(key).startsWith('z-') ? zoneClim(key) : fetch(`/data/clim/${encodeURIComponent(key)}.json?v=${V}`).then(r => (r.ok ? r.json() : null)).catch(() => null));
 // 추워야 하는 곳·바람이 있어야 하는 곳은 5년 기록도 그 기준으로 따로 계산한 것을 씀(12-25, tools/clim_mode.py): 스키장·얼음 축제·눈 풍경·눈 활동 → snow, 카이트서핑 → kite
 const SNOW = new Set(['ski', 'icefest', 'snowview', 'snowact']); let MD = null;
-export const climMode = k => (SNOW.has(k) ? 'snow' : k === 'kite' ? 'kite' : '');
+export const climMode = k => (SNOW.has(k) ? 'snow' : k === 'kite' ? 'kite' : k === 'aurora' ? 'astrophoto' : k === 'balloon' ? 'none' : '');   // 12-28 오로라는 밤 구름으로(낮 산책 기준이라 2월 6%이던 것), 열기구는 실제로 뜬 날의 기록이 없어 숨김(1월 92%로 나오는데 실제는 29%)
 const modeKey = async id => { const M = await (MD ||= fetch(`/data/nh/mode.json?v=${V}`).then(r => (r.ok ? r.json() : {})).catch(() => ({}))); return climMode(M[id] || (await import(`../places.js?v=${V}`)).placeById?.(id)?.a0); };
 export async function climOf(id, act) {
   { const o = await ownClim(id); if (o) return { bins: o[3], wave: !!o[2], ak: o[1] }; }
   const key = await climKey(id);
   if (key.startsWith('z-')) {   // 지역 기록: 종목마다 반달 24칸이 a[종목].b 에 있음
     const z = await zoneClim(key); if (!z) return null;
-    const mk = await modeKey(id); if (mk === 'snow' && z.a?.[mk]?.b && Math.max(...z.a[mk].b.map(x => x ?? 0)) <= 10) return null;   // 평지 기록이 산 위 눈을 대신 못 함(world_judge.js lowland 와 같은 규칙)
+    const mk = await modeKey(id); if (mk === 'none') return null; if (mk === 'snow' && z.a?.[mk]?.b && Math.max(...z.a[mk].b.map(x => x ?? 0)) <= 10) return null;   // 평지 기록이 산 위 눈을 대신 못 함(world_judge.js lowland 와 같은 규칙)
     if (mk && z.a?.[mk]?.b) return { bins: z.a[mk].b, fail: z.a[mk].fail, m: z.m, wave: false, src: z.src, zone: 1, ak: mk };
     for (const k of [act.id, ...(act.matchActs || [])]) if (z.a?.[k]?.b) return { bins: z.a[k].b, fail: z.a[k].fail, m: z.m, wave: false, src: z.src, zone: 1 };
     const s = z.a?.sightsee; return s?.b ? { bins: s.b, fail: s.fail, m: z.m, wave: false, src: z.src, zone: 1, base: 1 } : null;   // 체험처럼 따로 기록이 없는 종목은 야외 구경 기록(목록 판정과 같음, 12-24)

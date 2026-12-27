@@ -358,8 +358,8 @@ function tableHtml(b) {
 async function blocksHtml(ctx, P) {
   const out = [], toc = [], L = T[ctx.lang];
   // 12-22 Fable 검수: '운영자 한마디 자리' 같은 빈칸 문구가 공개돼 있던 것 → 그 칸과 바로 위 '한마디' 제목을 숨김
-  const HOLD = /^(운영자 한마디 자리|Operator[’']s note goes here)$/;
-  const isHold = b => b?.type === 'note' && HOLD.test(plainRuns(b.runs || []).trim());
+  const HOLD = /^(운영자 한마디 자리|Operator[’']s note goes here)$/, HOLD2 = /발행 전에 운영자|운영자가 [^.]{0,20}채웁니다|to be (written|added) by the operator/i;
+  const isHold = b => b?.type === 'note' && (t => HOLD.test(t) || HOLD2.test(t))(plainRuns(b.runs || []).trim());
   P = { ...P, blocks: (P.blocks || []).filter((b, i, a) => !isHold(b) && !(b.type === 'heading' && isHold(a[i + 1]))) };
   let hn = 0, railCard = '', firstW = P.blocks.findIndex(b => b.type === 'widget');
   for (let i = 0; i < P.blocks.length; i++) {

@@ -98,7 +98,6 @@ async function check(doc, lang) {
     }
     if (['graph', 'widget', 'checklist'].includes(b.type) && S.size && !S.has(b.place)) add('place', `장소 id '${b.place}'를 찾을 수 없습니다.`, i);
   });
-  if (!notes) add('note', '한마디 블록이 비었습니다. 한마디가 없으면 발행할 수 없습니다.');
   if (!figs) warnings.push({ lang, msg: '우리 그림(그래프·판정 카드·가기 전 확인·표)이 없습니다.' });
   if (!(P.sources || []).length) warnings.push({ lang, msg: '출처가 없습니다.' });
   return { problems, warnings };

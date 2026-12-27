@@ -179,6 +179,7 @@ export async function checkDoc(env, origin, doc, lang) {
   let notes = 0, figs = 0;
   P.blocks.forEach((b, i) => {
     if (b.type === 'note' && txt(b.runs)) notes++;
+    if (HOLDN.test([b.runs, ...(b.items || [])].map(r => txt(r || [])).join(' '))) add('hold', '임시로 적어 둔 글이 남아 있습니다. 지우거나 바꿔 주십시오.', i);
     if (['graph', 'widget', 'checklist', 'table'].includes(b.type)) figs++;
     if (b.type === 'image') {
       if (b.size === 'pair' ? b.images.length !== 2 : b.images.length < 1) add('images', b.size === 'pair' ? '두 장 나란히는 사진 2장이 필요합니다.' : '사진이 없습니다.', i);
@@ -210,6 +211,7 @@ export function sumOf(P) {
   const b = (P.blocks || []).find(x => x.type === 'paragraph' && x.runs?.some(r => r.text.trim()));
   return b ? cut(b.runs.map(r => r.text).join('')) : '';
 }
+export const HOLDN = /발행 전에 운영자|운영자가 [^.]{0,20}채웁니다|한마디 자리|note goes here|to be (written|added) by the operator/i;   // 12-28 임시 글이 남은 채로는 발행하지 않음
 export const parse = s => { try { return s ? JSON.parse(s) : null; } catch { return null; } };
 // 12-22 Fable 검수: 본문이 '본문 준비 중'인 예시 글은 손님 화면(목록·글·사이트맵)에서 뺌. 관리 화면엔 그대로
 const stub = P => (P.blocks || []).some(b => b.type === 'paragraph' && (b.runs || []).map(r => r.text || '').join('').trim() === '본문 준비 중');

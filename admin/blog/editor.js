@@ -62,7 +62,7 @@ const MENU = [
   { t: 'widget', n: '판정 위젯', d: '이번 주 판정 카드', i: 'gauge', k: '판정 위젯 카드 widget' },
   { t: 'checklist', n: '가기 전 확인', d: '긴급 번호·병원·공항·규정', i: 'first-aid-kit', k: '가기 전 확인 체크 안전' },
   { t: 'places', n: '관련 장소 카드', i: 'map-pin', k: '장소 카드 관련' },
-  { t: 'note', n: '한마디', d: '운영자 말 · 판마다 1개 필수', i: 'chat-circle-text', k: '한마디 운영자 note', text: 1 },
+  { t: 'note', n: '한마디', d: '운영자 말 · 없어도 됨', i: 'chat-circle-text', k: '한마디 운영자 note', text: 1 },
 ];
 const BLOCK_NAME = { paragraph: '문단', heading: '소제목', quote: '인용', list: '목록', divider: '구분선', table: '표', image: '사진', graph: '우리 그래프', widget: '판정 위젯', checklist: '가기 전 확인', places: '관련 장소 카드', note: '한마디' };
 const EXTRA_ICONS = [['info', '안내'], ['warning', '주의'], ['phone', '전화'], ['first-aid', '응급'], ['airplane', '공항'], ['calendar-blank', '날짜']];
@@ -476,7 +476,7 @@ function blockEl(B, i) {
     if (!B.items.length) B.items = [[]];
   } else if (t === 'divider') body.innerHTML = '<hr aria-label="구분선">';
   else if (t === 'note') {
-    body.innerHTML = `<section class="pan wcard"><div class="wh">${ico('chat-circle-text')}한마디 <small style="font-weight:400;font-size:12px;color:var(--fg3)">운영자 말 · 판마다 1개 필수</small></div>${ceHTML('runs', B.runs, '예) 프리다이버라면 이 수온엔 5mm를 챙기십시오.')}<p class="wnote nh"></p></section>`;
+    body.innerHTML = `<section class="pan wcard"><div class="wh">${ico('chat-circle-text')}한마디 <small style="font-weight:400;font-size:12px;color:var(--fg3)">운영자 말 · 없어도 됨</small></div>${ceHTML('runs', B.runs, '예) 프리다이버라면 이 수온엔 5mm를 챙기십시오.')}<p class="wnote nh"></p></section>`;
   } else if (t === 'table') body.append(tableBody(B));
   else if (t === 'image') body.append(imageBody(B));
   else if (['graph', 'widget', 'checklist', 'places'].includes(t)) body.append(widgetBody(B));
@@ -735,9 +735,8 @@ function localCheck(lang) {
   if (!P) return probs;
   if (!P.title.trim()) add('title', '제목이 비었습니다.');
   if (D.cover) { if (!D.cover.credit?.trim()) add('cover.credit', '대표 사진 출처가 비었습니다.'); if (!D.cover.alt?.[lang]?.trim()) add('cover.alt', '대표 사진 설명이 비었습니다.'); }
-  let notes = 0;
   P.blocks.forEach((b, i) => {
-    if (b.type === 'note' && rtext(b.runs).trim()) notes++;
+    if (HOLDN.test([b.runs, ...(b.items || [])].map(r => rtext(r || [])).join(' '))) add('hold', '임시로 적어 둔 글이 남아 있습니다. 지우거나 바꿔 주십시오.', i);
     if (b.type === 'image') {
       const n = (b.images || []).filter(m => m.key || m._local).length;
       if (b.size === 'pair' ? n !== 2 : n < 1) add('images', b.size === 'pair' ? '두 장 나란히는 사진 2장이 필요합니다.' : '사진이 없습니다.', i);
@@ -746,9 +745,9 @@ function localCheck(lang) {
     if (['graph', 'widget', 'checklist'].includes(b.type) && !b.place) add('place', `${BLOCK_NAME[b.type]}의 장소가 비었습니다.`, i);
     if (['graph', 'widget'].includes(b.type) && b.place && !b.act) add('act', `${BLOCK_NAME[b.type]}의 종목이 비었습니다.`, i);
   });
-  if (!notes) add('note', '한마디가 비었습니다. 한마디가 없으면 발행할 수 없습니다.');
   return probs;
 }
+const HOLDN = /발행 전에 운영자|운영자가 [^.]{0,20}채웁니다|한마디 자리|note goes here|to be (written|added) by the operator/i;   // 12-28 임시 글이 손님에게 나갈 뻔함
 let CHK_T = 0;
 function runChecks() {
   clearTimeout(CHK_T);
