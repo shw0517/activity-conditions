@@ -10,7 +10,7 @@
 // 겉모양(12-24 대표 승인): 앱 장소 화면(js/ui/vd.js heroHtml, css/nh.css .vhero)과 같은 모양 — 큰 사진 위 이름·오늘은·큰 판정. 밝게·어둡게는 기기 설정대로. 칩 모서리 6 · 단추 8, 글자 12 이상, 금색은 로고에만.
 // 판정 = R2 pre/h/all-<시각%48>.json(앱 목록과 같은 값). 장소 순번은 index/loc 의 셋째 값(tools/loc_idx.py), 목록 지문(_h)이 다르면 판정 없이 앱으로 안내
 import { polite } from '../../js/engine/polite.js';
-import { shutOn, shutWord, seasonHard, inSeason } from '../../js/engine/shut.js';
+import { shutOn, shutWord, seasonHard, inSeason, setSS, ssOf, ssAt } from '../../js/engine/shut.js';
 import { tzAt, offAt } from '../_tz.js';
 import { offsetFor } from '../_wxlib.js';
 import { koName } from '../../js/ui/pname.js';
@@ -178,6 +178,7 @@ async function placePage(env, req, id) {
     getJSON(env, req, `/data/world/prac/${cc}.json`),
     preAll(env, req).catch(() => null),
     langIdx(u => getJSON(env, req, u)),   // 언어 짝(hreflang, 12-26)
+    getJSON(env, req, `/data/nh/ss.json`).then(setSS).catch(() => 0),
   ]);
   const lg = (await getJSON(env, req, `/data/nh/ls/${(parseInt(id.slice(1, 3), 16) >> 2).toString(16).padStart(2, '0')}.json`))?.[id];   // 긴 소개(12-27)
   const p = (list || []).find(x => x.id === id);
@@ -188,7 +189,9 @@ async function placePage(env, req, id) {
   const facts = storyCC?.[zid]?.[id] || [], pr = prCC?.[id] || null;
   const closed = p.ac?.st === 'closed', ssn = MON(p.m);
   // 판정: 앱 목록과 같은 글자
-  const days = Array.from({ length: 7 }, (_, i) => kst(i)), L = pre && no != null && (pre.h === loc._h || (loc._p && pre.h === loc._p[1] && no < loc._p[0])) && !closed ? days.map(d => (shutOn(p.cx, d) ? 'c' : pre.d[d]?.[no] || '-')) : days.map(d => (!closed && shutOn(p.cx, d) ? 'c' : '-')), vw = i => (L[i] === 'c' ? shutWord(shutOn(p.cx, days[i]) || '') : V[L[i]][1]);   // 12-26 휴무·행사 기간을 날짜마다 덮음(히메지성 12/29 가 GO 로 보이던 것)
+  // 12-28: 판정표가 새로 계산되기 전에도 12월 벚꽃이 GO 로 안 나오게, 철은 여기서 바로 봄(앱의 seasonGate 와 같은 규칙)
+  const s9 = ssOf(p), offS = d => !!s9 && 'NEO'.includes(s9[0]) && !s9[2] && ssAt(p, d) === 2;
+  const days = Array.from({ length: 7 }, (_, i) => kst(i)), L0 = pre && no != null && (pre.h === loc._h || (loc._p && pre.h === loc._p[1] && no < loc._p[0])) && !closed ? days.map(d => (shutOn(p.cx, d) ? 'c' : pre.d[d]?.[no] || '-')) : days.map(d => (!closed && shutOn(p.cx, d) ? 'c' : '-')), L = L0.map((c, i) => (!closed && c !== 'c' && offS(days[i]) ? 's' : c)), vw = i => (L[i] === 'c' ? shutWord(shutOn(p.cx, days[i]) || '') : V[L[i]][1]);   // 12-26 휴무·행사 기간을 날짜마다 덮음(히메지성 12/29 가 GO 로 보이던 것)
   // 낮에 가는 곳인데 그곳이 이미 저녁(18시 뒤)이면 '오늘은' 대신 내일 판정부터(12-24)
   const lt = p.lon == null ? null : new Date(Date.now() + (offAt(tzAt(p.lat, p.lon)) ?? offsetFor(null, p.lon)) * 1e3), T0 = !!lt && lt.toISOString().slice(0, 10) === days[0] && lt.getUTCHours() >= 18 && !/stars|aurora|camp|night|firefly/.test([].concat(p.a || []).join()) && /[ghx]/.test(L[0]) && /[ghx]/.test(L[1]) ? 1 : 0;
   const t = closed ? ['off', '갈 수 없음', p.ac.why ? `${String(p.ac.why).replace(/[.\s]+$/, '')}.` : '지금은 닫혀 있습니다.'] : V[L[T0]] && [V[L[T0]][0], vw(T0), V[L[T0]][2]], nx = L.findIndex((x, i) => i > T0 && (x === 'g' || x === 'i')), nGo = L.filter(x => x === 'g' || x === 'i').length;

@@ -2,7 +2,9 @@
    자료 data/nh/day.json {번호 8자리: 'D' | 'D:섬' | 'B:섬' | 'C:섬' | 'R'} 는 tools/day_flags.py 가 만듦(사람이 읽듯 한 줄씩 읽어 가른 것) */
 const V = (import.meta.url.match(/v=(\d+)/) || [])[1] || '';
 let M = null, _p = null;
-export const loadDay = () => (_p ||= fetch(`/data/nh/day.json?v=${V}`).then(r => (r.ok ? r.json() : {})).catch(() => ({})).then(d => (M = d)));
+const get = () => fetch(`/data/nh/day.json?v=${V}`).then(r => { if (!r.ok) throw 0; return r.json(); }), again = ms => new Promise(ok => setTimeout(ok, ms)).then(get);
+/* 안전이 걸린 자료라 못 받으면 두 번 더 받고, 그래도 안 되면 다음에 물을 때 다시(12-28: 한 번 못 받아 백록담 다음에 여섯 곳을 넣던 것) */
+export const loadDay = () => (_p ||= get().catch(() => again(600)).catch(() => again(1800)).then(d => (M = d)).catch(() => { _p = null; }));
 const g = p => String(M?.[String(p?.id || '').replace(/^w/, '')] || '');
 export const isDay = p => g(p)[0] === 'D';
 export const isle = p => { const s = g(p), i = s.indexOf(':'); return i > 0 ? s.slice(i + 1) : ''; };

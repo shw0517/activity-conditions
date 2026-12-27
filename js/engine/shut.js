@@ -34,6 +34,7 @@ export const bloomM = (n, cc) => (cc !== 'KR' && cc !== 'JP' ? [] : /벚꽃/.tes
    N 자연이 그때만(벚꽃·반딧불·고래·눈 녹은 물) · E 사람이 정한 날(축제·불꽃놀이) · O 문을 여는 때(운항·산길·스키) · B 늘 있고 그때가 더 좋음 · W 몸과 물과 길이 맞아야 함
    남는 것 0: 그것이 없으면 갈 까닭이 없음 → 때가 아니면 판정하지 않음. 1: 곳 자체는 남음(송광사 벚꽃길의 절) → 날씨대로 판정하고 '벚꽃은 3~4월입니다'만 옆에 적음 */
 let SS = {}, _ss; export const loadSS = () => (_ss ||= fetch(`/data/nh/ss.json?v=${(import.meta.url.match(/v=(\d+)/) || [])[1] || ''}`).then(r => (r.ok ? r.json() : {})).then(j => { SS = j; }).catch(() => { _ss = null; }));
+export const setSS = j => { SS = j || {}; };   // 서버(functions/w)는 자료를 직접 넣음
 export const ssOf = p => SS[String(p?.id || '').slice(1)] || null;
 const CUM = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334], dy9 = x => CUM[+x.slice(0, 2) - 1] + +x.slice(2), DIM = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
 const winsOf = (t, m) => (t ? t.split(',').map(x => x.split('-').map(dy9)) : (m || []).map(Number).filter(x => x >= 1 && x <= 12).map(x => [CUM[x - 1] + 1, CUM[x - 1] + DIM[x - 1]]));
