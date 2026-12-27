@@ -3,22 +3,23 @@
    - 조각 k: p 장소{id,h,d,fx} · dm 지도 · h 제목 · t 글 · tb 표{c} · ck 챙길 것{it} · mo 돈 계산{n,rows} · fl 비행기와 숙소{rows} · im 사진{key} · hr 줄
    - 두 가지로 봄: 틀에 맞춰(위에서 아래로) / 자유 배치(PC 에서 끌어다 놓기, 조각마다 x·y·w). 내용은 같은 것이라 바꿔도 안 사라짐
    - 판정은 nh.js 의 PV(그날, 그 장소). 자동 배치: 판정이 좋은 날에, 가까운 곳끼리 */
-import * as TR from './trips.js?v=20261227083206';
-import { evalCell, show, num, colName } from './tp_calc.js?v=20261227083206';
-import { placePrac } from '../engine/wpack.js?v=20261227083206';
-import { shutOn } from '../engine/shut.js?v=20261227083206';
-import { drawQr } from './a7.js?v=20261227083206';
-import * as OC from './tp_ocr.js?v=20261227083206';
-import { PK, isU, pinSheet, cleanU } from './tp_pin.js?v=20261227083206';
-import * as OF from './tp_off.js?v=20261227083206';
-import { stack, near as nearPts } from './tapstack.js?v=20261227083206';
-import { sunTimes } from '../engine/astro.js?v=20261227083206';
+import { put as roomPut } from './room.js?v=20261227092044';
+import * as TR from './trips.js?v=20261227092044';
+import { evalCell, show, num, colName } from './tp_calc.js?v=20261227092044';
+import { placePrac } from '../engine/wpack.js?v=20261227092044';
+import { shutOn } from '../engine/shut.js?v=20261227092044';
+import { drawQr } from './a7.js?v=20261227092044';
+import * as OC from './tp_ocr.js?v=20261227092044';
+import { PK, isU, pinSheet, cleanU } from './tp_pin.js?v=20261227092044';
+import * as OF from './tp_off.js?v=20261227092044';
+import { stack, near as nearPts } from './tapstack.js?v=20261227092044';
+import { sunTimes } from '../engine/astro.js?v=20261227092044';
 
 let A, E, I, t = null, dy = 0, MAPS = [], V = new Map(), snap = '';
 const $ = (s, r = A.ROOT) => r.querySelector(s), $$ = (s, r = A.ROOT) => [...r.querySelectorAll(s)];
 const LIKE = () => ((window.__lang || 'ko') === 'ko' ? '좋아요' : TX('좋아요 앨범'));
 const PC = () => innerWidth >= 1100, TX = s => (window.__tr ? window.__tr(s) : s), clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-const LS = { get: k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { A.say('저장 공간이 모자랍니다'); return false; } } };
+const LS = { get: k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set: (k, v) => roomPut(k, JSON.stringify(v)) || (A.say('저장 공간이 모자랍니다'), false) };
 
 /* ---------- 장소 ---------- */
 const nmOf = p => (p?.u ? p.u.n : A.nameOf(p));   // 내가 찍은 핀은 적은 이름 그대로
@@ -117,10 +118,17 @@ async function HOME() {
   A.ROOT.innerHTML = `<div class="tp"><div class="hh2 h1"><h1 class="tt">내 여행</h1><button class="nb" data-new>${I('plus')}새 여행</button></div>
     ${L.length ? `<div class="trs">${L.map(x => `<a class="tr" href="#/trips/${E(x.id)}"${x.ids[0] ? ` data-ph="${E(x.ids[0])}" data-w="1280"` : ''}><span class="x"><span><b data-noi18n>${E(x.name)}</b><small>${span(x)} · ${x.ids.length}곳</small></span><span class="d" data-sum="${E(x.id)}"></span></span></a>`).join('')}</div>` : `<button class="emp" data-new><b>첫 여행을 만들어 보십시오</b><span>${like.length + bag.length ? '이름과 날짜를 적으면 담아 둔 곳을 판정이 좋은 날에 나눠 담습니다' : '먼저 마음에 드는 장소를 배낭에 담아 보십시오'}</span></button>${like.length + bag.length ? '' : '<a class="bt fst" href="#/acts">장소 둘러보기</a>'}`}
     <div class="hh2"><h2>모아 둔 곳</h2></div><div class="al${N.length || nx ? '' : ' n0'}">${alb('like', 'heart', LIKE(), like, '마음에 든 곳 모두')}${alb('bag', 'suitcase-rolling', '배낭', bag, '아직 여행을 정하지 않은 곳')}${N.length ? `<div class="chl"><h3>바뀐 판정</h3>${N.map(c => `<a class="chg" href="#/trips/${E(c.x.id)}/${Math.round((new Date(c.d) - new Date(c.x.from)) / 864e5) + 1}">${I('bell')}<span><b data-nm="${E(c.id)}">&nbsp;</b><small><span data-noi18n>${E(c.x.name)}</span> · <span>${A.dTxt(c.d)}</span> ${gw(c.w)}${I('caret-right')}${gw(c.g)}</small></span>${I('caret-right')}</a>`).join('')}</div>` : nx ? `<div class="chl"><h3><span data-noi18n>${E(nx.name)}</span> <small>${A.ahead(nx.from) ? `${A.ahead(nx.from)}일 뒤 떠납니다` : '오늘 떠납니다'}</small></h3>${nx.days.slice(1, 7).map((d, i) => `<a class="nd" href="#/trips/${E(nx.id)}/${i + 1}"><span>${A.dTxt(dOf(nx, i + 1))} ${A.wd(dOf(nx, i + 1))}</span><b data-noi18n data-nl="${E(d.b.filter(b => b.k === 'p').map(b => b.id).join())}">${E(d.t || '')}</b><i data-nx="${i + 1}"></i></a>`).join('')}</div>` : ''}</div>
-    <p class="nt">계획은 이 기기에 저장됩니다. 로그인하면 다른 기기에서도 볼 수 있습니다.</p></div>`;
-  $$('[data-new]').forEach(b => { b.onclick = () => editSheet(null); }); paint(A.ROOT); for (const e of $$('[data-nm]')) place(e.dataset.nm).then(p => { e.textContent = nmOf(p); });
+    <button type="button" class="lk got" data-got>${I('link')}<span>받은 여행 주소로 넣기</span></button><p class="nt">계획은 이 기기에 저장됩니다. 로그인하면 다른 기기에서도 볼 수 있습니다.</p></div>`;
+  $$('[data-new]').forEach(b => { b.onclick = () => editSheet(null); }); $$('[data-got]').forEach(b => { b.onclick = gotSheet; }); paint(A.ROOT); for (const e of $$('[data-nm]')) place(e.dataset.nm).then(p => { e.textContent = nmOf(p); });
   for (const e of $$('[data-nl]')) if (!e.textContent && e.dataset.nl) Promise.all(e.dataset.nl.split(',').map(place)).then(l => { e.textContent = l.map(A.nameOf).join(', '); });
   for (const x of L) { if (!x.from || !x.days || A.ahead(x.to || x.from) < 0) continue; const J = []; for (let i = 1; i < x.days.length; i++) for (const b of x.days[i].b) if (b.k === 'p' && A.ahead(dOf(x, i)) >= 0) J.push([b.id, dOf(x, i), i]); const G = {}; await pool(J, 4, async ([id, d, i]) => { const g = sg(await judge(id, d)); (G[i] ||= []).push(g); changed(x, id, d, g); if (x === nx) { const q = $(`[data-nx="${i}"]`); if (q) q.innerHTML = gw(dayG(G[i])); } }); if (!A.alive()) return; const c = {}; Object.values(G).map(dayG).forEach(g => { if (g != null) c[g] = (c[g] || 0) + 1; }); const el = $(`[data-sum="${x.id}"]`); if (el) el.innerHTML = [1, 0, -1].filter(g => c[g]).map(g => `<span>${gw(g)} ${c[g]}일</span>`).join(''); }
+}
+
+/* 받은 주소로 넣기(12-27): 홈 화면에 추가한 앱에는 주소창이 없음 */
+function gotSheet() {
+  const o = A.sheet('받은 여행 주소로 넣기', `<form class="tpf"><label>주소<input name="u" inputmode="url" autocomplete="off" autocapitalize="off" placeholder="gonogo.kr/t/…" required></label><p class="sub sm" data-ms>메신저에서 받은 주소를 그대로 붙여 넣으십시오</p><button class="bt">열기</button></form>`), f = o.querySelector('form'); o.classList.add('tpo');
+  f.onsubmit = e => { e.preventDefault(); const v = f.u.value.trim(), s = v.match(/(?:\/t\/|trips\/s\/)([0-9a-f]{14})/), z = v.match(/trips\/in\/([A-Za-z0-9_-]{20,})/); if (!s && !z) { const m = o.querySelector('[data-ms]'); m.textContent = TX('여행 주소가 아닙니다. 받은 주소 전체를 붙여 넣으십시오'); m.classList.add('bad'); return; } o.remove(); location.hash = s ? `#/trips/s/${s[1]}` : `#/trips/in/${z[1]}`; };
+  setTimeout(() => f.u.focus(), 60);
 }
 
 /* 새 여행·이름과 날짜 고치기 */
@@ -284,6 +292,19 @@ async function putPic(b, file, el) { try { const m = await createImageBitmap(fil
 /* ---------- 누르기·적기 ---------- */
 const go = i => { dy = i; history.replaceState(history.state, '', `#/trips/${t.id}${i ? `/${i}` : ''}`); draw(PC() ? 0 : Math.min(scrollY, 0)); };
 async function insert(b, i, d = dy) { const D = t.days[d]; if (b.k === 'p') { if (!b.u) { if (!t.ids.includes(b.id)) t.ids.push(b.id); TR.outBag(b.id); } for (const q of t.days) q.b = q.b.filter(x => !(x.k === 'p' && x.id === b.id)); } D.b.splice(clamp(i ?? D.b.length, 0, D.b.length), 0, b); await clock(D); save(); await draw(scrollY); if (b.k !== 'p' && d === dy) { const el = $(`.bk[data-i="${t.days[dy].b.indexOf(b)}"]`); el?.scrollIntoView({ block: 'nearest' }); el?.querySelector('.in>textarea,.in>.big')?.focus(); } }
+/* 폰: 날짜 화면을 옆으로 밀면 앞뒤 날로(12-27 대표: '한 손으로 못하잖아, 저 위까지 올라가야 되는데'). 지도·표·옆으로 미는 줄·적는 칸·화면 맨 끝(아이폰 뒤로 가기)에서는 안 함 */
+function swipe(R) {
+  if (PC()) return; const box = R.querySelector('.lay .D'); if (!box) return; let x0 = 0, y0 = 0, at = 0, lock = 0, on = 0; box.style.touchAction = 'pan-y pinch-zoom';
+  const free = e => { const q = e.target; if (q.closest('.mp,.tw,input,textarea,select,[data-drag],.maplibregl-map')) return false; for (let p = q; p && p !== box; p = p.parentElement) if (p.scrollWidth > p.clientWidth + 4 && /auto|scroll/.test(getComputedStyle(p).overflowX)) return false; return true; };
+  const mvs = [...box.children].filter(c => !c.matches('.abar'));   // 아래에 붙은 '넣기' 줄은 그대로 두고 내용만 움직임(움직이는 칸 안의 고정 줄은 같이 흔들림)
+  const put = (v, s = 0) => mvs.forEach(c => { c.style.transition = s ? `transform ${s}ms cubic-bezier(.2,.8,.3,1), opacity ${s}ms` : 'none'; c.style.transform = v ? `translateX(${v}px)` : ''; }), dim = v => mvs.forEach(c => { c.style.opacity = v; });
+  R.addEventListener('touchstart', e => { const p = e.touches[0]; on = e.touches.length === 1 && p.clientX > 26 && p.clientX < innerWidth - 26 && free(e) && !document.querySelector('.nhov'); x0 = p.clientX; y0 = p.clientY; at = Date.now(); lock = 0; }, { passive: true });
+  R.addEventListener('touchmove', e => { if (!on) return; if (e.touches.length > 1) { on = 0; return put(0, 160); } const p = e.touches[0], dx = p.clientX - x0, dv = p.clientY - y0; if (!lock) { if (Math.hypot(dx, dv) < 9) return; lock = Math.abs(dx) > Math.abs(dv) * 1.4 ? 1 : 2; } if (lock === 2) { on = 0; return; } const end = dx > 0 ? dy === 0 : dy === t.days.length - 1; put(end ? dx * .18 : dx * .86); }, { passive: true });
+  const up = e => { if (!on || lock !== 1) { on = 0; return; } on = 0; const dx = (e.changedTouches?.[0]?.clientX ?? x0) - x0, k = dx < 0 ? 1 : -1, ok = e.type === 'touchend' && (Math.abs(dx) > Math.min(110, innerWidth * .26) || Math.abs(dx) > 40 && Date.now() - at < 260) && t.days[dy + k]; if (!ok) return put(0, 200); SW = k; if (sv) save(); go(dy + k); };
+  R.addEventListener('touchend', up); R.addEventListener('touchcancel', up);
+  if (SW) { const k = SW; SW = 0; if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { put(k * innerWidth * .5); dim('.2'); requestAnimationFrame(() => requestAnimationFrame(() => { put(0, 230); dim(''); })); } }
+}
+let SW = 0;
 function wireAll(P) {
   const D = t.days[dy], R = A.ROOT.firstElementChild, blk = e => D.b[+e.target.closest('.bk')?.dataset.i];
   R.addEventListener('click', async e => {
@@ -305,7 +326,7 @@ function wireAll(P) {
   R.addEventListener('focusout', e => { const b = blk(e); if (b?.k === 'tb') setTimeout(() => calc(b, $(`.bk[data-i="${D.b.indexOf(b)}"]`)), 0); });
   R.addEventListener('keydown', e => { const d = e.target.dataset, b = blk(e); if (e.key !== 'Enter' || e.isComposing) return; if (b?.k === 'tb' && d.y != null) { e.preventDefault(); (R.querySelector(`.bk[data-i="${D.b.indexOf(b)}"] [data-y="${+d.y + 1}"][data-x="${d.x}"]`) || e.target).focus(); if (+d.y === b.c.length - 1) e.target.blur(); } else if (d.it != null) { e.preventDefault(); b.it.splice(+d.it + 1, 0, ['', 0]); save(); redo(b, e.target.closest('.bk'), `[data-it="${+d.it + 1}"]`); } });
   R.addEventListener('change', e => { const b = blk(e), i = e.target; if (b?.k === 'im' && i.files?.[0]) putPic(b, i.files[0], i.closest('.bk')); });
-  R.addEventListener('pointerdown', drag); $$('[data-drag="p"]').forEach(e => { e.onkeydown = q => { if (q.key === 'Enter') insert({ k: 'p', id: e.dataset.id }); }; });
+  swipe(R); R.addEventListener('pointerdown', drag); $$('[data-drag="p"]').forEach(e => { e.onkeydown = q => { if (q.key === 'Enter') insert({ k: 'p', id: e.dataset.id }); }; });
 }
 const redo = (b, el, foc) => { const n = document.createElement('div'); n.innerHTML = blk(b); const h = el.querySelector('.in'), ti = h.querySelector('.ti'); h.replaceChildren(...(ti ? [ti] : []), ...n.childNodes); if (b.k === 'mo') sums(b, el); if (b.k === 'tb') calc(b, el); if (t.free && PC()) size(); if (foc) h.querySelector(foc)?.focus(); };
 
@@ -397,7 +418,7 @@ function more() {
 async function alarm() {
   const M = new Map(); for (let i = 1; i < t.days.length; i++) { const d = dOf(t, i); if (d < A.D0()) continue; for (const b of t.days[i].b) if (b.k === 'p' && !b.u) (M.get(b.id) || M.set(b.id, []).get(b.id)).push(d); }
   const L = (await Promise.all([...M].map(async ([id, ds]) => [await place(id), ds]))).filter(([p]) => !p.old); if (!L.length) return A.say('알림을 걸 장소가 없습니다. 날짜에 장소를 먼저 넣어 주십시오');
-  const AL = await import('./alerts.js?v=20261227083206'), on = await AL.tripAlerts(L.map(([p]) => p.id)), K = [['chg', '판정이 바뀔 때마다', '좋아져도 나빠져도 알려 드립니다'], ['all', '매일 아침', '그날 판정을 하루 한 번 보내 드립니다']]; let k = on.kind === 'all' ? 'all' : 'chg';
+  const AL = await import('./alerts.js?v=20261227092044'), on = await AL.tripAlerts(L.map(([p]) => p.id)), K = [['chg', '판정이 바뀔 때마다', '좋아져도 나빠져도 알려 드립니다'], ['all', '매일 아침', '그날 판정을 하루 한 번 보내 드립니다']]; let k = on.kind === 'all' ? 'all' : 'chg';
   const o = A.sheet('여행 알림 받기', `<p class="sub">이 여행에 넣은 ${L.length}곳을 가는 날짜에 맞춰 한 번에 겁니다. 여행이 끝나면 저절로 멈춥니다.</p><div class="aln-k">${K.map(x => `<button type="button" data-k="${x[0]}" role="radio"><i></i><span><b>${x[1]}</b><small>${x[2]}</small></span></button>`).join('')}</div><p class="sub sm">숙소나 식당처럼 직접 찍은 곳은 판정이 없어 빠집니다</p><div class="aln-f">${on.n ? '<button type="button" class="bt l" data-off>알림 끄기</button>' : ''}<button type="button" class="bt" data-ok></button></div>`); o.classList.add('tpo');
   const ok = o.querySelector('[data-ok]'), paint = () => { o.querySelectorAll('[data-k]').forEach(b => { b.classList.toggle('on', b.dataset.k === k); b.setAttribute('aria-checked', b.dataset.k === k); }); ok.textContent = TX(!on.user ? '로그인하고 알림 받기' : on.n ? '저장' : `${L.length}곳 알림 받기`); }; paint();
   o.addEventListener('click', async e => {
@@ -413,7 +434,7 @@ const b64 = u => btoa(String.fromCharCode(...u)).replace(/\+/g, '-').replace(/\/
 async function share() {
   const pick = new Set(), HAS = OC.SEND.filter(([k]) => t.days.some(d => d.b.some(b => b.k === 'fl' && b.rows.some(r => r.f && OC.priv(r.i)[k])))); let u = '';
   const row = ({ i, ...r }) => { if (!r.f || !pick.size) return r; const p = OC.priv(i), q = {}; for (const k of pick) if (p[k]) { q[k] = p[k]; if (k === 'amt' && p.cur) q.cur = p.cur; } return Object.keys(q).length ? { ...r, p: q } : r; };
-  const make = async () => { const x = { v: 1, n: t.name, f: t.from, t: t.to, i: t.ids, d: t.days.map(d => ({ t: d.t || undefined, b: d.b.filter(b => b.k !== 'im').map(({ key, hh, ...b }) => (b.k === 'fl' ? { ...b, rows: b.rows.map(row) } : b)) })), ...(t.free ? { r: 1 } : {}), ...(t.nd ? { nd: t.nd } : {}) }; const z = b64(await gz(new TextEncoder().encode(JSON.stringify(x)), CompressionStream)), r = await fetch('/api/trip', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ z }) }).then(q => (q.ok ? q.json() : null)).catch(() => null); u = `${location.origin}${(location.pathname.match(/^\/(en|ja|zh|es)(?=\/|$)/) || [''])[0]}/#/trips/${r?.id ? `s/${r.id}` : `in/${z}`}`; };
+  const make = async () => { const x = { v: 1, n: t.name, f: t.from, t: t.to, i: t.ids, d: t.days.map(d => ({ t: d.t || undefined, b: d.b.filter(b => b.k !== 'im').map(({ key, hh, ...b }) => (b.k === 'fl' ? { ...b, rows: b.rows.map(row) } : b)) })), ...(t.free ? { r: 1 } : {}), ...(t.nd ? { nd: t.nd } : {}) }; const z = b64(await gz(new TextEncoder().encode(JSON.stringify(x)), CompressionStream)), r = await fetch('/api/trip', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ z }) }).then(q => (q.ok ? q.json() : null)).catch(() => null); u = `${location.origin}${(location.pathname.match(/^\/(en|ja|zh|es)(?=\/|$)/) || [''])[0]}/#/trips/${r?.id ? `s/${r.id}` : `in/${z}`}`; if (r?.id && (window.__lang || 'ko') === 'ko') u = `${location.origin}/t/${r.id}`; };
   const o = A.sheet('보내기', `<p class="sub">주소를 받은 사람만 로그인 없이 계획을 봅니다. 적은 글과 돈 계산도 함께 가고 사진은 빠집니다. 주소는 180일 동안 열립니다.</p>${HAS.length ? `<fieldset class="snd"><legend>함께 보낼 예약 정보</legend>${HAS.map(([k, n]) => `<label><input type="checkbox" value="${k}"><span>${n}</span></label>`).join('')}<p class="sub sm">고르지 않으면 빠집니다. 고르면 이 주소를 가진 사람은 누구나 볼 수 있으니 같이 가는 사람에게만 보내 주세요.</p></fieldset>` : ''}<div class="qrb"><p class="sub sm ct">주소를 만들고 있습니다</p></div><div class="r2"><button class="bt l" data-cp disabled>주소 복사</button>${navigator.share ? '<button class="bt" data-sh disabled>보내기</button>' : ''}</div>`); o.classList.add('tpo');
   let run = 0; const show = async () => { const n = ++run, B9 = o.querySelectorAll('[data-cp],[data-sh]'); B9.forEach(b => { b.disabled = true; }); await make(); if (n !== run) return; B9.forEach(b => { b.disabled = false; }); const q = o.querySelector('.qrb'), ok = u.length < 2200; q.innerHTML = ok ? '<div class="qr"></div><p class="sub sm ct">휴대폰 카메라로 찍으면 열립니다</p>' : ''; if (ok) drawQr(q.querySelector('.qr'), u); o.querySelector('[data-cp]').textContent = TX('주소 복사'); }; await show();
   o.querySelectorAll('.snd input').forEach(i => { i.onchange = () => { i.checked ? pick.add(i.value) : pick.delete(i.value); show(); }; });

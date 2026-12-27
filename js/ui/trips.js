@@ -1,3 +1,4 @@
+import { put } from './room.js?v=20261227092044';
 /* 여행 폴더(12-21, 대표 12-20 순서 3번 '찜 → 여행 폴더 + 지도·카드 표시').
    찜(favs)은 그대로 두고, 그 위에 '여행'을 얹는다: 여행 = { id, name, from, to, ids:[장소 id] }. 브라우저에만 저장(ac:trips).
    - 별(찜)을 켜면 '어느 여행에 넣을까요?' 판: 기존 여행 · 새 여행 만들기(이름·날짜) · 찜만 하기
@@ -8,7 +9,7 @@ const K = 'ac:trips';
 /* 12-27 뮤즈: 저장을 막는 브라우저에서 만든 여행이 말없이 사라지던 것 → 이 창이 열려 있는 동안은 기억하고, 화면에 저장이 안 된다고 알림 */
 let MEM = null; const MEMB = { v: null }; export const noSave = () => !!MEM;
 const read = () => { if (MEM) return JSON.parse(MEM); try { return JSON.parse(localStorage.getItem(K)) || []; } catch { return []; } };
-const write = l => { const j = JSON.stringify(l); try { localStorage.setItem(K, j); MEM = null; } catch { MEM = j; } dispatchEvent(new Event('gonogo:prefs')); dispatchEvent(new Event('gonogo:trips')); };
+const write = l => { const j = JSON.stringify(l); MEM = put(K, j) ? null : j; dispatchEvent(new Event('gonogo:prefs')); dispatchEvent(new Event('gonogo:trips')); };
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 export const trips = read;
@@ -42,7 +43,7 @@ export const lineHtml = pid => { const t = inLine(pid); return `<p class="trip-l
 /* 배낭(12-23 대표): 아직 어느 여행인지 안 정한 곳. ac:bag = [{ id, name, lat, lon, area }]. 좋아요는 ac:favs 그대로 */
 const BK = 'ac:bag';
 export const bag = () => { if (MEMB.v) return JSON.parse(MEMB.v); try { return JSON.parse(localStorage.getItem(BK)) || []; } catch { return []; } };
-export const setBag = l => { const j = JSON.stringify(l); try { localStorage.setItem(BK, j); MEMB.v = null; } catch { MEMB.v = j; } dispatchEvent(new Event('gonogo:prefs')); };
+export const setBag = l => { const j = JSON.stringify(l); MEMB.v = put(BK, j) ? null : j; dispatchEvent(new Event('gonogo:prefs')); };
 export const inBag = pid => bag().some(x => x.id === pid);
 export const packed = pid => inBag(pid) || tripsOf(pid).length > 0;
 const NM = 'ac:tripnames';   // 색인에 없는 옛 장소·찍은 지점의 이름과 좌표
@@ -83,7 +84,7 @@ export async function openPicker(p) {
   };
   el.onsubmit = e => { e.preventDefault(); const n = e.target.n.value.trim(); if (!n) return; create(n, '', '', pid); outBag(pid); mk = false; draw(); end(); };
   const close = () => { el.remove(); removeEventListener('keydown', onKey, true); removeEventListener('hashchange', close); }, onKey = e => { if (e.key === 'Escape') { e.stopPropagation(); close(); } };
-  if (new9 && p.zid) try { cm = await import('./course.js?v=20261227083206'); const L = await Promise.race([cm.courses(p, p.__day), new Promise(r => setTimeout(r, 1500, []))]); if (L.length) CO = L; } catch { /* 추천 없이 */ }
+  if (new9 && p.zid) try { cm = await import('./course.js?v=20261227092044'); const L = await Promise.race([cm.courses(p, p.__day), new Promise(r => setTimeout(r, 1500, []))]); if (L.length) CO = L; } catch { /* 추천 없이 */ }
   addEventListener('hashchange', close); addEventListener('keydown', onKey, true); draw(); document.body.append(el); end();
 }
 export const paintBag = pid => document.querySelectorAll(`[data-bag="${CSS.escape(pid)}"]`).forEach(b => { const on = packed(pid); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', bagT(on)); b.title = bagT(on); });

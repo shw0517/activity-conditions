@@ -1,14 +1,15 @@
 // 계정·설정(12-11): 구글 로그인 · 닉네임 · 여권 국가 · 기본 실력 · 내 알림 · 이 기기 알림 · 로그아웃 · 계정 삭제.
 // 로그인은 선택이다. 안 해도 모든 판정·안전 정보는 그대로 쓴다(설정은 이 기기에만 저장).
 // 로그인하면 찜 목록·여권 국가·실력 기준을 계정에 저장해 다른 기기에서도 같게 보이고, '갈 만해지면 알림'을 걸 수 있다.
-import { passport, openPassport } from './advisory.js?v=20261227083206';
-import { SKILLS, skillOf, setSkill } from '../engine/skill.js?v=20261227083206';
-import { ACTIVITIES, activityById } from '../activities/index.js?v=20261227083206';
-import { loadT as hasTaste, putT as putTaste } from './taste.js?v=20261227083206';
+import { passport, openPassport } from './advisory.js?v=20261227092044';
+import { SKILLS, skillOf, setSkill } from '../engine/skill.js?v=20261227092044';
+import { ACTIVITIES, activityById } from '../activities/index.js?v=20261227092044';
+import { put } from './room.js?v=20261227092044';
+import { loadT as hasTaste, putT as putTaste } from './taste.js?v=20261227092044';
 
 const T = s => (window.__tr || (x => x))(s);   // 확인 창·알림 창 글도 고른 언어로
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const ls = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* */ } } };
+const ls = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => put(k, v) };
 const cname = cc => { try { return new Intl.DisplayNames([window.__lang || 'ko'], { type: 'region' }).of(cc) || cc; } catch { return cc; } };
 
 // ---------- 공개 설정 · 내 계정 ----------
@@ -44,7 +45,7 @@ let syncing = false, putT = 0;
 const WHO = 'ac:who', OWN = ['ac:favs', 'ac:bag', 'ac:trips'], KEEP = ['ac:bk', 'ac:tripnames', 'ac:tripv'], rm = k => { try { localStorage.removeItem(k); } catch { /* */ } };
 function emptyOut(who) {
   clearTimeout(putT); const big = ((ls.get('ac:trips') || '') + (ls.get('ac:bag') || '')).length > 60000, o = {}; for (const k of big ? [...KEEP, 'ac:trips', 'ac:bag'] : KEEP) { const v = ls.get(k); if (v) o[k] = v; }
-  if (who && Object.keys(o).length) ls.set('ac:kept@' + who, JSON.stringify(o)); [...OWN, ...KEEP, 'ac:prefsT', WHO].forEach(rm); putTaste(null); dispatchEvent(new Event('gonogo:trips'));
+  if (who && Object.keys(o).length) ls.set('ac:kept@' + who, JSON.stringify(o)); [...OWN, ...KEEP, 'ac:prefsT', 'ac:prefsB', WHO].forEach(rm); putTaste(null); dispatchEvent(new Event('gonogo:trips'));
 }
 const bringBack = who => { try { const o = JSON.parse(ls.get('ac:kept@' + who) || 'null'); if (o) for (const k in o) if (!ls.get(k)) ls.set(k, o[k]); } catch { /* */ } rm('ac:kept@' + who); };
 export async function logOut() {
@@ -65,13 +66,23 @@ export async function syncPrefs(merge = false) {
       const mix = k => { const h = new Set(); return [...(L[k] || []), ...(S[k] || [])].filter(f => f?.id && !h.has(f.id) && h.add(f.id)); };
       next = { trips: mix('trips'), bag: mix('bag'), favs, passport: L.passport || S.passport || null, skills: { ...(S.skills || {}), ...L.skills }, taste: L.taste || S.taste || null, t: Date.now() };
     } else next = (S.t || 0) > L.t ? (S.taste === undefined ? { ...S, taste: L.taste } : S) : { ...L, t: L.t || Date.now() };
-    applyPrefs(next);
+    const seen9 = ls.get('ac:trips'); applyPrefs(next); ls.set('ac:prefsB', String(next.t || 0)); if (ls.get('ac:trips') !== seen9) fresh9();
     if (JSON.stringify(next) !== JSON.stringify(S)) { await putPrefs(next); m.user.prefs = next; }
-  } finally { syncing = false; }
+  } finally { syncing = false; if (late9) { late9 = 0; dispatchEvent(new Event('gonogo:prefs')); } }
 }
 // 이 기기에서 설정이 바뀌면(별·여권·실력) 잠시 뒤 계정에도 저장
+/* 12-27 대표 '내 여행에 넣기 했는데 안 바뀌는데': 켜 둔 창은 다른 기기에서 바뀐 것을 몰랐고, 거기서 무엇이든 누르면 옛것으로 계정을 덮어쓸 수 있었음
+   → 창으로 돌아올 때마다 계정 것을 다시 받고, 올리기 전에 그사이 계정이 바뀌었으면 합쳐서 올림. ac:prefsB = 마지막으로 맞춘 때 */
+let late9 = 0, pullAt = 0; const fresh9 = () => { dispatchEvent(new Event('gonogo:trips')); if (/^#\/trips\/?$/.test(location.hash)) dispatchEvent(new HashChangeEvent('hashchange')); };
+async function pull() { if (document.hidden || syncing || Date.now() - pullAt < 15e3) return; pullAt = Date.now(); if (!(await me()).user) return; if ((await me(true)).user) await syncPrefs(); }
+async function push() {
+  const m = await me(true); if (!m.user) return; const S = m.user.prefs || {}; let p = localPrefs();
+  if (ls.get(WHO) === m.user.k && (S.t || 0) > +(ls.get('ac:prefsB') || 0)) { const mix = k => { const h = new Set(); return [...(p[k] || []), ...(S[k] || [])].filter(f => f?.id && !h.has(f.id) && h.add(f.id)); }; p = { ...p, favs: mix('favs'), ...(p.trips ? { trips: mix('trips'), bag: mix('bag') } : {}), t: Date.now() }; syncing = true; try { applyPrefs(p); fresh9(); } finally { syncing = false; } }
+  await putPrefs(p); m.user.prefs = p; ls.set('ac:prefsB', String(p.t || 0));
+}
 export function watchPrefs() {
-  const bump = () => { if (syncing) return; ls.set('ac:prefsT', String(Date.now())); clearTimeout(putT); putT = setTimeout(async () => { const m = await me(); if (m.user) { const p = localPrefs(); await putPrefs(p); m.user.prefs = p; } }, 1200); };
+  addEventListener('visibilitychange', pull); addEventListener('pageshow', e => { if (e.persisted) pull(); }); addEventListener('focus', pull);
+  const bump = () => { if (syncing) { late9 = 1; return; } ls.set('ac:prefsT', String(Date.now())); clearTimeout(putT); putT = setTimeout(push, 1200); };
   addEventListener('gonogo:prefs', bump);
   addEventListener('gonogo:passport', () => { if (!syncing) bump(); });
 }
@@ -205,7 +216,7 @@ async function paintAlerts(box, icon) {   // 알림 목록·기준은 알림 창
   const { alerts = [], max = 20 } = await myAlerts(true);
   box.innerHTML = `<p class="ac-sub">${alerts.length ? `걸어 둔 곳 ${alerts.length}/${max} · 베타 기간에는 ${max}곳까지 무료입니다.` : '아직 걸어 둔 알림이 없습니다. 장소 카드의 종 단추를 누르면 받을 판정·기간을 정해 걸 수 있습니다.'}</p>
     <button type="button" class="ac-open-al" data-openal>${icon('bell')}<span>알림 창 열기</span><small>받은 알림 · 걸어 둔 곳 · 받는 시간 · 주말 브리핑</small></button>`;
-  box.querySelector('[data-openal]').onclick = () => import('./alerts.js?v=20261227083206').then(m => m.openPanel(alerts.length ? 'places' : 'inbox'));
+  box.querySelector('[data-openal]').onclick = () => import('./alerts.js?v=20261227092044').then(m => m.openPanel(alerts.length ? 'places' : 'inbox'));
 }
 
 // ---------- 내 활동(12-11): 내 후기·글 / 좋아요 누른 장소 ----------
