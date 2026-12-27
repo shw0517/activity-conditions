@@ -2,7 +2,7 @@
    - 묶음과 대표 사진은 data/nh/ex.json(tools/ex_build.py, 눈으로 보고 고른 곳만).
    - 판정은 미리 해 둔 7일 판정(pre)으로 세고, 화면에 보이는 줄은 그 자리에서 다시 판정해 장소 화면과 맞춤.
    - 주소: #/acts/<묶음>[/all] · #/acts/nation[/<대륙>] · #/acts/c-JP[/<취향>|/all] · #/acts/pick[/2~8] · #/acts/me[/all] · #/acts/edit · #/acts/t-<공유> */
-import * as T from './taste.js?v=20261227145615';
+import * as T from './taste.js?v=20261227152744';
 const OV = new Map(), FIX = new Set();   // OV: 그 자리에서 다시 본 판정, FIX: 다 다시 본 묶음+날
 let C, B = null, run0 = 0;   // C: nh.js 부품, B: 자료
 const F = { s: 'best', ct: '', cc: '', zid: '', a: '', go: 0 }, FQ0 = { ...F }; let fk = '', here = null;
@@ -19,10 +19,10 @@ export const exCss = VQ => { if (document.getElementById('ex-css')) return; cons
 async function base() {
   const [X, P, E0, CT, E2, T2] = await Promise.all([C.IDX(), C.PRE(), C.J(`/data/nh/ex.json?v=${C.VQ}`), C.CTRY(), C.J(`/data/nh/ex2.json?v=${C.VQ}`).catch(() => null), ko() ? null : C.J(`/data/nh/ex2.${lang()}.json?v=${C.VQ}`).catch(() => null)]);
   /* 12-27 새 묶음은 따로 둔 파일(첫 화면이 읽는 ex.json 을 가볍게): 여기서 하나로 합침. 외국어는 번역이 있는 묶음만 */
-  const E = { ...E0, g: { ...E0.g }, u: { ...(E2?.u || {}), ...E0.u }, c: E2?.c || [], t: T2 || {} }; if (E2) for (const [k, g] of Object.entries(E2.g)) if (ko() || (T2?.[g.n] && g.L.every(x => T2[x[3]]))) E.g[k] = g;
+  const E = { ...E0, g: { ...E0.g }, u: E0.u, c: E2?.c || [], t: T2 || {} }; if (E2) for (const [k, g] of Object.entries(E2.g)) if (ko() || T2?.[g.n]) E.g[k] = { ...g, L: g.I.map(i => [i]) };   // 이름과 설명은 누를 때 받음(full)
   const ok = P && P.n === X.r.length && P.h === X.h, t = C.D0(), L = ok ? Object.keys(P.d).sort().filter(d => d >= t) : [], at = C.MO() ? -1 : L.indexOf(C.D()), st = at < 7 ? 0 : Math.min(at, L.length - 7), days = L.slice(st, st + 7);
   const co = Object.fromEntries(CT.map(c => [c.code, C.CONT.find(k => k[1] === c.cont)?.[0] || ''])), ds = new Map(); X.pos ||= new Map(X.r.map((q, i) => [q[0], i]));
-  for (const g of Object.values(E.g)) for (const x of g.L) { const i = X.pos.get(x[0]); if (i != null && !ds.has(i)) ds.set(i, x); }
+  for (const g of Object.values(E.g)) for (const x of g.L) { const i = X.pos.get(x[0]); if (i != null && x[1] && !ds.has(i)) ds.set(i, x); }
   B = { ov: OV, X, E, CT, co, ds, days, k: Math.max(0, at - st), out: at < 0, S: days.map(d => C.CXS(X, P.d[d], d)), bad: new Set(E.bad), skip: new Set(E.skip), cc: i => X.z[X.r[i][2]][1], a: i => X.a[X.r[i][3]] };
   return B;
 }
@@ -154,9 +154,13 @@ async function nationPage(cc, y) {
 }
 
 /* ---------- 묶음 ---------- */
+/* 새 묶음의 이름·설명·사진은 그 묶음이 든 조각에서만 */
+async function full(g, k) {
+  if (g.k == null || g.ok) return; const [A, T1] = await Promise.all([C.J(`/data/nh/ex2/${g.k}.json?v=${C.VQ}`), ko() ? null : C.J(`/data/nh/ex2/${g.k}.${lang()}.json?v=${C.VQ}`).catch(() => null)]); Object.assign(B.E.t, T1 || {}); g.L = A[k] || g.L; g.ok = 1;
+}
 async function groupPage(k, y) {
-  const g = B.E.g[k], L = ids(g), img = C.thumb(B.E.u[g.cv] || g.cv, 1920);
-  g.L.forEach(x => { const i = B.X.pos.get(x[0]); if (i != null) B.ds.set(i, x); });   // 여러 묶음에 있는 곳은 지금 묶음의 설명으로(부모님 묶음엔 부모님께 좋은 까닭)
+  await full(B.E.g[k], k); const g = B.E.g[k], L = ids(g), img = C.thumb(B.E.u[g.cv] || g.cv, 1920);
+  g.L.forEach(x => { const i = B.X.pos.get(x[0]); if (i != null && x[1]) B.ds.set(i, x); });   // 여러 묶음에 있는 곳은 지금 묶음의 설명으로(부모님 묶음엔 부모님께 좋은 까닭)
   if (y === 'all' && g.a) { const A = await allOf(k); return listPage({ n: g.n, sub: `<span>${C.NN(A.length)}곳의 이번 주 판정입니다</span>`, img, op: g.op, L: A, back: `#/acts/${k}` }); }
   const n = g.a ? (await allOf(k)).length : 0; listPage({ n: TT(g.n), sub: g.p ? `<span>${TT(g.p)}</span>${g.w ? `<br><span>${TT(g.w)}</span>` : ''}` : `<span>사진과 자료를 확인하고 고른 ${L.length}곳입니다</span>`, img, op: g.op, L, foot: n ? [`#/acts/${k}/all`, `<span>${C.NN(n)}곳 모두 보기</span>`] : null });
 }
