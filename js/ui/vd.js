@@ -1,11 +1,11 @@
-import { cap } from './placemedia.js?v=20261228012036';
+import { cap } from './placemedia.js?v=20261228021255';
 // 장소 화면의 판정 자리(12-24 대표 확정: 시안 1 '판정이 주인공' + 판정 항목 쫘르륵 + 공휴일 + 문 닫기까지 남은 시간 + 옷차림)
 // 큰 사진 위 판정 → 왜 GO인가요(항목마다 값·기준·통과) → 몇 시에 갈까요 → 다른 날은 어떤가요. 판정 계산은 여기서 하지 않음(world_judge.js·engine 결과를 보여 주기만)
-import { esc, ic, goWord, showLv, fmtIt, limText, creditIn } from './a7.js?v=20261228012036';
-import { local } from '../engine/engine.js?v=20261228012036';
-import { hoursPlus } from './hours.js?v=20261228012036';
-import { loadT, noteFor } from './taste.js?v=20261228012036';
-import { whySay, unusedOf } from './why.js?v=20261228012036';
+import { esc, ic, goWord, showLv, fmtIt, limText, creditIn } from './a7.js?v=20261228021255';
+import { local } from '../engine/engine.js?v=20261228021255';
+import { hoursPlus } from './hours.js?v=20261228021255';
+import { loadT, noteFor } from './taste.js?v=20261228021255';
+import { whySay, unusedOf } from './why.js?v=20261228021255';
 const p2 = n => String(n).padStart(2, '0'), WD = '일월화수목금토';
 export const key10 = k => String(k).split('-').map(p2).join('-');
 const COL = ['go', 'go', 'cau', 'nog'], STI = ['check', 'check', 'warning', 'x'];
@@ -13,7 +13,7 @@ const num = v => (Math.abs(v) >= 10 ? Math.round(v) : Math.round(v * 10) / 10);
 
 /* ---------- 공휴일 ---------- */
 const _hol = new Map();
-export const loadHol = cc => { if (!/^[A-Z]{2}$/.test(cc || '')) return Promise.resolve({}); if (!_hol.has(cc)) _hol.set(cc, fetch(`/data/world/hol/${cc}.json?v=20261228012036`).then(r => (r.ok ? r.json() : {})).catch(() => ({}))); return _hol.get(cc); };
+export const loadHol = cc => { if (!/^[A-Z]{2}$/.test(cc || '')) return Promise.resolve({}); if (!_hol.has(cc)) _hol.set(cc, fetch(`/data/world/hol/${cc}.json?v=20261228021255`).then(r => (r.ok ? r.json() : {})).catch(() => ({}))); return _hol.get(cc); };
 const LI = { ko: 0, en: 1, ja: 2, zh: 3, es: 4 };
 export function holOf(H, key) { const r = H?.[key10(key)]; return r ? { name: r[LI[window.__lang || 'ko'] ?? 0] || '' } : null; }
 const cname = cc => { try { if (cc === 'KR' && (window.__lang || 'ko') === 'ko') return '한국'; return new Intl.DisplayNames([window.__lang || 'ko'], { type: 'region' }).of(cc).replace(/\s*[(（].*$/, ''); } catch { return ''; } };
@@ -118,9 +118,9 @@ export function hoursHtml({ a, data, day, hi, h, lock, word, extra = '', pin = 0
 /* 다른 날은 어떤가요 */
 const same0 = days => { const d = new Date(), L = days[0].label; return L.d === d.getDate() && L.m === d.getMonth() + 1; };
 const dayWd = (days, k, night) => (!same0(days) ? '' : k === 0 ? (night ? '오늘 밤' : '오늘') : k === 1 ? (night ? '내일 밤' : '내일') : '');
-export function daysHtml({ a, data, days, di, night, lock, closed, H, over, extra = '' }) {
+export function daysHtml({ a, data, days, di, night, lock, closed, H, over, extra = '', half }) {
   return `<section class="a7s vday" id="dates" data-jump="dates"><div class="vh"><h2>열리는 날</h2></div>
-    <div class="vds">${days.slice(0, 10).map((d, k) => { const c = closed?.(d.label.key), l = showLv(a, data, d.best.level), hol = holOf(H, d.label.key), red = hol || d.label.wd === '일'; return `<button type="button" data-day="${k}" class="${k === di ? 'on' : ''}" aria-pressed="${k === di}"><small class="${red ? 'red' : ''}"><span>${dayWd(days, k, night) || `<span class="num">${window.__md?.(d.label.m, d.label.d) || `${d.label.m}/${d.label.d}`}</span>`}</span> <span>${d.label.wd}</span></small>${lock ? '<b class="vw off">-</b>' : c ? `<b class="vw off">${esc(c)}</b>` : `<b class="vw ${COL[l]}">${goWord(l)}</b>`}${hol ? '<em>공휴일</em>' : ''}${over && !k ? '<em class="ovr">시간 지남</em>' : ''}</button>`; }).join('')}</div>
+    <div class="vds">${days.slice(0, 10).map((d, k) => { const c = closed?.(d.label.key), l = showLv(a, data, d.best.level), hol = holOf(H, d.label.key), red = hol || d.label.wd === '일'; return `<button type="button" data-day="${k}" class="${k === di ? 'on' : ''}" aria-pressed="${k === di}"><small class="${red ? 'red' : ''}"><span>${dayWd(days, k, night) || `<span class="num">${window.__md?.(d.label.m, d.label.d) || `${d.label.m}/${d.label.d}`}</span>`}</span> <span>${d.label.wd}</span></small>${lock ? '<b class="vw off">-</b>' : c ? `<b class="vw off">${esc(c)}</b>` : `<b class="vw ${COL[l]}${l < 2 && half?.(d) ? ' nr' : ''}">${goWord(l)}</b>`}${hol ? '<em>공휴일</em>' : ''}${over && !k ? '<em class="ovr">시간 지남</em>' : ''}</button>`; }).join('')}</div>
     <p class="vky"><span><b>GO</b> 가도 좋은 날씨</span><span><b>주의</b> 조심해서 갈 날씨</span><span><b>NO-GO</b> 미루는 편이 나은 날씨</span></p>${extra}</section>`;
 }
 
@@ -169,15 +169,21 @@ export const festCx = (cx, s = '') => { if (/음력/.test(s)) return null; const
 export const tagLine = tg => (tg?.length ? `<p class="vtag">${tg.map(t => `<a href="#/find/q%3D${encodeURIComponent(encodeURIComponent(t))}">${esc(t)}</a>`).join('')}</p>` : '');
 /* m: 사진, w: 판정 낱말, c: 색, s: 문장 배열 */
 const big = u => { if (innerWidth < 760) return String(u).replace(/([?&]width=)(?:500|960)\b/, '$11280').replace(/\/(?:500|960)px-/, '/1280px-'); /* 12-27 폰은 1280 이면 화면(3배)에 꼭 맞음. 1920 은 0.8MB */ const x = String(u).replace(/([?&]width=)(?:500|960|1280)\b/, '$11920').replace(/\/(?:500|960|1280)px-/, '/1920px-'); return x; };
-export function heroHtml({ m, name, sub, at, w, c, s, ask = '', acts = '', chips = '', hol = '', side = '' }) {   // side: 판정 바로 옆 '시즌은 3~5월입니다' · '휴무일 수 있음'(12-25 점검 27·28번)
+export function heroHtml({ m, name, sub, at, w, c, s, ask = '', acts = '', chips = '', hol = '', side = '', half = 0 }) {   // side: 판정 바로 옆 '시즌은 3~5월입니다' · '휴무일 수 있음'(12-25 점검 27·28번)
   const ph = m?.photos || [], n = ph.length, long = w.length > 5 ? ' s3' : w.length > 3 ? ' s2' : '';
   return `<section class="vhero${n ? '' : ' nop'}" id="verdict" data-jump="verdict" ${n ? 'data-pm' : ''}>${n ? `<div class="slides" data-slides>${ph.map((x, i) => `<button type="button" class="slide" data-pi="${i}" aria-label="${esc(cap(x) || '사진')} 크게 보기"><img src="${esc(i ? x.url : big(x.url))}" data-o="${esc(x.url)}" onerror="if(this.src!==this.dataset.o)this.src=this.dataset.o" alt="${esc(cap(x))}" draggable="false"${i ? ' loading="lazy"' : ` fetchpriority="high" onload="if(innerWidth>1099&&this.naturalWidth<820)this.closest('.vhero').classList.add('sm')"`}${x.focus ? ` style="object-position:${esc(x.focus)}"` : ''}></button>`).join('')}</div>` : ''}
     ${n > 1 ? `<span class="cnt-pill num" data-cnt aria-label="사진 순서">1/${n}</span>` : ''}
-    <div class="vt d-title"><h2 data-noi18n>${esc(name)}</h2><p class="vat"><span>${esc(hol && LNG() !== 'ko' ? at.replace(/^((오늘|내일)( 밤)?)은$/, '$1') : at)}</span>${hol ? ` <em>${esc(hol)}</em>` : ''}</p><div class="vgr"><p class="vgo ${c}${long}"${w === 'GO' || w === 'NO-GO' ? ' data-noi18n' : ''}><span>${esc(w)}</span></p>${side ? `<b class="vsd">${side}</b>` : ''}</div><div class="vsay">${s.map(x => `<p>${x}</p>`).join('')}</div></div>
+    <div class="vt d-title"><h2 data-noi18n>${esc(name)}</h2><p class="vat"><span>${esc(hol && LNG() !== 'ko' ? at.replace(/^((오늘|내일)( 밤)?)은$/, '$1') : at)}</span>${hol ? ` <em>${esc(hol)}</em>` : ''}</p><div class="vgr"><p class="vgo ${c}${long}${half ? ' nr' : ''}"${w === 'GO' || w === 'NO-GO' ? ' data-noi18n' : ''}><span>${esc(w)}</span></p>${side ? `<b class="vsd">${side}</b>` : ''}</div><div class="vsay">${s.map(x => `<p>${x}</p>`).join('')}</div></div>
     ${n > 1 ? `<div class="vth">${ph.slice(1, 4).map((x, i) => `<button type="button" data-pi="${i + 1}" aria-label="${esc(cap(x) || '사진')} 크게 보기"><img src="${esc(x.url)}" alt="" loading="lazy" draggable="false">${i === 2 && n > 4 ? `<b class="num">+${n - 4}</b>` : ''}</button>`).join('')}</div>` : ''}
     ${n ? `<span class="ph-cr" data-credit>${creditIn(ph[0])}</span>` : ''}</section>
     <div class="vmeta"><p>${sub}</p>${acts}</div>${chips}${ask}`;
 }
 export const pcOverlay = ({ at, w, c, s }) => `<div class="vov"><p class="vat"><span>${esc(at)}</span></p><p class="vgo ${c}${w.length > 5 ? ' s3' : w.length > 3 ? ' s2' : ''}"${w === 'GO' || w === 'NO-GO' ? ' data-noi18n' : ''}><span>${esc(w)}</span></p><div class="vsay">${s.map(x => `<p>${x}</p>`).join('')}</div></div>`;
+/* 아랫단계 GO: 걸리기 직전인 항목이 있으면 말해 줌. 추위·더위는 하루 사이 잘 안 바뀌어 뺌 */
+const SHK = { pp: '비', mm: '비', ws: '바람', g: '돌풍', cl: '구름', c: '구름', wave: '파도', vis: '시야' };
+export function shaky({ rows, lv, days, di, lvOf }) {
+  const r = rows.filter(r => r.lv === 1).map(r => SHK[r.k] || (r.k && !/^(at|t|sst)$/.test(r.k) ? SHK[(byLabel.find(([x]) => x.test(r.label)) || [])[1]] : '')).filter(Boolean);
+  return r.length ? `<span>${r[0]} 때문에 바뀔 수 있음</span>` : '';   // 12-28 대표 '배경사진에 글이 엄청 많잖아': 한 줄만. 시즌 글이 들어가는 곳은 짧은 밑줄만
+}
 export const colOf = lv => COL[lv] || 'off';
 export const nextGo = (a, data, days, di, closed) => { const k = days.findIndex((d, j) => j > di && showLv(a, data, d.best.level) < 2 && !closed?.(d.label.key)); if (k < 0) return ''; const d = days[k].label; return k === 1 && same0(days) ? '내일' : LNG() === 'ko' ? `${d.d}일 ${d.wd}요일` : dfmt(d); };

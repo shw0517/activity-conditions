@@ -57,7 +57,7 @@ export function summarize(activity, h, hours, offset) {
     const it = g.items.find(x => x.level >= 3);
     let text = `${g.name} 조건 미충족: ${it.label} ${it.value}. ${it.effect}`;
     const later = hours.filter(x => x.ms > h.ms);
-    const next = later.find(x => x.gates[h.blockedAt].level < 3);
+    const next = later.find(x => !x.gates[h.blockedAt] || x.gates[h.blockedAt].level < 3);
     if (next) text += ` ${hh(next.ms)}부터 ${g.name} 조건이 풀릴 것으로 예상되며, 그때 판정은 ${activity.verdicts[next.level]}입니다.`;
     else if (later.length) text += ` 이 날 남은 시간에는 ${g.name} 조건이 풀리지 않을 것으로 예상됩니다.`;
     return { verdict, text };

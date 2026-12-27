@@ -1,12 +1,12 @@
 /* 같이 가기 좋은 곳(12-27 대표: '페이지에 보이게, 해치지 않게. 가방을 눌렀을 때도 뜨고 건너뛸 수 있게').
    재료는 tools/course_build.py 가 미리 뽑아 둔 것. 여기서는 고른 달에 시즌인 곳만 남기고, 코스를 누르면 앞으로 7일의 판정을 보고 가장 좋은 날을 고름.
    여행 만들기 = 내 여행에 날짜·순서까지 넣어 엶(js/ui/tp.js 의 pre) */
-import { PV, placeOf, nameOf, GT, lib, isDark } from './nh.js?v=20261228012036';
-import { create, update, tpCss, outBag, dates } from './trips.js?v=20261228012036';
-import { thumb } from './map.js?v=20261228012036';
-import { inSeason, shutOn, seasonHard } from '../engine/shut.js?v=20261228012036';
-import { seasonText } from '../engine/climate.js?v=20261228012036';
-import { placePrac } from '../engine/wpack.js?v=20261228012036';
+import { PV, placeOf, nameOf, GT, lib, isDark } from './nh.js?v=20261228021255';
+import { create, update, tpCss, outBag, dates } from './trips.js?v=20261228021255';
+import { thumb } from './map.js?v=20261228021255';
+import { inSeason, shutOn, seasonHard, loadSS, ssAt, ssOf } from '../engine/shut.js?v=20261228021255';
+import { seasonText } from '../engine/climate.js?v=20261228021255';
+import { placePrac } from '../engine/wpack.js?v=20261228021255';
 const VQ = (import.meta.url.match(/v=(\d+)/) || [])[1] || '', E = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])), ic = n => `<i class="ph ph-${n}" aria-hidden="true"></i>`;
 const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`, addD = (s, n) => { const d = new Date(s + 'T12:00'); d.setDate(d.getDate() + n); return ymd(d); };
 const WD = '일월화수목금토', dTxt = s => `<span>${+s.slice(5, 7)}월 ${+s.slice(8)}일 ${WD[new Date(s + 'T12:00').getDay()]}요일</span>`;
@@ -27,9 +27,9 @@ async function raw(p) {
 }
 /* 그 달에 시즌이고 그날 휴무가 아닌 곳으로 코스 셋. d: 고른 날(없으면 오늘) */
 export async function courses(p, d = ymd(new Date())) {
-  const R = await raw(p).catch(() => null); if (!R) return []; const mo = +d.slice(5, 7), open1 = q => !(q.cx && shutOn(q.cx, d)), sea = q => q.in1 || !inSeason(q.m, mo);   // 실내는 달을 가리지 않음(12-27 Fable 5차)
+  const [R] = await Promise.all([raw(p).catch(() => null), loadSS()]); if (!R) return []; const gone = q => { const k = ssAt(q, d); return k != null ? k === 2 && !ssOf(q)[2] : !ssOf(q) && !q.in1 && inSeason(q.m, +d.slice(5, 7)) === 2 && seasonHard(q.a, q.n); }; const mo = +d.slice(5, 7), open1 = q => !(q.cx && shutOn(q.cx, d)), sea = q => q.in1 || !inSeason(q.m, mo);   // 실내는 달을 가리지 않음(12-27 Fable 5차)
     // 시즌인 곳 먼저, 모자랄 때만 시즌 밖도(12-27: 겨울에 9천 곳에서 칸이 사라지던 것. 판정은 날씨대로, 시즌은 옆에 적음)
-  const T = R.map((L, i) => { const O = L.filter(q => open1(q) && !(!q.in1 && inSeason(q.m, mo) === 2 && seasonHard(q.a, q.n))), I = O.filter(sea); return I.length >= HEAD[i][1] ? I : [...I, ...O.filter(q => !sea(q))]; }), me = { id: p.id, me: 1, lat: p.lat, lon: p.lon, n: p.n0 || p.name, cc: p.cc || p.zid.slice(0, 2), a: p.a0 }, inn = p.in1 || p.acts?.[0] === 'indoor', o = [];
+  const T = R.map((L, i) => { const O = L.filter(q => open1(q) && !gone(q)), I = O.filter(sea); return I.length >= HEAD[i][1] ? I : [...I, ...O.filter(q => !sea(q))]; }), me = { id: p.id, me: 1, lat: p.lat, lon: p.lon, n: p.n0 || p.name, cc: p.cc || p.zid.slice(0, 2), a: p.a0 }, inn = p.in1 || p.acts?.[0] === 'indoor', o = [];
   const day = L => (LATE.has(me.a) ? [...road(null, L), me] : [me, ...road(me, L)]);   // 오로라·별·해넘이를 보는 곳이면 그날 맨 뒤로
   for (const i of SHOW) {
     const L = T[i] || [], n = HEAD[i][1]; if (L.length < 2) continue; const pick = L.slice(0, n), x = { t: HEAD[i][0], more: L.slice(n) };
