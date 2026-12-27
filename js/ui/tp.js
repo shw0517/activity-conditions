@@ -3,17 +3,18 @@
    - 조각 k: p 장소{id,h,d,fx} · dm 지도 · h 제목 · t 글 · tb 표{c} · ck 챙길 것{it} · mo 돈 계산{n,rows} · fl 비행기와 숙소{rows} · im 사진{key} · hr 줄
    - 두 가지로 봄: 틀에 맞춰(위에서 아래로) / 자유 배치(PC 에서 끌어다 놓기, 조각마다 x·y·w). 내용은 같은 것이라 바꿔도 안 사라짐
    - 판정은 nh.js 의 PV(그날, 그 장소). 자동 배치: 판정이 좋은 날에, 가까운 곳끼리 */
-import { put as roomPut } from './room.js?v=20261227162353';
-import * as TR from './trips.js?v=20261227162353';
-import { evalCell, show, num, colName } from './tp_calc.js?v=20261227162353';
-import { placePrac } from '../engine/wpack.js?v=20261227162353';
-import { shutOn } from '../engine/shut.js?v=20261227162353';
-import { drawQr } from './a7.js?v=20261227162353';
-import * as OC from './tp_ocr.js?v=20261227162353';
-import { PK, isU, pinSheet, cleanU } from './tp_pin.js?v=20261227162353';
-import * as OF from './tp_off.js?v=20261227162353';
-import { stack, near as nearPts } from './tapstack.js?v=20261227162353';
-import { sunTimes } from '../engine/astro.js?v=20261227162353';
+import { put as roomPut } from './room.js?v=20261227184522';
+import * as TR from './trips.js?v=20261227184522';
+import { evalCell, show, num, colName } from './tp_calc.js?v=20261227184522';
+import { placePrac } from '../engine/wpack.js?v=20261227184522';
+import { shutOn } from '../engine/shut.js?v=20261227184522';
+import { drawQr } from './a7.js?v=20261227184522';
+import * as OC from './tp_ocr.js?v=20261227184522';
+import { PK, isU, pinSheet, cleanU } from './tp_pin.js?v=20261227184522';
+import * as OF from './tp_off.js?v=20261227184522';
+import { stack, near as nearPts } from './tapstack.js?v=20261227184522';
+import { sunTimes } from '../engine/astro.js?v=20261227184522';
+import { RISE } from './world_judge.js?v=20261227184522';
 
 let A, E, I, t = null, dy = 0, MAPS = [], V = new Map(), snap = '';
 const $ = (s, r = A.ROOT) => r.querySelector(s), $$ = (s, r = A.ROOT) => [...r.querySelectorAll(s)];
@@ -67,16 +68,20 @@ const move = (a, b) => { if (a?.lat == null || b?.lat == null) return null; cons
 const durT = m => (m < 60 ? `${m}분` : m % 60 ? `${Math.floor(m / 60)}시간 ${m % 60}분` : `${m / 60}시간`);
 /* 바깥에서 하는 것은 그날 해가 지기 전에 끝나야 함(12-25 점검 10번: 겨울 제주에 저녁 7시 카약을 넣던 것) */
 const INN = new Set(['museum', 'culture', 'zoo', 'theme', 'spring', 'city', 'oldtown', 'religion', 'event', 'land_etc', 'culture_etc']), dayOnly = p => p?.lat != null && !p.u && !p.in && !NIGHT.includes(p.a) && !INN.has(p.a);
+/* 해돋이를 보러 가는 곳(12-27: 일출 명소를 오후 4시에 넣던 것). 이름에 일몰이 함께 있으면 해 질 때로 */
+const isRise = p => !!p && !/일몰|노을|낙조|해넘이|sunset/i.test(p.n || '') && (/일출(?!봉)|해돋이|sunrise/i.test(p.n || '') || p.a === 'sunset' && RISE.has(p.id)), isSet = p => p?.a === 'sunset' && !isRise(p);
+async function riseAt(p, d) { if (!d || p?.lat == null) return 420; let o = null; try { o = await A.tzOf(p); } catch { /* 경도로 어림 */ } o ??= Math.round(p.lon / 15) * 3600; const s = sunTimes(Date.parse(`${d}T00:00Z`) - o * 1000, p.lat, p.lon).sunrise; return s ? Math.max(0, Math.floor(((s - Date.parse(`${d}T00:00Z`)) / 6e4 + o / 60 - 20) / 10) * 10) : 420; }
 const _set = new Map(); async function setAt(p, d) { if (!d || p?.lat == null) return 1080; const k = `${p.zid || p.id}|${d}`; if (!_set.has(k)) _set.set(k, (async () => { let o = null; try { o = await A.tzOf(p); } catch { /* 경도로 어림 */ } o ??= Math.round(p.lon / 15) * 3600; const s = sunTimes(Date.parse(`${d}T00:00Z`) - o * 1000, p.lat, p.lon).sunset; return s ? Math.round((s - Date.parse(`${d}T00:00Z`)) / 6e4 + o / 60) : 1080; })().catch(() => 1080)); return _set.get(k); }
-async function lateOf(i) { const o = []; for (const b of t.days[i].b) if (b.k === 'p' && !b.u && !b.fx) { const p = await place(b.id); if (dayOnly(p) && mm(b.h) + (p.a === 'sunset' ? 0 : b.d || 60) > await setAt(p, dOf(t, i))) o.push(b); } return o; }
+async function lateOf(i) { const o = []; for (const b of t.days[i].b) if (b.k === 'p' && !b.u && !b.fx) { const p = await place(b.id); if (dayOnly(p) && mm(b.h) + (isSet(p) ? 0 : b.d || 60) > await setAt(p, dOf(t, i))) o.push(b); } return o; }
 /* 12-27 Fable: 10시에 넣어 놓고 '11시부터 14시까지 좋습니다'라고 하던 것. 좋은 시간이 곧 시작하면 그때로 늦춤(그날 첫 곳은 2시간, 나머지는 1시간까지만) */
 async function wait9(d, b, at, first) {
   const i = t.days.indexOf(d), day = i > 0 && t.from ? dOf(t, i) : null; if (!day || b.u) return at; const v = await Promise.race([judge(b.id, day).catch(() => null), new Promise(ok => setTimeout(ok, 2500))]), m = /(\d+)시부터 (\d+)시까지 좋습니다/.exec(v?.y || ''), a = m ? +m[1] * 60 : 0;
   return a > at && a - at <= (first ? 120 : 60) ? a : at;
 }
 async function clock(d) {
-  let at = d.s0 || 600, last = null; for (const b of d.b) { if (b.k !== 'p') continue; const p = await place(b.id), m = move(last, p); b.d ||= DUR[p.a] || 60; if (m) at += m.m; if (!d.s0 && !b.fx && !NIGHT.includes(p.a)) at = await wait9(d, b, at, !last);
-    if (b.fx && mm(b.h) != null) at = mm(b.h); else { if (NIGHT.includes(p.a)) at = Math.max(at, 1200); else if (p.a === 'sunset') at = Math.max(at, 960); at = Math.min(1410, Math.ceil(at / 10) * 10); b.h = hm(at); } at += b.d; last = p; }
+  let at = d.s0 || 600, last = null; for (const b of d.b) { if (b.k !== 'p') continue; const p = await place(b.id), m = move(last, p); b.d ||= DUR[p.a] || 60; if (m) at += m.m;
+    if (!last && !b.fx && isRise(p)) { const i = t.days.indexOf(d); at = await riseAt(p, i > 0 && t.from ? dOf(t, i) : null); b.h = hm(at); at = Math.max(at + b.d, 540); last = p; continue; } if (!d.s0 && !b.fx && !NIGHT.includes(p.a)) at = await wait9(d, b, at, !last);
+    if (b.fx && mm(b.h) != null) at = mm(b.h); else { if (NIGHT.includes(p.a)) at = Math.max(at, 1200); else if (isSet(p)) at = Math.max(at, 960); at = Math.min(1410, Math.ceil(at / 10) * 10); b.h = hm(at); } at += b.d; last = p; }
 }
 
 /* ---------- 판정 ---------- */
@@ -112,7 +117,7 @@ async function auto() {
   return k;
 }
 /* 하루 안 순서: 가까운 곳부터 이어 가되 해넘이·별은 뒤로 */
-function order(d, P) { const L = d.b.filter(b => b.k === 'p' && !b.fx).map(b => [b, P.get(b.id)]), late = q => (NIGHT.includes(q[1].a) ? 2 : q[1].a === 'sunset' ? 1 : 0); if (L.length < 2) return; const o = []; let R = L.slice().sort((a, b) => late(a) - late(b) || (a[1].lon ?? 0) - (b[1].lon ?? 0)); const z = R.at(-1); if (late(z)) R.sort((a, b) => late(a) - late(b) || km(b[1], z[1]) - km(a[1], z[1]));   // 해넘이가 있는 날은 거기서 먼 곳부터
+function order(d, P) { const L = d.b.filter(b => b.k === 'p' && !b.fx).map(b => [b, P.get(b.id)]), late = q => (isRise(q[1]) ? -1 : NIGHT.includes(q[1].a) ? 2 : isSet(q[1]) ? 1 : 0); if (L.length < 2) return; const o = []; let R = L.slice().sort((a, b) => late(a) - late(b) || (a[1].lon ?? 0) - (b[1].lon ?? 0)); const z = R.at(-1); if (late(z) > 0) R.sort((a, b) => late(a) - late(b) || km(b[1], z[1]) - km(a[1], z[1]));   // 해넘이가 있는 날은 거기서 먼 곳부터
   while (R.length) { const last = o.at(-1), m = Math.min(...R.map(late)), C = R.filter(q => late(q) === m), q = last ? C.reduce((a, b) => (km(last[1], b[1]) < km(last[1], a[1]) ? b : a)) : C[0]; o.push(q); R = R.filter(x => x !== q); } let i = 0; d.b = d.b.map(b => (b.k === 'p' && !b.fx ? o[i++][0] : b)); }
 
 /* ================= 첫 화면 ================= */
@@ -423,7 +428,7 @@ function more() {
 async function alarm() {
   const M = new Map(); for (let i = 1; i < t.days.length; i++) { const d = dOf(t, i); if (d < A.D0()) continue; for (const b of t.days[i].b) if (b.k === 'p' && !b.u) (M.get(b.id) || M.set(b.id, []).get(b.id)).push(d); }
   const L = (await Promise.all([...M].map(async ([id, ds]) => [await place(id), ds]))).filter(([p]) => !p.old); if (!L.length) return A.say('알림을 걸 장소가 없습니다. 날짜에 장소를 먼저 넣어 주십시오');
-  const AL = await import('./alerts.js?v=20261227162353'), on = await AL.tripAlerts(L.map(([p]) => p.id)), K = [['chg', '판정이 바뀔 때마다', '좋아져도 나빠져도 알려 드립니다'], ['all', '매일 아침', '그날 판정을 하루 한 번 보내 드립니다']]; let k = on.kind === 'all' ? 'all' : 'chg';
+  const AL = await import('./alerts.js?v=20261227184522'), on = await AL.tripAlerts(L.map(([p]) => p.id)), K = [['chg', '판정이 바뀔 때마다', '좋아져도 나빠져도 알려 드립니다'], ['all', '매일 아침', '그날 판정을 하루 한 번 보내 드립니다']]; let k = on.kind === 'all' ? 'all' : 'chg';
   const o = A.sheet('여행 알림 받기', `<p class="sub">이 여행에 넣은 ${L.length}곳을 가는 날짜에 맞춰 한 번에 겁니다. 여행이 끝나면 저절로 멈춥니다.</p><div class="aln-k">${K.map(x => `<button type="button" data-k="${x[0]}" role="radio"><i></i><span><b>${x[1]}</b><small>${x[2]}</small></span></button>`).join('')}</div><p class="sub sm">숙소나 식당처럼 직접 찍은 곳은 판정이 없어 빠집니다</p><div class="aln-f">${on.n ? '<button type="button" class="bt l" data-off>알림 끄기</button>' : ''}<button type="button" class="bt" data-ok></button></div>`); o.classList.add('tpo');
   const ok = o.querySelector('[data-ok]'), paint = () => { o.querySelectorAll('[data-k]').forEach(b => { b.classList.toggle('on', b.dataset.k === k); b.setAttribute('aria-checked', b.dataset.k === k); }); ok.textContent = TX(!on.user ? '로그인하고 알림 받기' : on.n ? '저장' : `${L.length}곳 알림 받기`); }; paint();
   o.addEventListener('click', async e => {
