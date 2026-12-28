@@ -1,14 +1,14 @@
 /* 같이 가기 좋은 곳(12-27 대표: '페이지에 보이게, 해치지 않게. 가방을 눌렀을 때도 뜨고 건너뛸 수 있게').
    재료는 tools/course_build.py 가 미리 뽑아 둔 것. 여기서는 고른 달에 시즌인 곳만 남기고, 코스를 누르면 앞으로 7일의 판정을 보고 가장 좋은 날을 고름.
    여행 만들기 = 내 여행에 날짜·순서까지 넣어 엶(js/ui/tp.js 의 pre) */
-import { PV, placeOf, nameOf, GT, lib, isDark } from './nh.js?v=20261228154750';
-import { create, update, tpCss, outBag, dates } from './trips.js?v=20261228154750';
-import { isIndoor } from './world_judge.js?v=20261228154750';
-import { thumb } from './map.js?v=20261228154750';
-import { inSeason, shutOn, seasonHard, loadSS, ssAt, ssOf } from '../engine/shut.js?v=20261228154750';
-import { seasonText } from '../engine/climate.js?v=20261228154750';
-import { placePrac } from '../engine/wpack.js?v=20261228154750';
-import { loadDay, isDay, isle } from '../engine/reach.js?v=20261228154750';
+import { PV, placeOf, nameOf, GT, lib, isDark } from './nh.js?v=20261228202123';
+import { create, update, tpCss, outBag, dates } from './trips.js?v=20261228202123';
+import { isIndoor } from './world_judge.js?v=20261228202123';
+import { thumb } from './map.js?v=20261228202123';
+import { inSeason, shutOn, seasonHard, loadSS, ssAt, ssOf } from '../engine/shut.js?v=20261228202123';
+import { seasonText } from '../engine/climate.js?v=20261228202123';
+import { placePrac } from '../engine/wpack.js?v=20261228202123';
+import { loadDay, isDay, isle } from '../engine/reach.js?v=20261228202123';
 const VQ = (import.meta.url.match(/v=(\d+)/) || [])[1] || '', E = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])), ic = n => `<i class="ph ph-${n}" aria-hidden="true"></i>`;
 const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`, addD = (s, n) => { const d = new Date(s + 'T12:00'); d.setDate(d.getDate() + n); return ymd(d); };
 const WD = '일월화수목금토', dTxt = s => `<span>${+s.slice(5, 7)}월 ${+s.slice(8)}일 ${WD[new Date(s + 'T12:00').getDay()]}요일</span>`;

@@ -3,19 +3,19 @@
    - 조각 k: p 장소{id,h,d,fx} · dm 지도 · h 제목 · t 글 · tb 표{c} · ck 챙길 것{it} · mo 돈 계산{n,rows} · fl 비행기와 숙소{rows} · im 사진{key} · hr 줄
    - 두 가지로 봄: 틀에 맞춰(위에서 아래로) / 자유 배치(PC 에서 끌어다 놓기, 조각마다 x·y·w). 내용은 같은 것이라 바꿔도 안 사라짐
    - 판정은 nh.js 의 PV(그날, 그 장소). 자동 배치: 판정이 좋은 날에, 가까운 곳끼리 */
-import { put as roomPut } from './room.js?v=20261228154750';
-import * as TR from './trips.js?v=20261228154750';
-import { evalCell, show, num, colName } from './tp_calc.js?v=20261228154750';
-import { placePrac } from '../engine/wpack.js?v=20261228154750';
-import { shutOn } from '../engine/shut.js?v=20261228154750';
-import { loadDay, isDay, isle, way, WAYT, WAYI } from '../engine/reach.js?v=20261228154750';
-import { drawQr } from './a7.js?v=20261228154750';
-import * as OC from './tp_ocr.js?v=20261228154750';
-import { PK, isU, pinSheet, cleanU } from './tp_pin.js?v=20261228154750';
-import * as OF from './tp_off.js?v=20261228154750';
-import { stack, near as nearPts } from './tapstack.js?v=20261228154750';
-import { sunTimes } from '../engine/astro.js?v=20261228154750';
-import { RISE } from './world_judge.js?v=20261228154750';
+import { put as roomPut } from './room.js?v=20261228202123';
+import * as TR from './trips.js?v=20261228202123';
+import { evalCell, show, num, colName } from './tp_calc.js?v=20261228202123';
+import { placePrac } from '../engine/wpack.js?v=20261228202123';
+import { shutOn } from '../engine/shut.js?v=20261228202123';
+import { loadDay, isDay, isle, way, WAYT, WAYI } from '../engine/reach.js?v=20261228202123';
+import { drawQr } from './a7.js?v=20261228202123';
+import * as OC from './tp_ocr.js?v=20261228202123';
+import { PK, isU, pinSheet, cleanU } from './tp_pin.js?v=20261228202123';
+import * as OF from './tp_off.js?v=20261228202123';
+import { stack, near as nearPts } from './tapstack.js?v=20261228202123';
+import { sunTimes } from '../engine/astro.js?v=20261228202123';
+import { RISE } from './world_judge.js?v=20261228202123';
 
 let A, E, I, t = null, dy = 0, MAPS = [], V = new Map(), snap = '';
 const $ = (s, r = A.ROOT) => r.querySelector(s), $$ = (s, r = A.ROOT) => [...r.querySelectorAll(s)];
@@ -455,7 +455,7 @@ function more() {
 async function alarm() {
   const M = new Map(); for (let i = 1; i < t.days.length; i++) { const d = dOf(t, i); if (d < A.D0()) continue; for (const b of t.days[i].b) if (b.k === 'p' && !b.u) (M.get(b.id) || M.set(b.id, []).get(b.id)).push(d); }
   const L = (await Promise.all([...M].map(async ([id, ds]) => [await place(id), ds]))).filter(([p]) => !p.old); if (!L.length) return A.say('알림을 걸 장소가 없습니다. 날짜에 장소를 먼저 넣어 주십시오');
-  const AL = await import('./alerts.js?v=20261228154750'), on = await AL.tripAlerts(L.map(([p]) => p.id)), K = [['chg', '판정이 바뀔 때마다', '좋아져도 나빠져도 알려 드립니다'], ['all', '매일 아침', '그날 판정을 하루 한 번 보내 드립니다']]; let k = on.kind === 'all' ? 'all' : 'chg';
+  const AL = await import('./alerts.js?v=20261228202123'), on = await AL.tripAlerts(L.map(([p]) => p.id)), K = [['chg', '판정이 바뀔 때마다', '좋아져도 나빠져도 알려 드립니다'], ['all', '매일 아침', '그날 판정을 하루 한 번 보내 드립니다']]; let k = on.kind === 'all' ? 'all' : 'chg';
   const o = A.sheet('여행 알림 받기', `<p class="sub">이 여행에 넣은 ${L.length}곳을 가는 날짜에 맞춰 한 번에 겁니다. 여행이 끝나면 저절로 멈춥니다.</p><div class="aln-k">${K.map(x => `<button type="button" data-k="${x[0]}" role="radio"><i></i><span><b>${x[1]}</b><small>${x[2]}</small></span></button>`).join('')}</div><p class="sub sm">숙소나 식당처럼 직접 찍은 곳은 판정이 없어 빠집니다</p><div class="aln-f">${on.n ? '<button type="button" class="bt l" data-off>알림 끄기</button>' : ''}<button type="button" class="bt" data-ok></button></div>`); o.classList.add('tpo');
   const ok = o.querySelector('[data-ok]'), paint = () => { o.querySelectorAll('[data-k]').forEach(b => { b.classList.toggle('on', b.dataset.k === k); b.setAttribute('aria-checked', b.dataset.k === k); }); ok.textContent = TX(!on.user ? '로그인하고 알림 받기' : on.n ? '저장' : `${L.length}곳 알림 받기`); }; paint();
   o.addEventListener('click', async e => {
