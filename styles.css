@@ -3089,8 +3089,8 @@ html:not(.js) .pre-js, html:not(.js) .pre-skel, html.js .pre-nojs { display: non
 .mps .mp.src-community, .mps .mp.src-report, .mps .mp.src-pending, .mps .mp.loc { background: var(--surface-2); color: var(--fg-2); box-shadow: none; }
 
 /* 3. 금지 띠 빨강: 상태 띠와 판정 자리 머리 띠(P2) = 빨강 바탕 + 빨강 제목 + 왼쪽 3px 빨간 줄 */
-.st-banner:not([data-type="restricted"]) { background: var(--bad-bg); border: 0; box-shadow: inset 3px 0 0 var(--bad); }
-.st-banner:not([data-type="restricted"]) > .ph, .st-banner:not([data-type="restricted"]) b { color: var(--bad); }
+.st-banner:not([data-type="restricted"],[data-type="partial"]) { background: var(--bad-bg); border: 0; box-shadow: inset 3px 0 0 var(--bad); }
+.st-banner:not([data-type="restricted"],[data-type="partial"]) > .ph, .st-banner:not([data-type="restricted"],[data-type="partial"]) b { color: var(--bad); }
 .panel.verdict .v-band { display: grid; gap: 8px; margin: 0 -4px; padding: 12px 14px 12px 15px; border-radius: 10px; background: var(--bad-bg); box-shadow: inset 3px 0 0 var(--bad); }
 .panel.verdict .v-band .v-icon { background: none; width: 28px; height: 28px; color: var(--bad); }
 .panel.verdict .v-band .v-word { color: var(--bad); }
