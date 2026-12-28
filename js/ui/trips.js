@@ -1,4 +1,4 @@
-import { put } from './room.js?v=20261228093431';
+import { put } from './room.js?v=20261228101515';
 /* 여행 폴더(12-21, 대표 12-20 순서 3번 '찜 → 여행 폴더 + 지도·카드 표시').
    찜(favs)은 그대로 두고, 그 위에 '여행'을 얹는다: 여행 = { id, name, from, to, ids:[장소 id] }. 브라우저에만 저장(ac:trips).
    - 별(찜)을 켜면 '어느 여행에 넣을까요?' 판: 기존 여행 · 새 여행 만들기(이름·날짜) · 찜만 하기
@@ -84,7 +84,7 @@ export async function openPicker(p) {
   };
   el.onsubmit = e => { e.preventDefault(); const n = e.target.n.value.trim(); if (!n) return; create(n, '', '', pid); outBag(pid); mk = false; draw(); end(); };
   const close = () => { el.remove(); removeEventListener('keydown', onKey, true); removeEventListener('hashchange', close); }, onKey = e => { if (e.key === 'Escape') { e.stopPropagation(); close(); } };
-  if (new9 && p.zid) try { cm = await import('./course.js?v=20261228093431'); const L = await Promise.race([cm.courses(p, p.__day), new Promise(r => setTimeout(r, 1500, []))]); if (L.length) CO = L; } catch { /* 추천 없이 */ }
+  if (new9 && p.zid) try { cm = await import('./course.js?v=20261228101515'); const L = await Promise.race([cm.courses(p, p.__day), new Promise(r => setTimeout(r, 1500, []))]); if (L.length) CO = L; } catch { /* 추천 없이 */ }
   addEventListener('hashchange', close); addEventListener('keydown', onKey, true); draw(); document.body.append(el); end();
 }
 export const paintBag = pid => document.querySelectorAll(`[data-bag="${CSS.escape(pid)}"]`).forEach(b => { const on = packed(pid); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', bagT(on)); b.title = bagT(on); });

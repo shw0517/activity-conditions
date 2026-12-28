@@ -1,11 +1,11 @@
-import { cap, heroUrl as big } from './placemedia.js?v=20261228093431';
+import { cap, heroUrl as big } from './placemedia.js?v=20261228101515';
 // 장소 화면의 판정 자리(12-24 대표 확정: 시안 1 '판정이 주인공' + 판정 항목 쫘르륵 + 공휴일 + 문 닫기까지 남은 시간 + 옷차림)
 // 큰 사진 위 판정 → 왜 GO인가요(항목마다 값·기준·통과) → 몇 시에 갈까요 → 다른 날은 어떤가요. 판정 계산은 여기서 하지 않음(world_judge.js·engine 결과를 보여 주기만)
-import { esc, ic, goWord, showLv, fmtIt, limText, creditIn } from './a7.js?v=20261228093431';
-import { local } from '../engine/engine.js?v=20261228093431';
-import { hoursPlus } from './hours.js?v=20261228093431';
-import { loadT, noteFor } from './taste.js?v=20261228093431';
-import { whySay, unusedOf } from './why.js?v=20261228093431';
+import { esc, ic, goWord, showLv, fmtIt, limText, creditIn } from './a7.js?v=20261228101515';
+import { local } from '../engine/engine.js?v=20261228101515';
+import { hoursPlus } from './hours.js?v=20261228101515';
+import { loadT, noteFor } from './taste.js?v=20261228101515';
+import { whySay, unusedOf } from './why.js?v=20261228101515';
 const p2 = n => String(n).padStart(2, '0'), WD = '일월화수목금토';
 export const key10 = k => String(k).split('-').map(p2).join('-');
 const COL = ['go', 'go', 'cau', 'nog'], STI = ['check', 'check', 'warning', 'x'];
@@ -13,7 +13,7 @@ const num = v => (Math.abs(v) >= 10 ? Math.round(v) : Math.round(v * 10) / 10);
 
 /* ---------- 공휴일 ---------- */
 const _hol = new Map();
-export const loadHol = cc => { if (!/^[A-Z]{2}$/.test(cc || '')) return Promise.resolve({}); if (!_hol.has(cc)) _hol.set(cc, fetch(`/data/world/hol/${cc}.json?v=20261228093431`).then(r => (r.ok ? r.json() : {})).catch(() => ({}))); return _hol.get(cc); };
+export const loadHol = cc => { if (!/^[A-Z]{2}$/.test(cc || '')) return Promise.resolve({}); if (!_hol.has(cc)) _hol.set(cc, fetch(`/data/world/hol/${cc}.json?v=20261228101515`).then(r => (r.ok ? r.json() : {})).catch(() => ({}))); return _hol.get(cc); };
 const LI = { ko: 0, en: 1, ja: 2, zh: 3, es: 4 };
 export function holOf(H, key) { const r = H?.[key10(key)]; return r ? { name: r[LI[window.__lang || 'ko'] ?? 0] || '' } : null; }
 const cname = cc => { try { if (cc === 'KR' && (window.__lang || 'ko') === 'ko') return '한국'; return new Intl.DisplayNames([window.__lang || 'ko'], { type: 'region' }).of(cc).replace(/\s*[(（].*$/, ''); } catch { return ''; } };
@@ -162,7 +162,7 @@ export function sayOf({ rows, lv, a, data, h, facts = {}, off, lockMsg, next, in
   return two;
 }
 /* 축제 날짜 한 줄(12-25 묶음 4): 몇 년 날짜인지 적음 */
-export const festLine = (f, mon) => { if (!f) return ''; const d = ([m, x]) => `${m}월 ${x}일`; if (!f.from) return mon ? `<p class="vfd">축제는 보통 ${mon}에 열리고 날짜는 해마다 다릅니다</p>` : ''; const t = f.to ? `${d(f.from)}부터 ${f.to[0] === f.from[0] ? `${f.to[1]}일` : d(f.to)}까지` : d(f.from); return `<p class="vfd">${f.y ? `${f.y}년 축제 날짜는 ${t}입니다` : `축제는 해마다 ${t}입니다`}</p>`; };
+export const festLine = (f, mon) => { if (!f) return ''; const d = ([m, x]) => `${m}월 ${x}일`; if (!f.from) return mon ? `<p class="vfd">축제는 보통 ${mon}에 열리고 날짜는 해마다 다릅니다</p>` : ''; const t = f.to && String(f.to) !== String(f.from) ? `${d(f.from)}부터 ${f.to[0] === f.from[0] ? `${f.to[1]}일` : d(f.to)}까지` : d(f.from); return `<p class="vfd">${f.y ? `${f.y}년 축제 날짜는 ${t}입니다` : `축제는 해마다 ${t}입니다`}</p>`; };
 /* 날짜표에 없는 축제는 행사 기간 표시(e0301-0319)에서 가져옴(12-26 피클 6차: 파야스에 기간 줄이 없던 것) */
 export const festCx = (cx, s = '') => { if (/음력/.test(s)) return null; const m = /^e(\d\d)(\d\d)-(\d\d)(\d\d)$/.exec((cx || []).find(x => /^e\d{4}-/.test(x)) || ''); return m ? { y: /(20\d\d)년/.exec(s)?.[1] || '', from: [+m[1], +m[2]], to: [+m[3], +m[4]] } : null; };
 /* 태그(12-25 묶음 5): 제목 밑 한 줄, 누르면 그 태그가 붙은 곳이 다 나옴 */
