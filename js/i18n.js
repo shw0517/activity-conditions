@@ -155,3 +155,9 @@
     done(); window.dispatchEvent(new Event('i18n-ready'));
   }).catch(done);
 })();
+/* 12-28 첫 방문이 느림: 장소 주소(#/w/…, #/detail/w…)로 바로 들어오면 화면 코드를 받는 동안 그 장소 자료부터 받아 둠(js/ui/nh.js 의 J 가 이어받음). 못 받으면 nh.js 가 새로 받음 */
+(() => {
+  const id = (/^#\/(?:w|detail)\/(w[0-9a-f]{8})(?:\/|$)/.exec(location.hash) || [])[1]; if (!id) return;
+  const P = window.__preJ = Object.create(null), g = u => { const q = P[u] = fetch(u).then(r => { if (!r.ok) throw 0; return r.json(); }); q.catch(() => { delete P[u]; }); return q; };
+  g(`/data/world/index/loc/${id.slice(1, 3)}.json?v=20261228093431`).then(m => { const L = m[id]; if (L) g(`/data/world/pt/${L[0]}/${L[1]}.json?v=20261228093431`).catch(() => {}); }).catch(() => {});
+})();

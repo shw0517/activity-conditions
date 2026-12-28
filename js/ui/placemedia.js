@@ -1,6 +1,6 @@
-import { polite } from '../engine/polite.js?v=20261228045931';
-import { swipePhotos } from './drag.js?v=20261228045931';
-import { oldOf } from '../oldmap.js?v=20261228045931';
+import { polite } from '../engine/polite.js?v=20261228093431';
+import { swipePhotos } from './drag.js?v=20261228093431';
+import { oldOf } from '../oldmap.js?v=20261228093431';
 // 장소 사진·볼거리(data/placemedia.json). 그 장소에서 실제로 찍힌 사진만(위치·제목으로 확인), 출처·저작권 표기를 붙인다.
 // 아무 데나 찍은 지점에는 사진을 띄우지 않는다(그곳 사진이 아니므로).
 const V = new URL(import.meta.url).searchParams.get('v') || '';
@@ -26,10 +26,14 @@ export function wireAsk(root, pid) { root.querySelectorAll('[data-ask]').forEach
 const WM = {}, isW = id => /^w[0-9a-f]{8}$/.test(id);
 let UP = null; const upOf = async id => { UP ||= userPhotos(); const L = (await Promise.race([UP, new Promise(r => setTimeout(() => r([]), 700))])).filter(x => x.place === id); return L.map(x => ({ url: `/api/img/${x.key}`, page: `/api/img/${x.key}`, author: x.credit || '방문자', license: 'GONOGO 이용자 사진', caption: x.caption || '', user: 1, lead: !!x.lead })); };
 export const addMedia = async (id, photos, extra = {}) => { if (isW(id)) { if (photos?.length || extra.card) WM[id] = { photos: photos || [], ...extra }; return; } const pm = await loadMedia(); if ((photos?.length || extra.card) && !pm[id]) pm[id] = { photos: photos || [], ...extra }; };   /* extra: 새 지도 장소의 꼬리표(tags)·한 줄(card)·알아 둘 것(highlights) — 예전 장소처럼 카드에 나오게(12-20) */   /* 새 자료(world) 장소 사진을 기존 카드에 넣기(12-20) */
+/* 큰 사진의 실제 주소(vd.js heroHtml 과 미리 받기가 같이 씀. 폭이 다르면 두 번 받게 됨, 12-28) */
+export const heroUrl = u => { if (innerWidth < 760) return String(u).replace(/([?&]width=)(?:500|960)\b/, '$11280').replace(/\/(?:500|960)px-/, '/1280px-'); /* 12-27 폰은 1280 이면 화면(3배)에 꼭 맞음. 1920 은 0.8MB */ const x = String(u).replace(/([?&]width=)(?:500|960|1280)\b/, '$11920').replace(/\/(?:500|960|1280)px-/, '/1920px-'); return x; };
+/* 지금 바로 아는 세계 장소 사진(기다리지 않음). 날씨를 기다리는 화면이 먼저 씀 */
+export const knownMedia = id => { if (isW(id) && !WM[id]) { try { const ph = JSON.parse(sessionStorage.getItem(`ac:wpm:${id}`) || 'null'); if (ph) WM[id] = Array.isArray(ph) ? { photos: ph } : ph; } catch { /* */ } } return WM[id] || null; };
 export const mediaOf = async id => {
   if (!id || String(id).startsWith('pt:')) return null;
   if (isW(id)) {
-    if (!WM[id]) { try { const ph = JSON.parse(sessionStorage.getItem(`ac:wpm:${id}`) || 'null'); if (ph) WM[id] = Array.isArray(ph) ? { photos: ph } : ph; } catch { /* */ } }
+    knownMedia(id);
     const up = await upOf(id); if (!up.length) return WM[id] || null;
     const m = WM[id] || { photos: [] }, old = m.photos || [], lead = up.filter(x => x.lead), rest = up.filter(x => !x.lead);
     return { ...m, photos: lead.length ? [...lead, ...old, ...rest] : [...old.slice(0, 1), ...rest, ...old.slice(1)] };
