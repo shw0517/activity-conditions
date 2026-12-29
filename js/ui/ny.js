@@ -9,6 +9,8 @@ const load = c => c.J(`/data/nh/ny27.json?v=${c.VQ}`).then(d => { const t = now(
 const when = x => { const d = new Date(at(x) * MIN), m = d.getMonth() + 1; return `<span>${KST() ? '한국 시각' : '내 시각'} ${m}월 ${d.getDate()}일 ${p2(d.getHours())}:${p2(d.getMinutes())}</span>`; };
 const order = L => { const t = now(); return [...L].sort((a, b) => (at(a) < t) - (at(b) < t) || at(a) - at(b) || a.b - b.b); };
 const of = (L, k) => L.filter(x => (k === 'r') === !!x.r);
+/* 첫 화면 카드: 이미 지난 곳은 뒤로, 세계적인 행사부터 한 나라 두 곳까지(한국은 네 곳) 고른 뒤 시간 순서로 */
+const mix = (P, n) => { const c = {}, o = []; for (const b of [1, 2, 3]) for (const x of P) { if (x.b !== b || o.length >= n) continue; const m = x.c === '한국' ? 4 : 2; if ((c[x.c] || 0) >= m) continue; c[x.c] = (c[x.c] || 0) + 1; o.push(x); } const k = new Set(o); return P.filter(x => k.has(x)); };
 /* 띠에 쓰는 말: 내 시계로 새해까지 남은 시간, 새해가 돌기 시작하면 다음 차례 */
 function line(L) {
   const t = now(), C = order(of(L, 'c')), first = Math.min(...C.map(x => x.t)), nx = C.find(x => x.t > t), me = new Date(2027, 0, 1) / MIN - t, hm = m => (m >= 1440 ? `${Math.floor(m / 1440)}일 ${Math.floor(m % 1440 / 60)}시간` : m >= 60 ? `${Math.floor(m / 60)}시간 ${Math.floor(m % 60)}분` : `${Math.max(1, Math.ceil(m))}분`);
@@ -27,7 +29,7 @@ export async function home(c, bar, sec) {
   const paint = () => { const [a, b] = line(L.filter(x => x.e > now())); bar.innerHTML = `<a class="nyb" href="#/newyear"><b>${a}</b>${b}</a>`; }; paint(); bar.parentNode.classList.add('nyon');
   const iv = setInterval(() => (bar.isConnected ? paint() : clearInterval(iv)), 30000);
   const draw = () => {
-    if (!of(L, sub).length) sub = sub === 'c' ? 'r' : 'c'; const A = order(of(L, sub)), P = A.filter(x => x.p), big = P.filter(x => x.b < 3), S = (big.length > 7 ? big : P).slice(0, 14);
+    if (!of(L, sub).length) sub = sub === 'c' ? 'r' : 'c'; const A = order(of(L, sub)), P = A.filter(x => x.p), S = mix(P, 24);
     sec.innerHTML = `<div class="hd"><h2>새해를 맞으러 가는 곳</h2><a class="lk" href="#/newyear">모두 보기</a></div><div class="kt nyt">${[['c', '불꽃·카운트다운'], ['r', '1월 1일 해돋이']].filter(k => of(L, k[0]).length).map(([k, t]) => `<button type="button" data-nyk="${k}" class="${k === sub ? 'on' : ''}"><span>${t}</span></button>`).join('')}</div><p class="sub nys">${sub === 'c' ? '새해가 먼저 오는 순서입니다. GO는 12월 31일 날씨로 봤습니다' : '해가 먼저 뜨는 순서입니다. GO는 1월 1일 날씨로 봤습니다'}</p><div class="nyr">${S.map(x => cardH(c, x)).join('')}</div>`;
     sec.querySelectorAll('[data-nyk]').forEach(b => { b.onclick = () => { sub = b.dataset.nyk; draw(); }; }); verdicts(c, sec, L);
   }; sec.hidden = false; draw();
