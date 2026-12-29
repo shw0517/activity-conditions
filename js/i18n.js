@@ -159,5 +159,5 @@
 (() => {
   const id = (/^#\/(?:w|detail)\/(w[0-9a-f]{8})(?:\/|$)/.exec(location.hash) || [])[1]; if (!id) return;
   const P = window.__preJ = Object.create(null), g = u => { const q = P[u] = fetch(u).then(r => { if (!r.ok) throw 0; return r.json(); }); q.catch(() => { delete P[u]; }); return q; };
-  g(`/data/world/index/loc/${id.slice(1, 3)}.json?v=20261229144531`).then(m => { const L = m[id]; if (L) g(`/data/world/pt/${L[0]}/${L[1]}.json?v=20261229144531`).catch(() => {}); }).catch(() => {});
+  g(`/data/world/index/loc/${id.slice(1, 3)}.json?v=20261229151853`).then(m => { const L = m[id]; if (L) g(`/data/world/pt/${L[0]}/${L[1]}.json?v=20261229151853`).catch(() => {}); }).catch(() => {});
 })();
