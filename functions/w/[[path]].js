@@ -64,6 +64,7 @@ export async function getJSON(env, req, path) {
   try { return await r.json(); } catch { return null; }
 }
 export const ld = o => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
+export const eventLd = (N, o) => (!N?.v ? '' : ld({ '@context': 'https://schema.org', '@type': 'Event', name: o.name, startDate: N.s, endDate: N.f, eventStatus: 'https://schema.org/EventScheduled', eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode', location: { '@type': 'Place', name: o.name, address: { '@type': 'PostalAddress', streetAddress: N.a || undefined, addressRegion: o.zn || undefined, addressCountry: o.cc }, geo: { '@type': 'GeoCoordinates', latitude: o.p.lat, longitude: o.p.lon } }, description: o.desc || undefined, url: o.url, image: o.image ? [o.image] : undefined, ...(N.free ? { isAccessibleForFree: true } : {}) }));
 const crumbLd = items => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map(([name, url], i) => ({ '@type': 'ListItem', position: i + 1, name, item: url })) });
 const listLd = (name, items) => ({ '@context': 'https://schema.org', '@type': 'ItemList', name, numberOfItems: items.length, itemListElement: items.map(([n, url], i) => ({ '@type': 'ListItem', position: i + 1, name: n, url })) });
 const credits = list => { const seen = new Set(); const li = list.filter(x => x && x.pg && !seen.has(x.pg) && seen.add(x.pg)); return li.length ? `<details class="cred"><summary>사진 출처 ${li.length}장</summary><ul>${li.map(x => `<li>${esc(x.n)}${x.by ? ` · ${esc(x.by)}` : ''}${x.lic ? ` · ${esc(x.lic)}` : ''} · <a href="${esc(x.pg)}" rel="nofollow noopener">원본</a></li>`).join('')}</ul></details>` : ''; };
@@ -187,6 +188,7 @@ async function placePage(env, req, id) {
   const zn = z.n || (KN || {})[zid] || '';   // 12-26 Fable: 히메지성이 '고베', 가타세가 '가마쿠라'로 나오던 것 — 장소 화면은 별칭 말고 그 지역의 진짜 이름
   const c = (countries || []).find(x => x.code === cc) || { n: cc };
   const facts = storyCC?.[zid]?.[id] || [], pr = prCC?.[id] || null;
+  const NY = kst() > '2027-01-02' ? null : (await getJSON(env, req, '/data/nh/ny27e.json').catch(() => null))?.[id] || null;   // 2027 새해 행사(12-29): 이야기가 없어도 검색에 열고 Event 자료를 붙임
   const closed = p.ac?.st === 'closed', ssn = MON(p.m);
   // 판정: 앱 목록과 같은 글자
   // 12-28: 판정표가 새로 계산되기 전에도 12월 벚꽃이 GO 로 안 나오게, 철은 여기서 바로 봄(앱의 seasonGate 와 같은 규칙)
@@ -221,8 +223,9 @@ async function placePage(env, req, id) {
 ${wk}${intro}${wr.length ? `<section><h2>알아 둘 점</h2><div class="intro">${wr.slice(0, 4).map(fact).join('')}</div></section>` : ''}${seasonS}${prac}${pics}${nearS}
 <p class="note" style="margin-top:36px">${[p.src && `<a href="${esc(p.src)}" rel="nofollow noopener">장소 자료 출처</a>`, ...ph.slice(0, 7).map((x, i) => `<a href="${esc(x.pg || x.u)}" rel="nofollow noopener">사진 ${i + 1} 원본</a>`), p.ck && `정보 확인 ${p.ck.replace(/-/g, '.')}`].filter(Boolean).join(' · ')}</p>`;
   const url = `${BASE}/w/${id}`, og = h0 ? `${BASE}/og/w/ko/${id}.jpg` : '';
-  const extra = ld(crumbLd([['GONOGO', BASE + '/'], [c.n, `${BASE}/w/c/${cc}`], [zn, `${BASE}/w/z/${zid}`], [p.n, url]])) + ld({ '@context': 'https://schema.org', '@type': 'TouristAttraction', name: p.n, description: p.l || undefined, url, image: h0 ? thumb(h0.u, 960) : undefined, geo: p.lat != null ? { '@type': 'GeoCoordinates', latitude: p.lat, longitude: p.lon } : undefined, address: { '@type': 'PostalAddress', addressCountry: cc, addressRegion: zn } });
-  return page({ title: `${nm}${sub && sub.length < 40 ? ` (${sub})` : ''} 날씨 판정과 시즌`, body, canon: url, index: !!(p.l && p.src && facts.length), alt: p.l && p.src && facts.length ? altLinks(ix, id) : '', desc: [p.l && dot(p.l).replace(/([^.!?])$/, '$1.'), ssn && ssn !== '연중' ? `시즌은 ${ssn}입니다.` : '', `${zn}, ${c.n}. 오늘부터 7일 동안 가도 좋은 날씨인지 GO, 주의, NO-GO로 보여 드립니다.`].filter(Boolean).join(' '), image: og, extra });
+  const extra = ld(crumbLd([['GONOGO', BASE + '/'], [c.n, `${BASE}/w/c/${cc}`], [zn, `${BASE}/w/z/${zid}`], [p.n, url]])) + ld({ '@context': 'https://schema.org', '@type': 'TouristAttraction', name: p.n, description: p.l || undefined, url, image: h0 ? thumb(h0.u, 960) : undefined, geo: p.lat != null ? { '@type': 'GeoCoordinates', latitude: p.lat, longitude: p.lon } : undefined, address: { '@type': 'PostalAddress', addressCountry: cc, addressRegion: zn } }) + eventLd(NY, { name: nm, desc: p.l, url, image: h0 ? thumb(h0.u, 960) : '', p, cc, zn });
+  const op = !!(p.l && p.src && (facts.length || NY));
+  return page({ title: NY ? (NY.k === 'r' ? `${nm}, 2027년 1월 1일 해돋이 시각과 날씨` : `${nm}, 2026년 12월 31일~2027년 1월 1일`) : `${nm}${sub && sub.length < 40 ? ` (${sub})` : ''} 날씨 판정과 시즌`, body, canon: url, index: op, alt: op ? altLinks(ix, id) : '', desc: [NY && (NY.k === 'r' ? `2027년 1월 1일 새해 해돋이${NY.sr ? `, 해 뜨는 시각 ${NY.sr}` : ''}.` : '2026년 12월 31일 밤부터 2027년 1월 1일까지.'), p.l && dot(p.l).replace(/([^.!?])$/, '$1.'), !NY && ssn && ssn !== '연중' ? `시즌은 ${ssn}입니다.` : '', `${zn}, ${c.n}. 오늘부터 7일 동안 가도 좋은 날씨인지 GO, 주의, NO-GO로 보여 드립니다.`].filter(Boolean).join(' '), image: og, extra });
 }
 
 // 공유 링크 /w/<id>?l=<언어> (12-23): 메신저에는 가로 티켓 미리보기, 사람이 누르면 바로 앱의 그 장소(판정 화면)로

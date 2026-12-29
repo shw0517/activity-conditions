@@ -1,7 +1,7 @@
 // 외국어 장소 화면 /en|ja|zh|es/w/<장소 id> (12-26). 한국어 화면(w/[[path]].js placePage)과 같은 모양·같은 판정 글자. 정식 주소는 getgonogo.com/<언어>/w/<id>.
 // 번역이 있는 것만 싣는다: 이름·한 줄 소개·판정·시즌·운영 시간·사진·가까운 곳. '어떤 곳인가요'의 이야기는 한국어뿐이라 싣지 않음. 이름이나 소개가 없으면 앱으로 넘김(302).
 // 색인 여부·언어 짝은 _wl.js(lang.json). 읽는 것은 자료 파일과 R2 판정뿐, D1 은 읽지 않음.
-import { CSS, LOGO, esc, ld, km, thumb, getJSON, preAll } from './w/[[path]].js';
+import { CSS, LOGO, esc, ld, eventLd, km, thumb, getJSON, preAll } from './w/[[path]].js';
 import { shutOn, shutWord, seasonHard, inSeason } from '../js/engine/shut.js';
 import { tzAt, offAt } from './_tz.js';
 import { offsetFor } from './_wxlib.js';
@@ -142,11 +142,12 @@ async function placeL(env, req, id, l) {
 ${wk}${intro}${season}${prac}${pics}${nearS}
 <p class="note" style="margin-top:36px">${[link(p.src) && `<a href="${esc(link(p.src))}" rel="nofollow noopener">${L.src}</a>`, ...ph.slice(0, 7).map((x, i) => `<a href="${esc(link(x.pg) || link(x.u))}" rel="nofollow noopener">${L.ph(i + 1)}</a>${!i && x.cr.length > 60 ? ` (${esc(x.cr)})` : ''}`)].filter(Boolean).join(' · ')}</p>`;
   const url = urlOf(l, id), index = ix.has(l, id);
+  const NY = Date.now() > Date.UTC(2027, 0, 2, 15) ? null : (await get('/data/nh/ny27e.json').catch(() => null))?.[id] || null, nyT = NY && { en: [' · New Year 2027, Dec 31–Jan 1', ' · First sunrise of 2027, Jan 1'], ja: ['｜2027年 年越し 12月31日~1月1日', '｜2027年1月1日 初日の出'], zh: ['｜2027跨年 12月31日~1月1日', '｜2027年1月1日 新年日出'], es: [' · Año Nuevo 2027, 31 dic–1 ene', ' · Primer amanecer de 2027, 1 ene'] }[l][NY.k === 'r' ? 1 : 0];
   // 제목: 이름(+지역)이 길면 지역을 뺌 — 검색 결과에서 잘리지 않게
   const wide = l === 'ja' || l === 'zh', nz = zn && zn !== name && !name.toLowerCase().includes(zn.toLowerCase()) ? (wide ? `${name}（${zn}）` : `${name}, ${zn}`) : name, ttl0 = n => (closed ? L.shut(name) : L.ttl(n, part)), title = ttl0(nz).length <= (wide ? 32 : 60) ? ttl0(nz) : ttl0(name);
   const jl = ld({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['GONOGO', `https://getgonogo.com/${l}/`], [name, url]].map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: u })) }) +
-    ld({ '@context': 'https://schema.org', '@type': 'TouristAttraction', name, description: line, url, image: h0 ? thumb(link(h0.u), 960) : undefined, geo: p.lat != null ? { '@type': 'GeoCoordinates', latitude: p.lat, longitude: p.lon } : undefined, address: { '@type': 'PostalAddress', addressCountry: cc, addressRegion: zn || undefined } });
-  const html = page(l, { title, body, id, index, ix, desc: (closed ? [line, say[0]] : [line, part && L.sea(sr), L.dsc(name)]).filter(Boolean).join(wide ? '' : ' '), image: h0 ? thumb(link(h0.u), 960) : 'https://getgonogo.com/og/home-en.jpg', extra: jl });
+    ld({ '@context': 'https://schema.org', '@type': 'TouristAttraction', name, description: line, url, image: h0 ? thumb(link(h0.u), 960) : undefined, geo: p.lat != null ? { '@type': 'GeoCoordinates', latitude: p.lat, longitude: p.lon } : undefined, address: { '@type': 'PostalAddress', addressCountry: cc, addressRegion: zn || undefined } }) + eventLd(NY, { name, desc: line, url, image: h0 ? thumb(link(h0.u), 960) : '', p, cc, zn });
+  const html = page(l, { title: nyT ? name + nyT : title, body, id, index, ix, desc: (closed ? [line, say[0]] : [line, part && L.sea(sr), L.dsc(name)]).filter(Boolean).join(wide ? '' : ' '), image: h0 ? thumb(link(h0.u), 960) : 'https://getgonogo.com/og/home-en.jpg', extra: jl });
   // 다시 그릴 때: 여섯 시간(전체 판정 계산 간격) · 현지 자정 · 저녁 6시(내일 판정으로 바뀜) 가운데 먼저 오는 때
   const left = h => (h * 3600 - Math.floor(now / 1e3) % 86400), ttl = Math.max(60, Math.min(6 * 3600, left(24), left(18) > 0 ? left(18) : 1e9, big || closed ? 1e9 : 900));
   return { html, ttl };
