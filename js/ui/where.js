@@ -2,8 +2,8 @@
    - 이곳은 이름표 핀, 둘레 장소는 그날 판정 색 점. 점을 누르면 아래에 그곳 이름과 거리가 나오고, 한 번 더 누르면 그곳으로 감
    - 세 곳 넘게 같은 좌표를 쓰거나 도시 좌표만 아는 곳은 '대략적인 위치'라고 밝힘
    - 화면 가까이 내려왔을 때만 지도를 엶. 날짜를 바꿔 화면을 다시 그려도 지도는 한 장을 그대로 씀 */
-import { around, lib, isDark, photoOf, placeOf, VC } from './nh.js?v=20261229104100';
-import { stack, near } from './tapstack.js?v=20261229104100';
+import { around, lib, isDark, photoOf, placeOf, VC } from './nh.js?v=20261229111813';
+import { stack, near } from './tapstack.js?v=20261229111813';
 const E = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const LG = () => window.__lang || 'ko', N = k => (k < 10 ? Math.max(.1, Math.round(k * 10) / 10) : Math.round(k));
 /* 문장마다 말 순서가 달라 다섯 말을 여기에 둠 */
