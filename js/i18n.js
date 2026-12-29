@@ -136,7 +136,8 @@
   const done = () => { root.classList.remove('i18n-wait'); readyOk(); };
   setTimeout(done, 5000);
   // 12-22: 나라별 이름 묶음(장소·도시, names/<lang>/<나라>.json). 그 나라 자료(pt·cities·story)를 받을 때 같이 받아 사전에 더한 뒤 자료를 돌려줌 → 화면이 그릴 땐 이미 번역됨
-  const NMC = new Map(); let agT = 0; const again = () => { clearTimeout(agT); agT = setTimeout(() => { if (ready) walk(root); }, 80); };   // 이름 묶음이 늦게 와도 이미 그린 한국어 이름을 바꿈(12-25 점검 14번)
+  const NMC = new Map(); let agT = 0; const again = () => { clearTimeout(agT); agT = setTimeout(() => { if (!ready) return; walk(root); document.querySelectorAll('h2[data-nm]').forEach(e => { const t = X[e.dataset.nm]; if (t && /[가-힣]/.test(e.textContent) && !/[가-힣]/.test(t)) e.textContent = t; }); }, 80); };   // 12-29 큰 제목(번역 안 함 표시)도 장소 이름만은 바꿈
+    // 이름 묶음이 늦게 와도 이미 그린 한국어 이름을 바꿈(12-25 점검 14번)
   const loadCC = cc => { if (!NMC.has(cc)) NMC.set(cc, fetch0(`/data/i18n/names/${L}/${cc}.json?v=${V}`).then(r => (r.ok ? r.json() : {})).then(j => { for (const [k, v] of Object.entries(j.x || {})) if (!(k in X)) X[k] = v; cache.clear(); again(); }).catch(() => {})); return NMC.get(cc); };
   window.__i18nCC = loadCC;
   const fetch0 = window.fetch.bind(window);
@@ -159,5 +160,5 @@
 (() => {
   const id = (/^#\/(?:w|detail)\/(w[0-9a-f]{8})(?:\/|$)/.exec(location.hash) || [])[1]; if (!id) return;
   const P = window.__preJ = Object.create(null), g = u => { const q = P[u] = fetch(u).then(r => { if (!r.ok) throw 0; return r.json(); }); q.catch(() => { delete P[u]; }); return q; };
-  g(`/data/world/index/loc/${id.slice(1, 3)}.json?v=20261229151853`).then(m => { const L = m[id]; if (L) g(`/data/world/pt/${L[0]}/${L[1]}.json?v=20261229151853`).catch(() => {}); }).catch(() => {});
+  g(`/data/world/index/loc/${id.slice(1, 3)}.json?v=20261229160413`).then(m => { const L = m[id]; if (L) g(`/data/world/pt/${L[0]}/${L[1]}.json?v=20261229160413`).catch(() => {}); }).catch(() => {});
 })();
