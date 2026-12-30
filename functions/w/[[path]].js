@@ -98,7 +98,7 @@ h1{font-size:27px;line-height:1.3;font-weight:720;letter-spacing:-.035em;margin:
 .intro{margin-top:10px;max-width:720px}.intro p{margin:0 0 10px;font-size:17px;line-height:1.65}.intro p a{font-size:14px;color:var(--fg3);margin-left:6px;white-space:nowrap}
 .sm{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;margin-top:14px;max-width:560px}.sm span{text-align:center;font-size:14px;color:var(--fg3)}.sm i{display:block;height:10px;background:var(--cell);margin-bottom:5px}.sm .in i{background:var(--fg)}.sm .in{color:var(--fg);font-weight:700}
 dl{display:grid;grid-template-columns:84px minmax(0,1fr);margin:12px 0 0;max-width:760px}dt,dd{padding:12px 0;border-top:1px solid var(--line);margin:0}dt{color:var(--fg2);font-size:15px}dd{font-size:16px}
-.note{margin-top:12px;font-size:14px;color:var(--fg3)}.note a,.foot a{color:var(--fg2)}
+.wn{padding:16px 18px;border:1px solid var(--cau,#F2A51A);border-radius:8px}.wn h2{margin-top:0}.note{margin-top:12px;font-size:14px;color:var(--fg3)}.note a,.foot a{color:var(--fg2)}
 .phg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}.phg figure{margin:0}.phg img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;background:var(--cell);display:block}.phg figcaption{font-size:12px;color:var(--fg3);margin-top:4px;line-height:1.4}
 .th{display:block;width:72px;height:56px;border-radius:8px;object-fit:cover;background:var(--cell);flex:none}
 .none{display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--fg3);line-height:1.2;text-align:center}
@@ -170,7 +170,7 @@ async function placePage(env, req, id) {
   if (!at) return null;
   if (at[3]) return placePage(env, req, at[3]);   // 합쳐서 없어진 옛 주소(12-25) → 남은 곳. canonical 도 남은 곳
   const [cc, zid, no] = at;
-  const [list, zones, storyCC, countries, KN, prCC, pre, ix] = await Promise.all([
+  const [list, zones, storyCC, countries, KN, prCC, pre, ix, , WN] = await Promise.all([
     getJSON(env, req, `/data/world/pt/${cc}/${zid}.json`),
     getJSON(env, req, `/data/world/zones/${cc}.json`),
     getJSON(env, req, `/data/world/story/${cc}.json`),   // 나라 묶음(tools/pack_world.py, 12-21 파일 수 한도)
@@ -180,6 +180,7 @@ async function placePage(env, req, id) {
     preAll(env, req).catch(() => null),
     langIdx(u => getJSON(env, req, u)),   // 언어 짝(hreflang, 12-26)
     getJSON(env, req, `/data/nh/ss.json`).then(setSS).catch(() => 0),
+    getJSON(env, req, `/data/nh/warn.json`).catch(() => null),   // 막힘·취소 안내(12-30: 취소된 간절곶 해맞이가 검색용 쪽에 그대로 열리는 것처럼 나오던 것)
   ]);
   const lg = (await getJSON(env, req, `/data/nh/ls/${(parseInt(id.slice(1, 3), 16) >> 2).toString(16).padStart(2, '0')}.json`))?.[id];   // 긴 소개(12-27)
   const p = (list || []).find(x => x.id === id);
@@ -219,8 +220,9 @@ async function placePage(env, req, id) {
   const more = ph.slice(1, 7), pics = more.length ? `<section><h2>사진</h2><div class="phg">${more.map(x => `<figure><img loading="lazy" decoding="async" src="${esc(thumb(x.u, 500))}" alt="${esc(p.n)}" onerror="this.parentNode.remove()"><figcaption>${esc([x.by, x.lic].filter(Boolean).join(' · '))}</figcaption></figure>`).join('')}</div></section>` : '';
   const N = p.lat == null ? [] : (list || []).filter(x => x.id !== id && x.lat != null && x.ph?.[0] && x.ac?.st !== 'closed').map(x => [km(p, x), x]).sort((a, b) => a[0] - b[0]).filter(x => x[0] < 150).slice(0, 8);
   const nearS = N.length >= 2 ? `<section><h2>가까운 곳</h2><ul class="rc">${N.map(([d, x]) => `<li><a href="/w/${esc(x.id)}">${img(x.ph[0].u, x.n, 330, 'ph')}<span class="nm">${esc(kname(x.n))}</span><span class="mt" style="display:block">${d < 1 ? '1km 안' : `${Math.round(d)}km`}${SUB[x.a] ? ` · ${SUB[x.a]}` : ''}</span></a></li>`).join('')}</ul><div class="bts"><a class="btn l" href="/w/z/${esc(zid)}">${esc(zn)} 장소 모두 보기</a></div></section>` : '';
+  const w1 = WN?.[id], wnS = w1 && (!w1.until || w1.until >= kst(0)) ? `<section class="wn"><h2>${esc(w1.t || (w1.full ? '지금은 갈 수 없습니다' : '일부 막힌 곳이 있습니다'))}</h2><div class="intro"><p>${esc(w1.say)}</p>${w1.src ? `<p class="note"><a href="${esc(w1.src)}" rel="nofollow noopener">출처</a></p>` : ''}</div></section>` : '';
   const body = `${hero}<p class="meta">${[SUB[p.a], `<a href="/w/z/${esc(zid)}">${esc(zn)}</a>`, `<a href="/w/c/${esc(cc)}">${esc(c.n)}</a>`].filter(Boolean).join(' · ')}</p>
-${wk}${intro}${wr.length ? `<section><h2>알아 둘 점</h2><div class="intro">${wr.slice(0, 4).map(fact).join('')}</div></section>` : ''}${seasonS}${prac}${pics}${nearS}
+${wnS}${wk}${intro}${wr.length ? `<section><h2>알아 둘 점</h2><div class="intro">${wr.slice(0, 4).map(fact).join('')}</div></section>` : ''}${seasonS}${prac}${pics}${nearS}
 <p class="note" style="margin-top:36px">${[p.src && `<a href="${esc(p.src)}" rel="nofollow noopener">장소 자료 출처</a>`, ...ph.slice(0, 7).map((x, i) => `<a href="${esc(x.pg || x.u)}" rel="nofollow noopener">사진 ${i + 1} 원본</a>`), p.ck && `정보 확인 ${p.ck.replace(/-/g, '.')}`].filter(Boolean).join(' · ')}</p>`;
   const url = `${BASE}/w/${id}`, og = h0 ? `${BASE}/og/w/ko/${id}.jpg` : '';
   const extra = ld(crumbLd([['GONOGO', BASE + '/'], [c.n, `${BASE}/w/c/${cc}`], [zn, `${BASE}/w/z/${zid}`], [p.n, url]])) + ld({ '@context': 'https://schema.org', '@type': 'TouristAttraction', name: p.n, description: p.l || undefined, url, image: h0 ? thumb(h0.u, 960) : undefined, geo: p.lat != null ? { '@type': 'GeoCoordinates', latitude: p.lat, longitude: p.lon } : undefined, address: { '@type': 'PostalAddress', addressCountry: cc, addressRegion: zn } }) + eventLd(NY, { name: nm, desc: p.l, url, image: h0 ? thumb(h0.u, 960) : '', p, cc, zn });

@@ -104,9 +104,9 @@ async function placeL(env, req, id, l) {
   if (!at) return null;
   if (at[3]) return { to: at[3] };
   const [cc, zid, no] = at;
-  const [list, prCC, dic, sup, ix, pre] = await Promise.all([
+  const [list, prCC, dic, sup, ix, pre, WN] = await Promise.all([
     get(`/data/world/pt/${cc}/${zid}.json`), get(`/data/world/prac/${cc}.json`), get(`/data/i18n/names/${l}/${cc}.json`),
-    _s[l] || get(`/data/i18n/w_${l}.json`), langIdx(get), preAll(env, req).catch(() => null),
+    _s[l] || get(`/data/i18n/w_${l}.json`), langIdx(get), preAll(env, req).catch(() => null), get(`/data/nh/warn.json`).catch(() => null),
   ]);
   if (sup) _s[l] = sup;
   const p = (list || []).find(x => x.id === id); if (!p) return null;
@@ -138,8 +138,9 @@ async function placeL(env, req, id, l) {
   // 가까운 곳: 이 언어에서 색인하는 장소만(번역이 없는 곳으로 이어지지 않게)
   const N = p.lat == null ? [] : list.filter(x => x.id !== id && x.lat != null && x.ph?.[0] && x.ac?.st !== 'closed' && ix.has(l, x.id)).map(x => [km(p, x), x]).filter(x => x[0] < 150).sort((a, b) => a[0] - b[0]).slice(0, 8).map(([d, x]) => [d, x, nameOf(x, l, cc, S, X)]).filter(x => x[2] && x[2] !== name);
   const nearS = N.length >= 2 ? `<section><h2>${L.near}</h2><ul class="rc">${N.map(([d, x, n]) => `<li><a href="/${l}/w/${x.id}"><img class="ph" loading="lazy" decoding="async" src="${esc(thumb(link(x.ph[0].u), 330))}" alt="${esc(n)}" onerror="this.style.visibility='hidden'"><span class="nm">${esc(n)}</span><span class="mt" style="display:block">${d < 1 ? L.in1 : `${Math.round(d)}${l === 'ja' ? 'km' : l === 'zh' ? '公里' : ' km'}`}${SUB[x.a] ? ` · ${SUB[x.a][L.i]}` : ''}</span></a></li>`).join('')}</ul></section>` : '';
+  const w1 = WN?.[id], w2 = w1?.tr?.[l], wnS = w2?.[1] && (!w1.until || w1.until >= new Date().toISOString().slice(0, 10)) ? `<section class="wn">${w2[0] ? `<h2>${esc(w2[0])}</h2>` : ''}<div class="intro"><p>${esc(w2[1])}</p></div></section>` : '';   // 막힘·취소 안내(12-30)
   const body = `${hero}<p class="meta">${[SUB[p.a]?.[L.i], ...where.map(x => (x === zn ? `<a href="/${l}/#/go/${zid}">${esc(x)}</a>` : `<a href="/${l}/#/m/${cc}">${esc(x)}</a>`))].filter(Boolean).join(' · ')}</p>
-${wk}${intro}${season}${prac}${pics}${nearS}
+${wnS}${wk}${intro}${season}${prac}${pics}${nearS}
 <p class="note" style="margin-top:36px">${[link(p.src) && `<a href="${esc(link(p.src))}" rel="nofollow noopener">${L.src}</a>`, ...ph.slice(0, 7).map((x, i) => `<a href="${esc(link(x.pg) || link(x.u))}" rel="nofollow noopener">${L.ph(i + 1)}</a>${!i && x.cr.length > 60 ? ` (${esc(x.cr)})` : ''}`)].filter(Boolean).join(' · ')}</p>`;
   const url = urlOf(l, id), index = ix.has(l, id);
   const NY = Date.now() > Date.UTC(2027, 0, 2, 15) ? null : (await get('/data/nh/ny27e.json').catch(() => null))?.[id] || null, nyT = NY && { en: [' · New Year 2027, Dec 31–Jan 1', ' · First sunrise of 2027, Jan 1'], ja: ['｜2027年 年越し 12月31日~1月1日', '｜2027年1月1日 初日の出'], zh: ['｜2027跨年 12月31日~1月1日', '｜2027年1月1日 新年日出'], es: [' · Año Nuevo 2027, 31 dic–1 ene', ' · Primer amanecer de 2027, 1 ene'] }[l][NY.k === 'r' ? 1 : 0];
