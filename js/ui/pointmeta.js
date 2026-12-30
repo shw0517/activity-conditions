@@ -67,7 +67,7 @@ const since = s => { if (!/^\d{4}/.test(s || '')) return ''; const [y, m] = Stri
 export const LOCK_MSG = '지금은 할 수 없는 곳이라 판정하지 않습니다. 아래 날씨 값은 참고로만 보십시오.';
 export function statusParts(st) {
   if (!st?.type) return null;
-  return { type: st.type, title: st.lock || (st.type === 'restricted' ? '이용 제한' : st.type === 'partial' ? '일부 막힌 곳이 있습니다' : STATUS[st.type]) || '확인 필요', since: since(st.since), reason: st.reason || '', src: st.src || '',   // lock: 장소마다 고정 문구(하니파루 '스쿠버 금지 · 스노클링만')
+  return { type: st.type, title: st.ttl || st.lock || (st.type === 'restricted' ? '이용 제한' : st.type === 'partial' ? '일부 막힌 곳이 있습니다' : STATUS[st.type]) || '확인 필요', since: since(st.since), reason: st.reason || '', src: st.src || '',   // lock: 장소마다 고정 문구(하니파루 '스쿠버 금지 · 스노클링만')
     msg: st.type === 'partial' ? '판정은 날씨만 본 값입니다. 떠나기 전에 최신 공지를 확인하십시오.' : st.type === 'restricted' ? '허가·예약이 필요한 곳입니다. 판정은 날씨만 본 값입니다.' : LOCK_MSG };
 }
 export function statusBanner(st) {
