@@ -1,6 +1,6 @@
 /* 여기서 할 수 있는 것(2026-12-28 대표: '성산일출봉이 등산과 해돋이로 나뉘고, 하늘공원이 공원과 억새축제로 갈리고 … 그래야하지않겠니?')
    장소는 하나, 하는 일마다 판정은 따로. 자료는 tools/place_host.py (data/nh/host). 본래 장소가 사이트에 없으면 '그 일 없이 하는 것'(하늘공원 산책)을 이 자리에서 판정하되, 읽어서 갈 만하다고 본 곳만 */
-import { PV, GT, placeOf, photoOf, isDark } from './nh.js?v=20261231143923';
+import { PV, GT, placeOf, photoOf, isDark } from './nh.js?v=20270101011900';
 const E = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const M = new Map(); export const hostOf = id => { const k = String(id).slice(1), b = (parseInt(k.slice(0, 2), 16) >> 2).toString(16).padStart(2, '0'); if ((window.__lang || 'ko') !== 'ko') return Promise.resolve(null); if (!M.has(b)) M.set(b, fetch(`/data/nh/host/${b}.json?v=20261228021255`).then(r => (r.ok ? r.json() : {})).catch(() => ({}))); return M.get(b).then(j => j[k] || null); };
 /* 그 일 없이 하는 것 → 날씨를 볼 종류 */

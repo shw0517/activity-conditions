@@ -18,7 +18,10 @@ function line(L) {
   if (me > 0) return [`<span>새해까지 ${hm(me)}</span>`, `<span>전 세계 새해 행사 ${L.length}곳</span>`];
   return ['<span>2027년 새해입니다</span>', `<span>오늘까지 볼 수 있는 곳 ${L.length}곳</span>`];
 }
-const vcode = async (c, L) => { const [P, X] = await Promise.all([c.PRE().catch(() => null), c.IDX().catch(() => null)]); if (!P || !X) return () => ''; X.pos ||= new Map(X.r.map((q, i) => [q[0], i])); return x => { const s = P.d?.[x.r ? '2027-01-01' : '2026-12-31']; return s?.[X.pos.get(x.i)] || ''; }; };
+/* 1-1 대표 '왜 밖에 보이는 거랑 들어가면 달라': 카드는 12월 31일, 장소 화면은 보는 사람의 오늘(1월 1일)로 열렸음 → 둘 다 그곳의 오늘. 누를 때 그 날짜를 넘김(app.js 가 ac:od 를 읽음) */
+const dayOf = x => (x.r || x.t <= now() ? '2027-01-01' : '2026-12-31');
+const wireDay = (el, L) => { el.onclick = e => { const a = e.target.closest('[data-ny]'), x = a && L.find(q => q.i === a.dataset.ny); if (!x) return; try { const o = JSON.parse(sessionStorage.getItem('ac:od') || '{}'); o[x.i] = dayOf(x); sessionStorage.setItem('ac:od', JSON.stringify(o)); } catch { /* */ } }; };
+const vcode = async (c, L) => { const [P, X] = await Promise.all([c.PRE().catch(() => null), c.IDX().catch(() => null)]); if (!P || !X) return () => ''; X.pos ||= new Map(X.r.map((q, i) => [q[0], i])); return x => { const s = P.d?.[dayOf(x)]; return s?.[X.pos.get(x.i)] || ''; }; };
 const GOW = { g: '<b class="gt" data-noi18n>GO</b>', i: '<b class="gt" data-noi18n>GO</b>', h: '<b class="gt so2">주의</b>', x: '<b class="gt no" data-noi18n>NO-GO</b>' };
 const pic = (c, x, w) => (x.p ? `<img src="${c.E(c.thumb(x.p, w))}" alt="" loading="lazy" decoding="async">` : '');
 const cardH = (c, x) => `<a class="cd" href="#/w/${x.i}" data-ny="${x.i}"><span class="pw"><span class="im">${pic(c, x, 500)}</span><span class="vv"></span></span><b class="t" data-noi18n>${c.E(nm(x))}</b><small><span>${c.E(x.c)}</span></small><span class="rs">${at(x) <= now() && !x.r ? '<span>지금 새해입니다</span>' : when(x)}</span></a>`;
@@ -30,9 +33,9 @@ export async function home(c, bar, sec) {
   const iv = setInterval(() => (bar.isConnected ? paint() : clearInterval(iv)), 30000);
   const draw = () => {
     if (!of(L, sub).length) sub = sub === 'c' ? 'r' : 'c'; const A = order(of(L, sub)), P = A.filter(x => x.p), S = mix(P, 24);
-    sec.innerHTML = `<div class="hd"><h2>새해를 맞으러 가는 곳</h2><a class="lk" href="#/newyear">모두 보기</a></div><div class="kt nyt">${[['c', '불꽃·카운트다운'], ['r', '1월 1일 해돋이']].filter(k => of(L, k[0]).length).map(([k, t]) => `<button type="button" data-nyk="${k}" class="${k === sub ? 'on' : ''}"><span>${t}</span></button>`).join('')}</div><p class="sub nys">${sub === 'c' ? '새해가 먼저 오는 순서입니다. GO는 12월 31일 날씨로 봤습니다' : '해가 먼저 뜨는 순서입니다. GO는 1월 1일 날씨로 봤습니다'}</p><div class="nyr">${S.map(x => cardH(c, x)).join('')}</div>`;
+    sec.innerHTML = `<div class="hd"><h2>새해를 맞으러 가는 곳</h2><a class="lk" href="#/newyear">모두 보기</a></div><div class="kt nyt">${[['c', '불꽃·카운트다운'], ['r', '1월 1일 해돋이']].filter(k => of(L, k[0]).length).map(([k, t]) => `<button type="button" data-nyk="${k}" class="${k === sub ? 'on' : ''}"><span>${t}</span></button>`).join('')}</div><p class="sub nys">${sub === 'c' ? '새해가 먼저 오는 순서입니다. GO는 그곳의 오늘 날씨로 봤습니다' : '해가 먼저 뜨는 순서입니다. GO는 1월 1일 날씨로 봤습니다'}</p><div class="nyr">${S.map(x => cardH(c, x)).join('')}</div>`;
     sec.querySelectorAll('[data-nyk]').forEach(b => { b.onclick = () => { sub = b.dataset.nyk; draw(); }; }); verdicts(c, sec, L);
-  }; sec.hidden = false; draw();
+  }; wireDay(sec, L); sec.hidden = false; draw();
 }
 /* 전체 목록 */
 export async function page(c) {
@@ -43,5 +46,5 @@ export async function page(c) {
     for (const x of A) { const k = x.r ? x.c : at(x); (G.get(k) || G.set(k, []).get(k)).push(x); }
     R.innerHTML = `<section class="sec nyp"><h1>2027 새해 맞이</h1><p class="sub">${a}</p><div class="kt nyt">${[['c', '불꽃·카운트다운'], ['r', '1월 1일 해돋이']].filter(k => of(L, k[0]).length).map(([k, t]) => `<button type="button" data-nyk="${k}" class="${k === sub ? 'on' : ''}"><span>${t}</span> <i>${of(L, k).length}</i></button>`).join('')}</div>${[...G].map(([k, V]) => `<h2 class="nyh">${V[0].r ? `<span>${c.E(k)}</span>` : at(V[0]) <= now() ? '<span>지금 새해입니다</span>' : when(V[0])}</h2><div class="nyl">${V.map(x => `<a class="nyw" href="#/w/${x.i}" data-ny="${x.i}"><span class="im">${pic(c, x, 330)}</span><span class="tx"><b data-noi18n>${c.E(nm(x))}</b><small><span>${c.E(x.c)}</span></small>${x.r ? `<small><span>해 뜨는 시각 ${x.h}</span></small>` : ''}</span><span class="vv"></span></a>`).join('')}</div>`).join('')}<p class="sub nys">행사는 날씨와 현장 사정으로 바뀔 수 있습니다. 떠나기 전에 공식 안내를 확인하십시오</p></section>`;
     R.querySelectorAll('[data-nyk]').forEach(b => { b.onclick = () => { sub = b.dataset.nyk; draw(); scrollTo(0, 0); }; }); verdicts(c, R, L);
-  }; draw(); window.__hideSplash?.();
+  }; wireDay(R, L); draw(); window.__hideSplash?.();
 }
